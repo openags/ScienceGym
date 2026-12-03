@@ -14,7 +14,11 @@ class SupportPlacementAudit:
     def __init__(self,model,tool_bodies,recipe):
         self.m=model;self.tool=set(tool_bodies);self.coupon=model.body('optical_witness_white').id
         self.supports={model.geom(name).id for name in ['staging_a_materials_glass_slide_contact','staging_b_materials_glass_slide_contact']}
+        self.support_names={g:model.geom(g).name for g in self.supports}
         self.paint={g for g in range(model.ngeom) if model.geom(g).name.startswith('optical_paint_coat')}
+        self.geom_names=[model.geom(g).name for g in range(model.ngeom)]
+        self.geom_bodyid=model.geom_bodyid
+        self.coupon_vadr=int(model.jnt_dofadr[model.joint('optical_witness_white_free').id])
         self.normal=np.asarray(recipe['support_normal_work'],dtype=float)
         self.center=np.asarray(recipe['target_copper_paint_side_face_center_m'])-recipe['preplacement_clearance_m']*self.normal
         gid=model.geom('optical_copper_witness').id;mid=int(model.geom_dataid[gid])
@@ -50,23 +54,31 @@ class SupportPlacementAudit:
                 getattr(probe,key)[:]=getattr(data,key)
             mujoco.mj_forward(self.m,probe);current=probe;self.sleep_recomputations+=1
         load={g:0. for g in self.supports};tool_load=0.;foreign=[];paint=[];depth=0.
-        for ci,contact in enumerate(current.contact):
-            bodies=self.m.geom_bodyid[contact.geom]
-            if self.coupon not in bodies:continue
-            side=0 if bodies[0]==self.coupon else 1;own=int(contact.geom[side]);other=int(contact.geom[1-side])
-            depth=max(depth,-float(contact.dist));mujoco.mj_contactForce(self.m,current,ci,self.reaction)
-            if own in self.paint and contact.dist<=0.:
-                paint.append([self.m.geom(own).name,self.m.geom(other).name])
-            if other in self.supports:
-                normal_force=(1 if side else -1)*float(self.normal@(contact.frame.reshape(3,3).T@self.reaction[:3]))
-                load[other]+=normal_force
-            elif int(self.m.geom_bodyid[other]) in self.tool:
-                tool_load+=max(0.,float(self.reaction[0]))
-            elif self.reaction[0]>.001:foreign.append(self.m.geom(other).name)
-        body=current.body(self.coupon);R=body.xmat.reshape(3,3)
-        face=body.xpos+R@self.face;position_error=float(np.linalg.norm(face-self.center))
+        ncon=int(current.ncon)
+        if ncon:
+            cgeoms=current.contact.geom[:ncon]
+            cbodies=self.geom_bodyid[cgeoms]
+            hits=np.flatnonzero((cbodies[:,0]==self.coupon)|(cbodies[:,1]==self.coupon))
+            for ci in hits:
+                ci=int(ci);contact=current.contact[ci]
+                side=0 if int(cbodies[ci,0])==self.coupon else 1
+                own=int(cgeoms[ci,side]);other=int(cgeoms[ci,1-side])
+                dist=float(contact.dist)
+                if -dist>depth:depth=-dist
+                mujoco.mj_contactForce(self.m,current,ci,self.reaction)
+                if own in self.paint and dist<=0.:
+                    paint.append([self.geom_names[own],self.geom_names[other]])
+                if other in self.supports:
+                    normal_force=(1 if side else -1)*float(self.normal@(contact.frame.reshape(3,3).T@self.reaction[:3]))
+                    load[other]+=normal_force
+                elif int(self.geom_bodyid[other]) in self.tool:
+                    rf0=float(self.reaction[0])
+                    if rf0>0.:tool_load+=rf0
+                elif self.reaction[0]>.001:foreign.append(self.geom_names[other])
+        xpos=current.xpos[self.coupon];R=current.xmat[self.coupon].reshape(3,3)
+        face=xpos+R@self.face;position_error=float(np.linalg.norm(face-self.center))
         angle=float(np.arccos(np.clip(R[:,2]@self.normal,-1.,1.)))
-        velocity=current.joint('optical_witness_white_free').qvel
+        v0=self.coupon_vadr;velocity=current.qvel[v0:v0+6]
         intended=sum(load.values());actual_support=intended>=.25*self.weight and not foreign and not paint and depth<=.00002
         if self.open_time is None:
             self.preopen_supported_s=self.preopen_supported_s+dt if actual_support else 0.
@@ -84,7 +96,7 @@ class SupportPlacementAudit:
         self.final_supported_s=self.final_supported_s+dt if qualified else 0.
         self.maximum_final_supported_s=max(self.maximum_final_supported_s,self.final_supported_s)
         self.latest=dict(time_s=t,checks={k:bool(v) for k,v in checks.items()},
-            intended_support_loads_n={self.m.geom(g).name:value for g,value in load.items()},
+            intended_support_loads_n={self.support_names[g]:value for g,value in load.items()},
             total_intended_support_n=intended,specimen_weight_n=self.weight,remaining_tool_load_n=tool_load,
             face_position_error_m=position_error,face_angle_rad=angle,maximum_sample_penetration_m=depth,
             foreign_supports=foreign,paint_contacts=paint,consecutive_final_support_s=self.final_supported_s)

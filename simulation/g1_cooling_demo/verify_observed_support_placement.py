@@ -13,6 +13,7 @@ from evaluate_tool_actuation_recording import rows
 from laboratory_actuation import LaboratoryActuation
 from observations import robot_joints
 from sample_contact_checks import CachedToolContactGuard
+import staging_slide_contact_revision
 from support_placement_metrics import SupportPlacementMetrics
 from tool_cameras import HeadDepthCamera,ToolCameras
 
@@ -37,7 +38,8 @@ def main():
         assert c['source_sha256'][name]==sha(Path(__file__).with_name(name)),name
     source=Path(c['source_run']);sc=json.loads((source/'contract.json').read_text())
     assert c['source_contract_sha256']==sha(source/'contract.json') and c['source_trace_sha256']==sha(source/'trace.npz')
-    assert c['world_sha256']==sc['world_sha256'] and c['physical_acceptance']==sc['physical_acceptance']
+    staging_slide_contact_revision.verify(run,c,sc)
+    assert c['physical_acceptance']==sc['physical_acceptance']
     m=mujoco.MjModel.from_xml_path(str(run/'world.xml'));m.opt.timestep=c['physics_timestep_s'];d=mujoco.MjData(m)
     cm=mujoco.MjModel.from_xml_path(c['public_model']);actuation=LaboratoryActuation(m,cm,vacuum_contact=True)
     assert actuation.describe()==c['laboratory_actuation']

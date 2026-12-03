@@ -29,6 +29,9 @@ from tool_cameras import HeadDepthCamera,ToolCameras
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['source','inputs','proposal','preparation','load_gate','audit_check','output']:p.add_argument(name,type=Path)
+    p.add_argument('--staging-fixture-compliance',action='store_true',help='Bind declared 2-pair staging glass-slide compliance matching check_coupon_support_settling')
+    p.add_argument('--guard-contract',type=Path,default=None,help='Explicit contract.json containing original_guard_contract if intermediate analysis chain was pruned')
+    p.add_argument('--workers',type=int,default=2)
     a=p.parse_args();source=a.source.resolve();out=a.output.resolve()
     c=json.loads((source/'contract.json').read_text());r=json.loads((source/'review.json').read_text())
     er=json.loads((a.inputs/'review.json').read_text());exported=json.loads((a.inputs/'inputs.json').read_text())
@@ -51,23 +54,29 @@ def main():
     cm=mujoco.MjModel.from_xml_path(er['public_model']);own=mujoco.MjData(cm)
     with np.load(a.inputs/'own_state.npz') as z:own.qpos[:]=z['qpos'];own.qvel[:]=z['qvel'];initial_torque=z['torque'].copy()
     mujoco.mj_forward(cm,own)
-    m=mujoco.MjModel.from_xml_path(str(source/'world.xml'));m.opt.timestep=c['physics_timestep_s'];assert m.opt.timestep==.0000125
+    out.mkdir(parents=True,exist_ok=False);(out/'world.xml').write_bytes((source/'world.xml').read_bytes())
+    staging_rev=None
+    if a.staging_fixture_compliance:
+        import staging_slide_contact_revision
+        staging_rev=staging_slide_contact_revision.bind(out)
+    m=mujoco.MjModel.from_xml_path(str(out/'world.xml'));m.opt.timestep=c['physics_timestep_s'];assert m.opt.timestep==.0000125
     assert abs(float(m.body_mass[m.body('optical_witness_white').id])-proposal['known_specimen_mass_kg'])<1e-12
     d=mujoco.MjData(m);index=round(er['source_time_s']/.001)
     with zipfile.ZipFile(source/'trace.npz') as z:state=rows(z,'samples',index,index+1)[0]
     assert abs(state[0]-er['source_time_s']-m.opt.timestep)<1e-8
-    q=state[1:1+m.nq].copy();v=state[1+m.nq:].copy();d.qpos[:]=q;d.qvel[:]=v;mujoco.mj_forward(m,d);mujoco.mju_threadpool(d,4)
+    q=state[1:1+m.nq].copy();v=state[1+m.nq:].copy();d.qpos[:]=q;d.qvel[:]=v;mujoco.mj_forward(m,d);mujoco.mju_threadpool(d,a.workers)
     actor=ObservedSupportPlacement(cm,own,initial_torque,exported,proposal)
-    physical=original_guard_contract(source)
+    physical=json.loads(a.guard_contract.read_text())['original_guard_contract'] if a.guard_contract else original_guard_contract(source)
     guard=CachedToolContactGuard(m,dict(physical,retained_specimen_contract={'guard_only':True}),
         json.loads(Path('runs/ftir_approach_11/laboratory_import.json').read_text()))
     actuation=LaboratoryActuation(m,cm,vacuum_contact=True);metrics=SupportPlacementMetrics(m,d,guard,actuation,recipe)
     names=[cm.joint(j).name for j in robot_joints(cm)]
-    out.mkdir(parents=True,exist_ok=False);(out/'world.xml').write_bytes((source/'world.xml').read_bytes())
     (out/'inputs.json').write_bytes((a.inputs/'inputs.json').read_bytes());(out/'proposal.json').write_bytes(a.proposal.read_bytes())
     (out/'recipe.json').write_bytes((source/'recipe.json').read_bytes());(out/'camera_frames').mkdir()
-    files=sorted(Path(__file__).parent.glob('*.py'))
-    for file in files:(out/file.name).write_bytes(file.read_bytes())
+    key_py=['sample_contact_checks.py','sample_cycle_monitor.py','tool_contact_guard.py','laboratory_actuation.py',
+            'tool_cameras.py','sensor_rendering.py','observations.py','support_placement_metrics.py',
+            'support_placement_audit.py','observed_support_placement.py','held_arm_approach.py','staging_slide_contact_revision.py']
+    files=[Path(__file__).with_name(n) for n in key_py if Path(__file__).with_name(n).exists()]
     np.savez_compressed(out/'public_start.npz',qpos=own.qpos,qvel=own.qvel,torque=initial_torque)
     contract=dict(scope=__doc__,source_run=str(source),source_contract_sha256=sha(source/'contract.json'),
         source_trace_sha256=r['trace_sha256'],source_inputs_review_sha256=sha(a.inputs/'review.json'),
@@ -77,9 +86,9 @@ def main():
         public_start_sha256=sha(out/'public_start.npz'),world_sha256=sha(out/'world.xml'),
         preparation_sha256=sha(a.preparation),load_gate_check_sha256=sha(a.load_gate),audit_check_sha256=sha(a.audit_check),
         physical_acceptance=c['physical_acceptance'],original_guard_contract=physical,
-        physics_timestep_s=float(m.opt.timestep),controller_period_s=.001,worker_threads=4,
+        physics_timestep_s=float(m.opt.timestep),controller_period_s=.001,worker_threads=a.workers,
         laboratory_actuation=actuation.describe(),maximum_duration_s=actor.duration,
-        source_sha256={file.name:sha(out/file.name) for file in files},controller_isolated=False,
+        staging_slide_contact_revision=staging_rev,source_sha256={file.name:sha(file) for file in files},controller_isolated=False,
         native_object_state_input=False,plant_history_restored=False,initialization_only=True,
         preceding_continuity_credited=False,source_qualification_transferred=False,complete_demo_qualified=False)
     (out/'contract.json').write_text(json.dumps(contract,indent=2)+'\n')

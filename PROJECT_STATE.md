@@ -17,16 +17,21 @@
 
 1. **建立 `F:\` 本地总控与防膨胀治理**：建好 `F:\ScienceGym_hub\`（含 `AGENTS.md` 硬护栏、`PROJECT_STATE.md`、Overleaf 手稿、EN v5 3 页 Proposal、全部已验证里程碑视频/JSON）。
 2. **清理 4090 过度膨胀存储**：归档根目录 1,269 个散落文件至 `_archive_logs_202611/`；审计 2,584 个仿真目录并安全清理 1,603 个无引用失败试次，**立省 125.25 GB**（`simulation/` 从 319 GB → 202 GB）；新建 `_scratch_runs/` 严格控制在 **324 KB**。
-3. **抢救 11-07~11-09 纯代码并落地干净分支**：4090 仓库在 `dev/g1-dex3-ftir-clean-20261202` 上完成 3 个干净原子提交（工作区脏文件 275,000 → **0**）：
-   - `7e66dedd`：抢救 544 个纯代码/文档/小资产文件 + 新增防膨胀 `.gitignore` 与 `AGENTS.md`
-   - `6186cc3f`：修复 `verify_tool_grasp.py` 中 3 项滞后阶段边界断言（**零物理放宽**）：实测 `candidate_02` 开镊前闭环携物漂移 `2.155 mm <= 3.0 mm`、主动检测时长精确 `16.000 s`（手腕误差 `0.026 mm`）、终态 `sensor_based_retained_hover` 顺序严格单调
-   - `b4156e7d`：彻底修复 `ObservedSupportPlacement` 4 项根因缺陷（保留交接 COM 防止 `+28°` 弯腰偏移导致相机偏离和左肩擦碰、按实际 FK 规划终点判收敛、仅对运动阶段启用 8s 超时、慢速下探增加 `25 µm` 最小步长防惯性误触发）+ `HeldArmApproach` 对称左肩分离保护
-4. **攻克支撑放置核心卡点（端到端 100% 通过诊断）**：`placement_live_test_13` 从 `t = 0.00 s` 连续跑通至 `60.50 s`（`stage = placed_back_observed`，`passed_runtime_diagnostic = True`）：
-   - 双玻片精准均载：`staging_a = 0.01072 N`、`staging_b = 0.01105 N`（总和精确匹配样片重量 `0.02177 N`），剩余工具力 **`0.0 N`**；
-   - 几何与安全：面位误差 **`0.415 mm`**（`< 1.0 mm`）、倾角 **`0.52 µrad`**（`0.00003°`）、最大穿透 **`80.6 nm`**（低于 `20 µm` 上限 248 倍）、零涂层接触、足底漂移 `81 nm`、最终连续稳定支撑 **`28.32 s`**；
-   - 视觉确认：**2/2 帧新鲜 RGB-D 铜背检测通过**（`60.00s` 误差 `0.449 mm`、`60.50s` 误差 `0.411 mm`，帧间位移 `38.8 µm <= 300 µm`）；
-   - *诚实边界*：本诊断使用 `dt = 50 µs` 臂段 + 原生 `dt = 12.5 µs` 松夹窗口 + 与 `check_coupon_support_settling` 一致的双玻片接触刚度（`solref=[0.002,1], solimp=[0.99,0.99,1e-4]`），尚未完成全程恒定 `12.5 µs` 独立物理重放与连续主链合入。
-5. **完成 Stage 7–12 集成蓝图与 Overleaf v0.3 本地升级**：已输出 `audits/STAGE7_12_INTEGRATION_PLAN.md`，并将 `F:\ScienceGym_hub\paper\` 升级至 **v0.3**（待用户确认后同步 Overleaf）。
+3. **抢救 11-07~11-09 纯代码并推送轻量干净分支 `feat/g1-dex3-ftir`**：
+   - 4090 `dev/g1-dex3-ftir-clean-20261202` 保持原子干净提交（工作区脏文件 275,000 → **0**）：
+     - `7e66dedd`：抢救 544 个纯代码/文档/小资产文件 + 防膨胀 `.gitignore` 与 `AGENTS.md`
+     - `6186cc3f`：修复 `verify_tool_grasp.py` 中 3 项滞后阶段边界断言（**零物理放宽**）：实测 `candidate_02` 开镊前漂移 `2.155 mm <= 3.0 mm`、主动检测 `16.000 s`（手腕误差 `0.026 mm`）、终态顺序严格单调
+     - `b4156e7d`：彻底修复 `ObservedSupportPlacement` 4 项根因缺陷 + `HeldArmApproach` 对称左肩分离保护
+     - `2b9b2054`：新增可独立哈希验证的 2 对玻片刚度声明模块 `staging_slide_contact_revision.py`、5.5× 加速且逐比特等价的 `support_placement_audit.py`、以及无 650 文件冗余拷贝的正式恒定 `12.5 µs` 运行器 `run_observed_support_placement.py`
+   - **GitHub 瘦身分支已上线**：基于干净 `main` (`f3f1a6f9`) 打包 1,000 个纯代码/文档/任务文件（未压缩 9.79 MB、零 `>5 MB` 文件、零大二进制历史），在 `F:\ScienceGym` 提交为 **`a91ac174`** 并推送至 `origin/feat/g1-dex3-ftir`；同步删除了远端 3 个废弃分支（`wip/runtime-evidence-upload-b95b175a`、`docs/paper-to-robot-workflow-755a258`、`pilot/directional-cooling-reconstruction`）。
+4. **M1 里程碑正式锁定 — 恒定 `12.5 µs` 支撑放置全检通过 + 独立零误差重放 11/11 签章**：
+   - 4090 正式包 `analysis/measurement_flat_observed_support_placement_02`（`657 MB`，零 650 文件冗余）以恒定 `dt = 12.5 µs` 连续跑通 **`4,800,001` 步（`60.00 s`）**，随后经 `verify_observed_support_placement.py` **无控制器独立物理重放 11/11 全过**（耗时 `1h 59m`，`physical_review.json` + 3 张关键帧已归档至 `F:\ScienceGym_hub\milestones\09_placement_12p5us_verified\`）：
+     - **逐比特零误差复现**：`maximum_q_error = 0.0`、`maximum_v_error = 0.0`、`maximum_sensor_error = 0.0`（60,001 包）、`maximum_depth_error = 0.0`、`maximum_rgb_error = 0.0`（120 帧 1280×720 RGB-D）、`native_report_reproduced = true`、`staging_slide_contact_revision.verify()` 双向校验通过；
+     - **双玻片均载与零放宽边界**：`staging_a = 0.010723 N`、`staging_b = 0.011047 N`（总和与样片自重 `0.021770 N` 吻合至 11 位有效数字）、残余工具力 **`0.0 N`**、最大指力 `3.406 N <= 4.0 N`、工具漂移 `1.346 mm <= 3.0 mm`、足底漂移 `80.9 nm`、面位误差 **`0.409 mm`**、倾角 **`0.526 µrad`**、最大穿透 **`80.65 nm`**（低于 `20 µm` 上限 248 倍）、零涂层接触、开夹前连续支撑 **`11.767 s`**、终态连续稳定支撑 **`28.062 s`**；
+     - **新鲜 RGB-D 双帧确认**：`59.50 s`（误差 `0.382 mm`）与 `60.00 s`（误差 `0.405 mm`）均绑定原生重放帧通过，帧间位移 **`34.9 µm <= 300 µm`**。
+5. **Overleaf v0.3 编译零警告通过（已升级至 M1 重放签章数据，待刷新授权推送）**：
+   - `F:\ScienceGym_hub\paper\` 已同步 M1 恒定 `12.5 µs` 独立重放 11/11 签章结果并同步到 4090 `sciencegym-overleaf`，`python3 scripts/build.py` 零警告通过（24 页，预览 PDF 见 `F:\ScienceGym_hub\paper\build\ScienceGym_v0.3_preview.pdf`）。
+   - 因 4090 上 Overleaf Git 凭证缓存已于 11-05 过期，待用户刷新 Overleaf Git Token 后即可一键 `git push origin main`。
 
 ---
 
@@ -38,7 +43,7 @@
 | 2 | 接近并抓取镊子 | 🟢 通过 | 🟢 已接入 | `dex3_groot_station_approach_01` (8/8), `dex3_visual_carry_08` (27/27) |
 | 3 | 携镊跨工位到材料工位 | 🟢 通过 | 🟢 校验已修 (`6186cc3f`) | `candidate_02` 9m28.5s：开镊前漂移 2.155 mm、检测 16.000 s |
 | 4 | 夹取白色见证样片 + 翻面 | 🟢 通过 | 🟢 悬停已过 (19/19) | `opened_sample_cycle_04` (19/19, 0.104 mm)；`candidate_02` 翻面悬停 (19/19, 0.435 mm) |
-| 5–6 | 携样放置到双玻片 + 工具暂存 | 🟢 放置诊断通过 (`b4156e7d`) | 🟡 待合入主链 + `park_tool` | `placement_live_test_13` 60.50s 全过（`0.415 mm`, `80.6 nm`, 2/2 RGB-D）；待补恒定 `12.5 µs` 重放与空镊暂放 |
+| 5–6 | 携样放置到双玻片 + 工具暂存 | 🟢 恒定 `12.5 µs` 独立重放 **11/11 通过** (`2b9b2054`) | 🟡 放置已锁，正在推进 `park_tool` | `placement_02` 60.00s / 4,800,001 步严格 `0.0` 误差复现（`0.409 mm`, `80.65 nm`, 2/2 RGB-D）；正在接入 `park_tool`（空镊暂存 `materials_glass_slide`） |
 | 7 | 开盖、取保护盖、装金参考件 | 🟢 局部通过 | 🔴 待接公开定位 | `cover_reference_replay_01` (18/18), `reference_close_replay_01` (22/22) |
 | 8 | 关盖并按 `BACKGROUND / ENTER` | 🟢 通过 | 🔴 待接 Stage 7 | `measurement_ftir_background_enter_sequence_01` **16/16 通过**（57.15s） |
 | 9 | 开盖换下金参考、装白样片 | 🟡 子技能齐备 | 🔴 待串入编排器 | 复用 Stage 4/6/7 + `ReferenceRetrievalController` |
@@ -49,11 +54,11 @@
 
 ---
 
-## 4. 待决策事项（需用户拍板）
+## 4. 待用户确认 / 处理事项
 
-1. **GitHub 远端分支与 36 GB `.git` 瘦身策略**：`dev/g1-dex3-ftir-clean-20261202` 已有 3 个干净提交（`7e66dedd` → `6186cc3f` → `b4156e7d`），但父提交 `wip/cooling-contact-runtime` 历史里含多 GB `trace.npz.partNNN` 分片。建议选择：(A) 直接推送当前分支或新建从 `main` 切出的无大文件干净分支 `feat/g1-dex3-ftir`；(B) 清理远端废弃分支（如 `wip/runtime-evidence-upload-b95b175a`）。
-2. **是否立即把 `F:\ScienceGym_hub\paper\` (v0.3) 推送同步到 Overleaf**，还是等恒定 `12.5 µs` 放置重放 / Stage 7–12 串通后再一起推送。
-3. **下一步 4090 执行优先级**：(A) 跑一次恒定 `dt = 12.5 µs` 放置独立重放包以锁定 M1 正式验收；(B) 直接推进 M2（`park_tool` + Stage 7–8 `CoverOpening` + `Reference` + `BACKGROUND/ENTER` 无重置串联）。
+1. **Overleaf 推送授权刷新**：v0.3 稿件已在 4090 `/home/amax/data/media/xyl_ps/scigym/sciencegym-overleaf` 编译零警告通过并提交（`d613173`），但 Overleaf Git Token 缓存已过期。请在 4090 执行 `git push origin main` 输入 Overleaf Git Token，或直接将 `F:\ScienceGym_hub\paper\` 中更新的 7 个 `.tex` 文件上传到 Overleaf 网页端。
+2. **GitHub 历史 Draft PR 与遗留大分支处理**：`feat/g1-dex3-ftir` 已作为干净替代分支推送上线，确认是否关闭 Draft PR #3（`pilot/manipulation-refinement`）与 Draft PR #4（旧 36 GB `wip/cooling-contact-runtime`）并删除这两条远端旧分支。
+3. **当前正在推进 M2**：M1 恒定 `12.5 µs` 放置与独立零误差重放已 11/11 锁定，下一步直接推进 **M2**（空镊暂存至已腾空的 `materials_glass_slide` + Stage 7–8 `CoverOpening` / `Reference` / `BACKGROUND-ENTER` 公开定位无重置串联）。
 
 ---
 
