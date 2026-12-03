@@ -1,0 +1,51 @@
+{
+  "schema_version": "sciencegym.compartment_access.v1",
+  "paper_doi": "10.1038/s41467-018-07293-9",
+  "status": "defined_pending_complete_current_scene_execution",
+  "scope": "External robot manipulation of the Nicolet sample compartment for the PIKE substitution measurement",
+  "selected_access": "Open the hinged main cover for reference and sample placement; keep its separate sliding window closed",
+  "evidence": [
+    {
+      "source": "Thermo Electron Nicolet FT-IR User's Guide",
+      "url": "https://knowledge1.thermofisher.com/@api/deki/files/4426/269-155800_-_Nicolet_FT-IR_User_Guide.pdf?revision=1",
+      "sha256": "0bd488af3213c5d68261feee2b48cc00bff740f42890a919b45450740af17e57",
+      "printed_pages": [33, 34, 51, 91, 92],
+      "supports": "The sliding door and hinged main cover are distinct access mechanisms. The inside-compartment illustration shows the main cover raised."
+    },
+    {
+      "source": "Paper-to-robot reconstruction",
+      "classification": "inferred_operating_detail",
+      "supports": "Using the larger hinged opening for this robot's PIKE reference and specimen placement is an authored access choice, not a reported paper action or a manufacturer requirement to operate both openings."
+    }
+  ],
+  "normal_sequence": [
+    "Confirm the initial main cover and sliding window are closed",
+    "Open the hinged cover by native hand contact",
+    "Place or remove the reference or specimen through that opening",
+    "Withdraw the hand and close the hinged cover",
+    "Require both the main cover and sliding window to be closed before departing for the keys or qualifying acquisition"
+  ],
+  "native_state_requirements": {
+    "main_cover_joint": "nicolet_cover_hinge",
+    "maximum_closed_cover_angle_rad": 0.01,
+    "sliding_window_joint": "nicolet_door_slide",
+    "maximum_closed_window_travel_m": 0.001,
+    "state_source": "Independent native plant audit; not an invented sensor supplied to the robot"
+  },
+  "if_window_opens": {
+    "action": "Stop progression to acquisition; replan and physically close the window or validate a corrected passive operating model in a fresh run",
+    "window_closing_controller_implemented": false,
+    "physical_state_assignment_allowed": false,
+    "old_success_transferred": false
+  },
+  "model_assumptions": {
+    "slider_friction_bound_n": 0.8,
+    "manufacturer_calibrated": false,
+    "retention_response_candidate": "simulation/g1_cooling_demo/analysis/measurement_slider_stiction_02/review.json",
+    "retention_candidate_selected_for_complete_demo": false,
+    "full_room_execution_pending": "simulation/g1_cooling_demo/analysis/measurement_reference_background_sequence_05"
+  },
+  "evidence_of_previous_gap": "simulation/g1_cooling_demo/analysis/measurement_slider_state_audit_01/review.json",
+  "robot_sliding_operation_credited": false,
+  "qualified_complete_experiment": false
+}

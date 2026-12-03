@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScienceGym · 工位布置候选</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111b20;color:#e5efed;font:16px/1.65 system-ui}main{max-width:1160px;margin:auto;padding:28px 22px}h1{font-size:30px}h2{font-size:23px;margin-top:34px}p,figcaption{color:#b8cbd0}a{color:#b1e4d7}nav,.links{display:flex;gap:18px;flex-wrap:wrap}figure{margin:20px 0}img{width:100%;display:block;border-radius:9px;background:#243038}figcaption{padding:10px 0}.badge{display:inline-block;border:1px solid #85764d;border-radius:6px;padding:5px 12px;color:#e5d19d}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #3c5b65}.scroll{overflow-x:auto}.note{border-left:3px solid #85764d;padding-left:16px}@media(max-width:650px){main{padding:18px 14px}h1{font-size:25px}th,td{padding:8px}}</style>
+</head><body><main>
+<nav><a href="index.html">返回实验室与操作录像</a><a href="../../docs/pilots/DIRECTIONAL_COOLING_DEMO_REBUILD.md">任务与验收记录</a></nav>
+<h1>材料与卸样工位布置</h1><span class="badge">候选 08 · 支撑与静态取用检查</span>
+<p>在既有实验室中补入一支真空吸笔、一个自制停放座和四片普通玻片，为铜片翻面、工具交接和卸样提供暂存位置。原始白色铜片仍以涂层朝上的姿态放在原玻片上；机器人、原仪器和原物件的位置与物理参数均保留。</p>
+<p class="note">新增六件物品的支撑检查通过。吸笔改为在空闲台面竖直停放，G1 已从笔旁预置姿态完成 10 秒夹持、抬起、放回和松手，21 项独立检查通过。自主走近和跨工位换工具仍未完成；该候选尚未替换正式场景或获得用户验收。</p>
+<h2>实际器材取放录像</h2>
+<video controls playsinline preload="metadata" style="width:100%;border-radius:9px" poster="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_pickup_video_02/overview_0000.png" src="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_pickup_video_02/overview.mp4"></video>
+<p>同一次原生物理运行：三指夹持 → 抬升约 52.76 毫米 → 悬空保持 → 放回实体停放座 → 松手。候选 08 所有非机器人初始物件状态保留，停放座没有固定约束，吸力始终关闭。机器人初始已在笔旁，使用自身根部真值辅助平衡；此段不计自主走近、样片运输或完整实验。</p>
+<div class="links"><a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_pickup_video_02/contact.mp4">接触近景</a><a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_pickup_replay_02/review.json">21 项独立重放检查</a><a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_pickup_delivery_02/pipeline.json">录像与证据绑定</a></div>
+<h2>材料台</h2>
+<figure><a href="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/materials.png"><img src="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/materials.png" alt="材料台：前沿原始铜片与暂存玻片，空闲台面上的竖直吸笔与自制停放座"></a><figcaption>原铜片仍在前沿原玻片上。两片暂存玻片的位置保留；吸笔与停放座位于空闲台面，避开仪器前沿的狭窄区域。新增布置为操作推断，论文未指定。</figcaption></figure>
+<h2>吸笔外形与可操作部位</h2>
+<p><a href="https://www.ideal-tek.com/public/upload/PDS/UVO0000000.00.pdf" target="_blank" rel="noopener">厂家产品资料：实物照片、附件和外包尺寸</a>。可与下方模型直接对照。</p>
+<details><summary>展开厂家原始资料</summary><object data="https://www.ideal-tek.com/public/upload/PDS/UVO0000000.00.pdf" type="application/pdf" style="width:100%;height:680px;margin-top:16px"><a href="https://www.ideal-tek.com/public/upload/PDS/UVO0000000.00.pdf">在新页面查看厂家 PDF</a></object></details>
+<figure><img src="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/pen.png" alt="Ideal-tek UVO 吸笔候选：笔身、侧按钮、针管和吸口"><figcaption>依据公开产品资料重构笔身、侧按钮、针管与吸口。外包尺寸有产品资料依据，细节位置、质量分配和按钮行程仍有推断；并非厂家 CAD。</figcaption></figure>
+<h2>机器人取用空间</h2>
+<figure><img src="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_access_images_03/overview.png" alt="G1 在材料台的静态取笔设计姿态"><figcaption>135 个姿态中有 50 个通过静态无碰撞取用检查。其中 18 个姿态的笔身中心也位于声明的头部相机视锥内。图中为这样的一个设计姿态，不是执行录像；相机实际可见性、连续路径、动态夹持和身体平衡尚未验证。</figcaption></figure>
+<p>原候选 05 将吸笔横放在仪器前沿，135 个姿态全部存在碰撞，已保留失败记录。新的停放座是明确设计的实验室自制零件：外径 50 mm、高 39.99 mm、孔径 12 mm，按钢材密度估计质量约 0.566 kg；吸笔与停放座均通过重力和接触受支撑，没有焊接、吸附或固定约束。它不是厂家附件，材料参数和加工方案仍需审查。</p>
+<h2>FTIR 卸样台</h2>
+<figure><a href="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/unload.png"><img loading="lazy" src="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/unload.png" alt="原 FTIR 工位上的两片新增卸样支撑玻片"></a><figcaption>两片普通玻片为取出铜片后的暂存提供支撑；尚未完成连续卸样验证。</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>物件</th><th>已知依据</th><th>仍需检查</th></tr></thead><tbody>
+<tr><td>Fisherbrand 12-550-A3 玻片 × 4</td><td>75 × 25 × 1 mm 规格，按尺寸重构</td><td>真实玻璃外观、清洁要求、机器人可操作空间</td></tr>
+<tr><td>Ideal-tek UVO 吸笔 × 1</td><td>公开产品照片、外包尺寸与吸口资料；预置近姿态取放已独立重放</td><td>推断细节、视觉接近、换手及连续样片操作</td></tr>
+<tr><td>自制吸笔停放座 × 1</td><td>公开记录的几何设计与质量估计；自由受力动态取放已独立重放</td><td>加工与清洁细节、连续工具交接、FTIR 端停放方案</td></tr>
+<tr><td>原样片、机器人和仪器</td><td>原始位置、几何和动力学参数逐项一致</td><td>带新增物件的完整运行及工作空间</td></tr>
+</tbody></table></div>
+<h2>检查与来源</h2>
+<h3>薄样片夹取：独立平头镊子候选</h3>
+<p>尖头镊子在实际取镊后的姿态下仍会夹片滑脱。新候选依据 <a href="https://www.ideal-tek.com/public/upload/PDS/2A.SA.0.IT.pdf">Ideal-tek 2A.SA.0 厂家资料</a>重构：长 120 mm、尖端宽 1.90 mm、厚 0.11 mm，厂家用途包括平薄元件。内部截面、初始开口和材料参数有明确推断记录，并非厂家 CAD。</p>
+<figure><img loading="lazy" src="../../simulation/g1_cooling_demo/analysis/measurement_flat_tool_images_02/tool.png" alt="原实验室托盘中的 2A 平头镊子候选，旁边为 G1 与 Dex3"><figcaption>原实验室中的新工具初态静图。16 项静置支撑检查、6 个静态握持候选及单帧 RGB-D 识别通过；动态抓取、开合和归还试验的实际状态见主页记录。此候选未继承旧镊子的成功记录，未替换正式场景。</figcaption></figure>
+<div class="links"><a href="../../assets/idealtek_2a_sa_0_v1/sources.json">厂家尺寸与推断</a><a href="../../assets/idealtek_2a_sa_0_v1/tray_support_01/review.json">静置支撑检查</a><a href="../../simulation/g1_cooling_demo/analysis/measurement_flat_tool_images_02/render_receipt.json">静图与场景绑定</a><a href="index.html#live-pipelines">实际操作运行记录</a></div>
+<p>配套操作候选分为 16 个阶段、44 个动作：镊子取片与翻面 → 吸笔从铜背取片并跨工位搬运 → 暂存、金参考背景与换样 → 样品采集与卸载 → 吸笔归位、取回镊子、样片翻回涂层朝上并收尾。动作定义逐项记录持物、支撑、工位和设备状态；已检查手中物件冲突及场景名称绑定，尚未完成连续执行。</p>
+<p>独立检查 13 项通过；新增物件在仅受重力和接触力的试验中稳定受支撑，最大接触穿透约 10.29 微米。此结果只覆盖新增物件的静置支撑。</p>
+<p>针对候选 08，三段既有动作重新检查了 12,003 个采样姿态，新增吸笔与停放座、四片玻片均未与机器人、原镊子或原样片产生接触候选。此结果不覆盖采样点之间的扫掠路径，也不代表动态取放成功。</p>
+<div class="links">
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_access_images_03/render_receipt.json">静态姿态图片来源</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_view_screen_01/review.json">相机视锥检查范围</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_access_02/review.json">135 个静态取用姿态检查</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_access_02/candidate08_binding.json">取用检查与候选 08 的一致性</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_08/pen_rest_source.json">自制停放座尺寸与推断</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_pen_access_01/review.json">原横放方案的失败记录</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_motion_screen_02/review.json">新增物件与已有动作的几何检查</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_contract_03/measurement_contract.json">44 个动作与状态定义</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_apparatus_contract_03/review.json">任务定义一致性检查</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_replay_08/review.json">独立支撑检查</a>
+<a href="../../simulation/g1_cooling_demo/analysis/measurement_manipulation_apparatus_images_08/render_receipt.json">图片对应场景记录</a>
+<a href="../../assets/idealtek_uvo_draft_v1/source.json">吸笔来源与推断</a>
+<a href="../../assets/fisherbrand_12550a3_v1/source.json">玻片来源与推断</a>
+</div>
+</main></body></html>

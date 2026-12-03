@@ -1,0 +1,2117 @@
+{
+  "schema_version": "sciencegym.first_measurement.v1",
+  "visibility": "author_and_evaluator_only",
+  "paper_doi": "10.1038/s41467-018-07293-9",
+  "robot": "Unitree G1 29DoF rev1.0 + official Dex3",
+  "scope": "One white-witness FTIR substitution measurement with transport and cleanup",
+  "sources": {
+    "MAIN_PDF": {
+      "url": "https://www.nature.com/articles/s41467-018-07293-9.pdf",
+      "sha256": "8fb6012487230f3417e2d88b80bb057a0d2c4573481f04cf431e94db5e47c0a2",
+      "retrieved_file_name": "cooling-main.pdf",
+      "redistributed": false,
+      "locator": "Methods: Optical property measurement; Figure 2c (E_OPT)"
+    },
+    "SI": {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-018-07293-9/MediaObjects/41467_2018_7293_MOESM1_ESM.pdf",
+      "sha256": "61f8587c1b34a45072fac9b25591b89f1a1b00b212b61e9c29c41e2e73a340b3",
+      "retrieved_file_name": "cooling-si.pdf",
+      "redistributed": false,
+      "locator": "Note 2, PDF p13 (emitter material and coatings; witness size remains inferred)"
+    },
+    "FTIR_MANUAL": {
+      "url": "https://knowledge1.thermofisher.com/@api/deki/files/4426/269-155800_-_Nicolet_FT-IR_User_Guide.pdf?revision=1",
+      "sha256": "0bd488af3213c5d68261feee2b48cc00bff740f42890a919b45450740af17e57",
+      "retrieved_file_name": "nicolet6700-user.pdf",
+      "redistributed": false,
+      "locator": "Printed pp52\u201353: SAMPLE, BACKGROUND, OK/ENTER; OMNIC readiness"
+    },
+    "PIKE_DTGS_MANUAL": {
+      "url": "https://www.piketech.com/files/user-manuals/MidIntegratIRwDTGSManual.pdf",
+      "sha256": null,
+      "retrieved_file_name": null,
+      "redistributed": false,
+      "locator": "Printed pp4\u20135: gold reference, substitution, sample placement, protective cap"
+    }
+  },
+  "source_inventory_sha256": "1ace1f99d0d2928607c631f0fe3a211050069a3879d26b07404b20614cc3555a",
+  "provenance_sha256": "16a0dcf0797fd0bda222940a73b4e67c6dd1734a150ca68b035e9287187ab7fa",
+  "objects": {
+    "tweezer": {
+      "runtime_name": "tweezer",
+      "kind": "ordinary_tool",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "optical_witness_white": {
+      "runtime_name": "optical_witness_white",
+      "kind": "coated_copper_sample",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "pike_reference": {
+      "runtime_name": "pike_reference",
+      "kind": "gold_reference",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "pike_reference_cap": {
+      "runtime_name": "pike_reference_cap",
+      "kind": "protective_cap",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "nicolet_cover": {
+      "runtime_name": "nicolet_cover",
+      "kind": "hinged_access",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "nicolet": {
+      "runtime_name": "lab_nicolet",
+      "kind": "instrument",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "robot": {
+      "runtime_name": "pelvis",
+      "kind": "G1_Dex3",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "background_key": {
+      "runtime_name": "nicolet_key_1",
+      "kind": "push_button",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "sample_key": {
+      "runtime_name": "nicolet_key_0",
+      "kind": "push_button",
+      "binding_status": "requires_selected_full_episode_model_check"
+    },
+    "enter_key": {
+      "runtime_name": "nicolet_key_2",
+      "kind": "push_button",
+      "binding_status": "requires_selected_full_episode_model_check"
+    }
+  },
+  "supports": {
+    "tool_tray": {
+      "runtime_name": "carrier_tray",
+      "kind": "existing_tool_support",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    },
+    "materials_support": {
+      "runtime_name": "materials_glass_slide",
+      "kind": "ordinary_sourced_glass_slide",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    },
+    "ftir_support": {
+      "runtime_name": "ftir_glass_slide",
+      "kind": "ordinary_sourced_glass_slide",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    },
+    "reference_storage": {
+      "runtime_name": "pike_reference_cap",
+      "kind": "protective_cap_nonoptical_seat",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    },
+    "cap_storage": {
+      "runtime_name": "lab_part_1514",
+      "binding_type": "geom",
+      "kind": "declared_region_on_existing_ftir_worktop",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    },
+    "measurement_port": {
+      "runtime_name": "installed_pike_panel_source_frame",
+      "kind": "accessory_sample_port",
+      "binding_status": "pending_continuous_episode_initial_inspection"
+    }
+  },
+  "expected_initial_states": {
+    "tweezer": {
+      "holder": null,
+      "support": "tool_tray",
+      "station": "ftir"
+    },
+    "optical_witness_white": {
+      "holder": null,
+      "support": "materials_support",
+      "station": "materials",
+      "mounted": false,
+      "face": "up"
+    },
+    "pike_reference": {
+      "holder": null,
+      "support": "reference_storage",
+      "station": "ftir",
+      "mounted": false,
+      "protected_by": "pike_reference_cap"
+    },
+    "pike_reference_cap": {
+      "holder": null,
+      "support": "cap_storage",
+      "station": "ftir",
+      "protecting": "pike_reference"
+    },
+    "nicolet_cover": {
+      "closed": true
+    },
+    "nicolet": {
+      "ready": false,
+      "phase": "idle",
+      "background_available": false,
+      "sample_completed": false
+    },
+    "robot": {
+      "station": "tool_approach",
+      "right_hand": null,
+      "clear_of_instrument": false
+    }
+  },
+  "expected_final_states": {
+    "tweezer": {
+      "holder": null,
+      "support": "tool_tray",
+      "station": "ftir"
+    },
+    "optical_witness_white": {
+      "holder": null,
+      "support": "ftir_support",
+      "station": "ftir",
+      "mounted": false,
+      "face": "up"
+    },
+    "pike_reference": {
+      "holder": null,
+      "support": "reference_storage",
+      "station": "ftir",
+      "mounted": false,
+      "protected_by": "pike_reference_cap"
+    },
+    "pike_reference_cap": {
+      "holder": null,
+      "support": "cap_storage",
+      "station": "ftir",
+      "protecting": "pike_reference"
+    },
+    "nicolet_cover": {
+      "closed": true
+    },
+    "nicolet": {
+      "ready": true,
+      "phase": "complete",
+      "background_available": true,
+      "sample_completed": true
+    },
+    "robot": {
+      "station": "exit",
+      "right_hand": null,
+      "clear_of_instrument": true
+    }
+  },
+  "object_state_fields": [
+    "id",
+    "holder",
+    "support",
+    "station",
+    "mounted",
+    "protected_by",
+    "orientation_valid",
+    "last_observed_at_s"
+  ],
+  "object_invariants": [
+    "Every transfer has a measured source and destination; identities never change",
+    "Holder and support transitions are observed, never applied to plant poses",
+    "No sample or tool attachment equality; support/grasps require contact evidence",
+    "Measurement receipts bind specimen and configuration; background changes invalidate dependent requests"
+  ],
+  "initial_conditions": [
+    {
+      "condition": "Witness is already fabricated and coated; this demonstration starts from characterized material identities, not fabrication.",
+      "status": "pending_runtime_inspection"
+    },
+    {
+      "condition": "Spectrometer and accessory are installed, aligned and connected; controller software is configured before the demonstration.",
+      "status": "pending_runtime_inspection"
+    },
+    {
+      "condition": "Gold reference starts protected in its cap; the white witness starts at its existing Cary-side bench support.",
+      "status": "pending_runtime_inspection"
+    },
+    {
+      "condition": "Controller-PC representation and detector/purge connections must be checked against the complete scene before claiming readiness.",
+      "status": "pending_runtime_inspection"
+    }
+  ],
+  "stages": [
+    {
+      "id": "preflight",
+      "actions": [
+        {
+          "id": "inspect_initial_conditions",
+          "objects": [],
+          "requires_previous": null,
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "All declared preparation conditions inspected",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": false,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "tool_approach",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": false,
+          "expected_observed_effects": {
+            "nicolet": {
+              "ready": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect_tool",
+      "actions": [
+        {
+          "id": "approach_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "inspect_initial_conditions",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Observed reachable tool approach",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "tool_approach",
+              "right_hand": null,
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray",
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "robot": {
+              "station": "ftir"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "grasp_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "approach_tool",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool held by actual hand contact",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray",
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null
+            },
+            "robot": {
+              "right_hand": "tweezer"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_materials",
+      "actions": [
+        {
+          "id": "walk_to_materials",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "grasp_tool",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Arrived at material station while retaining tool",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "robot": {
+              "station": "materials"
+            },
+            "tweezer": {
+              "station": "materials"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collect_specimen",
+      "actions": [
+        {
+          "id": "observe_specimen",
+          "objects": [
+            "optical_witness_white"
+          ],
+          "requires_previous": "walk_to_materials",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Unique sample identity and accessible uncoated rim",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "optical_witness_white": {
+              "holder": null,
+              "support": "materials_support",
+              "station": "materials",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "materials",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {},
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "pick_specimen",
+          "objects": [
+            "tweezer",
+            "optical_witness_white"
+          ],
+          "requires_previous": "observe_specimen",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Sample lifted by tip contact without touching its coated face",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "optical_witness_white": {
+              "holder": null,
+              "support": "materials_support",
+              "station": "materials",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "materials",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "materials"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to_ftir",
+      "actions": [
+        {
+          "id": "carry_specimen_to_ftir",
+          "objects": [
+            "tweezer",
+            "optical_witness_white"
+          ],
+          "requires_previous": "pick_specimen",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Loaded interstation transfer completed",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null,
+              "station": "materials",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "materials",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "materials"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "robot": {
+              "station": "ftir"
+            },
+            "tweezer": {
+              "station": "ftir"
+            },
+            "optical_witness_white": {
+              "station": "ftir"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage_objects",
+      "actions": [
+        {
+          "id": "stage_specimen",
+          "objects": [
+            "optical_witness_white"
+          ],
+          "requires_previous": "carry_specimen_to_ftir",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Sample stably supported in declared clean location",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null,
+              "station": "ftir",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": null,
+              "support": "ftir_support",
+              "face": "up"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "stage_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "stage_specimen",
+          "evidence": [
+            "MAIN_PDF"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool supported and free hand available",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray"
+            },
+            "robot": {
+              "right_hand": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference_setup",
+      "actions": [
+        {
+          "id": "open_cover",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "stage_tool",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Cover stably open and robot clear",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": false
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "uncover_reference",
+          "objects": [
+            "pike_reference",
+            "pike_reference_cap"
+          ],
+          "requires_previous": "open_cover",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Reference lifted out of its supported protective cap by a non-optical grasp",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "pike_reference": {
+              "holder": null,
+              "support": "reference_storage",
+              "station": "ftir",
+              "mounted": false,
+              "protected_by": "pike_reference_cap"
+            },
+            "pike_reference_cap": {
+              "holder": null,
+              "support": "cap_storage",
+              "station": "ftir",
+              "protecting": "pike_reference"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "pike_reference": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "protected_by": null
+            },
+            "pike_reference_cap": {
+              "protecting": null
+            },
+            "robot": {
+              "right_hand": "pike_reference"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "install_reference",
+          "objects": [
+            "pike_reference"
+          ],
+          "requires_previous": "uncover_reference",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Reference supported in its proper measurement position",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "pike_reference": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir",
+              "mounted": false,
+              "protected_by": null
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "pike_reference",
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "pike_reference": {
+              "holder": null,
+              "support": "measurement_port",
+              "mounted": true
+            },
+            "robot": {
+              "right_hand": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "close_reference_cover",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "install_reference",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Cover closed without obstruction",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "actions": [
+        {
+          "id": "press_background",
+          "objects": [
+            "background_key"
+          ],
+          "requires_previous": "close_reference_cover",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Physical BACKGROUND activation",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "idle",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "armed_background"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "confirm_background",
+          "objects": [
+            "enter_key"
+          ],
+          "requires_previous": "press_background",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Physical ENTER activates a valid background request",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "armed_background",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "acquiring_background"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "wait_background",
+          "objects": [
+            "nicolet"
+          ],
+          "requires_previous": "confirm_background",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Background process completes with configuration-bound receipt",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "acquiring_background",
+              "background_available": false,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "background_ready",
+              "background_available": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "actions": [
+        {
+          "id": "open_for_exchange",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "wait_background",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Cover stably open",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": false
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "remove_reference",
+          "objects": [
+            "pike_reference"
+          ],
+          "requires_previous": "open_for_exchange",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Reference lifted from port with a non-optical grasp",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "pike_reference": {
+              "holder": null,
+              "support": "measurement_port",
+              "station": "ftir",
+              "mounted": true,
+              "protected_by": null
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "pike_reference": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "mounted": false
+            },
+            "robot": {
+              "right_hand": "pike_reference"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "protect_reference",
+          "objects": [
+            "pike_reference",
+            "pike_reference_cap"
+          ],
+          "requires_previous": "remove_reference",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Reference placed back into its supported protective cap and released",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "pike_reference": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir",
+              "mounted": false,
+              "protected_by": null
+            },
+            "pike_reference_cap": {
+              "holder": null,
+              "support": "cap_storage",
+              "station": "ftir",
+              "protecting": null
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "pike_reference",
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "pike_reference": {
+              "holder": null,
+              "support": "reference_storage",
+              "protected_by": "pike_reference_cap"
+            },
+            "pike_reference_cap": {
+              "protecting": "pike_reference"
+            },
+            "robot": {
+              "right_hand": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "retrieve_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "protect_reference",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool reacquired",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray",
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null
+            },
+            "robot": {
+              "right_hand": "tweezer"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "retrieve_specimen",
+          "objects": [
+            "optical_witness_white",
+            "tweezer"
+          ],
+          "requires_previous": "retrieve_tool",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Staged sample reacquired",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "optical_witness_white": {
+              "holder": null,
+              "support": "ftir_support",
+              "station": "ftir",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "mount_specimen",
+          "objects": [
+            "optical_witness_white",
+            "tweezer"
+          ],
+          "requires_previous": "retrieve_specimen",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Correct sample supported and oriented at port",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null,
+              "station": "ftir",
+              "mounted": false,
+              "face": "up"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": null,
+              "support": "measurement_port",
+              "mounted": true,
+              "face": "down"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "park_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "mount_specimen",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool released to stable staging support",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray"
+            },
+            "robot": {
+              "right_hand": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "close_sample_cover",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "park_tool",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Cover closed without obstruction",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "actions": [
+        {
+          "id": "press_sample",
+          "objects": [
+            "sample_key"
+          ],
+          "requires_previous": "close_sample_cover",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Physical SAMPLE activation with valid background",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "background_ready",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "armed_sample"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "confirm_sample",
+          "objects": [
+            "enter_key"
+          ],
+          "requires_previous": "press_sample",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Physical ENTER starts valid sample acquisition",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "armed_sample",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "acquiring_sample"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "wait_sample",
+          "objects": [
+            "nicolet"
+          ],
+          "requires_previous": "confirm_sample",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Sample process completes and links original background receipt",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "acquiring_sample",
+              "background_available": true,
+              "sample_completed": false
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet": {
+              "phase": "complete",
+              "sample_completed": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unload",
+      "actions": [
+        {
+          "id": "open_for_unload",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "wait_sample",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Cover open",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": false
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "collect_tool_for_unload",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "open_for_unload",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool reacquired",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray",
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null
+            },
+            "robot": {
+              "right_hand": "tweezer"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "unload_specimen",
+          "objects": [
+            "optical_witness_white",
+            "tweezer"
+          ],
+          "requires_previous": "collect_tool_for_unload",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Measured specimen removed without identity reset",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "optical_witness_white": {
+              "holder": null,
+              "support": "measurement_port",
+              "station": "ftir",
+              "mounted": true,
+              "face": "down"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null,
+              "mounted": false
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ],
+          "required_manipulation_substeps": [
+            "observe_and_identify",
+            "approach",
+            "establish_contact",
+            "lift_or_release_from_source",
+            "transfer_or_reorient",
+            "establish_destination_hold_or_support",
+            "release_and_withdraw",
+            "verify_identity_support_and_surface_clearance"
+          ]
+        },
+        {
+          "id": "store_specimen",
+          "objects": [
+            "optical_witness_white"
+          ],
+          "requires_previous": "unload_specimen",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Specimen rests on assigned clean support",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "optical_witness_white": {
+              "holder": "tweezer",
+              "support": null,
+              "station": "ftir",
+              "mounted": false,
+              "face": "down"
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "optical_witness_white": {
+              "holder": null,
+              "support": "ftir_support",
+              "face": "up"
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cleanup",
+      "actions": [
+        {
+          "id": "return_tool",
+          "objects": [
+            "tweezer"
+          ],
+          "requires_previous": "store_specimen",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Tool released in its assigned return region",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": "tweezer",
+              "clear_of_instrument": false
+            },
+            "tweezer": {
+              "holder": "robot.right_hand",
+              "support": null,
+              "station": "ftir"
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "tweezer": {
+              "holder": null,
+              "support": "tool_tray"
+            },
+            "robot": {
+              "right_hand": null
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "close_final_cover",
+          "objects": [
+            "nicolet_cover"
+          ],
+          "requires_previous": "return_tool",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Sample compartment closed",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": false
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "nicolet_cover": {
+              "closed": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        },
+        {
+          "id": "exit_and_check",
+          "objects": [
+            "robot"
+          ],
+          "requires_previous": "close_final_cover",
+          "evidence": [
+            "MAIN_PDF",
+            "FTIR_MANUAL",
+            "PIKE_DTGS_MANUAL"
+          ],
+          "reconstruction": "Robot motion, grasp, station route and support choices are inferred; source documents establish measurement and instrument-use requirements.",
+          "outcome": "Robot clear; final object and device state checks pass",
+          "success_requires": "Observed completion plus independent physical/object-state check",
+          "failure_policy": "Reobserve and replan only while objects remain supported and identifiable; otherwise stop and retain failure",
+          "execution_status": "not_executed_as_continuous_episode",
+          "required_object_states": {
+            "nicolet": {
+              "ready": true,
+              "phase": "complete",
+              "background_available": true,
+              "sample_completed": true
+            },
+            "nicolet_cover": {
+              "closed": true
+            },
+            "robot": {
+              "station": "ftir",
+              "right_hand": null,
+              "clear_of_instrument": false
+            }
+          },
+          "required_initial_inspection": true,
+          "expected_observed_effects": {
+            "robot": {
+              "station": "exit",
+              "clear_of_instrument": true
+            }
+          },
+          "effects_write_plant_state": false,
+          "required_evidence_types": [
+            "continuous_sensor_trace",
+            "independent_contact_and_identity_check"
+          ]
+        }
+      ]
+    }
+  ],
+  "final_conditions": [
+    "White witness rests on its assigned FTIR support.",
+    "Gold reference is protected in its cap.",
+    "Tweezers are returned to their supported staging pose.",
+    "Sample compartment is closed; both acquisition actions precede their corresponding unload.",
+    "Robot safely clear of the instrument"
+  ],
+  "device_process": {
+    "module": "ftir_process.py",
+    "observation_source": "plant_adapter_only",
+    "actor_feedback": "FTIRProcess.operator_status; powered/software/configuration and physical keys only",
+    "private_evaluator": "FTIRProcedureAudit.receipts; never an actor observation",
+    "private_mount_classifier": "ftir_mount_audit.NativeMountAudit; contact support and settling dwell, not instrument feedback",
+    "cover_and_mount_are_task_conditions_not_claimed_instrument_sensors": true,
+    "console_completion_is_task_success": false,
+    "task_success_requires": "Correct reference/sample, mount, cover, selector and configuration throughout acquisition, checked independently",
+    "acquisition_wait_s": 12.0,
+    "wait_basis": "Compressed development interval, not reported instrument performance",
+    "scientific_spectra_generated": false,
+    "manual_actions_hidden": false
+  },
+  "first_demo_acceptance": {
+    "independent_successful_starts_required": 2,
+    "complete_runs_passed": 0,
+    "benchmark_qualification_transferred": false,
+    "full_paper_branches_passed": 0
+  },
+  "geometry_selection": {
+    "specimen": "Bare 25 mm coupon; diameter, masked rim and paint thickness are inferred",
+    "staging": "Sourced ordinary glass supports, with inferred placement; component clearance passed, whole-body execution remains pending",
+    "staging_candidate": "simulation/g1_cooling_demo/analysis/measurement_scene_09/binding.json",
+    "collision_revision": "External native supports; optical recess and aperture retained. Geometry and passive support checks do not qualify manipulation.",
+    "inferred_annular_holder_adopted": false
+  },
+  "surface_contact_policy": {
+    "tool_on_specimen": "Uncoated copper only",
+    "specimen_staging": "Uncoated back supported; painted face points up",
+    "specimen_mounting": "Reconstructed flat-specimen support may contact peripheral paint outside the 18 mm measurement aperture; mounting must be independently validated",
+    "measurement_aperture": "No loaded contact inside the physical aperture; support on its outer rim is allowed",
+    "reference": "No loaded contact on the gold optical face, including collision-envelope contacts inside its footprint"
+  },
+  "continuous_execution_qualified": false
+}
