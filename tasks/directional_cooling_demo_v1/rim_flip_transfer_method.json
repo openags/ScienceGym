@@ -1,0 +1,229 @@
+{
+  "schema_version": "0.2",
+  "scope": "Reconstructed external handling method for the original coated copper specimen; historical components and the currently selected flat-tool execution are explicitly separated",
+  "paper_doi": "10.1038/s41467-018-07293-9",
+  "robot": "Unitree G1 29DoF rev1.0 and official Dex3",
+  "original_specimen_identity": "optical_witness_white",
+  "source_initial_face": "paint_up",
+  "source_initial_support": "materials_glass_slide",
+  "reconstruction": {
+    "paper_reports_this_handling_recipe": false,
+    "basis": "Reconstructed manipulation required to expose the uncoated copper back while keeping the functional coating free of tool and staging-support contact",
+    "ordinary_slides_source": "assets/fisherbrand_12550a3_v1/source.json",
+    "ordinary_slides_source_sha256": "2f85c87e1633182fb55e7af6f81dfef67bdccceee0bee8a1ae3123e438b20db4",
+    "slide_dimensions_m": [
+      0.075,
+      0.025,
+      0.001
+    ],
+    "inferred_support_gap_m": 0.0235,
+    "original_copper_diameter_m": 0.025,
+    "original_paint_diameter_m": 0.0216,
+    "source_geometry_rescaled": false,
+    "robot_specific_fixture_features": false,
+    "support_layout": "Two ordinary slides span the copper outer rim; their free gap clears the coated face",
+    "slide_setup_executed": false,
+    "scene_acceptance": false,
+    "cleanliness_qualified": false
+  },
+  "steps": [
+    {
+      "id": "observe",
+      "action": "Identify original paint-up witness and free copper rim",
+      "historical_component_executed": false,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "controller_inputs": [
+        "Own joint/IMU state",
+        "Registered head RGB-D",
+        "Declared source tool dimensions and static worktop map"
+      ],
+      "preconditions": [
+        "Original specimen remains paint-up on its original glass slide",
+        "The held tweezers are opened and both distal surfaces observed"
+      ],
+      "completion_observations": [
+        "Unique coated-specimen candidate",
+        "Both distal tool surfaces and at least 2 mm opening observed"
+      ]
+    },
+    {
+      "id": "pick",
+      "action": "Lower with the tips outside the specimen perimeter, enter the uncoated copper rim horizontally, close, settle observed hand loads, then lift",
+      "historical_component_executed": true,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "Fresh specimen and open-tip observations",
+        "Retained hand-load observer from preceding tool acquisition"
+      ],
+      "controller_inputs": [
+        "Own proprioception and inherited motor effort",
+        "Observed rim and distal geometry",
+        "Declared grip-load request"
+      ],
+      "completion_observations": [
+        "Fresh RGB-D confirms more than 5 mm lift and less than 10 mm lateral displacement"
+      ],
+      "independent_completion": [
+        "More than 5 mm native lift",
+        "At least 1 s unsupported tool hold",
+        "No coating contact",
+        "Original native contact and motor limits"
+      ],
+      "current_status": "Initialized fine-step cycles lift and hold, but full pickup/return remains unqualified"
+    },
+    {
+      "id": "flip",
+      "action": "Raise the held specimen clear of the worktop, turn toward a -30 degree side view with its coating down, and stop before transfer",
+      "historical_component_executed": true,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "A fresh observed lift is accepted",
+        "The hand observer and motor command are inherited"
+      ],
+      "controller_inputs": [
+        "Public own-robot model and state",
+        "Observed painted-side copper face",
+        "Declared original tool CAD grasp and support recipe"
+      ],
+      "current_status": "Public geometry and static balance passed; loaded execution is running"
+    },
+    {
+      "id": "observe_flipped_back",
+      "action": "Pause at the raised side-facing pose, observe the uncoated copper disk, and confirm agreement before restoring yaw and lowering",
+      "historical_component_executed": false,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "controller_inputs": [
+        "Fresh registered RGB-D",
+        "Own robot camera transforms",
+        "Source copper diameter and thickness",
+        "Declared worktop bounds"
+      ],
+      "completion_observations": [
+        "Unique filled-copper disk with at least 270 degrees observed boundary",
+        "At least 0.5 s stable wrist pose",
+        "Observed back center within 1 mm and normal within 0.03 rad of the public plan"
+      ],
+      "failure_behavior": "Hold with the existing grasp; reject lowering if no accepted fresh observation within 8 s",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "current_status": "Offline camera observation passed; live gated execution pending"
+    },
+    {
+      "id": "stage",
+      "action": "After back observation, restore the viewing yaw during transfer; crouch on the declared fixed-foot path and stop 1 mm above the existing glass supports; then perform a separately verified observed/guarded placement",
+      "historical_component_executed": true,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "Fresh copper-back observation accepted at the raised pose",
+        "Original support geometry and pose prior declared"
+      ],
+      "independent_completion": [
+        "Copper outer rim supported on the original two slides",
+        "Coating remains clear",
+        "No teleportation or object attachment"
+      ],
+      "current_status": "Retained hover executing; final support-contact descent and release remain pending"
+    },
+    {
+      "id": "release",
+      "action": "Continue opening at fixed tool pose until support is established, then withdraw",
+      "historical_component_executed": true,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "A placement plan has established support without coating contact"
+      ],
+      "controller_inputs": [
+        "Own hand-load proxy",
+        "Fresh images where the sample is visible"
+      ],
+      "independent_completion": [
+        "Stable passive support for at least 0.5 s",
+        "No remaining tool/sample contact before withdrawing",
+        "Sample position and face orientation retained after withdrawal"
+      ],
+      "current_status": "Old flat-tool returns dragged the sample during withdrawal; opened-arrival tests remain in progress"
+    },
+    {
+      "id": "reacquire",
+      "action": "Return tweezers and acquire a separate external-contact vacuum pen; approach the exposed copper back",
+      "historical_component_executed": false,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "Sample passively supported with its copper back exposed",
+        "Tweezer parking support and collision-free empty-hand approach qualified"
+      ],
+      "completion_observations": [
+        "Original sample reacquired by vision after withdrawal",
+        "Free vacuum pen and its contact features observed",
+        "Own hand-load evidence of pen retention"
+      ],
+      "current_status": "Selected continuous tool parking, pen acquisition and sample reacquisition remain pending"
+    },
+    {
+      "id": "transfer",
+      "action": "Activate contact-qualified pickup, lift, transport and align at the FTIR port",
+      "historical_component_executed": false,
+      "selected_flat_tool_independently_qualified": false,
+      "operation_provenance": "inferred_robot_handling_method_not_paper_reported",
+      "native_object_state_input_to_controller": false,
+      "physical_state_overwrite_allowed": false,
+      "preconditions": [
+        "Vacuum contact and button action qualified on the original copper back",
+        "Route and port approach screened in the current scene"
+      ],
+      "completion_observations": [
+        "Original sample identity and face orientation persist",
+        "External device state reports an allowed placement/measurement sequence"
+      ],
+      "current_status": "Earlier components do not qualify this selected continuous transfer"
+    }
+  ],
+  "evidence": {
+    "run": "simulation/g1_cooling_demo/analysis/measurement_coupon_flip_g1_04",
+    "independent_review": "simulation/g1_cooling_demo/analysis/measurement_coupon_flip_g1_replay_04/review.json",
+    "independent_review_sha256": "4900cfa2256c4d2f7c5328a5458cb43bf252991c8aa553a54b20b752fe628785",
+    "passed_checks": 21,
+    "native_seconds": 58.00000000136363,
+    "paint_contact": false,
+    "final_position_error_m": 0.00015652407354270034,
+    "final_rotation_error_rad": 0.003443595195851012,
+    "source_initial_tool_already_held": true,
+    "source_balance_uses_root_truth": true,
+    "prepositioned_slides": true
+  },
+  "complete_manipulation_qualified": false,
+  "complete_demo_qualified": false,
+  "historical_evidence_scope": "The existing evidence/step booleans refer only to the recorded earlier initialized component, which started with a held tool and used root truth. They do not qualify the selected flat tool or the current public-sensor controller.",
+  "selected_flat_tool_execution": {
+    "own_state_and_hand_observer_handoff": "simulation/g1_cooling_demo/analysis/measurement_flat_wrench_observed_lift_inputs_10_02/review.json",
+    "public_plan": "simulation/g1_cooling_demo/analysis/measurement_flat_wrench_public_flip_plan_10_10/review.json",
+    "dense_geometry": "simulation/g1_cooling_demo/analysis/measurement_flat_wrench_public_flip_dense_10_10/review.json",
+    "static_balance": "simulation/g1_cooling_demo/analysis/measurement_flat_wrench_public_flip_balance_10_10/review.json",
+    "back_observation": "simulation/g1_cooling_demo/analysis/measurement_flat_flipped_coupon_visibility_10/review.json",
+    "runtime_pipeline": "simulation/g1_cooling_demo/analysis/measurement_flat_observed_loaded_flip_delivery_03/pipeline.json",
+    "initialization_only": true,
+    "loaded_turn_qualified": false,
+    "staging_qualified": false,
+    "release_qualified": false,
+    "continuous_transfer_qualified": false
+  }
+}
