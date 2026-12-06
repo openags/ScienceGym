@@ -27,11 +27,11 @@ from sciencegym.env.oracle_solver import run_oracle
 from sciencegym.protocol.xpolicylab_adapter import BasePolicyAdapter, PolicyClient, PolicyServer
 
 
-def test_all_1000_papers_compile_and_solve() -> None:
-    curated = list_available_papers(tier='curated')
-    assert len(curated) == 45, f'Expected 45 curated papers, got {len(curated)}'
+def test_all_curated_and_flagship_papers() -> None:
+    flagships = list_available_papers(tier='flagship')
+    assert len(flagships) == 3, f'Expected 3 flagship gold papers, got {flagships}'
     papers = list_available_papers()
-    assert len(papers) == 1000, f'Expected 1,000 total papers (45 curated + 955 OA), got {len(papers)}'
+    assert len(papers) == 48, f'Expected 48 curated papers (3 flagship + 45 gold families), got {len(papers)}'
     total_branches = 0
     for pid in papers:
         env = make_env(pid, backend='kinematic', embodiment='wheeled_humanoid', bench_layout='standard')
@@ -40,7 +40,21 @@ def test_all_1000_papers_compile_and_solve() -> None:
         assert res.report['runtime_physics_audit']['passed']
         total_branches += len(env.spec.branches)
         env.close()
-    print(f'[PASS] All {len(papers)}/1000 papers ({total_branches} branches) compiled & solved end-to-end on wheeled_humanoid')
+
+    # Verify wet-lab volumetric composition & cross-contamination guard on Flagship #2!
+    env_bio = make_env('flagship_microplate_ligand_assay', backend='kinematic', embodiment='wheeled_humanoid')
+    res_bio, _ = run_oracle(env_bio)
+    assert res_bio.passed
+    assert env_bio.vessel_liquids['assay_plate_p01'] == {'pbs_buffer': 100.0, 'fluorescent_ligand': 50.0}
+    assert env_bio.vessel_liquids['blank_ctrl_plate'] == {'pbs_buffer': 100.0}
+    # Confirm cross-contamination guard actively blocks dirty-tip aspiration!
+    env_bio.reset()
+    env_bio.step({'skill': 'change_tip', 'args': {'device_id': 'pipetting_deck'}})
+    env_bio.step({'skill': 'aspirate', 'args': {'source_id': 'buffer_vial', 'volume_ul': 50.0, 'reagent': 'pbs_buffer'}})
+    _, _, _, _, bad = env_bio.step({'skill': 'aspirate', 'args': {'source_id': 'ligand_vial', 'volume_ul': 50.0, 'reagent': 'fluorescent_ligand'}})
+    assert not bad['step_result']['ok'] and 'Cross-contamination' in bad['step_result']['error']
+    env_bio.close()
+    print(f'[PASS] All {len(papers)}/48 curated papers (incl. 3 flagship gold + wet-lab contamination guard, {total_branches} branches) passed')
 
 
 def test_unified_asset_library() -> None:
@@ -106,7 +120,8 @@ def test_interruption_recovery_and_dual_backend_exports() -> None:
             assert len(spec.branches) >= 2, f'{pid} should expose authentic multi-branch specs'
             emb = create_embodiment(emb_id)
             mjcf, rmeta = compile_scene_to_mjcf(scene, emb)
-            assert '<mujoco ' in mjcf and '<equality>' in mjcf and 'friction=' in mjcf and 'arm_r_j1_pan' in mjcf
+            first_joint = rmeta['arms']['right']['joints'][0]
+            assert '<mujoco ' in mjcf and '<equality>' in mjcf and 'friction=' in mjcf and first_joint in mjcf
             assert len(rmeta['arms']) == emb.spec.num_arms
             usd_path = Path(tmp) / f'{pid}.usda'
             env_i = make_env(pid, backend='isaacsim', embodiment=emb_id,
@@ -181,7 +196,7 @@ if __name__ == '__main__':
     assert set(list_backends()) == {'isaacsim', 'kinematic', 'mujoco'}
     assert {'fixed_arm', 'mobile_manipulator', 'wheeled_humanoid', 'legged_humanoid'}.issubset(set(list_embodiments()))
     test_unified_asset_library()
-    test_all_1000_papers_compile_and_solve()
+    test_all_curated_and_flagship_papers()
     test_cooling_all_11_branches()
     test_heterogeneous_embodiment_boundaries()
     test_interruption_recovery_and_dual_backend_exports()

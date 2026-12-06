@@ -12,14 +12,31 @@ Phase 1 Upgrade:
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from sciencegym.assets.glb_extractor import find_lab_meshes_root
 from sciencegym.assets.labware_catalog import classify_labware_shape
 from sciencegym.backends.base import RuntimePhysicsAudit, SimBackend
 from sciencegym.embodiments.base import BaseEmbodiment
 from sciencegym.schema.lab_scene import DeviceIR, DynamicObjectIR, LabSceneIR
+
+_LAB_CAD_MANIFEST_CACHE: tuple[Path, dict[str, Any]] | None = None
+
+
+def _get_lab_cad_manifest() -> tuple[Path, dict[str, Any]] | None:
+    global _LAB_CAD_MANIFEST_CACHE
+    if _LAB_CAD_MANIFEST_CACHE is not None:
+        return _LAB_CAD_MANIFEST_CACHE
+    root = find_lab_meshes_root()
+    if root is None:
+        return None
+    import json
+    m = json.loads((root / 'lab_cad_manifest.json').read_text(encoding='utf-8'))
+    _LAB_CAD_MANIFEST_CACHE = (root, m)
+    return _LAB_CAD_MANIFEST_CACHE
 
 
 def _object_visual_parts_xml(obj: DynamicObjectIR) -> list[str]:
@@ -257,25 +274,66 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         f'<mujoco model="{scene_ir.scene_id}_{embodiment.spec.embodiment_id}">',
         '  <compiler angle="radian"/>',
         f'  <option timestep="{dt:.6f}" gravity="0 0 -9.81" integrator="implicitfast"/>',
-        '  <visual><global offwidth="640" offheight="480"/>'
-        '<rgba haze="0.92 0.94 0.97 1"/></visual>',
+        '  <visual>',
+        '    <global offwidth="1280" offheight="960"/>',
+        '    <headlight ambient="0.32 0.34 0.36" diffuse="0.55 0.56 0.58" specular="0.18 0.18 0.20"/>',
+        '    <rgba haze="0.93 0.95 0.97 1"/>',
+        '    <quality shadowsize="4096"/>',
+        '  </visual>',
         '  <asset>',
-        '    <texture name="sky_tex" type="skybox" builtin="gradient" rgb1="0.90 0.93 0.97" rgb2="0.72 0.77 0.84" width="256" height="256"/>',
-        '    <texture name="grid_tex" type="2d" builtin="checker" width="256" height="256" rgb1="0.88 0.90 0.92" rgb2="0.82 0.85 0.88"/>',
-        '    <material name="floor_mat" texture="grid_tex" texrepeat="10 10" reflectance="0.01"/>',
+        '    <texture name="sky_tex" type="skybox" builtin="gradient" rgb1="0.93 0.95 0.97" rgb2="0.80 0.84 0.89" width="256" height="256"/>',
+        '    <texture name="grid_tex" type="2d" builtin="checker" width="512" height="512" rgb1="0.91 0.92 0.94" rgb2="0.86 0.88 0.91"/>',
+        '    <material name="floor_mat" texture="grid_tex" texrepeat="12 12" reflectance="0.02" specular="0.08" shininess="0.15"/>',
+        '    <material name="bench_top_mat" rgba="0.92 0.94 0.95 1" specular="0.30" shininess="0.40"/>',
+        '    <material name="bench_frame_mat" rgba="0.22 0.28 0.33 1" specular="0.45" shininess="0.50"/>',
+        '    <material name="lab_slate_mat" rgba="0.18 0.30 0.36 1" specular="0.35" shininess="0.40"/>',
+    ]
+    lines.extend(robot_meta.get('asset_xml', []))
+
+    # Register real extracted Blender CAD meshes & PBR materials for any devices present in scene
+    lab_cad = _get_lab_cad_manifest()
+    cad_device_entries: dict[str, list[tuple[str, str]]] = {}
+    if lab_cad is not None:
+        cad_root, cad_manifest = lab_cad
+        dev_entries = cad_manifest.get('devices', {})
+        needed_devices = [d for d in scene_ir.devices if d.device_type in dev_entries]
+        from sciencegym.devices.catalog import get_device_spec as _gds
+        for d in needed_devices:
+            ref_sz = _gds(d.device_type).size_m
+            sc = min(
+                d.size_m[0] / max(1e-4, ref_sz[0]),
+                d.size_m[1] / max(1e-4, ref_sz[1]),
+                d.size_m[2] / max(1e-4, ref_sz[2]),
+            )
+            sub_pairs: list[tuple[str, str]] = []
+            for s_idx, sub in enumerate(dev_entries[d.device_type].get('submeshes', [])):
+                mname = f'cad_{d.device_id}_m{s_idx:02d}'
+                matname = f'cadmat_{d.device_id}_m{s_idx:02d}'
+                abs_obj = (cad_root / sub['obj']).resolve().as_posix()
+                rgba = ' '.join(f'{c:.4f}' for c in sub['rgba'])
+                sc_attr = f' scale="{sc:.4f} {sc:.4f} {sc:.4f}"' if abs(sc - 1.0) > 0.02 else ''
+                lines.append(f'    <mesh name="{mname}" file="{abs_obj}" inertia="shell"{sc_attr}/>')
+                lines.append(
+                    f'    <material name="{matname}" rgba="{rgba}" '
+                    f'specular="{sub.get("specular", 0.45):.3f}" shininess="{sub.get("shininess", 0.45):.3f}"/>'
+                )
+                sub_pairs.append((mname, matname))
+            cad_device_entries[d.device_id] = sub_pairs
+
+    lines.extend([
         '  </asset>',
         '  <worldbody>',
-        '    <light pos="0 -2.0 3.4" dir="0 0.35 -1" diffuse="0.88 0.88 0.90" specular="0.22 0.22 0.22"/>',
-        '    <light pos="2.5 0.5 3.0" dir="-0.4 -0.1 -1" diffuse="0.52 0.52 0.55"/>',
-        '    <light pos="-2.5 0.5 3.0" dir="0.4 -0.1 -1" diffuse="0.45 0.45 0.48"/>',
+        '    <light pos="0 -2.4 3.6" dir="0 0.38 -1" diffuse="0.58 0.60 0.62" specular="0.18 0.18 0.20" castshadow="true"/>',
+        '    <light pos="2.8 0.6 3.2" dir="-0.45 -0.10 -1" diffuse="0.42 0.44 0.48" specular="0.15 0.15 0.18" castshadow="false"/>',
+        '    <light pos="-2.8 0.6 3.2" dir="0.45 -0.10 -1" diffuse="0.38 0.40 0.44" specular="0.15 0.15 0.18" castshadow="false"/>',
         f'    <geom name="floor" type="plane" size="{room_x:.2f} {room_y:.2f} 0.1" '
         f'material="floor_mat" friction="{scene_ir.floor_friction:.4f} 0.005 0.0001"/>',
-        # Clean lab back wall for realistic studio contrast
-        f'    <geom name="lab_back_wall" type="box" pos="0 {1.45:.2f} {room_z * 0.5:.2f}" '
-        f'size="{room_x * 0.65:.2f} 0.05 {room_z * 0.5:.2f}" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>',
-        f'    <geom name="lab_trim_stripe" type="box" pos="0 {1.39:.2f} 1.05" '
-        f'size="{room_x * 0.65:.2f} 0.01 0.03" rgba="0.18 0.42 0.66 1" contype="0" conaffinity="0"/>',
-    ]
+        # Clean architectural studio lab wall + recessed slate accent band
+        f'    <geom name="lab_back_wall" type="box" pos="0 {1.50:.2f} {room_z * 0.5:.2f}" '
+        f'size="{room_x * 0.68:.2f} 0.05 {room_z * 0.5:.2f}" rgba="0.94 0.95 0.97 1" contype="0" conaffinity="0"/>',
+        f'    <geom name="lab_trim_stripe" type="box" pos="0 {1.44:.2f} 1.08" '
+        f'size="{room_x * 0.68:.2f} 0.012 0.032" material="lab_slate_mat" contype="0" conaffinity="0"/>',
+    ])
 
     # Cameras
     for cam in scene_ir.cameras:
@@ -326,20 +384,35 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         hx, hy, hz = dev.size_m[0] * 0.5, dev.size_m[1] * 0.5, dev.size_m[2] * 0.5
         rgba = ' '.join(f'{c:.3f}' for c in dev.color_rgba)
         lines.append(f'    <body name="dev_{dev.device_id}" pos="{dx:.4f} {dy:.4f} {dz:.4f}">')
-        lines.append(
-            f'      <geom name="{dev.device_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
-            f'rgba="{rgba}" friction="{dev.friction:.4f} 0.005 0.0001"/>'
-        )
-        lines.extend(_device_visual_parts_xml(dev))
+        if dev.device_id in cad_device_entries:
+            # Invisible exact-friction collision envelope (guarantees 100% physics audit + smooth contact)
+            lines.append(
+                f'      <geom name="{dev.device_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
+                f'rgba="0 0 0 0" friction="{dev.friction:.4f} 0.005 0.0001"/>'
+            )
+            for mname, matname in cad_device_entries[dev.device_id]:
+                lines.append(
+                    f'      <geom type="mesh" mesh="{mname}" material="{matname}" contype="0" conaffinity="0"/>'
+                )
+        else:
+            lines.append(
+                f'      <geom name="{dev.device_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
+                f'rgba="{rgba}" friction="{dev.friction:.4f} 0.005 0.0001"/>'
+            )
+            lines.extend(_device_visual_parts_xml(dev))
         if dev.has_lid:
             jname = f'lid_{dev.device_id}'
-            lines.append(f'      <body name="lid_body_{dev.device_id}" pos="0 {hy:.4f} {hz + 0.008:.4f}">')
+            # Place hinged cover cleanly onto instrument body; for detailed CAD optical benches use sleek compact port cover
+            lid_z = hz + 0.008 if dev.device_id not in cad_device_entries else (hz * 0.45)
+            lid_hx = hx * 0.96 if dev.device_id not in cad_device_entries else (hx * 0.44)
+            lid_hy = hy * 0.96 if dev.device_id not in cad_device_entries else (hy * 0.42)
+            lines.append(f'      <body name="lid_body_{dev.device_id}" pos="0 {lid_hy:.4f} {lid_z:.4f}">')
             lines.append(
                 f'        <joint name="{jname}" type="hinge" axis="-1 0 0" range="0 {dev.lid_open_angle_rad:.3f}" damping="1.5" armature="0.08"/>'
             )
             lines.append(
-                f'        <geom name="lid_geom_{dev.device_id}" type="box" pos="0 {-hy:.4f} 0.006" '
-                f'size="{hx * 0.96:.4f} {hy * 0.96:.4f} 0.008" rgba="0.22 0.30 0.40 0.72" mass="0.15" contype="0" conaffinity="0"/>'
+                f'        <geom name="lid_geom_{dev.device_id}" type="box" pos="0 {-lid_hy:.4f} 0.006" '
+                f'size="{lid_hx:.4f} {lid_hy:.4f} 0.006" rgba="0.18 0.28 0.36 0.65" mass="0.12" contype="0" conaffinity="0"/>'
             )
             lines.append('      </body>')
             actuators.append(f'    <position name="act_{jname}" joint="{jname}" kp="28" kv="4" ctrlrange="0 {dev.lid_open_angle_rad:.3f}"/>')
@@ -366,9 +439,10 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         lines.append('    </body>')
         for aname in arm_names:
             ee_body = robot_meta['arms'][aname]['ee_body']
+            relpose = robot_meta['arms'][aname].get('weld_relpose', '0 0.045 -0.025 1 0 0 0')
             equalities.append(
                 f'    <weld name="grasp_{aname}_{obj.object_id}" body1="{ee_body}" body2="obj_{obj.object_id}" '
-                f'active="false" relpose="0 0.045 -0.025 1 0 0 0" solref="0.04 1" solimp="0.90 0.95 0.002"/>'
+                f'active="false" relpose="{relpose}" solref="0.04 1" solimp="0.90 0.95 0.002"/>'
             )
 
     lines.append('  </worldbody>')
@@ -434,6 +508,9 @@ class MuJoCoBackend(SimBackend):
                 'act_ids': [int(self.m.actuator(f'act_{j}').id) for j in meta['joints']],
                 'grip_act_ids': [int(self.m.actuator(f'act_{g}').id) for g in meta['grip']],
                 'ranges': np.array([self.m.jnt_range[j] for j in jids], dtype=float),
+                'neutral_q': list(meta.get('neutral_q', [0.0, 0.35, -0.75, -0.35, 0.0])),
+                'grip_open': float(meta.get('grip_open', -0.016)),
+                'grip_closed': float(meta.get('grip_closed', 0.012)),
             }
         self._gait_act_ids = [int(self.m.actuator(f'act_{g}').id) for g in self._robot_meta['gait_joints']]
 
@@ -452,15 +529,15 @@ class MuJoCoBackend(SimBackend):
         self.reset()
 
     def _set_arm_neutral_pose(self) -> None:
-        # Neutral laboratory ready posture: elbows gently bent facing bench (+Y)
-        neutral = [0.0, 0.35, -0.75, -0.35, 0.0]
+        # Neutral laboratory ready posture per robot morphology (supports 5/6/7-DoF real CAD arms)
         for aname, info in self._arm_info.items():
+            neutral = info['neutral_q']
             for idx, (qa, aid) in enumerate(zip(info['qpos_adrs'], info['act_ids'])):
-                val = neutral[idx]
+                val = float(neutral[idx]) if idx < len(neutral) else 0.0
                 self.d.qpos[qa] = val
                 self.d.ctrl[aid] = val
             for gaid in info['grip_act_ids']:
-                self.d.ctrl[gaid] = -0.015  # open
+                self.d.ctrl[gaid] = info['grip_open']
 
     def reset(self) -> None:
         import mujoco
@@ -534,8 +611,9 @@ class MuJoCoBackend(SimBackend):
         return None
 
     def _set_gripper(self, arm_name: str, closed: bool) -> None:
-        val = 0.012 if closed else -0.016
-        for gaid in self._arm_info[arm_name]['grip_act_ids']:
+        info = self._arm_info[arm_name]
+        val = info['grip_closed'] if closed else info['grip_open']
+        for gaid in info['grip_act_ids']:
             self.d.ctrl[gaid] = val
 
     def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None) -> dict[str, Any]:

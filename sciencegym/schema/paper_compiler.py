@@ -15,6 +15,7 @@ from typing import Any
 
 from sciencegym.assets.labware_catalog import get_labware_spec
 from sciencegym.devices.catalog import get_device_spec
+from sciencegym.schema.flagship_tasks import FLAGSHIP_PAPER_IDS, compile_flagship_task
 from sciencegym.schema.lab_scene import (
     BenchIR,
     CameraIR,
@@ -36,33 +37,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'manifest.json'
 VIEWER_DATA_DIR = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'data'
 TASKS_DIR = REPO_ROOT / 'tasks'
-CORPUS_1000_DIR = TASKS_DIR / 'corpus_1000'
 
-BUILTIN_WORKFLOWS = ('microplate_workflow',)
-_OA_CORPUS_CACHE: dict[str, dict[str, Any]] | None = None
-
-
-def _load_oa_corpus_index() -> dict[str, dict[str, Any]]:
-    global _OA_CORPUS_CACHE
-    if _OA_CORPUS_CACHE is not None:
-        return _OA_CORPUS_CACHE
-    index: dict[str, dict[str, Any]] = {}
-    if CORPUS_1000_DIR.exists():
-        for shard in sorted(CORPUS_1000_DIR.glob('shard_*.jsonl')):
-            for line in shard.read_text(encoding='utf-8').splitlines():
-                if not line.strip():
-                    continue
-                rec = json.loads(line)
-                pid = rec.get('paper_id')
-                if pid:
-                    index[pid] = rec
-    _OA_CORPUS_CACHE = index
-    return index
-
-
-def clear_corpus_cache() -> None:
-    global _OA_CORPUS_CACHE
-    _OA_CORPUS_CACHE = None
+BUILTIN_WORKFLOWS = ('microplate_workflow',) + FLAGSHIP_PAPER_IDS
 
 # Map domain / keywords to primary scientific instruments from DEVICE_CATALOG
 DOMAIN_DEFAULT_DEVICES: dict[str, list[str]] = {
@@ -123,27 +99,27 @@ DOMAIN_HINTS: dict[str, str] = {
 
 
 def list_available_papers(tier: str | None = None) -> list[str]:
-    """List available ScienceGym papers (`tier=None` -> all 1,000; `'curated'` -> 45; `'oa_compiled'` -> 955)."""
+    """List curated executable ScienceGym papers (`tier='flagship'` -> 3 gold flagships; `None` -> all 48 curated)."""
+    if tier == 'flagship':
+        return list(FLAGSHIP_PAPER_IDS)
     curated: list[str] = list(BUILTIN_WORKFLOWS)
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
         curated.extend(f['id'] for f in manifest['families'])
-    if tier == 'curated':
-        return sorted(set(curated))
-    oa_ids = sorted(_load_oa_corpus_index().keys())
-    if tier == 'oa_compiled':
-        return oa_ids
-    return sorted(set(curated) | set(oa_ids))
+    return sorted(set(curated))
 
 
 def list_papers_by_discipline() -> dict[str, list[str]]:
-    """Group all available papers by scientific discipline."""
+    """Group all curated papers by scientific discipline."""
     grouped: dict[str, list[str]] = {}
-    for pid in list_available_papers(tier='curated'):
-        dom = DOMAIN_HINTS.get(pid, 'biology_assays' if pid == 'microplate_workflow' else 'interdisciplinary')
+    flagship_domains = {
+        'flagship_radiative_cooling_ftir': 'materials_energy',
+        'flagship_microplate_ligand_assay': 'biology_assays',
+        'flagship_origami_mechanical_testing': 'mechanical_metamaterials',
+    }
+    for pid in list_available_papers():
+        dom = flagship_domains.get(pid) or DOMAIN_HINTS.get(pid, 'biology_assays' if pid == 'microplate_workflow' else 'interdisciplinary')
         grouped.setdefault(dom, []).append(pid)
-    for pid, rec in sorted(_load_oa_corpus_index().items()):
-        grouped.setdefault(rec.get('discipline', 'interdisciplinary'), []).append(pid)
     return {k: sorted(v) for k, v in sorted(grouped.items())}
 
 
@@ -1283,16 +1259,14 @@ def compile_paper(
     bench_layout: str = 'standard',
     max_ops: int = 8,
 ) -> tuple[PaperTaskSpec, LabSceneIR]:
-    """Compile any of the 1,000 ScienceGym paper IDs into PaperTaskSpec and backend-agnostic LabSceneIR."""
-    if paper_id == 'cooling':
+    """Compile any curated ScienceGym paper ID into its PaperTaskSpec and backend-agnostic LabSceneIR."""
+    if paper_id in FLAGSHIP_PAPER_IDS:
+        spec = compile_flagship_task(paper_id)
+    elif paper_id == 'cooling':
         spec = _compile_cooling_full_11_branches()
     elif paper_id == 'microplate_workflow':
         spec = _compile_microplate_workflow()
     else:
-        oa_idx = _load_oa_corpus_index()
-        if paper_id in oa_idx:
-            spec = _compile_oa_corpus_paper(paper_id, oa_idx[paper_id], max_ops=max_ops)
-        else:
-            spec = _compile_explorer_family(paper_id, max_ops=max_ops)
+        spec = _compile_explorer_family(paper_id, max_ops=max_ops)
     scene = build_lab_scene_ir(spec, bench_layout=bench_layout)
     return spec, scene

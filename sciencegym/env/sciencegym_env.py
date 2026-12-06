@@ -54,6 +54,8 @@ class ScienceGymEnv:
         self.step_count: int = 0
         self.last_error: str | None = None
         self.interruption_log: list[dict[str, Any]] = []
+        self.vessel_liquids: dict[str, dict[str, float]] = {}
+        self.pipette_state: dict[str, Any] = {'tip_clean': False, 'tip_reagent': None, 'held_reagent': None, 'held_volume_ul': 0.0}
         self._loaded: bool = False
 
     def reset(self) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -68,6 +70,9 @@ class ScienceGymEnv:
         self.step_count = 0
         self.last_error = None
         self.interruption_log = []
+        init_liq = self.spec.metadata.get('initial_liquids_ul', {})
+        self.vessel_liquids = {k: {rk: float(rv) for rk, rv in v.items()} for k, v in init_liq.items()}
+        self.pipette_state = {'tip_clean': False, 'tip_reagent': None, 'held_reagent': None, 'held_volume_ul': 0.0}
         audit = self.backend.audit_runtime_physics()
         obs = self.get_public_observation()
         info = {
@@ -229,6 +234,65 @@ class ScienceGymEnv:
             did = args['device_id']
             return {'ok': True, 'reading': self.devices[did].state.last_reading}
 
+        if skill == 'change_tip':
+            # Physically move arm over tip-rack station and load a sterile pipette tip
+            did = args.get('device_id')
+            if did and did in self.scene_ir.device_map():
+                dev = self.scene_ir.device_map()[did]
+                tip_xyz = (dev.position_m[0] - dev.size_m[0] * 0.25, dev.position_m[1] - 0.05, min(self.embodiment.spec.work_height_max_m - 0.02, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.06))
+                res_p = self.backend.move_ee(tip_xyz)
+                if not res_p['ok']:
+                    return res_p
+            self.pipette_state = {'tip_clean': True, 'tip_reagent': None, 'held_reagent': None, 'held_volume_ul': 0.0}
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'change_tip'})
+            return {'ok': True, 'pipette_state': dict(self.pipette_state)}
+
+        if skill == 'aspirate':
+            src_id = args['source_id']
+            vol = float(args['volume_ul'])
+            reagent = str(args['reagent'])
+            if not self.pipette_state['tip_clean'] and self.pipette_state['tip_reagent'] != reagent:
+                return {'ok': False, 'error': f'Cross-contamination guard: tip contaminated with {self.pipette_state["tip_reagent"]!r}, call change_tip before aspirating {reagent!r}'}
+            avail = self.vessel_liquids.get(src_id, {}).get(reagent, 0.0)
+            if avail + 1e-6 < vol:
+                return {'ok': False, 'error': f'Insufficient {reagent!r} in {src_id!r}: requested {vol} uL, available {avail} uL'}
+            pos = self.backend.get_object_position(src_id)
+            hover_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.09)
+            dip_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.03)
+            for z in (hover_z, dip_z, hover_z):
+                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z))
+                if not res_p['ok']:
+                    return res_p
+            self.vessel_liquids.setdefault(src_id, {})[reagent] = round(avail - vol, 3)
+            self.pipette_state['tip_clean'] = False
+            self.pipette_state['tip_reagent'] = reagent
+            self.pipette_state['held_reagent'] = reagent
+            self.pipette_state['held_volume_ul'] = round(self.pipette_state['held_volume_ul'] + vol, 3)
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'aspirate', 'source_id': src_id, 'reagent': reagent, 'volume_ul': vol})
+            return {'ok': True, 'pipette_state': dict(self.pipette_state)}
+
+        if skill == 'dispense':
+            dst_id = args['target_id']
+            vol = float(args['volume_ul'])
+            held_v = float(self.pipette_state['held_volume_ul'])
+            reagent = self.pipette_state['held_reagent']
+            if reagent is None or held_v + 1e-6 < vol:
+                return {'ok': False, 'error': f'Cannot dispense {vol} uL: pipette holds {held_v} uL of {reagent!r}'}
+            pos = self.backend.get_object_position(dst_id)
+            hover_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.08)
+            dip_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.025)
+            for z in (hover_z, dip_z, hover_z):
+                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z))
+                if not res_p['ok']:
+                    return res_p
+            self.pipette_state['held_volume_ul'] = round(max(0.0, held_v - vol), 3)
+            if self.pipette_state['held_volume_ul'] <= 1e-6:
+                self.pipette_state['held_reagent'] = None
+            cur_dst = self.vessel_liquids.setdefault(dst_id, {}).get(reagent, 0.0)
+            self.vessel_liquids[dst_id][reagent] = round(cur_dst + vol, 3)
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'dispense', 'target_id': dst_id, 'reagent': reagent, 'volume_ul': vol})
+            return {'ok': True, 'target_liquids_ul': dict(self.vessel_liquids[dst_id])}
+
         if skill == 'complete_op':
             return self.verifier.mark_operation_complete(args['op_id'], self.devices)
 
@@ -291,6 +355,8 @@ class ScienceGymEnv:
             'robot_state': robot_state,
             'objects': visible_objects,
             'devices': visible_devices,
+            'vessel_liquids_ul': {k: dict(v) for k, v in self.vessel_liquids.items()},
+            'pipette_state': dict(self.pipette_state),
             'cameras': cameras,
         }
 

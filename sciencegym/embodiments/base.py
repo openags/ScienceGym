@@ -181,8 +181,21 @@ class BaseEmbodiment:
         speed = max(0.15, self.spec.navigation_speed_mps)
         return dist / speed
 
-    def build_articulated_mjcf(self, spawn_xy: tuple[float, float]) -> dict[str, Any]:
-        """Generate a real articulated multi-joint robot body + actuators + IK metadata for MuJoCo."""
+    def build_articulated_mjcf(self, spawn_xy: tuple[float, float], *, prefer_real_cad: bool = True) -> dict[str, Any]:
+        """Generate a real articulated multi-joint robot body + actuators + IK metadata for MuJoCo.
+
+        Uses official high-detail MuJoCo Menagerie CAD robot models (Franka Emika Panda,
+        UR5e + Robotiq 2F-85, Unitree G1 + Dual Dex3-1) whenever installed, falling back cleanly
+        to procedural articulated chains on minimal CI environments.
+        """
+        if prefer_real_cad:
+            from sciencegym.embodiments.real_robots import build_real_cad_robot_mjcf
+
+            cad = build_real_cad_robot_mjcf(
+                self.spec.morphology, spawn_xy, rail_span_x_m=self.spec.rail_span_x_m,
+            )
+            if cad is not None:
+                return cad
         sx, sy = spawn_xy
         c1 = _rgba_str(self.spec.primary_rgba)
         c2 = _rgba_str(self.spec.accent_rgba)
