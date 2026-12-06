@@ -81,9 +81,11 @@ def test_interruption_recovery_and_dual_backend_exports() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         for pid, emb_id in [('cooling', 'legged_humanoid'), ('wetting', 'mobile_manipulator'), ('lockable_origami', 'fixed_arm')]:
             spec, scene = compile_paper(pid, bench_layout='compact' if emb_id == 'fixed_arm' else 'standard')
+            assert len(spec.branches) >= 2, f'{pid} should expose authentic multi-branch specs'
             emb = create_embodiment(emb_id)
-            mjcf = compile_scene_to_mjcf(scene, emb)
-            assert '<mujoco ' in mjcf and '<equality>' in mjcf and 'friction=' in mjcf
+            mjcf, rmeta = compile_scene_to_mjcf(scene, emb)
+            assert '<mujoco ' in mjcf and '<equality>' in mjcf and 'friction=' in mjcf and 'arm_r_j1_pan' in mjcf
+            assert len(rmeta['arms']) == emb.spec.num_arms
             usd_path = Path(tmp) / f'{pid}.usda'
             env_i = make_env(pid, backend='isaacsim', embodiment=emb_id,
                              bench_layout='compact' if emb_id == 'fixed_arm' else 'standard',

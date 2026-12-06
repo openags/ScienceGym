@@ -99,8 +99,13 @@ class DeviceTwin:
     def set_parameter(self, key: str, value: Any) -> dict[str, Any]:
         prev = self.state.parameters.get(key)
         self.state.parameters[key] = value
-        # Changing optical/measurement configuration invalidates prior background!
-        if self.spec.requires_background_before_sample and prev is not None and prev != value:
+        # Changing optical/measurement hardware configuration invalidates prior background!
+        if (
+            self.spec.requires_background_before_sample
+            and key not in {'protocol_op', 'label', 'note'}
+            and prev is not None
+            and prev != value
+        ):
             self.state.background_valid = False
         return {'ok': True, 'parameters': dict(self.state.parameters)}
 

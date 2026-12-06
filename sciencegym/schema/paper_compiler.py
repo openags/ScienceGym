@@ -613,8 +613,61 @@ def _infer_devices_for_family(fid: str, domain: str, vobj: dict[str, Any]) -> li
     return inferred[:3]
 
 
-def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
-    """Compile any of the 44 frozen explorer families into an executable PaperTaskSpec."""
+def _extract_route_op_ids(route: dict[str, Any], valid_op_ids: set[str]) -> list[str]:
+    """Extract ordered operation IDs referenced by an explorer route entry."""
+    found: list[str] = []
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, str) and node in valid_op_ids and node not in found:
+            found.append(node)
+        elif isinstance(node, list):
+            for x in node:
+                _walk(x)
+        elif isinstance(node, dict):
+            for key in ('route_operation_ids', 'operation_ids', 'op_ids', 'operations', 'steps', 'children', 'nodes', 'op', 'id'):
+                if key in node:
+                    _walk(node[key])
+
+    detail = route.get('detail')
+    if isinstance(detail, dict):
+        _walk(detail)
+    if not found and 'nodes' in route:
+        _walk(route['nodes'])
+    return found
+
+
+def _extract_primary_specimen_label(paper_id: str, raw_ops: list[dict[str, Any]]) -> str:
+    """Derive a clean paper-specific physical specimen label from raw operation objects."""
+    stop = {'no', 'per-operation', 'objects', 'field', 'supplied', 'inspect', 'work', 'order', 'labels', 'records', 'manifest', 'card', 'cards'}
+    for op in raw_ops[:20]:
+        objs = op.get('objects')
+        candidates = objs if isinstance(objs, list) else ([objs] if isinstance(objs, str) else [])
+        for c in candidates:
+            s = str(c).strip()
+            low = s.lower()
+            if not s or len(s) > 48 or any(w in low for w in ('no per-operation', 'inspect the exact', 'not supplied', 'work order', 'manifest')):
+                continue
+            words = [w for w in re.findall(r'[a-zA-Z0-9]+', low) if w not in stop]
+            if words:
+                return '_'.join(words[:3])
+    return f'{paper_id}_specimen'
+
+
+def _classify_raw_op(rop: dict[str, Any]) -> str:
+    blob = f"{rop.get('id', '')} {rop.get('title', '')}".lower()
+    if any(k in blob for k in ('closeout', 'cleanup', 'unload', 'archive', 'store', 'return', 'shutdown', 'quarantine')):
+        return 'closeout_cleanup'
+    if any(k in blob for k in ('calibrat', 'baseline', 'background', 'reference', 'zero', 'align', 'tare')):
+        return 'calibration_reference'
+    if any(k in blob for k in ('control', 'blank', 'compare', 'bare', 'uncoated', 'dummy')):
+        return 'control_comparison'
+    if any(k in blob for k in ('fabricat', 'synth', 'coat', 'deposit', 'print', 'cut', 'cure', 'anneal', 'prepar', 'assembl', 'fold', 'mix', 'grow')):
+        return 'fabrication_prep'
+    return 'measurement_acquisition'
+
+
+def _compile_explorer_family(paper_id: str, max_ops: int = 10) -> PaperTaskSpec:
+    """Compile any of the 44 frozen explorer families into an authentic multi-branch PaperTaskSpec."""
     vpath = VIEWER_DATA_DIR / f'{paper_id}.json'
     if not vpath.exists():
         raise FileNotFoundError(f'No explorer record found for paper_id={paper_id!r} at {vpath}')
@@ -638,35 +691,73 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
         device_stations[did] = stations[idx + 1]
         inst_ids.append(did)
 
+    raw_ops = [_resolve_shared(o, shared) for o in vobj.get('operations', [])]
+    raw_by_id = {str(o.get('id', '')): o for o in raw_ops if o.get('id')}
+    valid_raw_ids = set(raw_by_id.keys())
+
+    # Authentic paper-specific specimen naming from source objects!
+    sp_slug = _extract_primary_specimen_label(paper_id, raw_ops)
+    sp_primary = f'{paper_id}_{sp_slug}'
+    sp_ref = f'{paper_id}_ref_std'
+    sp_ctrl = f'{paper_id}_ctrl_sample'
     specimens = [
-        SpecimenSpec(f'{paper_id}_sample_1', f'{paper_id} Primary Specimen', 'sample', 'ws_prep', 'prep_bench',
-                     mass_kg=0.06, size_m=(0.06, 0.06, 0.02), color_rgba=(0.24, 0.56, 0.82, 1.0)),
-        SpecimenSpec(f'{paper_id}_ref', f'{paper_id} Reference Standard', 'reference', 'ws_prep', 'prep_bench',
-                     mass_kg=0.05, size_m=(0.05, 0.05, 0.02), color_rgba=(0.88, 0.74, 0.28, 1.0), is_reference=True),
-        SpecimenSpec(f'{paper_id}_ctrl', f'{paper_id} Control Specimen', 'sample', 'ws_prep', 'prep_bench',
-                     mass_kg=0.06, size_m=(0.06, 0.06, 0.02), color_rgba=(0.82, 0.36, 0.32, 1.0), is_control=True),
+        SpecimenSpec(sp_primary, f'{paper_id}: {sp_slug.replace("_", " ")}', 'sample', 'ws_prep', 'prep_bench',
+                     mass_kg=0.06, size_m=(0.065, 0.065, 0.022), color_rgba=(0.20, 0.54, 0.84, 1.0)),
+        SpecimenSpec(sp_ref, f'{paper_id}: Reference Standard', 'reference', 'ws_prep', 'prep_bench',
+                     mass_kg=0.05, size_m=(0.050, 0.050, 0.020), color_rgba=(0.90, 0.74, 0.24, 1.0), is_reference=True),
+        SpecimenSpec(sp_ctrl, f'{paper_id}: Control Specimen', 'sample', 'ws_prep', 'prep_bench',
+                     mass_kg=0.06, size_m=(0.065, 0.065, 0.022), color_rgba=(0.86, 0.34, 0.30, 1.0), is_control=True),
     ]
     tools = [
         ToolSpec(f'{paper_id}_tool_1', 'Laboratory Handling Tool', 'tweezers', 'ws_prep',
                  mass_kg=0.05, size_m=(0.025, 0.14, 0.02)),
     ]
 
-    raw_ops = [_resolve_shared(o, shared) for o in vobj.get('operations', [])]
-    # Select a representative ordered protocol slice covering prep, calibration, measurement, control, and closeout
-    # while keeping full raw operation count in metadata
-    if len(raw_ops) > max_ops:
-        idxs = sorted({round(i * (len(raw_ops) - 1) / (max_ops - 1)) for i in range(max_ops)})
-        selected_raw = [raw_ops[i] for i in idxs]
-    else:
-        selected_raw = raw_ops
+    # Extract authentic paper routes/branches (up to 4 non-metadata branches)
+    raw_routes = [_resolve_shared(r, shared) for r in vobj.get('routes', [])]
+    extracted_routes: list[tuple[str, str, list[str]]] = []
+    for r in raw_routes:
+        if r.get('metadata_only'):
+            continue
+        r_ops = _extract_route_op_ids(r, valid_raw_ids)
+        if not r_ops:
+            continue
+        rid = re.sub(r'[^A-Za-z0-9_]+', '_', str(r.get('id', f'BRANCH_{len(extracted_routes)+1}'))).strip('_')
+        detail = r.get('detail') if isinstance(r.get('detail'), dict) else {}
+        rtitle = str(detail.get('title') or r.get('label') or rid)
+        if len(rtitle) > 85:
+            rtitle = rtitle[:82] + '...'
+        extracted_routes.append((rid, rtitle, r_ops[:3]))
+        if len(extracted_routes) >= 4:
+            break
+
+    # Build deduplicated ordered operation list preserving authentic branch membership
+    selected_raw_ids: list[str] = []
+    for _, _, r_ops in extracted_routes:
+        for oid in r_ops:
+            if oid not in selected_raw_ids:
+                selected_raw_ids.append(oid)
+    if len(selected_raw_ids) < min(4, len(raw_ops)):
+        step_pick = raw_ops if len(raw_ops) <= max_ops else [
+            raw_ops[round(i * (len(raw_ops) - 1) / (max_ops - 1))] for i in range(max_ops)
+        ]
+        for rop in step_pick:
+            oid = str(rop.get('id', ''))
+            if oid and oid not in selected_raw_ids:
+                selected_raw_ids.append(oid)
+    selected_raw_ids = selected_raw_ids[:max_ops]
+    selected_raw = [raw_by_id[oid] for oid in selected_raw_ids if oid in raw_by_id]
 
     primary_inst = inst_ids[0]
     primary_spec = get_device_spec(device_types[primary_inst])
     primary_st = device_stations[primary_inst]
 
     operations: list[OperationSpec] = []
-    # 1. Calibration / reference setup on primary instrument if required
+    raw_to_compiled_id: dict[str, str] = {}
     prev_op_id: str | None = None
+
+    # 1. Explicit calibration / optical reference setup operation if primary instrument requires it
+    setup_op_id: str | None = None
     if primary_spec.requires_calibration or primary_spec.requires_background_before_sample:
         cal_skills = [SkillStep('navigate', {'station_id': primary_st})]
         if primary_spec.requires_calibration:
@@ -675,48 +766,62 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
         if primary_spec.requires_background_before_sample:
             cal_skills.extend([
                 SkillStep('navigate', {'station_id': 'ws_prep'}),
-                SkillStep('pick', {'object_id': f'{paper_id}_ref'}),
+                SkillStep('pick', {'object_id': sp_ref}),
                 SkillStep('navigate', {'station_id': primary_st}),
                 SkillStep('open', {'device_id': primary_inst}),
-                SkillStep('mount', {'object_id': f'{paper_id}_ref', 'device_id': primary_inst}),
+                SkillStep('mount', {'object_id': sp_ref, 'device_id': primary_inst}),
                 SkillStep('close', {'device_id': primary_inst}),
                 SkillStep('press_button', {'device_id': primary_inst, 'button': 'BACKGROUND' if 'BACKGROUND' in primary_spec.default_buttons else 'BASELINE'}),
                 SkillStep('wait_process', {'device_id': primary_inst, 'duration_s': 1.5}),
                 SkillStep('open', {'device_id': primary_inst}),
-                SkillStep('unmount', {'object_id': f'{paper_id}_ref', 'device_id': primary_inst}),
+                SkillStep('unmount', {'object_id': sp_ref, 'device_id': primary_inst}),
                 SkillStep('close', {'device_id': primary_inst}),
                 SkillStep('navigate', {'station_id': 'ws_prep'}),
-                SkillStep('place', {'object_id': f'{paper_id}_ref', 'station_id': 'ws_prep'}),
+                SkillStep('place', {'object_id': sp_ref, 'station_id': 'ws_prep'}),
             ])
+        setup_op_id = 'SETUP_CALIBRATION_REF'
         operations.append(OperationSpec(
-            op_id='SETUP_CALIBRATION_REF',
+            op_id=setup_op_id,
             title=f'Calibrate and Reference {primary_spec.display_name}',
             category='calibration_reference',
             station_id=primary_st,
             device_id=primary_inst,
-            specimen_ids=[f'{paper_id}_ref'],
+            specimen_ids=[sp_ref],
             control_role='reference',
             skills=cal_skills,
         ))
-        prev_op_id = 'SETUP_CALIBRATION_REF'
+        prev_op_id = setup_op_id
 
-    # 2. Bind compiled hands-on operations from the paper across its instruments
+    # Helper to pick best-matching instrument for an operation's category
+    def _pick_device_for_op(cat: str, idx: int) -> str:
+        if cat == 'fabrication_prep':
+            for did in inst_ids:
+                if get_device_spec(device_types[did]).category in {'fabrication', 'thermal', 'liquid_handling'}:
+                    return did
+        elif cat in {'measurement_acquisition', 'calibration_reference'}:
+            for did in inst_ids:
+                if get_device_spec(device_types[did]).category in {'spectroscopy', 'microscopy', 'optics', 'mechanical', 'electronics', 'acoustics', 'metrology'}:
+                    return did
+        return inst_ids[idx % len(inst_ids)]
+
+    # 2. Compile each authentic source operation with category-appropriate skills!
     for idx, rop in enumerate(selected_raw):
-        op_id = re.sub(r'[^A-Za-z0-9_]+', '_', str(rop.get('id') or f'OP_{idx + 1}')).strip('_') or f'OP_{idx + 1}'
-        # Ensure unique op_id
+        raw_id = str(rop.get('id') or f'OP_{idx + 1}')
+        op_id = re.sub(r'[^A-Za-z0-9_]+', '_', raw_id).strip('_') or f'OP_{idx + 1}'
         if any(o.op_id == op_id for o in operations):
             op_id = f'{op_id}_{idx + 1}'
+        raw_to_compiled_id[raw_id] = op_id
         title = str(rop.get('title') or op_id)
-        dev_id = inst_ids[idx % len(inst_ids)]
+        cat = _classify_raw_op(rop)
+        dev_id = _pick_device_for_op(cat, idx)
         dspec = get_device_spec(device_types[dev_id])
         st_id = device_stations[dev_id]
-        # Use primary sample on main steps and control specimen on last measurement step
-        is_ctrl_step = (idx == len(selected_raw) - 1 and len(selected_raw) >= 3)
-        sp_id = f'{paper_id}_ctrl' if is_ctrl_step else f'{paper_id}_sample_1'
+
+        is_ctrl_step = (cat == 'control_comparison') or (idx == len(selected_raw) - 1 and len(selected_raw) >= 3)
+        sp_id = sp_ctrl if is_ctrl_step else (sp_ref if cat == 'calibration_reference' else sp_primary)
         run_btn = next((b for b in dspec.default_buttons if b in {'SAMPLE', 'CAPTURE', 'ACQUIRE', 'START'}), 'START')
 
         skills: list[SkillStep] = []
-        # Make sure any instrument requiring calibration/background gets it before first run
         if dev_id != primary_inst and (dspec.requires_calibration or dspec.requires_background_before_sample):
             skills.append(SkillStep('navigate', {'station_id': st_id}))
             if dspec.requires_calibration:
@@ -735,6 +840,7 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
         skills.append(SkillStep('mount', {'object_id': sp_id, 'device_id': dev_id}))
         if dspec.has_lid:
             skills.append(SkillStep('close', {'device_id': dev_id}))
+        skills.append(SkillStep('set_parameter', {'device_id': dev_id, 'key': 'protocol_op', 'value': op_id}))
         skills.extend([
             SkillStep('press_button', {'device_id': dev_id, 'button': run_btn}),
             SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 1.5}),
@@ -753,14 +859,14 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
         operations.append(OperationSpec(
             op_id=op_id,
             title=title,
-            category='control_comparison' if is_ctrl_step else 'measurement_acquisition',
+            category='control_comparison' if is_ctrl_step else cat,
             station_id=st_id,
             device_id=dev_id,
             specimen_ids=[sp_id],
             requires_ops=[prev_op_id] if prev_op_id else [],
             requires_calibration_of=[dev_id] if dspec.requires_calibration else [],
             requires_background_of=[dev_id] if dspec.requires_background_before_sample else [],
-            control_role='control' if is_ctrl_step else None,
+            control_role='control' if is_ctrl_step else ('reference' if cat == 'calibration_reference' else None),
             skills=skills,
             source_refs=rop.get('sources', []) if isinstance(rop.get('sources'), list) else [],
             unknown_ids=rop.get('unknowns', []) if isinstance(rop.get('unknowns'), list) else [],
@@ -774,16 +880,27 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
     if any(o.control_role == 'control' for o in operations):
         req_controls.append('control')
 
-    branches = [
+    # Construct authentic multi-branch specs (MAIN_PROTOCOL + extracted source branches!)
+    branches: list[BranchSpec] = [
         BranchSpec(
             branch_id='MAIN_PROTOCOL',
-            title=f'{vobj.get("title", paper_id)} (Executable Paper Protocol)',
+            title=f'{vobj.get("title", paper_id)} (Executable Multi-Branch Paper Protocol)',
             operation_ids=[o.op_id for o in operations],
             required_controls=req_controls,
         ),
     ]
+    for rid, rtitle, r_raw_ops in extracted_routes:
+        mapped_ops = [raw_to_compiled_id[oid] for oid in r_raw_ops if oid in raw_to_compiled_id]
+        if setup_op_id and setup_op_id not in mapped_ops:
+            mapped_ops = [setup_op_id] + mapped_ops
+        if mapped_ops and rid != 'MAIN_PROTOCOL' and not any(b.branch_id == rid for b in branches):
+            branches.append(BranchSpec(
+                branch_id=rid,
+                title=rtitle,
+                operation_ids=mapped_ops,
+                required_controls=['reference'] if setup_op_id else [],
+            ))
 
-    # Collect declared unknowns count from raw tasks folder if available
     unknown_ids: list[str] = []
     tdir = TASKS_DIR / folder
     if (tdir / 'unknown_parameters.json').exists():
@@ -817,6 +934,8 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
         metadata={
             'total_source_operations': len(raw_ops),
             'compiled_executable_operations': len(operations),
+            'compiled_branches': len(branches),
+            'primary_specimen_slug': sp_slug,
             'inferred_devices': inferred_devs,
         },
     )

@@ -1,4 +1,4 @@
-"""Heterogeneous robot embodiment contract for ScienceGym."""
+"""Heterogeneous robot embodiment contract with real articulated multi-joint MJCF generators."""
 from __future__ import annotations
 
 import math
@@ -30,6 +30,90 @@ class EmbodimentSpec:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _rgba_str(rgba: tuple[float, float, float, float]) -> str:
+    return ' '.join(f'{c:.3f}' for c in rgba)
+
+
+def _arm_chain_xml(
+    prefix: str,
+    shoulder_pos: tuple[float, float, float],
+    upper_len: float,
+    fore_len: float,
+    wrist_len: float,
+    primary_rgba: str,
+    accent_rgba: str,
+    *,
+    three_finger: bool = False,
+) -> tuple[list[str], list[str], list[str]]:
+    """Build a real 6-DoF articulated manipulator arm + actuated gripper in MuJoCo XML.
+
+    Returns (body_lines, actuator_lines, ik_joint_names).
+    Zero-pose points forward (+Y) and slightly downward toward laboratory workbenches.
+    """
+    sx, sy, sz = shoulder_pos
+    j1 = f'{prefix}_j1_pan'
+    j2 = f'{prefix}_j2_lift'
+    j3 = f'{prefix}_j3_elbow'
+    j4 = f'{prefix}_j4_wrist_p'
+    j5 = f'{prefix}_j5_wrist_r'
+    g_l = f'{prefix}_grip_l'
+    g_r = f'{prefix}_grip_r'
+    ee_body = f'{prefix}_ee'
+    ee_site = f'{prefix}_ee_site'
+
+    body = [
+        f'      <body name="{prefix}_shoulder" pos="{sx:.4f} {sy:.4f} {sz:.4f}">',
+        f'        <joint name="{j1}" type="hinge" axis="0 0 1" range="-2.6 2.6" damping="4.0" armature="0.15"/>',
+        f'        <geom name="{prefix}_sh_housing" type="cylinder" size="0.052 0.045" rgba="{primary_rgba}" mass="0.6" contype="0" conaffinity="0"/>',
+        f'        <body name="{prefix}_upper_arm" pos="0 0 0.02">',
+        f'          <joint name="{j2}" type="hinge" axis="1 0 0" range="-2.1 2.1" damping="4.0" armature="0.15"/>',
+        f'          <geom name="{prefix}_upper_link" type="capsule" fromto="0 0 0 0 {upper_len:.4f} 0" size="0.036" rgba="{accent_rgba}" mass="0.8" contype="0" conaffinity="0"/>',
+        f'          <geom name="{prefix}_elbow_cap" type="sphere" pos="0 {upper_len:.4f} 0" size="0.044" rgba="0.22 0.24 0.28 1" contype="0" conaffinity="0"/>',
+        f'          <body name="{prefix}_forearm" pos="0 {upper_len:.4f} 0">',
+        f'            <joint name="{j3}" type="hinge" axis="1 0 0" range="-2.5 2.5" damping="3.5" armature="0.12"/>',
+        f'            <geom name="{prefix}_fore_link" type="capsule" fromto="0 0 0 0 {fore_len:.4f} 0" size="0.030" rgba="{primary_rgba}" mass="0.6" contype="0" conaffinity="0"/>',
+        f'            <body name="{prefix}_wrist" pos="0 {fore_len:.4f} 0">',
+        f'              <joint name="{j4}" type="hinge" axis="1 0 0" range="-2.2 2.2" damping="2.5" armature="0.10"/>',
+        f'              <geom name="{prefix}_wrist_hub" type="cylinder" quat="0.7071 0.7071 0 0" size="0.028 0.030" rgba="0.26 0.28 0.32 1" mass="0.25" contype="0" conaffinity="0"/>',
+        f'              <body name="{ee_body}" pos="0 {wrist_len:.4f} 0">',
+        f'                <joint name="{j5}" type="hinge" axis="0 1 0" range="-2.8 2.8" damping="2.0" armature="0.10"/>',
+        f'                <geom name="{prefix}_palm" type="box" pos="0 0.012 0" size="0.034 0.022 0.016" rgba="0.18 0.20 0.24 1" mass="0.25" contype="0" conaffinity="0"/>',
+        f'                <site name="{ee_site}" pos="0 0.045 -0.020" size="0.010" rgba="0.95 0.30 0.20 0.6"/>',
+        f'                <camera name="{prefix}_wrist_cam" pos="0 -0.02 0.055" xyaxes="1 0 0 0 -0.55 0.83" fovy="58"/>',
+        f'                <body name="{prefix}_finger_l" pos="-0.026 0.032 -0.016">',
+        f'                  <joint name="{g_l}" type="slide" axis="1 0 0" range="-0.022 0.018" damping="2.0" armature="0.08"/>',
+        f'                  <geom name="{prefix}_fl_g" type="box" size="0.007 0.016 0.026" rgba="{accent_rgba}" mass="0.05" contype="0" conaffinity="0"/>',
+        '                </body>',
+        f'                <body name="{prefix}_finger_r" pos="0.026 0.032 -0.016">',
+        f'                  <joint name="{g_r}" type="slide" axis="-1 0 0" range="-0.022 0.018" damping="2.0" armature="0.08"/>',
+        f'                  <geom name="{prefix}_fr_g" type="box" size="0.007 0.016 0.026" rgba="{accent_rgba}" mass="0.05" contype="0" conaffinity="0"/>',
+        '                </body>',
+    ]
+    if three_finger:
+        body.extend([
+            f'                <geom name="{prefix}_thumb_g" type="box" pos="0 0.044 -0.014" size="0.008 0.012 0.022" rgba="0.88 0.28 0.24 1" contype="0" conaffinity="0"/>',
+        ])
+    body.extend([
+        '              </body>',
+        '            </body>',
+        '          </body>',
+        '        </body>',
+        '      </body>',
+    ])
+
+    acts = [
+        f'    <position name="act_{j1}" joint="{j1}" kp="85" kv="18" ctrlrange="-2.6 2.6"/>',
+        f'    <position name="act_{j2}" joint="{j2}" kp="95" kv="20" ctrlrange="-2.1 2.1"/>',
+        f'    <position name="act_{j3}" joint="{j3}" kp="85" kv="18" ctrlrange="-2.5 2.5"/>',
+        f'    <position name="act_{j4}" joint="{j4}" kp="65" kv="14" ctrlrange="-2.2 2.2"/>',
+        f'    <position name="act_{j5}" joint="{j5}" kp="55" kv="12" ctrlrange="-2.8 2.8"/>',
+        f'    <position name="act_{g_l}" joint="{g_l}" kp="25" kv="6" ctrlrange="-0.022 0.018"/>',
+        f'    <position name="act_{g_r}" joint="{g_r}" kp="25" kv="6" ctrlrange="-0.022 0.018"/>',
+    ]
+    ik_joints = [j1, j2, j3, j4, j5]
+    return body, acts, ik_joints
 
 
 class BaseEmbodiment:
@@ -97,47 +181,134 @@ class BaseEmbodiment:
         speed = max(0.15, self.spec.navigation_speed_mps)
         return dist / speed
 
-    def mjcf_chassis_geoms(self) -> list[str]:
-        """Visual geometry XML snippets representing this morphology inside MuJoCo."""
-        r, g, b, a = self.spec.primary_rgba
-        ar, ag, ab, aa = self.spec.accent_rgba
-        c1 = f'{r:.2f} {g:.2f} {b:.2f} {a:.2f}'
-        c2 = f'{ar:.2f} {ag:.2f} {ab:.2f} {aa:.2f}'
+    def build_articulated_mjcf(self, spawn_xy: tuple[float, float]) -> dict[str, Any]:
+        """Generate a real articulated multi-joint robot body + actuators + IK metadata for MuJoCo."""
+        sx, sy = spawn_xy
+        c1 = _rgba_str(self.spec.primary_rgba)
+        c2 = _rgba_str(self.spec.accent_rgba)
         m = self.spec.morphology
+        body_lines: list[str] = []
+        act_lines: list[str] = []
+        arm_specs: dict[str, dict[str, Any]] = {}
+        gait_joints: list[str] = []
+        rail_xml: list[str] = []
+
+        if self.spec.rail_span_x_m > 0.0 and not self.spec.can_navigate:
+            half = self.spec.rail_span_x_m * 0.5
+            rail_xml = [
+                f'    <geom name="linear_gantry_rail" type="box" pos="0 {sy:.4f} 0.04" '
+                f'size="{half:.3f} 0.08 0.04" rgba="0.34 0.37 0.42 1" contype="0" conaffinity="0"/>',
+            ]
+
+        body_lines.append(f'    <body name="robot_base" mocap="true" pos="{sx:.4f} {sy:.4f} 0.0">')
+
         if m == 'fixed_arm':
-            return [
-                f'<geom name="robot_pedestal" type="cylinder" pos="0 0 0.42" size="0.12 0.42" rgba="0.30 0.32 0.36 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_shoulder" type="box" pos="0 0 0.90" size="0.09 0.09 0.08" rgba="{c1}" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_arm_link" type="capsule" fromto="0 0 0.94 0 0.22 1.12" size="0.045" rgba="{c2}" contype="0" conaffinity="0"/>',
-            ]
-        if m == 'mobile_manipulator':
-            return [
-                f'<geom name="robot_mobile_base" type="box" pos="0 0 0.16" size="0.24 0.28 0.14" rgba="{c1}" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_wheel_fl" type="cylinder" pos="-0.22 0.18 0.06" quat="0.7071 0 0.7071 0" size="0.06 0.03" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_wheel_fr" type="cylinder" pos="0.22 0.18 0.06" quat="0.7071 0 0.7071 0" size="0.06 0.03" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_wheel_rl" type="cylinder" pos="-0.22 -0.18 0.06" quat="0.7071 0 0.7071 0" size="0.06 0.03" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_wheel_rr" type="cylinder" pos="0.22 -0.18 0.06" quat="0.7071 0 0.7071 0" size="0.06 0.03" rgba="0.15 0.15 0.17 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_column" type="cylinder" pos="0 0 0.56" size="0.08 0.28" rgba="0.32 0.34 0.38 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_arm_link" type="capsule" fromto="0 0 0.84 0 0.20 1.04" size="0.045" rgba="{c2}" contype="0" conaffinity="0"/>',
-            ]
-        if m == 'wheeled_humanoid':
-            return [
-                f'<geom name="robot_wheel_pod" type="cylinder" pos="0 0 0.12" size="0.26 0.10" rgba="0.22 0.24 0.28 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_lift_col" type="cylinder" pos="0 0 0.52" size="0.09 0.32" rgba="0.45 0.48 0.52 1" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_torso" type="box" pos="0 0 1.02" size="0.16 0.11 0.22" rgba="{c1}" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_head" type="sphere" pos="0 0.02 1.36" size="0.09" rgba="{c2}" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_arm_l" type="capsule" fromto="-0.20 0 1.14 -0.22 0.18 0.96" size="0.04" rgba="{c2}" contype="0" conaffinity="0"/>',
-                f'<geom name="robot_arm_r" type="capsule" fromto="0.20 0 1.14 0.22 0.18 0.96" size="0.04" rgba="{c2}" contype="0" conaffinity="0"/>',
-            ]
-        # legged_humanoid (Unitree G1 silhouette)
-        return [
-            f'<geom name="robot_foot_l" type="box" pos="-0.10 0 0.025" size="0.05 0.11 0.025" rgba="0.18 0.18 0.20 1" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_foot_r" type="box" pos="0.10 0 0.025" size="0.05 0.11 0.025" rgba="0.18 0.18 0.20 1" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_leg_l" type="capsule" fromto="-0.10 0 0.06 -0.10 0 0.72" size="0.048" rgba="0.28 0.30 0.34 1" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_leg_r" type="capsule" fromto="0.10 0 0.06 0.10 0 0.72" size="0.048" rgba="0.28 0.30 0.34 1" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_pelvis" type="box" pos="0 0 0.76" size="0.13 0.09 0.06" rgba="{c1}" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_torso" type="box" pos="0 0 1.02" size="0.15 0.10 0.20" rgba="{c1}" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_head" type="sphere" pos="0 0.02 1.32" size="0.085" rgba="{c2}" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_arm_l" type="capsule" fromto="-0.19 0 1.12 -0.20 0.18 0.94" size="0.038" rgba="{c2}" contype="0" conaffinity="0"/>',
-            f'<geom name="robot_arm_r" type="capsule" fromto="0.19 0 1.12 0.20 0.18 0.94" size="0.038" rgba="{c2}" contype="0" conaffinity="0"/>',
-        ]
+            # Franka Panda / Piper class 6-DoF articulated arm on sturdy bench-front pedestal
+            body_lines.extend([
+                '      <geom name="robot_base_plate" type="cylinder" pos="0 0 0.03" size="0.16 0.03" rgba="0.22 0.24 0.28 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_pedestal" type="cylinder" pos="0 0 0.42" size="0.105 0.39" rgba="0.30 0.33 0.38 1" contype="0" conaffinity="0"/>',
+                f'      <geom name="robot_turret" type="cylinder" pos="0 0 0.84" size="0.095 0.045" rgba="{c1}" contype="0" conaffinity="0"/>',
+            ])
+            b_arm, a_arm, j_arm = _arm_chain_xml('arm_r', (0.0, 0.0, 0.90), 0.36, 0.34, 0.09, c1, c2)
+            body_lines.extend(b_arm)
+            act_lines.extend(a_arm)
+            arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': j_arm, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
+            body_lines.append('      <camera name="robot_head_cam" pos="0 -0.18 1.48" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+
+        elif m == 'mobile_manipulator':
+            # Omnidirectional 4-wheel mobile base + vertical column + 6-DoF articulated arm
+            body_lines.extend([
+                f'      <geom name="robot_chassis" type="box" pos="0 0 0.16" size="0.24 0.28 0.11" rgba="{c1}" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_bumper" type="box" pos="0 0 0.08" size="0.26 0.30 0.03" rgba="0.16 0.18 0.20 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_wheel_fl" type="cylinder" pos="-0.23 0.18 0.065" quat="0.7071 0 0.7071 0" size="0.065 0.03" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_wheel_fr" type="cylinder" pos="0.23 0.18 0.065" quat="0.7071 0 0.7071 0" size="0.065 0.03" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_wheel_rl" type="cylinder" pos="-0.23 -0.18 0.065" quat="0.7071 0 0.7071 0" size="0.065 0.03" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_wheel_rr" type="cylinder" pos="0.23 -0.18 0.065" quat="0.7071 0 0.7071 0" size="0.065 0.03" rgba="0.12 0.12 0.14 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_column" type="cylinder" pos="0 -0.04 0.56" size="0.075 0.30" rgba="0.34 0.36 0.40 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_lidar" type="cylinder" pos="0 0.22 0.30" size="0.04 0.035" rgba="0.10 0.10 0.12 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_mast_head" type="box" pos="0 -0.06 1.24" size="0.07 0.06 0.045" rgba="0.20 0.22 0.26 1" contype="0" conaffinity="0"/>',
+            ])
+            b_arm, a_arm, j_arm = _arm_chain_xml('arm_r', (0.0, 0.02, 0.90), 0.36, 0.34, 0.09, c1, c2)
+            body_lines.extend(b_arm)
+            act_lines.extend(a_arm)
+            arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': j_arm, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.04 1.32" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+
+        elif m == 'wheeled_humanoid':
+            # Wheeled pedestal + elevating torso + head + dual 6-DoF articulated arms
+            body_lines.extend([
+                '      <geom name="robot_wheel_pod" type="cylinder" pos="0 0 0.11" size="0.27 0.09" rgba="0.20 0.22 0.26 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_ring_accent" type="cylinder" pos="0 0 0.205" size="0.25 0.012" rgba="0.18 0.72 0.62 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_lift_col" type="cylinder" pos="0 0 0.52" size="0.085 0.32" rgba="0.44 0.47 0.52 1" contype="0" conaffinity="0"/>',
+                f'      <geom name="robot_torso" type="box" pos="0 0 1.04" size="0.165 0.11 0.22" rgba="{c1}" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_chest_panel" type="box" pos="0 0.112 1.06" size="0.10 0.008 0.11" rgba="0.14 0.18 0.22 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_neck" type="cylinder" pos="0 0 1.29" size="0.038 0.04" rgba="0.30 0.32 0.36 1" contype="0" conaffinity="0"/>',
+                f'      <geom name="robot_head" type="box" pos="0 0.01 1.39" size="0.085 0.09 0.075" rgba="{c2}" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_visor" type="box" pos="0 0.102 1.40" size="0.072 0.006 0.032" rgba="0.08 0.12 0.18 1" contype="0" conaffinity="0"/>',
+            ])
+            br, ar, jr = _arm_chain_xml('arm_r', (0.21, 0.02, 1.15), 0.34, 0.32, 0.09, c1, c2)
+            bl, al, jl = _arm_chain_xml('arm_l', (-0.21, 0.02, 1.15), 0.34, 0.32, 0.09, c1, c2)
+            body_lines.extend(br)
+            body_lines.extend(bl)
+            act_lines.extend(ar)
+            act_lines.extend(al)
+            arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': jr, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
+            arm_specs['left'] = {'ee_body': 'arm_l_ee', 'ee_site': 'arm_l_ee_site', 'joints': jl, 'grip': ['arm_l_grip_l', 'arm_l_grip_r']}
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.12 1.40" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+
+        else:
+            # Legged bipedal humanoid (Unitree G1 29DoF + Dex3-1 class) with articulated gait legs + dual 6-DoF arms
+            body_lines.extend([
+                f'      <geom name="robot_pelvis" type="box" pos="0 0 0.78" size="0.13 0.09 0.065" rgba="{c1}" contype="0" conaffinity="0"/>',
+                # Articulated left leg
+                '      <body name="leg_l_thigh" pos="-0.10 0 0.74">',
+                '        <joint name="leg_l_hip" type="hinge" axis="1 0 0" range="-0.6 0.6" damping="5.0" armature="0.18"/>',
+                '        <geom name="g_l_thigh" type="capsule" fromto="0 0 0 0 0 -0.34" size="0.052" rgba="0.26 0.28 0.32 1" mass="1.0" contype="0" conaffinity="0"/>',
+                '        <body name="leg_l_shin" pos="0 0 -0.34">',
+                '          <joint name="leg_l_knee" type="hinge" axis="1 0 0" range="-0.1 0.9" damping="4.0" armature="0.15"/>',
+                '          <geom name="g_l_shin" type="capsule" fromto="0 0 0 0 0 -0.34" size="0.044" rgba="0.22 0.24 0.28 1" mass="0.8" contype="0" conaffinity="0"/>',
+                '          <geom name="g_l_foot" type="box" pos="0 0.03 -0.365" size="0.048 0.105 0.025" rgba="0.14 0.15 0.17 1" contype="0" conaffinity="0"/>',
+                '        </body>',
+                '      </body>',
+                # Articulated right leg
+                '      <body name="leg_r_thigh" pos="0.10 0 0.74">',
+                '        <joint name="leg_r_hip" type="hinge" axis="1 0 0" range="-0.6 0.6" damping="5.0" armature="0.18"/>',
+                '        <geom name="g_r_thigh" type="capsule" fromto="0 0 0 0 0 -0.34" size="0.052" rgba="0.26 0.28 0.32 1" mass="1.0" contype="0" conaffinity="0"/>',
+                '        <body name="leg_r_shin" pos="0 0 -0.34">',
+                '          <joint name="leg_r_knee" type="hinge" axis="1 0 0" range="-0.1 0.9" damping="4.0" armature="0.15"/>',
+                '          <geom name="g_r_shin" type="capsule" fromto="0 0 0 0 0 -0.34" size="0.044" rgba="0.22 0.24 0.28 1" mass="0.8" contype="0" conaffinity="0"/>',
+                '          <geom name="g_r_foot" type="box" pos="0 0.03 -0.365" size="0.048 0.105 0.025" rgba="0.14 0.15 0.17 1" contype="0" conaffinity="0"/>',
+                '        </body>',
+                '      </body>',
+                # Upper torso + head
+                f'      <geom name="robot_torso" type="box" pos="0 0 1.03" size="0.15 0.10 0.19" rgba="{c1}" contype="0" conaffinity="0"/>',
+                f'      <geom name="robot_chest_trim" type="box" pos="0 0.102 1.07" size="0.11 0.008 0.05" rgba="{c2}" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_neck" type="cylinder" pos="0 0 1.25" size="0.036 0.035" rgba="0.24 0.26 0.30 1" contype="0" conaffinity="0"/>',
+                '      <geom name="robot_head" type="box" pos="0 0.01 1.35" size="0.08 0.085 0.075" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>',
+                f'      <geom name="robot_visor" type="box" pos="0 0.097 1.36" size="0.068 0.006 0.026" rgba="{c2}" contype="0" conaffinity="0"/>',
+            ])
+            act_lines.extend([
+                '    <position name="act_leg_l_hip" joint="leg_l_hip" kp="180" kv="20" ctrlrange="-0.6 0.6"/>',
+                '    <position name="act_leg_l_knee" joint="leg_l_knee" kp="180" kv="20" ctrlrange="-0.1 0.9"/>',
+                '    <position name="act_leg_r_hip" joint="leg_r_hip" kp="180" kv="20" ctrlrange="-0.6 0.6"/>',
+                '    <position name="act_leg_r_knee" joint="leg_r_knee" kp="180" kv="20" ctrlrange="-0.1 0.9"/>',
+            ])
+            gait_joints = ['leg_l_hip', 'leg_l_knee', 'leg_r_hip', 'leg_r_knee']
+            br, ar, jr = _arm_chain_xml('arm_r', (0.195, 0.02, 1.13), 0.33, 0.31, 0.09, c1, c2, three_finger=True)
+            bl, al, jl = _arm_chain_xml('arm_l', (-0.195, 0.02, 1.13), 0.33, 0.31, 0.09, c1, c2, three_finger=True)
+            body_lines.extend(br)
+            body_lines.extend(bl)
+            act_lines.extend(ar)
+            act_lines.extend(al)
+            arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': jr, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
+            arm_specs['left'] = {'ee_body': 'arm_l_ee', 'ee_site': 'arm_l_ee_site', 'joints': jl, 'grip': ['arm_l_grip_l', 'arm_l_grip_r']}
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.11 1.36" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+
+        body_lines.append('    </body>')
+        return {
+            'rail_xml': rail_xml,
+            'body_xml': body_lines,
+            'actuator_xml': act_lines,
+            'arms': arm_specs,
+            'gait_joints': gait_joints,
+        }
