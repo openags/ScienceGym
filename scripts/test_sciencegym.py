@@ -10,7 +10,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from sciencegym import compile_paper, list_available_papers, list_backends, list_embodiments, make_env
+from sciencegym import (
+    build_unified_asset_manifest,
+    compile_paper,
+    list_available_papers,
+    list_backends,
+    list_device_types,
+    list_embodiments,
+    list_labware_types,
+    make_env,
+)
 from sciencegym.backends.isaacsim_backend import build_heterogeneous_parallel_usda
 from sciencegym.backends.mujoco_backend import compile_scene_to_mjcf
 from sciencegym.embodiments import create_embodiment
@@ -18,16 +27,29 @@ from sciencegym.env.oracle_solver import run_oracle
 from sciencegym.protocol.xpolicylab_adapter import BasePolicyAdapter, PolicyClient, PolicyServer
 
 
-def test_all_45_papers_compile_and_solve() -> None:
+def test_all_1000_papers_compile_and_solve() -> None:
+    curated = list_available_papers(tier='curated')
+    assert len(curated) == 45, f'Expected 45 curated papers, got {len(curated)}'
     papers = list_available_papers()
-    assert len(papers) == 45, f'Expected 45 papers (44 explorer + microplate_workflow), got {len(papers)}'
+    assert len(papers) == 1000, f'Expected 1,000 total papers (45 curated + 955 OA), got {len(papers)}'
+    total_branches = 0
     for pid in papers:
         env = make_env(pid, backend='kinematic', embodiment='wheeled_humanoid', bench_layout='standard')
         res, _ = run_oracle(env)
         assert res.passed, f'Paper {pid} failed oracle verification: {res.failure_reason}'
         assert res.report['runtime_physics_audit']['passed']
+        total_branches += len(env.spec.branches)
         env.close()
-    print(f'[PASS] All {len(papers)}/45 papers compiled & solved end-to-end on wheeled_humanoid')
+    print(f'[PASS] All {len(papers)}/1000 papers ({total_branches} branches) compiled & solved end-to-end on wheeled_humanoid')
+
+
+def test_unified_asset_library() -> None:
+    assert len(list_device_types()) == 33
+    assert len(list_labware_types()) == 14
+    manifest = build_unified_asset_manifest()
+    c = manifest['counts']
+    assert c['curated_3d_packages'] >= 20 and c['modular_instruments'] == 33 and c['labware_and_tools'] == 14 and c['robot_embodiments'] == 5
+    print(f'[PASS] Unified 3D asset catalog verified: {c}')
 
 
 def test_cooling_all_11_branches() -> None:
@@ -158,9 +180,10 @@ def test_xpolicylab_websocket_roundtrip() -> None:
 if __name__ == '__main__':
     assert set(list_backends()) == {'isaacsim', 'kinematic', 'mujoco'}
     assert {'fixed_arm', 'mobile_manipulator', 'wheeled_humanoid', 'legged_humanoid'}.issubset(set(list_embodiments()))
-    test_all_45_papers_compile_and_solve()
+    test_unified_asset_library()
+    test_all_1000_papers_compile_and_solve()
     test_cooling_all_11_branches()
     test_heterogeneous_embodiment_boundaries()
     test_interruption_recovery_and_dual_backend_exports()
     test_xpolicylab_websocket_roundtrip()
-    print('\nALL SCIENCEGYM UNIFIED ARCHITECTURE TESTS PASSED (5/5)')
+    print('\nALL SCIENCEGYM UNIFIED ARCHITECTURE TESTS PASSED (6/6)')

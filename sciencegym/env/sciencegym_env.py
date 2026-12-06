@@ -95,10 +95,20 @@ class ScienceGymEnv:
         obj = self.scene_ir.object_map()[object_id]
         bmap = self.scene_ir.bench_map()
         b = bmap.get(station_id, self.scene_ir.benches[0])
-        # Deterministic free staging slot on the target bench
-        slot = abs(hash(object_id)) % 5
-        px = b.position_m[0] - 0.24 + 0.12 * slot
-        py = b.position_m[1] - 0.20
+        # Return to exact collision-free home staging coordinate if returning to home bench
+        if abs(obj.position_m[0] - b.position_m[0]) <= b.size_m[0] * 0.48:
+            return (
+                float(obj.position_m[0]),
+                float(obj.position_m[1]),
+                float(b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002),
+            )
+        # Otherwise use deterministic index-based slot (zero PYTHONHASHSEED collision!)
+        all_ids = [o.object_id for o in self.scene_ir.objects]
+        slot = all_ids.index(object_id) if object_id in all_ids else 0
+        px = b.position_m[0] - 0.30 + 0.16 * (slot % 4)
+        px = max(b.position_m[0] - b.size_m[0] * 0.42, min(b.position_m[0] + b.size_m[0] * 0.42, px))
+        py = b.position_m[1] - 0.22 - 0.08 * (slot // 4)
+        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] + b.size_m[1] * 0.40, py))
         pz = b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002
         return (px, py, pz)
 

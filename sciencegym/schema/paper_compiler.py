@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from sciencegym.assets.labware_catalog import get_labware_spec
 from sciencegym.devices.catalog import get_device_spec
 from sciencegym.schema.lab_scene import (
     BenchIR,
@@ -35,8 +36,33 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'manifest.json'
 VIEWER_DATA_DIR = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'data'
 TASKS_DIR = REPO_ROOT / 'tasks'
+CORPUS_1000_DIR = TASKS_DIR / 'corpus_1000'
 
 BUILTIN_WORKFLOWS = ('microplate_workflow',)
+_OA_CORPUS_CACHE: dict[str, dict[str, Any]] | None = None
+
+
+def _load_oa_corpus_index() -> dict[str, dict[str, Any]]:
+    global _OA_CORPUS_CACHE
+    if _OA_CORPUS_CACHE is not None:
+        return _OA_CORPUS_CACHE
+    index: dict[str, dict[str, Any]] = {}
+    if CORPUS_1000_DIR.exists():
+        for shard in sorted(CORPUS_1000_DIR.glob('shard_*.jsonl')):
+            for line in shard.read_text(encoding='utf-8').splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                pid = rec.get('paper_id')
+                if pid:
+                    index[pid] = rec
+    _OA_CORPUS_CACHE = index
+    return index
+
+
+def clear_corpus_cache() -> None:
+    global _OA_CORPUS_CACHE
+    _OA_CORPUS_CACHE = None
 
 # Map domain / keywords to primary scientific instruments from DEVICE_CATALOG
 DOMAIN_DEFAULT_DEVICES: dict[str, list[str]] = {
@@ -96,12 +122,29 @@ DOMAIN_HINTS: dict[str, str] = {
 }
 
 
-def list_available_papers() -> list[str]:
-    papers = list(BUILTIN_WORKFLOWS)
+def list_available_papers(tier: str | None = None) -> list[str]:
+    """List available ScienceGym papers (`tier=None` -> all 1,000; `'curated'` -> 45; `'oa_compiled'` -> 955)."""
+    curated: list[str] = list(BUILTIN_WORKFLOWS)
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
-        papers.extend(f['id'] for f in manifest['families'])
-    return sorted(set(papers))
+        curated.extend(f['id'] for f in manifest['families'])
+    if tier == 'curated':
+        return sorted(set(curated))
+    oa_ids = sorted(_load_oa_corpus_index().keys())
+    if tier == 'oa_compiled':
+        return oa_ids
+    return sorted(set(curated) | set(oa_ids))
+
+
+def list_papers_by_discipline() -> dict[str, list[str]]:
+    """Group all available papers by scientific discipline."""
+    grouped: dict[str, list[str]] = {}
+    for pid in list_available_papers(tier='curated'):
+        dom = DOMAIN_HINTS.get(pid, 'biology_assays' if pid == 'microplate_workflow' else 'interdisciplinary')
+        grouped.setdefault(dom, []).append(pid)
+    for pid, rec in sorted(_load_oa_corpus_index().items()):
+        grouped.setdefault(rec.get('discipline', 'interdisciplinary'), []).append(pid)
+    return {k: sorted(v) for k, v in sorted(grouped.items())}
 
 
 def _resolve_shared(value: Any, shared: list[Any]) -> Any:
@@ -179,18 +222,18 @@ def build_lab_scene_ir(
         bench_pos_map: dict[str, tuple[float, float]] = {}
         for idx, st_id in enumerate(station_ids):
             x = (idx - (n_st - 1) / 2.0) * 1.35
-            y = 0.70
+            y = 0.66
             b = BenchIR(
                 bench_id=st_id,
                 position_m=(x, y, bench_height * 0.5),
-                size_m=(1.10, 0.72, bench_height),
+                size_m=(1.14, 0.84, bench_height),
                 friction=0.75,
             )
             benches.append(b)
             bench_pos_map[st_id] = (x, y)
             expected_friction[st_id] = b.friction
 
-        # Place devices cleanly onto their assigned station benches
+        # Place devices cleanly onto their assigned station benches (rear half, front face >= y=0.51)
         per_station: dict[str, list[str]] = {st: [] for st in station_ids}
         for dev_id in dev_ids:
             st = spec.device_stations.get(dev_id, station_ids[0])
@@ -202,7 +245,7 @@ def build_lab_scene_ir(
             offsets = [0.0] if k == 1 else [-0.26 + 0.52 * i / (k - 1) for i in range(k)]
             for i, dev_id in enumerate(st_devs):
                 dspec = get_device_spec(spec.device_types[dev_id])
-                pos = (bx + offsets[i], by + 0.04, bench_height + dspec.size_m[2] * 0.5)
+                pos = (bx + offsets[i], by + 0.08, bench_height + dspec.size_m[2] * 0.5)
                 devices.append(DeviceIR(
                     device_id=dev_id,
                     device_type=dspec.device_type,
@@ -223,16 +266,19 @@ def build_lab_scene_ir(
     dev_map = {d.device_id: d for d in devices}
     bench_map = {b.bench_id: b for b in benches}
 
-    # Place specimens on their initial bench/staging surface
+    # Place specimens on their initial bench/staging surface with collision-free spacing (>= 15 cm pitch)
     for idx, sp in enumerate(spec.specimens):
-        if sp.initial_device_id and sp.initial_device_id in dev_map:
+        b = bench_map.get(sp.initial_station_id, benches[0])
+        if sp.initial_device_id and sp.initial_device_id in dev_map and bench_layout == 'compact':
             dev = dev_map[sp.initial_device_id]
-            px = dev.position_m[0] - 0.14 + 0.09 * (idx % 4)
-            py = dev.position_m[1] - 0.22
+            px = dev.position_m[0] - 0.22 + 0.15 * (idx % 4)
+            py = max(b.position_m[1] - b.size_m[1] * 0.40, dev.position_m[1] - 0.24)
         else:
-            b = bench_map.get(sp.initial_station_id, benches[0])
-            px = b.position_m[0] - 0.30 + 0.11 * (idx % 6)
-            py = b.position_m[1] - 0.20
+            px = b.position_m[0] - 0.30 + 0.16 * (idx % 4)
+            py = b.position_m[1] - 0.28 - 0.07 * (idx // 4)
+        # Keep every specimen strictly inside its bench footprint & clear of rear instruments
+        px = max(b.position_m[0] - b.size_m[0] * 0.42, min(b.position_m[0] + b.size_m[0] * 0.42, px))
+        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] - 0.25, py))
         pz = bench_height + sp.size_m[2] * 0.5 + 0.002
         objects.append(DynamicObjectIR(
             object_id=sp.specimen_id,
@@ -941,18 +987,312 @@ def _compile_explorer_family(paper_id: str, max_ops: int = 10) -> PaperTaskSpec:
     )
 
 
+def _compile_oa_corpus_paper(paper_id: str, rec: dict[str, Any], *, max_ops: int = 8) -> PaperTaskSpec:
+    """Compile a real harvested Open-Access paper record (from tasks/corpus_1000) into PaperTaskSpec."""
+    raw_ops: list[dict[str, Any]] = list(rec.get('operations', []))[:max_ops]
+    if not raw_ops:
+        raise ValueError(f'OA paper record {paper_id!r} contains no operations')
+
+    # Assign stations cleanly: ws_prep (staging + prep), ws_process (fab/thermal/chem), ws_characterize (measurement)
+    device_types: dict[str, str] = {'prep_bench': 'storage_workbench'}
+    device_stations: dict[str, str] = {'prep_bench': 'ws_prep'}
+    station_dev_counts: dict[str, int] = {'ws_prep': 1, 'ws_process': 0, 'ws_characterize': 0}
+
+    op_dev_ids: list[str] = []
+    for idx, rop in enumerate(raw_ops):
+        dtype = rop['device_type']
+        dev_id = f'dev_{dtype}'
+        if dev_id not in device_types:
+            cat = rop.get('category', 'characterization')
+            if cat == 'sample_prep' and station_dev_counts['ws_prep'] < 2:
+                st = 'ws_prep'
+            elif cat in {'sample_prep', 'fabrication_treatment'} and station_dev_counts['ws_process'] < 2:
+                st = 'ws_process'
+            elif station_dev_counts['ws_characterize'] < 2:
+                st = 'ws_characterize'
+            elif station_dev_counts['ws_process'] < 2:
+                st = 'ws_process'
+            else:
+                st = f'ws_extra_{len(station_dev_counts)}'
+                station_dev_counts[st] = 0
+            device_types[dev_id] = dtype
+            device_stations[dev_id] = st
+            station_dev_counts[st] = station_dev_counts.get(st, 0) + 1
+        op_dev_ids.append(dev_id)
+
+    stations = [s for s in ('ws_prep', 'ws_process', 'ws_characterize') if any(st == s for st in device_stations.values())]
+    for st in device_stations.values():
+        if st not in stations:
+            stations.append(st)
+
+    # Specimens with authentic 14-class labware dimensions, masses, and colors
+    specimens: list[SpecimenSpec] = []
+    for sp in rec.get('specimens', []):
+        lw_type = sp.get('labware_type', 'coupon_plate')
+        lw = get_labware_spec(lw_type)
+        role = sp.get('role', 'sample')
+        specimens.append(SpecimenSpec(
+            specimen_id=sp['specimen_id'],
+            name=sp['name'],
+            kind=lw_type,
+            initial_station_id='ws_prep',
+            initial_device_id='prep_bench',
+            mass_kg=lw.default_mass_kg,
+            size_m=lw.default_size_m,
+            color_rgba=lw.default_rgba,
+            is_reference=(role == 'reference'),
+            is_control=(role == 'control'),
+        ))
+    if not specimens:
+        lw = get_labware_spec('coupon_plate')
+        specimens.append(SpecimenSpec(
+            'sp_1_coupon_plate', 'Primary Experimental Specimen', 'coupon_plate',
+            'ws_prep', 'prep_bench', mass_kg=lw.default_mass_kg, size_m=lw.default_size_m, color_rgba=lw.default_rgba,
+        ))
+
+    sp_primary = next((s.specimen_id for s in specimens if not s.is_reference and not s.is_control), specimens[0].specimen_id)
+    sp_ref = next((s.specimen_id for s in specimens if s.is_reference), None)
+    sp_ctrl = next((s.specimen_id for s in specimens if s.is_control), None)
+
+    # Choose domain-appropriate precision lab tool
+    disc = rec.get('discipline', 'interdisciplinary')
+    tool_kind = 'micropipette' if disc in {'biology_assays', 'soft_matter_microfluidics', 'analytical_environmental'} else (
+        'vacuum_pen' if disc in {'electronics_devices', 'photonics_optics', 'materials_energy'} else 'tweezers'
+    )
+    tlw = get_labware_spec(tool_kind)
+    tools = [
+        ToolSpec(tool_kind, tlw.display_name, tool_kind, 'ws_prep', mass_kg=tlw.default_mass_kg, size_m=tlw.default_size_m),
+    ]
+
+    operations: list[OperationSpec] = []
+    calibrated_devs: set[str] = set()
+    bg_devs: set[str] = set()
+    prev_op_id: str | None = None
+
+    for idx, (rop, dev_id) in enumerate(zip(raw_ops, op_dev_ids)):
+        dtype = rop['device_type']
+        dspec = get_device_spec(dtype)
+        st_id = device_stations[dev_id]
+        op_id = rop['op_id']
+        cat = rop.get('category', 'characterization')
+        params = dict(rop.get('parameters') or {})
+        run_btn = next((b for b in dspec.default_buttons if b in {'SAMPLE', 'CAPTURE', 'ACQUIRE', 'START'}), 'START')
+
+        # If instrument requires calibration or reference background, emit authentic calibration/reference step first
+        if (dspec.requires_calibration and dev_id not in calibrated_devs) or (dspec.requires_background_before_sample and dev_id not in bg_devs):
+            cal_op_id = f'CAL_{idx + 1:02d}_{dtype.upper()}'
+            cal_skills: list[SkillStep] = [SkillStep('navigate', {'station_id': st_id})]
+            if dspec.requires_calibration and dev_id not in calibrated_devs:
+                cbtn = next((b for b in dspec.default_buttons if b in {'CAL', 'ALIGN', 'TARE', 'ZERO'}), 'CAL')
+                cal_skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': cbtn}))
+                calibrated_devs.add(dev_id)
+            if dspec.requires_background_before_sample and dev_id not in bg_devs:
+                ref_obj = sp_ref or sp_primary
+                if sp_ref is not None:
+                    cal_skills.extend([
+                        SkillStep('navigate', {'station_id': 'ws_prep'}),
+                        SkillStep('pick', {'object_id': ref_obj}),
+                        SkillStep('navigate', {'station_id': st_id}),
+                    ])
+                    if dspec.has_lid:
+                        cal_skills.append(SkillStep('open', {'device_id': dev_id}))
+                    cal_skills.append(SkillStep('mount', {'object_id': ref_obj, 'device_id': dev_id}))
+                    if dspec.has_lid:
+                        cal_skills.append(SkillStep('close', {'device_id': dev_id}))
+                bg_btn = 'BACKGROUND' if 'BACKGROUND' in dspec.default_buttons else 'BASELINE'
+                cal_skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': bg_btn}))
+                cal_skills.append(SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 1.0}))
+                if sp_ref is not None:
+                    if dspec.has_lid:
+                        cal_skills.append(SkillStep('open', {'device_id': dev_id}))
+                    cal_skills.append(SkillStep('unmount', {'object_id': ref_obj, 'device_id': dev_id}))
+                    if dspec.has_lid:
+                        cal_skills.append(SkillStep('close', {'device_id': dev_id}))
+                    cal_skills.extend([
+                        SkillStep('navigate', {'station_id': 'ws_prep'}),
+                        SkillStep('place', {'object_id': ref_obj, 'station_id': 'ws_prep'}),
+                    ])
+                bg_devs.add(dev_id)
+
+            operations.append(OperationSpec(
+                op_id=cal_op_id,
+                title=f'{dspec.display_name} Calibration & Reference Baseline',
+                category='calibration_reference',
+                station_id=st_id,
+                device_id=dev_id,
+                specimen_ids=[sp_ref] if sp_ref else [],
+                requires_ops=[prev_op_id] if prev_op_id else [],
+                control_role='reference',
+                skills=cal_skills,
+                source_refs=[rop.get('source_sentence', '')],
+            ))
+            prev_op_id = cal_op_id
+
+        # Main hands-on instrument operation grounded in verbatim Methods parameters
+        skills: list[SkillStep] = [
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('pick', {'object_id': sp_primary}),
+            SkillStep('navigate', {'station_id': st_id}),
+        ]
+        if dspec.has_lid:
+            skills.append(SkillStep('open', {'device_id': dev_id}))
+        skills.append(SkillStep('mount', {'object_id': sp_primary, 'device_id': dev_id}))
+        if dspec.has_lid:
+            skills.append(SkillStep('close', {'device_id': dev_id}))
+        skills.append(SkillStep('set_parameter', {'device_id': dev_id, 'key': 'protocol_op', 'value': op_id}))
+        for pk, pv in list(params.items())[:3]:
+            skills.append(SkillStep('set_parameter', {'device_id': dev_id, 'key': pk, 'value': pv}))
+        skills.extend([
+            SkillStep('press_button', {'device_id': dev_id, 'button': run_btn}),
+            SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 1.5}),
+            SkillStep('read_instrument', {'device_id': dev_id}),
+        ])
+        if dspec.has_lid:
+            skills.append(SkillStep('open', {'device_id': dev_id}))
+        skills.append(SkillStep('unmount', {'object_id': sp_primary, 'device_id': dev_id}))
+        if dspec.has_lid:
+            skills.append(SkillStep('close', {'device_id': dev_id}))
+        skills.extend([
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('place', {'object_id': sp_primary, 'station_id': 'ws_prep'}),
+        ])
+
+        operations.append(OperationSpec(
+            op_id=op_id,
+            title=f'{dspec.display_name} ({rop.get("matched_term", dtype)})',
+            category=cat,
+            station_id=st_id,
+            device_id=dev_id,
+            specimen_ids=[sp_primary],
+            requires_ops=[prev_op_id] if prev_op_id else [],
+            requires_calibration_of=[dev_id] if dspec.requires_calibration else [],
+            requires_background_of=[dev_id] if dspec.requires_background_before_sample else [],
+            skills=skills,
+            source_refs=[rop.get('source_sentence', '')],
+            is_closeout=(idx == len(raw_ops) - 1 and sp_ctrl is None),
+        ))
+        prev_op_id = op_id
+
+    # If the paper explicitly declared a control sample, add a real control measurement branch step
+    if sp_ctrl is not None:
+        last_dev = op_dev_ids[-1]
+        dspec = get_device_spec(device_types[last_dev])
+        st_id = device_stations[last_dev]
+        run_btn = next((b for b in dspec.default_buttons if b in {'SAMPLE', 'CAPTURE', 'ACQUIRE', 'START'}), 'START')
+        c_skills: list[SkillStep] = [
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('pick', {'object_id': sp_ctrl}),
+            SkillStep('navigate', {'station_id': st_id}),
+        ]
+        if dspec.has_lid:
+            c_skills.append(SkillStep('open', {'device_id': last_dev}))
+        c_skills.append(SkillStep('mount', {'object_id': sp_ctrl, 'device_id': last_dev}))
+        if dspec.has_lid:
+            c_skills.append(SkillStep('close', {'device_id': last_dev}))
+        c_skills.extend([
+            SkillStep('press_button', {'device_id': last_dev, 'button': run_btn}),
+            SkillStep('wait_process', {'device_id': last_dev, 'duration_s': 1.2}),
+            SkillStep('read_instrument', {'device_id': last_dev}),
+        ])
+        if dspec.has_lid:
+            c_skills.append(SkillStep('open', {'device_id': last_dev}))
+        c_skills.append(SkillStep('unmount', {'object_id': sp_ctrl, 'device_id': last_dev}))
+        if dspec.has_lid:
+            c_skills.append(SkillStep('close', {'device_id': last_dev}))
+        c_skills.extend([
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('place', {'object_id': sp_ctrl, 'station_id': 'ws_prep'}),
+        ])
+        operations.append(OperationSpec(
+            op_id='OP_CONTROL_VALIDATION',
+            title=f'Control Validation on {dspec.display_name}',
+            category='control_comparison',
+            station_id=st_id,
+            device_id=last_dev,
+            specimen_ids=[sp_ctrl],
+            requires_ops=[prev_op_id] if prev_op_id else [],
+            requires_calibration_of=[last_dev] if dspec.requires_calibration else [],
+            requires_background_of=[last_dev] if dspec.requires_background_before_sample else [],
+            control_role='control',
+            skills=c_skills,
+            is_closeout=True,
+        ))
+
+    req_controls = []
+    if any(o.control_role == 'reference' for o in operations):
+        req_controls.append('reference')
+    if any(o.control_role == 'control' for o in operations):
+        req_controls.append('control')
+
+    branches: list[BranchSpec] = [
+        BranchSpec(
+            branch_id='MAIN_PROTOCOL',
+            title=f'{rec["title"]} (Full Paper Workflow)',
+            operation_ids=[o.op_id for o in operations],
+            required_controls=req_controls,
+        ),
+    ]
+    prep_ops = [o.op_id for o in operations if o.category in {'sample_prep', 'fabrication_treatment'}]
+    char_ops = [o.op_id for o in operations if o.category in {'calibration_reference', 'characterization', 'control_comparison'}]
+    if prep_ops and len(prep_ops) < len(operations):
+        branches.append(BranchSpec(
+            branch_id='PREP_AND_FABRICATION',
+            title='Sample Preparation & Treatment Stage',
+            operation_ids=prep_ops,
+        ))
+    if char_ops and len(char_ops) < len(operations):
+        branches.append(BranchSpec(
+            branch_id='CHARACTERIZATION_ASSAY',
+            title='Calibration, Characterization & Control Assay Stage',
+            operation_ids=char_ops,
+            required_controls=req_controls,
+        ))
+
+    return PaperTaskSpec(
+        paper_id=paper_id,
+        title=rec['title'],
+        doi=rec['doi'],
+        domain=disc,
+        scope='oa_methods_compiled',
+        source_folder=f'tasks/corpus_1000 ({rec.get("pmcid", "")})',
+        stations=stations,
+        device_types=device_types,
+        device_stations=device_stations,
+        specimens=specimens,
+        tools=tools,
+        operations=operations,
+        branches=branches,
+        contract=ContractSpec(
+            required_operation_ids=[o.op_id for o in operations],
+            required_controls=req_controls,
+        ),
+        metadata={
+            'tier': 'oa_compiled',
+            'pmcid': rec.get('pmcid', ''),
+            'journal': rec.get('journal', ''),
+            'year': rec.get('year', 0),
+            'methods_chars': rec.get('methods_chars', 0),
+            'compiled_branches': len(branches),
+        },
+    )
+
+
 def compile_paper(
     paper_id: str,
     *,
     bench_layout: str = 'standard',
     max_ops: int = 8,
 ) -> tuple[PaperTaskSpec, LabSceneIR]:
-    """Compile a paper ID into its executable PaperTaskSpec and backend-agnostic LabSceneIR."""
+    """Compile any of the 1,000 ScienceGym paper IDs into PaperTaskSpec and backend-agnostic LabSceneIR."""
     if paper_id == 'cooling':
         spec = _compile_cooling_full_11_branches()
     elif paper_id == 'microplate_workflow':
         spec = _compile_microplate_workflow()
     else:
-        spec = _compile_explorer_family(paper_id, max_ops=max_ops)
+        oa_idx = _load_oa_corpus_index()
+        if paper_id in oa_idx:
+            spec = _compile_oa_corpus_paper(paper_id, oa_idx[paper_id], max_ops=max_ops)
+        else:
+            spec = _compile_explorer_family(paper_id, max_ops=max_ops)
     scene = build_lab_scene_ir(spec, bench_layout=bench_layout)
     return spec, scene

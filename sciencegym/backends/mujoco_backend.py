@@ -16,9 +16,62 @@ from typing import Any
 
 import numpy as np
 
+from sciencegym.assets.labware_catalog import classify_labware_shape
 from sciencegym.backends.base import RuntimePhysicsAudit, SimBackend
 from sciencegym.embodiments.base import BaseEmbodiment
-from sciencegym.schema.lab_scene import DeviceIR, LabSceneIR
+from sciencegym.schema.lab_scene import DeviceIR, DynamicObjectIR, LabSceneIR
+
+
+def _object_visual_parts_xml(obj: DynamicObjectIR) -> list[str]:
+    """Generate recognizable 3D labware / specimen / tool visual parts around collision proxy."""
+    shape = classify_labware_shape(obj.object_id, obj.name, obj.kind)
+    hx, hy, hz = obj.size_m[0] * 0.5, obj.size_m[1] * 0.5, obj.size_m[2] * 0.5
+    lines: list[str] = []
+    if shape == 'microplate_96':
+        # Recessed 4x6 visual well-array decal on top of microplate
+        for ix in range(4):
+            for iy in range(3):
+                wx = (-0.60 + 0.40 * ix) * hx
+                wy = (-0.52 + 0.52 * iy) * hy
+                lines.append(
+                    f'      <geom name="{obj.object_id}_w_{ix}_{iy}" type="cylinder" pos="{wx:.4f} {wy:.4f} {hz + 0.001:.4f}" '
+                    f'size="{hx * 0.12:.4f} 0.0015" rgba="0.22 0.54 0.86 0.85" contype="0" conaffinity="0"/>'
+                )
+    elif shape in {'beaker', 'flask', 'conical_vial'}:
+        r = max(hx, hy) * 0.92
+        lines.append(
+            f'      <geom name="{obj.object_id}_cyl" type="cylinder" pos="0 0 0" '
+            f'size="{r:.4f} {hz:.4f}" rgba="0.72 0.86 0.95 0.65" contype="0" conaffinity="0"/>'
+        )
+        lines.append(
+            f'      <geom name="{obj.object_id}_liq" type="cylinder" pos="0 0 {-hz * 0.25:.4f}" '
+            f'size="{r * 0.86:.4f} {hz * 0.55:.4f}" rgba="0.24 0.64 0.88 0.88" contype="0" conaffinity="0"/>'
+        )
+        if shape == 'flask':
+            lines.append(
+                f'      <geom name="{obj.object_id}_neck" type="cylinder" pos="0 0 {hz + 0.014:.4f}" '
+                f'size="{r * 0.42:.4f} 0.015" rgba="0.78 0.90 0.96 0.72" contype="0" conaffinity="0"/>'
+            )
+        elif shape == 'conical_vial':
+            lines.append(
+                f'      <geom name="{obj.object_id}_cap" type="cylinder" pos="0 0 {hz + 0.007:.4f}" '
+                f'size="{r * 1.05:.4f} 0.008" rgba="0.18 0.44 0.82 1.0" contype="0" conaffinity="0"/>'
+            )
+    elif shape in {'petri_dish', 'wafer_disc', 'gold_reference'}:
+        r = max(hx, hy)
+        col = '0.88 0.72 0.22 1' if shape == 'gold_reference' else ('0.30 0.40 0.58 1' if shape == 'wafer_disc' else '0.92 0.80 0.84 0.85')
+        lines.append(
+            f'      <geom name="{obj.object_id}_disc" type="cylinder" pos="0 0 0.001" '
+            f'size="{r:.4f} {hz:.4f}" rgba="{col}" contype="0" conaffinity="0"/>'
+        )
+    elif shape == 'micropipette':
+        lines.extend([
+            f'      <geom name="{obj.object_id}_tip" type="cylinder" pos="0 {hy + 0.015:.4f} 0" quat="0.7071 0.7071 0 0" '
+            f'size="0.004 0.022" rgba="0.92 0.94 0.96 0.9" contype="0" conaffinity="0"/>',
+            f'      <geom name="{obj.object_id}_plunger" type="cylinder" pos="0 {-hy - 0.010:.4f} 0" quat="0.7071 0.7071 0 0" '
+            f'size="0.008 0.012" rgba="0.88 0.30 0.22 1" contype="0" conaffinity="0"/>',
+        ])
+    return lines
 
 
 def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
@@ -128,6 +181,62 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'size="0.012 {hy * 0.75:.4f} 0.05" rgba="0.88 0.88 0.90 1" contype="0" conaffinity="0"/>',
             f'      <geom name="{dev.device_id}_mast" type="cylinder" pos="{hx * 0.82:.4f} {hy * 0.65:.4f} {hz + 0.14:.4f}" '
             f'size="0.012 0.14" rgba="0.50 0.54 0.58 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'electron_microscope', 'afm_microscope', 'nmr_spectrometer'}:
+        # Tall vertical electron / magnet / AFM column + control console
+        lines.extend([
+            f'      <geom name="{dev.device_id}_col" type="cylinder" pos="0 {hy * 0.10:.4f} {hz + 0.13:.4f}" '
+            f'size="{min(hx, hy) * 0.34:.4f} 0.13" rgba="0.72 0.76 0.82 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_ring" type="cylinder" pos="0 {hy * 0.10:.4f} {hz + 0.24:.4f}" '
+            f'size="{min(hx, hy) * 0.40:.4f} 0.018" rgba="0.18 0.38 0.62 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_scr" type="box" pos="0 {-hy - 0.008:.4f} {hz * 0.15:.4f}" '
+            f'size="{hx * 0.62:.4f} 0.008 {hz * 0.32:.4f}" rgba="0.10 0.22 0.36 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'xrd_diffractometer', 'raman_spectrometer', 'plate_reader'}:
+        # Safety viewport + goniometer / optical turret accent
+        lines.extend([
+            f'      <geom name="{dev.device_id}_view" type="box" pos="0 {-hy - 0.007:.4f} {hz * 0.08:.4f}" '
+            f'size="{hx * 0.68:.4f} 0.007 {hz * 0.46:.4f}" rgba="0.22 0.30 0.38 0.78" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_status" type="box" pos="{hx * 0.55:.4f} {-hy - 0.011:.4f} {hz * 0.72:.4f}" '
+            f'size="0.032 0.005 0.012" rgba="0.92 0.64 0.16 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'tube_furnace', 'sputter_evaporator', 'cryostat_stage'}:
+        # Cylindrical reactor / bell-jar / cryostat dome
+        lines.extend([
+            f'      <geom name="{dev.device_id}_cyl" type="cylinder" pos="0 0 {hz + 0.075:.4f}" '
+            f'quat="0.7071 0 0.7071 0" size="{min(hy, hz) * 0.52:.4f} {hx * 0.72:.4f}" rgba="0.62 0.66 0.72 0.85" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_pid" type="box" pos="0 {-hy - 0.009:.4f} {-hz * 0.20:.4f}" '
+            f'size="{hx * 0.55:.4f} 0.009 {hz * 0.28:.4f}" rgba="0.14 0.18 0.22 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'glovebox', 'fume_hood_reactor'}:
+        # Transparent acrylic chamber front + dual circular glove ports (glovebox) or sash bar
+        lines.extend([
+            f'      <geom name="{dev.device_id}_sash" type="box" pos="0 {-hy - 0.006:.4f} {hz * 0.12:.4f}" '
+            f'size="{hx * 0.84:.4f} 0.006 {hz * 0.62:.4f}" rgba="0.72 0.86 0.94 0.42" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_port_l" type="cylinder" pos="{-hx * 0.36:.4f} {-hy - 0.012:.4f} {-hz * 0.08:.4f}" '
+            f'quat="0.7071 0.7071 0 0" size="0.048 0.008" rgba="0.18 0.22 0.26 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_port_r" type="cylinder" pos="{hx * 0.36:.4f} {-hy - 0.012:.4f} {-hz * 0.08:.4f}" '
+            f'quat="0.7071 0.7071 0 0" size="0.048 0.008" rgba="0.18 0.22 0.26 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'pcr_thermocycler', 'centrifuge', 'spin_coater'}:
+        # Angled control display + rotary status dial
+        lines.extend([
+            f'      <geom name="{dev.device_id}_lcd" type="box" pos="0 {-hy - 0.008:.4f} {-hz * 0.08:.4f}" '
+            f'size="{hx * 0.62:.4f} 0.008 {hz * 0.38:.4f}" rgba="0.12 0.30 0.48 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_btn" type="box" pos="{hx * 0.42:.4f} {-hy - 0.013:.4f} {-hz * 0.10:.4f}" '
+            f'size="0.018 0.005 0.014" rgba="0.22 0.78 0.42 1" contype="0" conaffinity="0"/>',
+        ])
+    elif dt in {'potentiostat_cell', 'hplc_chromatograph', 'microfluidic_pump'}:
+        # Stacked analytical module seams + reagent bottles / electrode leads
+        lines.extend([
+            f'      <geom name="{dev.device_id}_mod1" type="box" pos="0 {-hy - 0.007:.4f} {hz * 0.35:.4f}" '
+            f'size="{hx * 0.84:.4f} 0.007 {hz * 0.22:.4f}" rgba="0.18 0.24 0.32 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_mod2" type="box" pos="0 {-hy - 0.007:.4f} {-hz * 0.25:.4f}" '
+            f'size="{hx * 0.84:.4f} 0.007 {hz * 0.22:.4f}" rgba="0.24 0.34 0.44 1" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_bottle_l" type="cylinder" pos="{-hx * 0.45:.4f} {hy * 0.35:.4f} {hz + 0.045:.4f}" '
+            f'size="0.026 0.045" rgba="0.72 0.86 0.94 0.75" contype="0" conaffinity="0"/>',
+            f'      <geom name="{dev.device_id}_bottle_r" type="cylinder" pos="{hx * 0.45:.4f} {hy * 0.35:.4f} {hz + 0.045:.4f}" '
+            f'size="0.026 0.045" rgba="0.86 0.74 0.42 0.80" contype="0" conaffinity="0"/>',
         ])
     else:
         # Clean instrument front panel bezel for remaining modular instruments
@@ -253,6 +362,7 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
             f'      <geom name="{obj.object_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
             f'mass="{obj.mass_kg:.4f}" rgba="{rgba}" friction="{obj.friction:.4f} 0.005 0.0001"/>'
         )
+        lines.extend(_object_visual_parts_xml(obj))
         lines.append('    </body>')
         for aname in arm_names:
             ee_body = robot_meta['arms'][aname]['ee_body']
@@ -523,11 +633,13 @@ class MuJoCoBackend(SimBackend):
         aname = self._arm_holding(object_id)
         if aname is None:
             return {'ok': False, 'error': f'Object {object_id!r} is not currently held'}
-        clearance = min(0.10, max(0.05, self.embodiment.spec.work_height_max_m - float(place_xyz[2]) - 0.005))
-        res_hi = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), float(place_xyz[2]) + clearance), arm_name=aname)
+        z_max = self.embodiment.spec.work_height_max_m - 0.008
+        z_hi = min(z_max, float(place_xyz[2]) + 0.09)
+        z_lo = min(z_max, float(place_xyz[2]) + 0.03)
+        res_hi = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_hi), arm_name=aname)
         if not res_hi['ok']:
             return res_hi
-        res_lo = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), float(place_xyz[2]) + 0.035), arm_name=aname)
+        res_lo = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_lo), arm_name=aname)
         if not res_lo['ok']:
             return res_lo
         eq_id = self._grasp_eq_map[(aname, object_id)]

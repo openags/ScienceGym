@@ -104,13 +104,13 @@ def _arm_chain_xml(
     ])
 
     acts = [
-        f'    <position name="act_{j1}" joint="{j1}" kp="420" kv="28" ctrlrange="-2.6 2.6"/>',
-        f'    <position name="act_{j2}" joint="{j2}" kp="480" kv="32" ctrlrange="-2.1 2.1"/>',
-        f'    <position name="act_{j3}" joint="{j3}" kp="420" kv="28" ctrlrange="-2.5 2.5"/>',
-        f'    <position name="act_{j4}" joint="{j4}" kp="300" kv="20" ctrlrange="-2.2 2.2"/>',
-        f'    <position name="act_{j5}" joint="{j5}" kp="220" kv="16" ctrlrange="-2.8 2.8"/>',
-        f'    <position name="act_{g_l}" joint="{g_l}" kp="40" kv="6" ctrlrange="-0.022 0.018"/>',
-        f'    <position name="act_{g_r}" joint="{g_r}" kp="40" kv="6" ctrlrange="-0.022 0.018"/>',
+        f'    <position name="act_{j1}" joint="{j1}" kp="260" kv="26" ctrlrange="-2.6 2.6" forcerange="-65 65"/>',
+        f'    <position name="act_{j2}" joint="{j2}" kp="300" kv="28" ctrlrange="-2.1 2.1" forcerange="-75 75"/>',
+        f'    <position name="act_{j3}" joint="{j3}" kp="260" kv="26" ctrlrange="-2.5 2.5" forcerange="-65 65"/>',
+        f'    <position name="act_{j4}" joint="{j4}" kp="200" kv="20" ctrlrange="-2.2 2.2" forcerange="-50 50"/>',
+        f'    <position name="act_{j5}" joint="{j5}" kp="160" kv="16" ctrlrange="-2.8 2.8" forcerange="-40 40"/>',
+        f'    <position name="act_{g_l}" joint="{g_l}" kp="35" kv="6" ctrlrange="-0.022 0.018" forcerange="-15 15"/>',
+        f'    <position name="act_{g_r}" joint="{g_r}" kp="35" kv="6" ctrlrange="-0.022 0.018" forcerange="-15 15"/>',
     ]
     ik_joints = [j1, j2, j3, j4, j5]
     return body, acts, ik_joints
