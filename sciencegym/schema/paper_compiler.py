@@ -1,0 +1,839 @@
+"""Unified paper compiler turning repository task definitions into executable PaperTaskSpec + LabSceneIR.
+
+Compiles:
+  - All 44 frozen explorer families in viewer/task_explorer_v1/data/*.json (+ tasks/*)
+  - The full 11-branch directional radiative cooling benchmark ('cooling')
+  - The 6-station microplate preparation/dosing/culture/imaging workflow ('microplate_workflow')
+  - Any newly extracted paper JSON conforming to the minimal paper record schema.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from sciencegym.devices.catalog import get_device_spec
+from sciencegym.schema.lab_scene import (
+    BenchIR,
+    CameraIR,
+    DeviceIR,
+    DynamicObjectIR,
+    LabSceneIR,
+)
+from sciencegym.schema.task_spec import (
+    BranchSpec,
+    ContractSpec,
+    OperationSpec,
+    PaperTaskSpec,
+    SkillStep,
+    SpecimenSpec,
+    ToolSpec,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_PATH = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'manifest.json'
+VIEWER_DATA_DIR = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'data'
+TASKS_DIR = REPO_ROOT / 'tasks'
+
+BUILTIN_WORKFLOWS = ('microplate_workflow',)
+
+# Map domain / keywords to primary scientific instruments from DEVICE_CATALOG
+DOMAIN_DEFAULT_DEVICES: dict[str, list[str]] = {
+    'acoustics': ['fabrication_station', 'acoustic_rig'],
+    'optics_photonics': ['optical_bench', 'uv_vis_spectrometer'],
+    'microscopy_metrology': ['pipetting_station', 'optical_microscope'],
+    'mechanical_metamaterials': ['fabrication_station', 'tensile_tester'],
+    'electronics_quantum': ['spin_coater', 'electrical_prober'],
+    'thermal_energy': ['fabrication_station', 'ftir_spectrometer', 'outdoor_test_rig'],
+    'soft_matter_fluids': ['pipetting_station', 'optical_microscope', 'hotplate_stirrer'],
+    'materials_manufacturing': ['fabrication_station', 'vacuum_oven', 'tensile_tester'],
+    'geophysics_planetary': ['analytical_balance', 'vacuum_oven', 'optical_microscope'],
+}
+
+KEYWORD_DEVICE_MAP: list[tuple[tuple[str, ...], str]] = [
+    (('ftir', 'infrared', 'emissiv'), 'ftir_spectrometer'),
+    (('uv-vis', 'uv_vis', 'spectrophot', 'reflectance', 'transmittance'), 'uv_vis_spectrometer'),
+    (('microscop', 'confocal', 'dispim', 'afm', 'imaging', 'fluoresc'), 'optical_microscope'),
+    (('pipett', 'microplate', 'droplet', 'dosing', 'wetting', 'reagent', 'solution'), 'pipetting_station'),
+    (('incubat', 'culture'), 'incubator'),
+    (('hotplate', 'stir', 'heat', 'thermal'), 'hotplate_stirrer'),
+    (('balance', 'weigh', 'mass'), 'analytical_balance'),
+    (('oven', 'anneal', 'vacuum', 'dry', 'cure'), 'vacuum_oven'),
+    (('centrifug',), 'centrifuge'),
+    (('tensile', 'compress', 'instron', 'strain', 'origami', 'mechanical', 'shear'), 'tensile_tester'),
+    (('spin', 'coat', 'deposit', 'film'), 'spin_coater'),
+    (('laser', 'optical', 'interferom', 'hologra', 'speckle', 'wavefront'), 'optical_bench'),
+    (('transistor', 'varactor', 'probe', 'iv', 'rf', 'hall', 'electric'), 'electrical_prober'),
+    (('acoustic', 'horn', 'sound', 'ultrasound', 'microphone'), 'acoustic_rig'),
+    (('clean', 'rinse', 'wash'), 'cleaning_bath'),
+    (('print', 'cut', 'fabricat', 'mold', 'assembl', 'fold'), 'fabrication_station'),
+    (('solar', 'outdoor', 'radiative', 'sun', 'sky'), 'outdoor_test_rig'),
+]
+
+DOMAIN_HINTS: dict[str, str] = {
+    'acoustic': 'acoustics', 'horn_acoustics': 'acoustics', 'wavefront': 'acoustics',
+    'bianisotropic': 'acoustics', 'edge': 'acoustics',
+    'atmospheric_optics': 'optics_photonics', 'laser_control': 'optics_photonics',
+    'midinfrared': 'optics_photonics', 'scattering': 'optics_photonics',
+    'hydrogel_optical': 'optics_photonics', 'sucrose_metrology': 'optics_photonics',
+    'microsphere': 'microscopy_metrology', 'afm_metrology': 'microscopy_metrology',
+    'microscopy': 'microscopy_metrology', 'dispim': 'microscopy_metrology',
+    'lockable_origami': 'mechanical_metamaterials', 'origami_memory': 'mechanical_metamaterials',
+    'ring_origami': 'mechanical_metamaterials', 'conformal': 'mechanical_metamaterials',
+    'arcmorph': 'mechanical_metamaterials', 'gear': 'mechanical_metamaterials',
+    'mechanical_logic': 'mechanical_metamaterials', 'mechanical_backprop': 'mechanical_metamaterials',
+    'beaded': 'mechanical_metamaterials', 'chiral': 'mechanical_metamaterials',
+    'prismatic': 'mechanical_metamaterials', 'woven': 'mechanical_metamaterials',
+    'cold_shape': 'mechanical_metamaterials', 'actuator_metrology': 'mechanical_metamaterials',
+    'transistor': 'electronics_quantum', 'varactor': 'electronics_quantum', 'qha': 'electronics_quantum',
+    'cooling': 'thermal_energy', 'solar_water': 'thermal_energy', 'thermalmeta': 'thermal_energy',
+    'thermoelectric': 'thermal_energy', 'perovskite': 'thermal_energy',
+    'wetting': 'soft_matter_fluids', 'frictional': 'soft_matter_fluids',
+    'granular_assembly': 'soft_matter_fluids', 'thermal_jamming': 'soft_matter_fluids',
+    'emvp': 'materials_manufacturing', 'fibre': 'materials_manufacturing',
+    'martian_geophysics': 'geophysics_planetary',
+}
+
+
+def list_available_papers() -> list[str]:
+    papers = list(BUILTIN_WORKFLOWS)
+    if MANIFEST_PATH.exists():
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
+        papers.extend(f['id'] for f in manifest['families'])
+    return sorted(set(papers))
+
+
+def _resolve_shared(value: Any, shared: list[Any]) -> Any:
+    if isinstance(value, dict) and set(value.keys()) == {'$shared'} and isinstance(value['$shared'], int):
+        idx = value['$shared']
+        if 0 <= idx < len(shared):
+            return _resolve_shared(shared[idx], shared)
+    if isinstance(value, list):
+        return [_resolve_shared(v, shared) for v in value]
+    if isinstance(value, dict):
+        return {k: _resolve_shared(v, shared) for k, v in value.items()}
+    return value
+
+
+def build_lab_scene_ir(
+    spec: PaperTaskSpec,
+    *,
+    bench_layout: str = 'standard',
+) -> LabSceneIR:
+    """Auto-assemble a clean collision-free LabSceneIR from any PaperTaskSpec.
+
+    bench_layout:
+      - 'compact': places all devices on a single 1.45 m tabletop bench so fixed-base
+        tabletop arms can reach every station natively.
+      - 'standard': places stations across separated laboratory benches (spacing 1.45 m)
+        so multi-station navigation differentiates mobile/wheeled/legged robots from
+        fixed-base arms.
+    """
+    benches: list[BenchIR] = []
+    devices: list[DeviceIR] = []
+    objects: list[DynamicObjectIR] = []
+    expected_friction: dict[str, float] = {'floor': 0.90}
+
+    bench_height = 0.78
+    station_ids = list(spec.stations)
+    dev_ids = list(spec.device_types.keys())
+
+    if bench_layout == 'compact':
+        b = BenchIR(
+            bench_id='bench_main',
+            position_m=(0.0, 0.45, bench_height * 0.5),
+            size_m=(1.50, 0.72, bench_height),
+            friction=0.75,
+        )
+        benches.append(b)
+        expected_friction['bench_main'] = b.friction
+        n_dev = max(1, len(dev_ids))
+        xs = [0.0] if n_dev == 1 else [-0.52 + 1.04 * i / (n_dev - 1) for i in range(n_dev)]
+        for i, dev_id in enumerate(dev_ids):
+            dspec = get_device_spec(spec.device_types[dev_id])
+            # Scale down slightly in compact tabletop mode so everything sits cleanly within 0.85 m reach
+            sx = min(dspec.size_m[0], 0.28)
+            sy = min(dspec.size_m[1], 0.26)
+            sz = min(dspec.size_m[2], 0.20)
+            pos = (xs[i], 0.44, bench_height + sz * 0.5)
+            devices.append(DeviceIR(
+                device_id=dev_id,
+                device_type=dspec.device_type,
+                bench_id='bench_main',
+                position_m=pos,
+                size_m=(sx, sy, sz),
+                color_rgba=dspec.color_rgba,
+                has_lid=dspec.has_lid,
+                lid_open_angle_rad=dspec.lid_open_angle_rad,
+                port_local_offset_m=(0.0, 0.0, sz * 0.5 + 0.015),
+                button_labels=list(dspec.default_buttons),
+                friction=dspec.friction,
+            ))
+            expected_friction[dev_id] = dspec.friction
+        spawn_xy = (0.0, -0.05)
+    else:
+        # Arrange distinct benches along an open-front U/row layout
+        # Bench spacing 1.35 m along X so mobile/wheeled/legged robots navigate between stations
+        n_st = max(1, len(station_ids))
+        bench_pos_map: dict[str, tuple[float, float]] = {}
+        for idx, st_id in enumerate(station_ids):
+            x = (idx - (n_st - 1) / 2.0) * 1.35
+            y = 0.70
+            b = BenchIR(
+                bench_id=st_id,
+                position_m=(x, y, bench_height * 0.5),
+                size_m=(1.10, 0.72, bench_height),
+                friction=0.75,
+            )
+            benches.append(b)
+            bench_pos_map[st_id] = (x, y)
+            expected_friction[st_id] = b.friction
+
+        # Place devices cleanly onto their assigned station benches
+        per_station: dict[str, list[str]] = {st: [] for st in station_ids}
+        for dev_id in dev_ids:
+            st = spec.device_stations.get(dev_id, station_ids[0])
+            per_station.setdefault(st, []).append(dev_id)
+
+        for st_id, st_devs in per_station.items():
+            bx, by = bench_pos_map[st_id]
+            k = max(1, len(st_devs))
+            offsets = [0.0] if k == 1 else [-0.26 + 0.52 * i / (k - 1) for i in range(k)]
+            for i, dev_id in enumerate(st_devs):
+                dspec = get_device_spec(spec.device_types[dev_id])
+                pos = (bx + offsets[i], by + 0.04, bench_height + dspec.size_m[2] * 0.5)
+                devices.append(DeviceIR(
+                    device_id=dev_id,
+                    device_type=dspec.device_type,
+                    bench_id=st_id,
+                    position_m=pos,
+                    size_m=dspec.size_m,
+                    color_rgba=dspec.color_rgba,
+                    has_lid=dspec.has_lid,
+                    lid_open_angle_rad=dspec.lid_open_angle_rad,
+                    port_local_offset_m=(0.0, 0.0, dspec.size_m[2] * 0.5 + 0.015),
+                    button_labels=list(dspec.default_buttons),
+                    friction=dspec.friction,
+                ))
+                expected_friction[dev_id] = dspec.friction
+        first_bx = bench_pos_map[station_ids[0]][0]
+        spawn_xy = (first_bx, -0.15)
+
+    dev_map = {d.device_id: d for d in devices}
+    bench_map = {b.bench_id: b for b in benches}
+
+    # Place specimens on their initial bench/staging surface
+    for idx, sp in enumerate(spec.specimens):
+        if sp.initial_device_id and sp.initial_device_id in dev_map:
+            dev = dev_map[sp.initial_device_id]
+            px = dev.position_m[0] - 0.14 + 0.09 * (idx % 4)
+            py = dev.position_m[1] - 0.22
+        else:
+            b = bench_map.get(sp.initial_station_id, benches[0])
+            px = b.position_m[0] - 0.30 + 0.11 * (idx % 6)
+            py = b.position_m[1] - 0.20
+        pz = bench_height + sp.size_m[2] * 0.5 + 0.002
+        objects.append(DynamicObjectIR(
+            object_id=sp.specimen_id,
+            name=sp.name,
+            kind='specimen',
+            position_m=(px, py, pz),
+            size_m=sp.size_m,
+            mass_kg=sp.mass_kg,
+            color_rgba=sp.color_rgba,
+            friction=0.85,
+        ))
+        expected_friction[sp.specimen_id] = 0.85
+
+    # Place tools on their home benches
+    for idx, tl in enumerate(spec.tools):
+        b = bench_map.get(tl.home_station_id, benches[0])
+        px = b.position_m[0] + 0.28 - 0.08 * (idx % 4)
+        py = b.position_m[1] - 0.24
+        pz = bench_height + tl.size_m[2] * 0.5 + 0.002
+        objects.append(DynamicObjectIR(
+            object_id=tl.tool_id,
+            name=tl.name,
+            kind='tool',
+            position_m=(px, py, pz),
+            size_m=tl.size_m,
+            mass_kg=tl.mass_kg,
+            color_rgba=tl.color_rgba,
+            friction=0.85,
+        ))
+        expected_friction[tl.tool_id] = 0.85
+
+    span_x = max(4.0, len(benches) * 1.6 + 2.0)
+    cameras = [
+        CameraIR('overview_cam', (0.0, -2.2, 2.25), (0.0, 0.55, 0.85), width=320, height=240, fov_deg=55.0),
+        CameraIR('front_cam', (spawn_xy[0], -1.35, 1.45), (spawn_xy[0], 0.65, 0.88), width=320, height=240, fov_deg=52.0),
+    ]
+    return LabSceneIR(
+        scene_id=f'{spec.paper_id}_{bench_layout}',
+        room_size_m=(span_x, 4.8, 3.0),
+        physics_timestep_s=0.004,
+        floor_friction=0.90,
+        robot_spawn_xy=spawn_xy,
+        benches=benches,
+        devices=devices,
+        objects=objects,
+        cameras=cameras,
+        expected_friction_by_entity=expected_friction,
+    )
+
+
+def _compile_cooling_full_11_branches() -> PaperTaskSpec:
+    """Compile Bhatia et al. (Nat. Commun. 2018) with ALL 11 physical branches executable."""
+    stations = ['ws_fab', 'ws_optical', 'ws_outdoor']
+    device_types = {
+        'staging_bench': 'storage_workbench',
+        'coater': 'spin_coater',
+        'ftir': 'ftir_spectrometer',
+        'uv_vis': 'uv_vis_spectrometer',
+        'outdoor_rig': 'outdoor_test_rig',
+    }
+    device_stations = {
+        'staging_bench': 'ws_fab',
+        'coater': 'ws_fab',
+        'ftir': 'ws_optical',
+        'uv_vis': 'ws_optical',
+        'outdoor_rig': 'ws_outdoor',
+    }
+    specimens = [
+        SpecimenSpec('gold_ref', 'Gold Optical Reference Standard', 'reference', 'ws_optical', 'ftir',
+                     mass_kg=0.04, size_m=(0.045, 0.045, 0.025), color_rgba=(0.88, 0.72, 0.22, 1.0), is_reference=True),
+        SpecimenSpec('witness_white', 'White Radiative Emitter Witness', 'coupon', 'ws_fab', 'staging_bench',
+                     mass_kg=0.03, size_m=(0.05, 0.05, 0.015), color_rgba=(0.95, 0.95, 0.96, 1.0)),
+        SpecimenSpec('witness_black', 'Black Absorber Control Witness', 'coupon', 'ws_fab', 'staging_bench',
+                     mass_kg=0.03, size_m=(0.05, 0.05, 0.015), color_rgba=(0.14, 0.14, 0.16, 1.0), is_control=True),
+        SpecimenSpec('emitter_module', 'Assembled Directional Cooling Module', 'sample', 'ws_fab', 'staging_bench',
+                     mass_kg=0.18, size_m=(0.10, 0.10, 0.035), color_rgba=(0.82, 0.86, 0.92, 1.0)),
+    ]
+    tools = [
+        ToolSpec('tweezers', 'Precision Tweezers', 'tweezers', 'ws_fab', mass_kg=0.04, size_m=(0.02, 0.14, 0.015)),
+        ToolSpec('vacuum_pen', 'Vacuum Pickup Pen', 'vacuum_pen', 'ws_optical', mass_kg=0.06, size_m=(0.025, 0.14, 0.02)),
+    ]
+
+    def _opt_branch_ops(prefix: str, dev_id: str, specimen_id: str, req: list[str], extra_param: tuple[str, Any] | None = None) -> list[OperationSpec]:
+        ops = []
+        bg_op = f'{prefix}_BG'
+        bg_skills = [
+            SkillStep('navigate', {'station_id': 'ws_optical'}),
+            SkillStep('open', {'device_id': dev_id}),
+            SkillStep('pick', {'object_id': 'gold_ref'}),
+            SkillStep('mount', {'object_id': 'gold_ref', 'device_id': dev_id}),
+            SkillStep('close', {'device_id': dev_id}),
+        ]
+        if dev_id == 'uv_vis':
+            bg_skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': 'CAL'}))
+            bg_skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': 'BASELINE'}))
+        else:
+            bg_skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': 'BACKGROUND'}))
+        bg_skills.extend([
+            SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 2.0}),
+            SkillStep('open', {'device_id': dev_id}),
+            SkillStep('unmount', {'object_id': 'gold_ref', 'device_id': dev_id}),
+            SkillStep('place', {'object_id': 'gold_ref', 'station_id': 'ws_optical'}),
+        ])
+        ops.append(OperationSpec(
+            op_id=bg_op, title=f'{dev_id.upper()} Reference Background', category='calibration_reference',
+            station_id='ws_optical', device_id=dev_id, specimen_ids=['gold_ref'],
+            requires_ops=list(req), control_role='reference', skills=bg_skills,
+        ))
+        meas_op = f'{prefix}_MEASURE'
+        m_skills = [
+            SkillStep('navigate', {'station_id': 'ws_fab'}),
+            SkillStep('pick', {'object_id': specimen_id}),
+            SkillStep('navigate', {'station_id': 'ws_optical'}),
+            SkillStep('open', {'device_id': dev_id}),
+            SkillStep('mount', {'object_id': specimen_id, 'device_id': dev_id}),
+            SkillStep('close', {'device_id': dev_id}),
+        ]
+        if extra_param is not None:
+            m_skills.insert(0, SkillStep('set_parameter', {'device_id': dev_id, 'key': extra_param[0], 'value': extra_param[1]}))
+        m_skills.extend([
+            SkillStep('press_button', {'device_id': dev_id, 'button': 'SAMPLE'}),
+            SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 2.0}),
+            SkillStep('read_instrument', {'device_id': dev_id}),
+            SkillStep('open', {'device_id': dev_id}),
+            SkillStep('unmount', {'object_id': specimen_id, 'device_id': dev_id}),
+            SkillStep('close', {'device_id': dev_id}),
+            SkillStep('navigate', {'station_id': 'ws_fab'}),
+            SkillStep('place', {'object_id': specimen_id, 'station_id': 'ws_fab'}),
+        ])
+        ops.append(OperationSpec(
+            op_id=meas_op, title=f'{dev_id.upper()} Measure {specimen_id}', category='measurement_acquisition',
+            station_id='ws_optical', device_id=dev_id, specimen_ids=[specimen_id],
+            requires_ops=[bg_op], requires_background_of=[dev_id], skills=m_skills, is_closeout=True,
+        ))
+        return ops
+
+    def _outdoor_op(op_id: str, title: str, regime: str, req: list[str], extra_ctrl: str | None = None) -> OperationSpec:
+        skills = [
+            SkillStep('navigate', {'station_id': 'ws_fab'}),
+            SkillStep('pick', {'object_id': 'emitter_module'}),
+            SkillStep('navigate', {'station_id': 'ws_outdoor'}),
+            SkillStep('mount', {'object_id': 'emitter_module', 'device_id': 'outdoor_rig'}),
+            SkillStep('set_parameter', {'device_id': 'outdoor_rig', 'key': 'regime', 'value': regime}),
+            SkillStep('press_button', {'device_id': 'outdoor_rig', 'button': 'CAL'}),
+            SkillStep('press_button', {'device_id': 'outdoor_rig', 'button': 'START'}),
+            SkillStep('wait_process', {'device_id': 'outdoor_rig', 'duration_s': 2.0}),
+            SkillStep('read_instrument', {'device_id': 'outdoor_rig'}),
+            SkillStep('unmount', {'object_id': 'emitter_module', 'device_id': 'outdoor_rig'}),
+            SkillStep('navigate', {'station_id': 'ws_fab'}),
+            SkillStep('place', {'object_id': 'emitter_module', 'station_id': 'ws_fab'}),
+        ]
+        return OperationSpec(
+            op_id=op_id, title=title, category='measurement_acquisition',
+            station_id='ws_outdoor', device_id='outdoor_rig', specimen_ids=['emitter_module'],
+            requires_ops=list(req), requires_calibration_of=['outdoor_rig'],
+            control_role=extra_ctrl, skills=skills, is_closeout=True,
+        )
+
+    operations: list[OperationSpec] = [
+        # Branch 1: BUILD_PAIR
+        OperationSpec(
+            op_id='COAT_WHITE_WITNESS', title='Coat White Emitter Witness', category='fabrication_prep',
+            station_id='ws_fab', device_id='coater', specimen_ids=['witness_white'], tool_ids=['tweezers'],
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_fab'}),
+                SkillStep('pick', {'object_id': 'tweezers'}),
+                SkillStep('open', {'device_id': 'coater'}),
+                SkillStep('pick', {'object_id': 'witness_white'}),
+                SkillStep('mount', {'object_id': 'witness_white', 'device_id': 'coater'}),
+                SkillStep('close', {'device_id': 'coater'}),
+                SkillStep('press_button', {'device_id': 'coater', 'button': 'START'}),
+                SkillStep('wait_process', {'device_id': 'coater', 'duration_s': 2.0}),
+                SkillStep('open', {'device_id': 'coater'}),
+                SkillStep('unmount', {'object_id': 'witness_white', 'device_id': 'coater'}),
+                SkillStep('close', {'device_id': 'coater'}),
+                SkillStep('place', {'object_id': 'witness_white', 'station_id': 'ws_fab'}),
+                SkillStep('place', {'object_id': 'tweezers', 'station_id': 'ws_fab'}),
+            ],
+        ),
+        OperationSpec(
+            op_id='PREP_BLACK_CONTROL', title='Prepare Black Absorber Control Witness', category='control_comparison',
+            station_id='ws_fab', device_id='staging_bench', specimen_ids=['witness_black'],
+            requires_ops=['COAT_WHITE_WITNESS'], control_role='black_control',
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_fab'}),
+                SkillStep('pick', {'object_id': 'witness_black'}),
+                SkillStep('place', {'object_id': 'witness_black', 'station_id': 'ws_fab'}),
+            ],
+            is_closeout=True,
+        ),
+        # Branch 2: CALIBRATE
+        OperationSpec(
+            op_id='CAL_SENSORS', title='Calibrate Thermal and Irradiance Sensors', category='calibration_reference',
+            station_id='ws_outdoor', device_id='outdoor_rig',
+            requires_ops=['COAT_WHITE_WITNESS'], control_role='calibration',
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_outdoor'}),
+                SkillStep('press_button', {'device_id': 'outdoor_rig', 'button': 'CAL'}),
+                SkillStep('read_instrument', {'device_id': 'outdoor_rig'}),
+            ],
+            is_closeout=True,
+        ),
+    ]
+    # Branch 3: OPT_HEMISPHERICAL (FTIR + UV-Vis)
+    operations.extend(_opt_branch_ops('FTIR_HEMI', 'ftir', 'witness_white', ['COAT_WHITE_WITNESS']))
+    # Branch 4: OPT_ANGULAR (UV-Vis angular scan)
+    operations.extend(_opt_branch_ops('OPT_ANG', 'uv_vis', 'witness_white', ['COAT_WHITE_WITNESS'], ('incidence_deg', 45)))
+    # Branches 5-11: Outdoor & environmental campaign branches
+    operations.extend([
+        _outdoor_op('ENV_LOGGING', 'Log Ambient Weather & Sky Irradiance', 'environment_baseline', ['CAL_SENSORS'], 'ambient_control'),
+        _outdoor_op('TRACKED_STAG_RUN', 'Sun-Tracked Stagnation Temperature Measurement', 'tracked_stagnation', ['CAL_SENSORS', 'PREP_BLACK_CONTROL']),
+        _outdoor_op('PID_COOLING_POWER', 'Closed-Loop PID Cooling Power Sweep', 'pid_power', ['CAL_SENSORS']),
+        _outdoor_op('FIXED_LDPE_RUN', 'Fixed-Orientation LDPE-Covered Stagnation Run', 'fixed_ldpe', ['CAL_SENSORS']),
+        _outdoor_op('MAP_CLEAR_DAY_RUN', 'Clear-Day Directional Thermal Map', 'map_clear_day', ['CAL_SENSORS']),
+        _outdoor_op('MAP_CLEAR_NIGHT_RUN', 'Clear-Night Directional Thermal Map', 'map_clear_night', ['CAL_SENSORS']),
+        _outdoor_op('MAP_HAZY_NOON_RUN', 'Hazy-Noon Directional Thermal Map', 'map_hazy_noon', ['CAL_SENSORS']),
+    ])
+
+    branches = [
+        BranchSpec('OPT_HEMISPHERICAL', 'Hemispherical FTIR Optical Characterization (White Witness)',
+                   ['COAT_WHITE_WITNESS', 'FTIR_HEMI_BG', 'FTIR_HEMI_MEASURE'], required_controls=['reference']),
+        BranchSpec('BUILD_PAIR', 'Fabricate & Pair White Emitter and Black Control',
+                   ['COAT_WHITE_WITNESS', 'PREP_BLACK_CONTROL'], required_controls=['black_control']),
+        BranchSpec('CALIBRATE', 'Sensor and Outdoor Rig Calibration', ['COAT_WHITE_WITNESS', 'CAL_SENSORS'], required_controls=['calibration']),
+        BranchSpec('OPT_ANGULAR', 'Angular Optical Characterization (UV-Vis-NIR)',
+                   ['COAT_WHITE_WITNESS', 'OPT_ANG_BG', 'OPT_ANG_MEASURE'], required_controls=['reference']),
+        BranchSpec('ENVIRONMENT', 'Ambient Environment Baseline Logging', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'ENV_LOGGING'], required_controls=['ambient_control']),
+        BranchSpec('TRACKED_STAGNATION', 'Sun-Tracked Sub-Ambient Stagnation', ['COAT_WHITE_WITNESS', 'PREP_BLACK_CONTROL', 'CAL_SENSORS', 'TRACKED_STAG_RUN'], required_controls=['black_control']),
+        BranchSpec('PID_POWER', 'Heater PID Cooling Power Measurement', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'PID_COOLING_POWER']),
+        BranchSpec('FIXED_LDPE', 'Fixed LDPE Windscreen Stagnation', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'FIXED_LDPE_RUN']),
+        BranchSpec('MAP_CLEAR_DAY', 'Clear-Day Thermal Map', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'MAP_CLEAR_DAY_RUN']),
+        BranchSpec('MAP_CLEAR_NIGHT', 'Clear-Night Thermal Map', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'MAP_CLEAR_NIGHT_RUN']),
+        BranchSpec('MAP_HAZY_NOON', 'Hazy-Noon Thermal Map', ['COAT_WHITE_WITNESS', 'CAL_SENSORS', 'MAP_HAZY_NOON_RUN']),
+        BranchSpec('FULL_PAPER_ALL_11_BRANCHES', 'Complete 11-Branch Directional Radiative Cooling Campaign',
+                   [op.op_id for op in operations], required_controls=['reference', 'black_control', 'calibration', 'ambient_control']),
+    ]
+
+    return PaperTaskSpec(
+        paper_id='cooling',
+        title='Passive directional sub-ambient daytime radiative cooling',
+        doi='10.1038/s41467-018-07293-9',
+        domain='thermal_energy',
+        scope='paper_level',
+        source_folder='directional_cooling_operations_v3',
+        stations=stations,
+        device_types=device_types,
+        device_stations=device_stations,
+        specimens=specimens,
+        tools=tools,
+        operations=operations,
+        branches=branches,
+        contract=ContractSpec(
+            required_operation_ids=[op.op_id for op in operations],
+            required_controls=['reference', 'black_control', 'calibration', 'ambient_control'],
+        ),
+        declared_unknowns=['U_REFLECTOR_DATUM', 'U_COATING_THICKNESS'],
+        declared_conflicts_count=4,
+    )
+
+
+def _compile_microplate_workflow() -> PaperTaskSpec:
+    """Compile the 6-station microplate preparation/dosing/culture/imaging workflow (Proposal Slide 2)."""
+    stations = ['ws_prep', 'ws_dosing', 'ws_culture', 'ws_imaging']
+    device_types = {
+        'prep_bench': 'storage_workbench',
+        'doser': 'pipetting_station',
+        'incubator_1': 'incubator',
+        'microscope_1': 'optical_microscope',
+    }
+    device_stations = {
+        'prep_bench': 'ws_prep',
+        'doser': 'ws_dosing',
+        'incubator_1': 'ws_culture',
+        'microscope_1': 'ws_imaging',
+    }
+    specimens = [
+        SpecimenSpec('plate_p01', 'Assay Microplate P01', 'microplate', 'ws_prep', 'prep_bench',
+                     mass_kg=0.09, size_m=(0.128, 0.086, 0.018), color_rgba=(0.86, 0.92, 0.98, 1.0)),
+        SpecimenSpec('plate_ctrl', 'Vehicle Control Microplate C01', 'microplate', 'ws_prep', 'prep_bench',
+                     mass_kg=0.09, size_m=(0.128, 0.086, 0.018), color_rgba=(0.94, 0.90, 0.82, 1.0), is_control=True),
+    ]
+    tools = [
+        ToolSpec('pipette_1', 'Multichannel Pipette', 'pipette', 'ws_dosing', mass_kg=0.12, size_m=(0.03, 0.16, 0.03)),
+    ]
+    operations = [
+        OperationSpec(
+            op_id='PREP_PLATE', title='Identify and Stage Plate P01', category='fabrication_prep',
+            station_id='ws_prep', device_id='prep_bench', specimen_ids=['plate_p01'],
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_prep'}),
+                SkillStep('pick', {'object_id': 'plate_p01'}),
+                SkillStep('navigate', {'station_id': 'ws_dosing'}),
+                SkillStep('mount', {'object_id': 'plate_p01', 'device_id': 'doser'}),
+            ],
+        ),
+        OperationSpec(
+            op_id='DOSE_PLATE', title='Dose Designated Wells on Plate P01', category='handling_support_transfer',
+            station_id='ws_dosing', device_id='doser', specimen_ids=['plate_p01'], tool_ids=['pipette_1'],
+            requires_ops=['PREP_PLATE'],
+            skills=[
+                SkillStep('pick', {'object_id': 'pipette_1'}),
+                SkillStep('set_parameter', {'device_id': 'doser', 'key': 'dose_ul', 'value': 100}),
+                SkillStep('press_button', {'device_id': 'doser', 'button': 'START'}),
+                SkillStep('wait_process', {'device_id': 'doser', 'duration_s': 2.0}),
+                SkillStep('place', {'object_id': 'pipette_1', 'station_id': 'ws_dosing'}),
+                SkillStep('unmount', {'object_id': 'plate_p01', 'device_id': 'doser'}),
+            ],
+        ),
+        OperationSpec(
+            op_id='CULTURE_INCUBATE', title='Transfer Plate P01 to Incubator and Culture', category='measurement_acquisition',
+            station_id='ws_culture', device_id='incubator_1', specimen_ids=['plate_p01'],
+            requires_ops=['DOSE_PLATE'],
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_culture'}),
+                SkillStep('open', {'device_id': 'incubator_1'}),
+                SkillStep('mount', {'object_id': 'plate_p01', 'device_id': 'incubator_1'}),
+                SkillStep('close', {'device_id': 'incubator_1'}),
+                SkillStep('set_parameter', {'device_id': 'incubator_1', 'key': 'temp_c', 'value': 37.0}),
+                SkillStep('press_button', {'device_id': 'incubator_1', 'button': 'START'}),
+                SkillStep('wait_process', {'device_id': 'incubator_1', 'duration_s': 3.0}),
+                SkillStep('open', {'device_id': 'incubator_1'}),
+                SkillStep('unmount', {'object_id': 'plate_p01', 'device_id': 'incubator_1'}),
+                SkillStep('close', {'device_id': 'incubator_1'}),
+            ],
+        ),
+        OperationSpec(
+            op_id='IMAGE_PLATE', title='Calibrate Microscope and Image Plate P01', category='measurement_acquisition',
+            station_id='ws_imaging', device_id='microscope_1', specimen_ids=['plate_p01'],
+            requires_ops=['CULTURE_INCUBATE'], requires_calibration_of=['microscope_1'],
+            skills=[
+                SkillStep('navigate', {'station_id': 'ws_imaging'}),
+                SkillStep('press_button', {'device_id': 'microscope_1', 'button': 'ALIGN'}),
+                SkillStep('mount', {'object_id': 'plate_p01', 'device_id': 'microscope_1'}),
+                SkillStep('press_button', {'device_id': 'microscope_1', 'button': 'CAPTURE'}),
+                SkillStep('wait_process', {'device_id': 'microscope_1', 'duration_s': 2.0}),
+                SkillStep('read_instrument', {'device_id': 'microscope_1'}),
+                SkillStep('unmount', {'object_id': 'plate_p01', 'device_id': 'microscope_1'}),
+                SkillStep('navigate', {'station_id': 'ws_prep'}),
+                SkillStep('place', {'object_id': 'plate_p01', 'station_id': 'ws_prep'}),
+            ],
+            is_closeout=True,
+        ),
+    ]
+    branches = [
+        BranchSpec('PLATE_P01_CYCLE', 'End-to-End Plate P01 Prep-Dose-Culture-Image Cycle',
+                   [op.op_id for op in operations]),
+    ]
+    return PaperTaskSpec(
+        paper_id='microplate_workflow',
+        title='Multi-station microplate preparation, dosing, culture, and imaging workflow',
+        doi='proposal-benchmark/microplate-6scene',
+        domain='microscopy_metrology',
+        scope='workflow_benchmark',
+        source_folder='proposal',
+        stations=stations,
+        device_types=device_types,
+        device_stations=device_stations,
+        specimens=specimens,
+        tools=tools,
+        operations=operations,
+        branches=branches,
+        contract=ContractSpec(required_operation_ids=[op.op_id for op in operations]),
+    )
+
+
+def _infer_devices_for_family(fid: str, domain: str, vobj: dict[str, Any]) -> list[str]:
+    blob = (vobj.get('title', '') + ' ' + ' '.join(
+        f"{o.get('id', '')} {o.get('title', '')}" for o in vobj.get('operations', [])[:40]
+    )).lower()
+    inferred: list[str] = []
+    for kws, dev_type in KEYWORD_DEVICE_MAP:
+        if any(kw in blob for kw in kws) and dev_type not in inferred:
+            inferred.append(dev_type)
+        if len(inferred) >= 3:
+            break
+    if not inferred:
+        inferred = list(DOMAIN_DEFAULT_DEVICES.get(domain, ['fabrication_station', 'optical_microscope']))
+    return inferred[:3]
+
+
+def _compile_explorer_family(paper_id: str, max_ops: int = 12) -> PaperTaskSpec:
+    """Compile any of the 44 frozen explorer families into an executable PaperTaskSpec."""
+    vpath = VIEWER_DATA_DIR / f'{paper_id}.json'
+    if not vpath.exists():
+        raise FileNotFoundError(f'No explorer record found for paper_id={paper_id!r} at {vpath}')
+    vobj = json.loads(vpath.read_text(encoding='utf-8'))
+    shared = vobj.get('shared', [])
+    sf = vobj.get('source_folder', '')
+    m = re.search(r'tasks/([^/]+)', sf)
+    folder = m.group(1) if m else paper_id
+    domain = DOMAIN_HINTS.get(paper_id, 'general')
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
+    scope = manifest['family_scopes'].get(paper_id, 'paper_level_design')
+
+    inferred_devs = _infer_devices_for_family(paper_id, domain, vobj)
+    stations = ['ws_prep'] + [f'ws_inst_{i + 1}' for i in range(len(inferred_devs))]
+    device_types: dict[str, str] = {'prep_bench': 'storage_workbench'}
+    device_stations: dict[str, str] = {'prep_bench': 'ws_prep'}
+    inst_ids: list[str] = []
+    for idx, dt in enumerate(inferred_devs):
+        did = f'{dt}_{idx + 1}'
+        device_types[did] = dt
+        device_stations[did] = stations[idx + 1]
+        inst_ids.append(did)
+
+    specimens = [
+        SpecimenSpec(f'{paper_id}_sample_1', f'{paper_id} Primary Specimen', 'sample', 'ws_prep', 'prep_bench',
+                     mass_kg=0.06, size_m=(0.06, 0.06, 0.02), color_rgba=(0.24, 0.56, 0.82, 1.0)),
+        SpecimenSpec(f'{paper_id}_ref', f'{paper_id} Reference Standard', 'reference', 'ws_prep', 'prep_bench',
+                     mass_kg=0.05, size_m=(0.05, 0.05, 0.02), color_rgba=(0.88, 0.74, 0.28, 1.0), is_reference=True),
+        SpecimenSpec(f'{paper_id}_ctrl', f'{paper_id} Control Specimen', 'sample', 'ws_prep', 'prep_bench',
+                     mass_kg=0.06, size_m=(0.06, 0.06, 0.02), color_rgba=(0.82, 0.36, 0.32, 1.0), is_control=True),
+    ]
+    tools = [
+        ToolSpec(f'{paper_id}_tool_1', 'Laboratory Handling Tool', 'tweezers', 'ws_prep',
+                 mass_kg=0.05, size_m=(0.025, 0.14, 0.02)),
+    ]
+
+    raw_ops = [_resolve_shared(o, shared) for o in vobj.get('operations', [])]
+    # Select a representative ordered protocol slice covering prep, calibration, measurement, control, and closeout
+    # while keeping full raw operation count in metadata
+    if len(raw_ops) > max_ops:
+        idxs = sorted({round(i * (len(raw_ops) - 1) / (max_ops - 1)) for i in range(max_ops)})
+        selected_raw = [raw_ops[i] for i in idxs]
+    else:
+        selected_raw = raw_ops
+
+    primary_inst = inst_ids[0]
+    primary_spec = get_device_spec(device_types[primary_inst])
+    primary_st = device_stations[primary_inst]
+
+    operations: list[OperationSpec] = []
+    # 1. Calibration / reference setup on primary instrument if required
+    prev_op_id: str | None = None
+    if primary_spec.requires_calibration or primary_spec.requires_background_before_sample:
+        cal_skills = [SkillStep('navigate', {'station_id': primary_st})]
+        if primary_spec.requires_calibration:
+            cal_btn = next((b for b in primary_spec.default_buttons if b in {'CAL', 'ALIGN', 'TARE', 'ZERO'}), 'CAL')
+            cal_skills.append(SkillStep('press_button', {'device_id': primary_inst, 'button': cal_btn}))
+        if primary_spec.requires_background_before_sample:
+            cal_skills.extend([
+                SkillStep('navigate', {'station_id': 'ws_prep'}),
+                SkillStep('pick', {'object_id': f'{paper_id}_ref'}),
+                SkillStep('navigate', {'station_id': primary_st}),
+                SkillStep('open', {'device_id': primary_inst}),
+                SkillStep('mount', {'object_id': f'{paper_id}_ref', 'device_id': primary_inst}),
+                SkillStep('close', {'device_id': primary_inst}),
+                SkillStep('press_button', {'device_id': primary_inst, 'button': 'BACKGROUND' if 'BACKGROUND' in primary_spec.default_buttons else 'BASELINE'}),
+                SkillStep('wait_process', {'device_id': primary_inst, 'duration_s': 1.5}),
+                SkillStep('open', {'device_id': primary_inst}),
+                SkillStep('unmount', {'object_id': f'{paper_id}_ref', 'device_id': primary_inst}),
+                SkillStep('close', {'device_id': primary_inst}),
+                SkillStep('navigate', {'station_id': 'ws_prep'}),
+                SkillStep('place', {'object_id': f'{paper_id}_ref', 'station_id': 'ws_prep'}),
+            ])
+        operations.append(OperationSpec(
+            op_id='SETUP_CALIBRATION_REF',
+            title=f'Calibrate and Reference {primary_spec.display_name}',
+            category='calibration_reference',
+            station_id=primary_st,
+            device_id=primary_inst,
+            specimen_ids=[f'{paper_id}_ref'],
+            control_role='reference',
+            skills=cal_skills,
+        ))
+        prev_op_id = 'SETUP_CALIBRATION_REF'
+
+    # 2. Bind compiled hands-on operations from the paper across its instruments
+    for idx, rop in enumerate(selected_raw):
+        op_id = re.sub(r'[^A-Za-z0-9_]+', '_', str(rop.get('id') or f'OP_{idx + 1}')).strip('_') or f'OP_{idx + 1}'
+        # Ensure unique op_id
+        if any(o.op_id == op_id for o in operations):
+            op_id = f'{op_id}_{idx + 1}'
+        title = str(rop.get('title') or op_id)
+        dev_id = inst_ids[idx % len(inst_ids)]
+        dspec = get_device_spec(device_types[dev_id])
+        st_id = device_stations[dev_id]
+        # Use primary sample on main steps and control specimen on last measurement step
+        is_ctrl_step = (idx == len(selected_raw) - 1 and len(selected_raw) >= 3)
+        sp_id = f'{paper_id}_ctrl' if is_ctrl_step else f'{paper_id}_sample_1'
+        run_btn = next((b for b in dspec.default_buttons if b in {'SAMPLE', 'CAPTURE', 'ACQUIRE', 'START'}), 'START')
+
+        skills: list[SkillStep] = []
+        # Make sure any instrument requiring calibration/background gets it before first run
+        if dev_id != primary_inst and (dspec.requires_calibration or dspec.requires_background_before_sample):
+            skills.append(SkillStep('navigate', {'station_id': st_id}))
+            if dspec.requires_calibration:
+                cbtn = next((b for b in dspec.default_buttons if b in {'CAL', 'ALIGN', 'TARE', 'ZERO'}), 'CAL')
+                skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': cbtn}))
+            if dspec.requires_background_before_sample:
+                skills.append(SkillStep('press_button', {'device_id': dev_id, 'button': 'BACKGROUND' if 'BACKGROUND' in dspec.default_buttons else 'BASELINE'}))
+
+        skills.extend([
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('pick', {'object_id': sp_id}),
+            SkillStep('navigate', {'station_id': st_id}),
+        ])
+        if dspec.has_lid:
+            skills.append(SkillStep('open', {'device_id': dev_id}))
+        skills.append(SkillStep('mount', {'object_id': sp_id, 'device_id': dev_id}))
+        if dspec.has_lid:
+            skills.append(SkillStep('close', {'device_id': dev_id}))
+        skills.extend([
+            SkillStep('press_button', {'device_id': dev_id, 'button': run_btn}),
+            SkillStep('wait_process', {'device_id': dev_id, 'duration_s': 1.5}),
+            SkillStep('read_instrument', {'device_id': dev_id}),
+        ])
+        if dspec.has_lid:
+            skills.append(SkillStep('open', {'device_id': dev_id}))
+        skills.append(SkillStep('unmount', {'object_id': sp_id, 'device_id': dev_id}))
+        if dspec.has_lid:
+            skills.append(SkillStep('close', {'device_id': dev_id}))
+        skills.extend([
+            SkillStep('navigate', {'station_id': 'ws_prep'}),
+            SkillStep('place', {'object_id': sp_id, 'station_id': 'ws_prep'}),
+        ])
+
+        operations.append(OperationSpec(
+            op_id=op_id,
+            title=title,
+            category='control_comparison' if is_ctrl_step else 'measurement_acquisition',
+            station_id=st_id,
+            device_id=dev_id,
+            specimen_ids=[sp_id],
+            requires_ops=[prev_op_id] if prev_op_id else [],
+            requires_calibration_of=[dev_id] if dspec.requires_calibration else [],
+            requires_background_of=[dev_id] if dspec.requires_background_before_sample else [],
+            control_role='control' if is_ctrl_step else None,
+            skills=skills,
+            source_refs=rop.get('sources', []) if isinstance(rop.get('sources'), list) else [],
+            unknown_ids=rop.get('unknowns', []) if isinstance(rop.get('unknowns'), list) else [],
+            is_closeout=(idx == len(selected_raw) - 1),
+        ))
+        prev_op_id = op_id
+
+    req_controls = []
+    if any(o.control_role == 'reference' for o in operations):
+        req_controls.append('reference')
+    if any(o.control_role == 'control' for o in operations):
+        req_controls.append('control')
+
+    branches = [
+        BranchSpec(
+            branch_id='MAIN_PROTOCOL',
+            title=f'{vobj.get("title", paper_id)} (Executable Paper Protocol)',
+            operation_ids=[o.op_id for o in operations],
+            required_controls=req_controls,
+        ),
+    ]
+
+    # Collect declared unknowns count from raw tasks folder if available
+    unknown_ids: list[str] = []
+    tdir = TASKS_DIR / folder
+    if (tdir / 'unknown_parameters.json').exists():
+        try:
+            uobj = json.loads((tdir / 'unknown_parameters.json').read_text(encoding='utf-8'))
+            for k in ('unknowns', 'parameters', 'gates', 'unknown_parameters'):
+                if isinstance(uobj, dict) and isinstance(uobj.get(k), list):
+                    unknown_ids.extend(str(x.get('id', x) if isinstance(x, dict) else x) for x in uobj[k])
+        except Exception:
+            pass
+
+    return PaperTaskSpec(
+        paper_id=paper_id,
+        title=vobj.get('title', paper_id),
+        doi=vobj.get('doi', ''),
+        domain=domain,
+        scope=scope,
+        source_folder=folder,
+        stations=stations,
+        device_types=device_types,
+        device_stations=device_stations,
+        specimens=specimens,
+        tools=tools,
+        operations=operations,
+        branches=branches,
+        contract=ContractSpec(
+            required_operation_ids=[o.op_id for o in operations],
+            required_controls=req_controls,
+        ),
+        declared_unknowns=unknown_ids,
+        metadata={
+            'total_source_operations': len(raw_ops),
+            'compiled_executable_operations': len(operations),
+            'inferred_devices': inferred_devs,
+        },
+    )
+
+
+def compile_paper(
+    paper_id: str,
+    *,
+    bench_layout: str = 'standard',
+    max_ops: int = 8,
+) -> tuple[PaperTaskSpec, LabSceneIR]:
+    """Compile a paper ID into its executable PaperTaskSpec and backend-agnostic LabSceneIR."""
+    if paper_id == 'cooling':
+        spec = _compile_cooling_full_11_branches()
+    elif paper_id == 'microplate_workflow':
+        spec = _compile_microplate_workflow()
+    else:
+        spec = _compile_explorer_family(paper_id, max_ops=max_ops)
+    scene = build_lab_scene_ir(spec, bench_layout=bench_layout)
+    return spec, scene

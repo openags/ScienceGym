@@ -1,0 +1,325 @@
+"""Unified ScienceGym environment spanning all papers, backends, and heterogeneous embodiments."""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from sciencegym.backends import create_backend
+from sciencegym.backends.base import SimBackend
+from sciencegym.devices.catalog import create_device_twin
+from sciencegym.devices.base import DeviceTwin
+from sciencegym.embodiments.catalog import create_embodiment
+from sciencegym.env.verifier import ExperimentVerifier, VerificationReport
+from sciencegym.schema.lab_scene import LabSceneIR
+from sciencegym.schema.paper_compiler import compile_paper
+from sciencegym.schema.task_spec import BranchSpec, PaperTaskSpec
+
+
+class ScienceGymEnv:
+    """Gym-style unified laboratory environment supporting Skill and Low-Level VLA modes."""
+
+    def __init__(
+        self,
+        paper_id: str,
+        *,
+        backend: str = 'kinematic',
+        embodiment: str = 'wheeled_humanoid',
+        branch_id: str | None = None,
+        bench_layout: str = 'standard',
+        action_mode: str = 'skill',
+        render_rgb: bool = False,
+        max_ops: int = 8,
+        backend_kwargs: dict[str, Any] | None = None,
+    ):
+        self.paper_id = paper_id
+        self.backend_name = backend
+        self.embodiment_id = embodiment
+        self.bench_layout = bench_layout
+        self.action_mode = action_mode
+        self.render_rgb = render_rgb
+
+        self.spec: PaperTaskSpec
+        self.scene_ir: LabSceneIR
+        self.spec, self.scene_ir = compile_paper(paper_id, bench_layout=bench_layout, max_ops=max_ops)
+        self.branch: BranchSpec = self.spec.get_branch(branch_id)
+        self.embodiment = create_embodiment(embodiment)
+        self.backend: SimBackend = create_backend(backend, **(backend_kwargs or {}))
+        self.devices: dict[str, DeviceTwin] = {
+            dev_id: create_device_twin(dev_id, dev_type)
+            for dev_id, dev_type in self.spec.device_types.items()
+        }
+        self.specimen_map = {s.specimen_id: s for s in self.spec.specimens}
+        self.verifier = ExperimentVerifier(self.spec, self.branch)
+        self.step_count: int = 0
+        self.last_error: str | None = None
+        self.interruption_log: list[dict[str, Any]] = []
+        self._loaded: bool = False
+
+    def reset(self) -> tuple[dict[str, Any], dict[str, Any]]:
+        if not self._loaded:
+            self.backend.load_scene(self.scene_ir, self.embodiment)
+            self._loaded = True
+        else:
+            self.backend.reset()
+        for twin in self.devices.values():
+            twin.reset()
+        self.verifier.reset()
+        self.step_count = 0
+        self.last_error = None
+        self.interruption_log = []
+        audit = self.backend.audit_runtime_physics()
+        obs = self.get_public_observation()
+        info = {
+            'paper_id': self.paper_id,
+            'branch_id': self.branch.branch_id,
+            'backend': self.backend_name,
+            'embodiment': self.embodiment_id,
+            'bench_layout': self.bench_layout,
+            'runtime_physics_audit': audit.to_dict(),
+        }
+        return obs, info
+
+    def _station_stand_xy(self, station_id: str) -> tuple[float, float]:
+        bmap = self.scene_ir.bench_map()
+        if station_id in bmap:
+            b = bmap[station_id]
+            return self.embodiment.desired_base_xy_for_target(
+                tuple(self.backend.get_robot_state()['base_xy']),
+                b.position_m,
+            )
+        # Compact single-bench fallback: stand at spawn_xy
+        return self.scene_ir.robot_spawn_xy
+
+    def _station_place_xyz(self, station_id: str, object_id: str) -> tuple[float, float, float]:
+        obj = self.scene_ir.object_map()[object_id]
+        bmap = self.scene_ir.bench_map()
+        b = bmap.get(station_id, self.scene_ir.benches[0])
+        # Deterministic free staging slot on the target bench
+        slot = abs(hash(object_id)) % 5
+        px = b.position_m[0] - 0.24 + 0.12 * slot
+        py = b.position_m[1] - 0.20
+        pz = b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002
+        return (px, py, pz)
+
+    def _device_port_xyz(self, device_id: str, object_id: str) -> tuple[float, float, float]:
+        dev = self.scene_ir.device_map()[device_id]
+        obj = self.scene_ir.object_map()[object_id]
+        return (
+            dev.position_m[0] + dev.port_local_offset_m[0],
+            dev.position_m[1] + dev.port_local_offset_m[1],
+            dev.position_m[2] + dev.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.003,
+        )
+
+    def inject_interruption(self, kind: str, target_id: str) -> dict[str, Any]:
+        """Inject controlled mid-experiment perturbation (Proposal Slide 3 recovery test)."""
+        evt = {'time_s': self.backend.get_sim_time_s(), 'kind': kind, 'target_id': target_id}
+        if kind == 'calibration_expiry' and target_id in self.devices:
+            self.devices[target_id].invalidate_calibration('controlled_interruption')
+        elif kind == 'open_lid' and target_id in self.devices:
+            self.devices[target_id].open_lid()
+            self.backend.set_device_lid(target_id, 1.0)
+        else:
+            evt['note'] = 'unknown_target_or_kind'
+        self.interruption_log.append(evt)
+        return evt
+
+    def _execute_skill(self, skill: str, args: dict[str, Any]) -> dict[str, Any]:
+        sim_t = self.backend.get_sim_time_s()
+        if skill == 'navigate':
+            st = args['station_id']
+            xy = self._station_stand_xy(st)
+            return self.backend.move_base(xy)
+
+        if skill == 'pick':
+            oid = args['object_id']
+            res = self.backend.attach_object(oid)
+            if res['ok']:
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'pick', 'object_id': oid})
+            return res
+
+        if skill == 'place':
+            oid = args['object_id']
+            st = args.get('station_id', self.spec.stations[0])
+            xyz = self._station_place_xyz(st, oid)
+            res = self.backend.detach_object(oid, xyz)
+            if res['ok']:
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'place', 'object_id': oid, 'station_id': st})
+            return res
+
+        if skill == 'open':
+            did = args['device_id']
+            res_p = self.backend.set_device_lid(did, 1.0)
+            if not res_p['ok']:
+                return res_p
+            return self.devices[did].open_lid()
+
+        if skill == 'close':
+            did = args['device_id']
+            res_p = self.backend.set_device_lid(did, 0.0)
+            if not res_p['ok']:
+                return res_p
+            return self.devices[did].close_lid()
+
+        if skill == 'mount':
+            oid = args['object_id']
+            did = args['device_id']
+            # Ensure physical placement onto device port AND device twin state update
+            res_d = self.devices[did].mount_specimen(oid)
+            if not res_d['ok']:
+                return res_d
+            xyz = self._device_port_xyz(did, oid)
+            res_p = self.backend.detach_object(oid, xyz)
+            if not res_p['ok']:
+                # Rollback logical mount if physical reach/detach failed
+                self.devices[did].state.mounted_specimen_id = None
+                return res_p
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'mount', 'object_id': oid, 'device_id': did})
+            return {'ok': True, 'mounted': oid, 'device_id': did}
+
+        if skill == 'unmount':
+            oid = args['object_id']
+            did = args['device_id']
+            res_d = self.devices[did].unmount_specimen(oid)
+            if not res_d['ok']:
+                return res_d
+            res_p = self.backend.attach_object(oid)
+            if not res_p['ok']:
+                self.devices[did].state.mounted_specimen_id = oid
+                return res_p
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'unmount', 'object_id': oid, 'device_id': did})
+            return {'ok': True, 'unmounted': oid, 'device_id': did}
+
+        if skill == 'press_button':
+            did = args['device_id']
+            btn = args['button']
+            dev = self.scene_ir.device_map()[did]
+            # Physically move end-effector to the device console front
+            btn_xyz = (dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.45, dev.position_m[2] + 0.02)
+            res_p = self.backend.move_ee(btn_xyz)
+            if not res_p['ok']:
+                return res_p
+            mounted = self.devices[did].state.mounted_specimen_id
+            is_ref = bool(mounted and mounted in self.specimen_map and self.specimen_map[mounted].is_reference)
+            res_d = self.devices[did].press_button(btn, sim_time_s=self.backend.get_sim_time_s(), specimen_is_reference=is_ref)
+            if res_d['ok']:
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'press_button', 'device_id': did, 'button': btn})
+            return res_d
+
+        if skill == 'set_parameter':
+            did = args['device_id']
+            return self.devices[did].set_parameter(args['key'], args['value'])
+
+        if skill == 'wait_process':
+            dur = float(args.get('duration_s', 1.0))
+            self.backend.step_physics(dur)
+            return {'ok': True, 'waited_s': dur}
+
+        if skill == 'read_instrument':
+            did = args['device_id']
+            return {'ok': True, 'reading': self.devices[did].state.last_reading}
+
+        if skill == 'complete_op':
+            return self.verifier.mark_operation_complete(args['op_id'], self.devices)
+
+        return {'ok': False, 'error': f'Unknown skill={skill!r}'}
+
+    def _execute_low_level(self, vec: np.ndarray) -> dict[str, Any]:
+        """Execute an 8-D continuous low-level VLA action [dx, dy, dz, dyaw, ee_dx, ee_dy, ee_dz, grip]."""
+        arr = np.asarray(vec, dtype=float).reshape(-1)
+        if arr.size < 8:
+            return {'ok': False, 'error': f'Low-level action requires >= 8 dims, got {arr.size}'}
+        st = self.backend.get_robot_state()
+        bx, by = st['base_xy']
+        ex, ey, ez = st['ee_xyz']
+        if abs(arr[0]) > 1e-4 or abs(arr[1]) > 1e-4:
+            res_b = self.backend.move_base((bx + float(arr[0]), by + float(arr[1])), st['base_yaw_rad'] + float(arr[3]))
+            if not res_b['ok']:
+                return res_b
+        if abs(arr[4]) > 1e-4 or abs(arr[5]) > 1e-4 or abs(arr[6]) > 1e-4:
+            res_e = self.backend.move_ee((ex + float(arr[4]), ey + float(arr[5]), ez + float(arr[6])))
+            if not res_e['ok']:
+                return res_e
+        self.backend.step_physics(0.05)
+        return {'ok': True, 'mode': 'low_level'}
+
+    def step(self, action: dict[str, Any] | np.ndarray | list[float]) -> tuple[dict[str, Any], float, bool, bool, dict[str, Any]]:
+        self.step_count += 1
+        if isinstance(action, dict):
+            res = self._execute_skill(action['skill'], action.get('args', {}))
+        else:
+            res = self._execute_low_level(np.asarray(action, dtype=float))
+
+        ok = bool(res.get('ok', False))
+        self.last_error = None if ok else str(res.get('error', 'step_failed'))
+        reward = 1.0 if (ok and isinstance(action, dict) and action.get('skill') == 'complete_op') else (0.0 if ok else -0.5)
+        truncated = self.step_count >= self.spec.contract.max_steps
+        obs = self.get_public_observation()
+        info = {'step_result': res, 'sim_time_s': self.backend.get_sim_time_s(), 'error': self.last_error}
+        return obs, reward, False, truncated, info
+
+    def get_public_observation(self) -> dict[str, Any]:
+        """Strict actor-visible observation packet (XPolicyLab-aligned schema)."""
+        robot_state = self.backend.get_robot_state()
+        visible_objects = {
+            o.object_id: list(self.backend.get_object_position(o.object_id))
+            for o in self.scene_ir.objects
+        }
+        visible_devices = {did: twin.public_observation() for did, twin in self.devices.items()}
+        cameras: dict[str, Any] = {}
+        if self.render_rgb:
+            for cam in self.scene_ir.cameras:
+                img = self.backend.render_camera(cam.camera_id)
+                if img is not None:
+                    cameras[cam.camera_id] = img
+        return {
+            'instruction': f'{self.spec.title} — Branch: {self.branch.title}',
+            'paper_id': self.paper_id,
+            'branch_id': self.branch.branch_id,
+            'sim_time_s': self.backend.get_sim_time_s(),
+            'step_count': self.step_count,
+            'robot_state': robot_state,
+            'objects': visible_objects,
+            'devices': visible_devices,
+            'cameras': cameras,
+        }
+
+    def verify(self) -> VerificationReport:
+        audit = self.backend.audit_runtime_physics()
+        return self.verifier.evaluate(
+            backend_name=self.backend_name,
+            embodiment_id=self.embodiment_id,
+            devices=self.devices,
+            held_object_ids=self.backend.get_robot_state()['held_object_ids'],
+            physics_audit=audit,
+            sim_time_s=self.backend.get_sim_time_s(),
+            total_steps=self.step_count,
+        )
+
+    def close(self) -> None:
+        self.backend.close()
+
+
+def make_env(
+    paper_id: str,
+    *,
+    backend: str = 'kinematic',
+    embodiment: str = 'wheeled_humanoid',
+    branch_id: str | None = None,
+    bench_layout: str = 'standard',
+    action_mode: str = 'skill',
+    render_rgb: bool = False,
+    max_ops: int = 8,
+    backend_kwargs: dict[str, Any] | None = None,
+) -> ScienceGymEnv:
+    return ScienceGymEnv(
+        paper_id=paper_id,
+        backend=backend,
+        embodiment=embodiment,
+        branch_id=branch_id,
+        bench_layout=bench_layout,
+        action_mode=action_mode,
+        render_rgb=render_rgb,
+        max_ops=max_ops,
+        backend_kwargs=backend_kwargs,
+    )
