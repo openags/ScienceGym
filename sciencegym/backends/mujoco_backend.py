@@ -146,6 +146,7 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
 
     lines = [
         f'<mujoco model="{scene_ir.scene_id}_{embodiment.spec.embodiment_id}">',
+        '  <compiler angle="radian"/>',
         f'  <option timestep="{dt:.6f}" gravity="0 0 -9.81" integrator="implicitfast"/>',
         '  <visual><global offwidth="640" offheight="480"/>'
         '<rgba haze="0.92 0.94 0.97 1"/></visual>',
@@ -365,7 +366,7 @@ class MuJoCoBackend(SimBackend):
         for _ in range(15):
             mujoco.mj_step(self.m, self.d)
 
-    def _solve_arm_ik(self, arm_name: str, target_xyz: np.ndarray, *, max_iter: int = 24) -> np.ndarray:
+    def _solve_arm_ik(self, arm_name: str, target_xyz: np.ndarray, *, max_iter: int = 56) -> np.ndarray:
         """Damped-least-squares Jacobian IK on an isolated MjData copy (never mutates live plant)."""
         import mujoco
 
@@ -380,7 +381,7 @@ class MuJoCoBackend(SimBackend):
         jacp = np.zeros((3, self.m.nv))
 
         for _ in range(max_iter):
-            mujoco.mj_kinematics(self.m, self._d_ik)
+            mujoco.mj_fwdPosition(self.m, self._d_ik)
             cur = self._d_ik.site_xpos[info['site_id']]
             err = target_xyz - cur
             if float(np.linalg.norm(err)) < 0.004:
@@ -399,15 +400,15 @@ class MuJoCoBackend(SimBackend):
         info = self._arm_info[arm_name]
         q_start = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
         q_goal = self._solve_arm_ik(arm_name, np.asarray(target_xyz, dtype=float))
-        n_steps = max(8, min(60, int(round(duration_s / self.m.opt.timestep))))
+        n_steps = max(16, min(65, int(round(duration_s / self.m.opt.timestep))))
         for i in range(1, n_steps + 1):
             u = i / n_steps
             q_cmd = q_start + u * (q_goal - q_start)
             for aid, val in zip(info['act_ids'], q_cmd):
                 self.d.ctrl[aid] = float(val)
             mujoco.mj_step(self.m, self.d)
-        # Brief settle so actuators converge onto IK target
-        for _ in range(6):
+        # Settle so critically-damped actuators converge cleanly onto IK target
+        for _ in range(18):
             mujoco.mj_step(self.m, self.d)
 
     def _choose_arm_for_attach(self) -> str | None:

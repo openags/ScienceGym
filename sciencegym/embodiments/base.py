@@ -65,23 +65,23 @@ def _arm_chain_xml(
 
     body = [
         f'      <body name="{prefix}_shoulder" pos="{sx:.4f} {sy:.4f} {sz:.4f}">',
-        f'        <joint name="{j1}" type="hinge" axis="0 0 1" range="-2.6 2.6" damping="4.0" armature="0.15"/>',
+        f'        <joint name="{j1}" type="hinge" axis="0 0 1" range="-2.6 2.6" damping="1.0" armature="0.15"/>',
         f'        <geom name="{prefix}_sh_housing" type="cylinder" size="0.052 0.045" rgba="{primary_rgba}" mass="0.6" contype="0" conaffinity="0"/>',
         f'        <body name="{prefix}_upper_arm" pos="0 0 0.02">',
-        f'          <joint name="{j2}" type="hinge" axis="1 0 0" range="-2.1 2.1" damping="4.0" armature="0.15"/>',
+        f'          <joint name="{j2}" type="hinge" axis="1 0 0" range="-2.1 2.1" damping="1.0" armature="0.15"/>',
         f'          <geom name="{prefix}_upper_link" type="capsule" fromto="0 0 0 0 {upper_len:.4f} 0" size="0.036" rgba="{accent_rgba}" mass="0.8" contype="0" conaffinity="0"/>',
         f'          <geom name="{prefix}_elbow_cap" type="sphere" pos="0 {upper_len:.4f} 0" size="0.044" rgba="0.22 0.24 0.28 1" contype="0" conaffinity="0"/>',
         f'          <body name="{prefix}_forearm" pos="0 {upper_len:.4f} 0">',
-        f'            <joint name="{j3}" type="hinge" axis="1 0 0" range="-2.5 2.5" damping="3.5" armature="0.12"/>',
+        f'            <joint name="{j3}" type="hinge" axis="1 0 0" range="-2.5 2.5" damping="0.8" armature="0.12"/>',
         f'            <geom name="{prefix}_fore_link" type="capsule" fromto="0 0 0 0 {fore_len:.4f} 0" size="0.030" rgba="{primary_rgba}" mass="0.6" contype="0" conaffinity="0"/>',
         f'            <body name="{prefix}_wrist" pos="0 {fore_len:.4f} 0">',
-        f'              <joint name="{j4}" type="hinge" axis="1 0 0" range="-2.2 2.2" damping="2.5" armature="0.10"/>',
+        f'              <joint name="{j4}" type="hinge" axis="1 0 0" range="-2.2 2.2" damping="0.6" armature="0.10"/>',
         f'              <geom name="{prefix}_wrist_hub" type="cylinder" quat="0.7071 0.7071 0 0" size="0.028 0.030" rgba="0.26 0.28 0.32 1" mass="0.25" contype="0" conaffinity="0"/>',
         f'              <body name="{ee_body}" pos="0 {wrist_len:.4f} 0">',
-        f'                <joint name="{j5}" type="hinge" axis="0 1 0" range="-2.8 2.8" damping="2.0" armature="0.10"/>',
+        f'                <joint name="{j5}" type="hinge" axis="0 1 0" range="-2.8 2.8" damping="0.5" armature="0.10"/>',
         f'                <geom name="{prefix}_palm" type="box" pos="0 0.012 0" size="0.034 0.022 0.016" rgba="0.18 0.20 0.24 1" mass="0.25" contype="0" conaffinity="0"/>',
-        f'                <site name="{ee_site}" pos="0 0.045 -0.020" size="0.010" rgba="0.95 0.30 0.20 0.6"/>',
-        f'                <camera name="{prefix}_wrist_cam" pos="0 -0.02 0.055" xyaxes="1 0 0 0 -0.55 0.83" fovy="58"/>',
+        f'                <site name="{ee_site}" pos="0 0.045 -0.020" size="0.010" rgba="0.95 0.30 0.20 0.0"/>',
+        f'                <camera name="{prefix}_wrist_cam" pos="0 -0.02 0.065" xyaxes="1 0 0 0 0.6402 0.7682" fovy="64"/>',
         f'                <body name="{prefix}_finger_l" pos="-0.026 0.032 -0.016">',
         f'                  <joint name="{g_l}" type="slide" axis="1 0 0" range="-0.022 0.018" damping="2.0" armature="0.08"/>',
         f'                  <geom name="{prefix}_fl_g" type="box" size="0.007 0.016 0.026" rgba="{accent_rgba}" mass="0.05" contype="0" conaffinity="0"/>',
@@ -104,13 +104,13 @@ def _arm_chain_xml(
     ])
 
     acts = [
-        f'    <position name="act_{j1}" joint="{j1}" kp="85" kv="18" ctrlrange="-2.6 2.6"/>',
-        f'    <position name="act_{j2}" joint="{j2}" kp="95" kv="20" ctrlrange="-2.1 2.1"/>',
-        f'    <position name="act_{j3}" joint="{j3}" kp="85" kv="18" ctrlrange="-2.5 2.5"/>',
-        f'    <position name="act_{j4}" joint="{j4}" kp="65" kv="14" ctrlrange="-2.2 2.2"/>',
-        f'    <position name="act_{j5}" joint="{j5}" kp="55" kv="12" ctrlrange="-2.8 2.8"/>',
-        f'    <position name="act_{g_l}" joint="{g_l}" kp="25" kv="6" ctrlrange="-0.022 0.018"/>',
-        f'    <position name="act_{g_r}" joint="{g_r}" kp="25" kv="6" ctrlrange="-0.022 0.018"/>',
+        f'    <position name="act_{j1}" joint="{j1}" kp="420" kv="28" ctrlrange="-2.6 2.6"/>',
+        f'    <position name="act_{j2}" joint="{j2}" kp="480" kv="32" ctrlrange="-2.1 2.1"/>',
+        f'    <position name="act_{j3}" joint="{j3}" kp="420" kv="28" ctrlrange="-2.5 2.5"/>',
+        f'    <position name="act_{j4}" joint="{j4}" kp="300" kv="20" ctrlrange="-2.2 2.2"/>',
+        f'    <position name="act_{j5}" joint="{j5}" kp="220" kv="16" ctrlrange="-2.8 2.8"/>',
+        f'    <position name="act_{g_l}" joint="{g_l}" kp="40" kv="6" ctrlrange="-0.022 0.018"/>',
+        f'    <position name="act_{g_r}" joint="{g_r}" kp="40" kv="6" ctrlrange="-0.022 0.018"/>',
     ]
     ik_joints = [j1, j2, j3, j4, j5]
     return body, acts, ik_joints
@@ -213,7 +213,9 @@ class BaseEmbodiment:
             body_lines.extend(b_arm)
             act_lines.extend(a_arm)
             arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': j_arm, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
-            body_lines.append('      <camera name="robot_head_cam" pos="0 -0.18 1.48" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+            body_lines.append('      <camera name="robot_head_cam" pos="0 -0.10 1.44" xyaxes="1 0 0 0 0.7259 0.6878" fovy="60"/>')
+            body_lines.append('      <camera name="robot_ext_cam" pos="0.52 -0.72 1.48" xyaxes="0.9240 0.3824 0.0 -0.1649 0.3985 0.9022" fovy="54"/>')
+            body_lines.append('      <camera name="robot_agentview_cam" pos="0.0 1.05 1.76" xyaxes="-1 0 0 0 -0.7834 0.6216" fovy="54"/>')
 
         elif m == 'mobile_manipulator':
             # Omnidirectional 4-wheel mobile base + vertical column + 6-DoF articulated arm
@@ -232,7 +234,9 @@ class BaseEmbodiment:
             body_lines.extend(b_arm)
             act_lines.extend(a_arm)
             arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': j_arm, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
-            body_lines.append('      <camera name="robot_head_cam" pos="0 0.04 1.32" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.06 1.38" xyaxes="1 0 0 0 0.7259 0.6878" fovy="60"/>')
+            body_lines.append('      <camera name="robot_ext_cam" pos="0.52 -0.72 1.52" xyaxes="0.9240 0.3824 0.0 -0.1649 0.3985 0.9022" fovy="54"/>')
+            body_lines.append('      <camera name="robot_agentview_cam" pos="0.0 1.05 1.78" xyaxes="-1 0 0 0 -0.7834 0.6216" fovy="54"/>')
 
         elif m == 'wheeled_humanoid':
             # Wheeled pedestal + elevating torso + head + dual 6-DoF articulated arms
@@ -254,7 +258,9 @@ class BaseEmbodiment:
             act_lines.extend(al)
             arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': jr, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
             arm_specs['left'] = {'ee_body': 'arm_l_ee', 'ee_site': 'arm_l_ee_site', 'joints': jl, 'grip': ['arm_l_grip_l', 'arm_l_grip_r']}
-            body_lines.append('      <camera name="robot_head_cam" pos="0 0.12 1.40" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.14 1.42" xyaxes="1 0 0 0 0.7259 0.6878" fovy="60"/>')
+            body_lines.append('      <camera name="robot_ext_cam" pos="0.56 -0.76 1.58" xyaxes="0.9240 0.3824 0.0 -0.1649 0.3985 0.9022" fovy="54"/>')
+            body_lines.append('      <camera name="robot_agentview_cam" pos="0.0 1.05 1.82" xyaxes="-1 0 0 0 -0.7834 0.6216" fovy="54"/>')
 
         else:
             # Legged bipedal humanoid (Unitree G1 29DoF + Dex3-1 class) with articulated gait legs + dual 6-DoF arms
@@ -302,7 +308,9 @@ class BaseEmbodiment:
             act_lines.extend(al)
             arm_specs['right'] = {'ee_body': 'arm_r_ee', 'ee_site': 'arm_r_ee_site', 'joints': jr, 'grip': ['arm_r_grip_l', 'arm_r_grip_r']}
             arm_specs['left'] = {'ee_body': 'arm_l_ee', 'ee_site': 'arm_l_ee_site', 'joints': jl, 'grip': ['arm_l_grip_l', 'arm_l_grip_r']}
-            body_lines.append('      <camera name="robot_head_cam" pos="0 0.11 1.36" xyaxes="1 0 0 0 -0.45 0.89" fovy="58"/>')
+            body_lines.append('      <camera name="robot_head_cam" pos="0 0.13 1.39" xyaxes="1 0 0 0 0.7259 0.6878" fovy="60"/>')
+            body_lines.append('      <camera name="robot_ext_cam" pos="0.56 -0.76 1.56" xyaxes="0.9240 0.3824 0.0 -0.1649 0.3985 0.9022" fovy="54"/>')
+            body_lines.append('      <camera name="robot_agentview_cam" pos="0.0 1.05 1.80" xyaxes="-1 0 0 0 -0.7834 0.6216" fovy="54"/>')
 
         body_lines.append('    </body>')
         return {
