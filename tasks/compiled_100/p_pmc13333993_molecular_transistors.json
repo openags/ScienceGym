@@ -1,0 +1,917 @@
+{
+  "declared_unknowns": [
+    "Detailed molecular synthesis stoichiometry, temperatures, and durations for exTTF-SH and C60-SH deferred to Supplementary Note 1.",
+    "Thermal evaporation base pressure, deposition rates (A/s), and substrate holder temperature for Cr/Au layers not specified.",
+    "Oxygen plasma RF power, O2 gas flow rate, chamber pressure, and treatment durations not reported.",
+    "ALD precursor identities, deposition temperature, pulse/purge timing, and cycle count for the 30 nm Al2O3 dielectric layer not specified.",
+    "Exact spin speeds, exposure times, and bake durations for subsequent <60 C post-SAM photolithography steps not specified.",
+    "Ionic liquid chemical identity, dispensed droplet volume, and Agilent B2912 bias/sweep scan rates not reported.",
+    "Explicit negative/blank control devices (bare Au//SLG junctions without SAMs) not specified in the provided Abstract or Methods."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_glovebox",
+      "device_type": "glovebox",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-72473-x",
+  "initial_liquids_ul": {
+    "spec_diluent_vial": {
+      "dry_ethanol_diluent": 5000
+    },
+    "spec_sam_bath_beaker": {},
+    "spec_sam_stock_vial": {
+      "exTTF_SH_THF_stock": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "After a photolithographic process (MA8, SUSS MicroTec; photoresist: AZ601-46cp; spin-coating: 700 rpm 9 s, 4000 rpm, 45 s; baking: 80 °C, 90 s; exposure: 10 s; developing: MF-319 Developer, 60 s).",
+      "op_id": "op_1_litho_spin_coat",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Pick p-type Si/SiO2 wafer substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Mount Si/SiO2 wafer on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid before coating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_stage1_rpm",
+            "value": 700
+          },
+          "skill": "set_parameter",
+          "{description": "Set stage 1 spin speed to 700 rpm (9 s)"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_stage2_rpm",
+            "value": 4000
+          },
+          "skill": "set_parameter",
+          "{description": "Set stage 2 spin speed to 4000 rpm (45 s)"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "bake_temp_c",
+            "value": 80
+          },
+          "skill": "set_parameter",
+          "{description": "Set pre-SAM photoresist soft-bake temperature to 80 C (90 s)"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start photoresist spin-coating cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for photoresist spin-coating completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater after cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Unmount coated Si/SiO2 wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf",
+            "station_id": "ws_prep"
+          },
+          "description": "Place wafer back on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_exttf"
+      ],
+      "station_id": "ws_prep",
+      "title": "Photoresist Spin-Coating and Lithography Preparation"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "we deposited 10 nm Cr and 50 nm Au to form source electrodes through thermal evaporation (KYKY-400, KYKY TECHNOLOGY CO.). ... Cr/Au (10/50 nm) was thermally evaporated to make drain electrodes with connections to graphene sheets and gate electrodes.",
+      "op_id": "op_2_evaporate_electrodes",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_litho_spin_coat"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Pick Si/SiO2 wafer for electrode deposition",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Mount Si/SiO2 wafer inside evaporator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid before deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "cr_thickness_nm",
+            "value": 10
+          },
+          "skill": "set_parameter",
+          "{description": "Set Cr adhesion layer thickness to 10 nm"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "au_thickness_nm",
+            "value": 50
+          },
+          "skill": "set_parameter",
+          "{description": "Set Au electrode thickness to 50 nm"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start Cr/Au thermal/PVD deposition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 10 nm Cr / 50 nm Au deposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Stop evaporator deposition cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Unmount wafer with deposited Cr/Au electrodes",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf",
+            "station_id": "ws_process"
+          },
+          "description": "Place wafer on processing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_exttf"
+      ],
+      "station_id": "ws_process",
+      "title": "Cr/Au Source and Drain Electrode Deposition"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting",
+      "methods_evidence": "As for HOMO-type SAMs, about 1.0 mg of pure compound was added into a vial, following the addition of 1.0 mL dry tetrahydrofuran. After the compound dissolved, 9.0 mL dry ethanol was then added to dilute the concentration.",
+      "op_id": "op_3_sam_solution_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_evaporate_electrodes"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for SAM solution dilution",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "thf_to_ethanol_ratio",
+            "value": "1:9"
+          },
+          "description": "Configure 1:9 THF-to-ethanol SAM dilution ratio (100 uL : 900 uL aliquot scale)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Prime liquid handling lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Mount fresh sterile pipette tip for exTTF-SH THF stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "exTTF_SH_THF_stock",
+            "source_id": "spec_sam_stock_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of exTTF-SH in dry THF stock solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sam_bath_beaker",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of exTTF-SH THF stock into SAM bath beaker",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before switching to dry ethanol diluent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dry_ethanol_diluent",
+            "source_id": "spec_diluent_vial",
+            "volume_ul": 900
+          },
+          "description": "Aspirate 900 uL of dry ethanol diluent",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sam_bath_beaker",
+            "volume_ul": 900
+          },
+          "description": "Dispense 900 uL of dry ethanol diluent into SAM bath beaker",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Eject pipette tip after dosing completion",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Run pipetting station mixing/homogenization routine",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SAM solution mixing completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Stop pipetting station mixing routine",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sam_stock_vial",
+        "spec_diluent_vial",
+        "spec_sam_bath_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "exTTF-SH SAM Solution Preparation and Dilution"
+    },
+    {
+      "category": "incubation",
+      "control_role": "environmental_control",
+      "device_id": "dev_glovebox",
+      "methods_evidence": "The solution was filtered, and the prepared substrate was immersed in it. The SAMs were formed for 24 hours under the atmosphere of N2.",
+      "op_id": "op_4_sam_glovebox_assembly",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_evaporate_electrodes",
+        "op_3_sam_solution_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Pick electrode-patterned Si/SiO2 wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Mount wafer inside N2 glovebox SAM immersion stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox antechamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "atmosphere_gas",
+            "value": "N2"
+          },
+          "description": "Set inert glovebox atmosphere to N2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "immersion_duration_h",
+            "value": 24
+          },
+          "description": "Set SAM self-assembly immersion duration to 24 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start N2-purged 24 h SAM self-assembly cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 2.5
+          },
+          "description": "Wait for N2-atmosphere SAM formation process",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Stop glovebox SAM immersion cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Unmount SAM-functionalized wafer from glovebox",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox antechamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf",
+            "station_id": "ws_process"
+          },
+          "description": "Place SAM-functionalized wafer on processing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_exttf"
+      ],
+      "station_id": "ws_process",
+      "title": "N2-Atmosphere Self-Assembled Monolayer (SAM) Formation"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_prober",
+      "methods_evidence": "The electrical measurements of molecular transistors are conducted with Agilent B2912. To ensure the stability of the ionic liquid, nitrogen flows through the probe station.",
+      "op_id": "op_5_prober_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_sam_glovebox_assembly"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_au_cal_ref"
+          },
+          "description": "Pick Au reference calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_au_cal_ref"
+          },
+          "description": "Mount Au reference substrate onto electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "n2_purge_active",
+            "value": 1
+          },
+          "skill": "set_parameter",
+          "{description": "Enable continuous N2 purge flow through probe station"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Initiate electrical prober source-measure calibration",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for prober calibration routine completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read calibration verification metrics from prober",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_au_cal_ref"
+          },
+          "description": "Unmount Au reference substrate from prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_au_cal_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Au reference substrate back on measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_au_cal_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "N2-Purged Electrical Prober Calibration"
+    },
+    {
+      "category": "characterization",
+      "control_role": "moisture_stability_control",
+      "device_id": "dev_prober",
+      "methods_evidence": "The electrical measurements of molecular transistors are conducted with Agilent B2912. To ensure the stability of the ionic liquid, nitrogen flows through the probe station. For logic gates measurements, a Keithley 2182 A NANOVOLTMETER was used to measure the output voltage. Devices achieve >90% yield, ON/OFF ratios exceeding 10^4 up to 350 K.",
+      "op_id": "op_6_electrical_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_5_prober_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to retrieve SAM-functionalized wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Pick SAM-functionalized molecular transistor wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Mount molecular transistor wafer onto calibrated electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "n2_purge_active",
+            "value": 1
+          },
+          "skill": "set_parameter",
+          "{description": "Maintain continuous N2 purge flow for ionic liquid stability"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "max_operating_temp_k",
+            "value": 350
+          },
+          "skill": "set_parameter",
+          "{description": "Set thermal characterization limit up to 350 K"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire transistor transfer/output IV and logic gate characteristics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for electrical sweep and logic gate acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read acquired electrical transistor ON/OFF and voltage metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_wafer_exttf"
+          },
+          "description": "Unmount molecular transistor wafer from prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_exttf",
+            "station_id": "ws_measure"
+          },
+          "description": "Place tested wafer cleanly on measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_exttf"
+      ],
+      "station_id": "ws_measure",
+      "title": "N2-Purged Transistor and Logic-Gate Electrical Characterization"
+    }
+  ],
+  "paper_id": "p_pmc13333993_molecular_transistors",
+  "pmcid": "PMC13333993",
+  "required_controls": [
+    "environmental_control",
+    "calibration",
+    "moisture_stability_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.08,
+      "name": "p-Si/SiO2 Wafer (exTTF-SH Molecular Transistor)",
+      "specimen_id": "spec_wafer_exttf"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "exTTF-SH in Dry THF Stock Vial",
+      "specimen_id": "spec_sam_stock_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Dry Ethanol Diluent Vial",
+      "specimen_id": "spec_diluent_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.12,
+      "name": "SAM Dilution & Immersion Beaker",
+      "specimen_id": "spec_sam_bath_beaker"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.06,
+      "name": "Au Reference Calibration Substrate",
+      "specimen_id": "spec_au_cal_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "High-performance microelectronic-integratable molecular transistors",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Wafer Handling Tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Precision Solvent Micropipette",
+      "tool_id": "tool_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13333993_molecular_transistors",
+      "pmcid": "PMC13333993",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 77,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 85,
+          "sim_time_s": 55.89,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 85,
+          "sim_time_s": 63.11,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 85,
+          "sim_time_s": 73.7,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 88,
+          "sim_time_s": 59.43,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 56,
+        "mobile_step_count": 24,
+        "fixed_step_ratio": 0.7
+      }
+    }
+  }
+}

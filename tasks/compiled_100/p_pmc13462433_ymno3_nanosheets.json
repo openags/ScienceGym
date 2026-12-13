@@ -1,0 +1,1096 @@
+{
+  "declared_unknowns": [
+    "Grinding apparatus type (manual mortar vs. mechanical mill) and rotational speed for 1 h precursor mixing and post-synthesis gentle grinding",
+    "Crucible material, geometry, and internal volume",
+    "Microwave cavity model, frequency, and exact cooling duration to room temperature in ambient air",
+    "Coating/ink formulation details (binders, solvents, substrate composition, deposition thickness) for 2D YMnO3 optical coupons",
+    "UV-vis-NIR and FTIR spectral resolution, scan speed, and Vertex 80 v chamber vacuum pressure"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_balance",
+      "device_type": "analytical_balance",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_uv_vis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_optical"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_optical"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41467-026-75174-7",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_balance",
+      "methods_evidence": "For the synthesis of 2D YMnO3 nanosheets, 0.4 g glucose, 0.5 g NH4Cl, 0.12 g YCl3·6H2O, and 0.078 g MnCl2·4H2O were weighed and thoroughly ground for 1 h to obtain a homogeneous precursor mixture.",
+      "op_id": "op_1_precursor_weighing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_balance"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_balance"
+          },
+          "description": "Tare analytical balance before weighing precursors",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1
+          },
+          "description": "Wait for balance tare stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Pick precursor mixture crucible vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Mount precursor crucible onto balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "glucose_mass_g",
+            "value": 0.4
+          },
+          "description": "Set weighed anhydrous glucose mass (0.4 g)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "nh4cl_mass_g",
+            "value": 0.5
+          },
+          "description": "Set weighed NH4Cl mass (0.5 g)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "ycl3_6h2o_mass_g",
+            "value": 0.12
+          },
+          "description": "Set weighed YCl3·6H2O mass (0.12 g)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "mncl2_4h2o_mass_g",
+            "value": 0.078
+          },
+          "description": "Set weighed MnCl2·4H2O mass (0.078 g)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "grinding_duration_min",
+            "value": 60
+          },
+          "description": "Record 1 h (60 min) precursor grinding duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_balance"
+          },
+          "description": "Acquire total precursor mixture mass reading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1.5
+          },
+          "description": "Wait for analytical balance mass acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Read recorded precursor mass from balance",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Unmount precursor crucible from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible",
+            "station_id": "ws_prep"
+          },
+          "description": "Place precursor crucible back onto preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_precursor_crucible"
+      ],
+      "station_id": "ws_prep",
+      "title": "Precursor Weighing and Grinding Preparation"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "The resulting mixture was transferred into a clean, dry crucible and subjected to microwave irradiation at 650 W for 10 min in ambient air. During a representative microwave treatment, the sample temperature was monitored in real time using a Raytek M13 infrared detector, and the temperature rapidly exceeded 850 °C under the present reaction conditions. After microwave irradiation, the product was naturally cooled to room temperature in air, collected, and gently ground into powder.",
+      "op_id": "op_2_microwave_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_weighing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect precursor crucible",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Pick homogeneous precursor crucible",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Stage precursor crucible on synthesis workstation before opening chamber",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open high-temperature synthesis chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Pick precursor crucible for loading",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Mount precursor crucible inside synthesis chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close high-temperature synthesis chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "microwave_power_w",
+            "value": 650
+          },
+          "description": "Set microwave irradiation power to 650 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "irradiation_duration_min",
+            "value": 10
+          },
+          "description": "Set irradiation duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "peak_temperature_c",
+            "value": 850
+          },
+          "description": "Set monitored peak reaction temperature threshold (>850 °C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "atmosphere",
+            "value": "ambient_air"
+          },
+          "description": "Set synthesis atmosphere to ambient air",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start 650 W high-temperature shock synthesis and natural air cooling cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for synthesis reaction and ambient air cooling completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_furnace"
+          },
+          "description": "Stop synthesis chamber after cooling to room temperature",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read real-time infrared temperature log (>850 °C peak)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open synthesis chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_precursor_crucible"
+          },
+          "description": "Unmount reacted crucible from synthesis chamber",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_crucible",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place crucible back onto synthesis workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close synthesis chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_precursor_crucible"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Microwave-Shock Synthesis and Natural Cooling"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "The spectral reflectance r(λ) in the solar-relevant range (0.3–2.5 μm) was measured using a UV–vis–NIR spectrophotometer (Shimadzu UV-3600 Plus/SolidSpec 3700) equipped with an integrating sphere, with BaSO4 used as the reflectance reference.",
+      "op_id": "op_3_uv_vis_baso4_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_uv_vis"
+      ],
+      "requires_ops": [
+        "op_2_microwave_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_optical"
+          },
+          "description": "Navigate to optical characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Run UV-vis-NIR spectrophotometer internal calibration",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for UV-vis-NIR calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-vis-NIR integrating sphere sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_baso4_ref"
+          },
+          "description": "Pick BaSO4 reflectance reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_baso4_ref"
+          },
+          "description": "Mount BaSO4 reference standard onto integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-vis-NIR sample compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_min_um",
+            "value": 0.3
+          },
+          "description": "Set lower wavelength bound to 0.3 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_max_um",
+            "value": 2.5
+          },
+          "description": "Set upper wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire 100% reflectance baseline using BaSO4 standard",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for BaSO4 baseline scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read BaSO4 reference baseline spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-vis-NIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_baso4_ref"
+          },
+          "description": "Unmount BaSO4 reference standard",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_baso4_ref",
+            "station_id": "ws_optical"
+          },
+          "description": "Place BaSO4 reference standard back on optical workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-vis-NIR sample compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_baso4_ref"
+      ],
+      "station_id": "ws_optical",
+      "title": "UV-Vis-NIR Calibration and BaSO4 Reference Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "The spectral reflectance r(λ) in the solar-relevant range (0.3–2.5 μm) was measured using a UV–vis–NIR spectrophotometer (Shimadzu UV-3600 Plus/SolidSpec 3700) equipped with an integrating sphere, with BaSO4 used as the reflectance reference.",
+      "op_id": "op_4_uv_vis_reflectance",
+      "requires_background_of": [
+        "dev_uv_vis"
+      ],
+      "requires_calibration_of": [
+        "dev_uv_vis"
+      ],
+      "requires_ops": [
+        "op_2_microwave_synthesis",
+        "op_3_uv_vis_baso4_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to collect 2D YMnO3 specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Pick synthesized 2D YMnO3 nanosheet specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_optical"
+          },
+          "description": "Navigate to optical characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample",
+            "station_id": "ws_optical"
+          },
+          "description": "Stage 2D YMnO3 specimen on optical workstation before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-vis-NIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Pick 2D YMnO3 specimen for mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Mount 2D YMnO3 specimen on UV-vis-NIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-vis-NIR sample compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_min_um",
+            "value": 0.3
+          },
+          "description": "Set lower wavelength bound to 0.3 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_max_um",
+            "value": 2.5
+          },
+          "description": "Set upper wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Measure solar-relevant spectral reflectance r(lambda) of 2D YMnO3",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-vis-NIR spectral reflectance scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read solar-relevant reflectance spectrum (0.3-2.5 um)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-vis-NIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Unmount 2D YMnO3 specimen from UV-vis-NIR port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample",
+            "station_id": "ws_optical"
+          },
+          "description": "Place 2D YMnO3 specimen on optical workstation for MIR FTIR measurement",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-vis-NIR sample compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ymno3_sample"
+      ],
+      "station_id": "ws_optical",
+      "title": "UV-Vis-NIR Spectral Reflectance of 2D YMnO3"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "In the MIR region (2.5–20 μm), reflectance and emittance spectra were collected on an FTIR spectrometer (Bruker Vertex 80 v) coupled with a diffuse gold integrating sphere to better account for scattering contributions.",
+      "op_id": "op_5_ftir_gold_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_uv_vis_reflectance"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_optical"
+          },
+          "description": "Navigate to optical characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Pick diffuse gold integrating sphere reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Mount diffuse gold reference standard onto FTIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_min_um",
+            "value": 2.5
+          },
+          "description": "Set MIR lower wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_max_um",
+            "value": 20
+          },
+          "description": "Set MIR upper wavelength bound to 20.0 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "integrating_sphere_surface",
+            "value": "diffuse_gold"
+          },
+          "description": "Specify diffuse gold integrating sphere for scattering collection",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Collect MIR FTIR background spectrum with diffuse gold reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background acquisition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read MIR diffuse gold background spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Unmount diffuse gold reference standard",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref",
+            "station_id": "ws_optical"
+          },
+          "description": "Place diffuse gold reference standard back on optical workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_ref"
+      ],
+      "station_id": "ws_optical",
+      "title": "MIR FTIR Diffuse Gold Integrating Sphere Background"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "In the MIR region (2.5–20 μm), reflectance and emittance spectra were collected on an FTIR spectrometer (Bruker Vertex 80 v) coupled with a diffuse gold integrating sphere to better account for scattering contributions.",
+      "op_id": "op_6_ftir_mir_spectra",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_uv_vis_reflectance",
+        "op_5_ftir_gold_background"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_optical"
+          },
+          "description": "Navigate to optical characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Pick 2D YMnO3 specimen for MIR measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Mount 2D YMnO3 specimen onto FTIR diffuse gold integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_min_um",
+            "value": 2.5
+          },
+          "description": "Set MIR lower wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_max_um",
+            "value": 20
+          },
+          "description": "Set MIR upper wavelength bound to 20.0 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "measurement_mode",
+            "value": "reflectance_and_emittance"
+          },
+          "description": "Set FTIR acquisition mode to reflectance and emittance",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Collect MIR reflectance and emittance spectra (2.5-20 um)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for MIR FTIR sample scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir"
+          },
+          "description": "Stop FTIR acquisition after scan completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read MIR reflectance and emittance spectra of 2D YMnO3",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ymno3_sample"
+          },
+          "description": "Unmount 2D YMnO3 specimen from FTIR port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ymno3_sample",
+            "station_id": "ws_optical"
+          },
+          "description": "Place 2D YMnO3 specimen onto optical workstation for clean closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ymno3_sample"
+      ],
+      "station_id": "ws_optical",
+      "title": "MIR FTIR Reflectance and Emittance of 2D YMnO3"
+    }
+  ],
+  "paper_id": "p_pmc13462433_ymno3_nanosheets",
+  "pmcid": "PMC13462433",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.08,
+      "name": "Precursor powder mixture crucible (glucose, NH4Cl, YCl3·6H2O, MnCl2·4H2O)",
+      "specimen_id": "spec_precursor_crucible"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "2D hexagonal YMnO3 nanosheet powder & optical coupon",
+      "specimen_id": "spec_ymno3_sample"
+    },
+    {
+      "initial_station_id": "ws_optical",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "BaSO4 optical reflectance reference standard (0.3-2.5 um)",
+      "specimen_id": "spec_baso4_ref"
+    },
+    {
+      "initial_station_id": "ws_optical",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.06,
+      "name": "Diffuse gold integrating sphere reference standard (2.5-20 um)",
+      "specimen_id": "spec_gold_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_optical"
+  ],
+  "title": "Thermally stable 2D YMnO3 enabling blue visible camouflage with mid-infrared transparency",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "spatula",
+      "name": "Precursor grinding and transfer spatula",
+      "tool_id": "tool_spatula"
+    },
+    {
+      "home_station_id": "ws_optical",
+      "kind": "tweezers",
+      "name": "Optical specimen handling tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13462433_ymno3_nanosheets",
+      "pmcid": "PMC13462433",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 103,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 66.94,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 75.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 84.14,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 74.52,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_optical",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_optical": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 79,
+        "mobile_step_count": 25,
+        "fixed_step_ratio": 0.7596
+      }
+    }
+  }
+}

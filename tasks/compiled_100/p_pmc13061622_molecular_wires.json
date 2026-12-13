@@ -1,0 +1,1170 @@
+{
+  "declared_unknowns": [
+    "Instrument manufacturers and model numbers (potentiostat, pipetting station, reactor)",
+    "CV potential window (V), reference/counter electrode types, and exact ambient room temperature value (C)",
+    "Bottom-up IO-mesoITO fabrication parameters (template assembly, nanoparticle deposition, and sintering/annealing temperature and duration)",
+    "Exact rinsing volumes/protocol between step (i) SAM modification and step (ii) EDC/NHS coupling on IO-mesoITO electrodes"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipetter",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41557-025-02034-0",
+  "initial_liquids_ul": {
+    "spec_reagent_plate": {
+      "control_ope_wire_no_fc_dmf": 15000,
+      "edc_nhs_aqueous_1equiv": 25000,
+      "ope_wire_compound_ii_dmf": 15000,
+      "pbs_buffer_pH7": 25000,
+      "phosphonopropionic_acid_1mM_ethanol": 25000
+    }
+  },
+  "journal": "Nature Chemistry",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipetter",
+      "methods_evidence": "Reaction conditions: (i) IO-mesoITO, 3-phosphonopropionic acid (1 mM), ethanol (10 ml), 24 h; (ii) water (10 ml, 1 h), N-(3-dimethylaminopropyl)-N'-ethylcarbodiimide hydrochloride (EDC; 1 equiv.), N-hydroxysuccinimide (NHS; 1 equiv.), R-NH2 (for compounds I-III and the control compound) in N,N-dimethylformamide (DMF; 1 equiv. 10 ml, 24 h).",
+      "op_id": "op_1_sam_and_edc_nhs_coupling",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample and reagent preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "linker_concentration_mM",
+            "value": 1
+          },
+          "description": "Set 3-phosphonopropionic acid concentration to 1 mM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "sam_duration_h",
+            "value": 24
+          },
+          "description": "Set Step (i) phosphonate SAM incubation duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Prime pipetting station liquid lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Mount fresh tip for 3-phosphonopropionic acid in ethanol",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "phosphonopropionic_acid_1mM_ethanol",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of 1 mM 3-phosphonopropionic acid in ethanol",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml of 1 mM phosphonate linker solution onto assay IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change tip before dispensing linker onto control electrode",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "phosphonopropionic_acid_1mM_ethanol",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of 1 mM 3-phosphonopropionic acid in ethanol for control electrode",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_control_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml of 1 mM phosphonate linker solution onto control IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Start Step (i) 24 h phosphonate SAM modification hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated 24 h Step (i) SAM modification",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Complete Step (i) SAM modification hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "edc_nhs_duration_h",
+            "value": 1
+          },
+          "description": "Set Step (ii) aqueous EDC/NHS activation duration to 1 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "edc_nhs_equivalents",
+            "value": 1
+          },
+          "description": "Set EDC and NHS stoichiometry to 1 equiv. each in 10 ml water",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change tip before switching to aqueous EDC/NHS activation reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "edc_nhs_aqueous_1equiv",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of aqueous EDC/NHS (1 equiv. each)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml aqueous EDC/NHS activation solution onto assay IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change tip before dispensing aqueous EDC/NHS onto control electrode",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "edc_nhs_aqueous_1equiv",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of aqueous EDC/NHS (1 equiv. each) for control electrode",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_control_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml aqueous EDC/NHS activation solution onto control IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Start 1 h aqueous EDC/NHS activation hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "duration_s": 1.5
+          },
+          "description": "Wait for simulated 1 h aqueous EDC/NHS activation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Complete 1 h aqueous EDC/NHS activation hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change tip before switching to Compound II R-NH2 wire solution in DMF",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ope_wire_compound_ii_dmf",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of 1 equiv. Compound II OPE wire in DMF",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml Compound II OPE wire DMF solution onto assay IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change tip before switching to control OPE wire without ferrocene in DMF",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "control_ope_wire_no_fc_dmf",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of 1 equiv. control two-unit OPE wire (without ferrocene) in DMF",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_control_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml control OPE wire DMF solution onto control IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Eject used pipette tip after completing sequential dosing",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_ito_electrode",
+        "spec_control_electrode"
+      ],
+      "station_id": "ws_prep",
+      "title": "Execute sequential two-step SAM linker, EDC/NHS activation, and R-NH2 wire dosing onto electrodes"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "Reaction conditions: (ii) water (10 ml, 1 h), N-(3-dimethylaminopropyl)-N'-ethylcarbodiimide hydrochloride (EDC; 1 equiv.), N-hydroxysuccinimide (NHS; 1 equiv.), R-NH2 (for compounds I-III and the control compound) in N,N-dimethylformamide (DMF; 1 equiv. 10 ml, 24 h).",
+      "op_id": "op_2_amide_coupling_reaction",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_sam_and_edc_nhs_coupling"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to surface functionalization reactor workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor sash prior to loading assay electrode",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect assay electrode",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Pick EDC/NHS-activated assay IO-mesoITO electrode with Compound II DMF solution",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Transport assay electrode to synthesis reactor workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Mount assay electrode inside fume hood reactor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash before 24 h DMF amide coupling",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "coupling_duration_h",
+            "value": 24
+          },
+          "description": "Set DMF amide-coupling reaction duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "dmf_volume_ml",
+            "value": 10
+          },
+          "description": "Set DMF reaction solvent volume to 10 ml",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "wire_equivalents",
+            "value": 1
+          },
+          "description": "Set R-NH2 molecular wire stoichiometry to 1 equiv.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 24 h covalent amide-coupling reaction for assay electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated 24 h covalent coupling reaction",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop reactor cycle for assay electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor sash to unload coupled assay electrode",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Unmount coupled assay IO-mesoITO electrode",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return coupled assay electrode to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_electrode",
+            "station_id": "ws_prep"
+          },
+          "description": "Place coupled assay electrode at preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Pick EDC/NHS-activated control IO-mesoITO electrode with control wire DMF solution",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Transport control electrode to synthesis reactor workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Mount control electrode inside fume hood reactor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash before 24 h control coupling",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "coupling_duration_h",
+            "value": 24
+          },
+          "description": "Set control DMF amide-coupling reaction duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 24 h covalent amide-coupling reaction for control electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated 24 h control coupling reaction",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop reactor cycle for control electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor sash to unload coupled control electrode",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Unmount coupled control IO-mesoITO electrode",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return coupled control electrode to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_electrode",
+            "station_id": "ws_prep"
+          },
+          "description": "Place coupled control electrode at preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate back to synthesis workstation to close reactor sash",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_electrode",
+        "spec_control_electrode"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Incubate 24 h covalent DMF amide coupling for assay and control IO-mesoITO electrodes"
+    },
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipetter",
+      "methods_evidence": "Cyclic voltammograms of aminoferrocene and compounds I-III (Fig. 1) anchored to IO-mesoITO electrode surfaces in phosphate-buffered saline (PBS; pH 7), recorded at a scan rate of 100 mV s-1 at room temperature.",
+      "op_id": "op_3_pbs_electrolyte_addition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_amide_coupling_reaction"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for PBS electrolyte addition",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "pbs_buffer_pH",
+            "value": 7
+          },
+          "description": "Set phosphate-buffered saline (PBS) electrolyte pH to 7.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Mount fresh pipette tip for PBS pH 7.0 electrolyte",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_buffer_pH7",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of PBS pH 7.0 electrolyte for control electrode",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_control_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml PBS pH 7.0 electrolyte onto control IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change pipette tip before dispensing PBS onto assay electrode",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_buffer_pH7",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 10000
+          },
+          "description": "Aspirate 10000 uL (10 ml) of PBS pH 7.0 electrolyte for assay electrode",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_electrode",
+            "volume_ul": 10000
+          },
+          "description": "Dispense 10 ml PBS pH 7.0 electrolyte onto assay IO-mesoITO electrode",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Eject pipette tip cleanly after electrolyte dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Equilibrate PBS electrolyte on dosed electrodes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "duration_s": 1
+          },
+          "description": "Wait for PBS electrolyte equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Stop pipetting station equilibration",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_control_electrode",
+        "spec_ito_electrode"
+      ],
+      "station_id": "ws_prep",
+      "title": "Add PBS pH 7.0 electrolyte to functionalized control and assay electrodes"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Cyclic voltammograms of aminoferrocene and compounds I-III (Fig. 1) anchored to IO-mesoITO electrode surfaces in phosphate-buffered saline (PBS; pH 7), recorded at a scan rate of 100 mV s-1 at room temperature.",
+      "op_id": "op_4_potentiostat_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_pbs_electrolyte_addition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation where gold calibration reference standard is staged",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_reference"
+          },
+          "description": "Pick gold reference electrode standard for potentiostat calibration",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_gold_reference"
+          },
+          "description": "Mount gold reference standard on electrochemical potentiostat rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_pH",
+            "value": 7
+          },
+          "description": "Set calibration electrolyte pH parameter to 7.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run potentiostat calibration routine prior to sample measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_gold_reference"
+          },
+          "description": "Unmount gold reference standard from potentiostat rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_reference",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place gold reference standard back at characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_reference"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Calibrate electrochemical potentiostat using gold reference standard"
+    },
+    {
+      "category": "measurement",
+      "control_role": "control",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "R-NH2 (for compounds I-III and the control compound) in N,N-dimethylformamide (DMF; 1 equiv. 10 ml, 24 h)... Cyclic voltammograms of aminoferrocene and compounds I-III (Fig. 1) anchored to IO-mesoITO electrode surfaces in phosphate-buffered saline (PBS; pH 7), recorded at a scan rate of 100 mV s-1 at room temperature.",
+      "op_id": "op_5_control_electrode_cv",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_pbs_electrolyte_addition",
+        "op_4_potentiostat_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect control IO-mesoITO electrode",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Pick covalently anchored two-unit OPE control electrode (without ferrocene)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport control electrode in PBS pH 7.0 to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Mount control electrode in potentiostat 3-electrode cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "scan_rate_mV_s",
+            "value": 100
+          },
+          "description": "Set CV scan rate to 100 mV s^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_pH",
+            "value": 7
+          },
+          "description": "Set PBS electrolyte pH to 7.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrode_area_cm2",
+            "value": 0.25
+          },
+          "description": "Set IO-mesoITO geometric surface area to 0.25 cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire control cyclic voltammogram in PBS pH 7.0",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for control CV sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read control CV current-voltage response from potentiostat",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_control_electrode"
+          },
+          "description": "Unmount control electrode from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return control electrode to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_electrode",
+            "station_id": "ws_prep"
+          },
+          "description": "Place control electrode back on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to characterization workstation at end of control CV operation",
+          "skill": "navigate"
+        }
+      ],
+      "specimen_ids": [
+        "spec_control_electrode"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure control cyclic voltammogram of OPE wire without ferrocene in PBS pH 7.0"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "IO-mesoITO electrodes with 700 nm diameter pores and a 0.25 cm2 calculated geometric surface area... Cyclic voltammograms of aminoferrocene and compounds I-III (Fig. 1) anchored to IO-mesoITO electrode surfaces in phosphate-buffered saline (PBS; pH 7), recorded at a scan rate of 100 mV s-1 at room temperature.",
+      "op_id": "op_6_compound_ii_wire_cv",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_pbs_electrolyte_addition",
+        "op_4_potentiostat_calibration",
+        "op_5_control_electrode_cv"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect functionalized assay electrode",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Pick Compound II OPE-functionalized IO-mesoITO working electrode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport assay electrode in PBS pH 7.0 to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Mount Compound II functionalized IO-mesoITO electrode in potentiostat cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "scan_rate_mV_s",
+            "value": 100
+          },
+          "description": "Set CV scan rate to 100 mV s^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_pH",
+            "value": 7
+          },
+          "description": "Set PBS electrolyte pH to 7.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrode_area_cm2",
+            "value": 0.25
+          },
+          "description": "Set IO-mesoITO geometric surface area to 0.25 cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "pore_diameter_nm",
+            "value": 700
+          },
+          "description": "Set IO-mesoITO pore diameter parameter to 700 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire cyclic voltammogram of Compound II molecular wire on IO-mesoITO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Compound II CV sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read voltammetric redox peak current and potential data from potentiostat",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ito_electrode"
+          },
+          "description": "Unmount assay electrode from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return assay electrode to preparation workstation for clean closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_electrode",
+            "station_id": "ws_prep"
+          },
+          "description": "Place assay electrode on preparation workstation with hands empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_electrode"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure cyclic voltammogram of Compound II OPE-functionalized IO-mesoITO electrode in PBS pH 7.0"
+    }
+  ],
+  "paper_id": "p_pmc13061622_molecular_wires",
+  "pmcid": "PMC13061622",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "Multi-Well Surface Functionalization Reagent & PBS Electrolyte Reservoir Plate",
+      "specimen_id": "spec_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "IO-mesoITO Working Electrode for Compound II OPE Functionalization (700 nm pores, 0.25 cm^2)",
+      "specimen_id": "spec_ito_electrode"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "IO-mesoITO Control Electrode for Two-Unit OPE Wire Without Ferrocene (700 nm pores, 0.25 cm^2)",
+      "specimen_id": "spec_control_electrode"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Gold Calibration Reference Electrode Standard",
+      "specimen_id": "spec_gold_reference"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Electron hopping in conjugated molecular wires with application to solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc13061622_molecular_wires",
+      "pmcid": "PMC13061622",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 3,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 112,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 92.52,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 106.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 142.23,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 96.5,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 81,
+        "mobile_step_count": 49,
+        "fixed_step_ratio": 0.6231
+      }
+    }
+  }
+}

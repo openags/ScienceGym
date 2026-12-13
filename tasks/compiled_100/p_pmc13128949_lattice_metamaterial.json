@@ -1,0 +1,1198 @@
+{
+  "declared_unknowns": [
+    "3D printer hardware models, printing wavelength, layer thickness, exposure/print duration, and curing parameters",
+    "3D-printing resin chemical formulation and exact resin density rho_m",
+    "Cleaning workstation solvent identity, volume, agitation/sonication frequency, and cleaning duration",
+    "Drying workstation temperature and drying duration",
+    "Detaching module actuation mechanism and detachment force/speed parameters",
+    "Weighting workstation balance model, capacity, and readability/resolution",
+    "6-axis transfer robot arm model, electric gripper stroke/force, and depth camera model/resolution",
+    "Three parametric design variable names/bounds and GPR/EHVI soft constraint thresholds"
+  ],
+  "devices": [
+    {
+      "device_id": "printer_station_1",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "cleaning_bath_1",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "analytical_balance_1",
+      "device_type": "analytical_balance",
+      "station_id": "ws_metrology"
+    },
+    {
+      "device_id": "utm_compression_5kn",
+      "device_type": "tensile_tester",
+      "station_id": "ws_mechanical"
+    },
+    {
+      "device_id": "utm_shear_2kn",
+      "device_type": "tensile_tester",
+      "station_id": "ws_mechanical"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1038/s41467-026-70675-x",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "printer_station_1",
+      "methods_evidence": "Its workflow began with designing, where digital models were generated through parametric modeling and subsequently converted to printing files. In manufacturing, tasks were distributed to three 3D printing workstations. Compression specimens have l = 24 mm, 27 unit cells, single-cell volume V = 512 mm^3.",
+      "op_id": "op_1_fabricate_lattice",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation ws_fab",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1"
+          },
+          "description": "Open 3D printing bay enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Pick plate-truss compression lattice specimen blank/carrier",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Mount specimen onto printer_station_1 fabrication platform",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1"
+          },
+          "description": "Close printer_station_1 enclosure lid before printing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "key": "single_cell_volume_mm3",
+            "value": 512
+          },
+          "skill": "set_parameter",
+          "{description": "Set single unit-cell volume parameter (512 mm^3)"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "key": "unit_cell_count",
+            "value": 27
+          },
+          "skill": "set_parameter",
+          "{description": "Set 3x3x3 unit-cell count (27 cells) for compression specimen"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "key": "specimen_length_mm",
+            "value": 24
+          },
+          "skill": "set_parameter",
+          "{description": "Set nominal cubic specimen edge length l = 24 mm"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "printer_station_1"
+          },
+          "description": "Start additive manufacturing job on printer_station_1",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 3D printing fabrication cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1"
+          },
+          "description": "Read fabrication completion status from printer_station_1",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1"
+          },
+          "description": "Open printer_station_1 lid after fabrication completes",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Detach and unmount fabricated compression lattice specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon",
+            "station_id": "ws_fab"
+          },
+          "description": "Place fabricated compression lattice specimen at ws_fab staging area",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "printer_station_1"
+          },
+          "description": "Close printer_station_1 enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "comp_lattice_coupon"
+      ],
+      "station_id": "ws_fab",
+      "title": "Additive Manufacturing of Plate-Truss Hybrid Lattice Specimen"
+    },
+    {
+      "category": "post_processing",
+      "control_role": null,
+      "device_id": "cleaning_bath_1",
+      "methods_evidence": "Once fabricated, specimens were automatically removed from the fabrication platform by the detaching module and sequentially transferred to the cleaning and drying workstations for post-processing.",
+      "op_id": "op_2_clean_lattice",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_fabricate_lattice"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Ensure robot is positioned at ws_fab",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open cleaning_bath_1 lid for compression specimen post-processing",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Pick fabricated compression lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Mount compression lattice specimen into cleaning_bath_1 basket",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning_bath_1 lid before starting wash cycle",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "key": "post_process_mode",
+            "value": "ultrasonic_rinse_and_dry"
+          },
+          "skill": "set_parameter",
+          "{description": "Configure post-processing rinse and dry sequence"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Start post-processing cleaning cycle for compression specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "duration_s": 2
+          },
+          "description": "Wait for cleaning cycle on compression specimen to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Read cleaning cycle status from cleaning_bath_1",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open cleaning_bath_1 lid to retrieve compression specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Unmount cleaned compression lattice specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon",
+            "station_id": "ws_fab"
+          },
+          "description": "Place cleaned compression lattice specimen on ws_fab",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Pick fabricated shear lattice specimen for post-processing cleaning",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Mount shear lattice specimen into cleaning_bath_1 basket",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning_bath_1 lid before starting shear specimen wash cycle",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Start post-processing cleaning cycle for shear specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "duration_s": 2
+          },
+          "description": "Wait for cleaning cycle on shear specimen to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Read cleaning cycle status from cleaning_bath_1",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open cleaning_bath_1 lid to retrieve shear specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Unmount cleaned shear lattice specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon",
+            "station_id": "ws_fab"
+          },
+          "description": "Place cleaned shear lattice specimen on ws_fab",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning_bath_1 lid after post-processing",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "comp_lattice_coupon",
+        "shear_lattice_coupon"
+      ],
+      "station_id": "ws_fab",
+      "title": "Post-Processing Cleaning of Fabricated Lattice Specimens"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "analytical_balance_1",
+      "methods_evidence": "Before characterizing, the specimens were first poured from the basket and dispersed, then individually picked up through a vision-guided procedure. Porosity eta was first measured using the weighting workstation (eta = 1 - m / (27*V*rho_m) for compression, eta = 1 - m / (32*V*rho_m) for shear, V = 512 mm^3).",
+      "op_id": "op_3_weigh_porosity",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "analytical_balance_1"
+      ],
+      "requires_ops": [
+        "op_2_clean_lattice"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to metrology workstation ws_metrology",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Tare analytical_balance_1 with draft shield closed before weighing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Open analytical_balance_1 draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to ws_fab to pick cleaned compression specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Pick cleaned compression lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate back to ws_metrology with compression specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Mount compression lattice specimen onto analytical_balance_1 pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Close analytical_balance_1 draft shield before mass acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "key": "unit_cell_count",
+            "value": 27
+          },
+          "skill": "set_parameter",
+          "{description": "Set compression specimen cell count (27) for porosity calculation"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "key": "single_cell_volume_mm3",
+            "value": 512
+          },
+          "skill": "set_parameter",
+          "{description": "Set single-cell volume V = 512 mm^3 for porosity calculation"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Acquire mass reading m for compression specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for analytical balance mass stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Read measured mass m for compression specimen porosity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Open analytical_balance_1 draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Unmount compression lattice specimen from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon",
+            "station_id": "ws_metrology"
+          },
+          "description": "Place weighed compression lattice specimen at ws_metrology",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Close analytical_balance_1 draft shield before re-taring",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Re-tare analytical_balance_1 prior to weighing shear specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Open analytical_balance_1 draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to ws_fab to pick cleaned shear specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Pick cleaned shear lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to ws_metrology with shear specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Mount shear lattice specimen onto analytical_balance_1 pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Close analytical_balance_1 draft shield before mass acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "key": "unit_cell_count",
+            "value": 32
+          },
+          "skill": "set_parameter",
+          "{description": "Set shear specimen cell count (32) for porosity calculation"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "key": "single_cell_volume_mm3",
+            "value": 512
+          },
+          "skill": "set_parameter",
+          "{description": "Set single-cell volume V = 512 mm^3 for porosity calculation"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Acquire mass reading m for shear specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for analytical balance mass stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Read measured mass m for shear specimen porosity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Open analytical_balance_1 draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Unmount shear lattice specimen from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon",
+            "station_id": "ws_metrology"
+          },
+          "description": "Place weighed shear lattice specimen at ws_metrology",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "analytical_balance_1"
+          },
+          "description": "Close analytical_balance_1 draft shield lid after weighing",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "comp_lattice_coupon",
+        "shear_lattice_coupon"
+      ],
+      "station_id": "ws_metrology",
+      "title": "Balance Taring and Mass-Based Porosity Measurement"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "utm_compression_5kn",
+      "methods_evidence": "The Quasi-static uniaxial compression test was conducted by a universal testing machine (Tian Yuan Test instrument, China) in the compression test workstation, with a capacity of 5 kN and a resolution of 0.03%. The test procedure was set with a constant speed of 8 mm/min and termination conditions of 60% strain or exceeding the load capacity. Once the test is finished, the specimen is removed from the test platen by a sweeping module.",
+      "op_id": "op_4_uniaxial_compression",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "utm_compression_5kn"
+      ],
+      "requires_ops": [
+        "op_3_weigh_porosity"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to mechanical testing workstation ws_mechanical",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Zero 5 kN compression universal testing frame load cell before mounting specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to ws_metrology to pick weighed compression specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Pick weighed compression lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to ws_mechanical with compression specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Mount compression lattice specimen centered on 5 kN compression platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "load_capacity_kn",
+            "value": 5
+          },
+          "skill": "set_parameter",
+          "{description": "Set maximum load capacity threshold to 5 kN"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "resolution_pct",
+            "value": 0.03
+          },
+          "skill": "set_parameter",
+          "{description": "Set load cell resolution specification (0.03%)"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "crosshead_speed_mm_min",
+            "value": 8
+          },
+          "skill": "set_parameter",
+          "{description": "Set constant compression crosshead speed to 8 mm/min"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "termination_strain_pct",
+            "value": 60
+          },
+          "skill": "set_parameter",
+          "{description": "Set compression test termination strain to 60%"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Start quasi-static uniaxial compression test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "duration_s": 3
+          },
+          "description": "Wait for uniaxial compression force-displacement run to reach termination",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Read compression force-displacement curve and failure load Fc",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "object_id": "comp_lattice_coupon"
+          },
+          "description": "Clear tested compression specimen from platen (sweeping module action)",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_coupon",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place tested compression specimen in ws_mechanical scrap/archive tray",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "comp_lattice_coupon"
+      ],
+      "station_id": "ws_mechanical",
+      "title": "Quasi-Static Uniaxial Compression Testing (5 kN UTM)"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "utm_shear_2kn",
+      "methods_evidence": "The shear test was performed following the short-beam shear test procedure, using another universal testing machine (ZHIQU Precision Instruments, China), with a capacity of 2 kN and a resolution of 0.01%. A three-point bend fixture was installed, with the roller radius of 5 mm, span height of 50 mm, and span of 32 mm (to ensure a span-to-depth ratio of 2). The loading member moved downward at a constant speed of 6 mm/min until a load drop-off exceeding 30% occurs or the head travel exceeds the specified value of 10.5 mm.",
+      "op_id": "op_5_short_beam_shear",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "utm_shear_2kn"
+      ],
+      "requires_ops": [
+        "op_3_weigh_porosity"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Ensure robot is positioned at ws_mechanical",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "utm_shear_2kn"
+          },
+          "description": "Zero 2 kN shear universal testing frame load cell before mounting specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to ws_metrology to pick weighed shear specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Pick weighed shear lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to ws_mechanical with shear specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Mount shear lattice specimen onto three-point bend fixture of utm_shear_2kn",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "load_capacity_kn",
+            "value": 2
+          },
+          "skill": "set_parameter",
+          "{description": "Set shear frame load capacity threshold to 2 kN"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "roller_radius_mm",
+            "value": 5
+          },
+          "skill": "set_parameter",
+          "{description": "Set three-point bend roller radius to 5 mm"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "span_mm",
+            "value": 32
+          },
+          "skill": "set_parameter",
+          "{description": "Set support span to 32 mm (span-to-depth ratio = 2 for 16 mm thickness)"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "span_height_mm",
+            "value": 50
+          },
+          "skill": "set_parameter",
+          "{description": "Set fixture span height to 50 mm"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "crosshead_speed_mm_min",
+            "value": 6
+          },
+          "skill": "set_parameter",
+          "{description": "Set downward loading member speed to 6 mm/min"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "load_dropoff_termination_pct",
+            "value": 30
+          },
+          "skill": "set_parameter",
+          "{description": "Set termination criterion to >30% load drop-off"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "key": "max_head_travel_mm",
+            "value": 10.5
+          },
+          "skill": "set_parameter",
+          "{description": "Set maximum head travel termination limit to 10.5 mm"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "utm_shear_2kn"
+          },
+          "description": "Start short-beam shear three-point bend test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "duration_s": 3
+          },
+          "description": "Wait for short-beam shear test to reach termination condition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn"
+          },
+          "description": "Read shear force-displacement curve and maximum load Fs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "utm_shear_2kn",
+            "object_id": "shear_lattice_coupon"
+          },
+          "description": "Unmount tested shear lattice specimen from three-point bend fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "shear_lattice_coupon",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place tested shear lattice specimen at ws_mechanical tray",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "shear_lattice_coupon"
+      ],
+      "station_id": "ws_mechanical",
+      "title": "Short-Beam Shear Three-Point Bend Testing (2 kN UTM)"
+    },
+    {
+      "category": "quality_control",
+      "control_role": "replicate",
+      "device_id": "utm_compression_5kn",
+      "methods_evidence": "All mechanical tests (uniaxial compression and short-beam shear) were repeated three times to obtain reproducible results. The test procedure was set with a constant speed of 8 mm/min and termination conditions of 60% strain or exceeding the load capacity.",
+      "op_id": "op_6_compression_replicate_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "utm_compression_5kn"
+      ],
+      "requires_ops": [
+        "op_4_uniaxial_compression"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Ensure robot is positioned at ws_mechanical",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Zero 5 kN compression universal testing frame prior to replicate run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to ws_fab to pick compression replicate specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_replicate"
+          },
+          "description": "Pick compression lattice replicate control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to ws_mechanical with replicate specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "object_id": "comp_lattice_replicate"
+          },
+          "description": "Mount compression replicate specimen onto 5 kN compression platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "load_capacity_kn",
+            "value": 5
+          },
+          "skill": "set_parameter",
+          "{description": "Set maximum load capacity threshold to 5 kN"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "crosshead_speed_mm_min",
+            "value": 8
+          },
+          "skill": "set_parameter",
+          "{description": "Set constant compression crosshead speed to 8 mm/min"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "key": "termination_strain_pct",
+            "value": 60
+          },
+          "skill": "set_parameter",
+          "{description": "Set compression test termination strain to 60%"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Start replicate uniaxial compression test for reproducibility control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "duration_s": 3
+          },
+          "description": "Wait for replicate uniaxial compression test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn"
+          },
+          "description": "Read replicate compression curve and verify yield strength repeatability",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "utm_compression_5kn",
+            "object_id": "comp_lattice_replicate"
+          },
+          "description": "Unmount replicate compression specimen from test platen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "comp_lattice_replicate",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place tested replicate specimen at ws_mechanical tray",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "comp_lattice_replicate"
+      ],
+      "station_id": "ws_mechanical",
+      "title": "Replicate Uniaxial Compression Repeatability Control Test"
+    }
+  ],
+  "paper_id": "p_pmc13128949_lattice_metamaterial",
+  "pmcid": "PMC13128949",
+  "required_controls": [
+    "replicate"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Plate-Truss Hybrid Compression Lattice Specimen (24 mm, 27 cells)",
+      "specimen_id": "comp_lattice_coupon"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "Plate-Truss Hybrid Shear Lattice Specimen (16x16 mm, 32 cells)",
+      "specimen_id": "shear_lattice_coupon"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Plate-Truss Hybrid Compression Lattice Replicate Specimen (24 mm, 27 cells)",
+      "specimen_id": "comp_lattice_replicate"
+    }
+  ],
+  "stations": [
+    "ws_fab",
+    "ws_metrology",
+    "ws_mechanical"
+  ],
+  "title": "Experimental mechanician for plate lattice metamaterial discovery",
+  "tools": [
+    {
+      "home_station_id": "ws_fab",
+      "kind": "tweezers",
+      "name": "Precision Specimen Handling Tweezers",
+      "tool_id": "tool_specimen_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13128949_lattice_metamaterial",
+      "pmcid": "PMC13128949",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 117,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 129,
+          "sim_time_s": 89.4,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 129,
+          "sim_time_s": 101.93,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 129,
+          "sim_time_s": 124.38,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 133,
+          "sim_time_s": 101.01,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_mechanical",
+          "ws_fab"
+        ],
+        "flexible_stations": [
+          "ws_metrology"
+        ],
+        "station_owner": {
+          "ws_mechanical": "fixed_0",
+          "ws_fab": "fixed_1",
+          "ws_metrology": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 79,
+        "mobile_step_count": 44,
+        "fixed_step_ratio": 0.6423
+      }
+    }
+  }
+}

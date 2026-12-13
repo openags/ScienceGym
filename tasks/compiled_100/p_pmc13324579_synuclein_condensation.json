@@ -1,0 +1,1545 @@
+{
+  "declared_unknowns": [
+    "TEM drop-cast air-drying duration, staining incubation duration, and blotting/wash steps",
+    "Rheometer sample loading volume per PP-25 run and thermal equilibration duration prior to sweep initiation",
+    "Discrepancy between frequency sweep constant strain reported in Methods text (0.05%) versus Fig. 5A caption (0.5%)",
+    "ThT assay aliquot withdrawal interval, total kinetic incubation duration, exact ThT dye stock concentration, and fluorescence microplate reader model",
+    "Upstream protein purification and downstream SH-SY5Y cell/MTT/antibody assay protocols whose reagents appear only in Materials"
+  ],
+  "devices": [
+    {
+      "device_id": "pipetting_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "incubator_37c",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "rheometer_mcr302",
+      "device_type": "tensile_tester",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "tht_plate_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "tem_tf20",
+      "device_type": "electron_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1038/s42004-026-02032-4",
+  "initial_liquids_ul": {
+    "plate_stock_source": {
+      "a30p_alpha_syn_10mg_ml": 1000,
+      "ct_alpha_syn_10mg_ml": 1000,
+      "eprodisate_25mm": 1000,
+      "negative_stain_2pct": 1000,
+      "s129d_alpha_syn_10mg_ml": 1000,
+      "tht_dye_10x": 1000,
+      "tris_buffer_20mm": 1000,
+      "wt_alpha_syn_10mg_ml": 1000
+    }
+  },
+  "journal": "Communications Chemistry",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "pipetting_deck",
+      "methods_evidence": "Purified recombinant human alpha-SYN variant proteins (7 mg/mL, 20 mM Tris-HCl, pH 7.8 containing 0.02% sodium azide) were incubated in the absence and presence of different concentrations of eprodisate (0, 1.0, 2.5, 5.0 mM) at 37 C. Aliquots were analyzed by Thioflavin T fluorescence spectroscopy, oscillatory rheology, and 2% negative-stain TEM.",
+      "op_id": "op_1_reagent_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "final_protein_conc_mg_ml",
+            "value": 7
+          },
+          "description": "Set target final protein concentration across all four alpha-SYN variants (7.0 mg/mL from 140 uL of 10 mg/mL stock in 200 uL total)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "eprodisate_dose_series_mM",
+            "value": "0_1.0_2.5_5.0"
+          },
+          "description": "Set eprodisate concentration series (0, 1.0, 2.5, 5.0 mM from 25 mM stock)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "final_well_volume_ul",
+            "value": 200
+          },
+          "description": "Set final reaction well volume to 200 uL in 20 mM Tris-HCl, pH 7.8",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "pipetting_deck"
+          },
+          "description": "Prime automated pipetting station fluidics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Mount fresh sterile tip for 20 mM Tris-HCl pH 7.8 buffer dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tris_buffer_20mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 180
+          },
+          "description": "Aspirate 180 uL of 20 mM Tris-HCl buffer for baseline control plate",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_buffer_ref",
+            "volume_ul": 180
+          },
+          "description": "Dispense 180 uL Tris-HCl buffer into buffer-matched baseline reference plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "tris_buffer_20mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 368
+          },
+          "description": "Aspirate 368 uL Tris-HCl buffer to balance 0, 1.0, 2.5, and 5.0 mM dose wells (40+32+20+0 uL across 4 variants) to 200 uL each",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 368
+          },
+          "description": "Dispense 368 uL Tris-HCl dilution buffer across the 16 variant/dose wells in assay microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "tris_buffer_20mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 20
+          },
+          "description": "Aspirate 20 uL Tris-HCl buffer for PP-25 rheology sample preparation",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "coupon_rheo_pp25",
+            "volume_ul": 20
+          },
+          "description": "Dispense 20 uL Tris-HCl buffer onto PP-25 rheometer sample coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "tris_buffer_20mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 3
+          },
+          "description": "Aspirate 3 uL Tris-HCl buffer for 7.0 mg/mL WT alpha-SYN TEM drop-cast dilution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "grid_tem_copper",
+            "volume_ul": 3
+          },
+          "description": "Dispense 3 uL Tris-HCl buffer onto carbon-coated copper TEM grid",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to WT alpha-SYN 10 mg/mL stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "wt_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 560
+          },
+          "description": "Aspirate 560 uL WT alpha-SYN stock (4 doses x 140 uL for 7.0 mg/mL final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 560
+          },
+          "description": "Dispense 560 uL WT alpha-SYN stock into assay microplate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "wt_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 140
+          },
+          "description": "Aspirate 140 uL WT alpha-SYN stock (7.0 mg/mL final in 200 uL) for PP-25 rheology coupon",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "coupon_rheo_pp25",
+            "volume_ul": 140
+          },
+          "description": "Dispense 140 uL WT alpha-SYN stock onto PP-25 rheometer sample coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "wt_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 7
+          },
+          "description": "Aspirate 7 uL WT alpha-SYN stock (7.0 mg/mL final in 10 uL) for TEM grid drop-cast",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "grid_tem_copper",
+            "volume_ul": 7
+          },
+          "description": "Drop-cast 7 uL WT alpha-SYN onto carbon-coated copper TEM grid",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to A30P alpha-SYN variant stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "a30p_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 560
+          },
+          "description": "Aspirate 560 uL A30P alpha-SYN stock (4 doses x 140 uL for 7.0 mg/mL final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 560
+          },
+          "description": "Dispense 560 uL A30P alpha-SYN stock into assay microplate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to S129D alpha-SYN variant stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "s129d_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 560
+          },
+          "description": "Aspirate 560 uL S129D alpha-SYN stock (4 doses x 140 uL for 7.0 mg/mL final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 560
+          },
+          "description": "Dispense 560 uL S129D alpha-SYN stock into assay microplate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to CT alpha-SYN variant stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ct_alpha_syn_10mg_ml",
+            "source_id": "plate_stock_source",
+            "volume_ul": 560
+          },
+          "description": "Aspirate 560 uL C-terminal truncated CT alpha-SYN stock (4 doses x 140 uL for 7.0 mg/mL final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 560
+          },
+          "description": "Dispense 560 uL CT alpha-SYN stock into assay microplate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to 25.0 mM eprodisate stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "eprodisate_25mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 272
+          },
+          "description": "Aspirate 272 uL of 25.0 mM eprodisate stock (0, 8, 20, 40 uL per variant yielding 0, 1.0, 2.5, 5.0 mM final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 272
+          },
+          "description": "Dispense eprodisate dose series (0, 1.0, 2.5, 5.0 mM final) across all four variant rows",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "eprodisate_25mm",
+            "source_id": "plate_stock_source",
+            "volume_ul": 40
+          },
+          "description": "Aspirate 40 uL of 25.0 mM eprodisate stock (5.0 mM final in 200 uL) for PP-25 rheology coupon",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "coupon_rheo_pp25",
+            "volume_ul": 40
+          },
+          "description": "Dispense 40 uL eprodisate stock onto PP-25 rheology sample coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to Thioflavin T dye stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tht_dye_10x",
+            "source_id": "plate_stock_source",
+            "volume_ul": 20
+          },
+          "description": "Aspirate 20 uL Thioflavin T dye stock for buffer baseline reference plate",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_buffer_ref",
+            "volume_ul": 20
+          },
+          "description": "Dispense 20 uL Thioflavin T dye into buffer baseline reference plate (200 uL total)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "tht_dye_10x",
+            "source_id": "plate_stock_source",
+            "volume_ul": 320
+          },
+          "description": "Aspirate 320 uL Thioflavin T dye stock (20 uL per well across 16 wells) for assay plate",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "plate_tht_assay",
+            "volume_ul": 320
+          },
+          "description": "Dispense 320 uL Thioflavin T dye across all 16 variant/eprodisate wells in assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change pipette tip before switching to 2% w/v negative stain reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "negative_stain_2pct",
+            "source_id": "plate_stock_source",
+            "volume_ul": 10
+          },
+          "description": "Aspirate 10 uL of 2% w/v negative-stain reagent for TEM grid staining",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "grid_tem_copper",
+            "volume_ul": 10
+          },
+          "description": "Apply 10 uL of 2% w/v negative stain onto dried WT alpha-SYN copper TEM grid",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Eject used tip after completing all reagent and stain transfers",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "pipetting_deck"
+          },
+          "description": "Start automated orbital mixing on pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "duration_s": 1.5
+          },
+          "description": "Wait for reagent homogenization cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "pipetting_deck"
+          },
+          "description": "Stop pipetting deck mixing cycle",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "plate_stock_source",
+        "plate_tht_assay",
+        "plate_buffer_ref",
+        "coupon_rheo_pp25",
+        "grid_tem_copper"
+      ],
+      "station_id": "ws_prep",
+      "title": "Multi-Variant Alpha-SYN, Eprodisate Dose Series, ThT, and TEM Prep"
+    },
+    {
+      "category": "thermal_incubation",
+      "control_role": null,
+      "device_id": "incubator_37c",
+      "methods_evidence": "Samples were prepared by incubating alpha-SYN variants at 37 C in the presence/absence of different concentrations of eprodisate for 0, 5, and 20 days.",
+      "op_id": "op_2_thermal_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_reagent_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve assay microplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Pick multi-variant alpha-SYN ThT assay microplate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Open 37 C incubator lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Mount assay microplate inside 37 C incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Close incubator lid prior to thermal aging run",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37.0 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "key": "aging_timepoints_days",
+            "value": "0_5_20"
+          },
+          "description": "Configure thermal aging schedule for day 0, day 5, and day 20 timepoints",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "incubator_37c"
+          },
+          "description": "Start 37 C incubation for assay microplate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated 37 C aging cycle across day 0, 5, and 20 timepoints",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "incubator_37c"
+          },
+          "description": "Stop incubator cycle for assay microplate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Open incubator lid to unload assay microplate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Unmount incubated assay microplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Close incubator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to return assay microplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_tht_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place incubated assay microplate back at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Pick PP-25 rheology sample coupon for 37 C thermal aging",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Open 37 C incubator lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Mount rheology sample coupon inside 37 C incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Close incubator lid prior to rheology sample aging",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37.0 C for rheology sample aging",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "key": "aging_timepoints_days",
+            "value": "0_5_20"
+          },
+          "description": "Configure aging timepoints (day 0, day 5, day 20) for rheology sample coupon",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "incubator_37c"
+          },
+          "description": "Start 37 C incubation for rheology sample coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated 37 C aging cycle for rheology sample coupon",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "incubator_37c"
+          },
+          "description": "Stop incubator cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Open incubator lid to unload rheology coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c",
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Unmount aged rheology sample coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "incubator_37c"
+          },
+          "description": "Close incubator lid cleanly",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "coupon_rheo_pp25",
+            "station_id": "ws_prep"
+          },
+          "description": "Place aged rheology sample coupon at preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "plate_tht_assay",
+        "coupon_rheo_pp25"
+      ],
+      "station_id": "ws_process",
+      "title": "37 C Thermal Aging across Day 0, 5, and 20 Timepoints"
+    },
+    {
+      "category": "mechanical_rheology",
+      "control_role": null,
+      "device_id": "rheometer_mcr302",
+      "methods_evidence": "Rheological measurements were performed on Anton Paar Rheometer MCR 302 equipped with Rheocompass software using parallel plate (PP-25) geometry at a measuring distance of 0.5 mm at 37 C. To prevent solvent evaporation during extended experiments, a solvent trap was used to cover the measuring plate area for all measurements. Frequency sweep oscillatory rheology was performed from 0.1 to 100 rad/s at a constant 0.05% strain in the linear viscoelastic region and amplitude sweep studies were performed from 0.01% to 100% strain at 10 rad/s to determine the crossover point.",
+      "op_id": "op_3_rheology_oscillatory",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "rheometer_mcr302"
+      ],
+      "requires_ops": [
+        "op_1_reagent_dosing",
+        "op_2_thermal_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station for rheometer gap and force zeroing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "geometry",
+            "value": "PP-25_parallel_plate"
+          },
+          "description": "Configure PP-25 parallel plate measuring geometry",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "gap_mm",
+            "value": 0.5
+          },
+          "description": "Set measuring gap distance to 0.5 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set rheometer Peltier plate temperature to 37.0 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "rheometer_mcr302"
+          },
+          "description": "Zero rheometer normal force and PP-25 gap baseline prior to sample loading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "duration_s": 1.5
+          },
+          "description": "Wait for rheometer zeroing calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve aged rheology sample coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Pick aged alpha-SYN hydrogel rheology sample coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station with rheology sample coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Mount PP-25 sample coupon onto rheometer lower measuring stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "solvent_trap",
+            "value": "covered"
+          },
+          "description": "Engage solvent trap over measuring plate area to prevent evaporation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "freq_sweep_rad_s",
+            "value": "0.1_to_100"
+          },
+          "description": "Set oscillatory frequency sweep range from 0.1 to 100 rad/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "freq_sweep_strain_percent",
+            "value": 0.05
+          },
+          "description": "Set constant linear-viscoelastic strain to 0.05% (note Fig. 5A reports 0.5%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "amp_sweep_strain_percent",
+            "value": "0.01_to_100"
+          },
+          "description": "Set amplitude sweep strain range from 0.01% to 100% to determine crossover point",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "amp_sweep_freq_rad_s",
+            "value": 10
+          },
+          "description": "Set amplitude sweep angular frequency to 10 rad/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "key": "aging_timepoints_days",
+            "value": "0_5_20"
+          },
+          "description": "Log day 0, day 5, and day 20 aging protocol metadata for G', G'', and tan delta tracking",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "rheometer_mcr302"
+          },
+          "description": "Start oscillatory frequency and amplitude sweep protocols",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "duration_s": 3
+          },
+          "description": "Wait for oscillatory frequency and amplitude sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302"
+          },
+          "description": "Read storage modulus (G'), loss modulus (G''), and loss factor (tan delta = G''/G') data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "rheometer_mcr302"
+          },
+          "description": "Stop rheometer drive after sweep completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "rheometer_mcr302",
+            "object_id": "coupon_rheo_pp25"
+          },
+          "description": "Unmount PP-25 sample coupon from rheometer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "coupon_rheo_pp25",
+            "station_id": "ws_prep"
+          },
+          "description": "Return PP-25 rheology coupon to preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "coupon_rheo_pp25"
+      ],
+      "station_id": "ws_process",
+      "title": "Oscillatory Frequency and Amplitude Sweep Rheology (MCR 302 PP-25)"
+    },
+    {
+      "category": "background_calibration",
+      "control_role": "reference",
+      "device_id": "tht_plate_reader",
+      "methods_evidence": "Aliquots were withdrawn at regular intervals, and the extent of aggregation was analyzed by Thioflavin T fluorescence spectroscopy (lambda_ex 440 nm, lambda_em 485 nm). Buffer-matched controls without eprodisate or protein serve as baseline controls.",
+      "op_id": "op_4_tht_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_reagent_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick buffer+ThT baseline control plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_buffer_ref"
+          },
+          "description": "Pick buffer-matched ThT baseline reference plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Open fluorescence plate reader lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "object_id": "plate_buffer_ref"
+          },
+          "description": "Mount buffer-matched baseline reference plate in plate reader",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Close plate reader lid prior to baseline measurement",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "key": "excitation_nm",
+            "value": 440
+          },
+          "description": "Set ThT excitation wavelength to 440 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "key": "emission_nm",
+            "value": 485
+          },
+          "description": "Set ThT emission wavelength to 485 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Acquire ThT fluorescence baseline on buffer-matched reference plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for baseline scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Stop plate reader baseline run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Open plate reader lid to unload reference plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "object_id": "plate_buffer_ref"
+          },
+          "description": "Unmount buffer-matched baseline reference plate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Close plate reader lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_buffer_ref",
+            "station_id": "ws_prep"
+          },
+          "description": "Return buffer baseline reference plate to preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "plate_buffer_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "ThT Fluorescence Buffer Baseline Calibration"
+    },
+    {
+      "category": "fluorescence_assay",
+      "control_role": null,
+      "device_id": "tht_plate_reader",
+      "methods_evidence": "Aliquots were withdrawn at regular intervals, and the extent of aggregation was analyzed by Thioflavin T fluorescence spectroscopy (lambda_ex 440 nm, lambda_em 485 nm).",
+      "op_id": "op_5_tht_fluorescence",
+      "requires_background_of": [
+        "tht_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_thermal_incubation",
+        "op_4_tht_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve incubated assay plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Pick incubated multi-variant alpha-SYN ThT assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Open fluorescence plate reader lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Mount multi-variant ThT assay plate into fluorescence reader",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Close fluorescence plate reader lid prior to acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "key": "excitation_nm",
+            "value": 440
+          },
+          "description": "Set ThT excitation wavelength to 440 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "key": "emission_nm",
+            "value": 485
+          },
+          "description": "Set ThT emission wavelength to 485 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Acquire Thioflavin T fluorescence emission across all variants and eprodisate doses",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for fluorescence emission acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Read ThT fluorescence kinetic aggregation intensities",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Stop plate reader acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Open plate reader lid after measurement",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader",
+            "object_id": "plate_tht_assay"
+          },
+          "description": "Unmount assay microplate from plate reader",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "tht_plate_reader"
+          },
+          "description": "Close plate reader lid cleanly",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "plate_tht_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Return ThT assay microplate to preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "plate_tht_assay"
+      ],
+      "station_id": "ws_measure",
+      "title": "Multi-Variant ThT Fluorescence Aggregation Assay"
+    },
+    {
+      "category": "electron_microscopy",
+      "control_role": null,
+      "device_id": "tem_tf20",
+      "methods_evidence": "WT alpha-SYN solution (monomer, droplets or fibrils) was drop-cast on a carbon-coated copper grid, allowed to dry in air and negatively stained with 2% uranyl acetate. The grids were subjected to transmission electron microscopy (TEM) imaging (TF20, FEI, USA) at 200 kV and 6600x magnification.",
+      "op_id": "op_6_tem_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "tem_tf20"
+      ],
+      "requires_ops": [
+        "op_1_reagent_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station for TEM column alignment",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "key": "accelerating_voltage_kv",
+            "value": 200
+          },
+          "description": "Set TEM accelerating voltage to 200 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "key": "magnification",
+            "value": 6600
+          },
+          "description": "Set TEM magnification to 6600x",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "tem_tf20"
+          },
+          "description": "Align TEM electron beam column prior to specimen capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "duration_s": 1.5
+          },
+          "description": "Wait for TEM beam alignment stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve stained TEM grid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "grid_tem_copper"
+          },
+          "description": "Pick negative-stained carbon-coated copper TEM grid",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station with TEM grid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20"
+          },
+          "description": "Open TEM specimen airlock lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "object_id": "grid_tem_copper"
+          },
+          "description": "Mount negative-stained copper TEM grid into microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20"
+          },
+          "description": "Close TEM specimen chamber lid prior to imaging",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "key": "negative_stain_percent_wv",
+            "value": 2
+          },
+          "description": "Log 2% w/v negative-stain preparation metadata",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "tem_tf20"
+          },
+          "description": "Capture TEM micrograph at 200 kV and 6600x magnification",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "duration_s": 2
+          },
+          "description": "Wait for TEM micrograph exposure completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20"
+          },
+          "description": "Read captured TEM morphology data from instrument",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "tem_tf20"
+          },
+          "description": "Stop TEM acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20"
+          },
+          "description": "Open TEM airlock lid to unload grid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20",
+            "object_id": "grid_tem_copper"
+          },
+          "description": "Unmount copper TEM grid from microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "tem_tf20"
+          },
+          "description": "Close TEM specimen chamber lid cleanly",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "grid_tem_copper",
+            "station_id": "ws_prep"
+          },
+          "description": "Return TEM grid to preparation station storage",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "grid_tem_copper"
+      ],
+      "station_id": "ws_measure",
+      "title": "TEM Alignment and Imaging of Negative-Stained Alpha-SYN Grid"
+    }
+  ],
+  "paper_id": "p_pmc13324579_synuclein_condensation",
+  "pmcid": "PMC13324579",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "Reagent and Variant Stock Source Plate (WT, A30P, S129D, CT alpha-SYN 10 mg/mL; 25 mM Eprodisate; 20 mM Tris-HCl; ThT; 2% Stain)",
+      "specimen_id": "plate_stock_source"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.05,
+      "name": "Multi-Variant Alpha-SYN and Eprodisate (0, 1.0, 2.5, 5.0 mM) ThT Assay Plate",
+      "specimen_id": "plate_tht_assay"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.05,
+      "name": "Buffer-Matched ThT Baseline Control Plate (20 mM Tris-HCl, 0 mM Eprodisate)",
+      "specimen_id": "plate_buffer_ref"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "PP-25 Parallel-Plate Rheology Sample Coupon (7.0 mg/mL alpha-SYN, 5.0 mM Eprodisate)",
+      "specimen_id": "coupon_rheo_pp25"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.02,
+      "name": "Carbon-Coated Copper TEM Grid (WT alpha-SYN Drop-Cast, 2% Negative Stain)",
+      "specimen_id": "grid_tem_copper"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Modulation of biomolecular condensation of alpha-synuclein variants by eprodisate",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Precision Single-Channel Micropipette (20-200 uL)",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Fine-Tip Non-Magnetic TEM Grid Tweezers",
+      "tool_id": "tool_tem_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13324579_synuclein_condensation",
+      "pmcid": "PMC13324579",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 155,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 115.57,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 132.79,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 169.9,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 195,
+          "sim_time_s": 134.41,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 18,
+        "fixed_step_count": 115,
+        "mobile_step_count": 71,
+        "fixed_step_ratio": 0.6183
+      }
+    }
+  }
+}

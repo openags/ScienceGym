@@ -1,0 +1,1097 @@
+{
+  "declared_unknowns": [
+    "Exact ITO pre-cleaning solvents, sonication durations, and drying conditions prior to the 100 °C 24 h substrate bake, as well as chamber pressure and O2 flow rate for the 50 W 30 min oxygen plasma activation (upstream substrate prep steps omitted due to the 6-operation and device-catalog limits).",
+    "Exact room-temperature value (~20 °C in glovebox vs. ambient), magnetic stir speed (rpm), and duration (hours) for stirring the 1.2 M perovskite precursor 'overnight at room temperature (RT)' prior to spin-coating.",
+    "Exact dispense volumes for the hole-selective SAM solution (0.5 mg/mL in IPA), buried ammonium ligand rinse (2 mg/mL in DMF), DMF wash, and dynamic PI passivation solution (0.3 mg/mL in IPA), as well as the PI spin acceleration ramp rate and exact spin speed within the reported 4000-6500 rpm range (set to midpoint 5000 rpm for 1.79 eV).",
+    "Hotplate thermal ramp rates and post-annealing cooling durations for the 110 °C (15 min) SAM, 100 °C (5 min) ligand, 100 °C (10 min) perovskite, and 100 °C (10 min) PI anneals, plus thermal evaporation rates (A/s) for C60, BCP, Ag, and MgF2.",
+    "In-situ droplet dispensing during spinning (50 uL perovskite precursor and 200 uL chlorobenzene anti-solvent) is parameterized on the spin coater rather than aspirated/dispensed via the pipetting station because ScienceGym liquid handling targets liquid vessels rather than coupon substrates.",
+    "Additional paper variants and downstream stages (2D (OAmI)2An-1Pbn(I0.6Br0.4)3n+1 n=1,2,3 precursors, 1.68/1.85 eV bandgaps, control device without buried ligand rinse, PM6:S9SBO-F organic subcell, 20 nm ALD SnOx / 1 nm Au / 10 nm MoOx tandem integration, 532 nm UV encapsulation, and XRD/SEM/XPS/EQE/MPPT) are outside this 6-operation single-junction 1.79 eV PSC protocol slice."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-026-68904-4",
+  "initial_liquids_ul": {
+    "spec_dmso_vial": {
+      "dmso_cosolvent": 500
+    },
+    "spec_perovskite_vial": {
+      "dmf_solvent": 800
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "To prepare 1.79 eV wide-bandgap perovskite precursor (Cs0.2FA0.8Pb(I0.6Br0.4)3) with a concentration of 1.2 M, CsI (0.144 M), FAI (0.576 M), PbI2 (0.756 M), CsBr (0.096 M), FABr (0.384 M) and PbBr2 (0.48 M) were dissolved in 1 ml of mixed DMF/DMSO solvent (vol/vol, 4:1). Add 3.0 mol% of MAPbCl3 and 0.5 mol% of the GBAC to the perovskite precursor6,48. Stir the solution overnight at room temperature (RT) and use it without filtration.",
+      "op_id": "op_1_precursor_formulation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to precursor preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "precursor_concentration_m",
+            "value": 1.2
+          },
+          "description": "Set target wide-bandgap perovskite precursor concentration to 1.2 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "solvent_ratio_dmf_dmso",
+            "value": "4:1"
+          },
+          "description": "Set mixed DMF/DMSO co-solvent volume ratio to 4:1 (800 uL DMF + 200 uL DMSO = 1.0 mL)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "mapbcl3_additive_mol_pct",
+            "value": 3
+          },
+          "description": "Record 3.0 mol% MAPbCl3 additive stoichiometry in precursor vial",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "gbac_additive_mol_pct",
+            "value": 0.5
+          },
+          "description": "Record 0.5 mol% GBAC additive stoichiometry in precursor vial",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for anhydrous DMSO transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dmso_cosolvent",
+            "source_id": "spec_dmso_vial",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL DMSO co-solvent from source vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_perovskite_vial",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL DMSO into 800 uL DMF + perovskite/additive salts to yield 1.0 mL 4:1 v/v precursor",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject tip after DMSO dispense to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run pipetting station agitation/homogenization cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for liquid handling cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dmso_vial",
+        "spec_perovskite_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Formulate 1.2 M 1.79 eV Perovskite Precursor in 1 mL 4:1 DMF/DMSO"
+    },
+    {
+      "category": "thin_film_deposition",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "A hole-selective SAM in IPA solution (0.5 mg·mL-1, preheated to 60 °C) was spin-coated at 3000 rpm (ramp rate 2000 rpm·s-1) for 25 s... substrates were subsequently rinsed with a ligand solution (2 mg·mL-1 in DMF) for 25 s at 3000 rpm... and washed again with DMF at 3000 rpm for 25 s. 50 uL precursor was dispensed and spun at 500 rpm for 4 s, then accelerated to 4000-6500 rpm (ramp rate 1500 rpm·s-1) for 30 s. During spinning, 200 uL of CB anti-solvent was dropped onto the perovskite film 10 s before the end of the program. ... A PI layer (0.3 mg·mL-1 in IPA) was dynamically spin-coated for 30 s at 5000 rpm... All spin-coating steps were performed in an N2 glovebox (O2 and H2O < 5 ppm) at ~20 °C.",
+      "op_id": "op_2_spin_coat_perovskite",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_formulation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve ITO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target"
+          },
+          "description": "Pick pre-baked/plasma-activated ITO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Carry ITO substrate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Mount ITO substrate on N2-glovebox spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "glovebox_temp_c",
+            "value": 20
+          },
+          "description": "Set N2 glovebox ambient temperature (~20 °C; O2 and H2O < 5 ppm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sam_conc_mg_ml",
+            "value": 0.5
+          },
+          "description": "Set hole-selective SAM in IPA concentration to 0.5 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sam_preheat_temp_c",
+            "value": 60
+          },
+          "description": "Set SAM solution preheat temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sam_rpm",
+            "value": 3000
+          },
+          "description": "Set SAM spin speed to 3000 rpm (ramp 2000 rpm/s, 25 s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sam_ramp_rpm_s",
+            "value": 2000
+          },
+          "description": "Set SAM spin acceleration ramp rate to 2000 rpm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sam_duration_s",
+            "value": 25
+          },
+          "description": "Set SAM spin duration to 25 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "ligand_rinse_conc_mg_ml",
+            "value": 2
+          },
+          "description": "Set buried ammonium ligand in DMF concentration to 2 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "ligand_rinse_rpm",
+            "value": 3000
+          },
+          "description": "Set ligand rinse and subsequent pure DMF wash spin speed to 3000 rpm (25 s each)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_dispense_ul",
+            "value": 50
+          },
+          "description": "Set 1.79 eV perovskite precursor dispense volume to 50 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step1_rpm",
+            "value": 500
+          },
+          "description": "Set perovskite step 1 spin speed to 500 rpm for 4 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step2_rpm",
+            "value": 5000
+          },
+          "description": "Set perovskite step 2 spin speed to 5000 rpm (4000-6500 rpm range) for 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_ramp_rpm_s",
+            "value": 1500
+          },
+          "description": "Set perovskite spin acceleration ramp rate to 1500 rpm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "antisolvent_cb_ul",
+            "value": 200
+          },
+          "description": "Set chlorobenzene anti-solvent drop volume to 200 uL (10 s before end)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pi_conc_mg_ml",
+            "value": 0.3
+          },
+          "description": "Set dynamic PI passivation solution in IPA to 0.3 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pi_rpm",
+            "value": 5000
+          },
+          "description": "Set dynamic PI spin speed to 5000 rpm for 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid before running spin deposition program",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Execute multi-step spin-coating deposition program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for spin-coating deposition sequence completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid to unload coated film",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Unmount spin-coated target film stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place spin-coated substrate on fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_target"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Spin-Coat SAM, Buried Ligand Rinse, 1.79 eV Perovskite, and PI Layer"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "SAM in IPA solution... followed by thermal annealing for 15 min at 110 °C. For the target devices, substrates were subsequently rinsed with a ligand solution... annealed at 100 °C for 5 min... Films were annealed for 10 min at 100 °C. A PI layer (0.3 mg·mL-1 in IPA) was dynamically spin-coated for 30 s at 5000 rpm and annealed for 10 min at 100 °C.",
+      "op_id": "op_3_hotplate_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_spin_coat_perovskite"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target"
+          },
+          "description": "Pick coated substrate for hotplate thermal annealing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Mount coated substrate onto digital hotplate stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "sam_anneal_temp_c",
+            "value": 110
+          },
+          "description": "Set SAM thermal annealing temperature to 110 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "sam_anneal_duration_min",
+            "value": 15
+          },
+          "description": "Set SAM thermal annealing duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ligand_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set buried ligand rinse thermal annealing temperature to 100 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ligand_anneal_duration_min",
+            "value": 5
+          },
+          "description": "Set buried ligand rinse thermal annealing duration to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "perovskite_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set perovskite crystallization annealing temperature to 100 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "perovskite_anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set perovskite annealing duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "pi_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set PI passivation annealing temperature to 100 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "pi_anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set PI passivation annealing duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start hotplate thermal annealing sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for hotplate annealing completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate heating",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Unmount annealed perovskite film substrate from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place annealed film substrate on fabrication station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_target"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Hotplate Thermal Annealing of SAM, Ligand, Perovskite, and PI Layers"
+    },
+    {
+      "category": "vacuum_deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "Electron-transport and electrode layers were deposited by thermal evaporation in a high-vacuum environment (<5 × 10-6 torr) using a metal shadow mask (aperture area of 0.0644 cm2): 25 nm C60, 6 nm BCP (or 20 nm ALD SnOx), and 100 nm Ag. A 100 nm MgF2 antireflection coating was then evaporated onto the glass side.",
+      "op_id": "op_4_thermal_evaporation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_hotplate_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to evaporator and characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open vacuum thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve annealed perovskite film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target"
+          },
+          "description": "Pick annealed target perovskite film substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry substrate to vacuum evaporator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Mount substrate in 0.0644 cm2 shadow-masked evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "chamber_pressure_torr",
+            "value": 5e-06
+          },
+          "description": "Set high-vacuum base pressure threshold (<5e-6 torr)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "shadow_mask_area_cm2",
+            "value": 0.0644
+          },
+          "description": "Set metal shadow mask aperture area to 0.0644 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "c60_thickness_nm",
+            "value": 25
+          },
+          "description": "Set C60 electron-transport layer thickness to 25 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "bcp_thickness_nm",
+            "value": 6
+          },
+          "description": "Set BCP buffer layer thickness to 6 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ag_thickness_nm",
+            "value": 100
+          },
+          "description": "Set Ag top electrode thickness to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "mgf2_thickness_nm",
+            "value": 100
+          },
+          "description": "Set glass-side MgF2 antireflection coating thickness to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close vacuum evaporator chamber lid before pumping and evaporation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start high-vacuum thermal evaporation sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for vacuum thermal evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open vacuum evaporator chamber lid to unload completed solar cell",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Unmount completed wide-bandgap perovskite solar cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target",
+            "station_id": "ws_measure"
+          },
+          "description": "Place completed solar cell on measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close vacuum evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_target"
+      ],
+      "station_id": "ws_measure",
+      "title": "High-Vacuum Thermal Evaporation of C60, BCP, Ag, and MgF2"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_prober",
+      "methods_evidence": "J-V characteristics were recorded inside an N2 glovebox with a Keithley 2400 source meter under simulated AM 1.5 G illumination (100 mW cm-2) from an SS-F5 solar simulator, calibrated against an NREL-certified silicon reference cell (KG-2 filter).",
+      "op_id": "op_5_calibrate_solar_simulator",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_thermal_evaporation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nrel_si_ref"
+          },
+          "description": "Pick NREL-certified silicon reference cell (KG-2 filter)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nrel_si_ref"
+          },
+          "description": "Mount NREL Si reference cell onto probe stage under solar simulator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "irradiance_mw_cm2",
+            "value": 100
+          },
+          "description": "Set AM 1.5G solar simulator irradiance to 100 mW/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "illumination_spectrum",
+            "value": "AM_1_5G"
+          },
+          "description": "Set solar simulator spectrum to AM 1.5G",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "reference_filter",
+            "value": "KG-2"
+          },
+          "description": "Set silicon reference cell optical filter to KG-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate SS-F5 solar simulator and source meter against Si reference cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for 1-Sun optical calibration stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read calibrated irradiance and short-circuit reference current",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nrel_si_ref"
+          },
+          "description": "Unmount NREL Si reference cell from probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nrel_si_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place NREL Si reference cell back on measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nrel_si_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate AM 1.5G Solar Simulator with NREL Si Reference Cell"
+    },
+    {
+      "category": "electrical_characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "Active devices were masked to 0.0425 cm2; scans were executed in both directions at 10 mV s-1 with 0.02 V increments.",
+      "op_id": "op_6_jv_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_thermal_evaporation",
+        "op_5_calibrate_solar_simulator"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target"
+          },
+          "description": "Pick completed target wide-bandgap perovskite solar cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Mount target solar cell onto calibrated probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "aperture_mask_cm2",
+            "value": 0.0425
+          },
+          "description": "Set non-refractive J-V measurement aperture mask to 0.0425 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "scan_rate_mv_s",
+            "value": 10
+          },
+          "description": "Set bidirectional voltage scan rate to 10 mV/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "voltage_step_v",
+            "value": 0.02
+          },
+          "description": "Set voltage step increment to 0.02 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "scan_direction",
+            "value": "bidirectional"
+          },
+          "description": "Enable forward and reverse bidirectional J-V sweeps",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire bidirectional J-V curves for target solar cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for bidirectional J-V scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read target solar cell J-V metrics (Voc, Jsc, FF, PCE)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_target"
+          },
+          "description": "Unmount target solar cell from probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_target",
+            "station_id": "ws_measure"
+          },
+          "description": "Place target solar cell back on measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_target"
+      ],
+      "station_id": "ws_measure",
+      "title": "Bidirectional J-V Characterization of Target 1.79 eV Perovskite Solar Cell"
+    }
+  ],
+  "paper_id": "p_pmc12953619_perovskite_tandem",
+  "pmcid": "PMC12953619",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Anhydrous DMSO Co-Solvent Stock Vial",
+      "specimen_id": "spec_dmso_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "1.79 eV Perovskite Precursor Formulation Vial (800 uL DMF + 1.2 M Salts, 3.0 mol% MAPbCl3, 0.5 mol% GBAC)",
+      "specimen_id": "spec_perovskite_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "ITO Glass Substrate (Target Localized 2D/3D Heterojunction)",
+      "specimen_id": "spec_ito_target"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.08,
+      "name": "NREL-Certified Silicon Reference Cell (KG-2 Filter)",
+      "specimen_id": "spec_nrel_si_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fabrication",
+    "ws_measure"
+  ],
+  "title": "Localized 2D/3D heterojunction enhances photovoltage for perovskite-organic tandem solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12953619_perovskite_tandem",
+      "pmcid": "PMC12953619",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 99,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 107,
+          "sim_time_s": 50.25,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 107,
+          "sim_time_s": 56.55,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 107,
+          "sim_time_s": 66.73,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 107,
+          "sim_time_s": 53.62,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fabrication",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_fabrication": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 56,
+        "mobile_step_count": 43,
+        "fixed_step_ratio": 0.5657
+      }
+    }
+  }
+}

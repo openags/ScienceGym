@@ -1,0 +1,1218 @@
+{
+  "declared_unknowns": [
+    "Bambu Lab X1 Carbon print settings (nozzle temperature, bed temperature, layer height, infill percentage, print speed)",
+    "Exact dimensions of rigid bases and single-rod compression test specimens (deferred to Supplementary Materials)",
+    "Specific vibration excitation actuator and displacement/acceleration sensor models, input amplitude Uin, and mounting fixtures for the 0-15 Hz vibration experiment (deferred to Supplementary Materials and figs. S11-S12)",
+    "Instron 3344 load cell capacity, maximum displacement/stroke limits, sampling rate, and number of test replicates",
+    "Ambient laboratory temperature and relative humidity during printing and testing"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_3d_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_assembly_bench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_instron_3344",
+      "device_type": "tensile_tester",
+      "station_id": "ws_mechanical"
+    },
+    {
+      "device_id": "dev_vibration_rig",
+      "device_type": "acoustic_rig",
+      "station_id": "ws_dynamic"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1126/sciadv.aed1774",
+  "initial_liquids_ul": {},
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_3d_printer",
+      "methods_evidence": "For the RodOri systems, the rods and rigid bases were 3D printed separately from one another and then assembled together. When the dimensionless natural curvature (Lkn/2pi) of the rod exceeded 1, the rod was modeled as a spiral with a small spacing of ~1 mm between adjacent coils. All rods were designed with an h/t of 4 or height and thickness of 2.2 and 0.55 mm, respectively. All parts were printed with polylactic acid (PLA Basic, Bambu Lab) using an X1 Carbon (Bambu Lab) 3D printer.",
+      "op_id": "op_1_print_rodori_components",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Open the 3D printer enclosure lid before loading build coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Pick the PLA rod fabrication coupon substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Mount the fabrication coupon onto the 3D printer build stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "key": "material",
+            "value": "PLA_Basic"
+          },
+          "description": "Set filament material to PLA Basic",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "key": "rod_height_mm",
+            "value": 2.2
+          },
+          "description": "Set rod cross-section height to 2.2 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "key": "rod_thickness_mm",
+            "value": 0.55
+          },
+          "description": "Set rod cross-section thickness to 0.55 mm (h/t = 4)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "key": "spiral_coil_spacing_mm",
+            "value": 1
+          },
+          "description": "Set spiral coil spacing to ~1 mm for L*kappa_n/(2*pi) > 1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "key": "rod_length_mm",
+            "value": 200
+          },
+          "description": "Set metamaterial rod length L to 200 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Close the 3D printer enclosure lid before starting print",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Start 3D printing of curved PLA rods and rigid bases",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "duration_s": 3
+          },
+          "description": "Wait for 3D printing job to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Stop and finalize the 3D printer run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Open the 3D printer enclosure lid to retrieve printed specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer",
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Unmount printed PLA rod specimen from printer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_rod_single",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place printed PLA rod specimen on the fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_3d_printer"
+          },
+          "description": "Close the 3D printer enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pla_rod_single"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "3D Print Curved PLA Rods and Rigid Bases"
+    },
+    {
+      "category": "assembly",
+      "control_role": null,
+      "device_id": "dev_assembly_bench",
+      "methods_evidence": "We investigate a tessellated structure composed of seven six-rod RodOri units (L = 200 mm, Lkn/2pi = 1.27, h/t = 4) arranged into a planar metamaterial (Fig. 5A). Each unit in the system can be selectively and reversibly transformed from a fully deployed configuration into any of the five folded configurations demonstrated in Fig. 3B (base distances 2.0, 1.7, 2.0, 2.5, and 5.5 cm for 0, 60, 120, 180, and 240 deg).",
+      "op_id": "op_2_assemble_program_metamaterial",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_print_rodori_components"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication and assembly station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Pick the six-rod RodOri unit for fold-state programming",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Mount the six-rod RodOri unit onto the assembly workbench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "rods_per_unit",
+            "value": 6
+          },
+          "description": "Set unit assembly count to 6 rods per RodOri unit",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "fold_angle_deg",
+            "value": 180
+          },
+          "description": "Set target folded state to 180 degrees",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "base_distance_cm",
+            "value": 2.5
+          },
+          "description": "Set rigid-base spacing to 2.5 cm for the 180 deg state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "tool_tweezers"
+          },
+          "description": "Pick precision assembly tweezers to fold and lock rods into bases",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "duration_s": 2
+          },
+          "description": "Wait while assembling and folding the 6-rod RodOri unit",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "tool_tweezers",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place precision assembly tweezers back at the fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Unmount the assembled 180 deg folded RodOri unit",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_folded",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place the folded RodOri unit back on the fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Pick the 7-unit planar tessellated metamaterial for configuration programming",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Mount the 7-unit planar metamaterial onto the assembly workbench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "tessellation_units",
+            "value": 7
+          },
+          "description": "Set planar metamaterial unit count to 7 six-rod units",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "dimensionless_curvature",
+            "value": 1.27
+          },
+          "description": "Set dimensionless natural curvature L*kappa_n/(2*pi) to 1.27",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "key": "ht_aspect_ratio",
+            "value": 4
+          },
+          "description": "Set rod aspect ratio h/t to 4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "duration_s": 2
+          },
+          "description": "Wait while programming folded states across the 7-unit planar metamaterial",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_assembly_bench",
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Unmount the programmed 7-unit planar metamaterial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_folded",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place the programmed 7-unit metamaterial back on the fabrication station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_rodori_unit_folded",
+        "spec_metamaterial_folded"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Assemble Six-Rod Units and Program 7-Unit Metamaterial"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "dev_instron_3344",
+      "methods_evidence": "All mechanical testing of the rods and RodOri was performed via displacement-controlled tests using a universal testing machine (3344, Instron, Inc., USA). For the compression testing of the rods (Fig. 2C), the rods with natural curvature were straightened and then clamped into the testing machine at either end and compressed then unloaded at a rate of 0.01 L s-1, where L is the length of the rod.",
+      "op_id": "op_3_single_rod_compression",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_instron_3344"
+      ],
+      "requires_ops": [
+        "op_1_print_rodori_components"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to the static mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Zero the Instron 3344 load cell and crosshead extension prior to clamping",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate back to fabrication station to retrieve single curved rod specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Pick the single naturally curved PLA rod specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Carry the single PLA rod specimen to the mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Straighten and clamp both ends of the single rod in the Instron 3344 grips",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "test_mode",
+            "value": "compression_unload"
+          },
+          "description": "Set Instron test mode to compression followed by unloading",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "displacement_rate_L_per_s",
+            "value": 0.01
+          },
+          "description": "Set displacement-controlled compression rate to 0.01 L/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "specimen_length_mm",
+            "value": 200
+          },
+          "description": "Set reference rod length L to 200 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Start compression and unloading cycle on the Instron 3344",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "duration_s": 2.5
+          },
+          "description": "Wait for compression and unloading cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Stop the Instron 3344 crosshead motion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Read force-displacement compression curve from Instron 3344",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_pla_rod_single"
+          },
+          "description": "Unclamp and unmount the single PLA rod specimen from Instron 3344",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_rod_single",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place the tested single PLA rod specimen on the mechanical station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pla_rod_single"
+      ],
+      "station_id": "ws_mechanical",
+      "title": "Single Straightened Rod Compression-Unload Testing"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "dev_instron_3344",
+      "methods_evidence": "For the tensile testing of the RodOri units (Fig. 4 and fig. S9), the RodOri in its stable configuration (distance between rigid bases of 2.0, 1.7, 2.0, 2.5, and 5.5 cm for the 0 deg, 60 deg, 120 deg, 180 deg, and 240 deg folded states, respectively) was clamped into the testing machine at either end and stretched at a rate of 0.01 L s-1.",
+      "op_id": "op_4_rodori_unit_tensile_testing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_instron_3344"
+      ],
+      "requires_ops": [
+        "op_2_assemble_program_metamaterial"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Navigate to the mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Zero Instron 3344 before clamping 0-deg control RodOri unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to pick the 0-deg control RodOri unit",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_0deg_ctrl"
+          },
+          "description": "Pick the 0-deg control six-rod RodOri unit",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Carry the 0-deg control RodOri unit to the mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_rodori_unit_0deg_ctrl"
+          },
+          "description": "Clamp both rigid bases of the 0-deg control unit into Instron 3344",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "test_mode",
+            "value": "tensile"
+          },
+          "description": "Set Instron test mode to tensile stretching",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "fold_state_deg",
+            "value": 0
+          },
+          "description": "Record specimen configuration as 0 deg folded state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "base_distance_cm",
+            "value": 2
+          },
+          "description": "Set initial rigid-base distance to 2.0 cm for 0 deg state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "displacement_rate_L_per_s",
+            "value": 0.01
+          },
+          "description": "Set displacement-controlled tensile rate to 0.01 L/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Start tensile stretching of 0-deg control RodOri unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "duration_s": 2
+          },
+          "description": "Wait for 0-deg control tensile test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Stop tensile test on 0-deg control unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Read tensile force-displacement data for 0-deg control unit",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_rodori_unit_0deg_ctrl"
+          },
+          "description": "Unmount 0-deg control RodOri unit from Instron 3344",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_0deg_ctrl",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place 0-deg control RodOri unit on the mechanical station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Re-zero Instron 3344 before clamping 180-deg folded RodOri unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to pick the 180-deg folded RodOri unit",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Pick the 180-deg folded six-rod RodOri unit",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanical"
+          },
+          "description": "Carry the 180-deg folded RodOri unit to the mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Clamp both rigid bases of the 180-deg folded unit into Instron 3344",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "test_mode",
+            "value": "tensile"
+          },
+          "description": "Set Instron test mode to tensile stretching",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "fold_state_deg",
+            "value": 180
+          },
+          "description": "Record specimen configuration as 180 deg folded state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "base_distance_cm",
+            "value": 2.5
+          },
+          "description": "Set initial rigid-base distance to 2.5 cm for 180 deg state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "key": "displacement_rate_L_per_s",
+            "value": 0.01
+          },
+          "description": "Set displacement-controlled tensile rate to 0.01 L/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Start tensile stretching of 180-deg folded RodOri unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "duration_s": 2
+          },
+          "description": "Wait for 180-deg folded tensile test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Stop tensile test on 180-deg folded unit",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344"
+          },
+          "description": "Read tensile force-displacement data for 180-deg folded unit",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_instron_3344",
+            "object_id": "spec_rodori_unit_folded"
+          },
+          "description": "Unmount 180-deg folded RodOri unit from Instron 3344",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_rodori_unit_folded",
+            "station_id": "ws_mechanical"
+          },
+          "description": "Place 180-deg folded RodOri unit on the mechanical station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_rodori_unit_0deg_ctrl",
+        "spec_rodori_unit_folded"
+      ],
+      "station_id": "ws_mechanical",
+      "title": "RodOri Unit Tensile Testing (0-deg Control vs 180-deg Folded)"
+    },
+    {
+      "category": "dynamic_characterization",
+      "control_role": "baseline",
+      "device_id": "dev_vibration_rig",
+      "methods_evidence": "A sinusoidal input vibration with amplitude Uin is applied at the left base frame of the central unit, and the transmitted amplitude Uout is measured at the right base frame... Homogeneous fully deployed (unfolded) 7-unit planar metamaterial configuration serving as a nearly rigid-body baseline (Uout/Uin = 1 across 0-15 Hz).",
+      "op_id": "op_5_vibration_deployed_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_vibration_rig"
+      ],
+      "requires_ops": [
+        "op_2_assemble_program_metamaterial"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_dynamic"
+          },
+          "description": "Navigate to the dynamic vibration testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Calibrate the sinusoidal excitation and amplitude sensors on the vibration rig",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to pick the deployed 7-unit baseline metamaterial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_deployed_ctrl"
+          },
+          "description": "Pick the fully deployed 7-unit planar metamaterial baseline specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_dynamic"
+          },
+          "description": "Carry the deployed 7-unit baseline metamaterial to the dynamic testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "object_id": "spec_metamaterial_deployed_ctrl"
+          },
+          "description": "Mount the deployed metamaterial with left input and right output base frames coupled to rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "configuration",
+            "value": "fully_deployed_baseline"
+          },
+          "description": "Set configuration label to fully deployed rigid-body baseline",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "excitation_waveform",
+            "value": "sinusoidal"
+          },
+          "description": "Set input excitation waveform to sinusoidal (Uin at left base frame)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "freq_start_hz",
+            "value": 0
+          },
+          "description": "Set frequency sweep start to 0 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "freq_end_hz",
+            "value": 15
+          },
+          "description": "Set frequency sweep end to 15 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Acquire 0-15 Hz vibration transmission baseline (Uout/Uin ~ 1)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 0-15 Hz sinusoidal sweep acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Stop vibration rig sweep acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Read baseline vibration transmission spectrum 20*log(Uout/Uin)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "object_id": "spec_metamaterial_deployed_ctrl"
+          },
+          "description": "Unmount deployed baseline metamaterial from vibration rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_deployed_ctrl",
+            "station_id": "ws_dynamic"
+          },
+          "description": "Place deployed baseline metamaterial on the dynamic testing station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_metamaterial_deployed_ctrl"
+      ],
+      "station_id": "ws_dynamic",
+      "title": "Dynamic Vibration Transmission Baseline (Deployed 7-Unit Metamaterial)"
+    },
+    {
+      "category": "dynamic_characterization",
+      "control_role": null,
+      "device_id": "dev_vibration_rig",
+      "methods_evidence": "The vibration transmission, defined as 20 log(Uout/Uin), for the homogeneous metamaterial is plotted as a function of frequency f in Fig. 5B. Frequency sweep f = 0 to 15 Hz; homogeneous 180 deg folded resonance f = 2.5 Hz (Uout/Uin = 7.8), attenuation at f = 15 Hz (Uout/Uin = 0.1).",
+      "op_id": "op_6_vibration_folded_metamaterial",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_vibration_rig"
+      ],
+      "requires_ops": [
+        "op_2_assemble_program_metamaterial",
+        "op_5_vibration_deployed_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_dynamic"
+          },
+          "description": "Navigate to the dynamic vibration testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Calibrate the vibration rig sensors before folded metamaterial measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to pick the folded 7-unit metamaterial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Pick the folded 7-unit planar RodOri metamaterial specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_dynamic"
+          },
+          "description": "Carry the folded 7-unit metamaterial to the dynamic testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Mount the folded 7-unit metamaterial onto the vibration transmission rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "configuration",
+            "value": "homogeneous_180deg_and_heterogeneous_120_180deg"
+          },
+          "description": "Set configuration to programmed folded 7-unit metamaterial state",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "excitation_waveform",
+            "value": "sinusoidal"
+          },
+          "description": "Set sinusoidal input excitation Uin at central unit left base frame",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "freq_start_hz",
+            "value": 0
+          },
+          "description": "Set frequency sweep start to 0 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "freq_end_hz",
+            "value": 15
+          },
+          "description": "Set frequency sweep end to 15 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "key": "expected_resonance_hz",
+            "value": 2.5
+          },
+          "description": "Record expected homogeneous 180-deg resonance frequency of 2.5 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Acquire 0-15 Hz vibration transmission Uout/Uin for folded metamaterial",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "duration_s": 2.5
+          },
+          "description": "Wait for folded metamaterial 0-15 Hz sweep to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Stop vibration rig sweep acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig"
+          },
+          "description": "Read vibration transmission 20*log(Uout/Uin) across 0-15 Hz",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vibration_rig",
+            "object_id": "spec_metamaterial_folded"
+          },
+          "description": "Unmount folded 7-unit metamaterial from the vibration rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_metamaterial_folded",
+            "station_id": "ws_dynamic"
+          },
+          "description": "Place folded 7-unit metamaterial on the dynamic testing station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_metamaterial_folded"
+      ],
+      "station_id": "ws_dynamic",
+      "title": "Dynamic Vibration Transmission Testing (Folded 7-Unit Metamaterial)"
+    }
+  ],
+  "paper_id": "p_pmc13148307_elastic_rod_origami",
+  "pmcid": "PMC13148307",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.02,
+      "name": "PLA Naturally Curved Single Rod (L=200 mm, h=2.2 mm, t=0.55 mm)",
+      "specimen_id": "spec_pla_rod_single"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "Six-Rod RodOri 0-deg Control Unit (2.0 cm base spacing)",
+      "specimen_id": "spec_rodori_unit_0deg_ctrl"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "Six-Rod RodOri 180-deg Folded Unit (2.5 cm base spacing)",
+      "specimen_id": "spec_rodori_unit_folded"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.45,
+      "name": "7-Unit Planar RodOri Metamaterial (Deployed Control Baseline)",
+      "specimen_id": "spec_metamaterial_deployed_ctrl"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.45,
+      "name": "7-Unit Planar RodOri Metamaterial (Folded 180/120 deg)",
+      "specimen_id": "spec_metamaterial_folded"
+    }
+  ],
+  "stations": [
+    "ws_fabrication",
+    "ws_mechanical",
+    "ws_dynamic"
+  ],
+  "title": "Elastic rod origami (RodOri) for programming static and dynamic mechanical properties",
+  "tools": [
+    {
+      "home_station_id": "ws_fabrication",
+      "kind": "tweezers",
+      "name": "Precision RodOri Assembly Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13148307_elastic_rod_origami",
+      "pmcid": "PMC13148307",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 115,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 125,
+          "sim_time_s": 80.4,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 125,
+          "sim_time_s": 91.57,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 125,
+          "sim_time_s": 115.99,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 135,
+          "sim_time_s": 91.85,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_mechanical",
+          "ws_fabrication"
+        ],
+        "flexible_stations": [
+          "ws_dynamic"
+        ],
+        "station_owner": {
+          "ws_mechanical": "fixed_0",
+          "ws_fabrication": "fixed_1",
+          "ws_dynamic": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 82,
+        "mobile_step_count": 44,
+        "fixed_step_ratio": 0.6508
+      }
+    }
+  }
+}

@@ -1,0 +1,980 @@
+{
+  "declared_unknowns": [
+    "S-HM filler synthesis reaction temperature, pressure, pH setpoint, SDS concentration, stirring rpm, and duration (not specified in provided Methods excerpt)",
+    "Coating slurry component masses/volumes (PVDF, DMF, acetone, fluorosilane, colorants), mixing rpm, and mixing duration (not specified in provided Methods excerpt)",
+    "Film deposition technique details (blade/spin speed) and drying/curing temperatures and durations (not specified in provided Methods excerpt)",
+    "Exact dimensions of iron, glazed ceramic tile, glass, wood, polycarbonate plastic, and curved substrates",
+    "Specific instrument models/manufacturers for optical spectrophotometry, IR emissometry, whiteness, and 60-degree glossiness measurements, plus exact LWIR wavelength range and incident angles tested"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_uvvis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-69560-4",
+  "initial_liquids_ul": {
+    "spec_pvdf_buffer_vial": {
+      "pvdf_organic_carrier_buffer": 1000
+    },
+    "spec_shm_slurry_beaker": {
+      "shm_sds_suspension": 700
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "the carbon-negative HM or S-HM filler was prepared via an advanced CO2 mineral sequestration technology... waste magnesium salt (i.e., Bischofite, MgCl2·6H2O)... flue gas with 15% CO2 content... liquid ammonia was utilized to adjust the solution pH... SDS-induced HM (S-HM) fillers, showcasing the flower-like and nest-like spherical microstructures with a smaller particle size (D50 = 3.92 μm) and high scattering capacity... Overall porosity of the obtained S-HM filler is ~55%.",
+      "op_id": "op_1_shm_filler_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_shm_slurry_beaker"
+          },
+          "description": "Pick S-HM precursor synthesis beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_shm_slurry_beaker"
+          },
+          "description": "Mount beaker inside reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid before synthesis",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "co2_flue_gas_pct",
+            "value": 15
+          },
+          "description": "Set CO2 flue gas feed concentration to 15%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "target_d50_um",
+            "value": 3.92
+          },
+          "description": "Set target S-HM particle size D50 to 3.92 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "target_porosity_pct",
+            "value": 55
+          },
+          "description": "Set target S-HM internal porosity to 55%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start CO2 mineral sequestration synthesis",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for S-HM synthesis reaction to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read reactor status and completion telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor lid to unload beaker",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_shm_slurry_beaker"
+          },
+          "description": "Unmount S-HM slurry beaker from reactor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_shm_slurry_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place S-HM slurry beaker onto preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_shm_slurry_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Synthesize S-HM filler via CO2 mineral sequestration"
+    },
+    {
+      "category": "formulation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Considering the film-forming capacity and the increase of coating area per unit mass, the volume fraction of S-HM fillers and the thickness of the coating were set to 70% and 300 µm, respectively... PVDF powder... N, N-dimethylformamide (DMF), acetone, 1H, 1H, 2H, 2H-perfluorododecyltriethoxysilane, and sodium dodecyl sulfate (SDS)",
+      "op_id": "op_2_slurry_formulation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_shm_filler_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation liquid-handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "shm_filler_volume_fraction_pct",
+            "value": 70
+          },
+          "description": "Set target S-HM filler volume fraction to 70%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "carrier_buffer_volume_ul",
+            "value": 300
+          },
+          "description": "Set PVDF organic carrier buffer dosing volume to 300 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid-handling station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh sterile pipette tip before aspirating carrier buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pvdf_organic_carrier_buffer",
+            "source_id": "spec_pvdf_buffer_vial",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PVDF organic carrier buffer from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_shm_slurry_beaker",
+            "volume_ul": 300
+          },
+          "description": "Dispense 300 uL PVDF carrier buffer into S-HM slurry beaker to reach 70% filler volume fraction",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start automated slurry mixing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for slurry formulation mixing to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read liquid-handling deck formulation log",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pvdf_buffer_vial",
+        "spec_shm_slurry_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Formulate 70% volume fraction S-HM/PVDF coating slurry"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_coater",
+      "methods_evidence": "the volume fraction of S-HM fillers and the thickness of the coating were set to 70% and 300 µm, respectively... Fig. 2e presents a 50 × 45 cm aluminum (Al) substrate coated with the S-HM-based coating",
+      "op_id": "op_3_film_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_slurry_formulation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to coating deposition workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open spin/blade coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Pick planar aluminum substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Mount Al coupon onto coater stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close coater lid prior to film deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "coating_thickness_um",
+            "value": 300
+          },
+          "description": "Set target S-HM/PVDF film thickness to 300 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "filler_volume_fraction_pct",
+            "value": 70
+          },
+          "description": "Confirm 70% S-HM filler volume fraction coating recipe",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "substrate_dimensions_cm",
+            "value": "50x45"
+          },
+          "description": "Record reference Al substrate dimensions (50 x 45 cm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_coater"
+          },
+          "description": "Start 300 um coating deposition process",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for film deposition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Read coater process parameters and film deposition status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open coater lid to retrieve coated Al coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Unmount coated Al coupon from coater stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place coated Al coupon onto process workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close coater lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "Deposit 300 um S-HM/PVDF coating on Al coupon"
+    },
+    {
+      "category": "calibration_baseline",
+      "control_role": "reference",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "RSolar and εLWIR of the as-prepared S-HM-based radiative cooling coating were as high as 96.24% and 0.978, respectively... solar wavelengths (0.3–2.5 μm)... error bars denote the standard deviations derived from three-time independent measurements.",
+      "op_id": "op_4_optical_reference_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_film_deposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to optical characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_um",
+            "value": 0.3
+          },
+          "description": "Set solar spectral lower bound to 0.3 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_um",
+            "value": 2.5
+          },
+          "description": "Set solar spectral upper bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Calibrate UV-Vis-NIR spectrophotometer before baseline acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 1
+          },
+          "description": "Wait for spectrophotometer calibration routine",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid to mount reflectance reference standard",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Pick optical reflectance reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Mount reference standard in spectrophotometer sample port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid before baseline scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire optical baseline across 0.3-2.5 um solar spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for baseline scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read baseline calibration spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid to unload reference standard",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Unmount reference standard from spectrophotometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reference standard back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid after baseline acquisition",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_optical_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate spectrophotometer and acquire reference baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uvvis",
+      "methods_evidence": "RSolar and εLWIR of the as-prepared S-HM-based radiative cooling coating were as high as 96.24% and 0.978, respectively... whiteness (97.75 ± 0.07) and low glossiness (60°, 2.7 ± 0.1)... error bars denote the standard deviations derived from three-time independent measurements.",
+      "op_id": "op_5_sample_solar_reflectance",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_3_film_deposition",
+        "op_4_optical_reference_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to process workstation to retrieve coated Al coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Pick coated Al coupon for optical characterization",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation with coated Al coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage coated Al coupon on measurement bench before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid for sample loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Pick coated Al coupon from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Mount coated Al coupon into spectrophotometer sample port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid before sample scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "replicates",
+            "value": 3
+          },
+          "description": "Set independent measurement replicates to n = 3",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_range_um",
+            "value": "0.3-2.5"
+          },
+          "description": "Configure solar reflectance range (0.3-2.5 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire solar reflectance spectrum of S-HM/PVDF coated Al coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for triplicate solar reflectance measurement",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read measured RSolar (96.24%) optical output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid to unload coated Al coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_al_coupon"
+          },
+          "description": "Unmount coated Al coupon from spectrophotometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place coated Al coupon onto measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid after sample scan",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure solar reflectance of S-HM/PVDF coated Al coupon"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "commercial_benchmark",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "CWC (RSolar = 79.90%, εLWIR = 0.954) and the commercial reflective cooling coating (CRCC, RSolar = 85.76%, εLWIR = 0.958)... were used as the control groups.",
+      "op_id": "op_6_crcc_benchmark_control",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_4_optical_reference_baseline",
+        "op_5_sample_solar_reflectance"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation for benchmark control scan",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid for CRCC control coupon loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_crcc_control"
+          },
+          "description": "Pick CRCC benchmark control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_crcc_control"
+          },
+          "description": "Mount CRCC control coupon into spectrophotometer sample port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid before control scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "replicates",
+            "value": 3
+          },
+          "description": "Set independent measurement replicates to n = 3 for CRCC benchmark",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_range_um",
+            "value": "0.3-2.5"
+          },
+          "description": "Configure solar reflectance range (0.3-2.5 um) for CRCC benchmark",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire solar reflectance spectrum of CRCC commercial benchmark control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for CRCC benchmark triplicate measurement",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read CRCC benchmark RSolar (85.76%) control output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open spectrophotometer lid to unload CRCC control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_crcc_control"
+          },
+          "description": "Unmount CRCC control coupon from spectrophotometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_crcc_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place CRCC control coupon back onto measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close spectrophotometer lid at experiment closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_crcc_control"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure CRCC commercial benchmark control reflectance"
+    }
+  ],
+  "paper_id": "p_pmc13022050_radiative_cooling",
+  "pmcid": "PMC13022050",
+  "required_controls": [
+    "reference",
+    "commercial_benchmark"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.12,
+      "name": "S-HM Filler & Slurry Synthesis Beaker",
+      "specimen_id": "spec_shm_slurry_beaker"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "PVDF Organic Carrier & Modifier Buffer Vial",
+      "specimen_id": "spec_pvdf_buffer_vial"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.15,
+      "name": "Planar Aluminum Substrate Coupon (50 x 45 cm scaled)",
+      "specimen_id": "spec_al_coupon"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Optical Reflectance Reference Standard",
+      "specimen_id": "spec_optical_ref"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.15,
+      "name": "Commercial Reflective Cooling Coating (CRCC) Control Coupon",
+      "specimen_id": "spec_crcc_control"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "An LCA-assisted hierarchical design of radiative cooling coating for full life-cycle CO2 reduction",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13022050_radiative_cooling",
+      "pmcid": "PMC13022050",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 88,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 96,
+          "sim_time_s": 55.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 96,
+          "sim_time_s": 62.82,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 96,
+          "sim_time_s": 70.6,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 92,
+          "sim_time_s": 57.8,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 67,
+        "mobile_step_count": 18,
+        "fixed_step_ratio": 0.7882
+      }
+    }
+  }
+}

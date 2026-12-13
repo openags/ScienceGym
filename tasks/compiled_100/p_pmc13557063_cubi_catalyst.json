@@ -1,0 +1,1099 @@
+{
+  "declared_unknowns": [
+    "Magnetic stirring speed (rpm) during the 30 min precursor dissolution step",
+    "Dropwise addition rate (ml min^-1) for 0.15 M ammonium hydroxide and addition rate for 1.0 M sodium hydroxide",
+    "Solid-liquid separation method, wash volumes per cycle for the 3x water/ethanol washes, and drying oven atmosphere/pressure (vacuum vs. ambient)",
+    "Catalyst ink spray-coating parameters (nozzle pressure, substrate heating, geometric area, and catalyst mass loading in mg cm^-2) and 30 min ultrasonic ink dispersion bath power/frequency",
+    "Applied electrochemical potentials, current densities, electrolysis duration, and electrolyte peristaltic flow rate during flow-cell bulk electrolysis",
+    "Monometallic Bi control catalyst branch and parallel in situ Raman / synchrotron XAFS characterization branches omitted due to 6-operation / 5-specimen protocol bounds"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1126/sciadv.aef9216",
+  "initial_liquids_ul": {
+    "spec_cu_control_beaker": {
+      "cu_control_precursor_40ml_aq": 40000
+    },
+    "spec_cubi_beaker": {
+      "cu_bi_precursor_40ml_aq": 40000
+    },
+    "spec_dilute_alkaline_vial": {
+      "dilute_alkaline_0_15m_aq": 90000
+    },
+    "spec_strong_alkaline_vial": {
+      "strong_alkaline_1_0m_aq": 50000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_stirrer",
+      "methods_evidence": "First, a total of 2 mmol of copper nitrate hemi(pentahydrate) and bismuth nitrate pentahydrate were dissolved in 40 ml of deionized water. The amounts of bismuth nitrate pentahydrate were controlled to be 0.1, 0.2, 0.3, 0.4, 0.44, 0.5, or 0.6 mmol, depending on the Bi composition desired. After magnetic stirring for 30 min",
+      "op_id": "op_1_precursor_stirring",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Pick up CuBi22 aqueous precursor beaker (2 mmol in 40 ml DI water)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Mount CuBi22 precursor beaker onto magnetic stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "total_precursor_mmol",
+            "value": 2
+          },
+          "description": "Set total Cu/Bi precursor stoichiometry to 2 mmol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "bi_precursor_mmol",
+            "value": 0.44
+          },
+          "description": "Set Bi precursor stoichiometry for CuBi22 to 0.44 mmol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "stir_duration_min",
+            "value": 30
+          },
+          "description": "Set magnetic stirring duration to 30 min prior to alkaline addition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start 30 min magnetic stirring of CuBi22 precursor solution",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for precursor dissolution and magnetic stirring",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Stop magnetic stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Unmount stirred CuBi22 precursor beaker",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place stirred CuBi22 beaker back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Pick up monometallic Cu control precursor beaker (2 mmol Cu in 40 ml DI water)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Mount Cu control precursor beaker onto magnetic stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "bi_precursor_mmol",
+            "value": 0
+          },
+          "description": "Set Bi precursor amount to 0 mmol for monometallic Cu control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "stir_duration_min",
+            "value": 30
+          },
+          "description": "Set magnetic stirring duration to 30 min for Cu control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start 30 min magnetic stirring of Cu control precursor solution",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Cu control precursor dissolution and stirring",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Stop magnetic stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Unmount stirred Cu control precursor beaker",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place stirred Cu control beaker back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubi_beaker",
+        "spec_cu_control_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Precursor Dissolution and 30 min Magnetic Stirring"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "After magnetic stirring for 30 min, 40 ml of 0.15 M ammonium hydroxide solution was gradually added dropwise into the above solution. Then, 20 ml of 1.0 M sodium hydroxide was quickly added, which results in the formation of a solid precipitate.",
+      "op_id": "op_2_alkaline_coprecipitation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_stirring"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Ensure robot is at preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dilute_alkaline_m",
+            "value": 0.15
+          },
+          "description": "Set dilute alkaline buffer concentration to 0.15 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "strong_alkaline_m",
+            "value": 1
+          },
+          "description": "Set strong alkaline precipitant concentration to 1.0 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for dilute alkaline addition to CuBi22",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dilute_alkaline_0_15m_aq",
+            "source_id": "spec_dilute_alkaline_vial",
+            "volume_ul": 40000
+          },
+          "description": "Aspirate 40 ml (40000 ul) of 0.15 M dilute alkaline solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cubi_beaker",
+            "volume_ul": 40000
+          },
+          "description": "Gradually dispense 40 ml 0.15 M dilute alkaline solution into stirred CuBi22 beaker",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before dosing Cu control with 0.15 M dilute alkaline solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dilute_alkaline_0_15m_aq",
+            "source_id": "spec_dilute_alkaline_vial",
+            "volume_ul": 40000
+          },
+          "description": "Aspirate 40 ml (40000 ul) of 0.15 M dilute alkaline solution for Cu control",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cu_control_beaker",
+            "volume_ul": 40000
+          },
+          "description": "Gradually dispense 40 ml 0.15 M dilute alkaline solution into stirred Cu control beaker",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to 1.0 M strong alkaline reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "strong_alkaline_1_0m_aq",
+            "source_id": "spec_strong_alkaline_vial",
+            "volume_ul": 20000
+          },
+          "description": "Aspirate 20 ml (20000 ul) of 1.0 M strong alkaline solution for CuBi22",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cubi_beaker",
+            "volume_ul": 20000
+          },
+          "description": "Quickly dispense 20 ml 1.0 M strong alkaline solution into CuBi22 beaker to precipitate catalyst",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before dosing Cu control with 1.0 M strong alkaline solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "strong_alkaline_1_0m_aq",
+            "source_id": "spec_strong_alkaline_vial",
+            "volume_ul": 20000
+          },
+          "description": "Aspirate 20 ml (20000 ul) of 1.0 M strong alkaline solution for Cu control",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cu_control_beaker",
+            "volume_ul": 20000
+          },
+          "description": "Quickly dispense 20 ml 1.0 M strong alkaline solution into Cu control beaker to precipitate control catalyst",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Discard used pipette tip after co-precipitation dosing",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dilute_alkaline_vial",
+        "spec_strong_alkaline_vial",
+        "spec_cubi_beaker",
+        "spec_cu_control_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Sequential 0.15 M and 1.0 M Alkaline Co-Precipitation"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_oven",
+      "methods_evidence": "The CuBi catalysts were obtained by washing this precipitate three times with water and ethanol, followed by drying at 60°C for 24 hours.",
+      "op_id": "op_3_thermal_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_alkaline_coprecipitation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve CuBi22 precipitate beaker",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Pick up washed CuBi22 precipitate beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport CuBi22 beaker to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker",
+            "station_id": "ws_process"
+          },
+          "description": "Stage CuBi22 beaker on processing station before opening oven lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open drying oven lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Pick up staged CuBi22 beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Mount CuBi22 beaker inside drying oven chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close drying oven lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set drying oven temperature to 60 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "drying_duration_h",
+            "value": 24
+          },
+          "description": "Set drying duration to 24 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Start 60 C drying cycle for CuBi22 precipitate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for CuBi22 thermal drying cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_oven"
+          },
+          "description": "Stop drying oven",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open drying oven lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Unmount dried CuBi22 catalyst beaker from oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker",
+            "station_id": "ws_process"
+          },
+          "description": "Place dried CuBi22 beaker on processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close drying oven lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve Cu control precipitate beaker",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Pick up washed Cu control precipitate beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport Cu control beaker to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker",
+            "station_id": "ws_process"
+          },
+          "description": "Stage Cu control beaker on processing station before opening oven lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open drying oven lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Pick up staged Cu control beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Mount Cu control beaker inside drying oven chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close drying oven lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set drying oven temperature to 60 C for Cu control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "drying_duration_h",
+            "value": 24
+          },
+          "description": "Set drying duration to 24 hours for Cu control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Start 60 C drying cycle for Cu control precipitate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for Cu control thermal drying cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_oven"
+          },
+          "description": "Stop drying oven",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open drying oven lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Unmount dried Cu control beaker from oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker",
+            "station_id": "ws_process"
+          },
+          "description": "Place dried Cu control beaker on processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close drying oven lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubi_beaker",
+        "spec_cu_control_beaker"
+      ],
+      "station_id": "ws_process",
+      "title": "Precipitate Drying at 60 C for 24 h"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "All CO2R and COR bulk electrolysis experiments were conducted in a flow cell with a standard three-electrode system and controlled using an Autolab PGSTAT204 potentiostat system. ... Ag/AgCl (saturated KCl) electrode as the reference electrode, and Pt mesh as the counter electrode. The electrochemical reduction reaction was performed using 5 M KOH as the electrolyte",
+      "op_id": "op_4_potentiostat_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gdl_blank_ref"
+          },
+          "description": "Pick up bare Sigracet 28 BC GDL reference substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_gdl_blank_ref"
+          },
+          "description": "Mount bare GDL reference substrate into three-electrode flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_koh_m",
+            "value": 5
+          },
+          "description": "Set alkaline electrolyte concentration to 5 M for cell calibration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate three-electrode potentiostat cell with Ag/AgCl (sat. KCl) reference and Pt mesh counter electrodes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat calibration baseline verification",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_gdl_blank_ref"
+          },
+          "description": "Unmount bare GDL reference substrate from flow cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gdl_blank_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Return bare GDL reference substrate to measurement workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gdl_blank_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "Three-Electrode Flow-Cell Potentiostat Calibration"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "All CO2R and COR bulk electrolysis experiments were conducted in a flow cell with a standard three-electrode system and controlled using an Autolab PGSTAT204 potentiostat system. ... Ag/AgCl (saturated KCl) electrode as the reference electrode, and Pt mesh as the counter electrode. The electrochemical reduction reaction was performed using 5 M KOH as the electrolyte with a CO2/CO flow rate of 20 ml min−1.",
+      "op_id": "op_5_cubi_flowcell_electrolysis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_thermal_drying",
+        "op_4_potentiostat_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve dried CuBi22 catalyst sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Pick up dried CuBi22 catalyst sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport CuBi22 catalyst sample to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Mount CuBi22 catalyst working electrode into calibrated three-electrode flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_koh_m",
+            "value": 5
+          },
+          "description": "Set alkaline electrolyte concentration to 5 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "gas_flow_ml_min",
+            "value": 20
+          },
+          "description": "Set CO2/CO gas feed flow rate to 20 ml min^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Execute flow-cell bulk electrolysis on CuBi22 catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for CuBi22 flow-cell electrolysis acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read electrochemical measurement output for CuBi22 catalyst",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cubi_beaker"
+          },
+          "description": "Unmount CuBi22 catalyst sample from flow cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubi_beaker",
+            "station_id": "ws_measure"
+          },
+          "description": "Place CuBi22 sample on measurement workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubi_beaker"
+      ],
+      "station_id": "ws_measure",
+      "title": "Flow-Cell Bulk Electrolysis of CuBi22 Catalyst"
+    },
+    {
+      "category": "measurement",
+      "control_role": "negative_control",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Monometallic Cu catalyst control synthesized identically without bismuth precursor and evaluated in the same three-electrode flow cell using 5 M KOH electrolyte and 20 ml min−1 CO2/CO flow rate.",
+      "op_id": "op_6_cu_control_electrolysis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_thermal_drying",
+        "op_4_potentiostat_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve dried monometallic Cu control catalyst",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Pick up dried monometallic Cu control catalyst sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport monometallic Cu control sample to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Mount monometallic Cu control working electrode into calibrated three-electrode flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_koh_m",
+            "value": 5
+          },
+          "description": "Set alkaline electrolyte concentration to 5 M for control run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "gas_flow_ml_min",
+            "value": 20
+          },
+          "description": "Set CO2/CO gas feed flow rate to 20 ml min^-1 for control run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Execute flow-cell bulk electrolysis on monometallic Cu control catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for monometallic Cu control electrolysis acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read electrochemical measurement output for monometallic Cu control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cu_control_beaker"
+          },
+          "description": "Unmount monometallic Cu control sample from flow cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu_control_beaker",
+            "station_id": "ws_measure"
+          },
+          "description": "Place monometallic Cu control sample on measurement workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cu_control_beaker"
+      ],
+      "station_id": "ws_measure",
+      "title": "Flow-Cell Bulk Electrolysis of Monometallic Cu Control"
+    }
+  ],
+  "paper_id": "p_pmc13557063_cubi_catalyst",
+  "pmcid": "PMC13557063",
+  "required_controls": [
+    "calibration",
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.14,
+      "name": "Dilute Alkaline Buffer Vial (0.15 M)",
+      "specimen_id": "spec_dilute_alkaline_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.12,
+      "name": "Strong Alkaline Precipitant Vial (1.0 M)",
+      "specimen_id": "spec_strong_alkaline_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.18,
+      "name": "CuBi22 Catalyst Synthesis Beaker (2 mmol Cu/Bi in 40 ml DI Water)",
+      "specimen_id": "spec_cubi_beaker"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.18,
+      "name": "Monometallic Cu Control Synthesis Beaker (2 mmol Cu in 40 ml DI Water)",
+      "specimen_id": "spec_cu_control_beaker"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "Bare Sigracet 28 BC GDL Reference Substrate",
+      "specimen_id": "spec_gdl_blank_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "A bimetallic CuBi catalyst for enhanced electrochemical CO reduction to acetate",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc13557063_cubi_catalyst",
+      "pmcid": "PMC13557063",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 101,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 109,
+          "sim_time_s": 76.25,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 109,
+          "sim_time_s": 85.57,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 109,
+          "sim_time_s": 99.89,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 119,
+          "sim_time_s": 87.58,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 72,
+        "mobile_step_count": 39,
+        "fixed_step_ratio": 0.6486
+      }
+    }
+  }
+}

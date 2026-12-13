@@ -1,0 +1,929 @@
+{
+  "declared_unknowns": [
+    "Cyclic FRACTAL-MSI staining parameters: exact cycle count, reagent stock/transfer volumes (simulated with nominal 500 uL stocks and 50 uL per-step transfers), antibody concentrations, incubation durations, temperatures, wash buffers, and agitation rpm are unspecified in the provided Methods excerpt.",
+    "Multiplexing scope for the demonstrated workflow: the quoted Methods excerpt names NeuN as a model neuronal marker (with DAPI, FITC-, and lanthanide-tagged secondary antibodies), while 4-plex elemental panel composition and plex count parameters are unspecified in the excerpt.",
+    "Histological substrate specifications, tissue section thickness, and tissue fixation/permeabilization/antigen-retrieval protocols are unspecified in the provided Methods excerpt.",
+    "ZEISS AxioScan Z.1 / Zen 3.3 pre-scan optical alignment procedure (invoked via ALIGN to satisfy simulator req_cal=True hardware readiness), exact emission intensity range bounds, exposure times, light source power, and tile overlap settings are unspecified in the provided Methods excerpt.",
+    "LA-ICP-MS instrument make/model, calibration standard/procedure (invoked via CAL to satisfy simulator req_cal=True hardware readiness), laser wavelength, spot size, fluence, repetition rate, scan speed, carrier gas flow rate, and ICP-MS dwell times/m/z channels are unspecified in the provided Methods excerpt.",
+    "Device catalog proxy mapping: LA-ICP-MS elemental mass spectrometry imaging is mapped onto catalog device_type 'nmr_spectrometer' (Benchtop NMR / Mass Spectrometry Analyzer) because the ScienceGym device catalog does not include a dedicated LA-ICP-MS instrument type.",
+    "Explicit negative or unamplified baseline control slide configurations are unspecified in the provided Methods excerpt; only post-acquisition uniform emission channel intensity range standardization across fluorescent samples in Zen 3.3 prior to TIFF export is specified."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_scanner",
+      "device_type": "optical_microscope",
+      "station_id": "ws_imaging"
+    },
+    {
+      "device_id": "dev_icp_ms",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_mass_spec"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1021/acscentsci.6c00422",
+  "initial_liquids_ul": {
+    "spec_dapi_stain_vial": {
+      "dapi_nuclear_counterstain_buffer": 500
+    },
+    "spec_fitc_secondary_vial": {
+      "fitc_secondary_antibody_buffer": 500
+    },
+    "spec_lanthanide_secondary_vial": {
+      "lanthanide_secondary_antibody_buffer": 500
+    },
+    "spec_murine_brain_slide": {},
+    "spec_neun_primary_vial": {
+      "neun_primary_antibody_buffer": 500
+    }
+  },
+  "journal": "ACS Central Science",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Using NeuN as a model neuronal marker, we demonstrate 23–80× amplification of IF and LA-ICP-MS signals in fresh-frozen murine brain, FFPE tissue, and SH-SY5Y cells.",
+      "op_id": "op_1_neun_primary_staining",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation and liquid handling workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Pick fresh-frozen murine brain histological section dish from preparation workbench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Mount murine brain histological section dish onto pipetting deck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime automated pipetting station fluidics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "target_marker",
+            "value": "NeuN"
+          },
+          "description": "Set model neuronal target marker parameter to NeuN",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for NeuN primary antibody aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "neun_primary_antibody_buffer",
+            "source_id": "spec_neun_primary_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate NeuN primary antibody buffer (nominal simulated 50 uL volume)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense NeuN primary antibody buffer onto murine brain histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after primary antibody dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start primary antibody incubation on deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for NeuN primary antibody binding step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop primary antibody incubation step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Unmount histological section dish from pipetting deck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide",
+            "station_id": "ws_prep"
+          },
+          "description": "Place histological section dish back onto preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_murine_brain_slide",
+        "spec_neun_primary_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "NeuN Primary Antibody Staining of Histological Section"
+    },
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "alternating fluorescent- and lanthanide-tagged secondary antibodies on the same histological section. Using NeuN as a model neuronal marker, we demonstrate 23–80× amplification of IF and LA-ICP-MS signals in fresh-frozen murine brain, FFPE tissue, and SH-SY5Y cells.",
+      "op_id": "op_2_cyclic_fractal_amplification",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_neun_primary_staining"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation and liquid handling workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Pick NeuN-primed murine brain histological section dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Mount histological section dish onto pipetting deck for alternating FRACTAL-MSI cycles",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "amplification_mode",
+            "value": "alternating_fitc_lanthanide"
+          },
+          "description": "Configure alternating fluorescent and lanthanide secondary antibody amplification mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh tip for Cycle 1 FITC-tagged secondary antibody aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fitc_secondary_antibody_buffer",
+            "source_id": "spec_fitc_secondary_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate Cycle 1 FITC-tagged secondary antibody buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense Cycle 1 FITC-tagged secondary antibody onto histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before alternating to Cycle 1 lanthanide-tagged secondary antibody",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "lanthanide_secondary_antibody_buffer",
+            "source_id": "spec_lanthanide_secondary_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate Cycle 1 lanthanide-tagged secondary antibody buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense Cycle 1 lanthanide-tagged secondary antibody onto same histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before alternating back to Cycle 2 FITC-tagged secondary antibody",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fitc_secondary_antibody_buffer",
+            "source_id": "spec_fitc_secondary_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate Cycle 2 FITC-tagged secondary antibody buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense Cycle 2 FITC-tagged secondary antibody onto same histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before alternating to Cycle 2 lanthanide-tagged secondary antibody",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "lanthanide_secondary_antibody_buffer",
+            "source_id": "spec_lanthanide_secondary_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate Cycle 2 lanthanide-tagged secondary antibody buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense Cycle 2 lanthanide-tagged secondary antibody onto same histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip prior to DAPI nuclear counterstain aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dapi_nuclear_counterstain_buffer",
+            "source_id": "spec_dapi_stain_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate DAPI nuclear counterstain buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_murine_brain_slide",
+            "volume_ul": 50
+          },
+          "description": "Dispense DAPI nuclear counterstain buffer onto histological section",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after cyclic FRACTAL-MSI dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start cyclic FRACTAL-MSI incubation and mixing step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for cyclic amplification and nuclear counterstaining step to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop cyclic staining deck process",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Unmount stained histological section dish from pipetting deck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide",
+            "station_id": "ws_prep"
+          },
+          "description": "Place amplified histological section dish back on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_murine_brain_slide",
+        "spec_fitc_secondary_vial",
+        "spec_lanthanide_secondary_vial",
+        "spec_dapi_stain_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Alternating Cyclic FRACTAL-MSI Amplification & DAPI Counterstaining"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_scanner",
+      "methods_evidence": "Fluorescent images were taken using a ZEISS AxioScan Z.1 slide scanner (Carl Zeiss AG, Oberkochen, Germany). DAPI and FITC were visualized with excitation/emission wavelengths of 385/425 nm and 469/514 nm, respectively.",
+      "op_id": "op_3_fluorescence_slide_scanning",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_scanner"
+      ],
+      "requires_ops": [
+        "op_2_cyclic_fractal_amplification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_imaging"
+          },
+          "description": "Navigate to automated fluorescence slide scanning workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_scanner"
+          },
+          "description": "Perform hardware optical alignment on ZEISS AxioScan Z.1 before capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "duration_s": 1.5
+          },
+          "description": "Wait for automated microscope optical alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve stained histological section dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Pick stained murine brain histological section dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_imaging"
+          },
+          "description": "Navigate to automated fluorescence slide scanning workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Mount histological section dish onto ZEISS AxioScan Z.1 stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "objective_magnification_x",
+            "value": 40
+          },
+          "description": "Set immunofluorescence objective magnification to 40x",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "dapi_ex_nm",
+            "value": 385
+          },
+          "description": "Set DAPI excitation wavelength to 385 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "dapi_em_nm",
+            "value": 425
+          },
+          "description": "Set DAPI emission wavelength to 425 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "fitc_ex_nm",
+            "value": 469
+          },
+          "description": "Set FITC excitation wavelength to 469 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "fitc_em_nm",
+            "value": 514
+          },
+          "description": "Set FITC emission wavelength to 514 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_scanner"
+          },
+          "description": "Acquire dual-channel DAPI and FITC fluorescence images on ZEISS AxioScan Z.1",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "duration_s": 2.5
+          },
+          "description": "Wait for automated whole-slide fluorescence acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner"
+          },
+          "description": "Read acquired raw fluorescence image dataset from scanner",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Unmount scanned histological section dish from slide scanner stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation with scanned histological section",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide",
+            "station_id": "ws_prep"
+          },
+          "description": "Place scanned histological section dish back on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_murine_brain_slide"
+      ],
+      "station_id": "ws_imaging",
+      "title": "ZEISS AxioScan Z.1 Dual-Channel Fluorescence Slide Scanning"
+    },
+    {
+      "category": "analysis",
+      "control_role": "intensity_standardization",
+      "device_id": "dev_scanner",
+      "methods_evidence": "Emission channel intensities were set to the same range across all fluorescent samples by using Zen 3.3 (Carl Zeiss AG, Oberkochen, Germany) before being exported as TIFFs.",
+      "op_id": "op_4_zen_intensity_normalization_export",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_fluorescence_slide_scanning"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_imaging"
+          },
+          "description": "Navigate to ZEISS AxioScan Z.1 / Zen 3.3 acquisition workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "acquisition_software",
+            "value": "Zen 3.3"
+          },
+          "description": "Select Zen 3.3 post-acquisition processing software",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "emission_intensity_range_mode",
+            "value": "uniform_across_samples"
+          },
+          "description": "Standardize emission channel intensity ranges identically across all fluorescent samples in Zen 3.3",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner",
+            "key": "export_format",
+            "value": "TIFF"
+          },
+          "description": "Export intensity-standardized immunofluorescence image channels as TIFF files",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_scanner"
+          },
+          "description": "Read standardized TIFF export confirmation from Zen 3.3 workstation",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_murine_brain_slide"
+      ],
+      "station_id": "ws_imaging",
+      "title": "Post-Acquisition Zen 3.3 Intensity Standardization & TIFF Export"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_icp_ms",
+      "methods_evidence": "The enhanced sensitivity permitted super-resolution reconstruction of LA-ICP-MS data to obtain subcellular images with a 250 nm resolution, or greater than that of the 40× IF obtained via image fusion.",
+      "op_id": "op_5_la_icp_ms_elemental_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_icp_ms"
+      ],
+      "requires_ops": [
+        "op_4_zen_intensity_normalization_export"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mass_spec"
+          },
+          "description": "Navigate to LA-ICP-MS mass spectrometry workstation (mapped to nmr_spectrometer catalog proxy)",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Run instrument readiness calibration prior to LA-ICP-MS elemental acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms",
+            "duration_s": 1.5
+          },
+          "description": "Wait for instrument readiness calibration to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Open LA-ICP-MS chamber lid with empty hands",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve stained and IF-scanned histological dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Pick histological section dish for LA-ICP-MS elemental imaging",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mass_spec"
+          },
+          "description": "Navigate back to LA-ICP-MS mass spectrometry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Mount histological section dish onto LA-ICP-MS ablation stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Close LA-ICP-MS chamber lid before elemental acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms",
+            "key": "reconstructed_resolution_nm",
+            "value": 250
+          },
+          "description": "Set super-resolution LA-ICP-MS reconstruction target to 250 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Acquire lanthanide-tagged elemental mass spectrometry imaging data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms",
+            "duration_s": 3
+          },
+          "description": "Wait for LA-ICP-MS elemental acquisition and super-resolution scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Read acquired LA-ICP-MS elemental imaging data for multimodal image fusion with IF TIFFs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Open LA-ICP-MS chamber lid after acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms",
+            "object_id": "spec_murine_brain_slide"
+          },
+          "description": "Unmount histological section dish from LA-ICP-MS ablation stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to return specimen dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_murine_brain_slide",
+            "station_id": "ws_prep"
+          },
+          "description": "Place histological section dish back on preparation workstation for clean closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_mass_spec"
+          },
+          "description": "Navigate to LA-ICP-MS workstation to close chamber lid at closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_icp_ms"
+          },
+          "description": "Close LA-ICP-MS chamber lid so all ports are unloaded and all lids closed at closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_murine_brain_slide"
+      ],
+      "station_id": "ws_mass_spec",
+      "title": "LA-ICP-MS Elemental Imaging & 250 nm Super-Resolution Acquisition"
+    }
+  ],
+  "paper_id": "p_pmc13523496_fractal_msi",
+  "pmcid": "PMC13523496",
+  "required_controls": [
+    "intensity_standardization"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.05,
+      "name": "Fresh-Frozen Murine Brain Histological Section Dish",
+      "specimen_id": "spec_murine_brain_slide"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "NeuN Primary Antibody Buffer Vial",
+      "specimen_id": "spec_neun_primary_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "FITC-Tagged Secondary Antibody Buffer Vial",
+      "specimen_id": "spec_fitc_secondary_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Lanthanide-Tagged Secondary Antibody Buffer Vial",
+      "specimen_id": "spec_lanthanide_secondary_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "DAPI Nuclear Counterstain Reference Buffer Vial",
+      "specimen_id": "spec_dapi_stain_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_imaging",
+    "ws_mass_spec"
+  ],
+  "title": "Multimodal FRACTAL-MSI and Image Fusion Improves Detection and Resolution of Biomolecule Imaging",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Slide Handling Forceps",
+      "tool_id": "tool_slide_forceps"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": true,
+    "critic_fidelity_score": 5,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13523496_fractal_msi",
+      "pmcid": "PMC13523496",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 5,
+      "raw_skill_steps": 81,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 90,
+          "sim_time_s": 73.93,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 90,
+          "sim_time_s": 84.11,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 90,
+          "sim_time_s": 106.34,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 95,
+          "sim_time_s": 69.99,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_mass_spec"
+        ],
+        "flexible_stations": [
+          "ws_imaging"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_mass_spec": "fixed_1",
+          "ws_imaging": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 59,
+        "mobile_step_count": 28,
+        "fixed_step_ratio": 0.6782
+      }
+    }
+  }
+}

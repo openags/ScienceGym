@@ -1,0 +1,1094 @@
+{
+  "declared_unknowns": [
+    "Pulsed electrolysis potential setpoints (less reductive and more reductive potentials), pulse durations, and cycle counts (not specified in Methods)",
+    "Total electrolysis duration (t) for static chronoamperometry and pulsed electrosynthesis runs",
+    "Centrifuge rotational speed (rpm/rcf) and centrifugation duration for CNT purification and CoPc/CNT washing",
+    "Vacuum oven drying temperature and exact overnight duration",
+    "Infrared drying lamp power, distance, and drying duration per catalyst ink drop",
+    "Exact H-cell nitrate salt concentration and measured catholyte pH used for RHE conversion",
+    "NMR pulse sequence parameters, relaxation delay, and scan counts; GC oven program and XRD/UV-Vis scan ranges"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_nmr",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1038/s41467-026-72678-0",
+  "initial_liquids_ul": {
+    "spec_electrolyte_vial": {
+      "electrolyte_khco3_kno3": 5000
+    },
+    "spec_maleic_std_vial": {
+      "maleic_acid_10mM_d2o": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "Commercial carbon nanotubes (CNTs) were calcined in air at 500 °C for 1 h with an airflow of approximately 50 mL min−1.",
+      "op_id": "op_cnt_thermal_calcination",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Pick CNT sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Mount CNT sample vial into tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid before heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "temperature_c",
+            "value": 500
+          },
+          "description": "Set calcination temperature to 500 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "duration_min",
+            "value": 60
+          },
+          "description": "Set calcination hold duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "airflow_ml_min",
+            "value": 50
+          },
+          "description": "Set air flow rate to 50 mL/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start tube furnace calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for calcination process completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read tube furnace temperature and airflow log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid after cooling",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Unmount calcined CNT sample vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place CNT sample vial on synthesis workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cnt_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Thermal Calcination of Commercial CNTs"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_bath",
+      "methods_evidence": "After cooling to room temperature, the material was immersed in an aqueous HCl solution (5 wt%) and sonicated for 30 min, followed by continuous stirring for 24 h... Subsequently, 30 mg of the purified CNTs was dispersed in 30 mL of N,N-dimethylformamide (DMF) via ultrasonication for 30 min. In parallel, 4.5 mg of CoPc was dissolved in 15 mL of DMF and ultrasonicated for 30 min. The two solutions were then combined, sonicated again for 60 min to ensure uniform mixing",
+      "op_id": "op_cnt_copc_ultrasonic_dispersion",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_cnt_thermal_calcination"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to retrieve calcined CNTs",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Pick calcined CNT vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport CNT vial to prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place CNT vial on prep workstation before opening ultrasonic bath",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Pick CNT/CoPc dispersion vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Mount dispersion vial into ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "hcl_wash_wt_pct",
+            "value": 5
+          },
+          "description": "Set acid wash concentration parameter to 5 wt% HCl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "sonication_duration_min",
+            "value": 60
+          },
+          "description": "Set combined CoPc/CNT ultrasonication duration to 60 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "cnt_mass_mg",
+            "value": 30
+          },
+          "description": "Record purified CNT mass (30 mg in 30 mL DMF)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "copc_mass_mg",
+            "value": 4.5
+          },
+          "description": "Record CoPc mass (4.5 mg in 15 mL DMF)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_bath"
+          },
+          "description": "Start ultrasonic dispersion bath",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "duration_s": 2.5
+          },
+          "description": "Wait for ultrasonic dispersion cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Read ultrasonic bath cycle status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_cnt_vial"
+          },
+          "description": "Unmount CoPc/CNT dispersion vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place CoPc/CNT vial on prep workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cnt_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonic Acid Wash and CoPc/CNT Dispersion"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": "baseline",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The ohmic resistance (Rs) was determined prior to each test using the Zero Input Resistance (ZIR) function. Based on this value, an 85% iR compensation was internally applied by the potentiostat for subsequent measurements (e.g., cyclic voltammetry and chronoamperometry). CO2 flow 20 mL min^-1; stirring ~900 rpm; 25 °C ambient; static-potential electrosynthesis baseline compared against pulsed potential strategy.",
+      "op_id": "op_static_baseline_electrolysis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_cnt_copc_ultrasonic_dispersion"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ir_compensation_pct",
+            "value": 85
+          },
+          "description": "Set internal iR compensation to 85%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "calibration_protocol",
+            "value": "ZIR_Ag_AgCl_sat_KCl"
+          },
+          "description": "Configure ZIR ohmic resistance and Ag/AgCl reference verification mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run potentiostat ZIR calibration and Ag/AgCl verification",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Pick CoPc/CNT carbon paper working electrode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Mount CoPc/CNT working electrode into potentiostat H-cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_volume_ml",
+            "value": 5
+          },
+          "description": "Set compartment electrolyte volume to 5 mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "co2_flow_ml_min",
+            "value": 20
+          },
+          "description": "Set CO2 sparging flow rate to 20 mL/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "stirring_rpm",
+            "value": 900
+          },
+          "description": "Set catholyte stirring speed to 900 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set ambient cell temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolysis_mode",
+            "value": "static_baseline"
+          },
+          "description": "Select static-potential electrosynthesis baseline mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire static-potential baseline chronoamperometry data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for static-potential baseline run",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read baseline electrochemical current and Rs data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Unmount working electrode from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_copc_electrode",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place working electrode on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_copc_electrode"
+      ],
+      "station_id": "ws_characterization",
+      "title": "ZIR Calibration and Static-Potential Baseline Electrolysis"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Subsequently, the catalyst ink was drop-cast onto a carbon paper substrate over a defined area of 0.5 × 0.5 cm2 to achieve a catalyst loading of 0.3 mg cm−2... Alternating between less reductive potentials (favoring oxime formation) and more reductive potentials (accelerating hydrogenation to amines) triples the reaction rate and doubles methylamine selectivity relative to static electrolysis.",
+      "op_id": "op_pulsed_electrosynthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_static_baseline_electrolysis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Pick CoPc/CNT working electrode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Mount CoPc/CNT working electrode into H-cell potentiostat rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ir_compensation_pct",
+            "value": 85
+          },
+          "description": "Apply 85% internal iR compensation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "active_area_cm2",
+            "value": 0.25
+          },
+          "description": "Set geometric electrode area to 0.25 cm2 (0.5 x 0.5 cm2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "catalyst_loading_mg_cm2",
+            "value": 0.3
+          },
+          "description": "Set CoPc/CNT catalyst loading to 0.3 mg/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "co2_flow_ml_min",
+            "value": 20
+          },
+          "description": "Set CO2 flow rate to 20 mL/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "stirring_rpm",
+            "value": 900
+          },
+          "description": "Set magnetic stirring rate to 900 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolysis_mode",
+            "value": "pulsed_potential"
+          },
+          "description": "Select pulsed electrosynthesis potential waveform mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire pulsed electrosynthesis chronoamperometry data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for pulsed electrosynthesis run completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read pulsed electrosynthesis current and potential log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_copc_electrode"
+          },
+          "description": "Unmount working electrode after pulsed electrolysis",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_copc_electrode",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place working electrode back on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_copc_electrode"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Pulsed Electrosynthesis of CO2 and Nitrate on CoPc/CNT"
+    },
+    {
+      "category": "sample_prep",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "For 1H-NMR or 13C NMR analysis, 450 µl of electrolyte was mixed with 50 µl of 10 mM Maleic acid (99%, thermo scientific) in D2O as the internal reference.",
+      "op_id": "op_nmr_assay_liquid_handling",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_pulsed_electrosynthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to liquid handling prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for electrolyte transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "electrolyte_khco3_kno3",
+            "source_id": "spec_electrolyte_vial",
+            "volume_ul": 450
+          },
+          "description": "Aspirate 450 uL post-electrolysis electrolyte",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nmr_assay_vial",
+            "volume_ul": 450
+          },
+          "description": "Dispense 450 uL electrolyte into NMR assay vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before handling maleic acid internal standard",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "maleic_acid_10mM_d2o",
+            "source_id": "spec_maleic_std_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of 10 mM maleic acid in D2O internal standard",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nmr_assay_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL internal standard into NMR assay vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used tip after completing assay preparation",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "assay_total_volume_ul",
+            "value": 500
+          },
+          "description": "Set total NMR assay mixing volume to 500 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run automated assay mixing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station mixing completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read liquid handling completion log",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_electrolyte_vial",
+        "spec_maleic_std_vial",
+        "spec_nmr_assay_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Post-Electrolysis 1H-NMR Assay Preparation"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_nmr",
+      "methods_evidence": "The liquid products were quantified using 1H nuclear magnetic resonance (NMR) spectroscopy (500 MHz). ... For 1H-NMR or 13C NMR analysis, 450 µl of electrolyte was mixed with 50 µl of 10 mM Maleic acid (99%, thermo scientific) in D2O as the internal reference.",
+      "op_id": "op_nmr_product_quantification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_nmr"
+      ],
+      "requires_ops": [
+        "op_nmr_assay_liquid_handling"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation for NMR calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "frequency_mhz",
+            "value": 500
+          },
+          "description": "Set NMR spectrometer frequency to 500 MHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "nucleus",
+            "value": "1H"
+          },
+          "description": "Select 1H NMR nucleus channel",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "water_suppression",
+            "value": "enabled"
+          },
+          "description": "Enable water suppression for D2O internal standard assay",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_nmr"
+          },
+          "description": "Calibrate and shim 500 MHz NMR spectrometer before sample loading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 1.5
+          },
+          "description": "Wait for NMR calibration and shimming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to retrieve NMR assay vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nmr_assay_vial"
+          },
+          "description": "Pick prepared 1H-NMR assay sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport NMR assay vial to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nmr_assay_vial",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NMR assay vial on characterization workstation before opening spectrometer lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open NMR spectrometer sample port lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nmr_assay_vial"
+          },
+          "description": "Pick NMR assay vial for mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_nmr_assay_vial"
+          },
+          "description": "Mount NMR assay vial into spectrometer probe",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR spectrometer lid before acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_nmr"
+          },
+          "description": "Acquire 500 MHz 1H-NMR spectrum for amine product quantification",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 1H-NMR spectral acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Read quantitative 1H-NMR spectrum integration output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open NMR spectrometer lid after acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_nmr_assay_vial"
+          },
+          "description": "Unmount NMR assay vial from spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nmr_assay_vial",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NMR assay vial on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR spectrometer lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nmr_assay_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Quantitative 500 MHz 1H-NMR Product Analysis"
+    }
+  ],
+  "paper_id": "p_pmc13139404_pulsed_electrosynthesis",
+  "pmcid": "PMC13139404",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Commercial CNT Powder and CoPc/CNT Dispersion Vial",
+      "specimen_id": "spec_cnt_vial"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "CoPc/CNT Drop-Cast Carbon Paper Working Electrode (0.5 x 0.5 cm2)",
+      "specimen_id": "spec_copc_electrode"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.12,
+      "name": "Post-Electrolysis CO2-Saturated 0.1 M KHCO3/KNO3 Electrolyte Vial",
+      "specimen_id": "spec_electrolyte_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "10 mM Maleic Acid in D2O Internal NMR Reference Standard",
+      "specimen_id": "spec_maleic_std_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "1H-NMR Quantitative Assay Sample Vial",
+      "specimen_id": "spec_nmr_assay_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Pulsed electrosynthesis orthogonally optimizes C‒N coupling and hydrogenation for amine production with a molecular catalyst",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13139404_pulsed_electrosynthesis",
+      "pmcid": "PMC13139404",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 100,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 77.59,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 87.87,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 107.13,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 75.18,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_synthesis"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_synthesis": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 79,
+        "mobile_step_count": 21,
+        "fixed_step_ratio": 0.79
+      }
+    }
+  }
+}

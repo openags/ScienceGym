@@ -1,0 +1,1497 @@
+{
+  "declared_unknowns": [
+    "Exact batch masses and volumes of PVB, Si3N4, CA, PVDF-HFP, ethanol, and acetone used in separate precursor preparations (15 wt% PVB/Si3N4 stirred at 30 C for 4 h; 12 wt% PVB/CA 1:1; 10 wt% PVDF-HFP)",
+    "Spray-coating parameters for separate AgNWs reflective layer deposition (spray volume, areal mass loading, nozzle pressure, spray distance, pass count)",
+    "Intermediate 45 C / 6 h vacuum drying of the PVB/Si3N4 membrane prior to AgNWs spray-coating and final 45 C / 6 h vacuum drying of the encapsulated SSRC textile (abstracted into the 6-op fabrication budget)",
+    "Electrospinning and plasma treatment parameters for the 12 wt% PVB/CA (1:1) fibrous membrane (voltage, needle gauge, tip-to-collector distance, flow rate, plasma gas, RF power, pressure, duration)",
+    "Electrospinning needle gauge, tip-to-collector distance, flow rate, and duration for the 10 wt% PVDF-HFP encapsulation layer (<30 um)",
+    "Ambient temperature and relative humidity during electrospinning and spray-coating",
+    "Conical pore array pitch/spacing and overall lateral dimensions of the fabricated textile coupons",
+    "Artificial sweat composition, dosing volume, and wetting equilibration duration for the sweating simulation",
+    "FT-IR spectrometer (Nicolet iS50) spectral resolution and co-added scan count across 2.5-20 um",
+    "Outdoor thermal imaging test parameters (solar irradiance, ambient temperature, wind speed, skin simulator temperature, IR camera distance/emissivity)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipette",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_char"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-71966-z",
+  "initial_liquids_ul": {
+    "spec_ssrc_sweated": {},
+    "spec_sweat_stock": {
+      "artificial_sweat_solution": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "First, Si3N4 and PVB powders were separately dispersed in anhydrous ethanol (30 C water bath, 4 h) to obtain a 15 wt% PVB/Si3N4 spinning solution (20 wt% Si3N4:PVB optimal) and electrospun at 10 kV using a no. 19 gauge needle, tip-to-collector distance of 12 cm, and flow rate of 0.6 mL h-1 (~200 um thickness). A separate reflective layer of AgNWs (~50 nm diameter, 20 mg/mL aqueous dispersion) was subsequently spray-coated onto the PVB/Si3N4 membrane to form the bilayer textile (without mixing AgNWs into the PVB/Si3N4 precursor).",
+      "op_id": "op_1_bilayer_fabrication",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Pick dry-control SSRC substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Mount first substrate coupon on fabrication stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pvb_si3n4_conc_wt_pct",
+            "value": 15
+          },
+          "description": "Set PVB/Si3N4 precursor concentration to 15 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "si3n4_pvb_ratio_pct",
+            "value": 20
+          },
+          "description": "Set optimal Si3N4-to-PVB mass ratio to 20%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "electrospin_voltage_kv",
+            "value": 10
+          },
+          "description": "Set PVB/Si3N4 electrospinning voltage to 10 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "needle_gauge",
+            "value": 19
+          },
+          "description": "Set electrospinning needle to no. 19 gauge",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "tip_to_collector_cm",
+            "value": 12
+          },
+          "description": "Set tip-to-collector distance to 12 cm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "flow_rate_ml_h",
+            "value": 0.6
+          },
+          "description": "Set electrospinning flow rate to 0.6 mL/h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "membrane_thickness_um",
+            "value": 200
+          },
+          "description": "Set target PVB/Si3N4 membrane thickness to 200 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "agnw_conc_mg_ml",
+            "value": 20
+          },
+          "description": "Set separate AgNWs spray-coating dispersion to 20 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "agnw_diameter_nm",
+            "value": 50
+          },
+          "description": "Set AgNWs nominal diameter to 50 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Execute PVB/Si3N4 electrospinning and separate AgNWs spray-coating on first coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2.5
+          },
+          "description": "Wait for bilayer fabrication on first coupon to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Unmount first bilayer coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry",
+            "station_id": "ws_fab"
+          },
+          "description": "Place first bilayer coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid for second SSRC coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick second SSRC substrate in petri dish for sweating branch",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Mount second SSRC specimen on fabrication stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Execute identical bilayer electrospinning and AgNWs spray-coating on second specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2.5
+          },
+          "description": "Wait for bilayer fabrication on second specimen to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Unmount second bilayer specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_fab"
+          },
+          "description": "Place second bilayer specimen on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ssrc_dry",
+        "spec_ssrc_sweated"
+      ],
+      "station_id": "ws_fab",
+      "title": "PVB/Si3N4 Electrospinning and Separate AgNWs Bilayer Spray-Coating"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_oven",
+      "methods_evidence": "A layer of AgNWs was subsequently spray-coated onto the PVB/Si3N4 membrane, and the resulting PVB/Si3N4-AgNWs bilayer textile was dried in a vacuum oven at 50 °C for 8 h to eliminate excess moisture.",
+      "op_id": "op_2_bilayer_vacuum_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_bilayer_fabrication"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation housing vacuum oven",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open vacuum oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Pick first PVB/Si3N4-AgNWs bilayer coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Mount first bilayer coupon in vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close vacuum oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "temperature_c",
+            "value": 50
+          },
+          "description": "Set bilayer intermediate vacuum drying temperature to 50 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "drying_duration_h",
+            "value": 8
+          },
+          "description": "Set bilayer vacuum drying duration to 8 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Start 50 C vacuum drying cycle for first bilayer coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for vacuum drying cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Read vacuum oven temperature and pressure telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open vacuum oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Unmount dried first bilayer coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry",
+            "station_id": "ws_fab"
+          },
+          "description": "Place dried first bilayer coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close vacuum oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open vacuum oven chamber door for second bilayer specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick second PVB/Si3N4-AgNWs bilayer specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Mount second bilayer specimen in vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close vacuum oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Start 50 C vacuum drying cycle for second bilayer specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for vacuum drying cycle on second specimen to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Read vacuum oven telemetry for second specimen",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open vacuum oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Unmount dried second bilayer specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_fab"
+          },
+          "description": "Place dried second bilayer specimen on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close vacuum oven chamber door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ssrc_dry",
+        "spec_ssrc_sweated"
+      ],
+      "station_id": "ws_fab",
+      "title": "PVB/Si3N4-AgNWs Bilayer Intermediate Vacuum Drying (50 C, 8 h)"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "Conical pores were fabricated on the bilayer textile using a CO2 laser engraving system (600 um on PVB/Si3N4 side, 1000 um on AgNWs side; speed 500 mm s-1, power 35%, frequency 5 kHz). Conical inserts cut from a plasma-treated 12 wt% PVB/CA (1:1 mass ratio) fibrous membrane were inserted into the pores, and a 10 wt% PVDF-HFP solution in acetone was electrospun onto the AgNWs side at 18 kV (<30 um layer thickness) to anchor the cones.",
+      "op_id": "op_3_trilayer_laser_assembly",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_bilayer_vacuum_drying"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Pick dried first bilayer coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Mount first bilayer coupon on laser and electrospinning stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "laser_speed_mm_s",
+            "value": 500
+          },
+          "description": "Set CO2 laser engraving speed to 500 mm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "laser_power_pct",
+            "value": 35
+          },
+          "description": "Set CO2 laser power to 35%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "laser_freq_khz",
+            "value": 5
+          },
+          "description": "Set CO2 laser pulse frequency to 5 kHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pore_top_um",
+            "value": 600
+          },
+          "description": "Set conical pore PVB/Si3N4-side diameter to 600 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pore_bottom_um",
+            "value": 1000
+          },
+          "description": "Set conical pore AgNWs-side diameter to 1000 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pvb_ca_conc_wt_pct",
+            "value": 12
+          },
+          "description": "Set plasma-treated PVB/CA insert precursor concentration to 12 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pvb_ca_mass_ratio",
+            "value": "1:1"
+          },
+          "description": "Set PVB:CA mass ratio to 1:1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pvdf_hfp_conc_wt_pct",
+            "value": 10
+          },
+          "description": "Set PVDF-HFP encapsulation precursor concentration to 10 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pvdf_hfp_voltage_kv",
+            "value": 18
+          },
+          "description": "Set PVDF-HFP electrospinning voltage to 18 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "encapsulation_max_um",
+            "value": 30
+          },
+          "description": "Set maximum PVDF-HFP inner layer thickness to 30 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Execute laser pore engraving, PVB/CA cone insertion, and PVDF-HFP encapsulation on first coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2.5
+          },
+          "description": "Wait for trilayer assembly on first coupon to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Unmount assembled first SSRC textile coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry",
+            "station_id": "ws_fab"
+          },
+          "description": "Place assembled first SSRC coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid for second bilayer specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick dried second bilayer specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Mount second bilayer specimen on laser and electrospinning stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Execute identical laser pore engraving, PVB/CA cone insertion, and PVDF-HFP encapsulation on second specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2.5
+          },
+          "description": "Wait for trilayer assembly on second specimen to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Unmount assembled second SSRC specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_fab"
+          },
+          "description": "Place assembled second SSRC specimen on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ssrc_dry",
+        "spec_ssrc_sweated"
+      ],
+      "station_id": "ws_fab",
+      "title": "CO2 Laser Conical Pores, PVB/CA Inserts, and PVDF-HFP Encapsulation"
+    },
+    {
+      "category": "sample_conditioning",
+      "control_role": null,
+      "device_id": "dev_pipette",
+      "methods_evidence": "To evaluate preservation of spectral selectivity under sweating conditions in hot urban environments, the assembled SSRC textile is subjected to controlled wetting/sweating simulation prior to post-sweating mid-infrared FT-IR characterization against the pre-sweating baseline.",
+      "op_id": "op_4_sweat_simulation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_trilayer_laser_assembly"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation to collect second SSRC specimen for sweating test",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick second assembled SSRC specimen in wetting dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport SSRC wetting dish to liquid handling preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_prep"
+          },
+          "description": "Place SSRC wetting dish onto pipetting workstation deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette",
+            "key": "sweat_dose_ul",
+            "value": 500
+          },
+          "description": "Set artificial sweat dosing volume to 500 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipette"
+          },
+          "description": "Prime liquid handling deck prior to sweat dosing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Mount fresh pipette tip for artificial sweat solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "artificial_sweat_solution",
+            "source_id": "spec_sweat_stock",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of artificial sweat solution from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ssrc_sweated",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL of artificial sweat onto SSRC textile wetting dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Eject used pipette tip after sweat dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipette"
+          },
+          "description": "Start directional sweat wetting equilibration cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette",
+            "duration_s": 2
+          },
+          "description": "Wait for sweat wetting equilibration cycle to complete",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sweat_stock",
+        "spec_ssrc_sweated"
+      ],
+      "station_id": "ws_prep",
+      "title": "Artificial Sweat Wetting Simulation on SSRC Textile"
+    },
+    {
+      "category": "calibration_reference",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The spectra for mid-infrared band (2.5–20 um) were collected by an FT-IR spectrometer (Nicolet iS50) equipped with a diffuse gold integrating sphere reference standard.",
+      "op_id": "op_5_ftir_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Pick diffuse gold integrating sphere reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Mount diffuse gold reference standard in FT-IR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_min_um",
+            "value": 2.5
+          },
+          "description": "Set mid-IR lower wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_max_um",
+            "value": 20
+          },
+          "description": "Set mid-IR upper wavelength bound to 20 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "scan_range_cm_inv",
+            "value": "4000-400"
+          },
+          "description": "Set FT-IR spectral scan range to 4000-400 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire diffuse gold mid-IR FT-IR background spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FT-IR background scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FT-IR background reference spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Unmount diffuse gold reference standard",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref",
+            "station_id": "ws_char"
+          },
+          "description": "Place diffuse gold reference standard back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_ref"
+      ],
+      "station_id": "ws_char",
+      "title": "Diffuse Gold Reference Mid-IR FT-IR Background Scan"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "The spectra for mid-infrared band (2.5–20 um) were collected by an FT-IR spectrometer (Nicolet iS50) equipped with diffuse gold integrating sphere to evaluate atmospheric-window (8–13 um) and non-atmospheric-window (2.5–8 um, 13–20 um) spectral selectivity across pre-sweating SSRC, post-sweating SSRC, and comparison control textiles.",
+      "op_id": "op_6_ftir_spectral_selectivity",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_trilayer_laser_assembly",
+        "op_4_sweat_simulation",
+        "op_5_ftir_background"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation to collect pre-sweating SSRC coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Pick pre-sweating SSRC textile coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Transport pre-sweating SSRC coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry",
+            "station_id": "ws_char"
+          },
+          "description": "Stage pre-sweating SSRC coupon on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Pick pre-sweating SSRC coupon for FT-IR scan",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Mount pre-sweating SSRC coupon in FT-IR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "atmospheric_window_um",
+            "value": "8-13"
+          },
+          "description": "Set atmospheric-window emissivity integration band to 8-13 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Measure mid-IR spectrum of pre-sweating SSRC textile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for pre-sweating SSRC FT-IR scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read pre-sweating SSRC mid-IR emissivity spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ssrc_dry"
+          },
+          "description": "Unmount pre-sweating SSRC coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_dry",
+            "station_id": "ws_char"
+          },
+          "description": "Place pre-sweating SSRC coupon on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect post-sweating SSRC specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick post-sweating SSRC specimen in wetting dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Transport post-sweating SSRC specimen to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_char"
+          },
+          "description": "Stage post-sweating SSRC specimen on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Pick post-sweating SSRC specimen for FT-IR scan",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Mount post-sweating SSRC specimen in FT-IR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Measure mid-IR spectrum of post-sweating SSRC textile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for post-sweating SSRC FT-IR scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read post-sweating SSRC mid-IR emissivity spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ssrc_sweated"
+          },
+          "description": "Unmount post-sweating SSRC specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ssrc_sweated",
+            "station_id": "ws_char"
+          },
+          "description": "Place post-sweating SSRC specimen on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid for comparison control textile",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_cotton"
+          },
+          "description": "Pick comparison control textile coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_control_cotton"
+          },
+          "description": "Mount comparison control textile coupon in FT-IR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Measure mid-IR spectrum of comparison control textile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for control textile FT-IR scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read control textile mid-IR emissivity spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FT-IR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_control_cotton"
+          },
+          "description": "Unmount comparison control textile coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_cotton",
+            "station_id": "ws_char"
+          },
+          "description": "Place comparison control textile coupon back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FT-IR spectrometer lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ssrc_dry",
+        "spec_ssrc_sweated",
+        "spec_control_cotton"
+      ],
+      "station_id": "ws_char",
+      "title": "Pre-Sweating vs. Post-Sweating SSRC and Control Mid-IR Spectral Selectivity FT-IR Measurement"
+    }
+  ],
+  "paper_id": "p_pmc13249947_radiative_cooling_textile",
+  "pmcid": "PMC13249947",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Artificial Sweat Solution Stock Vial",
+      "specimen_id": "spec_sweat_stock"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "SSRC Trilayer Radiative Cooling Textile Specimen (Pre-Sweating)",
+      "specimen_id": "spec_ssrc_dry"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "SSRC Trilayer Textile Specimen in Sweat Wetting Dish (Post-Sweating)",
+      "specimen_id": "spec_ssrc_sweated"
+    },
+    {
+      "initial_station_id": "ws_char",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Comparison Control Textile Specimen (Cotton / Broadband Control)",
+      "specimen_id": "spec_control_cotton"
+    },
+    {
+      "initial_station_id": "ws_char",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.15,
+      "name": "Diffuse Gold Integrating Sphere Reference Standard (2.5-20 um Mid-IR)",
+      "specimen_id": "spec_gold_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_char"
+  ],
+  "title": "Preserving spectral selectivity of radiative cooling textile under sweating conditions in hot urban environments",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13249947_radiative_cooling_textile",
+      "pmcid": "PMC13249947",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 155,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 117.08,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 132.8,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 151.56,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 127.08,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fab",
+          "ws_char"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_fab": "fixed_0",
+          "ws_char": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 139,
+        "mobile_step_count": 20,
+        "fixed_step_ratio": 0.8742
+      }
+    }
+  }
+}

@@ -1,0 +1,1310 @@
+{
+  "declared_unknowns": [
+    "Exact formulation and batch-wise emulsification quantities for control emulsion HIPPE-7515 (only indicated as lacking rGO relative to HIPPE-7510G05)",
+    "Ultrasonication frequency, power, and duration for dispersing JPs (2 wt% / 10 wt%) and rGO (0.5 wt%) in monomer solutions",
+    "Vortex mixing speed (rpm), exact water batch volume increments, and interval durations during batch-wise water addition to HIPPE-8002 and HIPPE-7510G05",
+    "Liquid-handling aspiration and dispense flow rates for viscous HIPPE-8002 and HIPPE-7510G05 emulsions during layer-by-layer casting",
+    "Centrifugation speed (rpm/rcf), duration, temperature, and wash cycle count during prior JP ethanol/water purification",
+    "Freeze-drying temperature and vacuum pressure during the 48 h JP lyophilization step",
+    "Drying temperature and atmosphere for the 24 h post-demolding foam drying step",
+    "Glass mold dimensions, material thickness, and sealing method for layer-by-layer HIPPE-8002/7510G05 casting",
+    "Pt sputter-coating current, duration, and coating thickness prior to 5 kV SEM cross-section imaging",
+    "UV-Vis-NIR scan speed, slit width, integrating-sphere reflectance reference standard material, and face-specific mounting protocol for the two asymmetric DF-7510G05 surfaces",
+    "Infrared characterization instrument, sample preparation, and spectral parameters (Methods text truncated at 'Infrared')"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_ultrasonicator",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_uvvis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-69140-6",
+  "initial_liquids_ul": {
+    "spec_df7510g05": {
+      "hippe_7510g05_oil_jp_rgo": 2480
+    },
+    "spec_vial_hippe_8002": {
+      "hippe_8002_emulsion": 8500
+    },
+    "spec_vial_water": {
+      "ultrapure_water": 8000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "dispersion",
+      "control_role": null,
+      "device_id": "dev_ultrasonicator",
+      "methods_evidence": "0.022 g of AIBN was dissolved in the mixture containing 2.4 mL of BA and 0.08 mL of EGDMA as the monomer solution. 0.224 g of JPs was dispersed in the monomer solution with ultrasonication. 0.011 g of rGO was then added to the JPs dispersion, and the mixture was homogenized with further ultrasonication.",
+      "op_id": "op_1_ultrasonicate_jp_rgo",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for ultrasonic JP/rGO oil-phase dispersion",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Open ultrasonic bath chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up vessel containing 2.4 mL BA, 0.08 mL EGDMA, 0.022 g AIBN, 0.224 g JPs, and 0.011 g rGO",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Mount JP/rGO monomer dispersion vessel in ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Close ultrasonic bath lid prior to sonication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator",
+            "key": "jp_loading_wt_pct",
+            "value": 10
+          },
+          "description": "Record 10 wt% Janus particle loading target for HIPPE-7510G05 oil phase",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator",
+            "key": "rgo_loading_wt_pct",
+            "value": 0.5
+          },
+          "description": "Record 0.5 wt% rGO photothermal additive loading target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Start ultrasonication to disperse JPs and homogenize rGO in monomer solution",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic dispersion and rGO homogenization to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Verify ultrasonication cycle completion",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Open ultrasonic bath chamber lid after dispersion",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Unmount homogenized JP/rGO monomer dispersion vessel",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_prep"
+          },
+          "description": "Place homogenized oil-phase vessel onto preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonicator"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_df7510g05"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonicate JP and rGO dispersion in HIPPE-7510G05 oil phase"
+    },
+    {
+      "category": "formulation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "7.4 mL of water was added to the particles’ dispersion in batches with vortex mixing at intervals. The as-prepared highly viscous emulsion was denoted as HIPPE-7510G05. 0.014 g of AIBN was dissolved in the mixture containing 1.5 mL of BA and 0.05 mL of EGDMA as the monomer solution. 0.028 g of JPs was dispersed in the monomer solution with ultrasonication. 6.2 mL of water was added to the JPs dispersion in batches with vortex mixing at intervals. The as-prepared viscous emulsion is denoted as HIPPE-8002. The two emulsions were then poured into the glass mold layer-by-layer with HIPPE-7510G05 as the bottom.",
+      "op_id": "op_2_hippe_emulsify_and_cast",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ultrasonicate_jp_rgo"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for batch emulsification and layer-by-layer casting",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "hippe7510g05_internal_phase_vol_pct",
+            "value": 75
+          },
+          "description": "Set target internal aqueous phase ratio to 75 vol% for HIPPE-7510G05 bottom layer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling deck prior to batch water addition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for priming cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for ultrapure water batch 1",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ultrapure_water",
+            "source_id": "spec_vial_water",
+            "volume_ul": 2500
+          },
+          "description": "Aspirate batch 1 (2500 uL) of ultrapure water for HIPPE-7510G05 emulsification",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_df7510g05",
+            "volume_ul": 2500
+          },
+          "description": "Dispense batch 1 ultrapure water into ultrasonicated JP/rGO monomer dispersion",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run vortex mixing interval 1 to emulsify aqueous batch 1 into oil phase",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for vortex mixing interval 1 to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for ultrapure water batch 2",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ultrapure_water",
+            "source_id": "spec_vial_water",
+            "volume_ul": 2500
+          },
+          "description": "Aspirate batch 2 (2500 uL) of ultrapure water for HIPPE-7510G05 emulsification",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_df7510g05",
+            "volume_ul": 2500
+          },
+          "description": "Dispense batch 2 ultrapure water into forming HIPPE-7510G05 emulsion",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run vortex mixing interval 2 to incorporate aqueous batch 2",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for vortex mixing interval 2 to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for ultrapure water batch 3",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ultrapure_water",
+            "source_id": "spec_vial_water",
+            "volume_ul": 2400
+          },
+          "description": "Aspirate final batch 3 (2400 uL; total 7.4 mL) of ultrapure water",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_df7510g05",
+            "volume_ul": 2400
+          },
+          "description": "Dispense final batch 3 ultrapure water to complete 7.4 mL aqueous addition",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run final vortex mixing interval to yield viscous HIPPE-7510G05 bottom layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for viscous HIPPE-7510G05 homogenization to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching from ultrapure water to prepared HIPPE-8002 emulsion",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "hippe8002_internal_phase_vol_pct",
+            "value": 80
+          },
+          "description": "Set target internal phase ratio to 80 vol% for non-rGO HIPPE-8002 top layer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "reagent": "hippe_8002_emulsion",
+            "source_id": "spec_vial_hippe_8002",
+            "volume_ul": 7750
+          },
+          "description": "Aspirate 7750 uL prepared HIPPE-8002 emulsion (1.5 mL BA + 0.05 mL EGDMA + 0.014 g AIBN + 0.028 g JPs + 6.2 mL water)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_df7510g05",
+            "volume_ul": 7750
+          },
+          "description": "Cast HIPPE-8002 layer-by-layer onto bottom HIPPE-7510G05 emulsion to form stacked HIPPE-8002/7510G05",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace tip after layer-by-layer casting",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Record cumulative dosed volumes for stacked HIPPE-8002/7510G05",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_water",
+        "spec_vial_hippe_8002",
+        "spec_df7510g05"
+      ],
+      "station_id": "ws_prep",
+      "title": "Emulsify HIPPE-7510G05 in batches and cast stacked HIPPE-8002/7510G05"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_oven",
+      "methods_evidence": "The stacked emulsion (HIPPE-8002/7510G05) was then sealed and placed in the convection oven at 70 °C for 24 h for polymerization. Thereafter, the product was taken out from the glass mold carefully and dried for 24 h to obtain the porous dual Janus foam, which is denoted as DF-7510G05.",
+      "op_id": "op_3_oven_cure_dry",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_hippe_emulsify_and_cast"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve stacked HIPPE-8002/7510G05 mold dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up sealed stacked HIPPE-8002/7510G05 mold dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_process"
+          },
+          "description": "Place stacked emulsion mold dish on processing bench before opening oven lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open oven chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up stacked HIPPE-8002/7510G05 mold dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Mount stacked HIPPE-8002/7510G05 specimen inside curing oven chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close oven chamber lid prior to 70 C polymerization",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "temperature_c",
+            "value": 70
+          },
+          "description": "Set polymerization temperature to 70 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "cure_duration_h",
+            "value": 24
+          },
+          "description": "Set thermal polymerization curing duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Start 70 °C polymerization for 24 h",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for 24 h polymerization cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "post_demolding_drying_h",
+            "value": 24
+          },
+          "description": "Set post-demolding foam drying duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "description": "Run 24 h post-demolding drying cycle to yield porous Dual Janus Foam DF-7510G05",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 24 h drying cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Read oven cycle completion telemetry for curing and drying",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Open oven chamber lid after curing and drying",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Unmount dried Dual Janus Foam DF-7510G05 specimen from oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_process"
+          },
+          "description": "Place DF-7510G05 specimen on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "description": "Close oven chamber lid to leave chamber sealed",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_df7510g05"
+      ],
+      "station_id": "ws_process",
+      "title": "Polymerize stacked HIPPE-8002/7510G05 at 70 C for 24 h and dry 24 h"
+    },
+    {
+      "category": "calibration_background",
+      "control_role": "reference",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "The sunlight reflectance of asymmetric foams was characterized with a UV-Vis-NIR spectrophotometer equipped with an integrating sphere (Shimadzu 3600-plus, Japan). The samples were tailored with a size of 2.5 × 2.5 cm. The test spectrum is 200–2500 nm.",
+      "op_id": "op_4_uvvis_cal_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_oven_cure_dry"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station for UV-Vis-NIR calibration and baseline after curing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_nm",
+            "value": 200
+          },
+          "description": "Set UV-Vis-NIR test spectrum start wavelength to 200 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_nm",
+            "value": 2500
+          },
+          "description": "Set UV-Vis-NIR test spectrum end wavelength to 2500 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Run internal wavelength and detector calibration on UV-Vis-NIR spectrophotometer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for internal calibration routine to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR integrating-sphere sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_reflectance"
+          },
+          "description": "Pick up integrating-sphere reflectance reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_ref_reflectance"
+          },
+          "description": "Mount reflectance reference standard onto integrating-sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid prior to baseline scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire 200-2500 nm integrating-sphere baseline spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for 200-2500 nm baseline scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read baseline spectrum verification telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid after baseline acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_ref_reflectance"
+          },
+          "description": "Unmount reflectance reference standard from integrating-sphere port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_reflectance",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reflectance reference standard back on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_reflectance"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate UV-Vis-NIR spectrophotometer and acquire integrating-sphere baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uvvis",
+      "methods_evidence": "The sunlight reflectance of asymmetric foams was characterized with a UV-Vis-NIR spectrophotometer equipped with an integrating sphere (Shimadzu 3600-plus, Japan). The samples were tailored with a size of 2.5 × 2.5 cm. The test spectrum is 200–2500 nm.",
+      "op_id": "op_5_uvvis_reflectance_asymmetric",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_3_oven_cure_dry",
+        "op_4_uvvis_cal_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station for UV-Vis-NIR reflectance measurements",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid to load non-rGO SF-7515 control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_sf7515_control"
+          },
+          "description": "Pick up Single Janus Foam control coupon (SF-7515, prepared from HIPPE-8002 and HIPPE-7515 without rGO)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_sf7515_control"
+          },
+          "description": "Mount SF-7515 control coupon onto integrating-sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid prior to control scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_nm",
+            "value": 200
+          },
+          "description": "Confirm lower wavelength bound at 200 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_nm",
+            "value": 2500
+          },
+          "description": "Confirm upper wavelength bound at 2500 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Measure 200-2500 nm sunlight reflectance of SF-7515 control lacking rGO asymmetry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for SF-7515 control spectral scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR reflectance output for SF-7515 control foam",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid after SF-7515 control scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_sf7515_control"
+          },
+          "description": "Unmount SF-7515 control coupon from integrating-sphere port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sf7515_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place SF-7515 control coupon back onto characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid before retrieving DF-7510G05",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to collect intact cured DF-7510G05 coupon prior to destructive SEM prep",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up cured 2.5 x 2.5 cm DF-7510G05 foam specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station with DF-7510G05 specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_measure"
+          },
+          "description": "Place DF-7510G05 specimen on characterization bench before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid for DF-7510G05 HIPPE-8002 reflective face measurement",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up DF-7510G05 specimen oriented with non-rGO HIPPE-8002 face toward integrating sphere",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Mount DF-7510G05 (HIPPE-8002 non-rGO face) onto integrating-sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid prior to HIPPE-8002 face scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Measure 200-2500 nm sunlight reflectance of DF-7510G05 non-rGO HIPPE-8002 face",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for HIPPE-8002 face spectral scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR reflectance data for DF-7510G05 non-rGO HIPPE-8002 face",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid to flip DF-7510G05 to rGO-loaded HIPPE-7510G05 face",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Unmount DF-7510G05 specimen from integrating-sphere port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_measure"
+          },
+          "description": "Place DF-7510G05 on bench to invert orientation to opposite rGO-loaded HIPPE-7510G05 face",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up DF-7510G05 oriented with rGO-loaded HIPPE-7510G05 photothermal face toward port",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Mount DF-7510G05 (rGO-loaded HIPPE-7510G05 photothermal face) onto integrating-sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid prior to HIPPE-7510G05 face scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Measure 200-2500 nm sunlight reflectance of DF-7510G05 rGO-loaded HIPPE-7510G05 photothermal face",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for rGO-loaded HIPPE-7510G05 face spectral scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR reflectance data for DF-7510G05 rGO-loaded HIPPE-7510G05 face",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis-NIR compartment lid after dual-face measurements",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Unmount DF-7510G05 specimen from integrating-sphere port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_measure"
+          },
+          "description": "Place DF-7510G05 specimen onto characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis-NIR compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sf7515_control",
+        "spec_df7510g05"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure 200-2500 nm reflectance of SF-7515 control and both asymmetric DF-7510G05 faces"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem",
+      "methods_evidence": "The Janus foams were fractured in liquid nitrogen to reveal the clear cross-sections. All samples for SEM were pretreated with Pt sputtering coating. The accelerating voltage was set at 5 kV.",
+      "op_id": "op_6_sem_cross_section",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [
+        "op_3_oven_cure_dry"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station for destructive cross-section SEM imaging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "accelerating_voltage_kv",
+            "value": 5
+          },
+          "description": "Set SEM accelerating voltage to 5 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align SEM electron beam optics prior to specimen loading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SEM electron beam alignment to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Pick up cryo-fractured, Pt-sputtered DF-7510G05 cross-section specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Mount DF-7510G05 cross-section specimen onto SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid prior to imaging",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture 5 kV SEM cross-section micrograph revealing bilayer pore asymmetry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM micrograph acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM imaging telemetry and cross-section capture status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid after image capture",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_df7510g05"
+          },
+          "description": "Unmount DF-7510G05 specimen from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_df7510g05",
+            "station_id": "ws_measure"
+          },
+          "description": "Place DF-7510G05 specimen back onto characterization bench for clean closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid for final closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_df7510g05"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire 5 kV SEM cross-section micrograph of DF-7510G05 bilayer morphology"
+    }
+  ],
+  "paper_id": "p_pmc12966413_dual_janus_foam",
+  "pmcid": "PMC12966413",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.06,
+      "name": "Dual Janus Foam (DF-7510G05) Oil-Phase & Layered Casting Dish",
+      "specimen_id": "spec_df7510g05"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Ultrapure Water Aqueous Phase Vial",
+      "specimen_id": "spec_vial_water"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.07,
+      "name": "HIPPE-8002 Emulsion Vial (Non-rGO Top Layer)",
+      "specimen_id": "spec_vial_hippe_8002"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Single Janus Foam Control (SF-7515, HIPPE-8002/7515 Non-rGO)",
+      "specimen_id": "spec_sf7515_control"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Integrating-Sphere Reflectance Reference Standard",
+      "specimen_id": "spec_ref_reflectance"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Dual Janus foam for directional thermal management",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "spatula",
+      "name": "Stainless Steel Sample Spatula",
+      "tool_id": "tool_spatula"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "tweezers",
+      "name": "Precision Specimen Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12966413_dual_janus_foam",
+      "pmcid": "PMC12966413",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 128,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 89.2,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 99.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 109.33,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 133,
+          "sim_time_s": 96.42,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 2,
+        "fixed_step_count": 103,
+        "mobile_step_count": 22,
+        "fixed_step_ratio": 0.824
+      }
+    }
+  }
+}

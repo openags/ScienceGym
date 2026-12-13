@@ -1,0 +1,954 @@
+{
+  "declared_unknowns": [
+    "Dispense volume, concentration, acceleration ramp, and ambient conditions for UCNP spin-coating (both Evo-SynT and EROS array)",
+    "RF magnetron sputtering power (W), gas flow rate (sccm), target-to-substrate distance, and deposition rate/duration for 20 nm a-IGZO films",
+    "Wafer substrate dimensions, cleaning protocol, and surface pre-treatment prior to deposition",
+    "Exact vacuum pressure (mTorr/Pa) and argon flow rate during UCNP thermal synthesis vacuum/purge steps, plus heating/cooling ramp rates",
+    "Vortexing and sonication durations/frequencies/powers for precursor dissolution and pellet redispersion",
+    "Annealing ambient atmosphere (e.g., air, N2, vacuum) and sequence/order of IGZO vs. UCNP post-deposition annealing (300 C for 1 h and 100 C for 30 min)",
+    "Keithley 4200 A electrical bias voltages (V_GS, V_DS, read/programming pulse amplitudes and widths), laser pulse widths/frequencies on UTG1010A, and spot sizes"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_sputter",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_char"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-71678-4",
+  "initial_liquids_ul": {
+    "spec_lanthanide_vial": {
+      "lanthanide_aqueous_precursor": 2000
+    },
+    "spec_reagent_vial": {
+      "alkali_fluoride_reagent": 6000
+    },
+    "spec_synthesis_flask": {
+      "oleic_acid_octadecene_carrier": 21000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Under an argon atmosphere, 0.747 mL of YCl3 (1 M), 0.25 mL of YbCl3 (1 M), and 0.1 mL of TmCl3 (0.03 M) were combined in a 100-mL three-necked round-bottom flask... 5 mL of the methanol-based NaOH/NH4F mixture (0.10 g NaOH + 0.148 g NH4F in 5 mL methanol) was introduced.",
+      "op_id": "op_1_precursor_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime automated pipetting station",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for aqueous lanthanide precursor stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "lanthanide_aqueous_precursor",
+            "source_id": "spec_lanthanide_vial",
+            "volume_ul": 1097
+          },
+          "description": "Aspirate 1.097 mL (0.747 mL YCl3 + 0.25 mL YbCl3 + 0.1 mL TmCl3) aqueous lanthanide precursor stock",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_synthesis_flask",
+            "volume_ul": 1097
+          },
+          "description": "Dispense aqueous lanthanide precursor aliquot into 100-mL synthesis flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to alkali/fluoride reagent to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "alkali_fluoride_reagent",
+            "source_id": "spec_reagent_vial",
+            "volume_ul": 5000
+          },
+          "description": "Aspirate 5.0 mL alkali/fluoride reagent mixture",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_synthesis_flask",
+            "volume_ul": 5000
+          },
+          "description": "Dispense 5.0 mL alkali/fluoride reagent mixture into synthesis flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace pipette tip after dosing completion",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_lanthanide_vial",
+        "spec_reagent_vial",
+        "spec_synthesis_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dose Lanthanide Precursors and Alkali/Fluoride Reagent into Synthesis Flask"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "A magnetic stir bar was used to maintain constant agitation at 300-400 rpm throughout the synthesis... heated to 110 C for 15 min to evaporate residual water... heated to 150 C until clear pale yellow... heated to 110 C for 20 min to remove methanol... The temperature was increased to 300 C and maintained for 1 h under continuous stirring to complete the nanoparticle formation.",
+      "op_id": "op_2_ucnp_thermal_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Pick up synthesis flask containing precursors and carrier solvents",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Mount synthesis flask onto magnetic stirrer and hotplate stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stir_speed_rpm",
+            "value": 350
+          },
+          "description": "Set magnetic stirring speed to 350 rpm (within 300-400 rpm range)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "dehydration_temp_c",
+            "value": 110
+          },
+          "description": "Set initial dehydration temperature to 110 C (15 min water / 20 min methanol removal)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "synthesis_temp_c",
+            "value": 300
+          },
+          "description": "Set final UCNP core growth temperature to 300 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "hold_time_min",
+            "value": 60
+          },
+          "description": "Set isothermal synthesis hold duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start stirred thermal synthesis program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 3
+          },
+          "description": "Wait for stepped stirred synthesis cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop heating and stirring after synthesis hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate"
+          },
+          "description": "Read hotplate temperature and stir telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Unmount synthesis flask from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place synthesis flask back onto prep workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_synthesis_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Synthesize NaYF4:Yb/Tm Core UCNPs via Stepped Stirred Heating"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "A heavily doped p+-Si wafer with a thermally grown 120 nm-thick SiO2 layer served as both the substrate and the gate dielectric... Following the initial 20 nm a-IGZO deposition, a layer of UCNPs (NaYF4:Yb/Tm core) was spin-coated onto the IGZO surface at 1000 rpm for 30 s.",
+      "op_id": "op_3_ucnp_spin_coating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_ucnp_thermal_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid before loading wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Pick up bottom-a-IGZO/SiO2/p+-Si Evo-SynT wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Mount Evo-SynT wafer onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_rpm",
+            "value": 1000
+          },
+          "description": "Set spin speed to 1000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_time_s",
+            "value": 30
+          },
+          "description": "Set spin duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid before starting spin cycle",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start UCNP spin-coating cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for 30 s spin-coating process completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater after cycle completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Read spin coater speed and cycle telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid to unload wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Unmount UCNP-coated Evo-SynT wafer from spin coater chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer",
+            "station_id": "ws_fab"
+          },
+          "description": "Place Evo-SynT wafer onto fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid after unloading wafer",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_evosynt_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "Spin-Coat Synthesized NaYF4:Yb/Tm UCNPs onto Bottom a-IGZO Wafer"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "Subsequently, an additional 20 nm IGZO layer was deposited under identical sputtering conditions (RF magnetron sputtering at room temperature, 5 mTorr Ar, In2O3:Ga2O3:ZnO 1:1:1 target), encapsulating the UCNP layer... Finally, aluminum (Al) source and drain electrodes were defined via e-beam evaporation using a precision-aligned shadow mask (W = 1000 um, L = 150 um).",
+      "op_id": "op_4_top_igzo_and_al_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_ucnp_spin_coating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter/PVD chamber lid prior to loading wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Pick up UCNP-coated Evo-SynT wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Mount Evo-SynT wafer onto sputter/evaporator platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "working_pressure_mtorr",
+            "value": 5
+          },
+          "description": "Set Ar sputtering working pressure to 5 mTorr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "top_igzo_thickness_nm",
+            "value": 20
+          },
+          "description": "Set encapsulating top a-IGZO film thickness to 20 nm (1:1:1 target)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "channel_width_um",
+            "value": 1000
+          },
+          "description": "Set shadow-masked Al source/drain channel width to 1000 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "channel_length_um",
+            "value": 150
+          },
+          "description": "Set shadow-masked Al source/drain channel length to 150 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter/evaporator chamber lid prior to deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start top a-IGZO sputtering and Al electrode evaporation sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 3
+          },
+          "description": "Wait for thin-film encapsulation and Al electrode deposition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop deposition chamber after completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read chamber pressure and film thickness monitor telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter/evaporator lid to unload finished Evo-SynT wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Unmount finished Evo-SynT wafer from deposition platen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer",
+            "station_id": "ws_fab"
+          },
+          "description": "Place finished Evo-SynT wafer back onto fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter/evaporator chamber lid after unloading wafer",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_evosynt_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "Encapsulate with Top 20 nm a-IGZO and Deposit Al Source/Drain Electrodes"
+    },
+    {
+      "category": "calibration_control",
+      "control_role": "baseline",
+      "device_id": "dev_prober",
+      "methods_evidence": "The electrical properties of the Evo-SynT devices and EROS array were characterized at room temperature under dark conditions using a parameter analyzer (Model 4200 A, Keithley Instruments).",
+      "op_id": "op_5_prober_cal_and_dark_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Run probe station and parameter analyzer calibration routine",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for prober calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_dark_control_wafer"
+          },
+          "description": "Pick up reference dark-baseline control wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_dark_control_wafer"
+          },
+          "description": "Mount reference control wafer onto electrical probe chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "illumination_mode",
+            "value": "dark"
+          },
+          "description": "Set dark enclosure illumination mode for room-temperature baseline",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set stage temperature to room temperature (25 C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire room-temperature dark electrical baseline on Keithley 4200 A prober",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for dark electrical baseline sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop electrical acquisition after baseline sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read dark baseline current-voltage telemetry from parameter analyzer",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_dark_control_wafer"
+          },
+          "description": "Unmount reference dark-baseline control wafer from probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dark_control_wafer",
+            "station_id": "ws_char"
+          },
+          "description": "Place reference control wafer back onto characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dark_control_wafer"
+      ],
+      "station_id": "ws_char",
+      "title": "Calibrate Electrical Prober and Acquire Room-Temperature Dark Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "To investigate the NIR photoresponse, laser sources (Cubecell Technology) with wavelengths of 808 nm and 940 nm were employed. The incident power densities were systematically varied across seven levels: 13, 127, 255, 510, 764, 1019, and 1325 mW mm^-2. To generate pulsed light stimuli, the lasers were modulated through a function/arbitrary waveform generator (UTG1010A, UNI-T)... PPF interval 0.5 s; 512 conductance states.",
+      "op_id": "op_6_nir_synaptic_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_top_igzo_and_al_deposition",
+        "op_5_prober_cal_and_dark_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation to retrieve finished Evo-SynT wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Pick up finished Evo-SynT wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Transport Evo-SynT wafer to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Mount Evo-SynT wafer onto calibrated electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "nir_wavelength_1_nm",
+            "value": 808
+          },
+          "description": "Configure first modulated NIR laser wavelength to 808 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "nir_wavelength_2_nm",
+            "value": 940
+          },
+          "description": "Configure second modulated NIR laser wavelength to 940 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "max_power_density_mw_mm2",
+            "value": 1325
+          },
+          "description": "Set seven-level NIR power density sweep upper bound (13-1325 mW mm^-2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ppf_interval_s",
+            "value": 0.5
+          },
+          "description": "Set paired-pulse facilitation (PPF) optical pulse interval to 0.5 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire 808 nm and 940 nm NIR optoelectronic synaptic response curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 3
+          },
+          "description": "Wait for multi-power NIR synaptic sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop optoelectronic acquisition after sweep completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read Evo-SynT NIR photoresponse and multi-state conductance data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_evosynt_wafer"
+          },
+          "description": "Unmount Evo-SynT wafer from electrical prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_evosynt_wafer",
+            "station_id": "ws_char"
+          },
+          "description": "Place Evo-SynT wafer onto characterization workstation for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_evosynt_wafer"
+      ],
+      "station_id": "ws_char",
+      "title": "Characterize Modulated 808/940 nm NIR Synaptic Photoresponse of Evo-SynT Wafer"
+    }
+  ],
+  "paper_id": "p_pmc13234114_retinocortical_vision",
+  "pmcid": "PMC13234114",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Aqueous Lanthanide Precursor Stock Vial (YCl3/YbCl3/TmCl3)",
+      "specimen_id": "spec_lanthanide_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Alkali/Fluoride Reagent Mixture Vial (NaOH/NH4F in Methanol)",
+      "specimen_id": "spec_reagent_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "100-mL Three-Necked Synthesis Flask (with Oleic Acid/1-Octadecene Carrier)",
+      "specimen_id": "spec_synthesis_flask"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Bottom-a-IGZO (20 nm) / 120 nm SiO2 / p+-Si Evo-SynT Wafer",
+      "specimen_id": "spec_evosynt_wafer"
+    },
+    {
+      "initial_station_id": "ws_char",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Reference Calibration & Dark-Baseline Control Wafer (p+-Si/SiO2)",
+      "specimen_id": "spec_dark_control_wafer"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_char"
+  ],
+  "title": "Retinocortical in-sensor neuromorphic vision platform for NIR-augmented artificial vision",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Manual Transfer Micropipette",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_fab",
+      "kind": "tweezers",
+      "name": "Wafer Handling Tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13234114_retinocortical_vision",
+      "pmcid": "PMC13234114",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 81,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 89,
+          "sim_time_s": 54.29,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 89,
+          "sim_time_s": 60.5,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 89,
+          "sim_time_s": 68.44,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 87,
+          "sim_time_s": 58.2,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_fab"
+        ],
+        "flexible_stations": [
+          "ws_char"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_fab": "fixed_1",
+          "ws_char": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 52,
+        "mobile_step_count": 27,
+        "fixed_step_ratio": 0.6582
+      }
+    }
+  }
+}

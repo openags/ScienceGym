@@ -1,0 +1,1958 @@
+{
+  "declared_unknowns": [
+    "Exact volume fraction(s) of alpha-Al2O3 platelets used in YSZ-Al2O3-PL (10 vol% is stated for YSZ-Al2O3-P only).",
+    "Exact batch masses of YSZ, alpha-Al2O3, and CMAS precursor oxide powders weighed.",
+    "Rotary evaporator operating parameters (bath temperature, rotation speed, vacuum pressure, and duration).",
+    "High-efficiency resonant mixer (LABSM-1) vibration frequency and acceleration/intensity settings.",
+    "SPS heating/cooling ramp rates and exact vacuum pressure (Pa/mbar) during sintering.",
+    "Machining and polishing parameters (grit sizes, polishing media, spindle speed, and surface roughness target).",
+    "Thicknesses of the LFA graphite and gold coating layers and sample density (rho) measurement protocol (truncated in source Methods)."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_ultrasonic_mixer",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_drying_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sinter_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_uv_vis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41467-026-69355-7",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_ultrasonic_mixer",
+      "methods_evidence": "Firstly, YSZ and Al2O3 powders are weighed according to the volume fraction, and dispersed into 150 mL of distilled water. 1 wt% ammonium citrate is added as a dispersant. Then, the suspension is stirred at 100 rpm for 30 min in an ultrasonic machine.",
+      "op_id": "op_01_ultrasonic_dispersion",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Open ultrasonic dispersion bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick YSZ-Al2O3-PL platelet composite vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Mount YSZ-Al2O3-PL in ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "water_volume_ml",
+            "value": 150
+          },
+          "description": "Set distilled water dispersion volume to 150 mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "ammonium_citrate_wt_pct",
+            "value": 1
+          },
+          "description": "Set ammonium citrate dispersant concentration to 1.0 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "stir_speed_rpm",
+            "value": 100
+          },
+          "description": "Set ultrasonic stirring speed to 100 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "duration_min",
+            "value": 30
+          },
+          "description": "Set ultrasonic dispersion duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Start ultrasonic dispersion of YSZ-Al2O3-PL",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic dispersion cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Unmount YSZ-Al2O3-PL from ultrasonic bath",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place YSZ-Al2O3-PL back on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Open ultrasonic bath lid for particulate control dispersion",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick YSZ-Al2O3-P particulate control vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Mount YSZ-Al2O3-P in ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "al2o3_particle_vol_pct",
+            "value": 10
+          },
+          "description": "Set isotropic alpha-Al2O3 particle loading to 10 vol%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "stir_speed_rpm",
+            "value": 100
+          },
+          "description": "Set ultrasonic stirring speed to 100 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "key": "duration_min",
+            "value": 30
+          },
+          "description": "Set ultrasonic dispersion duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Start ultrasonic dispersion of YSZ-Al2O3-P control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic dispersion cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Unmount YSZ-Al2O3-P from ultrasonic bath",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place YSZ-Al2O3-P back on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic_mixer"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ysz_al2o3_pl",
+        "spec_ysz_particulate_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonic Aqueous Dispersion and Mixing"
+    },
+    {
+      "category": "drying_and_alignment",
+      "control_role": null,
+      "device_id": "dev_drying_oven",
+      "methods_evidence": "The well-mixed powders are obtained by rotary evaporation and dried for 5 h at 100 °C. Before sintering, the powders are sieved through a 200-mesh screen, while the YSZ-Al2O3-PL powder is further processed by a high-efficiency resonant mixer (LABSM−1, CASC, China) for 10 min to form a preliminary arrangement of the platelets.",
+      "op_id": "op_02_thermal_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_ultrasonic_dispersion"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Open drying oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick YSZ-Al2O3-PL specimen for drying",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Mount YSZ-Al2O3-PL inside drying oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Close drying oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "temperature_c",
+            "value": 100
+          },
+          "description": "Set drying temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "duration_h",
+            "value": 5
+          },
+          "description": "Set drying duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "sieve_mesh",
+            "value": 200
+          },
+          "description": "Record 200-mesh sieving step prior to sintering",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "resonant_mix_min",
+            "value": 10
+          },
+          "description": "Record 10 min LABSM-1 resonant alignment mixing for platelet composite",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Start drying cycle for YSZ-Al2O3-PL",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for drying process completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Open drying oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Unmount dried YSZ-Al2O3-PL specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place YSZ-Al2O3-PL on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Close drying oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Open drying oven chamber door for particulate control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick YSZ-Al2O3-P particulate control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Mount YSZ-Al2O3-P inside drying oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Close drying oven chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "temperature_c",
+            "value": 100
+          },
+          "description": "Set drying temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "duration_h",
+            "value": 5
+          },
+          "description": "Set drying duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "key": "sieve_mesh",
+            "value": 200
+          },
+          "description": "Record 200-mesh sieving step prior to sintering",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Start drying cycle for YSZ-Al2O3-P control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for drying process completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Open drying oven chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Unmount dried YSZ-Al2O3-P specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place YSZ-Al2O3-P on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_drying_oven"
+          },
+          "description": "Close drying oven chamber door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ysz_al2o3_pl",
+        "spec_ysz_particulate_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "Evaporation Drying and Sieving Preparation"
+    },
+    {
+      "category": "sintering_and_calcination",
+      "control_role": null,
+      "device_id": "dev_sinter_furnace",
+      "methods_evidence": "Pure YSZ powder is sintered by SPS (LABOX-225, Japan) at 1250 °C for 5 min in vacuum with a pressure of 40 MPa to form a dense sample. Both YSZ-Al2O3 fully dense ceramics are prepared by SPS at 1300 °C, 40 MPa for 5 min in vacuum. ... After sintering, all samples are calcined at 1100 °C for 2 h to remove the remaining graphite.",
+      "op_id": "op_03_sps_and_calcination",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_02_thermal_drying"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve YSZ-Al2O3-PL",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick YSZ-Al2O3-PL specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport YSZ-Al2O3-PL to sintering workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_process"
+          },
+          "description": "Stage YSZ-Al2O3-PL at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick staged YSZ-Al2O3-PL specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Mount YSZ-Al2O3-PL inside sintering furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_temperature_c",
+            "value": 1300
+          },
+          "description": "Set SPS sintering temperature to 1300 C for YSZ-Al2O3-PL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_pressure_mpa",
+            "value": 40
+          },
+          "description": "Set uniaxial SPS pressure to 40 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_dwell_min",
+            "value": 5
+          },
+          "description": "Set vacuum SPS dwell time to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_temperature_c",
+            "value": 1100
+          },
+          "description": "Set post-SPS graphite-removal calcination temperature to 1100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_duration_h",
+            "value": 2
+          },
+          "description": "Set calcination duration to 2 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Start SPS sintering and calcination for YSZ-Al2O3-PL",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for sintering and calcination cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Unmount sintered YSZ-Al2O3-PL disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_process"
+          },
+          "description": "Place sintered YSZ-Al2O3-PL disc at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve YSZ-Al2O3-P control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick YSZ-Al2O3-P particulate control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport YSZ-Al2O3-P control to sintering workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Stage YSZ-Al2O3-P control at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick staged YSZ-Al2O3-P control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Mount YSZ-Al2O3-P control inside sintering furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_temperature_c",
+            "value": 1300
+          },
+          "description": "Set SPS sintering temperature to 1300 C for YSZ-Al2O3-P",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_pressure_mpa",
+            "value": 40
+          },
+          "description": "Set uniaxial SPS pressure to 40 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_dwell_min",
+            "value": 5
+          },
+          "description": "Set vacuum SPS dwell time to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_temperature_c",
+            "value": 1100
+          },
+          "description": "Set calcination temperature to 1100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_duration_h",
+            "value": 2
+          },
+          "description": "Set calcination duration to 2 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Start SPS sintering and calcination for YSZ-Al2O3-P control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for sintering and calcination cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Unmount sintered YSZ-Al2O3-P control disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Place sintered YSZ-Al2O3-P disc at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve Pure YSZ control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Pick Pure YSZ control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport Pure YSZ control to sintering workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Stage Pure YSZ control at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Pick staged Pure YSZ control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Mount Pure YSZ control inside sintering furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_temperature_c",
+            "value": 1250
+          },
+          "description": "Set SPS sintering temperature to 1250 C for Pure YSZ control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_pressure_mpa",
+            "value": 40
+          },
+          "description": "Set uniaxial SPS pressure to 40 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "sps_dwell_min",
+            "value": 5
+          },
+          "description": "Set vacuum SPS dwell time to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_temperature_c",
+            "value": 1100
+          },
+          "description": "Set calcination temperature to 1100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "key": "calcination_duration_h",
+            "value": 2
+          },
+          "description": "Set calcination duration to 2 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Start SPS sintering and calcination for Pure YSZ control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for sintering and calcination cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Open sintering furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Unmount sintered Pure YSZ control disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Place sintered Pure YSZ disc at sintering workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sinter_furnace"
+          },
+          "description": "Close sintering furnace chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ysz_al2o3_pl",
+        "spec_ysz_particulate_ctrl",
+        "spec_ysz_ctrl"
+      ],
+      "station_id": "ws_process",
+      "title": "Spark Plasma Sintering and Calcination"
+    },
+    {
+      "category": "calibration_and_baseline",
+      "control_role": "reference",
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "The directional-hemispherical reflectance and transmittance of the samples were measured using a UV-Vis-NIR spectrophotometer (Lambda 950, PerkinElmer, USA) equipped with an integrating sphere. The wavelength range was set to 400–2000 nm.",
+      "op_id": "op_04_uvvis_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_min_nm",
+            "value": 400
+          },
+          "description": "Set lower UV-Vis-NIR scan wavelength to 400 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_max_nm",
+            "value": 2000
+          },
+          "description": "Set upper UV-Vis-NIR scan wavelength to 2000 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Run UV-Vis-NIR spectrophotometer calibration",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for spectrophotometer calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Pick integrating-sphere optical baseline reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Mount optical reference standard in integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire integrating-sphere baseline across 400-2000 nm",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for baseline scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Unmount optical reference standard",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place optical reference standard back on measurement workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_optical_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "UV-Vis-NIR Calibration and Baseline Acquisition"
+    },
+    {
+      "category": "optical_characterization",
+      "control_role": null,
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "The directional-hemispherical reflectance and transmittance of the samples were measured using a UV-Vis-NIR spectrophotometer (Lambda 950, PerkinElmer, USA) equipped with an integrating sphere. The wavelength range was set to 400–2000 nm.",
+      "op_id": "op_05_uvvis_spectrophotometry",
+      "requires_background_of": [
+        "dev_uv_vis"
+      ],
+      "requires_calibration_of": [
+        "dev_uv_vis"
+      ],
+      "requires_ops": [
+        "op_03_sps_and_calcination",
+        "op_04_uvvis_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to sintering workstation to retrieve YSZ-Al2O3-PL disc",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick sintered YSZ-Al2O3-PL disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport YSZ-Al2O3-PL disc to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage YSZ-Al2O3-PL disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick staged YSZ-Al2O3-PL disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Mount YSZ-Al2O3-PL disc in UV-Vis-NIR sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_min_nm",
+            "value": 400
+          },
+          "description": "Confirm lower scan wavelength at 400 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "wavelength_max_nm",
+            "value": 2000
+          },
+          "description": "Confirm upper scan wavelength at 2000 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Measure directional-hemispherical reflectance and transmittance of YSZ-Al2O3-PL",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis-NIR scan of YSZ-Al2O3-PL to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read UV-Vis-NIR optical spectrum for YSZ-Al2O3-PL",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Unmount YSZ-Al2O3-PL disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place YSZ-Al2O3-PL disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to sintering workstation to retrieve YSZ-Al2O3-P control disc",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick YSZ-Al2O3-P control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport YSZ-Al2O3-P control disc to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage YSZ-Al2O3-P control disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick staged YSZ-Al2O3-P control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Mount YSZ-Al2O3-P control disc in UV-Vis-NIR sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Measure directional-hemispherical reflectance and transmittance of YSZ-Al2O3-P control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis-NIR scan of YSZ-Al2O3-P control to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read UV-Vis-NIR optical spectrum for YSZ-Al2O3-P control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Unmount YSZ-Al2O3-P control disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place YSZ-Al2O3-P control disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to sintering workstation to retrieve Pure YSZ control disc",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Pick Pure YSZ control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport Pure YSZ control disc to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage Pure YSZ control disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Pick staged Pure YSZ control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Mount Pure YSZ control disc in UV-Vis-NIR sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Measure directional-hemispherical reflectance and transmittance of Pure YSZ control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis-NIR scan of Pure YSZ control to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read UV-Vis-NIR optical spectrum for Pure YSZ control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Unmount Pure YSZ control disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Pure YSZ control disc at characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close UV-Vis-NIR spectrophotometer compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ysz_al2o3_pl",
+        "spec_ysz_particulate_ctrl",
+        "spec_ysz_ctrl"
+      ],
+      "station_id": "ws_measure",
+      "title": "UV-Vis-NIR Reflectance and Transmittance Spectrophotometry"
+    },
+    {
+      "category": "structural_characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "The phase structures of the ceramics are examined by XRD (D/max-RB, Rigaku, Japan, Cu/Kα), with a scanning speed of 8°/min between 2θ = 10° to 90°.",
+      "op_id": "op_06_xrd_phase_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_03_sps_and_calcination",
+        "op_05_uvvis_spectrophotometry"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "two_theta_min_deg",
+            "value": 10
+          },
+          "description": "Set XRD start angle 2-theta to 10 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "two_theta_max_deg",
+            "value": 90
+          },
+          "description": "Set XRD end angle 2-theta to 90 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_speed_deg_per_min",
+            "value": 8
+          },
+          "description": "Set XRD scan speed to 8 deg/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer and Cu/K-alpha optics prior to sample scans",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD alignment routine to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Pick YSZ-Al2O3-PL ceramic disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Mount YSZ-Al2O3-PL disc onto XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD diffraction pattern for YSZ-Al2O3-PL",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD scan of YSZ-Al2O3-PL to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read XRD phase data for YSZ-Al2O3-PL",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_al2o3_pl"
+          },
+          "description": "Unmount YSZ-Al2O3-PL disc from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_al2o3_pl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place YSZ-Al2O3-PL disc back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid for particulate control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Pick YSZ-Al2O3-P particulate control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Mount YSZ-Al2O3-P control disc onto XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD diffraction pattern for YSZ-Al2O3-P control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD scan of YSZ-Al2O3-P control to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read XRD phase data for YSZ-Al2O3-P control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_particulate_ctrl"
+          },
+          "description": "Unmount YSZ-Al2O3-P control disc from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_particulate_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place YSZ-Al2O3-P control disc back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid for Pure YSZ control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Pick Pure YSZ control disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Mount Pure YSZ control disc onto XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD diffraction pattern for Pure YSZ control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD scan of Pure YSZ control to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read XRD phase data for Pure YSZ control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD radiation safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ysz_ctrl"
+          },
+          "description": "Unmount Pure YSZ control disc from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ysz_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Pure YSZ control disc back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ysz_al2o3_pl",
+        "spec_ysz_particulate_ctrl",
+        "spec_ysz_ctrl"
+      ],
+      "station_id": "ws_measure",
+      "title": "XRD Crystalline Phase Characterization"
+    }
+  ],
+  "paper_id": "p_pmc13036064_ysz_platelets",
+  "pmcid": "PMC13036064",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "YSZ-Al2O3-PL Platelet Composite (8 wt% Y2O3 YSZ + aligned 2D alpha-Al2O3 platelets)",
+      "specimen_id": "spec_ysz_al2o3_pl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "YSZ-Al2O3-P Particulate Composite Control (10 vol% 0.5-3 um alpha-Al2O3)",
+      "specimen_id": "spec_ysz_particulate_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Pure YSZ Ceramic Control (8 wt% Y2O3)",
+      "specimen_id": "spec_ysz_ctrl"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.03,
+      "name": "Integrating-Sphere Optical Baseline Reference Standard",
+      "specimen_id": "spec_optical_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Embedding two dimensional Al2O3 platelets array into YSZ ceramics for high-temperature applications",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Non-Magnetic Ceramic Wafer Tweezers",
+      "tool_id": "tool_ceramic_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "spatula",
+      "name": "200-Mesh Sieve and Powder Transfer Spatula",
+      "tool_id": "tool_sieve_spatula"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13036064_ysz_platelets",
+      "pmcid": "PMC13036064",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 214,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 224,
+          "sim_time_s": 154.77,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 224,
+          "sim_time_s": 175.53,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 224,
+          "sim_time_s": 198.58,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 228,
+          "sim_time_s": 174.69,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 153,
+        "mobile_step_count": 67,
+        "fixed_step_ratio": 0.6955
+      }
+    }
+  }
+}

@@ -1,0 +1,1150 @@
+{
+  "declared_unknowns": [
+    "Exact 4-inch wafer substrate composition (e.g., SiO2/Si or sapphire)",
+    "Oxygen plasma instrument settings (plasma power, O2 pressure/flow rate, treatment duration)",
+    "Mo precursor deposition parameters (deposition rate, chamber pressure, and Mo thicknesses for 4-20 layers)",
+    "Te powder mass, melting duration at 450 C, cooling rate/time, and molecular sieve type/pore size/quantity",
+    "Detailed CVD growth parameters (growth temperature, ramp profile, dwell duration, carrier gas species/flow rates, chamber pressure) referenced in the omitted Method section",
+    "Transistor and 140-transistor full adder fabrication steps (lithography, etching, gate dielectric, contact materials/thicknesses) and electrical testing voltages/instrument settings",
+    "Characterization instrument settings: Raman laser wavelength/power/integration time, AFM probe/scan mode, STEM/TEM accelerating voltage, and XPS X-ray source"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_te_melter",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sputter",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_cvd_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-70992-1",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "precursor_synthesis",
+      "control_role": null,
+      "device_id": "dev_te_melter",
+      "methods_evidence": "By melting Te powder at 450 °C followed by natural cooling recondensation, a more stable Te flux could be realized compared to conventional powder sublimation methods... Therefore, we envelop molecular sieves on the resolidified Te (Fig.1b), which could ensure stoichiometric Te:Mo ratio during the wafer-scale growth by directing the tellurium vapor release exclusively through the sieve’s pores",
+      "op_id": "op_1_te_precursor_prep",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_te_precursor"
+          },
+          "description": "Pick up Tellurium powder and molecular sieve source vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "object_id": "spec_te_precursor"
+          },
+          "description": "Mount Te precursor vial onto heating plate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "key": "temperature_C",
+            "value": 450
+          },
+          "description": "Set melting temperature to 450 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "key": "cooling_mode",
+            "value": "natural_cooling_recondensation"
+          },
+          "description": "Configure natural cooling recondensation profile",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "key": "vapor_regulator",
+            "value": "molecular_sieve_envelopment"
+          },
+          "description": "Specify molecular sieve envelopment for sustained Te flux",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_te_melter"
+          },
+          "description": "Start Te melting and recondensation cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "duration_s": 2
+          },
+          "description": "Wait for Te melting and natural cooling recondensation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_te_melter"
+          },
+          "description": "Stop heating stage after recondensation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_te_melter",
+            "object_id": "spec_te_precursor"
+          },
+          "description": "Unmount resolidified Te precursor enveloped in molecular sieves",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_te_precursor",
+            "station_id": "ws_prep"
+          },
+          "description": "Place prepared Te precursor vial back on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_te_precursor"
+      ],
+      "station_id": "ws_prep",
+      "title": "Sustained-Release Tellurium Precursor Preparation"
+    },
+    {
+      "category": "thin_film_deposition",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "High-energy oxygen plasma treatment could enhance the wettability and adhesion of the Mo precursor on the substrates. This treatment changed the substrate surface energy, endowing it with hydrophilic properties (Supplementary Fig. 2), and activates the surface with a greater number of active sites, thereby enabling the deposition of an ultrathin Mo film of 2 nm (Fig. 1c).",
+      "op_id": "op_2_plasma_mo_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_te_precursor_prep"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Ensure robot is at preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Pick up 4-inch wafer substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter deposition chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Mount 4-inch wafer inside sputter chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter deposition chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "surface_pretreatment",
+            "value": "high_energy_oxygen_plasma"
+          },
+          "description": "Enable high-energy oxygen plasma surface activation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "wafer_diameter_inch",
+            "value": 4
+          },
+          "description": "Set wafer substrate diameter to 4 inches",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "mo_film_thickness_nm",
+            "value": 2
+          },
+          "description": "Set ultrathin Mo precursor film thickness to 2 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start oxygen plasma activation and 2 nm Mo deposition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 2
+          },
+          "description": "Wait for plasma activation and Mo film deposition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter deposition system",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter deposition chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Unmount Mo-coated 4-inch wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter deposition chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place Mo-coated wafer on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mo_wafer"
+      ],
+      "station_id": "ws_prep",
+      "title": "Substrate Oxygen Plasma Activation and Mo Precursor Deposition"
+    },
+    {
+      "category": "cvd_synthesis",
+      "control_role": null,
+      "device_id": "dev_cvd_furnace",
+      "methods_evidence": "Following the meticulous preparation of the precursors, the homogeneous growth of 4-inch MoTe2 was achieved within our CVD system, and detailed CVD growth procedures are presented in the Method section... a metastable 1 T′ phase forms at the early stage and subsequently transforms into the thermodynamically stable 2H phase with continued Te supply",
+      "op_id": "op_3_cvd_mote2_growth",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_te_precursor_prep",
+        "op_2_plasma_mo_deposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve Te precursor",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_te_precursor"
+          },
+          "description": "Pick up molecular-sieve-enveloped Te precursor",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport Te precursor to CVD process workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_te_precursor",
+            "station_id": "ws_process"
+          },
+          "description": "Stage Te precursor at CVD process workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workstation to retrieve Mo-coated wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Pick up Mo-coated 4-inch wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport Mo-coated wafer to CVD process workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Open CVD tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Mount Mo-coated wafer inside CVD reactor zone",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Close CVD tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "target_phase",
+            "value": "2H-MoTe2_via_1T_prime"
+          },
+          "description": "Set tellurization phase conversion pathway to 2H-MoTe2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "layer_count_range",
+            "value": "3_to_20"
+          },
+          "description": "Set controlled MoTe2 film thickness range to 3-20 layers",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "max_domain_size_um",
+            "value": 900
+          },
+          "description": "Configure growth profile targeting ~900 um crystalline domains",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Start wafer-scale 2H-MoTe2 CVD tellurization",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for 1T' to 2H-MoTe2 phase transformation and full-wafer growth",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Stop CVD furnace after growth completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Open CVD tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Unmount synthesized 4-inch 2H-MoTe2 wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Close CVD tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Place synthesized 2H-MoTe2 wafer on process bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_te_precursor",
+        "spec_mo_wafer"
+      ],
+      "station_id": "ws_process",
+      "title": "Wafer-Scale 2H-MoTe2 CVD Growth"
+    },
+    {
+      "category": "control_characterization",
+      "control_role": "negative_control",
+      "device_id": "dev_raman",
+      "methods_evidence": "Direct Mo deposition without oxygen plasma substrate treatment (Volmer-Weber island growth comparison); a comprehensive Raman spectroscopic analysis was performed at 25 equidistant points across the 4-inch wafer... Raman mapping was conducted over a 50 μm × 50 μm area at 25 discrete points across the 4-inch wafer",
+      "op_id": "op_4_control_raman_benchmark",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op_3_cvd_mote2_growth"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Pick up silicon/gold calibration reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Mount calibration reference on Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Calibrate Raman spectrometer wavenumber shift against reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1
+          },
+          "description": "Wait for Raman calibration routine",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align confocal Raman optics on reference standard",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1
+          },
+          "description": "Wait for optical alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Unmount calibration reference standard",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place calibration reference standard back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_wafer"
+          },
+          "description": "Pick up unactivated control wafer (without oxygen plasma treatment)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_ctrl_wafer"
+          },
+          "description": "Mount unactivated control wafer on Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "sampling_points",
+            "value": 25
+          },
+          "description": "Set 25 equidistant spatial sampling points across wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "mapping_area_um",
+            "value": "50x50"
+          },
+          "description": "Set Raman mapping scan area to 50 x 50 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire Raman spectra on unactivated control wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2
+          },
+          "description": "Wait for control wafer Raman acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read control wafer Raman spectrum and island-growth variance",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_ctrl_wafer"
+          },
+          "description": "Unmount unactivated control wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control wafer back on measurement bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_ref",
+        "spec_ctrl_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Raman Calibration and Unactivated Control Wafer Benchmark"
+    },
+    {
+      "category": "spectroscopic_characterization",
+      "control_role": null,
+      "device_id": "dev_raman",
+      "methods_evidence": "a comprehensive Raman spectroscopic analysis was performed at 25 equidistant points across the 4-inch wafer, as demonstrated and numbered in Fig. 1g... Raman mapping was conducted over a 50 μm × 50 μm area at 25 discrete points across the 4-inch wafer, as detailed in Fig.1h and i",
+      "op_id": "op_5_raman_wafer_mapping",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op_3_cvd_mote2_growth",
+        "op_4_control_raman_benchmark"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to process workstation to retrieve 2H-MoTe2 wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Pick up synthesized 4-inch 2H-MoTe2 wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport 2H-MoTe2 wafer to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Mount 4-inch 2H-MoTe2 wafer onto Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "sampling_points",
+            "value": 25
+          },
+          "description": "Set 25 equidistant spatial sampling points across 4-inch wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "mapping_area_um",
+            "value": "50x50"
+          },
+          "description": "Set Raman mapping area to 50 x 50 um per point",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "a1g_peak_cm1",
+            "value": 171
+          },
+          "description": "Set expected A1g Raman mode at 171 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "e1_2g_peak_cm1",
+            "value": 234
+          },
+          "description": "Set expected E1_2g Raman mode at 234 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "b1_2g_peak_cm1",
+            "value": 291
+          },
+          "description": "Set expected B1_2g Raman mode at 291 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align Raman laser focus on 2H-MoTe2 wafer surface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1
+          },
+          "description": "Wait for wafer stage alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire 25-point wafer-scale Raman uniformity mapping",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2
+          },
+          "description": "Wait for 25-point Raman mapping acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read Raman peak intensity and FWHM uniformity metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Unmount 4-inch 2H-MoTe2 wafer from Raman stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place 2H-MoTe2 wafer on measurement bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mo_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "25-Point Wafer-Scale Raman Uniformity Mapping"
+    },
+    {
+      "category": "electrical_characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "The resulting p-type transistors exhibit highly reproducible characteristics, including on/off ratios of ~105 and mobilities of ~7 cm2 V−1 s−1under low operating voltages. Leveraging a device density exceeding 1300 cm−2, we demonstrate a 140-transistor full adder",
+      "op_id": "op_6_electrical_probing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_5_raman_wafer_mapping"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Ensure robot is at characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Pick up calibration reference standard for prober zeroing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Mount calibration standard on electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical prober source-measure channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1
+          },
+          "description": "Wait for prober calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cal_ref"
+          },
+          "description": "Unmount calibration reference standard from prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place calibration reference standard back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Pick up 4-inch 2H-MoTe2 wafer with integrated transistor circuits",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Mount 2H-MoTe2 device wafer on electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "circuit_architecture",
+            "value": "140_transistor_full_adder"
+          },
+          "description": "Select 140-transistor full adder and p-type FET test program",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "device_density_cm2",
+            "value": 1300
+          },
+          "description": "Configure probe array for >1300 cm^-2 device density",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "expected_on_off_ratio",
+            "value": 100000
+          },
+          "description": "Set target transistor on/off ratio benchmark (~10^5)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "expected_mobility_cm2_Vs",
+            "value": 7
+          },
+          "description": "Set expected p-type hole mobility benchmark (~7 cm^2 V^-1 s^-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire I-V transfer characteristics and full adder logic verification",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for electrical probing sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read transistor on/off ratio, mobility, and full adder output waveforms",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mo_wafer"
+          },
+          "description": "Unmount 2H-MoTe2 device wafer from prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mo_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place 2H-MoTe2 device wafer on measurement bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_ref",
+        "spec_mo_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "P-Type Transistor and 140-Transistor Full Adder Electrical Testing"
+    }
+  ],
+  "paper_id": "p_pmc13172523_mote2_ics",
+  "pmcid": "PMC13172523",
+  "required_controls": [
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Tellurium powder and molecular sieve source",
+      "specimen_id": "spec_te_precursor"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "4-inch O2-plasma activated Mo/MoTe2 wafer",
+      "specimen_id": "spec_mo_wafer"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Unactivated control 4-inch Mo/MoTe2 wafer (no O2 plasma)",
+      "specimen_id": "spec_ctrl_wafer"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.04,
+      "name": "Silicon and gold calibration reference standard",
+      "specimen_id": "spec_cal_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Medium-scale integrated circuits based on p-type 2D semiconducting MoTe2",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13172523_mote2_ics",
+      "pmcid": "PMC13172523",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 110,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 67.34,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 76.13,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 86.87,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 119,
+          "sim_time_s": 76.6,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 88,
+        "mobile_step_count": 23,
+        "fixed_step_ratio": 0.7928
+      }
+    }
+  }
+}

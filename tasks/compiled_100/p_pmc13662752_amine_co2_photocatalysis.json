@@ -1,0 +1,1383 @@
+{
+  "declared_unknowns": [
+    "Three-step synthesis procedure details for (Ru-H+)(PF6-) from cis,trans-[Ru(bpy)(CO)2Cl2] and BI(OH)H (reagent masses, solvent volumes, temperatures, stirring rates, and durations) deferred to the unprovided Experimental section",
+    "Single-crystal X-ray diffraction (Fig. 1) measurement temperature, X-ray radiation wavelength/source, crystal dimensions, and goniometer mount geometry (omitted from active devices due to 5-device/5-specimen limit)",
+    "NMR solvent, operating spectrometer frequency (MHz), pulse/relaxation parameters for 1H, 13C, and 31P nuclei, and HR-MS ionization mode and mass range",
+    "UV-Vis spectrophotometer wavelength scan range, cuvette optical path length, analyte concentrations in DMA, and cuvette rinse/aliquot exchange protocol between Ru-H+ (<=480 nm) and Ir+ (530 nm) scans",
+    "Cyclic voltammetry electrode identities (working, reference, counter), supporting electrolyte identity and concentration in DMA, potential scan window (V), scan rate (mV/s), CO2 gas partial-pressure/concentration steps, and cell rinse/aliquot exchange protocol between Ru-H+ and Ir+ scans",
+    "Photocatalytic reaction vessel geometry, working solution volume, concentrations of Ru-H+, Ir+, BI(OH)H, and amine CO2-capture reagent, CO2 concentration, 530 nm LED irradiance/power, irradiation duration, and downstream product quantification instrument/calibration protocol"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_nmr",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_uvvis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_photocatalysis"
+    },
+    {
+      "device_id": "dev_photoreactor",
+      "device_type": "optical_bench",
+      "station_id": "ws_photocatalysis"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d6sc05488a",
+  "initial_liquids_ul": {},
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "spectroscopy_characterization",
+      "control_role": null,
+      "device_id": "dev_nmr",
+      "methods_evidence": "The charts of 1H-, 13C-, 31P-NMR spectra and high-resolution mass spectra (HR-MS) are shown in the SI.",
+      "op_id": "op_1_nmr_hrms_ru",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_nmr"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_nmr"
+          },
+          "description": "Calibrate the NMR / HR-MS analyzer before sample insertion.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 1.5
+          },
+          "description": "Wait for NMR / HR-MS calibration cycle to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample prep workstation to collect the Ru-H+ NMR/HR-MS sample vial.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ru_nmr_vial"
+          },
+          "description": "Pick up the Ru-H+ complex NMR and HR-MS sample vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to the characterization workstation with the Ru-H+ sample vial.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open the NMR / HR-MS analyzer lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_ru_nmr_vial"
+          },
+          "description": "Mount the Ru-H+ sample vial in the NMR / HR-MS analyzer port.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close the NMR / HR-MS analyzer lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "nuclei",
+            "value": "1H,13C,31P"
+          },
+          "description": "Configure multi-nuclear acquisition for 1H, 13C, and 31P NMR spectra.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "ms_mode",
+            "value": "HR-MS"
+          },
+          "description": "Enable high-resolution mass spectrometry (HR-MS) verification channel.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_nmr"
+          },
+          "description": "Acquire 1H-, 13C-, 31P-NMR and HR-MS spectra of the Ru-H+ complex.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 2.5
+          },
+          "description": "Wait for NMR and HR-MS acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Read acquired 1H/13C/31P NMR and HR-MS characterization data.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open the NMR / HR-MS analyzer lid to retrieve the vial.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_ru_nmr_vial"
+          },
+          "description": "Unmount the Ru-H+ sample vial from the analyzer.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close the NMR / HR-MS analyzer lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ru_nmr_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the Ru-H+ NMR/HR-MS sample vial back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ru_nmr_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Ru-H+ 1H/13C/31P NMR and HR-MS Characterization"
+    },
+    {
+      "category": "calibration_and_reference",
+      "control_role": "reference",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "Fig. 2b (red) shows the UV-vis absorption spectrum of Ru–H+ in DMA.",
+      "op_id": "op_2_uvvis_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Calibrate the UV-Vis spectrophotometer prior to baseline acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for UV-Vis calibration to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to pick up the DMA solvent blank cuvette.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Pick up the DMA solvent reference blank optical cuvette.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Return to the characterization workstation with the DMA blank cuvette.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Mount the DMA blank reference cuvette in the UV-Vis spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "solvent",
+            "value": "DMA"
+          },
+          "description": "Set reference solvent medium to DMA.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Set optical baseline measurement condition to room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire the DMA solvent baseline spectrum.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for baseline scan completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read the UV-Vis DMA baseline reference trace.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Unmount the DMA blank reference cuvette.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dma_blank",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the DMA blank reference cuvette back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dma_blank"
+      ],
+      "station_id": "ws_characterization",
+      "title": "UV-Vis Calibration and DMA Solvent Baseline Reference"
+    },
+    {
+      "category": "spectroscopy_characterization",
+      "control_role": "control_optical",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "Fig. 2b (red) shows the UV-vis absorption spectrum of Ru–H+ in DMA. Based on its 1MLCT absorption band (<=480 nm) and electrochemical properties (Fig. 2a), we selected [Ir(1-phenylisoquinoline)2(4,4'-dimethyl-2,2'-bipyridine)]+ (Ir+ in Scheme 1) as the photosensitizer. For selective excitation of Ir+ (Fig. 2b, blue), photocatalytic reactions were performed under LED irradiation at lambda_max = 530 nm.",
+      "op_id": "op_3_uvvis_ru_and_ir",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_2_uvvis_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to pick up the optical assay cuvette loaded with Ru-H+ in DMA.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Pick up the optical assay cuvette containing Ru-H+ in DMA.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Mount the optical assay cuvette (Ru-H+ in DMA, 1MLCT <= 480 nm) in the UV-Vis spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "solvent",
+            "value": "DMA"
+          },
+          "description": "Confirm DMA solvent medium for Ru-H+ UV-Vis scan (Fig. 2b, red).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Confirm room-temperature optical scan condition.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire the UV-Vis absorption spectrum of Ru-H+ in DMA (<= 480 nm band).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for Ru-H+ UV-Vis scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read the Ru-H+ UV-Vis absorption spectrum.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Unmount the optical assay cuvette after the Ru-H+ scan.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the prep workstation to place the cuvette for Ir+ exchange and collect the DMA blank.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uv_sample_cuvette",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the optical assay cuvette on the prep workstation for Ir+ solution exchange.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Pick up the DMA blank reference cuvette to re-verify baseline before the Ir+ scan.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation with the DMA blank cuvette.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Mount the DMA blank reference cuvette prior to the Ir+ photosensitizer measurement.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire fresh DMA solvent baseline prior to the Ir+ UV-Vis scan.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for DMA baseline re-acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read the updated DMA baseline reference trace.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_dma_blank"
+          },
+          "description": "Unmount the DMA blank reference cuvette.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the prep workstation to swap in the Ir+ cuvette.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dma_blank",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the DMA blank reference cuvette back on the prep workstation.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Pick up the optical assay cuvette reloaded with Ir+ photosensitizer in DMA.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation with the Ir+ optical cuvette.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Mount the optical assay cuvette (Ir+ in DMA, selective 530 nm band) in the UV-Vis spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "solvent",
+            "value": "DMA"
+          },
+          "description": "Confirm DMA solvent medium for Ir+ UV-Vis scan (Fig. 2b, blue).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Confirm room-temperature optical scan condition.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire the UV-Vis absorption spectrum of Ir+ photosensitizer in DMA (530 nm selective excitation).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for Ir+ UV-Vis scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read the Ir+ UV-Vis absorption spectrum confirming non-overlapping 530 nm excitation.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_uv_sample_cuvette"
+          },
+          "description": "Unmount the optical assay cuvette after the Ir+ scan.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uv_sample_cuvette",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the optical assay cuvette back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_uv_sample_cuvette",
+        "spec_dma_blank"
+      ],
+      "station_id": "ws_characterization",
+      "title": "UV-Vis Comparison of Ru-H+ and Ir+ Photosensitizer in DMA"
+    },
+    {
+      "category": "electrochemistry_control",
+      "control_role": "control_anaerobic",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Fig. 2a shows cyclic voltammograms (CVs) of Ru–H+ under Ar and CO2 atmospheres. Under Ar (green), a reversible wave indicates that the one-electron reduced species (Ru–H.) is thermodynamically stable.",
+      "op_id": "op_4_cv_anaerobic_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis and electrochemistry workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate the electrochemical potentiostat prior to mounting the CV cell.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to pick up the 3-electrode CV cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Pick up the gas-purgeable 3-electrode CV cell containing Ru-H+ and supporting electrolyte in DMA.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis workstation with the CV cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Mount the 3-electrode CV cell onto the potentiostat rig.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "analyte",
+            "value": "Ru-H+"
+          },
+          "description": "Set active electrochemical analyte to Ru-H+ in supporting electrolyte.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "atmosphere",
+            "value": "Ar"
+          },
+          "description": "Purge cell with inert Ar atmosphere for the anaerobic CV control (Fig. 2a, green).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Set electrochemical measurement condition to room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire cyclic voltammogram of Ru-H+ under inert Ar atmosphere.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for anaerobic CV scan to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read recorded anaerobic CV wave confirming reversible Ru-H. stability.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Unmount the 3-electrode CV cell from the potentiostat rig.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the 3-electrode CV cell back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cv_cell"
+      ],
+      "station_id": "ws_photocatalysis",
+      "title": "Anaerobic Cyclic Voltammetry Control of Ru-H+ Under Ar"
+    },
+    {
+      "category": "electrochemistry_characterization",
+      "control_role": "control_electrochemical",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "In contrast, increasing CO2 concentration induces irreversible behavior, demonstrating that Ru–H. reacts with CO2 at room temperature. ... Based on its 1MLCT absorption band (<=480 nm) and electrochemical properties (Fig. 2a), we selected [Ir(1-phenylisoquinoline)2(4,4'-dimethyl-2,2'-bipyridine)]+ (Ir+ in Scheme 1) as the photosensitizer.",
+      "op_id": "op_5_cv_co2_and_ir_comparison",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_4_cv_anaerobic_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis and electrochemistry workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Verify potentiostat calibration before CO2 and Ir+ CV scans.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration check.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to pick up the 3-electrode CV cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Pick up the 3-electrode CV cell containing Ru-H+ and supporting electrolyte in DMA.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis workstation with the CV cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Mount the 3-electrode CV cell onto the potentiostat rig.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "analyte",
+            "value": "Ru-H+"
+          },
+          "description": "Set active electrochemical analyte to Ru-H+.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "atmosphere",
+            "value": "CO2"
+          },
+          "description": "Purge cell with increasing CO2 atmosphere to probe Ru-H. reactivity at room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Set CV measurement temperature to room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire cyclic voltammogram of Ru-H+ under CO2 atmosphere.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for CO2-atmosphere CV scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read CO2-atmosphere CV trace showing irreversible behavior.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Unmount the 3-electrode CV cell for Ir+ electrolyte exchange.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the prep workstation to exchange CV cell aliquot with Ir+ photosensitizer electrolyte.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the CV cell on the prep workstation for Ir+ aliquot exchange.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Pick up the 3-electrode CV cell reloaded with Ir+ photosensitizer and supporting electrolyte in DMA.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate back to the photocatalysis workstation with the Ir+ CV cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Mount the Ir+ 3-electrode CV cell onto the potentiostat rig.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "analyte",
+            "value": "Ir+"
+          },
+          "description": "Set active electrochemical analyte to Ir+ photosensitizer (Fig. 2a comparison).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "atmosphere",
+            "value": "Ar"
+          },
+          "description": "Set inert Ar atmosphere for Ir+ photosensitizer redox potential comparison.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Maintain room temperature for Ir+ CV comparison.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire cyclic voltammogram of Ir+ photosensitizer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for Ir+ CV scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read Ir+ cyclic voltammogram verifying electron-transfer feasibility with Ru-H+.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cv_cell"
+          },
+          "description": "Unmount the 3-electrode CV cell from the potentiostat rig.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cv_cell",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the 3-electrode CV cell back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cv_cell"
+      ],
+      "station_id": "ws_photocatalysis",
+      "title": "CO2-Atmosphere CV of Ru-H+ and Ir+ Redox Comparison"
+    },
+    {
+      "category": "photocatalytic_reaction",
+      "control_role": null,
+      "device_id": "dev_photoreactor",
+      "methods_evidence": "For selective excitation of Ir+ (Fig. 2b, blue), photocatalytic reactions were performed under LED irradiation at lambda_max = 530 nm.",
+      "op_id": "op_6_photocatalytic_co2_reduction",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_photoreactor"
+      ],
+      "requires_ops": [
+        "op_1_nmr_hrms_ru",
+        "op_3_uvvis_ru_and_ir",
+        "op_5_cv_co2_and_ir_comparison"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_photoreactor"
+          },
+          "description": "Align the 530 nm LED optical irradiation stage prior to reaction.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 530 nm LED optical alignment to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to retrieve the photocatalytic amine-CO2 reaction flask.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_photoreactor_flask"
+          },
+          "description": "Pick up the photocatalytic reaction flask containing Ru-H+, Ir+, BI(OH)H, and amine-captured CO2.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_photocatalysis"
+          },
+          "description": "Navigate to the photocatalysis workstation with the reaction flask.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "object_id": "spec_photoreactor_flask"
+          },
+          "description": "Mount the reaction flask on the 530 nm LED photoreactor stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "key": "led_wavelength_nm",
+            "value": 530
+          },
+          "description": "Set selective Ir+ excitation LED wavelength to lambda_max = 530 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "key": "temperature",
+            "value": "room_temperature"
+          },
+          "description": "Set photocatalytic reaction condition to room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_photoreactor"
+          },
+          "description": "Initiate 530 nm LED irradiation and photoreaction monitoring.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "duration_s": 3
+          },
+          "description": "Wait for simulated photocatalytic irradiation interval to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor"
+          },
+          "description": "Read optical photoreactor output telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_photoreactor",
+            "object_id": "spec_photoreactor_flask"
+          },
+          "description": "Unmount the photocatalytic reaction flask from the LED stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the prep workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_photoreactor_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the photocatalytic reaction flask back on the prep workstation for clean closeout.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_photoreactor_flask"
+      ],
+      "station_id": "ws_photocatalysis",
+      "title": "Photocatalytic Amine-Captured CO2 Reduction Under 530 nm LED"
+    }
+  ],
+  "paper_id": "p_pmc13662752_amine_co2_photocatalysis",
+  "pmcid": "PMC13662752",
+  "required_controls": [
+    "reference",
+    "control_optical",
+    "control_anaerobic",
+    "control_electrochemical"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Ru-H+ Catalyst NMR and HR-MS Sample Vial",
+      "specimen_id": "spec_ru_nmr_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.04,
+      "name": "DMA Solvent Reference Blank Optical Cuvette",
+      "specimen_id": "spec_dma_blank"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.04,
+      "name": "Optical Assay Cuvette for Ru-H+ and Ir+ UV-Vis in DMA",
+      "specimen_id": "spec_uv_sample_cuvette"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "Gas-Purgeable 3-Electrode Electrochemical CV Cell with Supporting Electrolyte in DMA",
+      "specimen_id": "spec_cv_cell"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.12,
+      "name": "Photocatalytic Amine-Captured CO2 Reaction Flask (Ru-H+, Ir+, BI(OH)H)",
+      "specimen_id": "spec_photoreactor_flask"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_characterization",
+    "ws_photocatalysis"
+  ],
+  "title": "Emergent integration of the amine scrubbing method into photocatalytic CO2 reduction",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13662752_amine_co2_photocatalysis",
+      "pmcid": "PMC13662752",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 141,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 135.26,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 157.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 217.47,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 169,
+          "sim_time_s": 146.62,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_prep",
+          "ws_photocatalysis"
+        ],
+        "station_owner": {
+          "ws_characterization": "fixed_0",
+          "ws_prep": "mobile_0",
+          "ws_photocatalysis": "mobile_0"
+        },
+        "robot_count": 2,
+        "fixed_arm_count": 1,
+        "handoff_count": 10,
+        "fixed_step_count": 67,
+        "mobile_step_count": 90,
+        "fixed_step_ratio": 0.4268
+      }
+    }
+  }
+}

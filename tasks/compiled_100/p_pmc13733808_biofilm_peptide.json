@@ -1,0 +1,2109 @@
+{
+  "declared_unknowns": [
+    "Shaking speed (rpm) and orbital diameter for 1 h room-temperature tube shaking and 30 C microplate incubations",
+    "Microcentrifuge speed (rcf/rpm) and temperature for pelleting 5-um microspheres",
+    "Exact resuspension volume of 10 mM Tris (pH 7.4) + 150 mM NaCl buffer prior to plate transfer",
+    "Number of DI water rinse cycles and volume per wash during NaOH surface neutralization",
+    "Specific concentration series of FITC-labeled peptide and dextran-FITC in the microsphere adhesion assay",
+    "488-nm laser power, sCMOS exposure time, gain/binning, and Yokogawa W1 spinning disk rpm",
+    "Total number of z-slices and exact number of 3x3 tile locations per well in the 3D confocal assay",
+    "Wash buffer volume and aspiration/dispense flow rates for pre-incubation and post-imaging 2x M9 washes",
+    "SFG spectrometer IR and visible beam wavelengths, pulse widths, polarization geometry, incidence angles, deposited peptide volume, and glass substrate cleaning protocol"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_centrifuge",
+      "device_type": "centrifuge",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_confocal",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_sfg_bench",
+      "device_type": "optical_bench",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1126/sciadv.aei1795",
+  "initial_liquids_ul": {
+    "spec_reagent_source_plate": {
+      "bap1_57aa_40pct_dmso": 200,
+      "bap1_57aa_pure_h2o": 200,
+      "bap1_variants_10aa_2x_4x_cterm_flag": 300,
+      "bsa_1mgml_dextran_fitc_beads": 300,
+      "bsa_1mgml_fitc_bap1_57aa_beads": 300,
+      "delta57aa_mneongreen_od0001": 300,
+      "di_water": 500,
+      "m9_glucose_bsa_0_to_1p2_series": 300,
+      "m9_medium_blank": 300,
+      "m9_wash_medium": 800,
+      "naoh_10M_aqueous": 300,
+      "tris_10mm_nacl_150mm_ph74": 300,
+      "wt_57aa_mneongreen_od0001": 300
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Briefly, before adding the solution, 100 ul of 10 M NaOH aqueous solution was added to the wells and incubated at room temperature for 10 min, after which the wells were washed with DI water until the pH was neutral. A 100 ul of water containing BSA (1 mg/ml), various concentrations of FITC-labeled peptide or dextran-FITC, and 0.01% (weight percent) 5-um microspheres was shaken in Eppendorf tubes for 1 hour at room temperature.",
+      "op_id": "op_1_naoh_condition_and_bead_mix",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to liquid-handling preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "naoh_conditioning_volume_ul",
+            "value": 100
+          },
+          "description": "Set 10 M NaOH conditioning volume to 100 uL/well",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "naoh_incubation_min",
+            "value": 10
+          },
+          "description": "Set room-temperature NaOH surface conditioning incubation to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount sterile pipette tip for 10 M NaOH conditioning solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "naoh_10M_aqueous",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10 M NaOH aqueous solution from dedicated source well",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of 10 M NaOH into MatTek P96G-1.5-5-F bead assay plate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 10 min room-temperature NaOH surface conditioning hold",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for 10 min NaOH surface conditioning incubation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before aspirating spent NaOH conditioning solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "naoh_10M_aqueous",
+            "source_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate spent 10 M NaOH solution from conditioned microplate wells",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard spent 10 M NaOH into dedicated waste well on source/waste plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for deionized water neutralization rinse",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "di_water",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL DI water for glass surface neutralization rinse",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense DI water rinse into NaOH-treated wells until neutral pH",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "di_water",
+            "source_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate spent DI water rinse from neutralized microplate wells",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard DI water rinse into dedicated waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before preparing FITC-Bap1-57aa microsphere co-incubation tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bsa_1mgml_fitc_bap1_57aa_beads",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL aqueous mixture of BSA (1 mg/mL), FITC-Bap1-57aa, and 0.01 wt% 5-um microspheres",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_tube",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL peptide-microsphere mixture into Eppendorf co-incubation tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before adding dextran-FITC non-peptide control suspension",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bsa_1mgml_dextran_fitc_beads",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL dextran-FITC non-peptide control microsphere suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense dextran-FITC bead control into dedicated control well on bead assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh clean tip after bead assay preparation",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_source_plate",
+        "spec_bead_assay_tube",
+        "spec_bead_assay_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "NaOH Microplate Conditioning, DI Rinse, and Microsphere Co-incubation Prep"
+    },
+    {
+      "category": "separation",
+      "control_role": "dextran_fitc_control",
+      "device_id": "dev_centrifuge",
+      "methods_evidence": "A 100 ul of water containing BSA (1 mg/ml), various concentrations of FITC-labeled peptide or dextran-FITC, and 0.01% (weight percent) 5-um microspheres was shaken in Eppendorf tubes for 1 hour at room temperature. The sample was then spun down and resuspended in 10 mM tris buffer (pH 7.4) and 150 mM NaCl before transferring to a NaOH-treated 96-well plate with a glass bottom (MatTek P96G-1.5-5-F) and allowed to settle at room temperature for 5 min before imaging.",
+      "op_id": "op_2_shake_centrifuge_resuspend_beads",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_naoh_condition_and_bead_mix"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick up co-incubation tube",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Pick up Eppendorf tube containing FITC-peptide and 5-um microspheres",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport co-incubation tube to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube",
+            "station_id": "ws_process"
+          },
+          "description": "Stage tube on processing workstation before opening incubator lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator shaker lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Pick up co-incubation tube for shaker loading",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Mount Eppendorf tube inside incubator shaker",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator shaker lid prior to 1 h shaking",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set shaking temperature to room temperature (25 C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "duration_min",
+            "value": 60
+          },
+          "description": "Set co-incubation shaking duration to 60 min (1 hour)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start 1-hour room-temperature microsphere co-incubation shaking",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for 1-hour shaking incubation to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator shaker telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator lid to unload tube",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Unmount shaken Eppendorf tube from incubator shaker",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube",
+            "station_id": "ws_process"
+          },
+          "description": "Place tube on processing workstation before closing incubator lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open microcentrifuge lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Pick up shaken microsphere tube for centrifugation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Mount Eppendorf tube in microcentrifuge rotor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close microcentrifuge lid prior to spin-down",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "duration_min",
+            "value": 5
+          },
+          "description": "Set microsphere pelleting spin parameter",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Spin down 5-um microspheres in microcentrifuge",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "duration_s": 2
+          },
+          "description": "Wait for microcentrifuge pelleting run to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Read microcentrifuge run status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open microcentrifuge lid after rotor stop",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Unmount pelleted microsphere tube from microcentrifuge",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube",
+            "station_id": "ws_process"
+          },
+          "description": "Place tube on processing workstation before closing centrifuge lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close microcentrifuge lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube"
+          },
+          "description": "Pick up pelleted microsphere tube",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return pelleted tube to pipetting workstation for supernatant removal and resuspension",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_tube",
+            "station_id": "ws_prep"
+          },
+          "description": "Place pelleted tube on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean pipette tip for supernatant removal",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bsa_1mgml_fitc_bap1_57aa_beads",
+            "source_id": "spec_bead_assay_tube",
+            "volume_ul": 80
+          },
+          "description": "Aspirate supernatant from pelleted 5-um microspheres in Eppendorf tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 80
+          },
+          "description": "Discard aspirated supernatant into dedicated waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for 10 mM Tris (pH 7.4) + 150 mM NaCl resuspension buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tris_10mm_nacl_150mm_ph74",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10 mM Tris (pH 7.4) + 150 mM NaCl buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_tube",
+            "volume_ul": 100
+          },
+          "description": "Dispense Tris-NaCl buffer into tube to resuspend pelleted microspheres",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before transferring whole resuspended bead sample to plate",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tris_10mm_nacl_150mm_ph74",
+            "source_id": "spec_bead_assay_tube",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL resuspended microsphere-peptide suspension in single transfer step",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Transfer resuspended bead suspension into NaOH-treated 96-well glass-bottom plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before adding M9 medium blank control well for 488-nm camera subtraction",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_medium_blank",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL M9 medium blank reference",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_bead_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense M9 blank reference into dedicated blank well on bead assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh clean tip after plate transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "settling_time_min",
+            "value": 5
+          },
+          "description": "Set 5 min room-temperature bead settling interval prior to imaging",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 5 min room-temperature settling timer on deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 5 min bead settling at room temperature",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_plate"
+          },
+          "description": "Pick up settled 96-well glass-bottom bead assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport settled bead assay plate to confocal microscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage settled bead assay plate at confocal measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bead_assay_tube",
+        "spec_reagent_source_plate",
+        "spec_bead_assay_plate"
+      ],
+      "station_id": "ws_process",
+      "title": "1 h Shaking, Centrifugation, Supernatant Removal, Tris-NaCl Resuspension, and Plate Settling"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_confocal",
+      "methods_evidence": "Thus-prepared samples were imaged with a spinning disk confocal microscope (Nikon Ti2-E connected to Yokogawa W1) using a 60x oil objective (numerical aperture = 1.40) and a 488-nm laser excitation and bright field. For each sample, at least three locations were imaged and captured with a scientific complementary metal-oxide semiconductor (sCMOS) camera (Photometrics Prime BSI). Each field of view contained roughly 100 to 150 beads.",
+      "op_id": "op_3_confocal_60x_oil_bead_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_confocal"
+      ],
+      "requires_ops": [
+        "op_2_shake_centrifuge_resuspend_beads"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to confocal microscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_plate"
+          },
+          "description": "Pick up settled 96-well glass-bottom bead assay plate at measurement workstation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_bead_assay_plate"
+          },
+          "description": "Mount bead assay plate onto Nikon Ti2-E / Yokogawa W1 confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "excitation_wavelength_nm",
+            "value": 488
+          },
+          "description": "Set confocal excitation laser wavelength to 488 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "objective_magnification",
+            "value": 60
+          },
+          "description": "Select 60x objective magnification",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "objective_na",
+            "value": 1.4
+          },
+          "description": "Set 60x oil immersion objective numerical aperture to 1.40",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "immersion_medium",
+            "value": "oil"
+          },
+          "description": "Configure oil immersion medium for 60x oil objective",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "min_locations_per_sample",
+            "value": 3
+          },
+          "description": "Set minimum imaged locations per sample to 3 FOVs (~100-150 beads/FOV)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_confocal"
+          },
+          "description": "Align 60x oil objective and 488-nm optical path prior to capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 60x oil confocal optical alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_confocal"
+          },
+          "description": "Capture 488-nm fluorescence and bright-field sCMOS images across bead, dextran-FITC control, and M9 blank wells",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "duration_s": 2
+          },
+          "description": "Wait for multi-FOV sCMOS image capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal"
+          },
+          "description": "Read sCMOS fluorescence and bright-field microsphere dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_bead_assay_plate"
+          },
+          "description": "Unmount bead assay plate from confocal stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bead_assay_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place bead assay plate on measurement workstation after imaging",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bead_assay_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "60x Oil Spinning Disk Confocal Microsphere and M9 Background Imaging"
+    },
+    {
+      "category": "synthesis",
+      "control_role": "wt_delta57aa_bsa_series_controls",
+      "device_id": "dev_incubator",
+      "methods_evidence": "A 100 ul of the regrown culture was aliquoted into the wells of a 96-well plate with a glass bottom (MatTek P96G-1.5-5-F) and incubated at 30 C for 1 hour. The wells were then washed twice with M9 medium and replaced with M9 medium with 0.5% glucose and BSA (0, 0.2, 0.4, 0.6, 0.8, 1, or 1.2 mg/ml). The lid was secured with a layer of parafilm and the 96-well plate was subsequently incubated at 30 C for 16 hours.",
+      "op_id": "op_4_biofilm_seed_wash_bsa_incubate",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to retrieve biofilm assay plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up dedicated 96-well biofilm assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Carry biofilm assay plate to preparation workstation for reporter seeding",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place biofilm assay plate on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount sterile tip for WT 57aa mNeonGreen positive control seeding",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "wt_57aa_mneongreen_od0001",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL WT 57aa mNeonGreen culture diluted to OD600 ~ 0.001",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Seed WT 57aa positive control into dedicated 96-well biofilm assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for delta-57aa deletion mutant negative control seeding",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "delta57aa_mneongreen_od0001",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL delta-57aa negative control culture (OD600 ~ 0.001)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Seed delta-57aa negative control into biofilm assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for bap1 domain constructs and 3xFLAG localization controls",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bap1_variants_10aa_2x_4x_cterm_flag",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL Bap1 constructs (10aa core, 2-repeat, 4-repeat WFFG->LGPE, C-term 57aa, 3xFLAG/anti-FLAG)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Seed Bap1 domain variants into biofilm assay plate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh clean tip after reporter seeding",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up seeded 96-well biofilm assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport seeded biofilm plate to incubator workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Stage biofilm plate on processing workstation before opening incubator lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator lid for initial 1 h seeding incubation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up biofilm assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Mount biofilm assay plate inside 30 C incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator lid prior to 1 h 30 C incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 30
+          },
+          "description": "Set initial incubation temperature to 30 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "duration_hours",
+            "value": 1
+          },
+          "description": "Set initial seeding incubation duration to 1 hour",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start initial 30 C 1-hour incubation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for 1-hour 30 C seeding incubation to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator status after 1 h incubation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator lid after 1 h seeding incubation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Unmount biofilm plate from incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Place biofilm plate on processing workstation before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up biofilm plate for 2x M9 medium washes and BSA exchange",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport biofilm plate back to liquid-handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place biofilm plate on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for first M9 medium wash",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL M9 medium for pre-exchange wash 1",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense M9 wash 1 into biofilm assay plate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate spent M9 wash 1 from biofilm wells",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard spent M9 wash 1 into waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for second M9 medium wash",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL M9 medium for pre-exchange wash 2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense M9 wash 2 into biofilm assay plate wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate spent M9 wash 2 from biofilm wells",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard spent M9 wash 2 into waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before adding M9 + 0.5% glucose + BSA (0 to 1.2 mg/mL) series",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_glucose_bsa_0_to_1p2_series",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate M9 + 0.5% glucose + BSA concentration series (0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2 mg/mL)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Replace well medium with M9 + 0.5% glucose + BSA gradient prior to Parafilm sealing",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean tip after BSA medium replacement",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up Parafilm-sealed biofilm assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport sealed biofilm plate to incubator workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Stage biofilm plate on processing workstation before opening incubator lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator lid for 16 h biofilm growth incubation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up sealed biofilm plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Mount Parafilm-sealed biofilm plate inside 30 C incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator lid before 16 h incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 30
+          },
+          "description": "Set 16 h biofilm growth temperature to 30 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "duration_hours",
+            "value": 16
+          },
+          "description": "Set biofilm growth incubation duration to 16 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start 16-hour 30 C biofilm growth incubation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 3
+          },
+          "description": "Wait for 16-hour 30 C incubation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator completion telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator lid after 16 h incubation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Unmount incubated biofilm plate from incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Place biofilm plate on processing workstation before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_source_plate",
+        "spec_biofilm_assay_plate"
+      ],
+      "station_id": "ws_process",
+      "title": "Biofilm Construct Seeding, 1 h Incubation, 2x M9 Washes, BSA Series Exchange, and 16 h Incubation"
+    },
+    {
+      "category": "characterization",
+      "control_role": "bsa_0mgml_baseline_control",
+      "device_id": "dev_confocal",
+      "methods_evidence": "Thus-prepared samples were imaged with a spinning disk confocal microscope (Nikon Ti2-E connected to Yokogawa W1) using a 60x water objective (numerical aperture = 1.20) and a 488-nm laser excitation. For each sample, several locations with 3 by 3 tiles where imaged and captured with an sCMOS camera (Photometrics Prime BSI). The x-y pixel size was 0.22 um, and the z-step size was 3 um. The wells were then washed twice with M9 medium and re-imaged.",
+      "op_id": "op_5_biofilm_3d_confocal_wash_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_confocal"
+      ],
+      "requires_ops": [
+        "op_4_biofilm_seed_wash_bsa_incubate"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to pick up incubated biofilm plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up 16 h incubated 96-well biofilm assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport biofilm plate to confocal microscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Mount biofilm assay plate onto confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "excitation_wavelength_nm",
+            "value": 488
+          },
+          "description": "Set confocal excitation laser wavelength to 488 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "objective_magnification",
+            "value": 60
+          },
+          "description": "Set objective magnification to 60x",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "objective_na",
+            "value": 1.2
+          },
+          "description": "Swap to 60x water immersion objective (NA = 1.20)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "immersion_medium",
+            "value": "water"
+          },
+          "description": "Set immersion medium to water for 60x water objective",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "xy_pixel_size_um",
+            "value": 0.22
+          },
+          "description": "Set x-y pixel size to 0.22 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "z_step_um",
+            "value": 3
+          },
+          "description": "Set 3D z-stack step size to 3 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "key": "tile_grid",
+            "value": "3x3"
+          },
+          "description": "Configure 3 by 3 tiled acquisition across multiple locations per well",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_confocal"
+          },
+          "description": "Align confocal optics for 60x water immersion objective (NA = 1.20)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "duration_s": 1
+          },
+          "description": "Wait for 60x water objective alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_confocal"
+          },
+          "description": "Acquire pre-wash 3x3 tiled 3D confocal z-stacks across 0-1.2 mg/mL BSA and construct wells",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "duration_s": 2
+          },
+          "description": "Wait for pre-wash 3D confocal z-stack capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal"
+          },
+          "description": "Read pre-wash sCMOS biomass z-stack dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Unmount biofilm plate prior to 2x M9 medium washes",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport biofilm plate to pipetting deck for 2x M9 medium washes",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place biofilm plate on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean pipette tip for post-imaging M9 wash 1",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL M9 medium for post-imaging wash 1",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense M9 wash 1 into biofilm assay wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate M9 wash 1 plus dislodged non-adherent biomass",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard spent M9 wash 1 into waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip for post-imaging M9 wash 2",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL M9 medium for post-imaging wash 2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense M9 wash 2 into biofilm assay wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "m9_wash_medium",
+            "source_id": "spec_biofilm_assay_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate spent M9 wash 2 from biofilm wells",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reagent_source_plate",
+            "volume_ul": 100
+          },
+          "description": "Discard spent M9 wash 2 into waste well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh clean tip after 2x M9 washes",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Pick up washed biofilm assay plate for post-wash 3D confocal re-imaging",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport washed biofilm plate back to confocal microscope workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Remount washed biofilm plate on confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_confocal"
+          },
+          "description": "Re-image 3x3 tiled 3D confocal z-stacks post-wash to quantify retained/pre-wash biomass ratio",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "duration_s": 2
+          },
+          "description": "Wait for post-wash 3D confocal z-stack capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal"
+          },
+          "description": "Read post-wash biomass z-stack data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_confocal",
+            "object_id": "spec_biofilm_assay_plate"
+          },
+          "description": "Unmount biofilm plate from confocal stage at assay completion",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_biofilm_assay_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place biofilm plate on measurement workstation for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_biofilm_assay_plate",
+        "spec_reagent_source_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "60x Water 3D Confocal Tile Imaging, 2x M9 Washes, and Post-Wash Re-imaging"
+    },
+    {
+      "category": "characterization",
+      "control_role": "solvent_reference",
+      "device_id": "dev_sfg_bench",
+      "methods_evidence": "To investigate the peptide conformation at the interface, we examined the secondary structures of the Bap1-57aa peptide deposited on a glass substrate. To illustrate the sensitivity of SFG to peptide secondary structures, we collected the amide I and NH spectra (Fig. 4, D and E) of the sample prepared using pure water and then repeated the experiments with the sample prepared using 40% DMSO (volume fraction).",
+      "op_id": "op_6_sfg_interfacial_spectroscopy",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sfg_bench"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to optical metrology workstation to retrieve glass substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Pick up clean glass substrate coupon for SFG peptide deposition",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Carry glass substrate to liquid-handling station for pure-water peptide deposition",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place glass substrate on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean pipette tip for Bap1-57aa peptide in pure water",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bap1_57aa_pure_h2o",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL Bap1-57aa peptide solution prepared in pure water",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sfg_glass_substrate",
+            "volume_ul": 50
+          },
+          "description": "Deposit pure-water Bap1-57aa solution onto glass substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh clean tip after pure-water peptide deposition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Pick up pure-water Bap1-57aa coated glass substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport glass substrate to SFG optical bench workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Mount glass substrate onto SFG optical bench stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "alpha_helix_amide_i_min_cm1",
+            "value": 1640
+          },
+          "description": "Set alpha-helix diagnostic amide I lower bound (1640 cm^-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "alpha_helix_amide_i_max_cm1",
+            "value": 1660
+          },
+          "description": "Set alpha-helix diagnostic amide I upper bound (1660 cm^-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "beta_sheet_low_amide_i_cm1",
+            "value": 1625
+          },
+          "description": "Set low-frequency beta-sheet amide I band target (1620-1630 cm^-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "beta_sheet_high_amide_i_cm1",
+            "value": 1685
+          },
+          "description": "Set high-frequency beta-sheet amide I band target (1680-1690 cm^-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "solvent_condition",
+            "value": "pure_water"
+          },
+          "description": "Record pure water solvent condition for initial SFG acquisition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sfg_bench"
+          },
+          "description": "Temporally and spatially overlap IR and visible beams at glass interface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SFG IR/visible beam overlap alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_sfg_bench"
+          },
+          "description": "Acquire SFG amide I and NH spectra for Bap1-57aa prepared in pure water",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for pure-water SFG spectral acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench"
+          },
+          "description": "Read pure-water Bap1-57aa SFG amide I and NH spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Unmount glass substrate for 40% DMSO peptide deposition",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Carry glass substrate back to liquid-handling deck for 40% DMSO peptide deposition",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place glass substrate on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for 40% DMSO Bap1-57aa peptide solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bap1_57aa_40pct_dmso",
+            "source_id": "spec_reagent_source_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL Bap1-57aa peptide prepared in 40% DMSO (volume fraction)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sfg_glass_substrate",
+            "volume_ul": 50
+          },
+          "description": "Deposit 40% DMSO Bap1-57aa solution onto glass substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean tip after 40% DMSO sample deposition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Pick up 40% DMSO Bap1-57aa coated glass substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport glass substrate back to SFG optical bench workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Mount 40% DMSO sample substrate onto SFG optical bench stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "solvent_condition",
+            "value": "40pct_dmso_volume_fraction"
+          },
+          "description": "Update solvent condition metadata to 40% DMSO (volume fraction)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "key": "dmso_volume_fraction",
+            "value": 0.4
+          },
+          "description": "Set DMSO volume fraction parameter to 0.40",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_sfg_bench"
+          },
+          "description": "Acquire SFG amide I and NH spectra for Bap1-57aa prepared in 40% DMSO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for 40% DMSO SFG spectral acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench"
+          },
+          "description": "Read 40% DMSO Bap1-57aa SFG comparison spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sfg_bench",
+            "object_id": "spec_sfg_glass_substrate"
+          },
+          "description": "Unmount glass substrate from SFG stage at closeout",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sfg_glass_substrate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place glass substrate cleanly on measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sfg_glass_substrate",
+        "spec_reagent_source_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Interfacial SFG Spectroscopy of Bap1-57aa in Pure Water vs. 40% DMSO on Glass Substrates"
+    }
+  ],
+  "paper_id": "p_pmc13733808_biofilm_peptide",
+  "pmcid": "PMC13733808",
+  "required_controls": [
+    "dextran_fitc_control",
+    "wt_delta57aa_bsa_series_controls",
+    "bsa_0mgml_baseline_control",
+    "solvent_reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "96-Well Reagent Source & Liquid-Waste Plate (10 M NaOH, DI H2O, Tris-NaCl, M9/BSA 0-1.2 mg/mL Series, Bead/Peptide & Reporter Variants, SFG Solutions)",
+      "specimen_id": "spec_reagent_source_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Eppendorf Microcentrifuge Tube (FITC-Bap1-57aa + 5-um Microsphere Co-incubation)",
+      "specimen_id": "spec_bead_assay_tube"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "MatTek P96G-1.5-5-F Glass-Bottom Microplate (NaOH-Conditioned Microsphere Assay, Dextran-FITC Control & M9 Blank)",
+      "specimen_id": "spec_bead_assay_plate"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "MatTek P96G-1.5-5-F Glass-Bottom Microplate (Biofilm Variants: WT 57aa, Delta-57aa, 10aa, 2x/4x WFFG->LGPE, C-term 57aa, 3xFLAG/anti-FLAG & 0-1.2 mg/mL BSA Series)",
+      "specimen_id": "spec_biofilm_assay_plate"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Clean Glass Substrate Coupon (Interfacial SFG Spectroscopy: Pure H2O vs. 40% DMSO Bap1-57aa)",
+      "specimen_id": "spec_sfg_glass_substrate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "A biofilm-derived peptide as an underwater adhesive",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 2,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13733808_biofilm_peptide",
+      "pmcid": "PMC13733808",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 228,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 238,
+          "sim_time_s": 178.19,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 238,
+          "sim_time_s": 201.81,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 238,
+          "sim_time_s": 241.16,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 274,
+          "sim_time_s": 198.98,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 172,
+        "mobile_step_count": 92,
+        "fixed_step_ratio": 0.6515
+      }
+    }
+  }
+}

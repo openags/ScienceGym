@@ -1,0 +1,1066 @@
+{
+  "declared_unknowns": [
+    "Ambient direct arylation polymerization synthesis details (reagent stoichiometry, catalyst/ligand, reaction temperature, duration, and workup deferred to SI).",
+    "Exact sonication durations/frequencies and N2 blow-drying gas pressure/duration during microscope glass slide pre-cleaning.",
+    "Room-temperature solvent evaporation duration after drop-casting 150 uL of 20 g/L copolymer solution in argon-purged chloroform into the 1 cm diameter PDMS mold.",
+    "Exact immersion volume of 5 mM F4TCNQ in argon-purged acetonitrile used during the 3-hour thick-film sequential doping soak.",
+    "Exact vacuum pressure and exact duration ('overnight') for vacuum-oven drying of doped thick films at 40 C.",
+    "Keithley 2400 Source Meter current/voltage setpoints and compliance limits for van der Pauw electrical conductivity measurements.",
+    "Measurement parameters for parallel characterization branches omitted from the compiled thick-film workflow (5-8 g/L thin-film spin-coating rpm/acceleration/volume, 95:5 acetonitrile:ethyl acetate sequential doping, UV-Vis-NIR/CV/GIWAXS measurements, and OECT microfabrication/transfer parameters)."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cleaning_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting_station",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_profilometer",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_electrical_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d6sc01881e",
+  "initial_liquids_ul": {
+    "spec_dopant_vial": {
+      "f4tcnq_5mM_in_argon_purged_acetonitrile": 1000
+    },
+    "spec_pdms_slide_dish": {},
+    "spec_polymer_vial": {
+      "copolymer_20g_per_L_in_argon_purged_chloroform": 600
+    },
+    "spec_pristine_control_dish": {}
+  },
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "cleaning",
+      "control_role": null,
+      "device_id": "dev_cleaning_bath",
+      "methods_evidence": "pre-cleaned (by sonication in acetone and then in isopropanol, and blow drying with N2) microscope glass slides",
+      "op_id": "op_1",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open the ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Pick up the microscope glass slide with 1 cm PDMS mold (sample)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Mount the sample glass slide into the ultrasonic cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close the ultrasonic cleaning bath lid before sonication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "solvent_sequence",
+            "value": "acetone_then_isopropanol"
+          },
+          "description": "Set sequential ultrasonic cleaning solvents to acetone then isopropanol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "drying_gas",
+            "value": "N2_blow_dry"
+          },
+          "description": "Set post-sonication blow-drying gas to N2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start ultrasonic cleaning cycle for sample slide",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning and N2 blow-drying cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open the ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Unmount the pre-cleaned sample glass slide",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the pre-cleaned sample glass slide onto the preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Pick up the microscope glass slide with 1 cm PDMS mold (pristine control)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Mount the pristine control glass slide into the ultrasonic cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close the ultrasonic cleaning bath lid before sonication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start ultrasonic cleaning cycle for pristine control slide",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning and N2 blow-drying cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open the ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Unmount the pre-cleaned pristine control glass slide",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the pre-cleaned pristine control glass slide onto the preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close the ultrasonic cleaning bath lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_slide_dish",
+        "spec_pristine_control_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Microscope Glass Slide Ultrasonic Pre-Cleaning"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "Thick films with a thickness of 2–8 µm were prepared by drop casting 150 µL polymer solution (20 g L−1 in argon-purged chloroform) in a PDMS mold (1 cm diameter) on pre-cleaned (by sonication in acetone and then in isopropanol, and blow drying with N2) microscope glass slides at room temperature.",
+      "op_id": "op_2",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set drop-casting stage to room temperature (25 C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "polymer_conc_g_per_l",
+            "value": 20
+          },
+          "description": "Set polymer solution concentration parameter to 20 g/L in argon-purged chloroform",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "pdms_mold_diameter_cm",
+            "value": 1
+          },
+          "description": "Record 1 cm diameter PDMS mold geometry on microscope glass slides",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime the pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Load a sterile pipette tip for copolymer drop-casting",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "copolymer_20g_per_L_in_argon_purged_chloroform",
+            "source_id": "spec_polymer_vial",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL of 20 g/L p[(g3TT-T2)-ran-(a10TT-T2)] in argon-purged chloroform",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pdms_slide_dish",
+            "volume_ul": 150
+          },
+          "description": "Drop-cast 150 uL copolymer solution into the 1 cm PDMS mold on the sample slide",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Change pipette tip before dosing pristine control slide",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "copolymer_20g_per_L_in_argon_purged_chloroform",
+            "source_id": "spec_polymer_vial",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL of 20 g/L p[(g3TT-T2)-ran-(a10TT-T2)] in argon-purged chloroform",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pristine_control_dish",
+            "volume_ul": 150
+          },
+          "description": "Drop-cast 150 uL copolymer solution into the 1 cm PDMS mold on the pristine control slide",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject used pipette tip",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 3
+          },
+          "description": "Allow room-temperature chloroform evaporation to form 2-8 um thick films",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_polymer_vial",
+        "spec_pdms_slide_dish",
+        "spec_pristine_control_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Thick-Film Polymer Drop-Casting in PDMS Molds"
+    },
+    {
+      "category": "doping",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "Thick films were sequentially doped by placing them in a F4TCNQ solution (5 mM in argon-purged acetonitrile) for 3 hours followed by drying in a vacuum oven overnight at 40 °C.",
+      "op_id": "op_3",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "dopant_conc_mM",
+            "value": 5
+          },
+          "description": "Set F4TCNQ sequential dopant concentration to 5 mM in argon-purged acetonitrile",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "soak_duration_h",
+            "value": 3
+          },
+          "description": "Set thick-film sequential doping immersion duration to 3 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Load a fresh pipette tip for F4TCNQ in argon-purged acetonitrile",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "f4tcnq_5mM_in_argon_purged_acetonitrile",
+            "source_id": "spec_dopant_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 5 mM F4TCNQ in argon-purged acetonitrile",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pdms_slide_dish",
+            "volume_ul": 500
+          },
+          "description": "Immerse the drop-cast thick film sample in 5 mM F4TCNQ in argon-purged acetonitrile (leaving pristine control undoped)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject used pipette tip after dopant dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 3
+          },
+          "description": "Wait for 3-hour sequential F4TCNQ doping soak equilibration",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dopant_vial",
+        "spec_pdms_slide_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Thick-Film Sequential F4TCNQ Immersion Doping"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "Thick films were sequentially doped by placing them in a F4TCNQ solution (5 mM in argon-purged acetonitrile) for 3 hours followed by drying in a vacuum oven overnight at 40 °C.",
+      "op_id": "op_4",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to retrieve the doped thick film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Pick up the F4TCNQ-doped thick-film sample slide",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish",
+            "station_id": "ws_process"
+          },
+          "description": "Place the sample dish on the processing bench before opening vacuum oven door",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum oven door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Pick up the doped thick-film sample dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Mount the doped thick-film sample inside the vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum oven door before heating under vacuum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 40
+          },
+          "description": "Set vacuum oven drying temperature to 40 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "drying_schedule",
+            "value": "overnight"
+          },
+          "description": "Set vacuum oven drying schedule to overnight",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start overnight vacuum-oven drying at 40 C",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for vacuum-oven drying cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum oven door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Unmount the dried doped thick-film sample",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish",
+            "station_id": "ws_process"
+          },
+          "description": "Place the dried doped thick-film sample on the processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum oven door for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_slide_dish"
+      ],
+      "station_id": "ws_process",
+      "title": "Vacuum-Oven Drying of Doped Thick Film"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_profilometer",
+      "methods_evidence": "The film thickness was measured using a Sensofar S neox optical profilometer in interferometry mode. ... Thick films with a thickness of 2–8 µm",
+      "op_id": "op_5",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_profilometer"
+      ],
+      "requires_ops": [
+        "op_2",
+        "op_4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "key": "measurement_mode",
+            "value": "interferometry"
+          },
+          "description": "Configure Sensofar S neox optical profilometer in interferometry mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_profilometer"
+          },
+          "description": "Align the optical profilometer stage before thickness measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "duration_s": 1.5
+          },
+          "description": "Wait for optical profilometer alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation bench to retrieve the pristine control film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Pick up the pristine undoped control thick-film slide",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Mount the pristine control film onto the optical profilometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_profilometer"
+          },
+          "description": "Capture interferometric thickness profile of the pristine control film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "duration_s": 2
+          },
+          "description": "Wait for interferometric thickness scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer"
+          },
+          "description": "Read film thickness d for the pristine control film",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Unmount the pristine control film from the profilometer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the pristine control film on the measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing bench to retrieve the dried doped thick film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Pick up the dried doped thick-film sample slide",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Mount the dried doped thick-film sample onto the optical profilometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_profilometer"
+          },
+          "description": "Capture interferometric thickness profile of the doped thick film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "duration_s": 2
+          },
+          "description": "Wait for interferometric thickness scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer"
+          },
+          "description": "Read film thickness d for the doped thick film (2-8 um range)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_profilometer",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Unmount the doped thick-film sample from the profilometer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the doped thick-film sample on the measurement bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pristine_control_dish",
+        "spec_pdms_slide_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Optical Profilometry Film Thickness Measurement"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_electrical_prober",
+      "methods_evidence": "The electrical conductivity of micrometre-thick films was determined using the van der Pauw method for isotropic square samples.48 Measurements were performed using a Tektronix Keithley 2400 Source Meter.",
+      "op_id": "op_6",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_electrical_prober"
+      ],
+      "requires_ops": [
+        "op_5"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "key": "measurement_geometry",
+            "value": "van_der_pauw_isotropic_square"
+          },
+          "description": "Configure Keithley 2400 Source Meter prober for van der Pauw isotropic square geometry",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_electrical_prober"
+          },
+          "description": "Perform electrical prober calibration before sample acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical prober calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Pick up the pristine undoped control thick-film slide",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Mount the pristine control film on the van der Pauw probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_electrical_prober"
+          },
+          "description": "Acquire baseline van der Pauw electrical conductivity on pristine control film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for van der Pauw acquisition on pristine control film",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober"
+          },
+          "description": "Read van der Pauw electrical conductivity data for pristine control film",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "object_id": "spec_pristine_control_dish"
+          },
+          "description": "Unmount the pristine control film from the probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_control_dish",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the pristine control film on the measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Pick up the doped thick-film sample slide",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Mount the doped thick-film sample on the van der Pauw probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_electrical_prober"
+          },
+          "description": "Acquire van der Pauw electrical conductivity on sequentially doped thick film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for van der Pauw acquisition on doped thick film",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober"
+          },
+          "description": "Read van der Pauw electrical conductivity data for doped thick film",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrical_prober",
+            "object_id": "spec_pdms_slide_dish"
+          },
+          "description": "Unmount the doped thick-film sample from the probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_slide_dish",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the doped thick-film sample on the measurement bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pristine_control_dish",
+        "spec_pdms_slide_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Van der Pauw Thick-Film Electrical Conductivity Measurement"
+    }
+  ],
+  "paper_id": "p_pmc13202795_thienothiophene_copolymer",
+  "pmcid": "PMC13202795",
+  "required_controls": [],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Microscope glass slide with 1 cm PDMS mold (doped thick-film sample)",
+      "specimen_id": "spec_pdms_slide_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Microscope glass slide with 1 cm PDMS mold (pristine undoped control)",
+      "specimen_id": "spec_pristine_control_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "20 g/L p[(g3TT-T2)-ran-(a10TT-T2)] copolymer in argon-purged chloroform",
+      "specimen_id": "spec_polymer_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "5 mM F4TCNQ dopant solution in argon-purged acetonitrile",
+      "specimen_id": "spec_dopant_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Ambient direct arylation synthesis of thienothiophene based copolymers with mixed alkoxy and oligoether side chains",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Substrate handling tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13202795_thienothiophene_copolymer",
+      "pmcid": "PMC13202795",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 98,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 82.33,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 91.82,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 106.1,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 112,
+          "sim_time_s": 94.14,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 59,
+        "mobile_step_count": 43,
+        "fixed_step_ratio": 0.5784
+      }
+    }
+  }
+}

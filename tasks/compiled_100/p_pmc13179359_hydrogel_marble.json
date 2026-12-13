@@ -1,0 +1,1173 @@
+{
+  "declared_unknowns": [
+    "Chemical reagents, concentrations, temperatures, and durations for HSAM and FSAM silanization of glass microparticles",
+    "Hydrogel synthesis formulations, crosslinkers, curing conditions, specimen diameters, and masses for PAA and PAAm hydrogels",
+    "Exact particle-to-hydrogel diameter ratio used during primary and secondary coating",
+    "Identities and concentrations of red and blue visual dyes",
+    "Exact oil dispensing volumes, flow rates, spreading durations, and complete list of tested oils beyond castor oil and silicone oil",
+    "Mechanical rolling speed, contact force, duration, and particle bed dimensions/mass for primary and secondary coating steps",
+    "Ambient temperature, relative humidity, and exact droplet volumes for sessile and pendant drop measurements",
+    "Instrument brands, models, optical microscope magnifications, and video camera frame rates"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_balance",
+      "device_type": "analytical_balance",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetter",
+      "device_type": "pipetting_station",
+      "station_id": "ws_assembly"
+    },
+    {
+      "device_id": "dev_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_optical_bench",
+      "device_type": "optical_bench",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "soft_matter_microfluidics",
+  "doi": "10.1038/s41467-026-70955-6",
+  "initial_liquids_ul": {
+    "spec_oil_vial": {
+      "castor_oil": 1000
+    },
+    "spec_water_probe_vial": {
+      "deionized_water": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "calibration_and_imaging",
+      "control_role": "reference",
+      "device_id": "dev_microscope",
+      "methods_evidence": "The particle size distributions were determined by optical microscope images (Fig. S1). The diameters of the larger glass beads ranged from 200 to 300 μm (average: 225 ± 18.8 μm), whereas those of the smaller beads ranged from 7 to 50 μm (average: 11.7 ± 9.2 μm).",
+      "op_id": "op_01_particle_sizing_and_wettability_ref",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microscope"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_assembly"
+          },
+          "description": "Navigate to liquid-handling assembly station where the reference plate and probe vial are staged",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "dispense_volume_ul",
+            "value": 10
+          },
+          "description": "Set sessile reference water droplet volume to 10 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Prime the pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Load fresh sterile pipette tip before aspirating deionized water",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "deionized_water",
+            "source_id": "spec_water_probe_vial",
+            "volume_ul": 10
+          },
+          "description": "Aspirate 10 uL deionized water from probe vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_hsam_fsam_ref_plate",
+            "volume_ul": 10
+          },
+          "description": "Dispense 10 uL deionized water onto the HSAM/FSAM reference plate to verify hydrophobicity",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Eject and replace pipette tip after dispensing deionized water",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Pick up the reference plate for optical microscopy sizing and wettability inspection",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "objective_magnification_x",
+            "value": 20
+          },
+          "description": "Set optical microscope magnification to 20x for microparticle size distribution imaging",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "hsam_bead_range_um",
+            "value": "200-300 (avg 225 +/- 18.8)"
+          },
+          "description": "Record target HSAM primary bead diameter range (200-300 um, avg 225 +- 18.8 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "fsam_bead_range_um",
+            "value": "7-50 (avg 11.7 +/- 9.2)"
+          },
+          "description": "Record target FSAM secondary bead diameter range (7-50 um, avg 11.7 +- 9.2 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Mount the reference plate onto the optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_microscope"
+          },
+          "description": "Align and calibrate the optical microscope stage and focus",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Capture particle size distribution and water droplet reference images",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for optical micrograph acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read particle diameter distribution and reference wettability output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Unmount the reference plate from the optical microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_assembly"
+          },
+          "description": "Navigate back to assembly workstation to stow the reference plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_hsam_fsam_ref_plate",
+            "station_id": "ws_assembly"
+          },
+          "description": "Return reference plate to assembly workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_hsam_fsam_ref_plate",
+        "spec_water_probe_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Particle Sizing and Hydrophobicity Reference Calibration"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "negative_control",
+      "device_id": "dev_balance",
+      "methods_evidence": "Bare glass microparticles vs. HSAM-modified glass microparticles and bare hydrogel on glass substrate (exhibits water leakage) vs. HSAM-coated hydrogel marble (confines water); oil-coated PAAm hydrogel marble without secondary FSAM layer vs. full MLM-encapsulated hydrogel.",
+      "op_id": "op_02_bare_hydrogel_control_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_balance"
+      ],
+      "requires_ops": [
+        "op_01_particle_sizing_and_wettability_ref"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for bare control gravimetric baseline",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_balance"
+          },
+          "description": "Tare the analytical microbalance with draft shield closed prior to sample loading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1
+          },
+          "description": "Wait for balance tare stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Pick up the bare unmodified glass bead and uncoated hydrogel control dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open the analytical balance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Mount the bare control dish onto the balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close the analytical balance draft shield lid before weighing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "control_condition",
+            "value": "unmodified_bare_hydrogel_and_beads"
+          },
+          "description": "Log control condition as unmodified bare hydrogel and bare glass beads",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_balance"
+          },
+          "description": "Acquire baseline mass reading for the bare control specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1.5
+          },
+          "description": "Wait for balance mass integration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Read baseline control mass from the analytical balance",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open the analytical balance draft shield lid to unload control dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Unmount the bare control dish from the balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close the analytical balance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_bare_control_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the bare control dish back onto the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bare_control_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Bare Hydrogel and Unmodified Bead Negative Control Baseline"
+    },
+    {
+      "category": "synthesis_and_coating",
+      "control_role": null,
+      "device_id": "dev_balance",
+      "methods_evidence": "Taking advantage of the inherently hydrated layer on hydrogel surfaces, the primary particle layer was prepared by gently rolling the hydrogel over a bed of HSAM particles. Primary HSAM particle diameter: 200–300 µm (avg 225 ± 18.8 µm); primary layer packing density: 88 ± 2% (porosity: 12 ± 2%).",
+      "op_id": "op_03_primary_hsam_coating_and_mass",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_balance"
+      ],
+      "requires_ops": [
+        "op_01_particle_sizing_and_wettability_ref",
+        "op_02_bare_hydrogel_control_assay"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for primary HSAM hydrogel marble weighing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_balance"
+          },
+          "description": "Tare analytical balance with draft shield closed before loading HSAM-coated marble",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1
+          },
+          "description": "Wait for zeroed tare reading",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Pick up the PAA hydrogel dish coated with the primary HSAM (200-300 um) particle layer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Mount the primary HSAM-coated hydrogel marble dish onto the balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "primary_hsam_packing_density_pct",
+            "value": 88
+          },
+          "description": "Record primary HSAM interfacial particle packing density (88 +- 2%, porosity 12 +- 2%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_balance"
+          },
+          "description": "Acquire mass of the primary HSAM-coated hydrogel marble",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1.5
+          },
+          "description": "Wait for stable gravimetric reading",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Read mass of the primary HSAM-coated hydrogel marble",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Unmount the primary HSAM-coated marble dish from the balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the primary HSAM-coated marble dish back onto the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_paa_mlm_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Primary HSAM Particle Layer Coating and Gravimetric Check"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetter",
+      "methods_evidence": "When oil (dyed blue) was subsequently deposited onto the hydrogel marble, it coated the primary particle layer... Owing to meniscus pumping, oil spontaneously spread across the entire hydrogel surface.",
+      "op_id": "op_04_intermediate_oil_deposition_and_imbibition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_03_primary_hsam_coating_and_mass"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect the primary HSAM-coated hydrogel marble",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Pick up the HSAM-coated hydrogel marble dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_assembly"
+          },
+          "description": "Navigate to liquid-handling assembly station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish",
+            "station_id": "ws_assembly"
+          },
+          "description": "Place the HSAM-coated marble dish onto the pipetting station deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "key": "oil_dispense_volume_ul",
+            "value": 50
+          },
+          "description": "Set intermediate nonpolar castor oil dosing volume to 50 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Prime the pipetting station prior to oil aspiration",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Attach clean pipette tip before aspirating nonpolar castor oil",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "castor_oil",
+            "source_id": "spec_oil_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL nonpolar castor oil from the oil stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_paa_mlm_dish",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL nonpolar castor oil onto the HSAM-coated hydrogel marble to initiate capillary imbibition and meniscus pumping",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter"
+          },
+          "description": "Change pipette tip after oil dispensing to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetter"
+          },
+          "description": "Start timed imbibition dwell sequence for uniform oil spreading across the primary particle interstices",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetter",
+            "duration_s": 2.5
+          },
+          "description": "Wait for meniscus pumping and spontaneous oil film spreading across the marble surface",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Pick up the oil-coated hydrogel marble dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation for secondary FSAM coating",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the oil-coated marble dish on the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_paa_mlm_dish",
+        "spec_oil_vial"
+      ],
+      "station_id": "ws_assembly",
+      "title": "Intermediate Nonpolar Oil Deposition and Meniscus Pumping Spread"
+    },
+    {
+      "category": "coating_and_imaging",
+      "control_role": null,
+      "device_id": "dev_microscope",
+      "methods_evidence": "To address this, we introduced a secondary particle layer treated with a fluorinated self-assembled monolayer (FSAM), which possesses a lower surface energy than oil. This secondary particle layer successfully stabilized the oil layer and yielded a sandwich-like MLM shell with a solid outer surface. Secondary FSAM particle diameter: 7–50 µm (avg 11.7 ± 9.2 µm).",
+      "op_id": "op_05_secondary_fsam_shell_and_microscopy",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microscope"
+      ],
+      "requires_ops": [
+        "op_01_particle_sizing_and_wettability_ref",
+        "op_04_intermediate_oil_deposition_and_imbibition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation after secondary FSAM (7-50 um) particle application",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Pick up the completed sandwich-like MLM-encapsulated hydrogel marble dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation for optical microscopy of the MLM shell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "secondary_fsam_mean_diameter_um",
+            "value": 11.7
+          },
+          "description": "Set nominal secondary FSAM outer particle mean diameter parameter to 11.7 um (range 7-50 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Mount the MLM-encapsulated hydrogel marble dish on the calibrated optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Capture optical micrographs confirming continuous oil layer stabilization under the outer FSAM shell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for optical microscope image capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read optical microscopy inspection metrics for MLM shell continuity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Unmount the MLM marble dish from the optical microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the MLM marble dish back onto the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_paa_mlm_dish"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Secondary FSAM Shell Stabilization and Optical Shell Verification"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_optical_bench",
+      "methods_evidence": "Sessile drop measurements (Table S1) were used to estimate the surface energies of HSAM and FSAM surfaces using Eq. 3... the secondary particle layer produced a solidified outer shell that allowed the MLM-encapsulated hydrogel to slide freely on glass without oil residues (Fig. 2f). Water: γWp = 51.0 mN/m, γWd = 21.8 mN/m; Ethylene glycol: γEGp = 19.0 mN/m, γEGd = 29.0 mN/m.",
+      "op_id": "op_06_interfacial_energy_and_mobility_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_bench"
+      ],
+      "requires_ops": [
+        "op_02_bare_hydrogel_control_assay",
+        "op_05_secondary_fsam_shell_and_microscopy"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to align the sessile/pendant drop and mobility optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Align and calibrate the optical goniometer and video mobility imaging bench",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1
+          },
+          "description": "Wait for optical bench alignment calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_assembly"
+          },
+          "description": "Navigate to assembly workstation to retrieve HSAM/FSAM reference coupon plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Pick up the HSAM/FSAM reference coupon plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Mount the HSAM/FSAM reference plate on the optical bench for sessile drop surface energy measurements",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "water_polar_mN_m",
+            "value": 51
+          },
+          "description": "Configure water polar surface tension component (51.0 mN/m) for surface energy computation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "water_dispersive_mN_m",
+            "value": 21.8
+          },
+          "description": "Configure water dispersive surface tension component (21.8 mN/m)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "ethylene_glycol_polar_mN_m",
+            "value": 19
+          },
+          "description": "Configure ethylene glycol polar surface tension component (19.0 mN/m)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "ethylene_glycol_dispersive_mN_m",
+            "value": 29
+          },
+          "description": "Configure ethylene glycol dispersive surface tension component (29.0 mN/m)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire sessile drop contact angles and surface energy parameters on HSAM and FSAM surfaces",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for sessile drop profile fitting",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read interfacial energy and spreading coefficient data from the optical bench",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_hsam_fsam_ref_plate"
+          },
+          "description": "Unmount the HSAM/FSAM reference plate from the optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_assembly"
+          },
+          "description": "Navigate to assembly workstation to return the reference plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_hsam_fsam_ref_plate",
+            "station_id": "ws_assembly"
+          },
+          "description": "Place the reference plate back onto the assembly workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect the bare control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Pick up the control dish for comparative glass-slide mobility and oil-residue inspection",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Mount the control dish onto the optical bench video mobility stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire video mobility and oil-residue trace for the control specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for control sliding assay acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read control mobility and leakage assay results",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_bare_control_dish"
+          },
+          "description": "Unmount the control dish from the optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to return the control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bare_control_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the control dish back onto the preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Pick up the MLM-encapsulated hydrogel marble dish for glass-slide mobility assay",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Mount the MLM-encapsulated hydrogel marble dish onto the optical bench video mobility stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire video mobility and oil-residue inspection trace for the full MLM-encapsulated hydrogel",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for MLM sliding mobility acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read MLM free-sliding and zero-oil-residue assay results",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_paa_mlm_dish"
+          },
+          "description": "Unmount the MLM marble dish from the optical bench for clean closeout",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation for final specimen stowage",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_paa_mlm_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the MLM marble dish back onto the preparation workstation leaving all ports unloaded and hands empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_hsam_fsam_ref_plate",
+        "spec_bare_control_dish",
+        "spec_paa_mlm_dish"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Interfacial Energy Sessile/Pendant Drop and Glass-Slide Mobility Assay"
+    }
+  ],
+  "paper_id": "p_pmc13179359_hydrogel_marble",
+  "pmcid": "PMC13179359",
+  "required_controls": [
+    "reference",
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.045,
+      "name": "PAA Hydrogel Specimen in Primary HSAM / MLM Assembly Dish",
+      "specimen_id": "spec_paa_mlm_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.045,
+      "name": "Bare Glass Beads and Uncoated Hydrogel Control Dish",
+      "specimen_id": "spec_bare_control_dish"
+    },
+    {
+      "initial_station_id": "ws_assembly",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.035,
+      "name": "HSAM and FSAM Particle-Zone Reference Glass Plate",
+      "specimen_id": "spec_hsam_fsam_ref_plate"
+    },
+    {
+      "initial_station_id": "ws_assembly",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.025,
+      "name": "Nonpolar Castor Oil Reagent Vial",
+      "specimen_id": "spec_oil_vial"
+    },
+    {
+      "initial_station_id": "ws_assembly",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.025,
+      "name": "Deionized Water Probe Vial",
+      "specimen_id": "spec_water_probe_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_assembly",
+    "ws_characterization"
+  ],
+  "title": "Multi-layered marble for hydrogel encapsulation",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13179359_hydrogel_marble",
+      "pmcid": "PMC13179359",
+      "discipline": "soft_matter_microfluidics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 112,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 95.0,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 110.13,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 148.1,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 148,
+          "sim_time_s": 114.02,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_assembly",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_assembly": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 70,
+        "mobile_step_count": 67,
+        "fixed_step_ratio": 0.5109
+      }
+    }
+  }
+}

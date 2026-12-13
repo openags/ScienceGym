@@ -1,0 +1,1387 @@
+{
+  "declared_unknowns": [
+    "Spin-coater acceleration/ramp rates (rpm s-1) for SAM, perovskite, and passivation spin-coating steps",
+    "Dispense height, rate, and nozzle alignment for the 200 uL antisolvent drop at 25 s during perovskite spin coating",
+    "Thermal ALD chamber temperature, precursor identities, and pulse/purge cycle timings for 20 nm SnOx deposition",
+    "Vacuum base pressure and substrate-to-source distance during C60 and Ag thermal evaporation",
+    "UV-ozone lamp power/wavelength and glovebox O2/H2O ppm thresholds",
+    "Exact heating/cooling ramp rates and soak dwell times at -40 C and +85 C in the 500-cycle rapid thermal cycling test",
+    "FTO substrate dimensions (length, width, thickness) and detergent concentration/composition"
+  ],
+  "devices": [
+    {
+      "device_id": "cleaning_bath_1",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "hotplate_stirrer_1",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "spin_coater_1",
+      "device_type": "spin_coater",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "sputter_evaporator_1",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "electrical_prober_1",
+      "device_type": "electrical_prober",
+      "station_id": "ws_char"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41560-026-01993-z",
+  "initial_liquids_ul": {},
+  "journal": "Nature Energy",
+  "operations": [
+    {
+      "category": "sample_prep",
+      "control_role": null,
+      "device_id": "cleaning_bath_1",
+      "methods_evidence": "Fluorine-doped tin oxide (FTO) glasses were cleaned using detergent, then sonicated in deionized water (10 min), acetone (10 min) and IPA (10 min), respectively. After sonically cleaning, the FTO glasses were dried using a flow of N2 gas... treated with UV-ozone for 30 min and were transferred to the glovebox.",
+      "op_id": "op_1_substrate_cleaning",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control FTO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control FTO substrate in cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning bath lid before operation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "key": "water_sonication_min",
+            "value": 10
+          },
+          "skill": "set_parameter",
+          "{description": "Set DI water sonication duration to 10 min"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "key": "solvent_sonication_min",
+            "value": 10
+          },
+          "skill": "set_parameter",
+          "{description": "Set inert solvent rinse sonication duration to 10 min"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "key": "uv_ozone_duration_min",
+            "value": 30
+          },
+          "skill": "set_parameter",
+          "{description": "Set post-dry UV-ozone activation duration to 30 min"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Start ultrasonic cleaning cycle for control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open cleaning bath lid to retrieve control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount cleaned control FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaned control FTO substrate on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target FTO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target FTO substrate in cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning bath lid before operation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Start ultrasonic cleaning cycle for target substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Open cleaning bath lid to retrieve target substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount cleaned target FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaned target FTO substrate on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "cleaning_bath_1"
+          },
+          "description": "Close cleaning bath lid at end of cleaning operation",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_prep",
+      "title": "FTO Substrate Ultrasonic Cleaning and Surface Activation"
+    },
+    {
+      "category": "solution_prep",
+      "control_role": null,
+      "device_id": "hotplate_stirrer_1",
+      "methods_evidence": "For the control perovskite solution, 1.7 mmol Cs0.05MA0.05FA0.9PbI3 and 10 mg MACl were dissolved using 1 ml mixed DMF and DMSO solvents (4:1 v/v), and the solution was stirred at 60 C for 4 h. The solution was filtered through a 0.22-um hydrophobic PTFE filter before use. The target solution was prepared by adding 0.5, 1, 1.5 and 2 mg of 4-(Phenylazo)benzoic acid... SAM and 3-MTPAI (1.5 mg ml-1) and PDAI2 (0.5 mg ml-1) mixed solutions were stirred at 25 C for 12 h before use.",
+      "op_id": "op_2_precursor_stirring",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_target_precursor_vial"
+          },
+          "description": "Pick Ca-Abz perovskite precursor buffer vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "spec_target_precursor_vial"
+          },
+          "description": "Mount precursor vial onto hotplate stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "skill": "set_parameter",
+          "{description": "Set heated stirring temperature to 60 C"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "stir_duration_h",
+            "value": 4
+          },
+          "skill": "set_parameter",
+          "{description": "Set precursor stirring duration to 4 h"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "additive_loading_mg",
+            "value": 1.5
+          },
+          "skill": "set_parameter",
+          "{description": "Record Ca-Abz isomer additive loading at 1.5 mg per ml"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "ptfe_filter_um",
+            "value": 0.22
+          },
+          "skill": "set_parameter",
+          "{description": "Record 0.22 um hydrophobic PTFE filtration step"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "hotplate_stirrer_1"
+          },
+          "description": "Start heated magnetic stirring of precursor vial",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "duration_s": 2
+          },
+          "description": "Wait for heated precursor stirring step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "spec_target_precursor_vial"
+          },
+          "description": "Unmount precursor buffer vial from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_target_precursor_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place precursor buffer vial back on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_sam_passivation_vial"
+          },
+          "description": "Pick SAM and passivation buffer vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "spec_sam_passivation_vial"
+          },
+          "description": "Mount SAM and passivation vial onto hotplate stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "skill": "set_parameter",
+          "{description": "Set ambient stirring temperature to 25 C"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "stir_duration_h",
+            "value": 12
+          },
+          "skill": "set_parameter",
+          "{description": "Set SAM/passivation stirring duration to 12 h"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "hotplate_stirrer_1"
+          },
+          "description": "Start ambient magnetic stirring of SAM and passivation buffer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "duration_s": 2
+          },
+          "description": "Wait for ambient stirring step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "spec_sam_passivation_vial"
+          },
+          "description": "Unmount SAM and passivation vial from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sam_passivation_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place SAM and passivation vial back on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_target_precursor_vial",
+        "spec_sam_passivation_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Heated and Ambient Stirring of Perovskite Precursor and Buffer Vials"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "spin_coater_1",
+      "methods_evidence": "The SAM was prepared by spin-coating 100 ul mixed SAM solution at 3,000 rpm for 30 s and annealed at 100 C for 10 min. The perovskite precursor solution (100 ul) was spin coated at 1,000 rpm for 10 s and 5,000 rpm for 30 s, and the 200 ul CB was dropped at 25 s and annealed at 100 C for 45 min. 3-MTPAI and PDAI2 mixed solutions (100 ul) were spin coated on the perovskite film at 4,000 rpm for 30 s and annealed at 100 C for 5 min.",
+      "op_id": "op_3_spin_coating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_substrate_cleaning",
+        "op_2_precursor_stirring"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid before loading substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to fetch control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick cleaned control FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station with control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control FTO substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid before coating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "sam_spin_rpm",
+            "value": 3000
+          },
+          "skill": "set_parameter",
+          "{description": "Set SAM spin-coating speed to 3000 rpm"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "perovskite_spin_rpm",
+            "value": 5000
+          },
+          "skill": "set_parameter",
+          "{description": "Set main perovskite spin-coating speed to 5000 rpm"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "antisolvent_drop_time_s",
+            "value": 25
+          },
+          "skill": "set_parameter",
+          "{description": "Set antisolvent drop timing to 25 s"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "passivation_spin_rpm",
+            "value": 4000
+          },
+          "skill": "set_parameter",
+          "{description": "Set passivation spin-coating speed to 4000 rpm"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "anneal_temperature_c",
+            "value": 100
+          },
+          "skill": "set_parameter",
+          "{description": "Set post-spin annealing temperature to 100 C"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "perovskite_anneal_min",
+            "value": 45
+          },
+          "skill": "set_parameter",
+          "{description": "Set perovskite annealing duration to 45 min"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Start spin-coating and annealing sequence for control film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid to unload control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount spin-coated control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to stage control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place spin-coated control substrate on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick cleaned target FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station with target substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target FTO substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid before coating target film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Start spin-coating and annealing sequence for target Ca-Abz film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for target spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid to unload target substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount spin-coated target substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to stage target substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place spin-coated target substrate on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Return to fabrication station to close spin coater lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid at end of operation",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_fab",
+      "title": "Glovebox Spin-Coating and Annealing of SAM, Perovskite, and Passivation Layers"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "sputter_evaporator_1",
+      "methods_evidence": "After that, a 40 nm layer of C60 (0.03-0.05 nm s-1), a 20 nm layer of SnOx and a 100 nm layer of Ag (1-2 nm s-1) were sequentially evaporated using a metal mask. The SnOx was deposited by thermal atomic layer deposition. The C60 and Ag were thermally deposited using vacuum evaporation.",
+      "op_id": "op_4_electrode_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_spin_coating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Open vacuum evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to fetch control stack",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick spin-coated control device stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station with control device stack",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control stack with shadow mask in evaporator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Close vacuum evaporator lid before pumpdown and deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "key": "c60_thickness_nm",
+            "value": 40
+          },
+          "skill": "set_parameter",
+          "{description": "Set C60 electron transport layer thickness to 40 nm"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "key": "c60_rate_nm_s",
+            "value": 0.04
+          },
+          "skill": "set_parameter",
+          "{description": "Set C60 evaporation rate to 0.04 nm/s"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "key": "snox_ald_thickness_nm",
+            "value": 20
+          },
+          "skill": "set_parameter",
+          "{description": "Set SnOx buffer layer thickness to 20 nm"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "key": "ag_thickness_nm",
+            "value": 100
+          },
+          "skill": "set_parameter",
+          "{description": "Set Ag top electrode thickness to 100 nm"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "key": "ag_rate_nm_s",
+            "value": 1.5
+          },
+          "skill": "set_parameter",
+          "{description": "Set Ag evaporation rate to 1.5 nm/s"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Start sequential C60/SnOx/Ag deposition on control cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for vacuum deposition cycle on control cell",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Open vacuum evaporator lid to unload control cell",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount metallized control cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to stage control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place metallized control cell on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick spin-coated target device stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station with target device stack",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target stack with shadow mask in evaporator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Close vacuum evaporator lid before deposition on target cell",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Start sequential C60/SnOx/Ag deposition on target cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for vacuum deposition cycle on target cell",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Open vacuum evaporator lid to unload target cell",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount metallized target cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to stage target cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place metallized target cell on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Return to fabrication station to close evaporator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "sputter_evaporator_1"
+          },
+          "description": "Close vacuum evaporator lid at end of deposition operation",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_fab",
+      "title": "Vacuum Deposition of C60, SnOx, and Ag Top Electrodes"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "electrical_prober_1",
+      "methods_evidence": "J-V curves were measured under AM 1.5 G illumination from a solar simulator (EnliTech, SS-X50, with A+ spectrum) and a Keithley 2400 source meter; the light intensity was calibrated through a reference silicon solar cell obtained from National Institute of Standards and Technology (America)... The J-V curves were scanned with a 9.82 mm2 metal aperture area in a glovebox.",
+      "op_id": "op_5_simulator_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nist_si_ref"
+          },
+          "description": "Pick NIST-traceable reference silicon solar cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_nist_si_ref"
+          },
+          "description": "Mount NIST reference silicon cell onto solar prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "spectrum_standard",
+            "value": "AM1.5G_A+"
+          },
+          "skill": "set_parameter",
+          "{description": "Select AM 1.5 G A+ solar simulator spectrum"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "irradiance_mw_cm2",
+            "value": 100
+          },
+          "skill": "set_parameter",
+          "{description": "Set target irradiance to 100 mW/cm2 (1 sun)"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "aperture_area_mm2",
+            "value": 9.82
+          },
+          "skill": "set_parameter",
+          "{description": "Set active metal aperture mask area to 9.82 mm2"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Calibrate solar simulator intensity against NIST reference cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for irradiance calibration to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Read calibrated irradiance reference value",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_nist_si_ref"
+          },
+          "description": "Unmount NIST reference silicon cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nist_si_ref",
+            "station_id": "ws_char"
+          },
+          "description": "Place NIST reference silicon cell back on characterization station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nist_si_ref"
+      ],
+      "station_id": "ws_char",
+      "title": "Solar Simulator Intensity Calibration with NIST Reference Silicon Cell"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "electrical_prober_1",
+      "methods_evidence": "The J-V curves were measured for both forward (-0.1 to 1.22 V) and reverse (1.22 to -0.1 V) scans. The scan rate was 20 mV s-1 with a dwell time of 10 ms per point... TPC and TPV were measured through a transient photocurrent/voltage tester (laser 570 nm)... According to the ISOS light-cycling protocol (ISOS-LC-2), we employed 24-h cycles (12 h light and 12 h dark) to mimic the daily sun cycle at a fixed temperature of 65 C.",
+      "op_id": "op_6_jv_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "electrical_prober_1"
+      ],
+      "requires_ops": [
+        "op_4_electrode_deposition",
+        "op_5_simulator_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to fetch finished control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick finished control perovskite solar cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control cell under 9.82 mm2 aperture on electrical prober",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "voltage_min_v",
+            "value": -0.1
+          },
+          "skill": "set_parameter",
+          "{description": "Set J-V scan lower bound to -0.1 V"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "voltage_max_v",
+            "value": 1.22
+          },
+          "skill": "set_parameter",
+          "{description": "Set J-V scan upper bound to 1.22 V"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "scan_rate_mv_s",
+            "value": 20
+          },
+          "skill": "set_parameter",
+          "{description": "Set J-V scan rate to 20 mV/s"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "dwell_time_ms",
+            "value": 10
+          },
+          "skill": "set_parameter",
+          "{description": "Set J-V dwell time to 10 ms per point"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "tpc_tpv_laser_nm",
+            "value": 570
+          },
+          "skill": "set_parameter",
+          "{description": "Set TPC/TPV excitation wavelength to 570 nm"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "key": "isos_lc2_temp_c",
+            "value": 65
+          },
+          "skill": "set_parameter",
+          "{description": "Set ISOS-LC-2 light-cycling stage temperature to 65 C"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Acquire forward/reverse J-V and stability data for control cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "duration_s": 2
+          },
+          "description": "Wait for control cell J-V and transient acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Read control cell J-V and stability metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount control cell from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to return control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place control cell back on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick finished Ca-Abz target perovskite solar cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with target cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target cell under 9.82 mm2 aperture on electrical prober",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Acquire forward/reverse J-V and stability data for target Ca-Abz cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "duration_s": 2
+          },
+          "description": "Wait for target cell J-V and transient acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1"
+          },
+          "description": "Read target Ca-Abz cell J-V and stability metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "electrical_prober_1",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount target cell from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to return target cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place target cell back on preparation bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_char",
+      "title": "Calibrated J-V, Transient, and ISOS-LC-2 Characterization of Control vs. Target Cells"
+    }
+  ],
+  "paper_id": "p_pmc13121018_perovskite_isomers",
+  "pmcid": "PMC13121018",
+  "required_controls": [
+    "calibration"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Control Unmodified Cs0.05MA0.05FA0.9PbI3 FTO Cell",
+      "specimen_id": "spec_fto_control"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Target Ca-Abz Isomer-Modified FTO Perovskite Cell",
+      "specimen_id": "spec_fto_target"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Filtered Perovskite Precursor Buffer Vial (with Ca-Abz)",
+      "specimen_id": "spec_target_precursor_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "SAM and Passivation Mixed Buffer Vial",
+      "specimen_id": "spec_sam_passivation_vial"
+    },
+    {
+      "initial_station_id": "ws_char",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.06,
+      "name": "NIST-Traceable Reference Silicon Solar Cell",
+      "specimen_id": "spec_nist_si_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_char"
+  ],
+  "title": "Photoswitchable isomers to improve grain boundary resilience and perovskite solar cells stability under light cycling",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Precision Substrate Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_char",
+      "kind": "aperture_mask",
+      "name": "9.82 mm2 J-V Metal Aperture Mask",
+      "tool_id": "tool_aperture_mask"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13121018_perovskite_isomers",
+      "pmcid": "PMC13121018",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 138,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 114.42,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 131.4,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 167.62,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 179,
+          "sim_time_s": 129.61,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fab",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_char"
+        ],
+        "station_owner": {
+          "ws_fab": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_char": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 110,
+        "mobile_step_count": 61,
+        "fixed_step_ratio": 0.6433
+      }
+    }
+  }
+}

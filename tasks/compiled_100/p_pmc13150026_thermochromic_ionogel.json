@@ -1,0 +1,1442 @@
+{
+  "declared_unknowns": [
+    "UV-curing duration for the second ATI-BN layer (365 nm, 48 W) is not specified in the provided excerpt.",
+    "Cooling bath medium and temperature for the second UV-curing step are truncated in the Methods text ('performed in an ic...').",
+    "Ultrasonic dissolution temperature, power, frequency, and duration for both ATI-B and ATI-BN precursor solutions are not reported.",
+    "Nitrogen purging flow rate and duration for dissolved oxygen removal are not specified.",
+    "Stock concentration/solvent dilution details for dispensing solid NIPAM (17.6 mmol) and trace Irgacure 1173 / EGDMA (0.05 mol%) are not reported in the Methods excerpt.",
+    "UV-Vis-NIR scan wavelength range, step size, and temperature ramp/equilibration rate across 20-45 °C are not reported.",
+    "Xenon-lamp irradiance (W m-2) and exposure duration, contact-angle droplet volume, 90° peel test rate (mm min-1), and lateral dimensions of the glass mold, substrates, graphene heating sheet, and Cu electrodes are not reported."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_ultrasonic",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_uv_curing",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_uv_vis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41467-026-70830-4",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_ultrasonic",
+      "methods_evidence": "Firstly, 23.4 mmol of BA was ultrasonically dissolved in 5.1 mmol of [Emim][TFSI]. Irgacure 1173 (0.05 mol% relative to monomer) and the cross-linker ethylene glycol dimethacrylate (EGDMA, 0.05 mol% relative to monomer) were added to form the ATI-B precursor solution. After nitrogen purging to remove dissolved oxygen... The ATI-BN precursor solution was prepared by ultrasonically dissolving 15.6 mmol of BA and 17.6 mmol of NIPAM in 2.5 mmol of [Emim][TFSI], with Irgacure 1173 and EGDMA added at the same 0.05 mol% (relative to monomer). Following dissolved oxygen removal...",
+      "op_id": "op_1_precursor_dissolution_degas",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to the precursor preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_b_vial"
+          },
+          "description": "Pick the ATI-B precursor vial (23.4 mmol BA, 5.1 mmol [Emim][TFSI], 0.05 mol% Irgacure 1173/EGDMA).",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Open the ultrasonic dissolution bath lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "object_id": "spec_ati_b_vial"
+          },
+          "description": "Mount the ATI-B precursor vial in the ultrasonic bath.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Close the ultrasonic bath lid before processing.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "key": "process_mode",
+            "value": "ultrasonic_dissolution"
+          },
+          "description": "Select ultrasonic dissolution mode for ATI-B precursor.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "key": "purge_gas",
+            "value": "N2_oxygen_removal"
+          },
+          "description": "Configure nitrogen purge gas flow for dissolved oxygen removal.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Start ultrasonic dissolution and N2 degassing of ATI-B precursor.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "duration_s": 2
+          },
+          "description": "Wait for ATI-B dissolution and degassing completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Stop ultrasonic dissolution and N2 purge for ATI-B.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Open the ultrasonic bath lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "object_id": "spec_ati_b_vial"
+          },
+          "description": "Unmount the degassed ATI-B precursor vial.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Close the ultrasonic bath lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_b_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the degassed ATI-B precursor vial on the preparation station.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_bn_vial"
+          },
+          "description": "Pick the ATI-BN precursor vial (15.6 mmol BA, 17.6 mmol NIPAM, 2.5 mmol [Emim][TFSI], 0.05 mol% Irgacure 1173/EGDMA).",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Open the ultrasonic dissolution bath lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "object_id": "spec_ati_bn_vial"
+          },
+          "description": "Mount the ATI-BN precursor vial in the ultrasonic bath.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Close the ultrasonic bath lid before processing.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "key": "process_mode",
+            "value": "ultrasonic_dissolution"
+          },
+          "description": "Select ultrasonic dissolution mode for ATI-BN precursor.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "key": "purge_gas",
+            "value": "N2_oxygen_removal"
+          },
+          "description": "Configure nitrogen purge gas flow for dissolved oxygen removal.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Start ultrasonic dissolution and N2 degassing of ATI-BN precursor.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "duration_s": 2
+          },
+          "description": "Wait for ATI-BN dissolution and degassing completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Stop ultrasonic dissolution and N2 purge for ATI-BN.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Open the ultrasonic bath lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic",
+            "object_id": "spec_ati_bn_vial"
+          },
+          "description": "Unmount the degassed ATI-BN precursor vial.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ultrasonic"
+          },
+          "description": "Close the ultrasonic bath lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_bn_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the degassed ATI-BN precursor vial on the preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ati_b_vial",
+        "spec_ati_bn_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonic Dissolution and N2 Degassing of ATI-B and ATI-BN Precursors"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_uv_curing",
+      "methods_evidence": "this solution was injected into a sealed glass mold (1 mm silicone spacer) and cured under UV light (365 nm, 24 W) for 60 s. Subsequently, the mold was disassembled, and the spacer was replaced with a 2 mm one... this solution was injected into the mold and subjected to in situ UV-curing (365 nm, 48 W). Due to significant exothermic heat release during NIPAM radical polymerization in [Emim][TFSI], this curing step was performed in an ic...",
+      "op_id": "op_2_sequential_uv_curing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_dissolution_degas"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve degassed ATI-B precursor.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_b_vial"
+          },
+          "description": "Pick the degassed ATI-B precursor vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport ATI-B precursor vial to the UV-curing mold station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_b_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place ATI-B precursor vial beside the 1 mm glass mold.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve the precursor injection syringe.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_syringe"
+          },
+          "description": "Pick the precursor transfer syringe for mold injection.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Bring the transfer syringe to the UV-curing station and inject ATI-B into the 1 mm sealed glass mold.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_syringe",
+            "station_id": "ws_process"
+          },
+          "description": "Stage the transfer syringe after ATI-B mold injection.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI-B-filled 1 mm sealed glass mold assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Open the UV-curing chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the 1 mm glass mold assembly inside the UV chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Close the UV-curing chamber lid before irradiation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Set UV wavelength to 365 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "uv_power_w",
+            "value": 24
+          },
+          "description": "Set first-step UV power to 24 W for ATI-B supporting layer.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "spacer_thickness_mm",
+            "value": 1
+          },
+          "description": "Configure 1 mm silicone spacer thickness for ATI-B layer.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "curing_time_s",
+            "value": 60
+          },
+          "description": "Set ATI-B UV-curing duration to 60 s.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Start first-step 365 nm UV curing of ATI-B supporting layer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "duration_s": 2
+          },
+          "description": "Wait for first-step UV-curing cycle completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Stop UV curing after ATI-B polymerization.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Open the UV-curing chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the cured ATI-B mold assembly for spacer swap to 2 mm.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Close the UV-curing chamber lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_process"
+          },
+          "description": "Place the mold assembly on the process bench to replace the 1 mm spacer with a 2 mm spacer.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve degassed ATI-BN precursor.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_bn_vial"
+          },
+          "description": "Pick the degassed ATI-BN precursor vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport ATI-BN precursor vial to the re-spaced 2 mm mold for injection.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_bn_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place ATI-BN precursor vial beside the 2 mm re-spaced mold after injection.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI-BN-injected 2 mm glass mold assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Open the UV-curing chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the 2 mm glass mold assembly inside the UV chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Close the UV-curing chamber lid before irradiation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "uv_power_w",
+            "value": 48
+          },
+          "description": "Set second-step UV power to 48 W for ATI-BN thermochromic layer.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "spacer_thickness_mm",
+            "value": 2
+          },
+          "description": "Configure 2 mm silicone spacer thickness for ATI-BN layer.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "key": "thermal_management",
+            "value": "cooling_bath_exothermic_control"
+          },
+          "description": "Enable cooling bath control during exothermic NIPAM polymerization.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Start second-step 365 nm in situ UV curing of ATI-BN layer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "duration_s": 2
+          },
+          "description": "Wait for second-step UV-curing cycle completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Stop UV curing after ATI-BN layer polymerization.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Open the UV-curing chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the demolded ATI smart window coupon.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_curing"
+          },
+          "description": "Close the UV-curing chamber lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_process"
+          },
+          "description": "Place the fabricated ATI smart window coupon on the process station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ati_b_vial",
+        "spec_ati_bn_vial",
+        "spec_ati_window"
+      ],
+      "station_id": "ws_process",
+      "title": "Mold Injection and Two-Step Sequential 365 nm UV-Curing of ATI Ionogel"
+    },
+    {
+      "category": "calibration_and_baseline",
+      "control_role": "reference",
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "UV-Vis-NIR transmittance spectra of ATI-based windows at 20–45°C... At 20 °C, ATI is highly transparent with a solar transmittance (Tsol) of 75.7%... Under simulated sunlight (xenon lamp), the model house equipped with ATI smart window exhibits a slower heating rate compared to the tempered glass reference house",
+      "op_id": "op_3_uvvis_cal_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_sequential_uv_curing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the optical and electrical measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "temperature_c",
+            "value": 20
+          },
+          "description": "Set spectrophotometer stage temperature to 20 °C ambient reference prior to calibration and baseline.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Run optical calibration on the UV-Vis-NIR spectrophotometer with lid closed.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for spectrophotometer calibration completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Pick the bare tempered glass reference coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Mount the tempered glass reference coupon in the optical path.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid before baseline scan.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire 20 °C baseline spectrum against the bare tempered glass reference.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for 20 °C UV-Vis-NIR baseline acquisition.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Unmount the tempered glass reference coupon.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the tempered glass reference coupon back at the measurement station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_glass_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate UV-Vis-NIR Spectrophotometer and Record 20 °C Tempered Glass Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "UV-Vis-NIR transmittance spectra of ATI-based windows at 20–45°C... At 20 °C, ATI is highly transparent with a solar transmittance (Tsol) of 75.7%. When warmed up to 45°C, ATI undergoes a transparency transition, and Tsol decreases to 18.9%, showing a notable ΔTsol of 56.8%. Similarly, the luminous transmittance (Tlum) of ATI shows a ΔTlum of up to 78.3%.",
+      "op_id": "op_4_uvvis_thermochromic_switching",
+      "requires_background_of": [
+        "dev_uv_vis"
+      ],
+      "requires_calibration_of": [
+        "dev_uv_vis"
+      ],
+      "requires_ops": [
+        "op_2_sequential_uv_curing",
+        "op_3_uvvis_cal_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the process station to retrieve the fabricated ATI window coupon.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI smart window coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the ATI smart window coupon to the measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the ATI smart window coupon into the spectrophotometer holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire UV-Vis-NIR transmittance spectrum at 20 °C transparent state (Tsol = 75.7%).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for 20 °C UV-Vis-NIR sample scan completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read 20 °C transparent-state UV-Vis-NIR transmittance data.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the ATI smart window coupon before stepping temperature to 45 °C.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATI smart window coupon on the measurement station during 45 °C baseline refresh.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "temperature_c",
+            "value": 45
+          },
+          "description": "Step spectrophotometer stage temperature to 45 °C (above LCST 28–41 °C).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Re-calibrate UV-Vis-NIR spectrophotometer at 45 °C.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 45 °C calibration completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Pick the bare tempered glass reference coupon for 45 °C baseline refresh.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Mount the tempered glass reference coupon for 45 °C baseline acquisition.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire 45 °C baseline spectrum against the bare tempered glass reference.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for 45 °C UV-Vis-NIR baseline acquisition.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_glass_ref"
+          },
+          "description": "Unmount the tempered glass reference coupon.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the tempered glass reference coupon back on the measurement station.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI smart window coupon for 45 °C opaque-state measurement.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the ATI smart window coupon for 45 °C measurement.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire UV-Vis-NIR transmittance spectrum at 45 °C opaque state (Tsol = 18.9%, ΔTsol = 56.8%, ΔTlum = 78.3%).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for 45 °C UV-Vis-NIR sample scan completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read 45 °C opaque-state UV-Vis-NIR transmittance data.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis-NIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the ATI smart window coupon.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis-NIR sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATI smart window coupon back at the measurement station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ati_window",
+        "spec_glass_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure Temperature-Dependent UV-Vis-NIR Transmittance (20 °C and 45 °C)"
+    },
+    {
+      "category": "calibration",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "the conductive heating layer employs a flexible graphene heating sheet driven by a direct current (DC) power supply... The DC voltage for the conductive Joule heating layer is 24 V.",
+      "op_id": "op_5_prober_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_uvvis_thermochromic_switching"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Ensure robot is at the measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "heating_mode",
+            "value": "indirect_graphene_dc"
+          },
+          "description": "Configure indirect Joule heating mode (flexible patterned graphene heating sheet).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "dc_voltage_v",
+            "value": 24
+          },
+          "description": "Set indirect DC drive voltage to 24 V prior to electrical prober calibration.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate the electrical source-measure prober station prior to DC Joule heating testing.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical prober calibration completion.",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [],
+      "station_id": "ws_measure",
+      "title": "Calibrate Electrical Source-Measure Prober for Joule Heating Tests"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "the conductive heating layer employs a flexible graphene heating sheet driven by a direct current (DC) power supply... The DC voltage for the conductive Joule heating layer is 24 V. ... a high-frequency alternating current was applied to the ATI here using two Cu electrodes and an alternating current (AC) power supply (Fig. 6d). Within 15 s after applying voltage (180 V, 10 kHz), the local temperature of the ATI reaches up to 55°C and undergoes a complete transparent-to-opaque transition",
+      "op_id": "op_6_joule_heating_switching",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_uvvis_thermochromic_switching",
+        "op_5_prober_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Ensure robot is at the measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI smart window coupon with patterned graphene heating sheet.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the ATI smart window coupon onto the electrical probe stage for 24 V DC indirect heating.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Apply 24 V DC drive to the graphene heating sheet and acquire indirect Joule heating switching data.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for indirect 24 V DC Joule heating localized transparent-to-opaque actuation.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read 24 V DC indirect Joule heating electrical and switching response.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Turn off 24 V DC drive before reconfiguring for direct AC Cu-electrode heating.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the ATI smart window coupon to swap to direct Cu-electrode configuration.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATI smart window coupon on the measurement station while configuring AC excitation.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "heating_mode",
+            "value": "direct_cu_electrodes_ac"
+          },
+          "description": "Configure direct Joule heating mode using two Cu electrodes and AC supply.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ac_voltage_v",
+            "value": 180
+          },
+          "description": "Set direct AC Joule heating voltage to 180 V.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ac_frequency_hz",
+            "value": 10000
+          },
+          "description": "Set direct AC excitation frequency to 10 kHz.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "actuation_time_s",
+            "value": 15
+          },
+          "description": "Set direct AC actuation window to 15 s.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "target_temperature_c",
+            "value": 55
+          },
+          "description": "Set target local self-heating temperature to 55 °C (complete transparent-to-opaque transition above LCST).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Re-calibrate electrical prober after switching to 180 V / 10 kHz AC mode.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AC-mode electrical prober calibration completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window"
+          },
+          "description": "Pick the ATI smart window coupon fitted with two Cu electrodes.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Mount the ATI smart window coupon onto the electrical probe stage for 180 V AC direct heating.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Apply 180 V, 10 kHz AC excitation and acquire direct Joule heating transition (reaching 55 °C within 15 s).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for direct 180 V / 10 kHz AC transparent-to-opaque transition.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read direct AC Joule heating response at 55 °C opaque state.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Turn off 180 V AC excitation on the electrical prober.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ati_window"
+          },
+          "description": "Unmount the ATI smart window coupon from the electrical prober.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ati_window",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATI smart window coupon back at the measurement station for clean closeout.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ati_window"
+      ],
+      "station_id": "ws_measure",
+      "title": "Dual-Modal DC (24 V) and AC (180 V, 10 kHz) Joule Heating Optical Switching"
+    }
+  ],
+  "paper_id": "p_pmc13150026_thermochromic_ionogel",
+  "pmcid": "PMC13150026",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "ATI-B precursor vial (23.4 mmol BA, 5.1 mmol [Emim][TFSI], 0.05 mol% Irgacure 1173 & EGDMA)",
+      "specimen_id": "spec_ati_b_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "ATI-BN precursor vial (15.6 mmol BA, 17.6 mmol NIPAM, 2.5 mmol [Emim][TFSI], 0.05 mol% Irgacure 1173 & EGDMA)",
+      "specimen_id": "spec_ati_bn_vial"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.12,
+      "name": "Asymmetric thermochromic ionogel (ATI) smart window in sealed glass mold / tempered glass coupon",
+      "specimen_id": "spec_ati_window"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.1,
+      "name": "Bare tempered glass substrate reference coupon",
+      "specimen_id": "spec_glass_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Tough asymmetric thermochromic ionogels via dynamic in situ phase separation for dual-modal smart optical switching",
+  "tools": [
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Precision mold-handling tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "syringe",
+      "name": "Precursor injection transfer syringe",
+      "tool_id": "tool_syringe"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13150026_thermochromic_ionogel",
+      "pmcid": "PMC13150026",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 148,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 96.69,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 109.44,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 123.95,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 112.11,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 5,
+        "fixed_step_count": 112,
+        "mobile_step_count": 41,
+        "fixed_step_ratio": 0.732
+      }
+    }
+  }
+}

@@ -1,0 +1,1092 @@
+{
+  "declared_unknowns": [
+    "Exact mass/volume of CNF or ONF dispersion filtered to fabricate ONF/CNF paper membranes",
+    "Magnetic stirring rpm speeds for oxidation, reduction, V2O5 dispersion, and 12 h PVDF slurry mixing",
+    "Exact DI water volume used during ultrasonic homogenization of freestanding electrodes and exact NMP volume/slurry viscosity/doctor-blade gap for PVDF coating on Ti foil",
+    "Exact DI water and ethanol wash volumes for V2O5 filtration, and exact HCl concentration/volume used to adjust pH to 3",
+    "Duration of open-air 60 C thermal treatment for AC@I2 composite",
+    "Vacuum pressure settings (mbar/Pa) for vacuum filtration and vacuum drying ovens, and freeze-drying temperature/pressure/duration parameters",
+    "Exact dialysis bath volumes and total elapsed dialysis hours (specified only as until no change in resistivity)",
+    "Full set of CV scan rates beyond 1.0 mV s-1, GITT pulse current/pulse time/rest time parameters, shuttle current voltage hold, and truncated in situ EIS / DRT macro parameters"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sonicator",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_vac_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41467-026-74692-8",
+  "initial_liquids_ul": {
+    "spec_cnf_control_cell": {},
+    "spec_electrolyte_vial": {
+      "ZnSO4_2M_electrolyte": 5000
+    },
+    "spec_onf_coin_cell": {},
+    "spec_onf_flask": {
+      "CNF_aqueous_dispersion": 60000
+    },
+    "spec_oxidizer_vial": {
+      "NaIO4_NaCl_buffer": 10000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "0.5 g CNF was dispersed in 60 mL DI water followed by addition of 0.6 g NaIO4 and 2 g NaCl for stirring 2 days dark reaction.",
+      "op_id": "op_1_onf_oxidation_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_volume_ul",
+            "value": 2000
+          },
+          "description": "Configure pipetting station transfer volume to 2000 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling deck lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh sterile pipette tip before reagent aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "NaIO4_NaCl_buffer",
+            "source_id": "spec_oxidizer_vial",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL aqueous oxidizing salt buffer from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_onf_flask",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL oxidizing salt buffer into 60 mL CNF dispersion flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station after reagent dosing",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_oxidizer_vial",
+        "spec_onf_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Oxidizing Reagent Dosing for ONF Biopolymer Synthesis"
+    },
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_sonicator",
+      "methods_evidence": "the active material (AC@I2, V2O5, or LiMn2O4), binder (CNF or ONF), and MWCNTs were dispersed in DI water and homogenized (Ultrasonic homogenizer, SCIENTZ, JY92-IIN, 250 W, 40 min)",
+      "op_id": "op_2_slurry_ultrasonic_homogenization",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_onf_oxidation_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "description": "Open ultrasonic homogenization bath lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep workstation to retrieve ONF dispersion flask",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_flask"
+          },
+          "description": "Pick ONF composite dispersion flask",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport ONF dispersion flask to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "object_id": "spec_onf_flask"
+          },
+          "description": "Mount ONF dispersion flask into ultrasonic homogenization bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "description": "Close ultrasonic bath lid before starting sonication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "key": "power_w",
+            "value": 250
+          },
+          "description": "Set ultrasonic homogenizer power to 250 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "key": "duration_min",
+            "value": 40
+          },
+          "description": "Set ultrasonic homogenization duration to 40 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sonicator"
+          },
+          "description": "Start ultrasonic homogenization cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated ultrasonic homogenization cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sonicator"
+          },
+          "description": "Stop ultrasonic homogenizer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "description": "Open ultrasonic bath lid to unload flask",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "object_id": "spec_onf_flask"
+          },
+          "description": "Unmount homogenized ONF dispersion flask",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to wet-prep workstation with ONF dispersion flask",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place ONF dispersion flask back on wet-prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate back to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "description": "Close ultrasonic bath lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_onf_flask"
+      ],
+      "station_id": "ws_process",
+      "title": "Ultrasonic Homogenization of ONF Composite Dispersion"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_vac_oven",
+      "methods_evidence": "The filter cakes were left at 25 ± 1.5 °C overnight and then dried in a vacuum oven (40 °C for I2 positive electrodes; 60 °C for V2O5 and LiMn2O4) for 18 h.",
+      "op_id": "op_3_electrode_vacuum_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_slurry_ultrasonic_homogenization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Open vacuum oven door with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Pick ONF-based AC@I2 freestanding cathode dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Mount ONF-based AC@I2 cathode dish into vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Close vacuum oven door before thermal evacuation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "temperature_c",
+            "value": 40
+          },
+          "description": "Set vacuum oven drying temperature to 40 C for I2 cathode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "duration_h",
+            "value": 18
+          },
+          "description": "Set vacuum oven drying duration to 18 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Start vacuum drying cycle for ONF cathode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated vacuum drying of ONF cathode",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Stop vacuum oven after ONF cathode drying",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Open vacuum oven door to retrieve dried ONF cathode",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Unmount dried ONF cathode dish from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell",
+            "station_id": "ws_process"
+          },
+          "description": "Place dried ONF cathode dish on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Pick unmodified CNF-based AC@I2 control cathode dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Mount CNF control cathode dish into vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Close vacuum oven door before control cathode drying",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "temperature_c",
+            "value": 40
+          },
+          "description": "Set vacuum oven drying temperature to 40 C for CNF control cathode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "duration_h",
+            "value": 18
+          },
+          "description": "Set vacuum oven drying duration to 18 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Start vacuum drying cycle for CNF control cathode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated vacuum drying of CNF control cathode",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Stop vacuum oven after CNF control drying",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Open vacuum oven door to unload CNF control cathode",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Unmount dried CNF control cathode dish from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell",
+            "station_id": "ws_process"
+          },
+          "description": "Place dried CNF control cathode dish on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Close vacuum oven door after unloading all samples",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_onf_coin_cell",
+        "spec_cnf_control_cell"
+      ],
+      "station_id": "ws_process",
+      "title": "Vacuum Oven Drying of ONF and CNF Control Cathodes"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "using standard CR2025 coin cells comprising a prepared positive electrode (12 mm diameter), GF separator (16 mm diameter), 60 uL of aqueous electrolyte (2 M ZnSO4 for I2 and V2O5 positive electrodes), and zinc negative electrode (12 mm diameter).",
+      "op_id": "op_4_coin_cell_electrolyte_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_electrode_vacuum_drying"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to fetch ONF cathode dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Pick dried ONF cathode coin-cell assembly dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport ONF coin-cell assembly dish to pipetting workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell",
+            "station_id": "ws_prep"
+          },
+          "description": "Place ONF coin-cell dish on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to fetch CNF control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Pick dried CNF control coin-cell assembly dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport CNF control dish to pipetting workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell",
+            "station_id": "ws_prep"
+          },
+          "description": "Place CNF control dish on pipetting deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_volume_ul",
+            "value": 60
+          },
+          "description": "Set electrolyte dosing volume to 60 uL per CR2025 coin cell",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station for electrolyte dosing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip prior to ZnSO4 electrolyte aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ZnSO4_2M_electrolyte",
+            "source_id": "spec_electrolyte_vial",
+            "volume_ul": 60
+          },
+          "description": "Aspirate 60 uL of 2 M ZnSO4 aqueous electrolyte",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_onf_coin_cell",
+            "volume_ul": 60
+          },
+          "description": "Dispense 60 uL of 2 M ZnSO4 electrolyte into ONF CR2025 coin cell",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip between ONF and CNF control coin cells",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ZnSO4_2M_electrolyte",
+            "source_id": "spec_electrolyte_vial",
+            "volume_ul": 60
+          },
+          "description": "Aspirate 60 uL of 2 M ZnSO4 aqueous electrolyte for control cell",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cnf_control_cell",
+            "volume_ul": 60
+          },
+          "description": "Dispense 60 uL of 2 M ZnSO4 electrolyte into CNF control CR2025 coin cell",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after completing electrolyte dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station after coin cell electrolyte dosing",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_electrolyte_vial",
+        "spec_onf_coin_cell",
+        "spec_cnf_control_cell"
+      ],
+      "station_id": "ws_prep",
+      "title": "Aqueous 2 M ZnSO4 Electrolyte Dosing for CR2025 Coin Cells"
+    },
+    {
+      "category": "electrochemical_characterization",
+      "control_role": "baseline_control",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Electrochemical measurements were carried out on a battery testing system (NEWARE, CT-4008T) and an electrochemical workstation (CH Instruments, CHI760E)... Galvanostatic charge-discharge (GCD) tests were conducted within a voltage window of 0.6-1.6 V (vs. Zn2+/Zn)... EIS was performed across a frequency range of 10^5-10^-1 Hz with a voltage amplitude of 5 mV and a total of 60 data points",
+      "op_id": "op_5_electrochem_cnf_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_4_coin_cell_electrolyte_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to electrochemical characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat channel before running coin cell measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration routine to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep bench to retrieve assembled CNF control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Pick assembled CNF control CR2025 coin cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport CNF control coin cell to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Mount CNF control coin cell onto potentiostat 3-electrode/cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "voltage_min_v",
+            "value": 0.6
+          },
+          "description": "Set lower cutoff voltage to 0.6 V vs. Zn2+/Zn",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "voltage_max_v",
+            "value": 1.6
+          },
+          "description": "Set upper cutoff voltage to 1.6 V vs. Zn2+/Zn",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_amplitude_mv",
+            "value": 5
+          },
+          "description": "Set EIS perturbation amplitude to 5 mV (10^5 to 10^-1 Hz, 60 points)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set ambient electrochemical test temperature to 25 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Start GCD and EIS acquisition on CNF control coin cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated electrochemical acquisition on CNF control cell",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read GCD and EIS baseline metrics from potentiostat",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat acquisition after control measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cnf_control_cell"
+          },
+          "description": "Unmount CNF control coin cell from potentiostat rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnf_control_cell",
+            "station_id": "ws_measure"
+          },
+          "description": "Place CNF control coin cell onto characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cnf_control_cell"
+      ],
+      "station_id": "ws_measure",
+      "title": "Potentiostat Calibration and CNF Control Coin Cell Characterization"
+    },
+    {
+      "category": "electrochemical_characterization",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Galvanostatic charge-discharge (GCD) tests were conducted within a voltage window of 0.6-1.6 V (vs. Zn2+/Zn) to determine specific capacity, CE, rate capability, cycling stability, and rest capacity retention. CV measurements in the same potential range provided insights into the redox reaction mechanisms. EIS was performed across a frequency range of 10^5-10^-1 Hz with a voltage amplitude of 5 mV and a total of 60 data points",
+      "op_id": "op_6_electrochem_onf_cell",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_5_electrochem_cnf_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet-prep bench to retrieve assembled ONF coin cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Pick assembled ONF-based AC@I2 CR2025 coin cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport ONF coin cell to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Mount ONF coin cell onto potentiostat rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "voltage_min_v",
+            "value": 0.6
+          },
+          "description": "Set lower cutoff voltage to 0.6 V vs. Zn2+/Zn",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "voltage_max_v",
+            "value": 1.6
+          },
+          "description": "Set upper cutoff voltage to 1.6 V vs. Zn2+/Zn",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "current_density_a_per_g",
+            "value": 10
+          },
+          "description": "Set GCD cycling current density to 10 A g-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_amplitude_mv",
+            "value": 5
+          },
+          "description": "Set EIS perturbation amplitude to 5 mV (10^5 to 10^-1 Hz, 60 points)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Start GCD, CV, and EIS acquisition on ONF coin cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated electrochemical acquisition on ONF coin cell",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read GCD capacity, CE, and EIS impedance data from potentiostat",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat acquisition after ONF measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_onf_coin_cell"
+          },
+          "description": "Unmount ONF coin cell from potentiostat rig for clean closeout",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_onf_coin_cell",
+            "station_id": "ws_measure"
+          },
+          "description": "Place ONF coin cell onto characterization bench with empty robot hands",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_onf_coin_cell"
+      ],
+      "station_id": "ws_measure",
+      "title": "Electrochemical GCD and EIS Characterization of ONF Coin Cell"
+    }
+  ],
+  "paper_id": "p_pmc13454342_onf_cellulose_binder",
+  "pmcid": "PMC13454342",
+  "required_controls": [
+    "baseline_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Aqueous Oxidizing Salt Buffer Vial (NaIO4/NaCl)",
+      "specimen_id": "spec_oxidizer_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "2 M ZnSO4 Aqueous Electrolyte Vial",
+      "specimen_id": "spec_electrolyte_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.15,
+      "name": "Cladophora CNF Aqueous Dispersion Flask (60 mL)",
+      "specimen_id": "spec_onf_flask"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "ONF-Based AC@I2 Freestanding Cathode & CR2025 Coin Cell Assembly",
+      "specimen_id": "spec_onf_coin_cell"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "CNF-Based AC@I2 Control Cathode & CR2025 Coin Cell Assembly",
+      "specimen_id": "spec_cnf_control_cell"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Hydroxyl chemistry regulation of cellulose biopolymers for aqueous zinc battery binders",
+  "tools": [
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Non-Magnetic Electrode Assembly Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13454342_onf_cellulose_binder",
+      "pmcid": "PMC13454342",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 100,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 81.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 93.3,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 120.64,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 95.38,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 70,
+        "mobile_step_count": 46,
+        "fixed_step_ratio": 0.6034
+      }
+    }
+  }
+}

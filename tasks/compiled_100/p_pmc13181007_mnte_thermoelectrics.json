@@ -1,0 +1,926 @@
+{
+  "declared_unknowns": [
+    "Total batch mass (g), milling media type/size, ball-to-powder ratio, jar volume, and oscillation/rotation speed (rpm) for SPEX 8000 M planetary ball milling",
+    "Heating and cooling ramp rates and ambient/vacuum pressures for rapid hot-pressing at 823 K",
+    "Gas flow rates (sccm or mL/min) for helium purge in Linseis LFA and nitrogen purge in STA 449 / DSC 300",
+    "Cut and polished specimen thickness/dimensions and temperature step increments for CTA-3, Hall, LFA, and DSC sweeps over 300-773 K"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_glovebox",
+      "device_type": "glovebox",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_cryostat",
+      "device_type": "cryostat_stage",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-70922-1",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_glovebox",
+      "methods_evidence": "High-purity raw materials, specifically Mn (99.95%), Ge (99.999%), Te (99.999%), Ag (99.999%), and Sb (99.999%), were weighed in stoichiometric ratios of (Mn1-xGexTe)1-y(AgSbTe2)y (x = 0.4, y = 0.15 for peak zT). The materials were loaded into a stainless-steel jar under an argon atmosphere to prevent oxidation. Mechanical alloying was conducted via planetary ball milling (SPEX 8000 M) for 8 h.",
+      "op_id": "op_1_inert_precursor_milling",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to inert precursor preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open inert argon glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_vial"
+          },
+          "description": "Pick up stoichiometric Mn-Ge-Te-Ag-Sb precursor powder vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_precursor_vial"
+          },
+          "description": "Load precursor vial into argon-filled glovebox milling chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close glovebox chamber lid to maintain argon atmosphere",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "stoichiometry_x",
+            "value": 0.4
+          },
+          "description": "Set peak-zT Ge substitution ratio x = 0.4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "stoichiometry_y",
+            "value": 0.15
+          },
+          "description": "Set peak-zT AgSbTe2 alloying ratio y = 0.15",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "atmosphere",
+            "value": "argon"
+          },
+          "description": "Set protective chamber atmosphere to high-purity argon",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "milling_duration_h",
+            "value": 8
+          },
+          "description": "Set SPEX 8000 M planetary ball-milling duration to 8 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start inert argon mechanical alloying cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 2.5
+          },
+          "description": "Wait for mechanical alloying step completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Stop inert milling cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open glovebox chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_precursor_vial"
+          },
+          "description": "Unload mechanically alloyed precursor vial from glovebox",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close glovebox chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_precursor_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place alloyed precursor vial back on prep bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_precursor_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Inert Argon Precursor Loading and Planetary Ball Milling"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "The resulting powders were then compacted in a graphite die with an inner diameter of 12.7 mm and sintered at 823 K under 50 MPa for 15 min using rapid hot-pressing to form dense pellet samples.",
+      "op_id": "op_2_rapid_hot_press_sintering",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_inert_precursor_milling"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to retrieve compacted alloy pellet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Pick up compacted (Mn0.6Ge0.4Te)0.85(AgSbTe2)0.15 pellet in graphite die",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to thermal sintering workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open hot-press sintering furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Mount 12.7 mm graphite die compact inside sintering furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close sintering furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "temperature_K",
+            "value": 823
+          },
+          "description": "Set rapid hot-pressing sintering temperature to 823 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "pressure_MPa",
+            "value": 50
+          },
+          "description": "Set uniaxial hot-pressing pressure to 50 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "dwell_time_min",
+            "value": 15
+          },
+          "description": "Set sintering dwell time to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "die_inner_diameter_mm",
+            "value": 12.7
+          },
+          "description": "Record graphite die inner diameter as 12.7 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start rapid hot-press sintering consolidation cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 823 K sintering cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_furnace"
+          },
+          "description": "Stop sintering furnace cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open sintering furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Unload dense sintered peak-zT pellet from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close sintering furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place sintered alloy pellet on synthesis bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alloy_pellet"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Rapid Hot-Press Sintering of Peak-zT Alloy Pellet"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_cryostat",
+      "methods_evidence": "thermal diffusivity (D) was measured using laser flash equipment (Linseis, Germany) under a helium flow environment... The thermogravimetric analyzer (STA 449) and the differential scanning calorimeter (DSC 300) were employed to measure weight loss and heat flow, respectively.",
+      "op_id": "op_3_thermal_stage_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Open variable-temperature thermal stage enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pyroceram_ref"
+          },
+          "description": "Pick up Pyroceram 9606 thermal diffusivity reference disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "object_id": "spec_pyroceram_ref"
+          },
+          "description": "Mount Pyroceram 9606 reference disc onto thermal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Close variable-temperature thermal stage lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "calibration_temp_K",
+            "value": 300
+          },
+          "description": "Set baseline reference calibration temperature to 300 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_cryostat"
+          },
+          "description": "Calibrate thermal diffusivity and heat-flow sensor response against Pyroceram 9606",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for thermal stage calibration routine completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Open variable-temperature thermal stage lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "object_id": "spec_pyroceram_ref"
+          },
+          "description": "Unmount Pyroceram 9606 reference disc from thermal stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Close variable-temperature thermal stage lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_pyroceram_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place Pyroceram 9606 reference disc back on characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pyroceram_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Thermal Diffusivity and Calorimetry Stage Calibration"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_cryostat",
+      "methods_evidence": "thermal diffusivity (D) was measured using laser flash equipment (Linseis, Germany) under a helium flow environment... The thermogravimetric analyzer (STA 449) and the differential scanning calorimeter (DSC 300) were employed to measure weight loss and heat flow, respectively. Samples were heated to 773 K at a rate of 10 K min−1 under a flowing nitrogen atmosphere.",
+      "op_id": "op_4_thermal_diffusivity_calorimetry",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_cryostat"
+      ],
+      "requires_ops": [
+        "op_2_rapid_hot_press_sintering",
+        "op_3_thermal_stage_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to retrieve sintered alloy pellet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Pick up sintered (Mn0.6Ge0.4Te)0.85(AgSbTe2)0.15 pellet",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Open variable-temperature thermal stage lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Mount sintered alloy pellet onto variable-temperature thermal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Close variable-temperature thermal stage lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "temp_min_K",
+            "value": 300
+          },
+          "description": "Set thermal sweep start temperature to 300 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "temp_max_K",
+            "value": 773
+          },
+          "description": "Set thermal sweep maximum temperature to 773 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "heating_rate_K_min",
+            "value": 10
+          },
+          "description": "Set DSC/TGA heating ramp rate to 10 K/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "lfa_purge_gas",
+            "value": "helium"
+          },
+          "description": "Set laser flash thermal diffusivity environment to helium flow",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "key": "dsc_purge_gas",
+            "value": "nitrogen"
+          },
+          "description": "Set STA 449 / DSC 300 purge atmosphere to flowing nitrogen",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cryostat"
+          },
+          "description": "Start 300-773 K thermal diffusivity and calorimetry measurement sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for thermal diffusivity and DSC heat-flow sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Read thermal diffusivity and specific heat dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_cryostat"
+          },
+          "description": "Stop variable-temperature thermal stage sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Open variable-temperature thermal stage lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Unmount sintered alloy pellet from thermal stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cryostat"
+          },
+          "description": "Close variable-temperature thermal stage lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place sintered alloy pellet on characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alloy_pellet"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Laser Flash Thermal Diffusivity and DSC Specific Heat Sweep"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_prober",
+      "methods_evidence": "Electrical conductivity (σ) and Seebeck coefficient (S) were simultaneously measured using commercial equipment (CTA-3 Cryoall). The Hall carrier concentration (nH) and mobility (μH) were measured via the van der Pauw method under a reversible magnetic field of 1.5 T",
+      "op_id": "op_5_electrical_probe_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_constantan_ref"
+          },
+          "description": "Pick up NIST SRM 3451 Seebeck and conductivity reference bar",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_constantan_ref"
+          },
+          "description": "Mount NIST reference bar onto electrical and Hall probe fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "reference_temp_K",
+            "value": 300
+          },
+          "description": "Set probe reference calibration temperature to 300 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical conductivity, Seebeck, and Hall probes against reference bar",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical probe calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_constantan_ref"
+          },
+          "description": "Unmount NIST reference bar from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_constantan_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NIST reference bar back on characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_constantan_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Seebeck and Hall Electrical Probe Reference Calibration"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "Electrical conductivity (σ) and Seebeck coefficient (S) were simultaneously measured using commercial equipment (CTA-3 Cryoall) over 300-773 K. The Hall carrier concentration (nH) and mobility (μH) were measured via the van der Pauw method under a reversible magnetic field of 1.5 T",
+      "op_id": "op_6_electrical_seebeck_hall_sweep",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_2_rapid_hot_press_sintering",
+        "op_4_thermal_diffusivity_calorimetry",
+        "op_5_electrical_probe_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Pick up sintered (Mn0.6Ge0.4Te)0.85(AgSbTe2)0.15 pellet from bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Mount alloyed pellet onto electrical and van der Pauw Hall stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temp_min_K",
+            "value": 300
+          },
+          "description": "Set transport sweep start temperature to 300 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temp_max_K",
+            "value": 773
+          },
+          "description": "Set transport sweep max temperature to 773 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "hall_magnetic_field_T",
+            "value": 1.5
+          },
+          "description": "Set reversible van der Pauw Hall magnetic field to 1.5 T",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire electrical conductivity, Seebeck coefficient, and Hall mobility data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 300-773 K electrical transport and Hall sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read electrical conductivity, Seebeck coefficient, and Hall carrier measurements",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_alloy_pellet"
+          },
+          "description": "Unmount alloyed pellet from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_alloy_pellet",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place characterized alloy pellet back onto characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alloy_pellet"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Electrical Conductivity, Seebeck, and 1.5 T Hall Measurement"
+    }
+  ],
+  "paper_id": "p_pmc13181007_mnte_thermoelectrics",
+  "pmcid": "PMC13181007",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Ar-sealed stoichiometric Mn-Ge-Te-Ag-Sb precursor powder vial ((Mn0.6Ge0.4Te)0.85(AgSbTe2)0.15)",
+      "specimen_id": "spec_precursor_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "Compacted (Mn0.6Ge0.4Te)0.85(AgSbTe2)0.15 pellet in 12.7 mm graphite die",
+      "specimen_id": "spec_alloy_pellet"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.025,
+      "name": "Pyroceram 9606 thermal diffusivity and calorimetry reference disc",
+      "specimen_id": "spec_pyroceram_ref"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "NIST SRM 3451 thermoelectric Seebeck and conductivity reference bar",
+      "specimen_id": "spec_constantan_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Chemical bonding manipulation unlocks high performance ionic-bonded thermoelectrics",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc13181007_mnte_thermoelectrics",
+      "pmcid": "PMC13181007",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 83,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 55.39,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 62.31,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 70.18,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 94,
+          "sim_time_s": 60.7,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_prep": "mobile_0",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 2,
+        "fixed_arm_count": 1,
+        "handoff_count": 2,
+        "fixed_step_count": 17,
+        "mobile_step_count": 67,
+        "fixed_step_ratio": 0.2024
+      }
+    }
+  }
+}

@@ -1,0 +1,1271 @@
+{
+  "declared_unknowns": [
+    "Potentiostat/electrochemical workstation model, cell volumes, and exact electrolyte pH values (Methods section truncated in source text)",
+    "Ultrasonicator model, frequency, and power settings during 15 min HCl/ethanol/acetone pretreatment",
+    "Separate zero-gap MEA electrolyzer scale-up hardware and parameters (Ni foam anode, anodic glycerol electrooxidation replacing OER to lower cell voltage by 0.23 V from 1.85 V to 1.62 V at 1.5 A, active geometric area, ion-exchange membrane type/thickness, flow rate, and operating temperature) omitted from 3-electrode tabletop potentiostat station",
+    "Exact Ph-NO2 and glycerol feedstock concentrations, liquid volumes, and HPLC aliquot dilution ratios (200 uL aliquot + 800 uL eluent chosen as concrete simulation values)",
+    "Omitted physical/spectroscopic characterization modalities not mapped to the 4-device tabletop rig: SEM (FEI Apreo S LoVac, ~68 nm), HRTEM/SAED (Thermo Scientific Talos F200X), XPS (Thermo Fisher Scientific K-Alpha, C 1s 284.8 eV, Ag 3d3/2 374.6 eV, Ag 3d5/2 368.6 eV), XRD (Rigaku SmartLab 9 kW), synchrotron EXAFS (SPring-8 BL08B2*, Ag-Ag 2.86 A, CN 10.7 vs. 12.0, Ag2O reference), in situ ATR-FTIR (Nicolet 6700), and 1H NMR (Bruker AVANCE III 600 MHz, deuterated solvent unspecified)",
+    "Analytical LSV screening (10 mV s-1, blank vs. Ph-NO2 onset -0.32 V vs. -0.28 V) and 30-cycle durability / >20 h stability protocols omitted from single batch potentiostatic assay op",
+    "Exact charge/time conversion where source text reports 'charge reaches 77 °C' (apparent typographical unit error for 77 C) and verification gaps in truncated Methods excerpt"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cleaning_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    },
+    {
+      "device_id": "dev_hplc",
+      "device_type": "hplc_chromatograph",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1038/s41467-026-76066-6",
+  "initial_liquids_ul": {
+    "spec_assay_vial": {},
+    "spec_blank_vial": {
+      "methanol_water_3_2_eluent": 2000
+    },
+    "spec_feedstock_vial": {
+      "aqueous_ph_no2_electrolyte": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "pretreatment",
+      "control_role": null,
+      "device_id": "dev_cleaning_bath",
+      "methods_evidence": "Ag foil (0.1 mm thickness) was first cut into 1.0 cm × 2.0 cm pieces and then washed in 3.0 M HCl for 15 min to remove surface oxides, followed by ultrasonication in ethanol and acetone for 15 min, respectively.",
+      "op_id": "op_1_substrate_pretreatment",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Pick up Ag foil working coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Mount Ag foil working coupon into ultrasonic cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close ultrasonic cleaning bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "acid_wash_buffer_molarity_M",
+            "value": 3
+          },
+          "description": "Set oxide-removal acid wash concentration to 3.0 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "acid_wash_duration_min",
+            "value": 15
+          },
+          "description": "Set oxide-removal wash duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "ethanol_ultrasonication_min",
+            "value": 15
+          },
+          "description": "Set ethanol ultrasonication duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "acetone_ultrasonication_min",
+            "value": 15
+          },
+          "description": "Set acetone ultrasonication duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start sequential ultrasonic cleaning cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open ultrasonic cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Unmount cleaned Ag foil working coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaned Ag foil working coupon on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close ultrasonic cleaning bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ag_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Substrate Pretreatment and Ultrasonic Cleaning"
+    },
+    {
+      "category": "control_baseline",
+      "control_role": "reference",
+      "device_id": "dev_hplc",
+      "methods_evidence": "HPLC was performed on a SHIMADZU Shim-pack GIST C18 chromatographic column (4.6 × 250 nm, 5 μm) and a UV detector (Essentia SPD-16). The corresponding mobile phase, flow rate, column temperature, and detection wavelength were methanol:water (3:2), 1.0 mL min−1, 35 °C, and 280 nm, respectively. Notably, sample preparation and chromatographic detection are carried out as soon as possible to prevent oxidation of the products.",
+      "op_id": "op_2_hplc_baseline_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation prior to electrolysis to pre-equilibrate HPLC baseline",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_hplc"
+          },
+          "description": "Calibrate HPLC-UV chromatographic stack",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 1
+          },
+          "description": "Wait for HPLC calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick blank mobile-phase reference vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_blank_vial"
+          },
+          "description": "Pick up blank methanol:water (3:2) reference vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport blank reference vial to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_blank_vial"
+          },
+          "description": "Mount blank reference vial into HPLC autosampler bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "mobile_phase",
+            "value": "methanol:water 3:2"
+          },
+          "description": "Set HPLC mobile phase to methanol:water (3:2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "flow_rate_ml_min",
+            "value": 1
+          },
+          "description": "Set HPLC flow rate to 1.0 mL min-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "column_temp_c",
+            "value": 35
+          },
+          "description": "Set C18 column temperature to 35 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "uv_wavelength_nm",
+            "value": 280
+          },
+          "description": "Set UV detector wavelength to 280 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_hplc"
+          },
+          "description": "Acquire blank mobile-phase UV baseline before electrolysis begins",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 2
+          },
+          "description": "Wait for HPLC baseline stabilization and acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_blank_vial"
+          },
+          "description": "Unmount blank reference vial from HPLC autosampler",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return blank reference vial to preparation station for downstream eluent dilution",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_blank_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place blank reference vial on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to close HPLC lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_blank_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Pre-Electrolysis HPLC Calibration and Baseline Reference"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Afterward, the Ag foil was immersed in an aqueous solution consisting of 5.0 mM AgNO3, 0.1 M KNO3, and 0.1 M trisodium citrate dihydrate (Na3C6H5O7·2H2O). The electrodeposition process was carried out at 25 °C in a three-electrode cell... applying a facile CV method with a potential range of 0.4 V to 0.2 V vs. Ag/AgCl at a scan rate of 50 mV s−1 for 800 cycles.",
+      "op_id": "op_3_cv_electrodeposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_1_substrate_pretreatment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat three-electrode cell rig",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick cleaned Ag foil coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Pick up cleaned Ag foil coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport Ag foil coupon to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Mount Ag foil coupon as working electrode in three-electrode deposition cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "precursor_ag_no3_mM",
+            "value": 5
+          },
+          "description": "Set AgNO3 precursor concentration to 5.0 mM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "supporting_kno3_M",
+            "value": 0.1
+          },
+          "description": "Set KNO3 supporting electrolyte concentration to 0.1 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "citrate_buffer_M",
+            "value": 0.1
+          },
+          "description": "Set trisodium citrate dihydrate concentration to 0.1 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set deposition cell temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "potential_range_v_vs_ag_agcl",
+            "value": "0.4 to 0.2"
+          },
+          "description": "Set CV potential window to 0.4 V to 0.2 V vs. Ag/AgCl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "scan_rate_mv_s",
+            "value": 50
+          },
+          "description": "Set CV scan rate to 50 mV s-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "cv_cycles",
+            "value": 800
+          },
+          "description": "Set CV electrodeposition cycle count to 800 cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run 800-cycle CV electrodeposition to form CV-Ag catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for CV electrodeposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read electrodeposition voltammogram and total charge log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Unmount synthesized CV-Ag working electrode coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place CV-Ag coupon on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ag_coupon"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "CV Electrodeposition of Nanostructured CV-Ag Catalyst"
+    },
+    {
+      "category": "catalysis",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Over the potential range from 0 V to −0.3 V vs. RHE, CV-Ag delivers a high selectivity of 98.0% and a Ph-NHOH FE of 96.5%... The time-dependent catalysis demonstrates that the conversion of Ph-NO2 over CV-Ag reaches 98.4% after 2 h... evaluated against metallic bulk Ag foil reference electrode for catalytic activity and selectivity comparison.",
+      "op_id": "op_4_electrocatalytic_hydrogenation",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_cv_electrodeposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat prior to three-electrode Ph-NO2 hydrogenation assays",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick bulk Ag foil control electrode",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_ref"
+          },
+          "description": "Pick up bulk Ag foil control electrode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport bulk Ag foil control electrode to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_ref"
+          },
+          "description": "Mount bulk Ag foil control electrode into three-electrode catalysis cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrode_role",
+            "value": "bulk_ag_foil_control"
+          },
+          "description": "Configure assay role as bulk Ag foil control electrode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "potential_window_v_vs_rhe",
+            "value": "0 to -0.3"
+          },
+          "description": "Set potentiostatic electrolysis window to 0 V to -0.3 V vs. RHE",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "batch_electrolysis_duration_h",
+            "value": 2
+          },
+          "description": "Set batch Ph-NO2 electrolysis duration to 2.0 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run aqueous Ph-NO2 batch electrolysis control over bulk Ag foil",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for bulk Ag foil control electrolysis completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read bulk Ag foil control electrochemical telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_ref"
+          },
+          "description": "Unmount bulk Ag foil control electrode",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return bulk Ag foil control electrode to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_ref",
+            "station_id": "ws_prep"
+          },
+          "description": "Place bulk Ag foil control electrode on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Pick up synthesized CV-Ag working electrode coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport CV-Ag working electrode to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Mount CV-Ag working electrode into three-electrode catalysis cell with aqueous Ph-NO2 electrolyte",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrode_role",
+            "value": "cv_ag_working_catalyst"
+          },
+          "description": "Configure assay role as CV-Ag working catalyst",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "potential_window_v_vs_rhe",
+            "value": "0 to -0.3"
+          },
+          "description": "Set potentiostatic electrolysis window to 0 V to -0.3 V vs. RHE",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "batch_electrolysis_duration_h",
+            "value": 2
+          },
+          "description": "Set batch Ph-NO2 electrolysis duration to 2.0 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run aqueous Ph-NO2 selective hydrogenation over CV-Ag catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for CV-Ag batch hydrogenation run completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read CV-Ag electrochemical conversion and selectivity telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_ag_coupon"
+          },
+          "description": "Unmount CV-Ag working electrode after batch electrolysis",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place CV-Ag working electrode back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ag_ref",
+        "spec_ag_coupon"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Three-Electrode Batch Ph-NO2 Hydrogenation (Bulk Ag Control vs CV-Ag)"
+    },
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_pipetting",
+      "methods_evidence": "The corresponding mobile phase, flow rate, column temperature, and detection wavelength were methanol:water (3:2), 1.0 mL min−1, 35 °C, and 280 nm, respectively. Notably, sample preparation and chromatographic detection are carried out as soon as possible to prevent oxidation of the products.",
+      "op_id": "op_5_rapid_aliquot_preparation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_electrocatalytic_hydrogenation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemical workstation immediately after electrolysis to collect reaction vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_feedstock_vial"
+          },
+          "description": "Pick up post-electrolysis aqueous Ph-NO2/Ph-NHOH reaction vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport reaction vial to sample preparation liquid-handling station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_feedstock_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place reaction vial onto pipetting station deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Prime automated pipetting station prior to rapid aliquot transfer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "aliquot_volume_ul",
+            "value": 200
+          },
+          "description": "Set post-electrolysis reaction aliquot volume to 200 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "eluent_dilution_volume_ul",
+            "value": 800
+          },
+          "description": "Set methanol:water (3:2) eluent dilution volume to 800 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Mount fresh pipette tip for post-electrolysis reaction aliquot transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "aqueous_ph_no2_electrolyte",
+            "source_id": "spec_feedstock_vial",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL post-electrolysis reaction aliquot from reaction vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_vial",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL reaction aliquot into HPLC product assay vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Replace pipette tip before switching to methanol:water (3:2) eluent to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "methanol_water_3_2_eluent",
+            "source_id": "spec_blank_vial",
+            "volume_ul": 800
+          },
+          "description": "Aspirate 800 uL methanol:water (3:2) mobile-phase diluent from blank vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_vial",
+            "volume_ul": 800
+          },
+          "description": "Dispense 800 uL methanol:water (3:2) diluent into HPLC product assay vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Eject used pipette tip after dilution completion",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_feedstock_vial"
+          },
+          "description": "Pick up reaction vial to return to electrochemical station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemical workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_feedstock_vial",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place reaction vial back at electrochemical workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_feedstock_vial",
+        "spec_blank_vial",
+        "spec_assay_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Rapid Post-Electrolysis Aliquot Preparation for HPLC"
+    },
+    {
+      "category": "quantification",
+      "control_role": null,
+      "device_id": "dev_hplc",
+      "methods_evidence": "HPLC was performed on a SHIMADZU Shim-pack GIST C18 chromatographic column (4.6 × 250 nm, 5 μm) and a UV detector (Essentia SPD-16). The corresponding mobile phase, flow rate, column temperature, and detection wavelength were methanol:water (3:2), 1.0 mL min−1, 35 °C, and 280 nm, respectively. Notably, sample preparation and chromatographic detection are carried out as soon as possible to prevent oxidation of the products.",
+      "op_id": "op_6_hplc_product_quantification",
+      "requires_background_of": [
+        "dev_hplc"
+      ],
+      "requires_calibration_of": [
+        "dev_hplc"
+      ],
+      "requires_ops": [
+        "op_2_hplc_baseline_reference",
+        "op_5_rapid_aliquot_preparation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station immediately to pick prepared Ph-NHOH assay vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_vial"
+          },
+          "description": "Pick up prepared Ph-NHOH product assay vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport Ph-NHOH assay vial immediately to pre-calibrated HPLC workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_assay_vial"
+          },
+          "description": "Mount Ph-NHOH product assay vial into HPLC autosampler bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "mobile_phase",
+            "value": "methanol:water 3:2"
+          },
+          "description": "Confirm HPLC mobile phase methanol:water (3:2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "flow_rate_ml_min",
+            "value": 1
+          },
+          "description": "Confirm HPLC flow rate 1.0 mL min-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "column_temp_c",
+            "value": 35
+          },
+          "description": "Confirm C18 column temperature 35 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "uv_wavelength_nm",
+            "value": 280
+          },
+          "description": "Confirm UV detector wavelength 280 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "column_spec",
+            "value": "C18 4.6x250mm 5um"
+          },
+          "description": "Set C18 chromatographic column specification",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_hplc"
+          },
+          "description": "Acquire HPLC-UV chromatogram immediately to quantify Ph-NO2 conversion and Ph-NHOH selectivity before product oxidation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 2.5
+          },
+          "description": "Wait for HPLC chromatographic separation and UV readout",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Read HPLC-UV peak areas for Ph-NO2 and Ph-NHOH",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_assay_vial"
+          },
+          "description": "Unmount Ph-NHOH product assay vial from HPLC autosampler",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place Ph-NHOH assay vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to close HPLC lid for clean closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid so all enclosures remain closed at closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_assay_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Immediate HPLC-UV Quantification of Ph-NHOH Product"
+    }
+  ],
+  "paper_id": "p_pmc13522461_nitrobenzene_electrosynthesis",
+  "pmcid": "PMC13522461",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Ag Foil Working Electrode Coupon (1.0 x 2.0 cm, 0.1 mm)",
+      "specimen_id": "spec_ag_coupon"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Bulk Ag Foil Control Electrode (1.0 x 2.0 cm)",
+      "specimen_id": "spec_ag_ref"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Aqueous Ph-NO2 Supporting Electrolyte Reaction Vial",
+      "specimen_id": "spec_feedstock_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.035,
+      "name": "Blank Methanol-Water (3:2) HPLC Mobile-Phase Reference Vial",
+      "specimen_id": "spec_blank_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Ph-NHOH HPLC Product Assay Vial",
+      "specimen_id": "spec_assay_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_electrochem",
+    "ws_characterization"
+  ],
+  "title": "Metal-mediated weak adsorption enables the selective electrosynthesis of N-phenylhydroxylamine from nitrobenzene hydrogenation in water",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "PTFE-Coated Coupon Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Analytical Aliquot Transfer Micropipette",
+      "tool_id": "tool_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13522461_nitrobenzene_electrosynthesis",
+      "pmcid": "PMC13522461",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 122,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 132,
+          "sim_time_s": 107.05,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 132,
+          "sim_time_s": 124.54,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 132,
+          "sim_time_s": 170.81,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 114.43,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_electrochem"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_electrochem": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 16,
+        "fixed_step_count": 80,
+        "mobile_step_count": 69,
+        "fixed_step_ratio": 0.5369
+      }
+    }
+  }
+}

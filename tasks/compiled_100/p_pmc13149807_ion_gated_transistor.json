@@ -1,0 +1,1020 @@
+{
+  "declared_unknowns": [
+    "Exact stoichiometric mass/molar ratios of the 2 g Cd, P2S5, Li2S, S, and I2 precursor mix",
+    "Vacuum pressure inside the sealed quartz ampoule and dual-zone furnace ramp/cooling rates",
+    "Exact volumes of 0.5 M KCl and 0.5 M MgCl2 aqueous solutions and exact immersion duration (>1 week)",
+    "Sample length L and cross-sectional area S used in ionic conductivity calculations",
+    "PPC spin-coating rpm/duration/concentration, H3PO4 and copper etchant concentrations/volumes/temperatures/etch times, and benzyl ether / anisole rinse volumes/durations",
+    "PDMS and PPC/PDMS dry-transfer heating/cooling temperatures, contact dwell times, and peel-off speeds",
+    "Keithley 4200A-SCS pulse amplitudes, pulse widths, inter-pulse intervals, and read voltages",
+    "Truncated dark-box measurement setup details (signal generator and oscilloscope models, electrical pulse amplitudes/widths/frequencies, and light source settings for array MAC/activation tests)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-70587-w",
+  "initial_liquids_ul": {
+    "spec_buffer_plate": {
+      "kcl_0_5m_buffer": 2000,
+      "mgcl2_0_5m_buffer": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "Briefly, 2 g reagent powders with a specific stoichiometric ratio were mixed in a glovebox with nitrogen atmosphere and then vacuum sealed in a quartz ampoule. The sealed ampoule was placed in a dual-temperature zone furnace with the raw chemicals side set at 750 °C and the opposite side at 650 °C for 5 days.",
+      "op_id": "op_1_cvt_crystal_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Move to the synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open the dual-zone tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_quartz_ampoule"
+          },
+          "description": "Pick up the sealed quartz ampoule containing 2 g Cd/P2S5/Li2S/S/I2 precursor mix",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_quartz_ampoule"
+          },
+          "description": "Mount the quartz ampoule into the dual-zone furnace chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close the furnace lid before heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "zone1_raw_temp_c",
+            "value": 750
+          },
+          "description": "Set raw-chemicals zone temperature to 750 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "zone2_growth_temp_c",
+            "value": 650
+          },
+          "description": "Set opposite growth zone temperature to 650 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "dwell_time_hours",
+            "value": 120
+          },
+          "description": "Set 5-day (120 h) chemical vapor transport dwell duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start the dual-zone CVT crystal growth run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for the CVT thermal growth cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read final furnace temperature and cycle log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open the furnace lid after cooling",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_quartz_ampoule"
+          },
+          "description": "Unmount the reacted CdPS3-Li crystal ampoule from the furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_quartz_ampoule",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place the crystal ampoule back onto the synthesis bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close the furnace lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_quartz_ampoule"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Dual-Zone CVT Synthesis of CdPS3-Li Crystals"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": "ion_species_control",
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Ion-exchanged crystal variants (CdPS3-K and CdPS3-Mg) were prepared by immersing crystals in 0.5 M KCl and 0.5 M MgCl2 aqueous solutions for >1 week as comparative ion-species controls against CdPS3-Li.",
+      "op_id": "op_2_ion_exchange_control_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_cvt_crystal_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Ensure robot is positioned at the synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "kcl_concentration_m",
+            "value": 0.5
+          },
+          "description": "Record 0.5 M KCl ion-exchange control concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "mgcl2_concentration_m",
+            "value": 0.5
+          },
+          "description": "Record 0.5 M MgCl2 ion-exchange control concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount a fresh sterile pipette tip for 0.5 M KCl buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "kcl_0_5m_buffer",
+            "source_id": "spec_buffer_plate",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 0.5 M KCl buffer from stock plate",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ion_control_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL of 0.5 M KCl buffer into control crystal plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to MgCl2 buffer to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "mgcl2_0_5m_buffer",
+            "source_id": "spec_buffer_plate",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 0.5 M MgCl2 buffer from stock plate",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ion_control_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL of 0.5 M MgCl2 buffer into control crystal plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used tip after dosing completes",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start gentle mixing/equilibration step on pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for control buffer dispensing cycle to finish",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_buffer_plate",
+        "spec_ion_control_plate"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Ion-Exchange Control Buffer Dosing (0.5 M KCl and MgCl2)"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "We first deposited Ti/Au (Ti/Au: 5 nm/50 nm) as source and drain electrodes on a 300 nm SiO2/Si substrate... deposited electrodes of 5 nm Ti/20 nm Au by electron beam deposition with the ULVAC ei-501z system... The deposition rates are 0.13 nm/s for Ti and 0.19 nm/s for Au.",
+      "op_id": "op_3_electrode_evaporation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_cvt_crystal_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the microfabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open the electron-beam evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Pick up the 300 nm SiO2/Si device wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Mount the device wafer onto the evaporator sample chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close the evaporator chamber lid prior to pump-down and deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ti_thickness_nm",
+            "value": 5
+          },
+          "description": "Set Ti adhesion layer thickness to 5 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ti_rate_nm_s",
+            "value": 0.13
+          },
+          "description": "Set Ti e-beam deposition rate to 0.13 nm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "au_thickness_nm",
+            "value": 50
+          },
+          "description": "Set Au source/drain electrode thickness to 50 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "au_rate_nm_s",
+            "value": 0.19
+          },
+          "description": "Set Au e-beam deposition rate to 0.19 nm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start Ti/Au electron-beam evaporation sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Ti/Au metal deposition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Read quartz crystal thickness monitor telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open the evaporator chamber lid after venting",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Unmount the metallized MoS2/CdPS3-Li device wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place the metallized device wafer on the fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close the evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cdps3_device_wafer"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Electron-Beam Deposition of Ti/Au Electrodes on SiO2/Si Wafer"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The impedance and capacitance measurements were carried out on Autolab electrochemical workstation (PGSTAT204) with frequencies ranging from 20 Hz to 1 MHz and an alternating potential of 150 mV.",
+      "op_id": "op_4_electrochemical_eis_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_electrode_evaporation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation to collect the device wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Pick up the metallized MoS2/CdPS3-Li device wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport the device wafer to the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the device wafer onto the characterization staging surface",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run open/short calibration on the electrochemical potentiostat cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Pick up the device wafer for impedance testing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Mount the device wafer into the potentiostat measurement fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "freq_min_hz",
+            "value": 20
+          },
+          "description": "Set EIS lower frequency bound to 20 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "freq_max_hz",
+            "value": 1000000
+          },
+          "description": "Set EIS upper frequency bound to 1 MHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ac_amplitude_mv",
+            "value": 150
+          },
+          "description": "Set alternating potential amplitude to 150 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire electrochemical impedance and capacitance spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for EIS frequency sweep acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read impedance and capacitance data from the potentiostat",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Unmount the device wafer from the potentiostat fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the device wafer onto the characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cdps3_device_wafer"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Electrochemical Impedance Spectroscopy (20 Hz - 1 MHz)"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "The current of the devices was measured using a Cascade M150 probe station at room temperature, with an Agilent B1500A Semiconductor Device Parameter Analyzer. All pulse measurements were carried out with pulse measurement units in a Keithley 4200A-SCS... light pulses of 516 nm that were controlled by a laser controller (Thorlabs, ITC4001)... current of 0.01 mA... spot diameter of 320.06 μm... tested light pulse: 100 μs; B1500A pulse resolution: 1 μs.",
+      "op_id": "op_5_optoelectronic_synaptic_probing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_electrochemical_eis_characterization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Ensure robot is at the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical probe station and verify optical laser power baseline",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1
+          },
+          "description": "Wait for electrical prober calibration sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Pick up the dual-gated MoS2/CdPS3-Li transistor wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Mount the transistor wafer onto the probe station chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_wavelength_nm",
+            "value": 516
+          },
+          "description": "Set optical stimulation wavelength to 516 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_current_ma",
+            "value": 0.01
+          },
+          "description": "Set Thorlabs ITC4001 laser controller drive current to 0.01 mA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_pulse_width_us",
+            "value": 100
+          },
+          "description": "Set optical pulse width to 100 us",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_spot_diameter_um",
+            "value": 320.06
+          },
+          "description": "Set focused laser spot diameter to 320.06 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "electrical_pulse_res_us",
+            "value": 1
+          },
+          "description": "Set B1500A/4200A-SCS electrical pulse timing resolution to 1 us",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire synchronized electrical and 516 nm optical synaptic pulse responses",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for optoelectronic synaptic sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read drain-source current and synaptic weight conductance traces",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cdps3_device_wafer"
+          },
+          "description": "Unmount the dual-gated transistor wafer from the probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cdps3_device_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the tested transistor wafer back on the characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cdps3_device_wafer"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Optoelectronic Synaptic Probing Under 516 nm Laser and Electrical Pulses"
+    },
+    {
+      "category": "measurement",
+      "control_role": "architectural_control",
+      "device_id": "dev_prober",
+      "methods_evidence": "2 × 8 CdPS3-Li ion-gated transistor array fabricated without a bottom gate as an architectural control/variant relative to the dual-gated 16 × 10 array... dark box with a probe station used to measure the synaptic responses of the device under both light and electrical pulses.",
+      "op_id": "op_6_nobg_array_control_probing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_5_optoelectronic_synaptic_probing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Ensure robot is at the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Re-calibrate probe station before control array measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1
+          },
+          "description": "Wait for probe calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_nobg_control_wafer"
+          },
+          "description": "Pick up the 2x8 CdPS3-Li control array wafer without bottom gate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nobg_control_wafer"
+          },
+          "description": "Mount the control array wafer onto the probe station chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_wavelength_nm",
+            "value": 516
+          },
+          "description": "Set optical stimulation wavelength to 516 nm for control comparison",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_pulse_width_us",
+            "value": 100
+          },
+          "description": "Set optical pulse width to 100 us matching primary test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "array_topology",
+            "value": "2x8_no_bottom_gate"
+          },
+          "description": "Tag measurement configuration as 2x8 no-bottom-gate architectural control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire control array MAC/activation optoelectronic response",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for control array acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read control array electrical and optical response data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nobg_control_wafer"
+          },
+          "description": "Unmount the control array wafer from the probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nobg_control_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the control array wafer back onto the characterization bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nobg_control_wafer"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Control Probing of 2x8 No-Bottom-Gate Transistor Array"
+    }
+  ],
+  "paper_id": "p_pmc13149807_ion_gated_transistor",
+  "pmcid": "PMC13149807",
+  "required_controls": [
+    "ion_species_control",
+    "architectural_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.12,
+      "name": "Sealed Quartz Ampoule with 2 g Cd/P2S5/Li2S/S/I2 Precursor Mix",
+      "specimen_id": "spec_quartz_ampoule"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.16,
+      "name": "Aqueous Ion-Exchange Stock Plate (0.5 M KCl and 0.5 M MgCl2)",
+      "specimen_id": "spec_buffer_plate"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.14,
+      "name": "Ion-Exchanged Control Crystal Plate (CdPS3-K and CdPS3-Mg)",
+      "specimen_id": "spec_ion_control_plate"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "300 nm SiO2/Si Dual-Gated MoS2/CdPS3-Li Transistor Array Wafer (16x10)",
+      "specimen_id": "spec_cdps3_device_wafer"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Control 2x8 CdPS3-Li Transistor Array Wafer Without Bottom Gate",
+      "specimen_id": "spec_nobg_control_wafer"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_fabrication",
+    "ws_characterization"
+  ],
+  "title": "Multimodal ion-gated transistor based on 2D superionic conductor for in-memory computing in deep learning",
+  "tools": [
+    {
+      "home_station_id": "ws_synthesis",
+      "kind": "tweezers",
+      "name": "Quartz Ampoule Handling Tongs",
+      "tool_id": "tool_ampoule_tongs"
+    },
+    {
+      "home_station_id": "ws_fabrication",
+      "kind": "tweezers",
+      "name": "Cleanroom Wafer Tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    },
+    {
+      "home_station_id": "ws_synthesis",
+      "kind": "micropipette",
+      "name": "Precision Aqueous Buffer Micropipette",
+      "tool_id": "tool_buffer_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13149807_ion_gated_transistor",
+      "pmcid": "PMC13149807",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 88,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 59.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 66.01,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 74.16,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 95,
+          "sim_time_s": 61.73,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_fabrication"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_fabrication": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 43,
+        "mobile_step_count": 42,
+        "fixed_step_ratio": 0.5059
+      }
+    }
+  }
+}

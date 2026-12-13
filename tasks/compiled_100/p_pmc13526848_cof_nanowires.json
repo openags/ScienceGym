@@ -1,0 +1,1608 @@
+{
+  "declared_unknowns": [
+    "Stirring speeds (rpm) for the 24 h uranyl ion-coordination step, 1 h pre-reaction mixing, and 3 h Na2CO3 template-removal wash.",
+    "Exact ambient/room temperature (°C) for the 1 h stirring step and operating temperatures for the 24 h uranyl coordination and 3 h Na2CO3 wash steps.",
+    "Vacuum drying pressure (Pa/mbar) and duration at 60 °C.",
+    "Volume scaling and offline solid-transfer abstraction: the 100 mL (100 ppm) aqueous uranyl ion solution is scaled down 50x to a 2.0 mL (2000 uL) tabletop pipetting aliquot in op_1, and solid handling steps (isolating/transferring 25 mg U@PAO fiber into the 10 mL pressure tube, adding 25 mg / 0.065 mmol solid 1,3,5-trialdehyde phenyltriazine powder, tube sealing/unsealing, filtration, 2 x 5 mL chloroform/acetone/THF washes, and 500 mL 0.1 M Na2CO3 stirring for 3 h prior to 60 °C vacuum drying) are unmodeled benchtop operations outside the 5-device robotic cell.",
+    "FT-IR instrument model, optical background reference material (a gold background mirror is substituted for open-beam/background collection), and spectral acquisition wavenumber range/resolution (cm^-1).",
+    "Sample activation protocol (temperature, vacuum pressure, and duration) prior to 77 K N2 adsorption-desorption measurements.",
+    "Instrument models and acquisition settings (scan rates, AC frequency range/amplitude, accelerating voltage) for solid-state 13C CP/MAS NMR, SEM, PXRD, TEM, UV/vis DRS, Mott-Schottky, and EIS.",
+    "Light source specifications (lamp type, wavelength filter, power density/irradiance) for transient photocurrent cycling and simulated sunlight experiments.",
+    "Detailed protocol parameters (vessel volumes, catalyst masses, pH, light intensity, sampling intervals, quantification instrument) for the 10 ppm (12 h / 7-day) and 50 ppm wastewater uranium uptake experiments referenced in the Abstract and introduction.",
+    "Preparation protocol for pristine PAO fibers, pristine N3-COF60 nanowires, and the nanowire stripping method used for TEM sample preparation.",
+    "Minor solvent discrepancy in the text: 'metaxylene' is listed in the Synthesis and characterization overview whereas 'mesitylene' is specified in the detailed MICOF/PAO and NICOF/PAO synthesis protocols."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-76251-7",
+  "initial_liquids_ul": {
+    "spec_reagent_stock": {
+      "1_4_dioxane": 2000,
+      "acetic_acid_6m": 500,
+      "hydrazine_hydrate_50_60wt": 500,
+      "mesitylene": 2000,
+      "n_butanol": 5000,
+      "uranyl_ion_solution_100ppm": 5000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "PAO fibers (25 mg) were added to the uranyl ion solution (100 mL, 100 ppm) and stirred for 24 hours to afford U@PAO fiber. A 10 mL pressure glass tube was charged with the aforementioned U@PAO fiber, hydrazine hydrate (5 μL, 50–60 wt% solution), n-butanol (1.2 mL), mesitylene (0.4 mL), and 1,4-dioxane (0.4 mL). The mixture was stirred for 1 hour at room temperature. To the suspension, 1,3,5-trialdehyde phenyltriazine (25 mg, 0.065 mmol) and acetic acid (100 μL, 6 M) were then added.",
+      "op_id": "op_1",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station before reagent dispensing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "pao_fiber_mass_mg",
+            "value": 25
+          },
+          "description": "Record PAO fiber substrate mass (25 mg) for U@PAO coordination",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "uranyl_conc_ppm",
+            "value": 100
+          },
+          "description": "Set aqueous uranyl ion solution concentration to 100 ppm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "coord_stir_time_h",
+            "value": 24
+          },
+          "description": "Set uranyl coordination stirring duration to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for aqueous uranyl ion solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "uranyl_ion_solution_100ppm",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL aliquot (50x scaled from 100 mL) of 100 ppm uranyl ion solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_upao_coord_vessel",
+            "volume_ul": 2000
+          },
+          "description": "Dispense uranyl ion solution into separate coordination beaker holding 25 mg PAO fiber",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject tip after aqueous uranyl solution transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 24 h uranyl coordination soak and stir to form U@PAO fiber",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for uranyl coordination stage completion before U@PAO isolation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop agitation after uranyl coordination stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "control_pao_fiber_mass_mg",
+            "value": 25
+          },
+          "description": "Record 25 mg pristine PAO fiber mass in NICOF/PAO control pressure tube",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "pre_stir_time_h",
+            "value": 1
+          },
+          "description": "Set 1 h room-temperature pre-reaction stirring duration prior to aldehyde/acetic acid addition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for hydrazine hydrate (50-60 wt%)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydrazine_hydrate_50_60wt",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 5
+          },
+          "description": "Aspirate 5 uL hydrazine hydrate (50-60 wt%) for U@PAO pressure tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_micof_tube",
+            "volume_ul": 5
+          },
+          "description": "Dispense 5 uL hydrazine hydrate into isolated U@PAO pressure tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing hydrazine hydrate into NICOF/PAO control tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydrazine_hydrate_50_60wt",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 5
+          },
+          "description": "Aspirate 5 uL hydrazine hydrate (50-60 wt%) for NICOF/PAO control tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nicof_tube",
+            "volume_ul": 5
+          },
+          "description": "Dispense 5 uL hydrazine hydrate into NICOF/PAO control tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before aspirating n-butanol",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "n_butanol",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 1200
+          },
+          "description": "Aspirate 1200 uL (1.2 mL) n-butanol for MICOF/PAO tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_micof_tube",
+            "volume_ul": 1200
+          },
+          "description": "Dispense 1200 uL n-butanol into MICOF/PAO tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing n-butanol into control tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "n_butanol",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 1200
+          },
+          "description": "Aspirate 1200 uL (1.2 mL) n-butanol for NICOF/PAO control tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nicof_tube",
+            "volume_ul": 1200
+          },
+          "description": "Dispense 1200 uL n-butanol into NICOF/PAO control tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before aspirating mesitylene",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "mesitylene",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 400
+          },
+          "description": "Aspirate 400 uL (0.4 mL) mesitylene for MICOF/PAO tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_micof_tube",
+            "volume_ul": 400
+          },
+          "description": "Dispense 400 uL mesitylene into MICOF/PAO tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing mesitylene into control tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "mesitylene",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 400
+          },
+          "description": "Aspirate 400 uL (0.4 mL) mesitylene for NICOF/PAO control tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nicof_tube",
+            "volume_ul": 400
+          },
+          "description": "Dispense 400 uL mesitylene into NICOF/PAO control tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before aspirating 1,4-dioxane",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "1_4_dioxane",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 400
+          },
+          "description": "Aspirate 400 uL (0.4 mL) 1,4-dioxane for MICOF/PAO tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_micof_tube",
+            "volume_ul": 400
+          },
+          "description": "Dispense 400 uL 1,4-dioxane into MICOF/PAO tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing 1,4-dioxane into control tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "1_4_dioxane",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 400
+          },
+          "description": "Aspirate 400 uL (0.4 mL) 1,4-dioxane for NICOF/PAO control tube",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nicof_tube",
+            "volume_ul": 400
+          },
+          "description": "Dispense 400 uL 1,4-dioxane into NICOF/PAO control tube",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject tip prior to 1 h room-temperature pre-reaction stirring",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stir U@PAO and pristine PAO with hydrazine hydrate in n-butanol/mesitylene/1,4-dioxane for 1 h at room temperature",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for 1 h room-temperature pre-reaction stirring completion before adding aldehyde monomer and acetic acid",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop 1 h room-temperature stirring prior to monomer and catalyst addition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "trialdehyde_phenyltriazine_mg",
+            "value": 25
+          },
+          "description": "Record addition of 25 mg 1,3,5-trialdehyde phenyltriazine monomer after 1 h stir",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "trialdehyde_phenyltriazine_mmol",
+            "value": 0.065
+          },
+          "description": "Record stoichiometric 1,3,5-trialdehyde phenyltriazine monomer amount (0.065 mmol)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for 6 M acetic acid after 1 h pre-reaction stir",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "acetic_acid_6m",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 6 M acetic acid catalyst for MICOF/PAO suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_micof_tube",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL 6 M acetic acid into MICOF/PAO suspension after 1 h stir",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing 6 M acetic acid into NICOF/PAO control tube",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "acetic_acid_6m",
+            "source_id": "spec_reagent_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 6 M acetic acid catalyst for NICOF/PAO control suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_nicof_tube",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL 6 M acetic acid into NICOF/PAO control suspension after 1 h stir",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject final pipette tip after acetic acid addition",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_upao_coord_vessel",
+        "spec_micof_tube",
+        "spec_nicof_tube",
+        "spec_reagent_stock"
+      ],
+      "station_id": "ws_prep",
+      "title": "Uranyl Coordination, 1 h Pre-Reaction Stir, and Monomer/Acetic Acid Addition"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "The tube was then sealed and heated in a blast oven at 120 °C for 3 days.",
+      "op_id": "op_2",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open synthesis reactor bay lid before loading sealed MICOF/PAO pressure tube",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect MICOF/PAO pressure tube",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Pick up sealed MICOF/PAO 10 mL pressure tube",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Transport MICOF/PAO pressure tube to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Mount MICOF/PAO pressure tube inside reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid before solvothermal heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "temperature_c",
+            "value": 120
+          },
+          "description": "Set solvothermal heating temperature to 120 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "reaction_time_days",
+            "value": 3
+          },
+          "description": "Set solvothermal reaction duration to 3 days",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 120 °C solvothermal Schiff-base coupling for MICOF/PAO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for 3-day solvothermal reaction completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop reactor heating for MICOF/PAO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor lid to unload MICOF/PAO tube",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Unmount MICOF/PAO tube from reactor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place MICOF/PAO tube on synthesis workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect NICOF/PAO control tube",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Pick up sealed NICOF/PAO control pressure tube",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Transport NICOF/PAO control tube to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Mount NICOF/PAO control tube in reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid before heating NICOF/PAO control",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 120 °C solvothermal coupling for NICOF/PAO control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for control solvothermal reaction completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop reactor after NICOF/PAO control heating",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor lid to unload NICOF/PAO control tube",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Unmount NICOF/PAO control tube from reactor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place NICOF/PAO control tube on synthesis workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid after unloading all tubes",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_micof_tube",
+        "spec_nicof_tube"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Solvothermal Schiff-Base Coupling at 120 °C (3 Days)"
+    },
+    {
+      "category": "drying",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "Thereafter, the tube was opened, and the suspension was filtered and washed with chloroform (2 × 5 mL), acetone (2 × 5 mL), and tetrahydrofuran (2 × 5 mL). The product was stirred in Na2CO3 (500 mL, 0.1 M) solution for 3 hours. Finally, the solid was dried at 60 °C under a vacuum to afford MICOF/PAO fibers. (Offline filtration, solvent washes, and Na2CO3 template removal for MICOF/PAO precede vacuum drying.)",
+      "op_id": "op_3",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door before loading washed MICOF/PAO sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Pick up washed MICOF/PAO sample following offline filtration, chloroform/acetone/THF washes, and 0.1 M Na2CO3 template removal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Mount washed MICOF/PAO sample inside vacuum drying oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door prior to 60 °C vacuum drying",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "drying_temp_c",
+            "value": 60
+          },
+          "description": "Set vacuum drying oven temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 60 °C vacuum drying for MICOF/PAO fibers",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for MICOF/PAO vacuum drying completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop vacuum oven after drying MICOF/PAO fibers",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door to retrieve dried MICOF/PAO fibers",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Unmount dried MICOF/PAO sample from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place dried MICOF/PAO sample on synthesis workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Pick up solvent-washed NICOF/PAO control sample (no Na2CO3 template removal)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Mount NICOF/PAO control sample inside vacuum drying oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door before drying NICOF/PAO control",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 60 °C vacuum drying for NICOF/PAO control fibers",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for NICOF/PAO control vacuum drying completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop vacuum oven after drying NICOF/PAO control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door to unload NICOF/PAO control sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Unmount dried NICOF/PAO control from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place dried NICOF/PAO control on synthesis workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door after unloading all samples",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_micof_tube",
+        "spec_nicof_tube"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Vacuum Drying at 60 °C After Offline Filtration and Washing"
+    },
+    {
+      "category": "calibration_background",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "Fourier transform infrared spectroscopy (FT-IR) depicted that the U = O stretching vibration band was observed at 945 cm−1 in U@PAO fiber and shifted to 949 cm−1... (Standard optical background spectrum collected on FT-IR gold mirror reference prior to sample runs.)",
+      "op_id": "op_4",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid to load optical background mirror",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ir_bg_ref"
+          },
+          "description": "Pick up gold mirror FTIR background reference",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ir_bg_ref"
+          },
+          "description": "Mount gold mirror background reference in FTIR chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid before acquiring instrument background spectrum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Collect FTIR optical background baseline spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 1.5
+          },
+          "description": "Wait for FTIR background scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR background spectrum baseline",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir"
+          },
+          "description": "Stop FTIR background acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to remove gold background mirror",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ir_bg_ref"
+          },
+          "description": "Unmount gold background mirror from FTIR chamber",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ir_bg_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place gold background mirror back on characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid after removing background mirror",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ir_bg_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FT-IR Optical Background Baseline Acquisition"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "Fourier transform infrared spectroscopy (FT-IR) depicted that the U = O stretching vibration band was observed at 945 cm−1 in U@PAO fiber and shifted to 949 cm−1... Characteristic imine C=N stretching vibration appears at 1619 cm−1 while the uranyl band at 921/945 cm−1 disappears in MICOF/PAO after Na2CO3 template removal.",
+      "op_id": "op_5",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3",
+        "op_4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid for sample measurement",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to retrieve dried MICOF/PAO fibers",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Pick up dried MICOF/PAO fiber sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport MICOF/PAO sample to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Mount MICOF/PAO sample in FTIR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid prior to MICOF/PAO sample acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "imine_cn_band_cm_inv",
+            "value": 1619
+          },
+          "description": "Set imine C=N diagnostic peak marker to 1619 cm-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR spectrum for MICOF/PAO fiber",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for MICOF/PAO FTIR spectrum acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR spectrum for MICOF/PAO fiber",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir"
+          },
+          "description": "Stop FTIR acquisition after MICOF/PAO scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to retrieve MICOF/PAO sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Unmount MICOF/PAO sample from FTIR spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place MICOF/PAO sample on characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to retrieve dried NICOF/PAO control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Pick up dried NICOF/PAO control sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport NICOF/PAO control sample to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Mount NICOF/PAO control sample in FTIR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid prior to NICOF/PAO control acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR spectrum for NICOF/PAO control fiber",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for NICOF/PAO control FTIR spectrum acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR spectrum for NICOF/PAO control fiber",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir"
+          },
+          "description": "Stop FTIR acquisition after NICOF/PAO control scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to unload NICOF/PAO control sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Unmount NICOF/PAO control sample from FTIR spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NICOF/PAO control sample on characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid after completing sample spectra",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_micof_tube",
+        "spec_nicof_tube"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FT-IR Spectral Analysis of MICOF/PAO and NICOF/PAO Control"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Electrochemical impedance spectroscopy (EIS) was conducted using a conventional three-electrode system, where platinum served as the counter electrode, Ag/AgCl as the reference electrode, and the target material as the working electrode, with an aqueous 0.1 M Na2SO4 solution employed as the electrolyte... The transient photocurrent response of the photocatalysts was measured without a bias voltage during an “on-off” cycling experiment, with each cycle comprising 40 s of light irradiation followed by 40 s of dark conditions, totaling six cycles",
+      "op_id": "op_6",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3",
+        "op_5"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate three-electrode potentiostat cell (Pt counter, Ag/AgCl reference) before sample runs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat cell calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat calibration baseline",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Pick up MICOF/PAO sample for working electrode mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Mount MICOF/PAO working electrode in three-electrode cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_na2so4_m",
+            "value": 0.1
+          },
+          "description": "Set aqueous Na2SO4 electrolyte concentration to 0.1 M",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "bias_voltage_v",
+            "value": 0
+          },
+          "description": "Set transient photocurrent bias voltage to 0 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "light_dark_interval_s",
+            "value": 40
+          },
+          "description": "Set light-on and dark-off half-cycle duration to 40 s each",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "on_off_cycles",
+            "value": 6
+          },
+          "description": "Set total on-off photocurrent cycles to 6 (480 s total)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire EIS and 6-cycle transient photocurrent for MICOF/PAO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for MICOF/PAO EIS and photocurrent cycling acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read EIS Nyquist and transient photocurrent data for MICOF/PAO",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat after MICOF/PAO acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_micof_tube"
+          },
+          "description": "Unmount MICOF/PAO sample from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_micof_tube",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place MICOF/PAO sample back on characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Pick up NICOF/PAO control sample for electrochemical comparison",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Mount NICOF/PAO control working electrode in three-electrode cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire EIS and 6-cycle transient photocurrent for NICOF/PAO control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for NICOF/PAO control electrochemical acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read EIS and photocurrent data for NICOF/PAO control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat after NICOF/PAO control acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_nicof_tube"
+          },
+          "description": "Unmount NICOF/PAO control sample from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nicof_tube",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NICOF/PAO control back on characterization workstation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_micof_tube",
+        "spec_nicof_tube"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Three-Electrode EIS and Transient Photocurrent Cycling"
+    }
+  ],
+  "paper_id": "p_pmc13526848_cof_nanowires",
+  "pmcid": "PMC13526848",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "Uranyl Ion Coordination Beaker (25 mg PAO Fiber -> U@PAO)",
+      "specimen_id": "spec_upao_coord_vessel"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "10 mL Pressure Glass Tube (U@PAO from 25 mg PAO + 25 mg 1,3,5-Trialdehyde Phenyltriazine -> MICOF/PAO)",
+      "specimen_id": "spec_micof_tube"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "10 mL Pressure Glass Tube Control (25 mg Pristine PAO + 25 mg 1,3,5-Trialdehyde Phenyltriazine -> NICOF/PAO)",
+      "specimen_id": "spec_nicof_tube"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.25,
+      "name": "Paper Reagent Stock Rack (100 ppm UO2^2+, N2H4·H2O, n-Butanol, Mesitylene, 1,4-Dioxane, 6 M Acetic Acid)",
+      "specimen_id": "spec_reagent_stock"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.03,
+      "name": "FT-IR Gold Background Mirror Reference",
+      "specimen_id": "spec_ir_bg_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Horizontally arranged covalent organic framework nanowires on poly(amidoxime) fibers for high-efficiency uranium capture",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "PTFE Fiber Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_synthesis",
+      "kind": "spatula",
+      "name": "Stainless Micro-Spatula",
+      "tool_id": "tool_spatula"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13526848_cof_nanowires",
+      "pmcid": "PMC13526848",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 165,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 173,
+          "sim_time_s": 114.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 173,
+          "sim_time_s": 128.3,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 173,
+          "sim_time_s": 147.28,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 180,
+          "sim_time_s": 123.64,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 101,
+        "mobile_step_count": 71,
+        "fixed_step_ratio": 0.5872
+      }
+    }
+  }
+}

@@ -1,0 +1,1165 @@
+{
+  "declared_unknowns": [
+    "Centrifuge rotor radius / relative centrifugal force (g-force) and initial batch volumes of VersaInk MICR and DI water",
+    "Exact vacuum pressure and exact overnight duration for MNP vacuum drying at 60 C",
+    "Absolute mass and volume of ethylene glycol (EG) batch used in PTF synthesis",
+    "Sonication frequency, power/amplitude, and bath temperature during 30-min PTF homogenization",
+    "FTIR spectral resolution, number of co-added scans, and ambient humidity during KBr background and PTF measurement"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipette_1",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_centrifuge_1",
+      "device_type": "centrifuge",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_oven_1",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_stirrer_1",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_ftir_1",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1126/sciadv.aeb7409",
+  "initial_liquids_ul": {
+    "spec_di_water": {
+      "di_water": 60000
+    },
+    "spec_ferrofluid_stock": {
+      "ferrofluid_stock": 10000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipette_1",
+      "methods_evidence": "To obtain MNPs, VersaInk MICR was mixed with DI water at a volume ratio of 2:1 and centrifuged at 10,000 rpm for 5 hours.",
+      "op_id": "op_1_dilute_ferrofluid",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Prime the pipetting station before liquid transfer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Mount a clean pipette tip for ferrofluid aspiration.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ferrofluid_stock",
+            "source_id": "spec_ferrofluid_stock",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL of aqueous VersaInk MICR ferrofluid stock.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_mnp_ptf_vial",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL of ferrofluid stock into the MNP extraction vial.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Change pipette tip before switching to DI water to prevent cross-contamination.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "di_water",
+            "source_id": "spec_di_water",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000 uL of Milli-Q DI water for a 2:1 ferrofluid-to-water volume ratio.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_mnp_ptf_vial",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000 uL of DI water into the MNP extraction vial.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Eject used tip and mount a fresh tip after dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_1",
+            "key": "mixing_ratio_vol",
+            "value": "2:1"
+          },
+          "description": "Set 2:1 ferrofluid-to-DI-water mixing ratio on the liquid handler.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Start automated mixing of ferrofluid and DI water.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for dilution mixing to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipette_1"
+          },
+          "description": "Stop the pipetting station.",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ferrofluid_stock",
+        "spec_di_water",
+        "spec_mnp_ptf_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dilute VersaInk MICR Ferrofluid with DI Water (2:1)"
+    },
+    {
+      "category": "separation",
+      "control_role": null,
+      "device_id": "dev_centrifuge_1",
+      "methods_evidence": "centrifuged at 10,000 rpm for 5 hours. The supernatant was discarded, and the precipitate was redispersed in 30 ml of DI water followed by an additional centrifugation under the same conditions.",
+      "op_id": "op_2_two_cycle_centrifuge_wash",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dilute_ferrofluid"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation station for centrifugation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Open centrifuge lid for first 10,000 rpm wash cycle.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Pick up the diluted MNP extraction vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Mount the vial into the centrifuge rotor for cycle 1.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Close the centrifuge lid prior to cycle 1 spin.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "key": "speed_rpm",
+            "value": 10000
+          },
+          "description": "Set centrifugation speed to 10,000 rpm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "key": "duration_min",
+            "value": 300
+          },
+          "description": "Set centrifugation time to 300 min (5 hours).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "key": "wash_cycle",
+            "value": 1
+          },
+          "description": "Select wash cycle 1 (initial 2:1 dilution spin).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Start first 10,000 rpm, 5-hour centrifugation cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "duration_s": 2
+          },
+          "description": "Wait for cycle 1 sedimentation to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Stop centrifuge after cycle 1.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Open centrifuge lid after cycle 1.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Unmount MNP vial for supernatant removal and 30 mL DI water redispersion.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place MNP vial at the prep bench after cycle 1.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Close centrifuge lid during 30 mL DI water redispersion step.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "key": "redispersion_di_water_ml",
+            "value": 30
+          },
+          "description": "Record 30 mL DI water redispersion volume prior to cycle 2.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Open centrifuge lid for second 10,000 rpm wash cycle.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Pick up the redispersed MNP vial (30 mL DI water).",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Mount the redispersed MNP vial into the centrifuge rotor for cycle 2.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Close centrifuge lid prior to cycle 2 spin.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "key": "wash_cycle",
+            "value": 2
+          },
+          "description": "Select wash cycle 2 (post-redispersion 5-hour spin at 10,000 rpm).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Start second 10,000 rpm, 5-hour centrifugation cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "duration_s": 2
+          },
+          "description": "Wait for cycle 2 sedimentation to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Stop centrifuge after cycle 2.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Open centrifuge lid to unload washed MNP precipitate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Unmount washed MNP vial from the centrifuge rotor.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place washed MNP vial onto the prep station.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge_1"
+          },
+          "description": "Close centrifuge lid cleanly.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mnp_ptf_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Two-Cycle Centrifugation Wash (10,000 rpm, 5 h each with 30 mL Redispersion)"
+    },
+    {
+      "category": "drying",
+      "control_role": null,
+      "device_id": "dev_oven_1",
+      "methods_evidence": "After discarding the supernatant again, the remaining precipitate was collected and vacuum dried at 60°C overnight.",
+      "op_id": "op_3_vacuum_dry_mnps",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_two_cycle_centrifuge_wash"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to open the vacuum oven.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1"
+          },
+          "description": "Open the vacuum oven door with empty hands.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep station to retrieve the washed MNP precipitate vial.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Pick up the washed MNP precipitate vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport the MNP vial to the processing station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Mount the MNP precipitate vial inside the vacuum oven chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1"
+          },
+          "description": "Close the vacuum oven door before heating.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set vacuum drying temperature to 60 C (overnight duration undeclared in paper).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven_1"
+          },
+          "description": "Start vacuum drying of MNP precipitate at 60 C.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for overnight vacuum drying cycle at 60 C.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_oven_1"
+          },
+          "description": "Stop the vacuum oven after drying.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1"
+          },
+          "description": "Open the vacuum oven door to retrieve dried MNPs.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Unmount the dried MNP vial from the oven chamber.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place the dried MNP vial on the processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven_1"
+          },
+          "description": "Close the vacuum oven door.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mnp_ptf_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Vacuum Dry Washed MNP Precipitate at 60 C Overnight"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_stirrer_1",
+      "methods_evidence": "Gelatin at 16 wt % relative to EG was added and stirred at 60°C for 1 hour. Subsequently, MNPs and an NMF plasticizer at 30 and 20 wt %, respectively, were added to the mixture, followed by mechanical stirring for 30 min. The mixture was then homogenized using sonication for an additional 30 min.",
+      "op_id": "op_4_formulate_ptf_composite",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_vacuum_dry_mnps"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station for heated PTF formulation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_eg_gelatin_nmf_flask"
+          },
+          "description": "Pick up the ethylene glycol (EG) and 16 wt% gelatin precursor flask.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "object_id": "spec_eg_gelatin_nmf_flask"
+          },
+          "description": "Mount the EG/gelatin precursor flask onto the hotplate stirrer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "gelatin_wt_pct_relative_to_eg",
+            "value": 16
+          },
+          "description": "Set gelatin loading to 16 wt% relative to ethylene glycol.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set hotplate temperature to 60 C for gelatin dissolution.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "dissolution_stir_min",
+            "value": 60
+          },
+          "description": "Set dissolution stirring duration to 60 min (1 hour).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer_1"
+          },
+          "description": "Start heated stirring of 16 wt% gelatin in EG at 60 C.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "duration_s": 2
+          },
+          "description": "Wait for 1-hour gelatin dissolution in EG at 60 C.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_stirrer_1"
+          },
+          "description": "Stop hotplate stirrer after gelatin dissolution.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "object_id": "spec_eg_gelatin_nmf_flask"
+          },
+          "description": "Unmount the dissolved EG/gelatin flask from the stirrer.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_eg_gelatin_nmf_flask",
+            "station_id": "ws_process"
+          },
+          "description": "Place the EG/gelatin flask on the processing station bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Pick up the PTF reaction vial containing 30 wt% vacuum-dried MNPs, EG/gelatin, and 20 wt% NMF plasticizer.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Mount the PTF reaction vial onto the mechanical stirrer stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "mnp_wt_pct",
+            "value": 30
+          },
+          "description": "Set magnetic nanoparticle (MNP) loading to 30 wt%.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "nmf_plasticizer_wt_pct",
+            "value": 20
+          },
+          "description": "Set NMF plasticizer loading to 20 wt%.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "mechanical_stir_min",
+            "value": 30
+          },
+          "description": "Set mechanical stirring duration to 30 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "key": "sonication_homogenization_min",
+            "value": 30
+          },
+          "description": "Set subsequent ultrasonic homogenization duration to 30 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer_1"
+          },
+          "description": "Start 30-min mechanical stirring and homogenization of the PTF composite.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "duration_s": 2
+          },
+          "description": "Wait for PTF stirring and homogenization to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_stirrer_1"
+          },
+          "description": "Stop the mechanical stirrer after homogeneous PTF formation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Unmount the homogenized PTF vial from the stirrer stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place the synthesized PTF composite vial onto the processing bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_eg_gelatin_nmf_flask",
+        "spec_mnp_ptf_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Formulate PTF Composite (16 wt% Gelatin in EG at 60 C, 30 wt% MNPs, 20 wt% NMF)"
+    },
+    {
+      "category": "spectroscopy_reference",
+      "control_role": "reference",
+      "device_id": "dev_ftir_1",
+      "methods_evidence": "analyzed with a Fourier transform infrared spectrometer (Nicolet iS50) over a wavenumber range of 4000 to 400 cm−1.",
+      "op_id": "op_5_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_formulate_ptf_composite"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the spectroscopy measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_kbr_reference"
+          },
+          "description": "Pick up the KBr pellet background reference standard.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "object_id": "spec_kbr_reference"
+          },
+          "description": "Mount the KBr background reference pellet in the FTIR holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Close the FTIR compartment lid before background acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "key": "wavenumber_min_cm1",
+            "value": 400
+          },
+          "description": "Set minimum FTIR wavenumber to 400 cm^-1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "description": "Set maximum FTIR wavenumber to 4000 cm^-1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Acquire FTIR background spectrum on the KBr reference standard.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Stop FTIR background acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Open the FTIR compartment lid to remove the reference standard.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "object_id": "spec_kbr_reference"
+          },
+          "description": "Unmount the KBr background reference pellet.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_kbr_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the KBr reference standard back onto the measurement station.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Close the FTIR compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_kbr_reference"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire FTIR Background Spectrum with KBr Reference Standard (4000-400 cm^-1)"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_ftir_1",
+      "methods_evidence": "analyzed with a Fourier transform infrared spectrometer (Nicolet iS50) over a wavenumber range of 4000 to 400 cm−1.",
+      "op_id": "op_6_ftir_characterize_ptf",
+      "requires_background_of": [
+        "dev_ftir_1"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_formulate_ptf_composite",
+        "op_5_ftir_background_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement station to open the FTIR lid.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Open the FTIR compartment lid with empty hands.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to collect the formulated PTF composite vial.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Pick up the formulated PTF composite vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the formulated PTF composite vial to the measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Mount the formulated PTF composite sample inside the FTIR spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Close the FTIR compartment lid prior to sample scanning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "key": "wavenumber_min_cm1",
+            "value": 400
+          },
+          "description": "Set minimum FTIR wavenumber to 400 cm^-1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "description": "Set maximum FTIR wavenumber to 4000 cm^-1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Acquire FTIR sample spectrum of the formulated PTF composite.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR sample acquisition to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Read acquired FTIR absorbance/transmittance spectrum telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Stop the FTIR spectrometer after measurement.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Open the FTIR compartment lid to unload the PTF sample.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1",
+            "object_id": "spec_mnp_ptf_vial"
+          },
+          "description": "Unmount the PTF composite sample from the FTIR holder.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mnp_ptf_vial",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the PTF composite vial back onto the measurement bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir_1"
+          },
+          "description": "Close the FTIR compartment lid for clean experiment closeout.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mnp_ptf_vial"
+      ],
+      "station_id": "ws_measure",
+      "title": "Characterize Formulated PTF Composite by FTIR Spectroscopy (4000-400 cm^-1)"
+    }
+  ],
+  "paper_id": "p_pmc13004032_ferrofluid_dea",
+  "pmcid": "PMC13004032",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "VersaInk MICR Aqueous Ferrofluid Stock Vial",
+      "specimen_id": "spec_ferrofluid_stock"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.2,
+      "name": "Milli-Q Ultrapure DI Water Wash Beaker",
+      "specimen_id": "spec_di_water"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "MNP Isolation & PTF Synthesis Reaction Vial (30 wt% MNPs)",
+      "specimen_id": "spec_mnp_ptf_vial"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.12,
+      "name": "Ethylene Glycol (EG), 16 wt% Gelatin & 20 wt% NMF Plasticizer Matrix Flask",
+      "specimen_id": "spec_eg_gelatin_nmf_flask"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.02,
+      "name": "KBr Pellet Background Reference Standard (FTIR)",
+      "specimen_id": "spec_kbr_reference"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "A reconfigurable dielectric elastomer actuator via phase-transitional ferrofluid enables sustainable operation",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Electronic Single-Channel Micropipette",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Non-Magnetic Ceramic Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13004032_ferrofluid_dea",
+      "pmcid": "PMC13004032",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 109,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 70.23,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 79.38,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 90.6,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 73.13,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 76,
+        "mobile_step_count": 33,
+        "fixed_step_ratio": 0.6972
+      }
+    }
+  }
+}

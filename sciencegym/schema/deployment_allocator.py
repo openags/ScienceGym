@@ -263,7 +263,7 @@ def allocate_deployment(
 
     obj_holder: dict[str, str | None] = {oid: None for oid in obj_station}
     obj_on_handoff: dict[str, bool] = {oid: False for oid in obj_station}
-    mobile_station: str | None = new_spec.stations[0] if new_spec.stations else None
+    mobile_station: str | None = None
     handoff_count = 0
     fixed_step_count = 0
     mobile_step_count = 0

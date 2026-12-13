@@ -1,0 +1,1442 @@
+{
+  "declared_unknowns": [
+    "Spin-coating rpm, acceleration, dispense volumes, and layer annealing parameters for SnO2, perovskite, and Spiro-OMeTAD(+additive) deposition",
+    "Precursor concentrations, molar ratios, solvents, and additive loadings in Spiro-OMeTAD and perovskite solutions",
+    "Lithium salt dissolution assay vial volumes, mixing temperature, stirring rpm, and mixing duration (reported solubility limits: 62.5 mg/mL for tBP and K28, 55.6 mg/mL for K27, 11.4 mg/mL for K29)",
+    "Au electrode deposition method/thickness and manual Au-layer peeling procedure prior to XRD characterization",
+    "SEM accelerating voltage (kV), working distance, detector type, and cross-section cleaving procedure",
+    "AFM scan mode, scan size, tip specifications, and scan rate; optical microscope objective/magnification",
+    "PL and trPL excitation wavelength, laser fluence/power, repetition rate, and emission detection wavelength",
+    "Thermal aging atmosphere and encapsulation conditions for 85 C stability testing (100 h, 400 h, 1000 h, 2400 h)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_thermal_chamber",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_surface"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_surface"
+    },
+    {
+      "device_id": "dev_pl_spec",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_spectroscopy"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-025-68236-9",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "characterization",
+      "control_role": "reference",
+      "device_id": "dev_pl_spec",
+      "methods_evidence": "The impact of additives on carrier dynamics was further examined using steady-state PL and time-resolved photoluminescence (trPL), as shown in Figs. 4c and 4d, respectively. Samples were prepared as glass/perovskite/Spiro-OMeTAD with each additive. Perovskite-only substrate (glass/perovskite without Spiro-OMeTAD or additives) served as reference control (tau_b = 5806.1 ns vs 43.7 ns PVK/tBP, 18.5 ns PVK/K27, 13.2 ns PVK/K29).",
+      "op_id": "op_1_as_fab_pl_trpl_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_pl_spec"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to the photoluminescence spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Calibrate the PL/trPL spectrometer detector prior to baseline and sample scans.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "duration_s": 1
+          },
+          "description": "Wait for spectrometer calibration to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Align optical excitation and collection path on the spectrometer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "duration_s": 1
+          },
+          "description": "Wait for optical alignment to stabilize.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Open the PL/trPL spectrometer sample chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation bench to retrieve the glass/perovskite reference control substrate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_pvk_ref"
+          },
+          "description": "Pick up the glass/perovskite-only reference control substrate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport the perovskite-only reference control to the spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "object_id": "spec_film_pvk_ref"
+          },
+          "description": "Mount the glass/perovskite-only reference control inside the spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Close the spectrometer lid before PL/trPL acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Acquire steady-state PL and trPL decay for the glass/perovskite reference control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "duration_s": 2
+          },
+          "description": "Wait for reference control PL/trPL acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Stop PL/trPL acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Read reference control PL/trPL carrier lifetime telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Open the spectrometer lid to unload the reference control.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "object_id": "spec_film_pvk_ref"
+          },
+          "description": "Unmount the glass/perovskite reference control from the spectrometer stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the reference control substrate to the preparation staging bench.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_pvk_ref",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the glass/perovskite reference control back on the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Pick up the as-fabricated glass/perovskite/Spiro-OMeTAD(K29) HTL film substrate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport the K29 HTL film substrate to the spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Mount the unaged K29 HTL film substrate inside the spectrometer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Close the spectrometer lid before acquiring the K29 HTL PL/trPL scan.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Acquire steady-state PL and trPL quenching data for the K29 HTL film.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "duration_s": 2
+          },
+          "description": "Wait for K29 HTL PL/trPL acquisition to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Stop PL/trPL acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Read K29 HTL PL/trPL emission quenching and lifetime telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Open the spectrometer lid to unload the K29 HTL film substrate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Unmount the K29 HTL film substrate from the spectrometer stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Carry the K29 HTL film substrate back to the preparation bench.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the K29 HTL film substrate onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Return to the spectroscopy workstation to close the spectrometer lid.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spec"
+          },
+          "description": "Close the PL/trPL spectrometer lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_film_pvk_ref",
+        "spec_film_k29_htl"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "As-Fabricated PL and trPL Carrier Dynamics (Perovskite Reference vs K29 HTL)"
+    },
+    {
+      "category": "characterization",
+      "control_role": "baseline",
+      "device_id": "dev_sem",
+      "methods_evidence": "SEM measurements were conducted on both as-fabricated devices and those after the 85 °C thermal stability test (Fig. 3). ... Scale bar corresponds to 500 nm. 4-tert-butylpyridine (tBP) baseline additive reference devices compared against heteroaryl derivatives.",
+      "op_id": "op_2_as_fab_sem_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to the surface and cross-sectional microscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "scale_bar_nm",
+            "value": 500
+          },
+          "description": "Configure SEM image scale bar reference to 500 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "thermal_aging_duration_h",
+            "value": 0
+          },
+          "description": "Record as-fabricated pre-aging baseline condition (0 h) in SEM metadata.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align the electron microscope column prior to loading the 0 h tBP baseline coupon.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1
+          },
+          "description": "Wait for SEM beam alignment calibration to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM sample chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation bench to retrieve the as-fabricated tBP baseline control coupon.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_tbp_ctrl"
+          },
+          "description": "Pick up the as-fabricated FTO/SnO2/Perovskite/Spiro-OMeTAD(tBP)/Au baseline coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Transport the tBP baseline coupon to the microscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_coupon_tbp_ctrl"
+          },
+          "description": "Mount the as-fabricated tBP baseline coupon onto the open SEM stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM sample chamber lid prior to baseline imaging.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture as-fabricated (0 h) cross-sectional SEM baseline micrograph of the tBP HTL.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for 0 h baseline SEM image capture to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sem"
+          },
+          "description": "Stop SEM scan acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read 0 h baseline cross-sectional SEM micrograph data.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM sample chamber lid to unload the baseline coupon.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_coupon_tbp_ctrl"
+          },
+          "description": "Unmount the tBP baseline coupon from the SEM stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the inspected tBP baseline coupon to the preparation staging bench.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_tbp_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the tBP baseline coupon back onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to the microscopy workstation to close the SEM lid.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM sample chamber lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coupon_tbp_ctrl"
+      ],
+      "station_id": "ws_surface",
+      "title": "As-Fabricated (0 h) Cross-Sectional SEM Baseline of tBP Control Device"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_thermal_chamber",
+      "methods_evidence": "These voids are likely attributed to the post-annealing process temperature (85 °C, 10 min) following HTL deposition, as described in the experimental section. ... before and after thermal aging (85 °C for 100 hours, Supplementary Figs. 73, 74).",
+      "op_id": "op_3_post_anneal_and_100h_aging",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_as_fab_pl_trpl_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation housing the thermal aging chamber.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "temperature_c",
+            "value": 85
+          },
+          "description": "Set thermal chamber temperature to 85 C for post-annealing and thermal aging.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "post_anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set HTL post-annealing dwell duration to 10 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "aging_duration_h",
+            "value": 100
+          },
+          "description": "Set thermal stability aging duration to 100 h for AFM morphology evaluation.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Open the thermal chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Pick up the K29 HTL film substrate for 85 C / 100 h thermal aging.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Mount the K29 HTL film substrate inside the thermal chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Close the thermal chamber door prior to starting the 100 h aging cycle.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Start the 85 C post-annealing and 100 h thermal aging cycle for K29 HTL film.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "duration_s": 2
+          },
+          "description": "Wait for the 85 C / 100 h thermal aging cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Stop the thermal chamber cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Read thermal chamber temperature and duration telemetry for K29 HTL film.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Open the thermal chamber door to swap in the K27 device coupon.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Unmount the 100 h-aged K29 HTL film substrate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the 100 h-aged K29 HTL film substrate onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Pick up the K27 (4-phenylpyridine) device coupon for 85 C / 100 h thermal aging.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Mount the K27 device coupon inside the thermal chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Close the thermal chamber door prior to aging the K27 coupon.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Start the 85 C post-annealing and 100 h thermal aging cycle for the K27 coupon.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "duration_s": 2
+          },
+          "description": "Wait for the 85 C / 100 h K27 thermal aging cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Stop the thermal chamber cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Read thermal chamber temperature and duration telemetry for K27 coupon.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Open the thermal chamber door to retrieve the 100 h-aged K27 coupon.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Unmount the 100 h-aged K27 coupon from the thermal chamber.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k27_device",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the 100 h-aged K27 coupon back onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Close the thermal chamber door after unloading.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_film_k29_htl",
+        "spec_coupon_k27_device"
+      ],
+      "station_id": "ws_prep",
+      "title": "HTL Post-Annealing (85 C, 10 min) and 100 h Thermal Aging (K29 & K27)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "Furthermore, we performed optical microscopy and AFM measurements of the HTLs before and after thermal aging (85 °C for 100 hours, Supplementary Figs. 73, 74). Pin-holes and cracks with depths of 50-150 nm were evaluated across additives.",
+      "op_id": "op_4_afm_100h_htl_morphology",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_3_post_anneal_and_100h_aging"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to the surface microscopy workstation housing the AFM.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "aging_temperature_c",
+            "value": 85
+          },
+          "description": "Record 85 C thermal aging temperature in AFM scan metadata.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "thermal_aging_duration_h",
+            "value": 100
+          },
+          "description": "Record 100 h thermal aging duration in AFM scan metadata.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align the AFM laser and cantilever probe prior to mounting samples.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1
+          },
+          "description": "Wait for AFM cantilever optical alignment to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open the AFM acoustic/environmental hood lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation bench to retrieve the 100 h-aged K29 HTL film.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Pick up the 100 h-aged K29 HTL film substrate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Transport the 100 h-aged K29 HTL film substrate to the AFM workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Mount the 100 h-aged K29 HTL film onto the AFM sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close the AFM hood lid prior to surface topography scanning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Acquire AFM surface topography scan of the 100 h-aged K29 HTL film.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for K29 AFM topography scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM surface roughness and pin-hole topography data for K29.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open the AFM hood lid to swap in the 100 h-aged K27 sample.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_film_k29_htl"
+          },
+          "description": "Unmount the K29 HTL film from the AFM stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the K29 HTL film to the preparation bench and pick up the K27 coupon.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_film_k29_htl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the K29 HTL film back on the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Pick up the 100 h-aged K27 device coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Transport the K27 coupon to the AFM workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Mount the 100 h-aged K27 coupon onto the AFM sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close the AFM hood lid before scanning K27.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Acquire AFM surface topography scan of the 100 h-aged K27 sample.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for K27 AFM topography scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM surface topography data for K27.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open the AFM hood lid to unload the K27 sample.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_coupon_k27_device"
+          },
+          "description": "Unmount the K27 sample from the AFM stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the K27 sample to the preparation bench.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k27_device",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the K27 sample back onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to the surface microscopy workstation to close the AFM hood lid.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close the AFM hood lid after unloading.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_film_k29_htl",
+        "spec_coupon_k27_device"
+      ],
+      "station_id": "ws_surface",
+      "title": "AFM Surface Morphology Inspection After 85 C / 100 h Aging (K29 vs K27)"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_thermal_chamber",
+      "methods_evidence": "Cross-sectional SEM images of the devices after 400 hours of thermal stability test at 85 °C... 2-phenylpyridine (Li+K29) HTL thickness: >200 nm without interfacial voids.",
+      "op_id": "op_5_thermal_aging_400h",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation housing the thermal aging chamber.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "temperature_c",
+            "value": 85
+          },
+          "description": "Set thermal chamber temperature to 85 C for 400 h device aging.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "post_anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set initial HTL post-annealing dwell duration to 10 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "key": "aging_duration_h",
+            "value": 400
+          },
+          "description": "Set long-term thermal stability test duration to 400 h at 85 C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Open the thermal chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Pick up the FTO/SnO2/Perovskite/Spiro-OMeTAD(K29)/Au device coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Mount the K29 solar cell coupon inside the thermal aging chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Close the thermal chamber door prior to starting the 400 h aging test.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Start the 85 C / 400 h thermal stability test for the K29 device coupon.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "duration_s": 2.5
+          },
+          "description": "Wait for the 85 C / 400 h thermal aging run to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Stop the thermal chamber heating cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Read thermal chamber temperature and 400 h aging duration logs.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Open the thermal chamber door to retrieve the 400 h-aged K29 coupon.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber",
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Unmount the 400 h-aged K29 coupon from the thermal chamber.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k29_device",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the 400 h-aged K29 coupon onto the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_chamber"
+          },
+          "description": "Close the thermal chamber door after unloading.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coupon_k29_device"
+      ],
+      "station_id": "ws_prep",
+      "title": "400 h Thermal Stability Aging at 85 C (K29 Device Coupon)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem",
+      "methods_evidence": "SEM measurements were conducted on both as-fabricated devices and those after the 85 °C thermal stability test (Fig. 3). Cross-sectional SEM images of the devices after 400 hours of thermal stability test at 85 °C. Scale bar corresponds to 500 nm. 2-phenylpyridine (Li+K29) HTL thickness: >200 nm.",
+      "op_id": "op_6_sem_400h_cross_section",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [
+        "op_2_as_fab_sem_baseline",
+        "op_5_thermal_aging_400h"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to the surface and cross-sectional microscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "scale_bar_nm",
+            "value": 500
+          },
+          "description": "Configure SEM image scale bar reference to 500 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "thermal_aging_duration_h",
+            "value": 400
+          },
+          "description": "Record 400 h at 85 C thermal aging checkpoint in SEM metadata.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "expected_k29_htl_min_thickness_nm",
+            "value": 200
+          },
+          "description": "Set reference target for K29 HTL cross-sectional thickness (>200 nm).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align the electron microscope column prior to loading the 400 h-aged K29 coupon.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1
+          },
+          "description": "Wait for SEM alignment calibration to stabilize.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM sample chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation bench to retrieve the 400 h-aged K29 device coupon.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Pick up the 400 h-aged K29 solar cell coupon.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Transport the 400 h-aged K29 coupon to the microscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Mount the 400 h-aged K29 coupon onto the open SEM stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM sample chamber lid prior to cross-sectional imaging.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture 400 h cross-sectional SEM micrograph of the K29 HTL (>200 nm, void-free check).",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for 400 h K29 SEM image acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sem"
+          },
+          "description": "Stop SEM scan acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read 400 h cross-sectional SEM micrograph metadata for K29.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM sample chamber lid for final sample removal.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_coupon_k29_device"
+          },
+          "description": "Unmount the K29 coupon from the SEM stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the inspected K29 coupon to the preparation bench.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coupon_k29_device",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the K29 coupon safely back on the preparation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to the microscopy workstation to close the SEM lid for experiment closeout.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM sample chamber lid for clean closeout.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coupon_k29_device"
+      ],
+      "station_id": "ws_surface",
+      "title": "400 h Cross-Sectional SEM Inspection of Aged K29 Device Coupon"
+    }
+  ],
+  "paper_id": "p_pmc12909905_heteroaryl_htl",
+  "pmcid": "PMC12909905",
+  "required_controls": [
+    "reference",
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "FTO/SnO2/Perovskite/Spiro-OMeTAD(K29)/Au Device Coupon (2-phenylpyridine)",
+      "specimen_id": "spec_coupon_k29_device"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "FTO/SnO2/Perovskite/Spiro-OMeTAD(K27)/Au Device Coupon (4-phenylpyridine)",
+      "specimen_id": "spec_coupon_k27_device"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "FTO/SnO2/Perovskite/Spiro-OMeTAD(tBP)/Au Baseline Control Coupon",
+      "specimen_id": "spec_coupon_tbp_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Glass/Perovskite/Spiro-OMeTAD(K29) HTL Film Substrate",
+      "specimen_id": "spec_film_k29_htl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Glass/Perovskite-Only Reference Control Substrate (no HTL)",
+      "specimen_id": "spec_film_pvk_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_surface",
+    "ws_spectroscopy"
+  ],
+  "title": "Heteroaryl derivatives for hole-transport layers improve thermal stability of perovskite solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 2,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12909905_heteroaryl_htl",
+      "pmcid": "PMC12909905",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 151,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 132.32,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 153.04,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 201.62,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 187,
+          "sim_time_s": 137.76,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_spectroscopy"
+        ],
+        "flexible_stations": [
+          "ws_surface"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_spectroscopy": "fixed_1",
+          "ws_surface": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 16,
+        "fixed_step_count": 90,
+        "mobile_step_count": 86,
+        "fixed_step_ratio": 0.5114
+      }
+    }
+  }
+}

@@ -1,0 +1,1199 @@
+{
+  "declared_unknowns": [
+    "Simulation abstraction: NiOX HTL spin-coating (5000 rpm, 30 s) and N2 gas-quenched WBG perovskite blade-coating (60 um gap, 2 mm/s speed, 60 psi N2 knife) are co-parameterized onto dev_coater (spin_coater), and intermediate NiOX (120 C, 30 min) and Me-4PACz (1 mM, 4000 rpm/30 s, 100 C/5 min) steps are compressed to fit the 5-device / 6-operation benchmark envelope",
+    "Simulation abstraction: sequential thermal evaporation of C60 (20 nm), BCP (5 nm), and Cu (120 nm) is modeled on dev_evaporator (sputter_evaporator); base vacuum pressure and deposition rates (A/s) are unreported in Methods",
+    "Omitted paper stages due to 5-device / 6-operation ceiling: ultrasonic ITO cleaning (deionized water, acetone, isopropanol) & 15-min UV-ozone activation, FTIR (1607-1615 cm-1 pure FM vs separate FM+Br- and FM+I- buffers), 1H NMR, XRD, 3D surface profilometry, SEM, EDS, ToF-SIMS, depth-resolved PL/TRPL, 2D GIWAXS, depth-profile UPS, mini-module laser scribing (GT-LS150-G), and perovskite-organic tandem subcell (Au/MoO3/2-PACz/PM6:BTP-eC9/PNDIT-F3N/Ag) fabrication",
+    "Optimized volume fraction of formamide (FM) HBDS additive in the 1.6 M WBG perovskite precursor (simulated as 50 uL FM added to 450 uL precursor on spec_ito_fm_coupon)",
+    "Exact solution dispense volumes onto patterned ITO substrates (simulated as 100 uL NiOX aqueous dispersion and 450-500 uL WBG perovskite precursor) and spin-coating acceleration ramp rates",
+    "J-V measurement sweep settings (voltage range, scan rate, step size, dwell time) on Keithley 2400 source meter and ambient atmosphere/humidity cooling durations between stages"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipetting",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1126/sciadv.aed2200",
+  "initial_liquids_ul": {
+    "spec_fm_stock_vial": {
+      "fm_hbds_additive": 500
+    },
+    "spec_niox_vial": {
+      "niox_aqueous_10mg_ml": 1000
+    },
+    "spec_wbg_ctrl_vial": {
+      "wbg_ctrl_precursor_1_6M": 2000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "reagent_dosing",
+      "control_role": null,
+      "device_id": "dev_pipetting",
+      "methods_evidence": "WBG perovskite precursor solution (1.6 M) was prepared using a mixed solvent comprising DMF (60% v/v) and DMSO (40% v/v). HBDS were then added to the WBG perovskite precursor solution at optimized volume fractions... A NiOX aqueous solution (10 mg/ml) was then spin-coated onto the substrates.",
+      "op_id": "op_1",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to solution preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "niox_conc_mg_ml",
+            "value": 10
+          },
+          "description": "Set NiOX aqueous dispersion concentration parameter to 10 mg/ml",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "precursor_molarity_M",
+            "value": 1.6
+          },
+          "description": "Set WBG perovskite precursor molarity to 1.6 M (60:40 DMF:DMSO)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Prime liquid handling channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "duration_s": 1
+          },
+          "description": "Wait for liquid handler priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Load fresh pipette tip for NiOX aqueous dispersion",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "niox_aqueous_10mg_ml",
+            "source_id": "spec_niox_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10 mg/ml NiOX aqueous dispersion",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_ctrl_coupon",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL NiOX aqueous dispersion onto control ITO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before dosing NiOX onto FM-treatment coupon",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "niox_aqueous_10mg_ml",
+            "source_id": "spec_niox_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10 mg/ml NiOX aqueous dispersion",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_fm_coupon",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL NiOX aqueous dispersion onto FM-modified ITO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before switching to control DMSO-based WBG perovskite precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "wbg_ctrl_precursor_1_6M",
+            "source_id": "spec_wbg_ctrl_vial",
+            "volume_ul": 450
+          },
+          "description": "Aspirate 450 uL of control 1.6 M WBG perovskite precursor (without HBDS)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_ctrl_coupon",
+            "volume_ul": 450
+          },
+          "description": "Dispense 450 uL control WBG perovskite precursor onto control ITO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before dosing WBG precursor onto FM-treatment coupon",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "wbg_ctrl_precursor_1_6M",
+            "source_id": "spec_wbg_ctrl_vial",
+            "volume_ul": 450
+          },
+          "description": "Aspirate 450 uL of 1.6 M WBG perovskite precursor base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_fm_coupon",
+            "volume_ul": 450
+          },
+          "description": "Dispense 450 uL WBG perovskite precursor onto FM-modified ITO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before switching to formamide (FM) HBDS additive",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fm_hbds_additive",
+            "source_id": "spec_fm_stock_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of formamide (FM) HBDS additive",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ito_fm_coupon",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL FM additive onto FM-modified ITO coupon (omitted on control coupon)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Eject pipette tip after reagent dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Run deck agitation cycle to homogenize dispensed precursor on coupons",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "duration_s": 1.5
+          },
+          "description": "Wait for dosing cycle completion",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_niox_vial",
+        "spec_wbg_ctrl_vial",
+        "spec_fm_stock_vial",
+        "spec_ito_ctrl_coupon",
+        "spec_ito_fm_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense NiOX Dispersion and Control vs. FM-Modified WBG Precursors onto ITO Coupons"
+    },
+    {
+      "category": "thin_film_deposition",
+      "control_role": null,
+      "device_id": "dev_coater",
+      "methods_evidence": "A NiOX aqueous solution (10 mg/ml) was then spin-coated onto the substrates at 5000 rpm for 30 s... Subsequently, the blade-coater settings, including the gap between the blade and substrates, the operating speed, and the nitrogen (N2) knife air pressure, were adjusted to 60 um, 2 mm/s, and 60 psi, respectively. With these parameters, the WBG perovskite precursor was blade-coated onto the substrates.",
+      "op_id": "op_2",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for spin and blade coating",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open spin/blade coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Pick up control ITO coupon dosed with NiOX and additive-free WBG precursor",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Mount control coupon onto coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close coater lid before coating control film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "htl_spin_speed_rpm",
+            "value": 5000
+          },
+          "description": "Set NiOX HTL spin speed to 5000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "htl_spin_duration_s",
+            "value": 30
+          },
+          "description": "Set NiOX HTL spin duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "blade_gap_um",
+            "value": 60
+          },
+          "description": "Set blade-to-substrate gap to 60 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "blade_speed_mm_s",
+            "value": 2
+          },
+          "description": "Set blade-coating speed to 2 mm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "n2_knife_pressure_psi",
+            "value": 60
+          },
+          "description": "Set N2 air-knife pressure to 60 psi",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_coater"
+          },
+          "description": "Coat control DMSO-based WBG perovskite film onto control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for control film coating cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open coater lid to retrieve control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Unmount coated control coupon from coater chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place coated control coupon on prep station bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Pick up FM-modified ITO coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Mount FM-modified coupon onto coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close coater lid before coating FM-WBG film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_coater"
+          },
+          "description": "Coat FM-modified WBG perovskite film using identical spin/blade and N2 gas-knife parameters",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for FM-WBG film coating cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open coater lid to retrieve FM-WBG coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Unmount coated FM-WBG coupon from coater chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place coated FM-WBG coupon on prep station bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_ctrl_coupon",
+        "spec_ito_fm_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Spin-Coat NiOX and Gas-Quenched Blade-Coat Control and FM-WBG Films"
+    },
+    {
+      "category": "thermal_annealing",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "With these parameters, the WBG perovskite precursor was blade-coated onto the substrates and annealed at 105 C for 10 min.",
+      "op_id": "op_3",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Pick up blade-coated control WBG perovskite coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Transport control coupon to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Mount control coupon onto hotplate annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "temperature_c",
+            "value": 105
+          },
+          "description": "Set hotplate annealing temperature to 105 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set annealing duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 105 C annealing of control WBG perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for control film thermal annealing",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate heating after control anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Unmount annealed control coupon from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place annealed control coupon on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve FM-WBG coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Pick up blade-coated FM-WBG perovskite coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Transport FM-WBG coupon to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Mount FM-WBG coupon onto hotplate annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 105 C annealing of FM-WBG perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for FM-WBG film thermal annealing",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate heating after FM-WBG anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Unmount annealed FM-WBG coupon from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place annealed FM-WBG coupon on fabrication bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_ctrl_coupon",
+        "spec_ito_fm_coupon"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Thermally Anneal Control and FM-WBG Perovskite Films at 105 C"
+    },
+    {
+      "category": "vacuum_deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "Subsequently, 20 nm of C60, 5 nm of BCP, and 120 nm of Cu were deposited on top via thermal evaporation (small-device aperture area = 0.061 cm2).",
+      "op_id": "op_4",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station for vacuum electrode deposition",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Pick up annealed control WBG perovskite coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Mount control coupon into thermal evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid prior to pumpdown and deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "c60_thickness_nm",
+            "value": 20
+          },
+          "description": "Set C60 electron-transport layer thickness to 20 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "bcp_thickness_nm",
+            "value": 5
+          },
+          "description": "Set BCP buffer layer thickness to 5 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "cu_thickness_nm",
+            "value": 120
+          },
+          "description": "Set Cu top contact electrode thickness to 120 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Evaporate 20 nm C60 / 5 nm BCP / 120 nm Cu onto control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for sequential C60/BCP/Cu evaporation on control device",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator lid after control deposition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Unmount completed control WBG PSC coupon from evaporator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place completed control WBG PSC coupon on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Pick up annealed FM-WBG perovskite coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Mount FM-WBG coupon into thermal evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid before FM-WBG device deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Evaporate 20 nm C60 / 5 nm BCP / 120 nm Cu onto FM-WBG coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for sequential C60/BCP/Cu evaporation on FM-WBG device",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator lid after FM-WBG deposition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Unmount completed FM-WBG PSC coupon from evaporator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place completed FM-WBG PSC coupon on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_ctrl_coupon",
+        "spec_ito_fm_coupon"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Evaporate C60/BCP Electron-Transport Layers and Cu Top Contact onto Both Coupons"
+    },
+    {
+      "category": "instrument_calibration",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "The J-V curves of all devices were tested under the illumination of AM 1.5G (100 mW cm-2) by a Keithley 2400 source meter together with a 3A solar simulator (CME-Sol 8040-3A, Microenerg Beijing Technology Co. Ltd).",
+      "op_id": "op_5",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization station to calibrate solar simulator and source meter",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "irradiance_mw_cm2",
+            "value": 100
+          },
+          "description": "Set target AM 1.5G solar simulator irradiance to 100 mW cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "spectrum_standard",
+            "value": "AM1.5G"
+          },
+          "description": "Set solar simulator spectral standard to AM 1.5G",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate 3A solar simulator irradiance and Keithley 2400 electrical prober prior to J-V runs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical prober and solar simulator calibration to complete",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [],
+      "station_id": "ws_characterization",
+      "title": "Calibrate 3A Solar Simulator and Keithley 2400 Prober to AM 1.5G (100 mW cm-2)"
+    },
+    {
+      "category": "photovoltaic_characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "The J-V curves of all devices were tested under the illumination of AM 1.5G (100 mW cm-2) by a Keithley 2400 source meter together with a 3A solar simulator (CME-Sol 8040-3A, Microenerg Beijing Technology Co. Ltd)... Small-device aperture area = 0.061 cm2 for WBG PSCs; single-junction WBG PSCs reached 18.9% PCE with 1.41 V VOC.",
+      "op_id": "op_6",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4",
+        "op_5"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve completed control WBG PSC coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Pick up completed control DMSO-based WBG PSC coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport control WBG PSC coupon to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Mount control WBG PSC coupon onto calibrated electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "irradiance_mw_cm2",
+            "value": 100
+          },
+          "description": "Verify 100 mW cm-2 AM 1.5G illumination setting",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "aperture_area_cm2",
+            "value": 0.061
+          },
+          "description": "Set single-junction WBG PSC mask aperture area to 0.061 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire J-V curve for control DMSO-based WBG PSC coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for control device J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read baseline control WBG PSC photovoltaic metrics (VOC, JSC, FF, PCE)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_ctrl_coupon"
+          },
+          "description": "Unmount control WBG PSC coupon from electrical prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_ctrl_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place control WBG PSC coupon on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve completed FM-WBG PSC coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Pick up completed FM-modified WBG PSC coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport FM-WBG PSC coupon to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Mount FM-WBG PSC coupon onto calibrated electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire J-V curve for FM-modified WBG PSC coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for FM-WBG device J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read FM-WBG PSC photovoltaic metrics (VOC, JSC, FF, PCE)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ito_fm_coupon"
+          },
+          "description": "Unmount FM-WBG PSC coupon from electrical prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ito_fm_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place tested FM-WBG PSC coupon on characterization bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ito_ctrl_coupon",
+        "spec_ito_fm_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure Illuminated J-V Curves for Control vs. FM-Modified WBG PSCs"
+    }
+  ],
+  "paper_id": "p_pmc13041749_blade_perovskite",
+  "pmcid": "PMC13041749",
+  "required_controls": [],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "NiOX Aqueous Hole-Transport Dispersion (10 mg/ml)",
+      "specimen_id": "spec_niox_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Control 1.6 M DMSO-Based WBG Perovskite Precursor (No HBDS)",
+      "specimen_id": "spec_wbg_ctrl_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Pure Formamide (FM) HBDS Additive Stock Vial",
+      "specimen_id": "spec_fm_stock_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Control DMSO-Based WBG Perovskite Solar Cell Coupon (ITO/NiOX/Ctrl-WBG/C60/BCP/Cu)",
+      "specimen_id": "spec_ito_ctrl_coupon"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "FM-Modified WBG Perovskite Solar Cell Coupon (ITO/NiOX/FM-WBG/C60/BCP/Cu)",
+      "specimen_id": "spec_ito_fm_coupon"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fabrication",
+    "ws_characterization"
+  ],
+  "title": "Enhancing halide ion homogeneity in blade-coated wide-bandgap perovskite for perovskite-organic tandem solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13041749_blade_perovskite",
+      "pmcid": "PMC13041749",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 114,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 122,
+          "sim_time_s": 85.9,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 122,
+          "sim_time_s": 96.23,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 122,
+          "sim_time_s": 111.01,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 94.89,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_fabrication"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_fabrication": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 90,
+        "mobile_step_count": 33,
+        "fixed_step_ratio": 0.7317
+      }
+    }
+  }
+}

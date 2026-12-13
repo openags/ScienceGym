@@ -1,0 +1,999 @@
+{
+  "declared_unknowns": [
+    "Substrate cleaning protocol (solvents, bath temperatures, ultrasonic durations, drying method) and oxygen plasma treatment power, chamber pressure, gas flow rate, and duration",
+    "Thermal evaporation base vacuum pressure and substrate temperature for Spiro-TTB, SnI2/PbI2, C60, BCP, and Ag layers",
+    "Vacuum oven chamber pressure and reaction duration for 180 C MAI vapor conversion, plus post-conversion cooling duration and target temperature",
+    "Spin-cleaning IPA solvent volume, spin speed (rpm), acceleration, and spin duration",
+    "Ag top electrode thickness and thermal evaporation rate (A/s)",
+    "SHIMADZU UV-2600 UV-vis wavelength scan range, step size, and slit width",
+    "Keithley 2612A I-V voltage sweep range, step size, and compliance current",
+    "Modulated laser wavelength, modulation frequency range, lock-in amplifier filter order and time constant, and specific Thorlabs neutral density filter OD values",
+    "Enlitech QE-C EQE wavelength scan range and step size, plus TIA gain/bandwidth and Tektronix TDS2024C oscilloscope sampling rate/trigger settings",
+    "Exact 18-channel DAC bias voltage values, dual-axis galvanometer scan speed/dwell time, and 850 nm laser optical power/spot size for dynamic trajectory experiments"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_uv_vis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-71638-y",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "Prepatterned FTO substrates were cleaned, treated with oxygen plasma, and then deposited with a 6 nm Spiro-TTB layer via thermal evaporation (~0.1 A s-1). SnI2 and PbI2 were first co-evaporated at a 1:1 molar ratio to form a homogeneous underlying layer with a total fixed thickness of 180 nm. The SnI2 source was then terminated at a stage corresponding to a PbI2 capping thickness (varied from 0 to 110 nm), depositing a pure PbI2 overlayer.",
+      "op_id": "op_1_graded_vapor_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to collect the plasma-cleaned FTO wafer substrate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Pick up the FTO substrate for sequential thermal evaporation.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the vapor deposition and thermal conversion station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open the thermal vacuum evaporator chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Mount the FTO substrate onto the evaporator sample holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close the evaporator chamber lid before starting deposition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "spiro_ttb_thickness_nm",
+            "value": 6
+          },
+          "description": "Set Spiro-TTB hole-transport layer target thickness to 6 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "spiro_ttb_rate_angstrom_s",
+            "value": 0.1
+          },
+          "description": "Set Spiro-TTB thermal evaporation rate to 0.1 A/s.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "coevap_sni2_pbi2_molar_ratio",
+            "value": "1:1"
+          },
+          "description": "Set dual-source SnI2:PbI2 co-evaporation molar ratio to 1:1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "underlying_layer_thickness_nm",
+            "value": 180
+          },
+          "description": "Set homogeneous co-evaporated underlying layer thickness to 180 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "pbi2_capping_thickness_nm",
+            "value": 60
+          },
+          "description": "Set pure PbI2 capping overlayer thickness to 60 nm (within the 0 to 110 nm study range).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start sequential thermal evaporation of Spiro-TTB and graded precursor layers.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 3
+          },
+          "description": "Wait for sequential thermal evaporation process to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Read quartz crystal thickness monitor and deposition log from the evaporator.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open the evaporator chamber lid after deposition finishes.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Unmount the precursor-coated substrate from the evaporator holder.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close the evaporator chamber lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place the precursor-coated substrate on the fabrication workstation staging area.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graded_bppu"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Sequential Graded Precursor Thermal Evaporation"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "Finally, the stacked precursor film was converted into a compositionally graded perovskite structure via reaction with vaporized MAI in a 180 C vacuum oven.",
+      "op_id": "op_2_vacuum_vapor_conversion",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_graded_vapor_deposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation holding the precursor-coated substrate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Pick up the precursor-coated substrate for vapor conversion.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Mount the precursor-coated substrate inside the vacuum oven chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum oven door before thermal vapor conversion.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 180
+          },
+          "description": "Set vacuum oven temperature to 180 C for MAI vapor conversion.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "vapor_conversion_reagent",
+            "value": "MAI_vapor"
+          },
+          "description": "Select vaporized MAI conversion atmosphere in the vacuum oven.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start the 180 C vacuum vapor conversion process.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for MAI vapor reaction and cooling cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven temperature and chamber status readout.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum oven door after conversion finishes.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Unmount the converted graded perovskite wafer from the vacuum oven.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place the converted graded perovskite wafer on the fabrication bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graded_bppu"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Vacuum-Oven MAI Vapor Conversion at 180 C"
+    },
+    {
+      "category": "post_processing",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "After cooling, the perovskite film was IPA-spin cleaned and annealed (100 C, 10 min).",
+      "op_id": "op_3_spin_clean_and_anneal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_vacuum_vapor_conversion"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication station to retrieve the converted graded perovskite wafer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Pick up the converted graded perovskite wafer.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station housing the spin coater.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open the spin coater lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Mount the graded perovskite wafer onto the spin coater chuck.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close the spin coater lid prior to rinse cleaning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "rinse_solvent",
+            "value": "IPA"
+          },
+          "description": "Configure the spin-clean rinse solvent as IPA.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "post_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set post-rinse thermal stabilization temperature to 100 C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "post_anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set post-rinse thermal annealing duration to 10 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start the IPA spin-cleaning and drying cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for IPA spin-cleaning and post-rinse stabilization to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Read spin coater cycle status and telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open the spin coater lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Unmount the cleaned graded perovskite wafer from the spin coater chuck.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close the spin coater lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the cleaned graded perovskite wafer onto the preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graded_bppu"
+      ],
+      "station_id": "ws_prep",
+      "title": "Post-Conversion IPA Spin-Clean and Thermal Stabilization"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "Ultraviolet-visible absorption spectra were measured using a SHIMADZU UV-2600. Prepatterned FTO substrates served as the inert substrate reference.",
+      "op_id": "op_4_uv_vis_cal_and_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization station with the UV-Vis spectrophotometer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "key": "measurement_mode",
+            "value": "uv_vis_absorption"
+          },
+          "description": "Configure UV-Vis spectrophotometer measurement mode prior to calibration and baseline.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Run wavelength and detector calibration on the UV-Vis spectrophotometer with its lid closed.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for UV-Vis self-calibration to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Pick up the blank prepatterned FTO glass reference substrate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis spectrophotometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Mount the blank FTO reference substrate into the UV-Vis beam holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis sample compartment lid before baseline acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Acquire optical baseline spectrum using the blank FTO reference substrate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis baseline scan to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read and record the UV-Vis baseline receipt from the spectrophotometer.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Unmount the blank FTO reference substrate from the UV-Vis holder.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the blank FTO reference substrate back on the characterization station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "UV-Vis Calibration and Blank FTO Reference Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uv_vis",
+      "methods_evidence": "Ultraviolet-visible absorption spectra were measured using a SHIMADZU UV-2600.",
+      "op_id": "op_5_uv_vis_sample_absorption",
+      "requires_background_of": [
+        "dev_uv_vis"
+      ],
+      "requires_calibration_of": [
+        "dev_uv_vis"
+      ],
+      "requires_ops": [
+        "op_3_spin_clean_and_anneal",
+        "op_4_uv_vis_cal_and_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to retrieve the cleaned graded perovskite wafer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Pick up the cleaned graded perovskite wafer.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization station housing the UV-Vis spectrophotometer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis spectrophotometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Mount the graded perovskite wafer in the UV-Vis sample holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis sample compartment lid before sample measurement.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Start UV-Vis sample absorption spectrum acquisition.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis sample absorption scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Read acquired UV-Vis absorption spectrum from the spectrophotometer.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Open the UV-Vis sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis",
+            "object_id": "spec_graded_bppu"
+          },
+          "description": "Unmount the graded perovskite wafer from the UV-Vis sample holder.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_vis"
+          },
+          "description": "Close the UV-Vis sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the preparation station to return the graded perovskite wafer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graded_bppu",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the graded perovskite wafer back onto the preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graded_bppu"
+      ],
+      "station_id": "ws_characterization",
+      "title": "UV-Vis Optical Absorption Measurement of Graded Perovskite Film"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "The electrical characterization of the photodiode and BPPU devices was conducted in a dark metal box... photocurrent was detected with a lock-in amplifier under zero bias... incident optical power was calibrated with an optical power meter (Daheng Optics, GCI-080302) and attenuated using a series of neutral density filters (Thorlabs). EQE spectra were acquired at zero bias using an Enlitech QE-C system... An 850 nm laser serves as the light source, with its beam dynamically steered across the BPPU device following a preset trajectory via a dual-axis galvanometer scanner. The multi-channel DAC provides 18 independent biases, pre-programming the 6 x 6 BPPU array to the target response matrix.",
+      "op_id": "op_6_bppu_optoelectronic_probing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_5_uv_vis_sample_absorption"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization station with the electrical and optoelectronic prober.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "optical_power_cal_meter",
+            "value": "Daheng_GCI_080302"
+          },
+          "description": "Configure incident optical power calibration reference standard (GCI-080302).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "shielding_condition",
+            "value": "dark_metal_box_room_temp"
+          },
+          "description": "Set dark metal shielding box room-temperature test condition.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ldr_eqe_bias_v",
+            "value": 0
+          },
+          "description": "Set zero-bias (0 V) condition for LDR and EQE characterization.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_wavelength_nm",
+            "value": 850
+          },
+          "description": "Set dynamic galvanometer-scanned laser excitation wavelength to 850 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "dac_bias_channels",
+            "value": 18
+          },
+          "description": "Configure 18 independent DAC bias channels for the 6x6 BPPU array response matrix.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "active_pixel_area_cm2",
+            "value": 0.01
+          },
+          "description": "Select 0.01 cm2 sub-photodiode active area for trajectory recognition readout.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate source-measure unit, lock-in dark offset, and optical power reference on the prober.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical and optical power calibration to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_bppu_array"
+          },
+          "description": "Pick up the completed 6x6 graded perovskite BPPU photodiode array wafer.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_bppu_array"
+          },
+          "description": "Mount the 6x6 BPPU photodiode array onto the dark-box electrical probe stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire dark I-V, zero-bias EQE/LDR, and 850 nm laser-scanned BPPU time-series photocurrent signals.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 3
+          },
+          "description": "Wait for multi-channel BPPU optoelectronic and trajectory signal acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read I-V, dark noise, EQE, and 850 nm trajectory photocurrent measurements from the prober.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_bppu_array"
+          },
+          "description": "Unmount the 6x6 BPPU array wafer from the electrical probe stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bppu_array",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the 6x6 BPPU array wafer back on the characterization station bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bppu_array"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Dark-Box Electrical and 850 nm Laser-Scanned BPPU Probing"
+    }
+  ],
+  "paper_id": "p_pmc13246787_graded_perovskite",
+  "pmcid": "PMC13246787",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Graded Pb-Sn Perovskite Film on Prepatterned FTO Substrate (6 nm Spiro-TTB / 180 nm SnI2:PbI2 / 60 nm PbI2 Cap)",
+      "specimen_id": "spec_graded_bppu"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "Blank Prepatterned FTO Glass Reference Substrate",
+      "specimen_id": "spec_fto_ref"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.06,
+      "name": "Completed 6x6 Graded Perovskite BPPU Photodiode Array (C60 / BCP / Patterned Ag Electrodes)",
+      "specimen_id": "spec_bppu_array"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fabrication",
+    "ws_characterization"
+  ],
+  "title": "Extreme Illuminated Vision Processing with a Graded Alloyed Perovskite In-sensor Computing Network",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13246787_graded_perovskite",
+      "pmcid": "PMC13246787",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 93,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 70.28,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 80.2,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 98.55,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 104,
+          "sim_time_s": 74.33,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fabrication",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_fabrication": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 71,
+        "mobile_step_count": 25,
+        "fixed_step_ratio": 0.7396
+      }
+    }
+  }
+}

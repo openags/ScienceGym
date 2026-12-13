@@ -1,0 +1,1764 @@
+{
+  "declared_unknowns": [
+    "Thermal co-evaporation process parameters (crucible/source temperatures, deposition rates, chamber vacuum pressure, substrate temperature, rotation rpm, PbCl2 co-source flux/ratio, and annealing times/temperatures)",
+    "Solution-processed reference PSC fabrication recipe (precursor concentrations, solvent volumes, spin-coating rpm/durations, and annealing conditions)",
+    "Full perovskite stoichiometry and complete device stack layer thicknesses beyond SnO2 and silicon tandem bottom cell",
+    "Exact microscope objective magnifications/numerical apertures, integration/exposure times per pixel, scan dwell times, and optical calibration standard specifications",
+    "Absolute voltage values (in V) for VOC, VMPP, and VSC, J-V sweep rates/step sizes, and FTPS measurement scan parameters",
+    "Segmented ideality factor values (nOC and nSC) for the all-vacuum-deposited PSCs (Methods excerpt truncated at 'assumed to be 1.16 and 1.26 for ')",
+    "Robotic specimen handling specifications (substrate holder/carrier geometry, electrical probe contact layout, and transfer environment between ageing chamber and optical stage)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pvd_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_solar_ageing_rig",
+      "device_type": "outdoor_test_rig",
+      "station_id": "ws_ageing"
+    },
+    {
+      "device_id": "dev_source_measure",
+      "device_type": "electrical_prober",
+      "station_id": "ws_ageing"
+    },
+    {
+      "device_id": "dev_pl_spectrometer",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_ftps_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41563-026-02494-w",
+  "initial_liquids_ul": {},
+  "journal": "Nature Materials",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_pvd_evaporator",
+      "methods_evidence": "Here, we report a co-evaporation route for 1.67-eV wide-bandgap perovskites by introducing a PbCl2 co-source to optimize film quality. We promote perovskite formation with pronounced (100) 'face-up' orientation and deliver a certified all-vacuum-deposited solar cell with 18.35% efficiency (19.3% in the laboratory) for 0.25-cm2 devices (18.5% for 1-cm2 cells).",
+      "op_id": "op_1_coevap_fabrication",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "target_bandgap_ev",
+            "value": 1.67
+          },
+          "description": "Set target WBG perovskite absorber bandgap to 1.67 eV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "co_source_additive",
+            "value": "PbCl2"
+          },
+          "description": "Enable PbCl2 co-source to promote (100) face-up crystal orientation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "crystal_orientation",
+            "value": "100_face_up"
+          },
+          "description": "Configure facet-directed deposition profile for (100) orientation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "active_area_cm2",
+            "value": 0.25
+          },
+          "description": "Set single-junction active area mask to 0.25 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open PVD thermal co-evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick single-junction WBG PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Mount single-junction substrate inside evaporator stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close PVD thermal co-evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Start thermal vacuum co-evaporation with PbCl2 co-source",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 1.67-eV perovskite co-evaporation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Stop evaporator deposition run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Unmount co-evaporated single-junction PSC substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place single-junction PSC substrate back on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close evaporator chamber lid before updating parameters",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "active_area_cm2",
+            "value": 1
+          },
+          "description": "Set tandem substrate active area mask to 1.0 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open evaporator chamber lid for tandem substrate loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Pick perovskite-on-silicon tandem substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Mount tandem substrate in evaporator stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Start vacuum co-evaporation on silicon tandem cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for tandem perovskite absorber co-evaporation cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Stop evaporator deposition run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Unmount co-evaporated tandem cell substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_tandem_si_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place tandem cell substrate on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close evaporator chamber lid cleanly",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coevap_pbcl2_psc",
+        "spec_tandem_si_psc"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Thermal Vacuum Co-Evaporation with PbCl2 Co-Source"
+    },
+    {
+      "category": "calibration_background",
+      "control_role": "reference",
+      "device_id": "dev_ftps_ftir",
+      "methods_evidence": "Fourier-transform photocurrent spectroscopy (FTPS) shows that Urbach energies stay at ~16-17 meV for 160 min of illumination (Supplementary Figs. 36 and 37).",
+      "op_id": "op_2_ftps_reference_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "key": "illumination_duration_min",
+            "value": 160
+          },
+          "description": "Set FTPS illumination tracking window to 160 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Open FTPS spectrometer sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_reference"
+          },
+          "description": "Pick optical background reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "object_id": "spec_gold_cal_reference"
+          },
+          "description": "Mount reference standard in FTPS optical compartment",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Close FTPS spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Acquire FTPS reference background spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTPS background scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Read acquired FTPS reference background spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Open FTPS spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "object_id": "spec_gold_cal_reference"
+          },
+          "description": "Unmount reference standard from FTPS compartment",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_reference",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place reference standard back on characterization station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Close FTPS spectrometer lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_cal_reference"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FTPS Optical Reference Background Acquisition"
+    },
+    {
+      "category": "environmental_ageing",
+      "control_role": null,
+      "device_id": "dev_solar_ageing_rig",
+      "methods_evidence": "...after subjecting the cells to accelerated ageing under the ISOS-L-2 protocol (OC, 65 +/- 5 C, 1-sun full-spectrum illumination, 80-90% RH in the laboratory). Indoor ageing checkpoints: 0 h, 90 h, 380 h, 1,080 h (80% peak efficiency retained), 1,150 h; outdoor tandem ageing: 8 months (~80% initial performance retained).",
+      "op_id": "op_3_isos_l2_solar_ageing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_solar_ageing_rig"
+      ],
+      "requires_ops": [
+        "op_1_coevap_fabrication"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Navigate to ageing and electrical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "protocol",
+            "value": "ISOS-L-2"
+          },
+          "description": "Configure test rig for ISOS-L-2 accelerated ageing protocol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "temperature_c",
+            "value": 65
+          },
+          "description": "Set ISOS-L-2 ageing temperature to 65 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "irradiance_suns",
+            "value": 1
+          },
+          "description": "Set full-spectrum solar simulator irradiance to 1.0 sun",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "relative_humidity_pct",
+            "value": 85
+          },
+          "description": "Set chamber relative humidity to 85% RH (within 80-90% RH range)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "electrical_bias",
+            "value": "open_circuit"
+          },
+          "description": "Set open-circuit (OC) load state for ageing",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "ageing_duration_h",
+            "value": 1150
+          },
+          "description": "Set accelerated ageing target checkpoint up to 1,150 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Calibrate solar simulator irradiance and DAQ channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "duration_s": 1
+          },
+          "description": "Wait for solar test rig calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve co-evaporated PSC",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick co-evaporated PbCl2 WBG PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Carry co-evaporated PSC to ageing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Mount co-evaporated PSC on open-circuit ageing fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Start ISOS-L-2 accelerated ageing run on co-evaporated PSC",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for ISOS-L-2 ageing checkpoints (90 h, 380 h, 1080 h, 1150 h)",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Read stability telemetry and efficiency retention from DAQ",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Stop solar ageing test stand",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Unmount aged co-evaporated PSC substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return aged co-evaporated PSC to fabrication staging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place co-evaporated PSC on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Pick solution-processed WBG PSC control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Carry solution-processed control PSC to ageing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Mount solution-processed control PSC on ageing fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Start ISOS-L-2 accelerated ageing on solution-processed control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for solution-processed control ISOS-L-2 ageing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Read solution-processed control stability telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Stop solar ageing test stand",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Unmount solution-processed control PSC substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return solution-processed control PSC to staging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place solution-processed control PSC on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Pick perovskite-on-silicon tandem cell substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Carry tandem cell to solar test stand",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Mount tandem cell on solar stability test stand",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "key": "outdoor_ageing_months",
+            "value": 8
+          },
+          "description": "Configure simulated 8-month outdoor photovoltaic ageing profile",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Start outdoor-profile solar stability test on tandem cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for 8-month tandem stability evaluation (~80% retention)",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Read tandem stability retention telemetry from DAQ",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_solar_ageing_rig"
+          },
+          "description": "Stop solar test stand",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_ageing_rig",
+            "object_id": "spec_tandem_si_psc"
+          },
+          "description": "Unmount tandem cell substrate from test stand",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return tandem cell substrate to staging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tandem_si_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place tandem cell substrate on bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coevap_pbcl2_psc",
+        "spec_solution_ref_psc",
+        "spec_tandem_si_psc"
+      ],
+      "station_id": "ws_ageing",
+      "title": "ISOS-L-2 Accelerated Ageing and Tandem Stability Testing"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_pl_spectrometer",
+      "methods_evidence": "Our set-up (Supplementary Fig. 33) emulates the illumination experienced by the full WBG device stack (Fig. 1d) using a 532-nm laser with an absorbed photon flux in the perovskite absorber equivalent to 171 mW cm-2 AM1.5G irradiance (1.71 suns); map resolution: 1024 x 1024 pixels.",
+      "op_id": "op_4_hyperspectral_pl_mapping",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_pl_spectrometer"
+      ],
+      "requires_ops": [
+        "op_1_coevap_fabrication",
+        "op_3_isos_l2_solar_ageing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to optical characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "key": "excitation_wavelength_nm",
+            "value": 532
+          },
+          "description": "Set PL excitation laser wavelength to 532 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "key": "absorbed_flux_mw_cm2",
+            "value": 171
+          },
+          "description": "Set absorbed photon flux equivalent to 171 mW cm-2 AM1.5G (1.71 suns)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "key": "equivalent_irradiance_suns",
+            "value": 1.71
+          },
+          "description": "Record equivalent excitation irradiance of 1.71 suns",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "key": "map_resolution_px",
+            "value": "1024x1024"
+          },
+          "description": "Configure hyperspectral detector cube resolution to 1024 x 1024 pixels",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Calibrate hyperspectral PL spectrometer wavelength and intensity response",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "duration_s": 1
+          },
+          "description": "Wait for PL spectrometer calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Align 532-nm excitation beam and microscope objective optics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "duration_s": 1
+          },
+          "description": "Wait for optical beam alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to staging bench to pick co-evaporated PbCl2 PSC",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick co-evaporated PbCl2 PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry co-evaporated PSC to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage co-evaporated PSC on characterization bench before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open hyperspectral PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick staged co-evaporated PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Mount co-evaporated PSC onto hyperspectral PL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Acquire 1024 x 1024 hyperspectral PL data cube for co-evaporated PSC",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for hyperspectral PL mapping acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Read mean emission wavelength, IPL, and quasi-Fermi level splitting data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Unmount co-evaporated PSC from PL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place co-evaporated PSC temporarily on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick co-evaporated PSC to return to staging bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate back to staging bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place co-evaporated PSC back on fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl"
+          },
+          "description": "Pick no-PbCl2 co-evaporated negative control PSC",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry no-PbCl2 control PSC to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage no-PbCl2 control PSC on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl"
+          },
+          "description": "Pick staged no-PbCl2 control PSC",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_coevap_no_pbcl2_ctrl"
+          },
+          "description": "Mount no-PbCl2 control PSC onto hyperspectral PL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Acquire hyperspectral PL cube for no-PbCl2 control PSC",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for no-PbCl2 control PL scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Read PL emission metrics for no-PbCl2 control PSC",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_coevap_no_pbcl2_ctrl"
+          },
+          "description": "Unmount no-PbCl2 control PSC from PL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place no-PbCl2 control PSC temporarily on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl"
+          },
+          "description": "Pick no-PbCl2 control PSC to return to staging bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate back to staging bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_no_pbcl2_ctrl",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place no-PbCl2 control PSC back on fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Pick solution-processed WBG PSC benchmark control",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry solution-processed control PSC to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage solution-processed control PSC on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Pick staged solution-processed control PSC",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Mount solution-processed control PSC onto hyperspectral PL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Acquire hyperspectral PL cube for solution-processed control PSC",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for solution-processed control PL scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Read PL wavelength shift and quasi-Fermi level splitting data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Open PL microscope enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Unmount solution-processed control PSC from PL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place solution-processed control PSC temporarily on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pl_spectrometer"
+          },
+          "description": "Close PL microscope enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Pick solution-processed control PSC to return to staging bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate back to staging bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place solution-processed control PSC back on fabrication station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coevap_pbcl2_psc",
+        "spec_coevap_no_pbcl2_ctrl",
+        "spec_solution_ref_psc"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Operando Hyperspectral PL Microscopy vs Controls"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_ftps_ftir",
+      "methods_evidence": "Fourier-transform photocurrent spectroscopy (FTPS) shows that Urbach energies stay at ~16-17 meV for 160 min of illumination (Supplementary Figs. 36 and 37). PL lambda_mean shift: < +/-5 nm (<10-meV change in EgPV).",
+      "op_id": "op_5_ftps_urbach_characterization",
+      "requires_background_of": [
+        "dev_ftps_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_ftps_reference_background",
+        "op_3_isos_l2_solar_ageing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to staging bench to pick co-evaporated PSC",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick co-evaporated PbCl2 PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry co-evaporated PSC to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage co-evaporated PSC on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "key": "illumination_duration_min",
+            "value": 160
+          },
+          "description": "Set FTPS continuous illumination duration to 160 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "key": "expected_urbach_energy_mev",
+            "value": 16.5
+          },
+          "description": "Set target Urbach energy analysis window around 16-17 meV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Open FTPS spectrometer sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick staged co-evaporated PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Mount co-evaporated PSC inside FTPS spectrometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Close FTPS spectrometer sample lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Acquire FTPS photocurrent spectrum on illuminated PSC sample",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "duration_s": 2.5
+          },
+          "description": "Wait for FTPS Urbach tail scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Read Urbach energy and EgPV sub-bandgap photocurrent spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Open FTPS spectrometer sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Unmount co-evaporated PSC from FTPS stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place co-evaporated PSC temporarily on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftps_ftir"
+          },
+          "description": "Close FTPS spectrometer sample lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick co-evaporated PSC to return to staging bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate back to fabrication staging bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place co-evaporated PSC back on fabrication station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coevap_pbcl2_psc"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FTPS Urbach Energy Characterization"
+    },
+    {
+      "category": "electrical_characterization",
+      "control_role": null,
+      "device_id": "dev_source_measure",
+      "methods_evidence": "To test whether the charge-extraction bottlenecks implied by the hyperspectral study translate into measurable performance losses, we recorded broadband IPL under a series of bias voltages and normalized each signal to its OC value. Bias points: VOC (I), VMPP (II), VSC (III); ideality factor parameters: n = 1, 1.4, 2.0, and segmented nOC = 1.16, nSC = 1.26 (solution-processed).",
+      "op_id": "op_6_voltage_biased_jv_extraction",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_source_measure"
+      ],
+      "requires_ops": [
+        "op_3_isos_l2_solar_ageing",
+        "op_4_hyperspectral_pl_mapping"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Navigate to electrical source-measure probing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "key": "bias_points",
+            "value": "VOC,VMPP,VSC"
+          },
+          "description": "Configure applied bias voltages for VOC, VMPP, and VSC extraction steps",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "key": "ageing_checkpoint_h",
+            "value": 1150
+          },
+          "description": "Log 1,150 h ISOS-L-2 aged checkpoint for J-V extraction",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_source_measure"
+          },
+          "description": "Calibrate source-measure unit and four-wire probe contacts",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "duration_s": 1
+          },
+          "description": "Wait for electrical prober calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to staging bench to pick aged co-evaporated PSC",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Pick aged co-evaporated PbCl2 PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Carry co-evaporated PSC to electrical probing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Mount co-evaporated PSC on electrical source-measure probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "key": "ideality_factor_model",
+            "value": "n_1.0_1.4_2.0_segmented"
+          },
+          "description": "Configure diode ideality factor models (n = 1, 1.4, 2.0) for ex-JV fit",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_source_measure"
+          },
+          "description": "Acquire voltage-biased J-V and OC-normalized QCE extraction curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "duration_s": 2.5
+          },
+          "description": "Wait for J-V sweep and bias-stepped IPL extraction acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure"
+          },
+          "description": "Read J-V curve and charge-extraction QCE telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "object_id": "spec_coevap_pbcl2_psc"
+          },
+          "description": "Unmount co-evaporated PSC from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return co-evaporated PSC to staging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_coevap_pbcl2_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place co-evaporated PSC back on fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Pick aged solution-processed control PSC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_ageing"
+          },
+          "description": "Carry solution-processed control PSC to electrical probing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Mount solution-processed control PSC on electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "key": "segmented_n_oc",
+            "value": 1.16
+          },
+          "description": "Set segmented open-circuit ideality factor nOC = 1.16",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "key": "segmented_n_sc",
+            "value": 1.26
+          },
+          "description": "Set segmented short-circuit ideality factor nSC = 1.26",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_source_measure"
+          },
+          "description": "Acquire J-V and segmented ex-JV curve for solution-processed control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "duration_s": 2.5
+          },
+          "description": "Wait for solution-processed control J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure"
+          },
+          "description": "Read solution-processed control J-V and ex-JV loss metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_source_measure",
+            "object_id": "spec_solution_ref_psc"
+          },
+          "description": "Unmount solution-processed control PSC from electrical prober",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return solution-processed control PSC to staging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_solution_ref_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place solution-processed control PSC back on fabrication station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_coevap_pbcl2_psc",
+        "spec_solution_ref_psc"
+      ],
+      "station_id": "ws_ageing",
+      "title": "Voltage-Biased Broadband PL and J-V Extraction"
+    }
+  ],
+  "paper_id": "p_pmc13236600_vacuum_perovskite",
+  "pmcid": "PMC13236600",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Co-evaporated 1.67-eV WBG PSC with PbCl2 co-source (0.25 cm2)",
+      "specimen_id": "spec_coevap_pbcl2_psc"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Co-evaporated WBG PSC control without PbCl2",
+      "specimen_id": "spec_coevap_no_pbcl2_ctrl"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Solution-processed WBG PSC benchmark control",
+      "specimen_id": "spec_solution_ref_psc"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.06,
+      "name": "All-vacuum-deposited perovskite-on-silicon tandem cell (1 cm2)",
+      "specimen_id": "spec_tandem_si_psc"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Gold/silicon optical and FTPS background reference standard",
+      "specimen_id": "spec_gold_cal_reference"
+    }
+  ],
+  "stations": [
+    "ws_fabrication",
+    "ws_ageing",
+    "ws_characterization"
+  ],
+  "title": "Crystal-facet-directed all-vacuum-deposited perovskite solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13236600_vacuum_perovskite",
+      "pmcid": "PMC13236600",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 190,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 202,
+          "sim_time_s": 171.94,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 202,
+          "sim_time_s": 197.29,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 202,
+          "sim_time_s": 251.67,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 248,
+          "sim_time_s": 201.88,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_characterization",
+          "ws_fabrication"
+        ],
+        "flexible_stations": [
+          "ws_ageing"
+        ],
+        "station_owner": {
+          "ws_characterization": "fixed_0",
+          "ws_fabrication": "fixed_1",
+          "ws_ageing": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 26,
+        "fixed_step_count": 145,
+        "mobile_step_count": 92,
+        "fixed_step_ratio": 0.6118
+      }
+    }
+  }
+}

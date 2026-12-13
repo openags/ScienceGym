@@ -1,0 +1,1188 @@
+{
+  "declared_unknowns": [
+    "Exact heating instrument, reaction volumes, reagent concentrations, and readout wavelength for the HAMA thermostability assay (20-50 C, 20 min)",
+    "Exact vessel format and heating block model used for the 70 C, 10 min enzyme heat-denaturation step",
+    "Downstream LC-MS analytical instrument and gradient/run parameters for the 1:5 diluted dipeptide supernatant",
+    "Substrate concentration series (L-Leu, L-Met, L-Phe), total kinetic read duration, and measurement interval on the Synergy H1 microplate reader",
+    "Exact concentration series and plate layout for the pyrophosphate calibration curve"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_storage",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipette",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_cycler",
+      "device_type": "pcr_thermocycler",
+      "station_id": "ws_thermal"
+    },
+    {
+      "device_id": "dev_centrifuge",
+      "device_type": "centrifuge",
+      "station_id": "ws_thermal"
+    },
+    {
+      "device_id": "dev_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_readout"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1039/d6sc00250a",
+  "initial_liquids_ul": {
+    "spec_dipeptide_plate": {
+      "hepes_dipeptide_buffer": 400
+    },
+    "spec_enzyme_vial": {
+      "srfac_vsa_enzyme": 500
+    },
+    "spec_kinetics_plate": {
+      "mesg_kinetics_buffer": 400
+    },
+    "spec_quench_vial": {
+      "methanol_quench": 500
+    },
+    "spec_ref_plate": {
+      "heat_inactivated_control_buffer": 400
+    }
+  },
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "control_preparation",
+      "control_role": "negative_control",
+      "device_id": "dev_cycler",
+      "methods_evidence": "Denaturation was achieved by heating the enzyme at 70 °C for 10 min. Reactions used for background subtraction contained heat-inactivated enzyme.",
+      "op_id": "op_1_heat_denature_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to pick reference/control plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick heat-inactivated control and pyrophosphate reference plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Carry reference plate to thermal processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place reference plate on thermal workbench before opening cycler lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Open Veriti 96-well thermal cycler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick reference plate for loading into thermal cycler",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Mount reference plate into thermal cycler block",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Close thermal cycler lid before heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "key": "temperature_c",
+            "value": 70
+          },
+          "description": "Set denaturation temperature to 70 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "key": "duration_min",
+            "value": 10
+          },
+          "description": "Set denaturation duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cycler"
+          },
+          "description": "Start thermal denaturation run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "duration_s": 2
+          },
+          "description": "Wait for thermal denaturation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Open thermal cycler lid after denaturation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Unmount heat-denatured control plate from cycler",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place control plate on thermal station before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Close thermal cycler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick control plate to return to prep workbench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place control plate on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_plate"
+      ],
+      "station_id": "ws_thermal",
+      "title": "Prepare Heat-Denatured Enzyme Negative Control"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipette",
+      "methods_evidence": "Reactions with 100 µL volume were prepared in a reaction buffer containing 50 mM HEPES, 50 mM MgCl2, 1 mM TCEP, 5 mM ATP, and 1 mM of a set of proteinogenic amino acids, along with 1 µM GrsA, at pH 7.5. Next, 0.5 µM of SrfAC, VSA or the respective heat-denatured control was added to the reaction.",
+      "op_id": "op_2_dipeptide_liquid_setup",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_heat_denature_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to pipetting station at preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette",
+            "key": "reaction_volume_ul",
+            "value": 100
+          },
+          "description": "Set total dipeptide reaction volume to 100 µL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette",
+            "key": "buffer_ph",
+            "value": 7.5
+          },
+          "description": "Record HEPES reaction buffer pH 7.5",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipette"
+          },
+          "description": "Prime liquid handling deck prior to dispensing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Load fresh pipette tip for enzyme transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "srfac_vsa_enzyme",
+            "source_id": "spec_enzyme_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 µL purified SrfAC/VSA enzyme aliquot",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dipeptide_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense enzyme into 96-well dipeptide reaction plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Eject and replace pipette tip after enzyme dispense",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_enzyme_vial",
+        "spec_dipeptide_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense Enzyme into 96-Well Dipeptide Reaction Plate"
+    },
+    {
+      "category": "thermal_incubation",
+      "control_role": null,
+      "device_id": "dev_cycler",
+      "methods_evidence": "The reactions were incubated at 25 °C for 2 h using a Veriti 96-well Fast Thermal Cycler (Applied Biosystems). Thermal stability of SrfAC mutants from the FuncLib library was determined by measuring hydroxamate formation by HAMA after performing reactions for 20 min at different temperatures between 20 and 50 °C.",
+      "op_id": "op_3_thermal_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_dipeptide_liquid_setup"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to retrieve dipeptide plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick 96-well dipeptide reaction plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Carry dipeptide reaction plate to thermal station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place dipeptide plate on thermal workbench before opening cycler",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Open thermal cycler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick dipeptide reaction plate for cycler loading",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Mount dipeptide reaction plate in thermal cycler",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Close thermal cycler lid before incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set dipeptide reaction incubation temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "key": "duration_min",
+            "value": 120
+          },
+          "description": "Set dipeptide reaction incubation duration to 120 min (2 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cycler"
+          },
+          "description": "Start thermal cycler incubation program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "duration_s": 3
+          },
+          "description": "Wait for thermal incubation to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Open thermal cycler lid after incubation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler",
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Unmount dipeptide reaction plate from cycler",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place dipeptide plate on thermal bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cycler"
+          },
+          "description": "Close thermal cycler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick incubated dipeptide plate to return to prep bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dipeptide reaction plate on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dipeptide_plate"
+      ],
+      "station_id": "ws_thermal",
+      "title": "Incubate Dipeptide Formation Reactions at 25 °C"
+    },
+    {
+      "category": "sample_clarification",
+      "control_role": null,
+      "device_id": "dev_centrifuge",
+      "methods_evidence": "Reactions were quenched by adding 100 µL of methanol, then cooled to 4 °C and centrifuged at 16 000 g for 20 min to remove the precipitate.",
+      "op_id": "op_4_quench_and_centrifuge",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_thermal_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench for methanol quench dispensing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Load fresh pipette tip for methanol quench reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "methanol_quench",
+            "source_id": "spec_quench_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 µL methanol quench solvent",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dipeptide_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 µL quench solvent into dipeptide reaction plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Replace pipette tip after methanol quench dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick quenched dipeptide plate for refrigerated centrifugation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal and centrifugation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place plate on thermal station before opening centrifuge lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open refrigerated microcentrifuge lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick quenched dipeptide plate for loading into centrifuge",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Mount dipeptide plate inside refrigerated centrifuge rotor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close centrifuge lid before starting spin",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "temperature_c",
+            "value": 4
+          },
+          "description": "Set centrifuge temperature to 4 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "rcf_g",
+            "value": 16000
+          },
+          "description": "Set centrifugal acceleration to 16000 g",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "duration_min",
+            "value": 20
+          },
+          "description": "Set centrifugation duration to 20 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Start refrigerated centrifugation run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "duration_s": 3
+          },
+          "description": "Wait for centrifugation to clarify precipitate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open centrifuge lid after spin completes",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Unmount clarified dipeptide plate from centrifuge",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place clarified plate on station before closing centrifuge lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close refrigerated centrifuge lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate"
+          },
+          "description": "Pick clarified plate to return to prep workbench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dipeptide_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place clarified dipeptide plate on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_quench_vial",
+        "spec_dipeptide_plate"
+      ],
+      "station_id": "ws_thermal",
+      "title": "Quench Dipeptide Reactions and Centrifuge at 4 °C"
+    },
+    {
+      "category": "baseline_reference",
+      "control_role": "reference",
+      "device_id": "dev_reader",
+      "methods_evidence": "Reactions used for background subtraction contained heat-inactivated enzyme. Initial velocities (OD min−1) were divided by the slope of a pyrophosphate calibration curve to obtain the pyrophosphate release rate.",
+      "op_id": "op_5_plate_reader_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_heat_denature_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep bench to pick heat-inactivated reference plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick heat-inactivated control and pyrophosphate reference plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Carry reference plate to microplate readout station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_readout"
+          },
+          "description": "Place reference plate on readout station before opening reader lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Open Synergy H1 microplate reader lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick reference plate for loading into plate reader",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Mount reference plate onto plate reader carrier",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Close microplate reader lid before baseline read",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "key": "wavelength_nm",
+            "value": 355
+          },
+          "description": "Set absorbance wavelength to 355 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "key": "temperature_c",
+            "value": 30
+          },
+          "description": "Set microplate reader chamber temperature to 30 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_reader"
+          },
+          "description": "Acquire background subtraction and pyrophosphate baseline",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for baseline acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Read baseline optical density and calibration slope data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Open microplate reader lid after baseline acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Unmount reference plate from plate reader",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_readout"
+          },
+          "description": "Place reference plate on readout station before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Close microplate reader lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate"
+          },
+          "description": "Pick reference plate to return to prep workbench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place reference plate back on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "Acquire Heat-Inactivated Background and Pyrophosphate Baseline"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_reader",
+      "methods_evidence": "Reactions contained 50 mM Tris (pH 7.6), 5 mM MgCl2, 100 µM 7-methylthioguanosine (MesG), 150 mM hydroxylamine (adjusted to pH 7.5–8 with NaOH), 5 mM ATP, 1 mM TCEP, 0.4 U mL−1 inorganic pyrophosphatase, 1 U mL−1 of purine nucleoside phosphorylase from microorganisms and 5 µM of enzyme. Flat-bottom 384-well plates (100 µL, 781 620, Brand) were used for the reactions. Reactions were started by addition of enzyme and the absorbance was followed at 355 nm on a Synergy H1 (BioTek) microplate reader at 30 °C. Each substrate concentration was measured in duplicate.",
+      "op_id": "op_6_mesg_kinetics_acquire",
+      "requires_background_of": [
+        "dev_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_5_plate_reader_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to initiate MesG kinetics plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Load fresh pipette tip for enzyme addition to kinetics plate",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "srfac_vsa_enzyme",
+            "source_id": "spec_enzyme_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 µL enzyme solution to initiate coupled kinetics assay",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_kinetics_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense enzyme into MesG/hydroxylamine kinetics assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Replace pipette tip after initiating kinetics reactions",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate"
+          },
+          "description": "Pick initiated kinetics assay plate for readout",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Navigate to microplate readout station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate",
+            "station_id": "ws_readout"
+          },
+          "description": "Place kinetics plate on readout bench before opening reader lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Open Synergy H1 microplate reader lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate"
+          },
+          "description": "Pick kinetics assay plate for loading into reader",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "object_id": "spec_kinetics_plate"
+          },
+          "description": "Mount kinetics assay plate onto reader carrier",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Close microplate reader lid before kinetic acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "key": "wavelength_nm",
+            "value": 355
+          },
+          "description": "Set kinetic absorbance wavelength to 355 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "key": "temperature_c",
+            "value": 30
+          },
+          "description": "Set kinetic assay temperature to 30 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "key": "replicates",
+            "value": 2
+          },
+          "description": "Record duplicate well configuration per substrate concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_reader"
+          },
+          "description": "Start kinetic absorbance acquisition at 355 nm",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "duration_s": 3
+          },
+          "description": "Wait for kinetic absorbance read to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Read kinetic absorbance velocities (OD min−1) from plate reader",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Open microplate reader lid after measurement",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader",
+            "object_id": "spec_kinetics_plate"
+          },
+          "description": "Unmount kinetics assay plate from reader",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate",
+            "station_id": "ws_readout"
+          },
+          "description": "Place kinetics plate on readout bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reader"
+          },
+          "description": "Close microplate reader lid for clean closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate"
+          },
+          "description": "Pick measured kinetics plate to return to prep workbench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_kinetics_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place measured kinetics plate back on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_enzyme_vial",
+        "spec_kinetics_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "Initiate and Read MesG Saturation Kinetics Assay at 355 nm"
+    }
+  ],
+  "paper_id": "p_pmc12959268_a_domain_specificity",
+  "pmcid": "PMC12959268",
+  "required_controls": [
+    "negative_control",
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Purified SrfAC and VSA Enzyme Stock Vial",
+      "specimen_id": "spec_enzyme_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Methanol Quench Solvent Vial",
+      "specimen_id": "spec_quench_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "96-Well Dipeptide Reaction Microplate",
+      "specimen_id": "spec_dipeptide_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "MesG/Hydroxylamine Saturation Kinetics Microplate",
+      "specimen_id": "spec_kinetics_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "Heat-Inactivated Enzyme and Pyrophosphate Reference Plate",
+      "specimen_id": "spec_ref_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_thermal",
+    "ws_readout"
+  ],
+  "title": "Mapping the nonribosomal specificity code through promiscuity-guided A-domain engineering",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12959268_a_domain_specificity",
+      "pmcid": "PMC12959268",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 115,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 121,
+          "sim_time_s": 85.06,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 121,
+          "sim_time_s": 98.1,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 121,
+          "sim_time_s": 120.47,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 110.78,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_thermal",
+          "ws_readout"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_thermal": "fixed_0",
+          "ws_readout": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 84,
+        "mobile_step_count": 46,
+        "fixed_step_ratio": 0.6462
+      }
+    }
+  }
+}

@@ -1,0 +1,1036 @@
+{
+  "declared_unknowns": [
+    "In-situ DRIFTS spectral resolution, scan count, reaction temperature, total exposure duration, and sample mass on ZnSe crystal",
+    "In-situ Raman laser excitation wavelength, laser power, acquisition integration time, gas flow rate, and total alternating cycle duration",
+    "XRD tube voltage/current and step size",
+    "TA and NBT probe assay concentrations, reagent volumes, incubation durations, and fluorescence/UV-vis readout wavelengths (deferred to SI Section 2.3)",
+    "ICS5000 IC column specification, eluent composition, flow rate, injection volume, and calibration standards"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_spectroscopy"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_spectroscopy"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-76820-w",
+  "initial_liquids_ul": {
+    "spec_bwp_extract_beaker": {
+      "bwp_aqueous_extract": 50000
+    },
+    "spec_ta_probe_vial": {
+      "ta_probe_solution": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "calibration_background",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The DRIFTS experiments utilized a ZnSe crystal substrate, with BWPs mixed with KBr (1:350) and exposed to a flow of 10 ppm SO2/zero air (100 mL/min). ... operating in the range of 600–4000 cm−1.",
+      "op_id": "op_01_ftir_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy station for FTIR background scan",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_znse_kbr_ref"
+          },
+          "description": "Pick ZnSe/KBr reference substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_znse_kbr_ref"
+          },
+          "description": "Mount ZnSe/KBr reference substrate in FTIR cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_min_cm1",
+            "value": 600
+          },
+          "skill": "set_parameter",
+          "{description": "Set lower spectral bound to 600 cm-1"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "skill": "set_parameter",
+          "{description": "Set upper spectral bound to 4000 cm-1"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid before background acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR background spectrum on KBr/ZnSe reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR chamber lid after background scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_znse_kbr_ref"
+          },
+          "description": "Unmount ZnSe/KBr reference substrate from FTIR cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_znse_kbr_ref",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place ZnSe/KBr reference substrate back on spectroscopy station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_znse_kbr_ref"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire In-Situ DRIFTS Background on ZnSe/KBr Reference"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "The DRIFTS experiments utilized a ZnSe crystal substrate, with BWPs mixed with KBr (1:350) and exposed to a flow of 10 ppm SO2/zero air (100 mL/min). ... operating in the range of 600–4000 cm−1.",
+      "op_id": "op_02_insitu_drifts",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_ftir_background"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy station for in-situ DRIFTS measurement",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Pick BWP:KBr (1:350) specimen on ZnSe substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Mount BWP specimen into FTIR DRIFTS cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "bwp_kbr_ratio",
+            "value": "1:350"
+          },
+          "skill": "set_parameter",
+          "{description": "Configure BWP to KBr dilution ratio parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "reactant_gas_ppm",
+            "value": 10
+          },
+          "skill": "set_parameter",
+          "{description": "Set reactant gas concentration to 10 ppm SO2/zero air analog"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "gas_flow_ml_min",
+            "value": 100
+          },
+          "skill": "set_parameter",
+          "{description": "Set reactant gas flow rate to 100 mL/min"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_min_cm1",
+            "value": 600
+          },
+          "skill": "set_parameter",
+          "{description": "Set spectral range minimum to 600 cm-1"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "skill": "set_parameter",
+          "{description": "Set spectral range maximum to 4000 cm-1"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR chamber lid before sample acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Start in-situ DRIFTS sample spectrum acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2.5
+          },
+          "description": "Wait for in-situ DRIFTS acquisition under gas flow",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read in-situ DRIFTS spectral output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR chamber lid after DRIFTS acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Unmount BWP specimen from FTIR cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place BWP specimen on spectroscopy station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bwp_sample"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Run In-Situ DRIFTS Under 10 ppm Reactant Flow"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_raman",
+      "methods_evidence": "in-situ Raman spectroscopy was performed using a LabRam HR800 from HORIBA Jobin Yvon to monitor reactive oxygen species (such as O22−) under alternating zero air and 10% SO2/zero air atmospheres, with spectra collected every 30 min.",
+      "op_id": "op_03_insitu_raman",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op_02_insitu_drifts"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy station for in-situ Raman spectroscopy",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Calibrate Raman spectrometer before sample measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Raman spectrometer calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align Raman optical path before sample mounting",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Raman optical alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Pick BWP specimen for in-situ Raman measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Mount BWP specimen in Raman atmosphere cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "atmosphere_cycle",
+            "value": "zero_air_alternating_10pct_SO2"
+          },
+          "skill": "set_parameter",
+          "{description": "Set alternating zero air and 10% reactant atmosphere schedule"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "collection_interval_min",
+            "value": 30
+          },
+          "skill": "set_parameter",
+          "{description": "Set Raman spectral collection interval to 30 min"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid prior to acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire in-situ Raman spectra under alternating atmospheres",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Raman spectral acquisition cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read Raman spectral intensity data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid after acquisition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Unmount BWP specimen from Raman cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place BWP specimen back on spectroscopy station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bwp_sample"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire Alternating-Atmosphere In-Situ Raman Spectra"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "crystallographic characterization of bulk BWPs samples was conducted using a Rigaku SmartLab powder X-ray diffractometer, with X-ray diffraction (XRD) data collected using CuKα radiation (λ = 0.15 nm) across a 2θ range of 20° to 90°, at a scanning rate of 4°/min.",
+      "op_id": "op_04_xrd_bulk_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_03_insitu_raman"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization station for XRD alignment",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer prior to sample scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD alignment routine",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy station to retrieve BWP specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Pick BWP specimen for XRD phase analysis",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization station with BWP specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Mount BWP specimen onto XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "radiation_wavelength_nm",
+            "value": 0.15
+          },
+          "skill": "set_parameter",
+          "{description": "Set CuKa radiation wavelength to 0.15 nm"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "two_theta_start_deg",
+            "value": 20
+          },
+          "skill": "set_parameter",
+          "{description": "Set 2-theta scan start angle to 20 deg"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "two_theta_end_deg",
+            "value": 90
+          },
+          "skill": "set_parameter",
+          "{description": "Set 2-theta scan end angle to 90 deg"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_rate_deg_min",
+            "value": 4
+          },
+          "skill": "set_parameter",
+          "{description": "Set XRD scan rate to 4 deg/min"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid before X-ray acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Start powder XRD scan of bulk BWP specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for XRD diffraction scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read XRD diffraction pattern data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid after scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_bwp_sample"
+          },
+          "description": "Unmount BWP specimen from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_sample",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place BWP specimen on characterization station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bwp_sample"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Perform Powder XRD Phase Characterization of Bulk BWPs"
+    },
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "0.01 g of BWPs was added to 50 mL of ultrapure water and magnetically stirred for 2 h at 1000 rpm. The resulting suspension was then filtered through the PTFE membrane to obtain an aqueous solution containing the ions from the BWPs.",
+      "op_id": "op_05_aqueous_extraction",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_04_xrd_bulk_characterization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for aqueous extraction",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_extract_beaker"
+          },
+          "description": "Pick BWP aqueous extraction beaker (0.01 g BWP in 50 mL water)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_bwp_extract_beaker"
+          },
+          "description": "Mount extraction beaker onto magnetic stirrer plate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "bwp_mass_g",
+            "value": 0.01
+          },
+          "skill": "set_parameter",
+          "{description": "Record BWP aliquot mass parameter as 0.01 g"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ultrapure_water_ml",
+            "value": 50
+          },
+          "skill": "set_parameter",
+          "{description": "Set aqueous extraction solvent volume to 50 mL ultrapure water"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stir_speed_rpm",
+            "value": 1000
+          },
+          "skill": "set_parameter",
+          "{description": "Set magnetic stirring speed to 1000 rpm"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stir_duration_min",
+            "value": 120
+          },
+          "skill": "set_parameter",
+          "{description": "Set extraction duration to 120 min (2 h)"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start magnetic stirring extraction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 3
+          },
+          "description": "Wait for simulated aqueous extraction stirring step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop magnetic stirrer after extraction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate"
+          },
+          "description": "Read stirrer status and completion state",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_bwp_extract_beaker"
+          },
+          "description": "Unmount extraction beaker from magnetic stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bwp_extract_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place extraction beaker on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bwp_extract_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Execute Magnetic Stirring Aqueous Extraction of BWPs"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "During the SO2 oxidation reaction, the detection of surface •OH and •O2− on BWPs was quantitatively analyzed using the disodium terephthalate probe method (TA) and Nitroblue Tetrazolium probe method (NBT), respectively (see Section 2.3 in the SI).",
+      "op_id": "op_06_radical_probe_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_05_aqueous_extraction"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for liquid-handling probe assay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "probe_assay",
+            "value": "TA_hydroxyl_radical_probe"
+          },
+          "skill": "set_parameter",
+          "{description": "Set pipetting protocol for disodium terephthalate (TA) radical probe assay"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip before aspirating BWP aqueous extract",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bwp_aqueous_extract",
+            "source_id": "spec_bwp_extract_beaker",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL BWP aqueous extract from extraction beaker",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_plate",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL BWP aqueous extract into 96-well assay microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to TA probe reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ta_probe_solution",
+            "source_id": "spec_ta_probe_vial",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL disodium terephthalate (TA) probe solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_plate",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL TA probe solution into 96-well assay microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace tip for clean closeout",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bwp_extract_beaker",
+        "spec_ta_probe_vial",
+        "spec_assay_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense BWP Extract and TA Radical Probe into Assay Microplate"
+    }
+  ],
+  "paper_id": "p_pmc13558678_bwp_so2_oxidation",
+  "pmcid": "PMC13558678",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_spectroscopy",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "ZnSe crystal KBr reference substrate",
+      "specimen_id": "spec_znse_kbr_ref"
+    },
+    {
+      "initial_station_id": "ws_spectroscopy",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Vehicular BWP specimen (1:350 KBr / bulk solid)",
+      "specimen_id": "spec_bwp_sample"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "BWP aqueous extraction beaker (0.01 g in 50 mL water)",
+      "specimen_id": "spec_bwp_extract_beaker"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "Disodium terephthalate (TA) radical probe stock vial",
+      "specimen_id": "spec_ta_probe_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "96-well radical probe assay microplate",
+      "specimen_id": "spec_assay_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_spectroscopy",
+    "ws_characterization"
+  ],
+  "title": "Unexpectedly rapid SO2 heterogeneous reaction on the surface of vehicular brake wear particles",
+  "tools": [
+    {
+      "home_station_id": "ws_spectroscopy",
+      "kind": "tweezers",
+      "name": "Precision stainless substrate tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "spatula",
+      "name": "Micro-dosing stainless powder spatula",
+      "tool_id": "tool_spatula"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13558678_bwp_so2_oxidation",
+      "pmcid": "PMC13558678",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 92,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 102,
+          "sim_time_s": 66.61,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 102,
+          "sim_time_s": 74.49,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 102,
+          "sim_time_s": 85.4,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 67.82,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_spectroscopy",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_spectroscopy": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 69,
+        "mobile_step_count": 20,
+        "fixed_step_ratio": 0.7753
+      }
+    }
+  }
+}

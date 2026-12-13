@@ -1,0 +1,1492 @@
+{
+  "declared_unknowns": [
+    "Inorganic Se molecular film deposition temperature, pressure, and nominal thickness",
+    "Laser direct-writing instrument model, wavelength, power, spot size, and scan speed for Se window patterning",
+    "Mechanical peeling force, peel angle, and peel speed for Se mediator removal",
+    "PbBr2 CVD temperature profile, carrier gas identity/flow rate, and growth duration",
+    "Organic polymer photoresist identity, spin-coating rpm/duration, soft-bake conditions, exposure dose, and developer/remover composition",
+    "Au source/drain electrode deposition technique, chamber vacuum pressure, deposition rate, and film thickness",
+    "Monolayer MoS2 growth/transfer parameters prior to lithography",
+    "AFM scan rate, probe tip model, and exact measured Ra roughness values",
+    "Raman/PL spectrometer models, excitation wavelengths, laser powers, and XRD/optical microscopy stage integration details (abstracted within 5-device benchtop limit)",
+    "Electrical parameter analyzer model, voltage sweep rate, and measurement atmosphere (vacuum vs. ambient)",
+    "Scanning electron microscopy (SEM) instrument model and accelerating voltage (truncated in source Methods text)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_tube_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_fab_station",
+      "device_type": "fabrication_station",
+      "station_id": "ws_lithography"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_lithography"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-68593-z",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_tube_furnace",
+      "methods_evidence": "Halide PbBr2 crystal flakes were obtained by chemical vapor deposition (CVD) growth in a one-inch horizontal quartz tube furnace under ambient pressure... First, raw LiInP2S6 powder and I2 transporting agent were sealed in a quartz tube. The tube was placed in a two-zone furnace and heated to 660 °C (source zone) and 560 °C (sink zone), held for one week, and then cooled to ambient temperature.",
+      "op_id": "op_1_crystal_synthesis_cvd_cvt",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Pick cleaved mica substrate coupon for CVD crystal growth",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Open split tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Mount mica substrate coupon inside quartz tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Close split tube furnace lid before heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "source_temp_c",
+            "value": 660
+          },
+          "description": "Set source zone temperature to 660 C per CVT/CVD protocol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "sink_temp_c",
+            "value": 560
+          },
+          "description": "Set sink/deposition zone temperature to 560 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "pressure_pa",
+            "value": 101325
+          },
+          "description": "Set ambient-pressure CVD condition (101325 Pa)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Start tube furnace synthesis cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for vapor-phase crystal growth and cooling cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Stop tube furnace after crystal synthesis completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Open tube furnace lid after cool-down",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Unmount synthesized crystal substrate coupon from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Transport synthesized crystal substrate to lithography workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon",
+            "station_id": "ws_lithography"
+          },
+          "description": "Place synthesized crystal substrate at lithography station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pbbr2_mica_coupon"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "CVD/CVT Crystal Synthesis on Substrate"
+    },
+    {
+      "category": "characterization",
+      "control_role": "reference",
+      "device_id": "dev_afm",
+      "methods_evidence": "The thickness and roughness were determined by an atomic force microscope (AFM, Bruker Dimension Icon)... Typical solvent-sensitive samples... are covered with selenium molecular layer and organic polymer photoresist layer, respectively... q AFM images of black phosphorus before covering polymer layer and after removing polymer layer.",
+      "op_id": "op_2_pristine_afm_reference_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align and calibrate Bruker Dimension Icon AFM probe stage prior to baseline scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_pristine_ref"
+          },
+          "description": "Pick pristine untreated BP reference wafer for baseline AFM measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_bp_pristine_ref"
+          },
+          "description": "Mount pristine BP reference wafer onto AFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "scan_mode",
+            "value": "tapping"
+          },
+          "description": "Configure AFM tapping mode for surface thickness and roughness baseline",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "baseline_state",
+            "value": "pristine_untreated"
+          },
+          "description": "Label baseline reference state prior to resist or Se exposure",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture pristine reference AFM topography and roughness scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for AFM reference baseline acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM baseline thickness and roughness telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_bp_pristine_ref"
+          },
+          "description": "Unmount pristine BP reference wafer from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_pristine_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place pristine BP reference wafer back on characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bp_pristine_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Calibrate AFM and Acquire Pristine Reference Baseline"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab_station",
+      "methods_evidence": "The direct sublimation lithographic etching and drying removal processes avoid solvent-induced damage... Wafer-scale arrays of sensitive materials with high-quality, sharp edges are facilely achieved by a non-destructive mechanical peeling of the selenium layer... The exfoliated BP flake on the substrate is contacted with metal Au as drain and source electrodes, and the doped Si covered by SiO2 layer (300 nm) is used as the back gate and gate dielectric... Insert: optical image of 80 FET arrays fabricated by the Se-assisted microlithography... Channel length and width, Lch/Wch = 25/10 μm.",
+      "op_id": "op_3_all_dry_se_microlithography_and_fet_fab",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_crystal_synthesis_cvd_cvt",
+        "op_2_pristine_afm_reference_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Pick CVD PbBr2 substrate coupon for all-dry Se microlithography",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Mount PbBr2 substrate coupon in all-dry fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "lithography_mediator",
+            "value": "inorganic_Se_direct_sublimation"
+          },
+          "description": "Select inorganic Se molecular film laser direct-writing sublimation mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "removal_mode",
+            "value": "dry_mechanical_peeling"
+          },
+          "description": "Set solvent-free mechanical peeling removal mode for Se layer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Start Se coating, laser window sublimation, and dry peeling on PbBr2 coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "duration_s": 2
+          },
+          "description": "Wait for all-dry Se patterning and peeling sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Stop fabrication cycle on PbBr2 coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Unmount patterned PbBr2 substrate coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon",
+            "station_id": "ws_lithography"
+          },
+          "description": "Place patterned PbBr2 coupon on lithography bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Pick BP FET SiO2/Si wafer for Se-encapsulated Au contact patterning",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Mount BP FET wafer in fabrication station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "gate_dielectric_sio2_nm",
+            "value": 300
+          },
+          "description": "Record 300 nm SiO2 back-gate dielectric thickness",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "electrode_metal",
+            "value": "Au"
+          },
+          "description": "Configure Au drain/source electrode patterning over Se-protected BP flake",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Start Se-mediated BP FET fabrication sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "duration_s": 2
+          },
+          "description": "Wait for BP FET patterning and contact fabrication",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Stop fabrication cycle on BP FET wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Unmount fabricated BP FET wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_fet_wafer",
+            "station_id": "ws_lithography"
+          },
+          "description": "Place BP FET wafer on lithography bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Pick monolayer MoS2 wafer for 80-FET array fabrication",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Mount monolayer MoS2 wafer in fabrication station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "fet_array_count",
+            "value": 80
+          },
+          "description": "Set 80-device FET array pattern count",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "channel_length_um",
+            "value": 25
+          },
+          "description": "Set MoS2 FET array channel length Lch = 25 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "channel_width_um",
+            "value": 10
+          },
+          "description": "Set MoS2 FET array channel width Wch = 10 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Start Se-assisted 80-device MoS2 FET array fabrication",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "duration_s": 2
+          },
+          "description": "Wait for MoS2 80-FET array fabrication completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Stop fabrication cycle on MoS2 array wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Unmount fabricated 80-FET MoS2 array wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_array_wafer",
+            "station_id": "ws_lithography"
+          },
+          "description": "Place 80-FET MoS2 array wafer on lithography bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pbbr2_mica_coupon",
+        "spec_bp_fet_wafer",
+        "spec_mos2_array_wafer"
+      ],
+      "station_id": "ws_lithography",
+      "title": "All-Dry Se Microlithography and 2D FET Array Fabrication"
+    },
+    {
+      "category": "fabrication",
+      "control_role": "control",
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "Typical solvent-sensitive samples... are covered with selenium molecular layer and organic polymer photoresist layer, respectively... m-p Optical images of four sensitive materials before and after developing polymer window. q AFM images of black phosphorus before covering polymer layer and after removing polymer layer... Control MoS2 FET array dimensions: Lch/Wch = 12/5 um.",
+      "op_id": "op_4_polymer_photoresist_control_lithography",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_pristine_afm_reference_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Pick parallel control wafer for organic polymer photoresist processing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Mount control wafer on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "resist_type",
+            "value": "organic_polymer_photoresist"
+          },
+          "description": "Select conventional organic polymer photoresist control coating",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "channel_length_um",
+            "value": 12
+          },
+          "description": "Set comparative control MoS2 FET channel length Lch = 12 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "channel_width_um",
+            "value": 5
+          },
+          "description": "Set comparative control MoS2 FET channel width Wch = 5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start organic polymer photoresist control coating and window development cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for polymer photoresist coating, development, and strip control cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater control run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Unmount polymer photoresist control wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl",
+            "station_id": "ws_lithography"
+          },
+          "description": "Place polymer photoresist control wafer on lithography bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mos2_polymer_ctrl"
+      ],
+      "station_id": "ws_lithography",
+      "title": "Organic Polymer Photoresist Control Lithography"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "The thickness and roughness were determined by an atomic force microscope (AFM, Bruker Dimension Icon)... AFM images of black phosphorus before covering polymer layer and after removing polymer layer.",
+      "op_id": "op_5_afm_morphology_roughness_inspection",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_2_pristine_afm_reference_baseline",
+        "op_3_all_dry_se_microlithography_and_fet_fab",
+        "op_4_polymer_photoresist_control_lithography"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography bench to retrieve Se-patterned PbBr2 specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Pick Se-patterned PbBr2 substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport Se-patterned PbBr2 coupon to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Re-align AFM probe before post-lithography surface roughness comparison",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Mount Se-patterned PbBr2 coupon onto AFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "sample_group",
+            "value": "all_dry_Se_lithography"
+          },
+          "description": "Tag AFM measurement as all-dry Se microlithography group",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture AFM morphology and roughness scan on Se-patterned sample",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for AFM scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM roughness and edge sharpness measurements",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_pbbr2_mica_coupon"
+          },
+          "description": "Unmount Se-patterned PbBr2 coupon from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_pbbr2_mica_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place Se-patterned PbBr2 coupon on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography bench to retrieve polymer control wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Pick organic polymer photoresist control wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport polymer control wafer to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Mount polymer photoresist control wafer onto AFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "sample_group",
+            "value": "polymer_photoresist_control"
+          },
+          "description": "Tag AFM measurement as organic polymer photoresist control group",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture AFM roughness scan after polymer resist removal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for polymer control AFM scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read polymer control AFM surface damage and residue metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Unmount polymer control wafer from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place polymer control wafer on characterization bench for electrical probing",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pbbr2_mica_coupon",
+        "spec_mos2_polymer_ctrl"
+      ],
+      "station_id": "ws_characterization",
+      "title": "AFM Surface Roughness Comparison of Se vs. Polymer Lithography"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "c Transfer characteristic curves of BP field effect transistor under drain-source voltages at 0.5 V, 1.0 V, and 2.0 V. d Output characteristic curves of BP field effect transistor under gate voltages from -60 V to 60 V with 10 V steps... e Transfer characteristics of monolayer MoS2 field effect transistors (FET) driven drain-source voltage at 0.5 V.",
+      "op_id": "op_6_electrical_fet_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_3_all_dry_se_microlithography_and_fet_fab",
+        "op_4_polymer_photoresist_control_lithography",
+        "op_5_afm_morphology_roughness_inspection"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical source-measure probe station prior to FET sweeps",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography station to collect BP FET wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Pick fabricated BP FET wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport BP FET wafer to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Mount BP FET wafer onto electrical probe chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vds_transfer_v",
+            "value": "0.5, 1.0, 2.0"
+          },
+          "description": "Set drain-source biases Vds = 0.5 V, 1.0 V, and 2.0 V for BP FET transfer curves",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_min_v",
+            "value": -60
+          },
+          "description": "Set minimum back-gate voltage Vgs = -60 V for output sweep",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_max_v",
+            "value": 60
+          },
+          "description": "Set maximum back-gate voltage Vgs = 60 V for output sweep",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_step_v",
+            "value": 10
+          },
+          "description": "Set back-gate voltage step size to 10 V for output sweep",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire BP FET Ids-Vgs transfer and Ids-Vds output curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for BP FET electrical sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read BP FET electrical transfer and output telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_bp_fet_wafer"
+          },
+          "description": "Unmount BP FET wafer from electrical probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bp_fet_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place BP FET wafer on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Navigate to lithography station to collect 80-FET MoS2 array wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Pick Se-lithographed 80-FET monolayer MoS2 array wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport 80-FET MoS2 array wafer to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Mount 80-FET MoS2 array wafer onto electrical probe chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vds_transfer_v",
+            "value": 0.5
+          },
+          "description": "Set MoS2 FET transfer drain-source voltage Vds = 0.5 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "fet_array_count",
+            "value": 80
+          },
+          "description": "Configure 80-device array transfer sweep for on/off ratio evaluation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire monolayer MoS2 80-FET array transfer characteristics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for MoS2 FET array transfer sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read MoS2 FET array Ion and on/off ratio telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mos2_array_wafer"
+          },
+          "description": "Unmount 80-FET MoS2 array wafer from electrical probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_array_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place 80-FET MoS2 array wafer on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Pick organic polymer control MoS2 FET wafer from characterization bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Mount polymer control MoS2 FET wafer onto electrical probe chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vds_transfer_v",
+            "value": 0.5
+          },
+          "description": "Set Vds = 0.5 V for polymer control MoS2 FET transfer comparison",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sample_group",
+            "value": "polymer_control_12_5_um"
+          },
+          "description": "Label control array dimensions Lch/Wch = 12/5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire control MoS2 FET transfer characteristics at Vds = 0.5 V",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for polymer control MoS2 transfer sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read control MoS2 FET on/off current ratio telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mos2_polymer_ctrl"
+          },
+          "description": "Unmount polymer control MoS2 wafer from electrical probe chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mos2_polymer_ctrl",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place polymer control MoS2 wafer back on characterization bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bp_fet_wafer",
+        "spec_mos2_array_wafer",
+        "spec_mos2_polymer_ctrl"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Electrical Transfer and Output Characterization of BP and MoS2 FETs"
+    }
+  ],
+  "paper_id": "p_pmc12953615_all_dry_lithography",
+  "pmcid": "PMC12953615",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Pristine Exfoliated BP Reference Wafer (SiO2/Si)",
+      "specimen_id": "spec_bp_pristine_ref"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "CVD PbBr2 Crystal Flakes on Cleaved Mica Substrate",
+      "specimen_id": "spec_pbbr2_mica_coupon"
+    },
+    {
+      "initial_station_id": "ws_lithography",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Se-Encapsulated BP FET Wafer (300 nm SiO2 / Doped Si)",
+      "specimen_id": "spec_bp_fet_wafer"
+    },
+    {
+      "initial_station_id": "ws_lithography",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Se-Lithographed 80-Device Monolayer MoS2 FET Array Wafer (Lch/Wch = 25/10 um)",
+      "specimen_id": "spec_mos2_array_wafer"
+    },
+    {
+      "initial_station_id": "ws_lithography",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Organic Polymer Photoresist Control MoS2 FET Array Wafer (Lch/Wch = 12/5 um)",
+      "specimen_id": "spec_mos2_polymer_ctrl"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_lithography",
+    "ws_characterization"
+  ],
+  "title": "A universal all-dry microfabrication method for sensitive electronic materials via an inorganic molecular lithographic mediator",
+  "tools": [
+    {
+      "home_station_id": "ws_synthesis",
+      "kind": "tweezers",
+      "name": "Wafer and Exfoliation Transfer Tweezers",
+      "tool_id": "tool_exfoliation_tweezers"
+    },
+    {
+      "home_station_id": "ws_lithography",
+      "kind": "vacuum_pen",
+      "name": "Dry Se Mechanical Peeling Vacuum Pen",
+      "tool_id": "tool_peeling_vacuum_pen"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12953615_all_dry_lithography",
+      "pmcid": "PMC12953615",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 151,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 96.16,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 109.02,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 126.06,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 169,
+          "sim_time_s": 109.99,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_lithography",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_lithography": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 78,
+        "mobile_step_count": 81,
+        "fixed_step_ratio": 0.4906
+      }
+    }
+  }
+}

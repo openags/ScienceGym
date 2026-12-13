@@ -124,7 +124,8 @@ class ScienceGymEnv:
         b = bmap.get(station_id, self.scene_ir.benches[0])
         pz = float(b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002)
 
-        # Build deterministic candidate staging slots on this bench (home slot first if on home bench)
+        # Build deterministic candidate staging slots (original 8 slots FIRST for zero regression,
+        # followed by dense front-strip overflow slots so crowded benches never overlap!)
         candidates: list[tuple[float, float]] = []
         if abs(obj.position_m[0] - b.position_m[0]) <= b.size_m[0] * 0.48:
             candidates.append((float(obj.position_m[0]), float(obj.position_m[1])))
@@ -137,17 +138,39 @@ class ScienceGymEnv:
             py = b.position_m[1] - 0.27 - 0.04 * (s_idx // 4)
             py = max(b.position_m[1] - b.size_m[1] * 0.38, min(b.position_m[1] - 0.24, py))
             candidates.append((float(px), float(py)))
+        # Dense overflow grid strictly on safe front strip y = by - 0.27 (only used if all 8 above are occupied)
+        x_lo = b.position_m[0] - 0.42
+        x_hi = b.position_m[0] + 0.16
+        for i in range(int((x_hi - x_lo) / 0.045) + 1):
+            candidates.append((float(x_lo + 0.045 * i), float(b.position_m[1] - 0.27)))
+        for ox in (b.position_m[0] + 0.36, b.position_m[0] + 0.42):
+            candidates.append((float(ox), float(b.position_m[1] - 0.27)))
 
-        # Pick first candidate slot not occupied by another resting object (prevents rigid-body stacking bounce!)
-        other_xys = [
-            self.backend.get_object_position(o.object_id)[:2]
+        # Pick first candidate slot whose footprint clears every resting object by >= 3.0 cm;
+        # if crowded, pick the slot maximizing worst-case edge-to-edge clearance (never overlap!).
+        other_objs = [
+            (self.backend.get_object_position(o.object_id)[:2], o.size_m)
             for o in self.scene_ir.objects
             if o.object_id != object_id
         ]
+        best_cand = candidates[0]
+        best_clear = -1e9
         for cx, cy in candidates:
-            if all(((cx - ox) ** 2 + (cy - oy) ** 2) ** 0.5 > 0.075 for ox, oy in other_xys):
+            if not other_objs:
                 return (cx, cy, pz)
-        return (candidates[0][0], candidates[0][1], pz)
+            min_clear = min(
+                max(
+                    abs(cx - ox) - (obj.size_m[0] + osz[0]) * 0.5,
+                    abs(cy - oy) - (obj.size_m[1] + osz[1]) * 0.5,
+                )
+                for (ox, oy), osz in other_objs
+            )
+            if min_clear >= 0.030:
+                return (cx, cy, pz)
+            if min_clear > best_clear:
+                best_clear = min_clear
+                best_cand = (cx, cy)
+        return (best_cand[0], best_cand[1], pz)
 
     def _device_port_xyz(self, device_id: str, object_id: str) -> tuple[float, float, float]:
         dev = self.scene_ir.device_map()[device_id]
@@ -257,8 +280,8 @@ class ScienceGymEnv:
             if self._is_rear_robot(rid):
                 btn_xyz = (
                     dev.position_m[0],
-                    dev.position_m[1] + dev.size_m[1] * 0.50 + 0.075,
-                    min(self._robot_max_z(rid), dev.position_m[2] + dev.size_m[2] * 0.50 + 0.04),
+                    dev.position_m[1] + dev.size_m[1] * 0.50 + 0.09,
+                    min(self._robot_max_z(rid), dev.position_m[2] + dev.size_m[2] * 0.50 + 0.08),
                 )
             else:
                 btn_xyz = (
@@ -312,8 +335,8 @@ class ScienceGymEnv:
                 return {'ok': False, 'error': f'Insufficient {reagent!r} in {src_id!r}: requested {vol} uL, available {avail} uL'}
             pos = self.backend.get_object_position(src_id)
             obj_h = self.scene_ir.object_map()[src_id].size_m[2] * 0.5
-            hover_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.09)
-            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.03)
+            hover_z = min(self._robot_max_z(rid), max(float(pos[2]) + obj_h + 0.14, 0.98))
+            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.068)
             for z in (hover_z, dip_z, hover_z):
                 res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z), robot_id=rid)
                 if not res_p['ok']:
@@ -335,8 +358,8 @@ class ScienceGymEnv:
                 return {'ok': False, 'error': f'Cannot dispense {vol} uL: pipette holds {held_v} uL of {reagent!r}'}
             pos = self.backend.get_object_position(dst_id)
             obj_h = self.scene_ir.object_map()[dst_id].size_m[2] * 0.5
-            hover_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.09)
-            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.03)
+            hover_z = min(self._robot_max_z(rid), max(float(pos[2]) + obj_h + 0.14, 0.98))
+            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.068)
             for z in (hover_z, dip_z, hover_z):
                 res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z), robot_id=rid)
                 if not res_p['ok']:

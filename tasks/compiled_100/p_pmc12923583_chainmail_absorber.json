@@ -1,0 +1,1341 @@
+{
+  "declared_unknowns": [
+    "Twin-screw extruder (Ruiming SJZS-10B) zone temperatures, screw speed (rpm), feed rate, and mixing duration",
+    "Single-screw extruder (3DPANY HT400) temperature profile, screw speed (rpm), and spooling/pulling rate",
+    "Total batch mass/volume of PLA, CNT, and diffusion oil compounded per run",
+    "FDM printer (Wiiboox D400) infill density/pattern, cooling fan speed, retraction parameters, print duration, and number of columns in the chainmail array",
+    "Elastic band material, dimensions, tension/stiffness, and exact actuation displacement/force between 24 cm and 27 cm configurations",
+    "SEM (Hitachi S4800) accelerating voltage, working distance, magnification, and conductive sputter-coating parameters",
+    "Universal testing machine (NSS CMT5105) crosshead compression speed (mm/min), load cell capacity, and maximum displacement/force limits",
+    "VNA (Agilent E8363A) calibration protocol, IF bandwidth, output power, sweep point count, and exact X-band frequency bounds",
+    "Arch system and anechoic chamber sample-to-antenna distance, incidence/azimuth angles, calibration standards, and metal plate dimensions/composition"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_balance",
+      "device_type": "analytical_balance",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_fdm_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_microscopy_mech"
+    },
+    {
+      "device_id": "dev_mech_tester",
+      "device_type": "tensile_tester",
+      "station_id": "ws_microscopy_mech"
+    },
+    {
+      "device_id": "dev_rf_vna",
+      "device_type": "electrical_prober",
+      "station_id": "ws_rf_test"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1038/s41467-026-68694-9",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_balance",
+      "methods_evidence": "CNT-PLA pellets were prepared by blending 10 wt% CNT with 89 wt% PLA in a twin-screw extruder (Ruiming SJZS-10B), with the addition of 1 wt% diffusion oil to enhance flowability. These pellets were then extruded into filaments with a diameter of ~1.75 mm using a single-screw extruder (3DPANY HT400).",
+      "op_id": "op_compounding_weighing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_balance"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation for feedstock weighing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_balance"
+          },
+          "description": "Tare analytical balance with draft shield closed prior to sample weighing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Pick CNT-PLA composite feedstock vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Place CNT-PLA composite feedstock vial on balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "cnt_wt_pct",
+            "value": 10
+          },
+          "description": "Log CNT filler mass fraction (10 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "pla_wt_pct",
+            "value": 89
+          },
+          "description": "Log PLA matrix mass fraction (89 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "diffusion_oil_wt_pct",
+            "value": 1
+          },
+          "description": "Log silicone diffusion oil mass fraction (1 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "key": "extruded_filament_diameter_mm",
+            "value": 1.75
+          },
+          "description": "Log target extruded filament diameter (1.75 mm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_balance"
+          },
+          "description": "Acquire stabilized feedstock batch mass reading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "duration_s": 1.5
+          },
+          "description": "Wait for analytical balance stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Read recorded feedstock mass",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Open analytical balance draft shield",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance",
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Remove CNT-PLA feedstock vial from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place CNT-PLA feedstock vial on fabrication workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_balance"
+          },
+          "description": "Close analytical balance draft shield",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cnt_pla_feedstock"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "CNT-PLA Composite Formulation Weighing and Extrusion Prep"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fdm_printer",
+      "methods_evidence": "Finally, the chainmail absorber sample comprising 14 units per column was fabricated using a dual-nozzle FDM printer (Wiiboox D400). The key printing parameters were set as follows: printing speed of 30 mm/s, layer height of 0.2 mm, nozzle diameter of 0.4 mm, nozzle temperature of 200 °C, and heated platform temperature of 55 °C.",
+      "op_id": "op_fdm_printing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_compounding_weighing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation for dual-nozzle FDM printing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Open FDM fabrication bay enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Pick chainmail absorber build plate assembly",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Mount chainmail absorber build plate inside FDM printer bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Close FDM fabrication bay enclosure",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "print_speed_mm_s",
+            "value": 30
+          },
+          "description": "Set FDM printing speed to 30 mm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "layer_height_mm",
+            "value": 0.2
+          },
+          "description": "Set FDM layer height to 0.2 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "nozzle_diameter_mm",
+            "value": 0.4
+          },
+          "description": "Set dual-nozzle diameter to 0.4 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "nozzle_temp_c",
+            "value": 200
+          },
+          "description": "Set nozzle temperature to 200 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "bed_temp_c",
+            "value": 55
+          },
+          "description": "Set heated platform temperature to 55 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "key": "units_per_column",
+            "value": 14
+          },
+          "description": "Set chainmail array geometry to 14 units per column",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Start dual-nozzle FDM 3D printing process",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "duration_s": 3
+          },
+          "description": "Wait for FDM printing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Stop FDM printer after print completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Read FDM printer completion status and telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Open FDM fabrication bay enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Unmount fabricated chainmail absorber assembly from printer bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place chainmail absorber sample on fabrication workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fdm_printer"
+          },
+          "description": "Close FDM fabrication bay enclosure",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_chainmail_absorber"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Dual-Nozzle FDM 3D Printing of Chainmail Metamaterial Absorber"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "dev_sem",
+      "methods_evidence": "The cross-sectional morphology of the PLA and CNT-PLA filament was characterized using a field emission scanning electron microscopy (Hitachi S4800).",
+      "op_id": "op_sem_morphology",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [
+        "op_compounding_weighing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve pure PLA control filament",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_filament_ctrl"
+          },
+          "description": "Pick pure PLA lossless filament control dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Navigate to microscopy and mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_filament_ctrl",
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Stage pure PLA control dish on microscopy workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align electron beam column prior to SEM imaging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_filament_ctrl"
+          },
+          "description": "Pick pure PLA control filament specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_pla_filament_ctrl"
+          },
+          "description": "Mount pure PLA control filament in SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "sample_type",
+            "value": "pure_pla_control"
+          },
+          "description": "Configure SEM metadata for pure PLA lossless control filament",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "filament_diameter_mm",
+            "value": 1.75
+          },
+          "description": "Record nominal filament cross-section diameter (1.75 mm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture cross-sectional SEM micrograph of pure PLA control filament",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM micrograph acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sem"
+          },
+          "description": "Stop SEM scan acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM morphology data for pure PLA control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_pla_filament_ctrl"
+          },
+          "description": "Unmount pure PLA control specimen from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pla_filament_ctrl",
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Place pure PLA control specimen on microscopy workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve CNT-PLA filament sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Pick CNT-PLA composite filament specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Navigate to microscopy and mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock",
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Stage CNT-PLA specimen on microscopy workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Pick CNT-PLA composite filament specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Mount CNT-PLA composite filament in SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "sample_type",
+            "value": "cnt_pla_10wt_pct"
+          },
+          "description": "Configure SEM metadata for 10 wt% CNT-PLA composite filament",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture cross-sectional SEM micrograph of CNT-PLA composite filament",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM micrograph acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sem"
+          },
+          "description": "Stop SEM scan acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM morphology data for CNT-PLA filament",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_cnt_pla_feedstock"
+          },
+          "description": "Unmount CNT-PLA filament specimen from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cnt_pla_feedstock",
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Place CNT-PLA filament specimen on microscopy workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pla_filament_ctrl",
+        "spec_cnt_pla_feedstock"
+      ],
+      "station_id": "ws_microscopy_mech",
+      "title": "Filament Cross-Sectional SEM Morphology (Pure PLA Control vs. CNT-PLA)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_mech_tester",
+      "methods_evidence": "The compressive performance of various units in different directions was evaluated via electronic universal testing machine (NSS CMT5105).",
+      "op_id": "op_mechanical_compression",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_mech_tester"
+      ],
+      "requires_ops": [
+        "op_fdm_printing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Navigate to microscopy and mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Zero universal testing frame load cell before specimen mounting",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve chainmail absorber sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Pick 3D-printed chainmail absorber sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Mount chainmail absorber sample in compression fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "test_mode",
+            "value": "multi_directional_compression"
+          },
+          "description": "Select multi-directional compression test mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "units_per_column",
+            "value": 14
+          },
+          "description": "Record unit array count (14 units per column)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Start mechanical compression test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "duration_s": 2.5
+          },
+          "description": "Wait for compression loading cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Stop compression frame actuation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Read force-displacement compression curve data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Unmount chainmail absorber sample from compression fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber",
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Place chainmail absorber sample on mechanical testing workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_chainmail_absorber"
+      ],
+      "station_id": "ws_microscopy_mech",
+      "title": "Multi-Directional Mechanical Compression Testing of Absorber Units"
+    },
+    {
+      "category": "characterization",
+      "control_role": "reference",
+      "device_id": "dev_rf_vna",
+      "methods_evidence": "The RCS of metal surfaces before and after being covered by the absorber was measured in a microwave anechoic chamber, using four pairs of standard gain horn antennas (4–6, 6–8, 8–12, 12–18 GHz).",
+      "op_id": "op_rf_metal_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_rf_vna"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_rf_test"
+          },
+          "description": "Navigate to RF and microwave test station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Calibrate RF vector network analyzer stage prior to reference sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "object_id": "spec_metal_reference"
+          },
+          "description": "Pick uncovered reference metal plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_metal_reference"
+          },
+          "description": "Mount uncovered reference metal plate on RF test fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "measurement_mode",
+            "value": "uncovered_metal_rcs_baseline"
+          },
+          "description": "Set RF station to uncovered metal baseline RCS/reflection mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "freq_min_ghz",
+            "value": 1
+          },
+          "description": "Set lower frequency bound to 1 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "freq_max_ghz",
+            "value": 18
+          },
+          "description": "Set upper frequency bound to 18 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Acquire baseline RF reflection and RCS reference spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "duration_s": 2
+          },
+          "description": "Wait for broadband RF reference sweep to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Stop RF reference sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Read baseline metal reference reflection and RCS data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_metal_reference"
+          },
+          "description": "Unmount uncovered reference metal plate from RF test fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_metal_reference",
+            "station_id": "ws_rf_test"
+          },
+          "description": "Place uncovered reference metal plate back on RF test station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_metal_reference"
+      ],
+      "station_id": "ws_rf_test",
+      "title": "Uncovered Metal Surface Reference Baseline RF Sweep"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_rf_vna",
+      "methods_evidence": "The complex permittivity was measured using a vector network analyzer (Agilent E8363A) via the transmission-reflection method... The test samples were 3D-printed rectangular blocks with precisely controlled dimensions (length: 22.86 mm, width: 10.16 mm, thickness: 2 mm). The permittivity of CNT-PLA measured in X-band was extrapolated to 2–18 GHz via Cole-Cole model. The reflection loss of absorber was measured by an improved arch system with a pair of broadband horn antennas (1–18 GHz).",
+      "op_id": "op_rf_absorber_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_rf_vna"
+      ],
+      "requires_ops": [
+        "op_fdm_printing",
+        "op_mechanical_compression",
+        "op_rf_metal_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_rf_test"
+          },
+          "description": "Navigate to RF test station to calibrate VNA waveguide port",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Calibrate RF VNA station before permittivity and absorber sweeps",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication station to retrieve rectangular permittivity block",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_permittivity_block"
+          },
+          "description": "Pick 3D-printed CNT-PLA waveguide permittivity block",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_rf_test"
+          },
+          "description": "Navigate to RF and microwave test station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_permittivity_block"
+          },
+          "description": "Mount rectangular permittivity block in waveguide fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "measurement_mode",
+            "value": "waveguide_complex_permittivity"
+          },
+          "description": "Set mode to X-band waveguide transmission-reflection permittivity",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "sample_length_mm",
+            "value": 22.86
+          },
+          "description": "Set rectangular block length to 22.86 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "sample_width_mm",
+            "value": 10.16
+          },
+          "description": "Set rectangular block width to 10.16 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "sample_thickness_mm",
+            "value": 2
+          },
+          "description": "Set rectangular block thickness to 2.0 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "extrapolated_freq_min_ghz",
+            "value": 2
+          },
+          "description": "Set Cole-Cole extrapolation lower bound to 2 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "extrapolated_freq_max_ghz",
+            "value": 18
+          },
+          "description": "Set Cole-Cole extrapolation upper bound to 18 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Acquire X-band complex permittivity S-parameters",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "duration_s": 2
+          },
+          "description": "Wait for X-band VNA sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Stop VNA waveguide sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Read complex permittivity spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_permittivity_block"
+          },
+          "description": "Unmount rectangular permittivity block from waveguide fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_permittivity_block",
+            "station_id": "ws_rf_test"
+          },
+          "description": "Place permittivity block on RF test workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_microscopy_mech"
+          },
+          "description": "Navigate to mechanical testing station to retrieve chainmail absorber sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Pick 3D-printed chainmail metamaterial absorber sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_rf_test"
+          },
+          "description": "Navigate to RF and microwave test station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Mount chainmail absorber sample on RF arch and RCS stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "measurement_mode",
+            "value": "arch_reflection_and_rcs"
+          },
+          "description": "Set mode to broadband arch reflection loss and anechoic RCS measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "contracted_span_cm",
+            "value": 24
+          },
+          "description": "Configure contracted elastic-band span (24 cm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "expanded_span_cm",
+            "value": 27
+          },
+          "description": "Configure expanded elastic-band span (27 cm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "freq_min_ghz",
+            "value": 1
+          },
+          "description": "Set arch measurement lower frequency bound to 1 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "key": "freq_max_ghz",
+            "value": 18
+          },
+          "description": "Set arch measurement upper frequency bound to 18 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Acquire broadband reflection loss and switched-state RCS spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "duration_s": 2.5
+          },
+          "description": "Wait for broadband 1-18 GHz reflection loss and RCS sweep",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Stop broadband RF measurement sweep",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna"
+          },
+          "description": "Read broadband reflection loss (EAB 6.2-17.6 GHz, switched 4.6-18 GHz) and RCS data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_vna",
+            "object_id": "spec_chainmail_absorber"
+          },
+          "description": "Unmount chainmail absorber sample from RF test stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_chainmail_absorber",
+            "station_id": "ws_rf_test"
+          },
+          "description": "Place chainmail absorber sample on RF test workbench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_permittivity_block",
+        "spec_chainmail_absorber"
+      ],
+      "station_id": "ws_rf_test",
+      "title": "Waveguide Permittivity, Arch Reflection Loss, and Anechoic RCS Characterization"
+    }
+  ],
+  "paper_id": "p_pmc12923583_chainmail_absorber",
+  "pmcid": "PMC12923583",
+  "required_controls": [
+    "control",
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.15,
+      "name": "CNT-PLA composite pellets and extruded filament (10 wt% CNT, 89 wt% PLA, 1 wt% diffusion oil)",
+      "specimen_id": "spec_cnt_pla_feedstock"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.03,
+      "name": "Pure PLA lossless filament cross-section control",
+      "specimen_id": "spec_pla_filament_ctrl"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.22,
+      "name": "3D-printed chainmail metamaterial absorber (14 units/column with elastic bands)",
+      "specimen_id": "spec_chainmail_absorber"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "3D-printed CNT-PLA waveguide permittivity block (22.86 x 10.16 x 2 mm)",
+      "specimen_id": "spec_permittivity_block"
+    },
+    {
+      "initial_station_id": "ws_rf_test",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.35,
+      "name": "Uncovered reference metal plate for baseline RCS and reflection calibration",
+      "specimen_id": "spec_metal_reference"
+    }
+  ],
+  "stations": [
+    "ws_fabrication",
+    "ws_microscopy_mech",
+    "ws_rf_test"
+  ],
+  "title": "Chainmail-inspired conformable and switchable microwave metamaterial absorber",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12923583_chainmail_absorber",
+      "pmcid": "PMC12923583",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 132,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 88.69,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 100.98,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 123.42,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 154,
+          "sim_time_s": 101.31,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fabrication",
+          "ws_microscopy_mech"
+        ],
+        "flexible_stations": [
+          "ws_rf_test"
+        ],
+        "station_owner": {
+          "ws_fabrication": "fixed_0",
+          "ws_microscopy_mech": "fixed_1",
+          "ws_rf_test": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 87,
+        "mobile_step_count": 56,
+        "fixed_step_ratio": 0.6084
+      }
+    }
+  }
+}

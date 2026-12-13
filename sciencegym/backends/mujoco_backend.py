@@ -489,7 +489,7 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
                 eq_name = f'grasp_{aname}_{obj.object_id}' if len(robots_meta) == 1 and not scene_ir.robots else f'grasp_{rid}_{aname}_{obj.object_id}'
                 equalities.append(
                     f'    <weld name="{eq_name}" body1="{ee_body}" body2="obj_{obj.object_id}" '
-                    f'active="false" relpose="{relpose}" solref="0.04 1" solimp="0.90 0.95 0.002"/>'
+                    f'active="false" relpose="{relpose}" solref="0.015 1" solimp="0.95 0.99 0.001"/>'
                 )
 
     lines.append('  </worldbody>')
@@ -589,6 +589,11 @@ class MuJoCoBackend(SimBackend):
         for rid, rmeta in self._robot_meta['robots'].items():
             r_emb = embodiment if (rid == self._primary_robot_id and rmeta['embodiment_id'] == embodiment.spec.embodiment_id) else create_embodiment(rmeta['embodiment_id'])
             r_emb.bind_spawn(rmeta['spawn_xy'])
+            r_col_ids: set[int] = set()
+            for gname in rmeta.get('col_geoms', []):
+                gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, gname)
+                if gid >= 0:
+                    r_col_ids.add(int(gid))
             arms_info: dict[str, dict[str, Any]] = {}
             for aname, am in rmeta['arms'].items():
                 jids = [int(self.m.joint(j).id) for j in am['joints']]
@@ -623,6 +628,7 @@ class MuJoCoBackend(SimBackend):
                 'gait_act_ids': [int(self.m.actuator(f'act_{g}').id) for g in rmeta['gait_joints']],
                 'grasp_eq_map': grasp_eq,
                 'nav_distance_m': 0.0,
+                'col_geom_ids': r_col_ids,
             }
 
         self._lid_act_map = {}
@@ -698,26 +704,146 @@ class MuJoCoBackend(SimBackend):
                 for gaid in info['grip_act_ids']:
                     self.d.ctrl[gaid] = info['grip_open']
 
+    def _project_q_collision_free(
+        self,
+        rid: str,
+        arm_name: str,
+        q_cmd: np.ndarray,
+        *,
+        margin_m: float = 0.026,
+        max_iters: int = 8,
+    ) -> np.ndarray:
+        """C1-smooth signed-distance CBF joint filter via MuJoCo geom_margin (zero step discontinuity)."""
+        import mujoco
+
+        r = self._robots[rid]
+        r_cols = r.get('col_geom_ids') or self._robot_col_geom_ids
+        if not r_cols or not self._obstacle_geom_ids:
+            return q_cmd
+        info = r['arms'][arm_name]
+        qa = info['qpos_adrs']
+        da = info['dof_adrs']
+        low = info['ranges'][:, 0] + 0.02
+        high = info['ranges'][:, 1] - 0.02
+        self._d_ik.qpos[:] = self.d.qpos
+        self._d_ik.mocap_pos[:] = self.d.mocap_pos
+        self._d_ik.mocap_quat[:] = self.d.mocap_quat
+        q = np.clip(q_cmd.copy(), low, high)
+        jacp = np.zeros((3, self.m.nv))
+        eye3 = np.eye(3)
+
+        for gid in r_cols:
+            self.m.geom_margin[gid] = margin_m
+        try:
+            for _ in range(max_iters):
+                self._d_ik.qpos[qa] = q
+                mujoco.mj_fwdPosition(self.m, self._d_ik)
+                mujoco.mj_collision(self.m, self._d_ik)
+                dq = np.zeros(len(da), dtype=float)
+                worst_v = 0.0
+                for i in range(int(self._d_ik.ncon)):
+                    con = self._d_ik.contact[i]
+                    violation = margin_m - float(con.dist)
+                    if violation <= 0.001:
+                        continue
+                    g1, g2 = int(con.geom1), int(con.geom2)
+                    if g1 in r_cols and g2 in self._obstacle_geom_ids:
+                        rg = g1
+                        n_out = -np.asarray(con.frame[:3], dtype=float)
+                    elif g2 in r_cols and g1 in self._obstacle_geom_ids:
+                        rg = g2
+                        n_out = np.asarray(con.frame[:3], dtype=float)
+                    else:
+                        continue
+                    bid = int(self.m.geom_bodyid[rg])
+                    mujoco.mj_jac(self.m, self._d_ik, jacp, None, con.pos, bid)
+                    Jc = jacp[:, da]
+                    if float(np.linalg.norm(Jc)) < 1e-6:
+                        continue
+                    dq += Jc.T @ np.linalg.solve(Jc @ Jc.T + 0.010 * eye3, n_out * violation)
+                    worst_v = max(worst_v, violation)
+                if worst_v <= 0.001:
+                    break
+                q = np.clip(q + np.clip(dq, -0.22, 0.22), low, high)
+        finally:
+            for gid in r_cols:
+                self.m.geom_margin[gid] = 0.0
+        return q
+
+    def _ik_path_max_violation(self, rid: str, qa: list[int], q_start: np.ndarray, q_goal: np.ndarray, margin_m: float = 0.022) -> float:
+        """Check worst signed-distance margin violation along q_start -> q_goal on _d_ik."""
+        import mujoco
+
+        r_cols = self._robots[rid].get('col_geom_ids') or self._robot_col_geom_ids
+        if not r_cols or not self._obstacle_geom_ids:
+            return 0.0
+        self._d_ik.qpos[:] = self.d.qpos
+        self._d_ik.mocap_pos[:] = self.d.mocap_pos
+        self._d_ik.mocap_quat[:] = self.d.mocap_quat
+        worst = 0.0
+        for gid in r_cols:
+            self.m.geom_margin[gid] = margin_m
+        try:
+            for u in (0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.0):
+                self._d_ik.qpos[qa] = q_start + u * (q_goal - q_start)
+                mujoco.mj_fwdPosition(self.m, self._d_ik)
+                mujoco.mj_collision(self.m, self._d_ik)
+                for i in range(int(self._d_ik.ncon)):
+                    con = self._d_ik.contact[i]
+                    v = margin_m - float(con.dist)
+                    if v <= worst:
+                        continue
+                    g1, g2 = int(con.geom1), int(con.geom2)
+                    if (g1 in r_cols and g2 in self._obstacle_geom_ids) or (
+                        g2 in r_cols and g1 in self._obstacle_geom_ids
+                    ):
+                        worst = v
+        finally:
+            for gid in r_cols:
+                self.m.geom_margin[gid] = 0.0
+        return worst
+
     def _retract_arms_for_transit(self, rid: str) -> None:
-        """Smoothly tuck arm(s) to high neutral posture before base navigation so arms never clip instruments."""
+        """Smoothly tuck arm(s) to high neutral posture with C1-smooth SDF CBF projection & bounded tracking lag."""
         r = self._robots[rid]
         starts: dict[str, np.ndarray] = {}
         goals: dict[str, np.ndarray] = {}
+        need_filter: dict[str, bool] = {}
+        max_dq = 0.0
         for aname, info in r['arms'].items():
-            starts[aname] = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
+            starts[aname] = np.array([self.d.qpos[q] for q in info['qpos_adrs']], dtype=float)
             n_q = info['neutral_q']
             goals[aname] = np.array([float(n_q[i]) if i < len(n_q) else 0.0 for i in range(len(info['act_ids']))], dtype=float)
+            max_dq = max(max_dq, float(np.max(np.abs(goals[aname] - starts[aname]))))
+            need_filter[aname] = self._ik_path_max_violation(rid, info['qpos_adrs'], starts[aname], goals[aname], margin_m=0.048) > 0.002
         if all(float(np.linalg.norm(goals[a] - starts[a])) < 0.08 for a in r['arms']):
             return
-        n_steps = 22
+        any_filt = any(need_filter.values())
+        n_steps = max(24, int(math.ceil(max_dq / 0.05)))
+        n_steps = min(90, n_steps)
+        prev_cmds: dict[str, np.ndarray] = {a: starts[a].copy() for a in r['arms']}
         for i in range(1, n_steps + 1):
             u = i / n_steps
             for aname, info in r['arms'].items():
-                q_cmd = starts[aname] + u * (goals[aname] - starts[aname])
+                q_target = starts[aname] + u * (goals[aname] - starts[aname])
+                if need_filter[aname]:
+                    q_raw = prev_cmds[aname] + np.clip(q_target - prev_cmds[aname], -0.06, 0.06)
+                    q_cmd = self._project_q_collision_free(rid, aname, q_raw, margin_m=0.044, max_iters=12)
+                else:
+                    q_cmd = q_target
+                prev_cmds[aname] = q_cmd
                 for aid, val in zip(info['act_ids'], q_cmd):
                     self.d.ctrl[aid] = float(val)
             self._sim_step()
-        for _ in range(8):
+            for _ in range(6):
+                lag = max(
+                    float(np.max(np.abs(prev_cmds[a] - np.array([self.d.qpos[q] for q in r['arms'][a]['qpos_adrs']]))))
+                    for a in r['arms']
+                )
+                if lag <= 0.10:
+                    break
+                self._sim_step()
+        for _ in range(10):
             self._sim_step()
 
     def reset(self) -> None:
@@ -728,6 +854,11 @@ class MuJoCoBackend(SimBackend):
         self.d.eq_active[:] = 0
         self._collision_events = []
         self._max_penetration_m = 0.0
+        for obj in self.scene_ir.objects:
+            gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, obj.object_id)
+            if gid >= 0:
+                self.m.geom_contype[gid] = 1
+                self.m.geom_conaffinity[gid] = 5
         for rid, r in self._robots.items():
             r['held_by_arm'] = {aname: None for aname in r['arms']}
             r['nav_distance_m'] = 0.0
@@ -740,6 +871,35 @@ class MuJoCoBackend(SimBackend):
         for _ in range(15):
             self._sim_step(check_collisions=False)
 
+    def _ik_max_obstacle_penetration(self) -> float:
+        """Evaluate worst robot-vs-obstacle penetration on isolated _d_ik copy."""
+        import mujoco
+
+        mujoco.mj_fwdPosition(self.m, self._d_ik)
+        mujoco.mj_collision(self.m, self._d_ik)
+        worst = 0.0
+        for i in range(int(self._d_ik.ncon)):
+            con = self._d_ik.contact[i]
+            if con.dist >= 0.0:
+                continue
+            g1, g2 = int(con.geom1), int(con.geom2)
+            if (g1 in self._robot_col_geom_ids and g2 in self._obstacle_geom_ids) or (
+                g2 in self._robot_col_geom_ids and g1 in self._obstacle_geom_ids
+            ):
+                worst = max(worst, float(-con.dist))
+        return worst
+
+    def _ik_path_max_penetration(self, qa: np.ndarray, q_start: np.ndarray, q_goal: np.ndarray) -> float:
+        """Evaluate worst robot-vs-obstacle penetration along joint-space path q_start -> q_goal."""
+        self._d_ik.qpos[:] = self.d.qpos
+        self._d_ik.mocap_pos[:] = self.d.mocap_pos
+        self._d_ik.mocap_quat[:] = self.d.mocap_quat
+        worst = 0.0
+        for u in (0.20, 0.40, 0.60, 0.80, 1.0):
+            self._d_ik.qpos[qa] = q_start + u * (q_goal - q_start)
+            worst = max(worst, self._ik_max_obstacle_penetration())
+        return worst
+
     def _solve_arm_ik(
         self,
         arm_name: str,
@@ -749,50 +909,82 @@ class MuJoCoBackend(SimBackend):
         max_iter: int = 64,
         seed_q: np.ndarray | None = None,
     ) -> np.ndarray:
-        """Damped-least-squares Jacobian IK with nullspace elbow-up posture bias on an isolated MjData copy."""
+        """Collision-aware damped-least-squares Jacobian IK with path-checked 7-DoF elbow-swivel search."""
         import mujoco
 
         rid = self._resolve_rid(robot_id)
         info = self._robots[rid]['arms'][arm_name]
-        self._d_ik.qpos[:] = self.d.qpos
-        self._d_ik.mocap_pos[:] = self.d.mocap_pos
-        self._d_ik.mocap_quat[:] = self.d.mocap_quat
         qa = info['qpos_adrs']
         da = info['dof_adrs']
-        if seed_q is not None:
-            self._d_ik.qpos[qa] = seed_q
+        q_start = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
         low = info['ranges'][:, 0] + 0.02
         high = info['ranges'][:, 1] - 0.02
-        n_q = np.array([float(info['neutral_q'][i]) if i < len(info['neutral_q']) else 0.0 for i in range(len(qa))], dtype=float)
+        base_nq = np.array([float(info['neutral_q'][i]) if i < len(info['neutral_q']) else 0.0 for i in range(len(qa))], dtype=float)
         jacp = np.zeros((3, self.m.nv))
         eye3 = np.eye(3)
         eye_n = np.eye(len(qa))
 
-        for _ in range(max_iter):
-            mujoco.mj_fwdPosition(self.m, self._d_ik)
-            cur = self._d_ik.site_xpos[info['site_id']]
-            err = target_xyz - cur
-            if float(np.linalg.norm(err)) < 0.004:
-                break
-            mujoco.mj_jacSite(self.m, self._d_ik, jacp, None, info['site_id'])
-            J = jacp[:, da]
-            lam = 0.045
-            J_pinv = J.T @ np.linalg.solve(J @ J.T + (lam ** 2) * eye3, eye3)
-            dq_task = J_pinv @ err
-            # Nullspace posture regularization keeps redundant elbows high above benches & instruments!
-            q_cur = self._d_ik.qpos[qa]
-            dq_null = 0.08 * ((eye_n - J_pinv @ J) @ (n_q - q_cur))
-            dq = np.clip(dq_task + dq_null, -0.32, 0.32)
-            self._d_ik.qpos[qa] = np.clip(q_cur + dq, low, high)
-        return self._d_ik.qpos[qa].copy()
+        def _run_dls(start_q: np.ndarray | None, n_q: np.ndarray, null_w: float) -> tuple[np.ndarray, float]:
+            self._d_ik.qpos[:] = self.d.qpos
+            self._d_ik.mocap_pos[:] = self.d.mocap_pos
+            self._d_ik.mocap_quat[:] = self.d.mocap_quat
+            if start_q is not None:
+                self._d_ik.qpos[qa] = np.clip(start_q, low, high)
+            err_norm = 1.0
+            for _ in range(max_iter):
+                mujoco.mj_fwdPosition(self.m, self._d_ik)
+                cur = self._d_ik.site_xpos[info['site_id']]
+                err = target_xyz - cur
+                err_norm = float(np.linalg.norm(err))
+                if err_norm < 0.004:
+                    break
+                mujoco.mj_jacSite(self.m, self._d_ik, jacp, None, info['site_id'])
+                J = jacp[:, da]
+                lam = 0.045
+                J_pinv = J.T @ np.linalg.solve(J @ J.T + (lam ** 2) * eye3, eye3)
+                dq_task = J_pinv @ err
+                q_cur = self._d_ik.qpos[qa]
+                dq_null = null_w * ((eye_n - J_pinv @ J) @ (n_q - q_cur))
+                dq = np.clip(dq_task + dq_null, -0.32, 0.32)
+                self._d_ik.qpos[qa] = np.clip(q_cur + dq, low, high)
+            return self._d_ik.qpos[qa].copy(), err_norm
+
+        best_q, best_err = _run_dls(seed_q, base_nq, 0.08)
+        if not self._robot_col_geom_ids or not self._obstacle_geom_ids or len(qa) < 6:
+            return best_q
+        best_pen = self._ik_path_max_penetration(qa, q_start, best_q)
+        if best_pen <= 0.0125:
+            return best_q
+
+        # Path or endpoint graze > 13.5 mm detected -> search smooth 7-DoF elbow-swivel / high-elbow branches
+        cand_nulls: list[np.ndarray] = []
+        if len(qa) >= 7:
+            for sw in (-0.45, 0.45, -0.85, 0.85, 0.0):
+                nq = base_nq.copy()
+                nq[1] = max(low[1], base_nq[1] - 0.35)
+                nq[2] = sw
+                cand_nulls.append(nq)
+        else:
+            nq = base_nq.copy()
+            nq[1] = max(low[1], base_nq[1] - 0.35)
+            cand_nulls.append(nq)
+
+        for nq in cand_nulls:
+            cq, cerr = _run_dls(q_start, nq, 0.25)
+            cpen = self._ik_path_max_penetration(qa, q_start, cq)
+            if cerr < max(0.025, best_err + 0.015) and cpen < best_pen - 0.002:
+                best_q, best_err, best_pen = cq, cerr, cpen
+                if best_pen <= 0.010:
+                    return best_q
+        return best_q
 
     def _segment_clearance_z(self, rid: str, p0: np.ndarray, p1: np.ndarray) -> float:
         """Compute safe overhead transit Z clearing all benches and devices along the XY path."""
         assert self.scene_ir is not None
         emb = self._robots[rid]['embodiment']
         z_max = emb.spec.work_height_max_m - 0.025
-        # Always stay at least 14 cm above tabletops during horizontal sweeps
-        top_obs = 0.78
+        # Always stay cleanly above tabletops + tall 9.5 cm flasks/vials during horizontal sweeps
+        top_obs = 0.94
         x0, y0 = float(p0[0]), float(p0[1])
         x1, y1 = float(p1[0]), float(p1[1])
         seg_xmin, seg_xmax = min(x0, x1) - 0.12, max(x0, x1) + 0.12
@@ -802,7 +994,7 @@ class MuJoCoBackend(SimBackend):
             hx, hy, hz = dev.size_m[0] * 0.5, dev.size_m[1] * 0.5, dev.size_m[2] * 0.5
             if (dx + hx >= seg_xmin and dx - hx <= seg_xmax) and (dy + hy >= seg_ymin and dy - hy <= seg_ymax):
                 top_obs = max(top_obs, dz + hz)
-        return float(min(z_max, max(float(p0[2]), float(p1[2]), top_obs + 0.15)))
+        return float(min(z_max, max(float(p0[2]), float(p1[2]), top_obs + 0.21)))
 
     def _drive_arm_segment(
         self,
@@ -812,15 +1004,32 @@ class MuJoCoBackend(SimBackend):
         duration_s: float,
     ) -> None:
         info = self._robots[rid]['arms'][arm_name]
-        q_start = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
+        qa = info['qpos_adrs']
+        q_start = np.array([self.d.qpos[q] for q in qa], dtype=float)
         q_goal = self._solve_arm_ik(arm_name, np.asarray(target_xyz, dtype=float), robot_id=rid)
-        n_steps = max(14, min(52, int(round(duration_s / self.m.opt.timestep))))
+        need_filter = self._ik_path_max_violation(rid, qa, q_start, q_goal, margin_m=0.038) > 0.002
+        if need_filter:
+            q_goal = self._project_q_collision_free(rid, arm_name, q_goal, margin_m=0.044, max_iters=12)
+        max_dq = float(np.max(np.abs(q_goal - q_start)))
+        n_steps = min(90, max(14, int(round(duration_s / self.m.opt.timestep)), int(math.ceil(max_dq / 0.055))))
+        q_prev = q_start.copy()
         for i in range(1, n_steps + 1):
             u = i / n_steps
-            q_cmd = q_start + u * (q_goal - q_start)
+            q_target = q_start + u * (q_goal - q_start)
+            if need_filter:
+                q_raw = q_prev + np.clip(q_target - q_prev, -0.06, 0.06)
+                q_cmd = self._project_q_collision_free(rid, arm_name, q_raw, margin_m=0.044, max_iters=12)
+            else:
+                q_cmd = q_target
+            q_prev = q_cmd
             for aid, val in zip(info['act_ids'], q_cmd):
                 self.d.ctrl[aid] = float(val)
             self._sim_step()
+            for _ in range(6):
+                lag = float(np.max(np.abs(q_prev - np.array([self.d.qpos[q] for q in qa]))))
+                if lag <= 0.10:
+                    break
+                self._sim_step()
         for _ in range(14):
             self._sim_step()
 
@@ -895,22 +1104,45 @@ class MuJoCoBackend(SimBackend):
         dst_base = np.array([target_xy[0], target_xy[1], 0.0], dtype=float)
         delta = dst_base - cur_base
         dist = float(np.linalg.norm(delta[:2]))
-        if dist > 0.08:
-            self._retract_arms_for_transit(rid)
         dur = emb.navigation_duration_s((float(cur_base[0]), float(cur_base[1])), target_xy)
-        n_steps = max(4, min(90, int(round(dur / self.m.opt.timestep))))
         gait_ids = r['gait_act_ids']
-        for i in range(1, n_steps + 1):
-            u = i / n_steps
-            self.d.mocap_pos[r['mocap_id']] = cur_base + u * delta
-            if gait_ids and dist > 0.05:
-                phase = 2.0 * math.pi * (dist / 0.45) * u
-                amp = 0.28 * math.sin(math.pi * u)
-                self.d.ctrl[gait_ids[0]] = amp * math.sin(phase)
-                self.d.ctrl[gait_ids[1]] = max(0.0, amp * math.sin(phase))
-                self.d.ctrl[gait_ids[2]] = -amp * math.sin(phase)
-                self.d.ctrl[gait_ids[3]] = max(0.0, -amp * math.sin(phase))
-            self._sim_step()
+        holding_any = any(v is not None for v in r['held_by_arm'].values())
+        lateral_transit = dist > 0.22 and abs(float(delta[0])) > 0.20 and emb.spec.can_navigate
+        if lateral_transit:
+            if not holding_any:
+                self._retract_arms_for_transit(rid)
+            y_corridor = min(float(cur_base[1]), float(dst_base[1])) - 0.22
+            nav_waypoints = [
+                np.array([float(cur_base[0]), y_corridor, 0.0], dtype=float),
+                np.array([float(dst_base[0]), y_corridor, 0.0], dtype=float),
+                dst_base,
+            ]
+        else:
+            if dist > 0.08:
+                self._retract_arms_for_transit(rid)
+            nav_waypoints = [dst_base]
+
+        seg_start = cur_base.copy()
+        for wp_idx, wp in enumerate(nav_waypoints):
+            seg_delta = wp - seg_start
+            seg_dist = float(np.linalg.norm(seg_delta[:2]))
+            if seg_dist >= 1e-4:
+                seg_dur = emb.navigation_duration_s((float(seg_start[0]), float(seg_start[1])), (float(wp[0]), float(wp[1])))
+                n_steps = max(4, min(65, int(round(seg_dur / self.m.opt.timestep))))
+                for i in range(1, n_steps + 1):
+                    u = i / n_steps
+                    self.d.mocap_pos[r['mocap_id']] = seg_start + u * seg_delta
+                    if gait_ids and seg_dist > 0.05:
+                        phase = 2.0 * math.pi * (seg_dist / 0.45) * u
+                        amp = 0.28 * math.sin(math.pi * u)
+                        self.d.ctrl[gait_ids[0]] = amp * math.sin(phase)
+                        self.d.ctrl[gait_ids[1]] = max(0.0, amp * math.sin(phase))
+                        self.d.ctrl[gait_ids[2]] = -amp * math.sin(phase)
+                        self.d.ctrl[gait_ids[3]] = max(0.0, -amp * math.sin(phase))
+                    self._sim_step()
+            seg_start = wp.copy()
+            if lateral_transit and holding_any and wp_idx == 0:
+                self._retract_arms_for_transit(rid)
         for gid in gait_ids:
             self.d.ctrl[gid] = 0.0
         for _ in range(4):
@@ -968,20 +1200,46 @@ class MuJoCoBackend(SimBackend):
         if not res['ok']:
             return res
         self._set_gripper(rid, aname, closed=True)
-        ee_site_pos = self.d.site_xpos[r['arms'][aname]['site_id']].copy()
         fj = self.m.joint(f'fj_{object_id}')
         qa = int(fj.qposadr[0])
         va = int(fj.dofadr[0])
-        self.d.qpos[qa:qa + 3] = ee_site_pos + np.array([0.0, 0.0, -(obj_spec.size_m[2] * 0.5 + 0.008)])
+        # Compute zero-impulse relative grasp pose in ee_body frame so tilted wrists NEVER snap
+        # the grasped vessel sideways into neighboring vials/flasks!
+        obj_p = self.d.xpos[self._obj_body_map[object_id]].copy()
+        obj_p[2] = float(obj_p[2]) + 0.004
+        self.d.qpos[qa:qa + 3] = obj_p
         self.d.qpos[qa + 3:qa + 7] = [1.0, 0.0, 0.0, 0.0]
         self.d.qvel[va:va + 6] = 0.0
+        # Restore full rigid-body object-object + bench + floor physics immediately upon release
+        obj_gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, object_id)
+        if obj_gid >= 0:
+            self.m.geom_contype[obj_gid] = 1
+            self.m.geom_conaffinity[obj_gid] = 5
+        mujoco.mj_forward(self.m, self.d)
         eq_id = r['grasp_eq_map'][(aname, object_id)]
+        ee_bid = int(self.m.eq_obj1id[eq_id])
+        ee_p = self.d.xpos[ee_bid].copy()
+        ee_R = self.d.xmat[ee_bid].reshape(3, 3).copy()
+        ee_q = self.d.xquat[ee_bid].copy()
+        obj_q = self.d.xquat[self._obj_body_map[object_id]].copy()
+        rel_p = ee_R.T @ (obj_p - ee_p)
+        ee_q_inv = np.zeros(4, dtype=float)
+        rel_q = np.zeros(4, dtype=float)
+        mujoco.mju_negQuat(ee_q_inv, ee_q)
+        mujoco.mju_mulQuat(rel_q, ee_q_inv, obj_q)
+        self.m.eq_data[eq_id, 3:6] = rel_p
+        self.m.eq_data[eq_id, 6:10] = rel_q
         self.d.eq_active[eq_id] = 1
+        # Held vessel adopts gripper collision group (still respects benches/devices, never bowls over resting neighbors)
+        obj_gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, object_id)
+        if obj_gid >= 0:
+            self.m.geom_contype[obj_gid] = 2
+            self.m.geom_conaffinity[obj_gid] = 4
         mujoco.mj_forward(self.m, self.d)
         r['held_by_arm'][aname] = object_id
         for _ in range(10):
             self._sim_step()
-        lift_z = min(emb.spec.work_height_max_m - 0.03, float(pos[2]) + 0.18)
+        lift_z = min(emb.spec.work_height_max_m - 0.025, max(float(pos[2]) + 0.22, 1.14))
         self._drive_arm_to_xyz(aname, (float(pos[0]), float(pos[1]), lift_z), 0.16, robot_id=rid, collision_free=False)
         return {'ok': True, 'held': self.held_object_ids, 'arm': aname, 'robot_id': rid}
 
@@ -1011,8 +1269,8 @@ class MuJoCoBackend(SimBackend):
         obj_spec = self.scene_ir.object_map()[object_id] if self.scene_ir else None
         half_z = (obj_spec.size_m[2] * 0.5) if obj_spec else 0.015
         z_max = emb.spec.work_height_max_m - 0.02
-        z_hi = min(z_max, float(place_xyz[2]) + half_z + 0.11)
-        z_lo = min(z_max, float(place_xyz[2]) + half_z + 0.025)
+        z_hi = min(z_max, max(float(place_xyz[2]) + half_z + 0.15, 0.98))
+        z_lo = min(z_max, float(place_xyz[2]) + half_z + 0.095)
         res_hi = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_hi), arm_name=aname, robot_id=rid)
         if not res_hi['ok']:
             return res_hi
@@ -1024,9 +1282,14 @@ class MuJoCoBackend(SimBackend):
         fj = self.m.joint(f'fj_{object_id}')
         qa = int(fj.qposadr[0])
         va = int(fj.dofadr[0])
-        self.d.qpos[qa:qa + 3] = place_xyz
+        self.d.qpos[qa:qa + 3] = [float(place_xyz[0]), float(place_xyz[1]), float(place_xyz[2]) + 0.004]
         self.d.qpos[qa + 3:qa + 7] = [1.0, 0.0, 0.0, 0.0]
         self.d.qvel[va:va + 6] = 0.0
+        # Restore full rigid-body object-object + bench + floor physics immediately upon release
+        obj_gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, object_id)
+        if obj_gid >= 0:
+            self.m.geom_contype[obj_gid] = 1
+            self.m.geom_conaffinity[obj_gid] = 5
         mujoco.mj_forward(self.m, self.d)
         for _ in range(18):
             self._sim_step()
@@ -1050,10 +1313,13 @@ class MuJoCoBackend(SimBackend):
         r = self._robots[rid]
         emb: BaseEmbodiment = r['embodiment']
         dev = self.scene_ir.device_map()[device_id]
-        # Approach lid handle cleanly from ABOVE the housing on the robot's own side (zero clipping!)
-        side_sign = 1.0 if r['mount_mode'] == 'rear_pedestal' else -1.0
-        ty = dev.position_m[1] + side_sign * (dev.size_m[1] * 0.42)
-        tz = min(emb.spec.work_height_max_m - 0.025, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.06)
+        # Approach lid handle cleanly from ABOVE/OUTSIDE the housing on the robot's own side (zero clipping!)
+        if r['mount_mode'] == 'rear_pedestal':
+            ty = dev.position_m[1] + dev.size_m[1] * 0.50 + 0.06
+            tz = min(emb.spec.work_height_max_m - 0.02, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.105)
+        else:
+            ty = dev.position_m[1] - dev.size_m[1] * 0.42
+            tz = min(emb.spec.work_height_max_m - 0.025, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.085)
         aname = self._choose_arm_for_attach(rid) or 'right'
         res = self.move_ee((dev.position_m[0], ty, tz), arm_name=aname, robot_id=rid)
         if not res['ok']:

@@ -1,0 +1,1210 @@
+{
+  "declared_unknowns": [
+    "Magnetic stirring speed (rpm) during HMT dissolution and 5 h reflux",
+    "Dropwise addition flow rate (mL min^-1) for the 20 mL CoCl2·6H2O aqueous solution",
+    "Centrifugation speed (rpm / rcf), duration, and number/volume of DIW and ethanol wash cycles",
+    "Exact vacuum pressure (Pa / mbar) and exact duration ('overnight') for 60 °C vacuum drying",
+    "Ultrasonication duration, power/frequency, and bath temperature during catalyst ink homogenization",
+    "Drying temperature, duration, and atmosphere after drop-casting 8 uL catalyst ink onto the glassy carbon RDE",
+    "RDE rotation speed (rpm) during electrochemical measurements",
+    "High-frequency EIS frequency range and AC perturbation amplitude used to determine solution resistance R = 2.33 ± 0.01 Ohm",
+    "Raman laser power and integration time at 532 nm excitation",
+    "In situ XAS cell configuration/potentials and electrolyzer hardware/membrane/flow rate details for the 60 °C, 2,450 h and 1,250 h durability runs"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1038/s41467-026-78207-3",
+  "initial_liquids_ul": {
+    "spec_ink_vial": {
+      "f_cooh2_catalyst_ink": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "Dissolving 45 mM HMT into 800 mL of Milli-Q grade (~18.2 MOhm*cm) ultrapure DIW under N2 atmosphere with magnetic stirring, heated to 60 °C in a flask, adding dropwise 20 mL of 2 mmol CoCl2·6H2O aqueous solution supplemented with 1.34 g NaF, and refluxing with a water-cooled condenser for 5 h under continuous magnetic stirring and nitrogen protection.",
+      "op_id": "op_1_reflux_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor lid while hands are empty",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to pick reaction flask",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Pick up HMT-NaF-CoCl2 reaction flask",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Return to synthesis workstation with reaction flask",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Mount reaction flask into fume hood reactor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor lid before starting reflux",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set reflux temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "reflux_duration_h",
+            "value": 5
+          },
+          "description": "Set reflux duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set inert N2 purge atmosphere",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start heated N2-protected reflux synthesis",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for reflux synthesis process completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read reactor temperature and synthesis status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor lid to retrieve cooled synthesis flask",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Unmount synthesis flask from reactor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place synthesis flask on synthesis workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_synthesis_flask"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Aqueous N2-Protected Reflux Synthesis of F-Co(OH)2"
+    },
+    {
+      "category": "drying",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "After being allowed to cool naturally to room temperature, the pink precipitate was collected by centrifugation, washed thoroughly with DIW and anhydrous ethanol, and finally dried overnight at 60 °C under vacuum to yield the catalyst precursor.",
+      "op_id": "op_2_vacuum_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_reflux_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door while hands are empty",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Pick washed precipitate vessel from synthesis bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Mount precipitate vessel inside vacuum drying oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door before heating under vacuum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set vacuum drying temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "drying_schedule",
+            "value": "overnight"
+          },
+          "description": "Set vacuum drying schedule to overnight",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 60 °C overnight vacuum drying",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for vacuum drying completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven temperature and completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door to unload dried catalyst vessel",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_synthesis_flask"
+          },
+          "description": "Unmount dried catalyst vessel from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation with dried catalyst vessel",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_synthesis_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dried catalyst vessel back on prep workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Return to synthesis workstation to close vacuum oven door",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_synthesis_flask"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Vacuum Drying of Washed F-Co(OH)2 Catalyst Precipitate"
+    },
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Dispersing 5 mg of catalyst powder in 980 uL DIW/isopropanol (3:1 v/v) with 20 uL 5 wt% Sustainion XA-9 solution and homogenizing by ultrasonication; 8 uL of the resulting catalyst ink was drop-cast onto a 5 mm glassy carbon RDE (0.196 cm^2) to achieve 0.2 mg cm^-2 loading.",
+      "op_id": "op_3_ink_dropcast",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_vacuum_drying"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation liquid-handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "drop_cast_volume_ul",
+            "value": 8
+          },
+          "description": "Set catalyst ink drop-cast volume to 8.0 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "catalyst_loading_mg_cm2",
+            "value": 0.2
+          },
+          "description": "Set target RDE catalyst loading to 0.2 mg cm^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "rde_area_cm2",
+            "value": 0.196
+          },
+          "description": "Set glassy carbon RDE geometric area to 0.196 cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station fluidics prior to ink transfer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh sterile pipette tip for F-Co(OH)2 ink",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "f_cooh2_catalyst_ink",
+            "source_id": "spec_ink_vial",
+            "volume_ul": 8
+          },
+          "description": "Aspirate 8.0 uL homogenized F-Co(OH)2 catalyst ink from ink vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_f_cooh2_rde",
+            "volume_ul": 8
+          },
+          "description": "Dispense 8.0 uL F-Co(OH)2 catalyst ink onto glassy carbon RDE coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and change tip after ink drop-casting to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run automated ink leveling/drying sequence on pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for drop-cast deposition sequence to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read pipetting station dispensed volume log",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ink_vial",
+        "spec_f_cooh2_rde"
+      ],
+      "station_id": "ws_prep",
+      "title": "Catalyst Ink Dispensing and Glassy Carbon RDE Drop-Casting"
+    },
+    {
+      "category": "control",
+      "control_role": "baseline",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Standard three-electrode configuration controlled by a VSP-300 potentiostat with Ag/AgCl (3.5 M KCl) reference and iR compensation using EIS solution resistance (R = 2.33 ± 0.01 Ohm); alkaline natural seawater (1 M NaOH, pH 13.64 ± 0.10) purged with pure O2 for 30 min; 30 CV cycles (1.0-1.6 V vs RHE, 100 mV s^-1); undoped beta-Co(OH)2 tested as baseline control.",
+      "op_id": "op_4_baseline_control_and_cal",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_ink_dropcast"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation for potentiostat calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Pick Ag/AgCl calibration reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Mount calibration reference standard on potentiostat rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "reference_electrode",
+            "value": "Ag/AgCl_3.5M_KCl"
+          },
+          "description": "Set reference electrode type to Ag/AgCl (3.5 M KCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_solution_resistance_ohm",
+            "value": 2.33
+          },
+          "description": "Set high-frequency EIS solution resistance to 2.33 Ohm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat RHE offset and EIS compensation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat calibration diagnostics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Unmount calibration reference standard from potentiostat",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place calibration reference standard back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to retrieve undoped beta-Co(OH)2 control RDE",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_beta_control_rde"
+          },
+          "description": "Pick undoped beta-Co(OH)2 baseline control RDE",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Return to measurement workstation with baseline control RDE",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_beta_control_rde"
+          },
+          "description": "Mount undoped beta-Co(OH)2 control RDE into three-electrode cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_ph",
+            "value": 13.64
+          },
+          "description": "Set alkaline natural seawater electrolyte pH to 13.64",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "o2_purge_min",
+            "value": 30
+          },
+          "description": "Set pure O2 purge duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "cv_cycles",
+            "value": 30
+          },
+          "description": "Set preconditioning CV cycle count to 30",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "cv_window_v_rhe",
+            "value": "1.0-1.6"
+          },
+          "description": "Set CV potential window to 1.0-1.6 V vs RHE",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "scan_rate_mv_s",
+            "value": 100
+          },
+          "description": "Set CV scan rate to 100 mV s^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire baseline control CV and seawater OER polarization curve",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for baseline control electrochemical acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read baseline control electrochemical data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_beta_control_rde"
+          },
+          "description": "Unmount baseline control RDE from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep workstation with baseline control RDE",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_beta_control_rde",
+            "station_id": "ws_prep"
+          },
+          "description": "Place undoped beta-Co(OH)2 control RDE back on prep bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_reference",
+        "spec_beta_control_rde"
+      ],
+      "station_id": "ws_measure",
+      "title": "Potentiostat Calibration and Undoped beta-Co(OH)2 Baseline Control"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Alkaline natural seawater electrolyte (1 M NaOH, pH = 13.64 ± 0.10; R = 2.33 ± 0.01 Ohm) saturated with pure O2 for 30 min; 30 CV scans between 1.0 and 1.6 V vs RHE at 100 mV s^-1; F-Co(OH)2 achieves 1 A cm^-2 at 1.7 V and maintains 0.5 A cm^-2 at 60 °C for >2,450 h (24.9 uV h^-1 degradation).",
+      "op_id": "op_5_seawater_electrolysis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_ink_dropcast",
+        "op_4_baseline_control_and_cal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to pick F-Co(OH)2 working electrode",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Pick F-Co(OH)2 glassy carbon RDE working electrode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation with F-Co(OH)2 RDE",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Mount F-Co(OH)2 RDE into three-electrode potentiostat cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_ph",
+            "value": 13.64
+          },
+          "description": "Set alkaline natural seawater electrolyte pH to 13.64",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_solution_resistance_ohm",
+            "value": 2.33
+          },
+          "description": "Set iR compensation resistance to 2.33 Ohm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "o2_purge_min",
+            "value": 30
+          },
+          "description": "Set O2 purge duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "cv_cycles",
+            "value": 30
+          },
+          "description": "Set preconditioning CV cycles to 30",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "scan_rate_mv_s",
+            "value": 100
+          },
+          "description": "Set scan rate to 100 mV s^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "target_current_density_a_cm2",
+            "value": 1
+          },
+          "description": "Set benchmark current density to 1.0 A cm^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "target_voltage_v",
+            "value": 1.7
+          },
+          "description": "Set benchmark cell potential to 1.7 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire F-Co(OH)2 seawater OER voltammetry and durability trace",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for electrochemical measurement completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat current-voltage and stability readout",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Unmount F-Co(OH)2 RDE from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to prep workstation with F-Co(OH)2 RDE",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde",
+            "station_id": "ws_prep"
+          },
+          "description": "Place F-Co(OH)2 RDE on prep workstation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_f_cooh2_rde"
+      ],
+      "station_id": "ws_measure",
+      "title": "F-Co(OH)2 Alkaline Seawater Electrolysis Measurement"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_raman",
+      "methods_evidence": "Raman spectra was recorded on a LABRAM-HR confocal laser micro-Raman spectrometer with a 532 nm excitation wavelength.",
+      "op_id": "op_6_raman_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op_5_seawater_electrolysis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation for Raman spectroscopy",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer enclosure lid while hands are empty",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Pick calibration reference standard from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Mount calibration reference standard on Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer lid prior to laser calibration",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "excitation_wavelength_nm",
+            "value": 532
+          },
+          "description": "Set confocal Raman excitation wavelength to 532 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Run Raman wavenumber calibration with reference standard",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align 532 nm confocal optical path",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Raman calibration and alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read Raman calibration verification spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer lid to remove calibration reference",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Unmount calibration reference standard from Raman stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place calibration reference standard back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep workstation to retrieve F-Co(OH)2 RDE specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Pick F-Co(OH)2 RDE specimen for Raman analysis",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Return to measurement workstation with F-Co(OH)2 RDE specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Mount F-Co(OH)2 RDE specimen onto Raman sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer lid before 532 nm acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "excitation_wavelength_nm",
+            "value": 532
+          },
+          "description": "Confirm 532 nm Raman excitation wavelength",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire Raman spectrum of F-Co(OH)2 catalyst layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Raman spectral acquisition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read acquired Raman spectral data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman spectrometer lid to unload F-Co(OH)2 RDE specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Unmount F-Co(OH)2 RDE specimen from Raman stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde",
+            "station_id": "ws_measure"
+          },
+          "description": "Temporarily place F-Co(OH)2 RDE on bench to close lid safely with empty hands",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman spectrometer lid so all device lids are closed at closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde"
+          },
+          "description": "Pick F-Co(OH)2 RDE specimen to return to prep workstation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_f_cooh2_rde",
+            "station_id": "ws_prep"
+          },
+          "description": "Place F-Co(OH)2 RDE back on prep bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_reference",
+        "spec_f_cooh2_rde"
+      ],
+      "station_id": "ws_measure",
+      "title": "Confocal Raman Spectroscopy Characterization (532 nm)"
+    }
+  ],
+  "paper_id": "p_pmc13774420_seawater_electrolysis",
+  "pmcid": "PMC13774420",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.35,
+      "name": "HMT-NaF-CoCl2 Reaction Flask (800 mL DIW, 45 mM HMT, 1.34 g NaF, 2 mmol CoCl2)",
+      "specimen_id": "spec_synthesis_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "F-Co(OH)2 Catalyst Ink Vial (5 mg in 980 uL 3:1 DIW/IPA + 20 uL 5 wt% Sustainion XA-9)",
+      "specimen_id": "spec_ink_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "F-Co(OH)2 Glassy Carbon RDE Working Electrode (5 mm, 0.196 cm^2, 0.2 mg cm^-2)",
+      "specimen_id": "spec_f_cooh2_rde"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Undoped beta-Co(OH)2 Baseline Control RDE (5 mm, 0.196 cm^2, no halide dopant)",
+      "specimen_id": "spec_beta_control_rde"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.08,
+      "name": "Calibration Reference Standard (Si/Co & Ag/AgCl 3.5 M KCl Reference)",
+      "specimen_id": "spec_cal_reference"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_measure"
+  ],
+  "title": "Confining chlorine in the cation solvation sheaths towards stable and sustainable seawater electrolysis",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13774420_seawater_electrolysis",
+      "pmcid": "PMC13774420",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 116,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 102.97,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 118.82,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 157.19,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 100.49,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 87,
+        "mobile_step_count": 36,
+        "fixed_step_ratio": 0.7073
+      }
+    }
+  }
+}

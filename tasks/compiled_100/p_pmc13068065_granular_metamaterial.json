@@ -1,0 +1,957 @@
+{
+  "declared_unknowns": [
+    "Specific fabrication instruments and operating parameters for photosensitive resin ellipsoids (3D printer model, UV wavelength, exposure duration, post-cure temperature/time)",
+    "Specific fabrication instruments and operating parameters for TPU hooks (printing/molding temperature, speed, curing conditions)",
+    "Adhesive formulation/brand, dispensed volume per hook, alignment jigging, and curing time/temperature",
+    "Exact geometric dimensions (ellipsoid axis lengths, shell thickness, hook length/thickness/gap size) referenced in Fig. 1D-F and table S1",
+    "Mechanical testing apparatus and test settings (load cell capacity, crosshead speed, strain rate, shear/compression/impact parameters, and cyclic reusability counts) referenced in Supplementary Materials and figs. S2-S3",
+    "Number of granular particles, packing density, payload properties, and enclosing box dimensions for the dense-solid, pyramid, elephant-like, and package-puncture tests"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_bonding_hood",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_tensile",
+      "device_type": "tensile_tester",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1126/sciadv.aec8845",
+  "initial_liquids_ul": {},
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "The ellipsoids were fabricated by photosensitive resin, while the soft hooks were made of thermoplastic polyurethane (TPU) with hyperelastic properties (see table S1). TPU was selected not merely for flexibility but for its specific mechanical profile: A tensile modulus of 4 to 14 MPa prevents buckling during engagement, while a recoverable strain of >=100% enables elastic recovery where resin or nylon would fracture.",
+      "op_id": "op_1_fabricate_unit_components",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Pick up the photosensitive resin hollow ellipsoid tray",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open the fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Mount the resin ellipsoid workpiece inside the fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close the fabrication station lid before starting",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "core_material",
+            "value": "photosensitive_resin"
+          },
+          "description": "Set core material to photosensitive resin",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "core_geometry",
+            "value": "hollow_ellipsoid"
+          },
+          "description": "Set core geometry to hollow ellipsoid",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start fabrication of hollow photosensitive resin ellipsoids",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2
+          },
+          "description": "Wait for resin ellipsoid fabrication to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open the fabrication station lid to unload the ellipsoids",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Unmount the fabricated resin ellipsoids",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close the fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_ellipsoids",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the fabricated resin ellipsoids on the preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Pick up the hyperelastic TPU hook and tensile specimen coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open the fabrication station lid for TPU hook fabrication",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Mount the TPU coupon plate in the fabrication station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close the fabrication station lid before starting TPU fabrication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "appendage_material",
+            "value": "hyperelastic_TPU"
+          },
+          "description": "Set appendage material to hyperelastic thermoplastic polyurethane (TPU)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "tensile_modulus_range_mpa",
+            "value": "4-14"
+          },
+          "description": "Record target TPU tensile modulus range of 4 to 14 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "recoverable_strain_min_pct",
+            "value": 100
+          },
+          "description": "Record minimum recoverable strain specification of >=100 percent",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start fabrication of flexible TPU hooks and tensile specimens",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2
+          },
+          "description": "Wait for TPU hook fabrication cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open the fabrication station lid to retrieve TPU specimens",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Unmount the fabricated TPU hooks and tensile specimens",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close the fabrication station lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_tpu_hooks",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the TPU specimens back on the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_resin_ellipsoids",
+        "spec_tpu_hooks"
+      ],
+      "station_id": "ws_prep",
+      "title": "Fabricate Resin Ellipsoids and TPU Hooks"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_bonding_hood",
+      "methods_evidence": "The hooks are arranged so that every four hooks leave a small gap (60), which creates complementary cavities that neighboring particles can interpenetrate, thereby preventing sliding and enhancing self-locking. ... These two components were then bonded with adhesive.",
+      "op_id": "op_2_bond_unit_cells",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_fabricate_unit_components"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to collect the resin ellipsoid cores",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Pick up the fabricated photosensitive resin ellipsoids",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood"
+          },
+          "description": "Open the fume hood reactor sash for adhesive bonding",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood",
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Mount the resin ellipsoid unit-cell batch inside the adhesive bonding hood",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood"
+          },
+          "description": "Close the fume hood reactor sash before initiating bonding",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood",
+            "key": "hooks_per_cavity_gap",
+            "value": 4
+          },
+          "description": "Set hook arrangement so every four hooks leave a complementary interpenetration gap",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood",
+            "key": "bonding_method",
+            "value": "adhesive"
+          },
+          "description": "Specify adhesive bonding of TPU hooks onto resin ellipsoids (cure conditions unstated in Methods)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_bonding_hood"
+          },
+          "description": "Start adhesive bonding of TPU hooks onto hollow resin ellipsoids",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood",
+            "duration_s": 2
+          },
+          "description": "Wait for unit-cell adhesive bonding process to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood"
+          },
+          "description": "Open the fume hood reactor sash",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood",
+            "object_id": "spec_resin_ellipsoids"
+          },
+          "description": "Unmount the adhesive-bonded unit-cell batch",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bonding_hood"
+          },
+          "description": "Close the fume hood reactor sash",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_ellipsoids",
+            "station_id": "ws_process"
+          },
+          "description": "Place the bonded unit-cell batch on the processing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_resin_ellipsoids"
+      ],
+      "station_id": "ws_process",
+      "title": "Bond TPU Hooks to Resin Ellipsoids"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_tensile",
+      "methods_evidence": "The mechanical properties of tensile specimens and hooks are provided in the Supplementary Materials and figs. S2 and S3. ... A tensile modulus of 4 to 14 MPa prevents buckling during engagement, while a recoverable strain of >=100% enables elastic recovery where resin or nylon would fracture.",
+      "op_id": "op_3_calibrate_tensile_rig",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the mechanical measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_gauge"
+          },
+          "description": "Pick up the reference calibration gauge block",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_calibration_gauge"
+          },
+          "description": "Mount the reference calibration gauge in the mechanical testing frame",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero the tensile tester load cell and crosshead displacement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1
+          },
+          "description": "Wait for load-cell zeroing stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read zeroed calibration baseline from the mechanical tester",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_calibration_gauge"
+          },
+          "description": "Unmount the reference calibration gauge",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_gauge",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the reference calibration gauge back on the measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_calibration_gauge"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate Mechanical Testing Frame"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "A tensile modulus of 4 to 14 MPa prevents buckling during engagement, while a recoverable strain of >=100% enables elastic recovery where resin or nylon would fracture. In addition, the hook-hook friction coefficient (0.49 to 0.55) is suitable to stabilize engagement without inducing irreversible locking. The mechanical properties of tensile specimens and hooks are provided in the Supplementary Materials and figs. S2 and S3.",
+      "op_id": "op_4_characterize_tpu_hooks",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_unit_components",
+        "op_3_calibrate_tensile_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to collect the TPU tensile and hook specimens",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Pick up the TPU hook and tensile specimen coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the mechanical measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Mount the TPU tensile and hook specimens in the calibrated testing frame",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "specimen_type",
+            "value": "tensile_specimens_and_hooks"
+          },
+          "description": "Record specimen category as tensile specimens and individual hooks",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "tensile_modulus_range_mpa",
+            "value": "4-14"
+          },
+          "description": "Specify target TPU tensile modulus range of 4 to 14 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "recoverable_strain_min_pct",
+            "value": 100
+          },
+          "description": "Specify recoverable strain criterion of >=100 percent",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "hook_hook_friction_range",
+            "value": "0.49-0.55"
+          },
+          "description": "Record target hook-hook friction coefficient range of 0.49 to 0.55",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start mechanical characterization of TPU tensile specimens and hooks",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2
+          },
+          "description": "Wait for TPU tensile and hook mechanical test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read tensile modulus, recoverable strain, and hook friction response",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_tpu_hooks"
+          },
+          "description": "Unmount the TPU specimen coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_tpu_hooks",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the tested TPU specimen on the measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_tpu_hooks"
+      ],
+      "station_id": "ws_measure",
+      "title": "Characterize TPU Tensile and Hook Mechanics"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "Like Xanthium seeds, these discrete unit cells can be self-locked to assemble both ordered and random arrangements for bearing load and protection, such as dense-solid, pyramid, and elephant-like structures (Fig. 1G and movies S1 and S2). ... In contrast, our self-locking granular metamaterials maintain a stable, interlocked structure with or without an enclosing box (Fig. 1I). Even if the package is punctured or torn, the material holds its shape and continues to shield fragile payloads during transit.",
+      "op_id": "op_5_test_metamaterial_protection",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_unit_components",
+        "op_2_bond_unit_cells",
+        "op_3_calibrate_tensile_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing workstation to collect the self-locked granular metamaterial assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_granular_metamaterial"
+          },
+          "description": "Pick up the assembled 3D self-locking granular metamaterial array",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the mechanical measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_granular_metamaterial"
+          },
+          "description": "Mount the self-locked granular metamaterial assembly in the calibrated testing frame",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "assembly_arrangements",
+            "value": "dense_solid_pyramid_elephant"
+          },
+          "description": "Specify ordered and random self-locked 3D arrangements (dense-solid, pyramid, elephant-like)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "enclosing_box",
+            "value": "unconfined_no_box"
+          },
+          "description": "Configure unconfined test condition without an enclosing box",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "package_condition",
+            "value": "punctured_or_torn_payload_protection"
+          },
+          "description": "Evaluate shape retention and load-bearing payload shielding under compromised package condition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start load-bearing and payload protection test on the self-locked metamaterial",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2.5
+          },
+          "description": "Wait for granular metamaterial load-bearing test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read load-bearing stability and payload protection measurement",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_granular_metamaterial"
+          },
+          "description": "Unmount the granular metamaterial assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_granular_metamaterial",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the tested granular metamaterial back on the measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_granular_metamaterial"
+      ],
+      "station_id": "ws_measure",
+      "title": "Test Self-Locked Metamaterial Load and Protection"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "baseline_control",
+      "device_id": "dev_tensile",
+      "methods_evidence": "In contrast, our self-locking granular metamaterials maintain a stable, interlocked structure with or without an enclosing box (Fig. 1I). Even if the package is punctured or torn, the material holds its shape and continues to shield fragile payloads during transit.",
+      "op_id": "op_6_test_foam_packaging_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_3_calibrate_tensile_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to collect the traditional foam packaging control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_foam_control"
+          },
+          "description": "Pick up the traditional foam packaging insert control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the mechanical measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_foam_control"
+          },
+          "description": "Mount the traditional foam control specimen in the calibrated testing frame",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "packaging_material",
+            "value": "traditional_foam_insert"
+          },
+          "description": "Specify baseline control material as traditional foam packaging insert",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "enclosing_box",
+            "value": "unconfined_no_box"
+          },
+          "description": "Match unconfined test condition without an intact enclosing box",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "package_condition",
+            "value": "punctured_or_torn_control"
+          },
+          "description": "Configure baseline comparison under compromised punctured or torn package condition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start baseline control test on traditional foam packaging insert",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2
+          },
+          "description": "Wait for traditional foam control test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read baseline force-displacement response for traditional foam control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_foam_control"
+          },
+          "description": "Unmount the traditional foam control specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_foam_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the foam control specimen on the measurement workstation for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_foam_control"
+      ],
+      "station_id": "ws_measure",
+      "title": "Test Traditional Foam Packaging Control"
+    }
+  ],
+  "paper_id": "p_pmc13068065_granular_metamaterial",
+  "pmcid": "PMC13068065",
+  "required_controls": [
+    "reference",
+    "baseline_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.06,
+      "name": "Photosensitive resin hollow ellipsoidal particles",
+      "specimen_id": "spec_resin_ellipsoids"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Hyperelastic TPU hook and tensile specimens",
+      "specimen_id": "spec_tpu_hooks"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.14,
+      "name": "Assembled 3D self-locking granular metamaterial array",
+      "specimen_id": "spec_granular_metamaterial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Traditional foam packaging insert control",
+      "specimen_id": "spec_foam_control"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.12,
+      "name": "Standard tensile load-cell calibration gauge",
+      "specimen_id": "spec_calibration_gauge"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "3D self-locking granular metamaterials",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc13068065_granular_metamaterial",
+      "pmcid": "PMC13068065",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 85,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 68.38,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 78.22,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 93,
+          "sim_time_s": 97.0,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 102,
+          "sim_time_s": 75.07,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 69,
+        "mobile_step_count": 26,
+        "fixed_step_ratio": 0.7263
+      }
+    }
+  }
+}

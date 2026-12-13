@@ -1,0 +1,1079 @@
+{
+  "declared_unknowns": [
+    "Exact instrument manufacturers and models (ALD reactor, XPS, TEM, SEM-EDS, XRD, ICP-MS, potentiostat/EIS analyzer)",
+    "Pre-ALD O2 plasma treatment duration, RF/microwave plasma power, gas flow rates, and reactor pressure",
+    "ALD H2 pulse duration, purge durations between precursor/co-reactant doses, and carrier gas flow rates",
+    "ICP-MS sample digestion reagent composition, volumes, dilution factors, and calibration standard concentrations",
+    "TEM/SEM accelerating voltages, XRD radiation wavelength and 2theta scan range, and XPS X-ray source energy/pass energy",
+    "PEMWE cell active area, operating temperature, water feed flow rate, cell compression torque, polarization scan protocol, and EIS frequency range/AC perturbation amplitude",
+    "Commercial Pt/C GDE loading and MEA hot-pressing/assembly parameters (temperature, pressure, duration)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_ald_reactor",
+      "device_type": "tube_furnace",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sem_tem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s43246-026-01076-2",
+  "initial_liquids_ul": {
+    "spec_assay_buffer_vial": {
+      "icp_assay_buffer": 5000
+    },
+    "spec_pt_extract_vial": {
+      "pt_gde_extract": 1000
+    }
+  },
+  "journal": "Communications Materials",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_ald_reactor",
+      "methods_evidence": "Prior to the ALD process, the substrate was treated with O2 plasma to activate the surface by increasing the concentration of oxygen functional groups... A pulse time of 2 s was selected for MeCpPtMe3... For the O2 plasma, a pulse time of 30 s was chosen for subsequent experiments... The ALD temperature window for Pt was thus determined to be between 125 and 175 °C, with 150 °C selected for all subsequent deposition processes (5-50 cycles on H23C6 MPL-GDL).",
+      "op_id": "op_1_plasma_ald_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation and synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Open the ALD/CVD reactor chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the H23C6 MPL-coated GDL substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Mount the GDL substrate inside the ALD reactor stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Close the ALD reactor chamber lid before processing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "key": "plasma_activation_gas",
+            "value": "O2"
+          },
+          "description": "Set pre-ALD O2 plasma surface activation feed",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "key": "stage_temperature_C",
+            "value": 150
+          },
+          "description": "Set ALD stage temperature to 150 C within the 125-175 C window",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "key": "precursor_pulse_s",
+            "value": 2
+          },
+          "description": "Set Pt precursor pulse duration to 2 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "key": "o2_plasma_pulse_s",
+            "value": 30
+          },
+          "description": "Set O2 plasma co-reactant pulse duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "key": "ald_cycles",
+            "value": 50
+          },
+          "description": "Set ALD cycle count to 50 cycles for ALD_N50_MPL GDE synthesis",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Start the O2 plasma activation and ALD deposition sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for the ALD deposition cycles to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Read ALD reactor telemetry and cycle completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Open the ALD reactor lid to retrieve the coated GDE specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Unmount the ALD Pt-coated GDE specimen from the reactor stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the ALD Pt GDE specimen on the preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ald_reactor"
+          },
+          "description": "Close the ALD reactor lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_h23c6_gde"
+      ],
+      "station_id": "ws_prep",
+      "title": "O2 Plasma Surface Activation and Pt ALD Deposition on H23C6 GDL"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem_tem",
+      "methods_evidence": "The particle size of Pt was further quantified using transmission electron microscopy (TEM) images (>300 particles per distribution; 0.5-1 nm for ALD_N5_MPL, 2.76 +/- 0.84 nm at 30 cycles, 16.9 +/- 8.6 nm at 100 cycles), and elemental homogeneity and loading were examined by SEM-EDS.",
+      "op_id": "op_2_sem_tem_morphology",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem_tem"
+      ],
+      "requires_ops": [
+        "op_1_plasma_ald_deposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ws_prep to retrieve the synthesized ALD GDE specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the ALD Pt GDE specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport the ALD Pt GDE specimen to the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the specimen on the characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Align the electron microscope column prior to sample imaging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electron beam alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open the electron microscope sample chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the ALD Pt GDE specimen for loading",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Mount the ALD Pt GDE specimen onto the SEM/TEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close the electron microscope chamber lid before capture",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "min_particle_count",
+            "value": 300
+          },
+          "description": "Set minimum nanoparticle count to 300 for particle size distribution analysis",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "eds_element_target",
+            "value": "Pt"
+          },
+          "description": "Configure EDS elemental mapping for Pt dispersion quantification",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Capture TEM/SEM-EDS micrographs and elemental maps",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 2.5
+          },
+          "description": "Wait for electron microscopy and EDS acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Read particle size distribution and EDS loading readout",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open the electron microscope chamber lid to unload the specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Unmount the ALD Pt GDE specimen from the microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the specimen back on the characterization workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close the electron microscope chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_h23c6_gde"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Electron Microscopy (SEM-EDS / TEM) Particle Size and Morphology Characterization"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "The deposition of Pt was additionally confirmed by X-ray diffraction (XRD), resolving characteristic Pt (111), (200), (220), and (311) planes.",
+      "op_id": "op_3_xrd_crystallinity",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_2_sem_tem_morphology"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation for XRD analysis",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align the XRD goniometer optics prior to measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD optics alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open the XRD diffractometer safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the ALD Pt GDE specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Mount the ALD Pt GDE specimen on the XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close the XRD diffractometer enclosure lid before scanning",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "target_phase",
+            "value": "Pt_fcc_111_200_220_311"
+          },
+          "description": "Set target diffraction phase indexing to Pt (111), (200), (220), and (311)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire thin-film XRD diffractogram",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for XRD scan acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read XRD diffraction pattern confirmation data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open the XRD diffractometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Unmount the ALD Pt GDE specimen from the XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the ALD Pt GDE specimen back on the characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close the XRD diffractometer enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_h23c6_gde"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Thin-Film XRD Phase and Crystallinity Verification"
+    },
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "The loading of Pt was examined using three different techniques, i.e., inductively coupled plasma mass spectrometry (ICP-MS), energy-dispersive X-ray spectroscopy (EDS), and XPS. All methods demonstrated an increase in Pt loading with an increasing number of ALD cycles (1.08-5.40 ug cm-2 for ALD_N5_MPL to ALD_N10_MPL; 61.0 ug cm-2 for ALD_N50_MPL).",
+      "op_id": "op_4_icp_ms_assay_prep",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_plasma_ald_deposition"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid handling deck at ws_prep",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the automated pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipettor priming to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount a fresh sterile pipette tip for assay buffer transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "icp_assay_buffer",
+            "source_id": "spec_assay_buffer_vial",
+            "volume_ul": 900
+          },
+          "description": "Aspirate 900 uL of safe ICP-MS assay buffer from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_icp_assay_vial",
+            "volume_ul": 900
+          },
+          "description": "Dispense 900 uL of assay buffer into the ICP-MS assay sample vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to the Pt GDE extract reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pt_gde_extract",
+            "source_id": "spec_pt_extract_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of safe GDE Pt-loading extract aliquot",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_icp_assay_vial",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of Pt-loading extract into the ICP-MS assay sample vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace pipette tip after sample preparation to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "total_aliquot_ul",
+            "value": 1000
+          },
+          "description": "Record total prepared assay sample volume of 1000 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "expected_loading_ug_cm2",
+            "value": 61
+          },
+          "description": "Record nominal expected Pt loading of 61.0 ug cm-2 for ALD_N50_MPL comparison",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run automated mixing and aliquot verification on the pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for liquid handling mixing cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read pipetting station volumetric log",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_assay_buffer_vial",
+        "spec_pt_extract_vial",
+        "spec_icp_assay_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Liquid Handling Preparation of Safe Assay Vials for Pt Loading Quantification"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": "control",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "To evaluate the electrochemical performance of the ALD GDEs for H2 production in an MEA, three types of MEAs (a commercial benchmark CCM, a commercial Pt/C GDE and ALD GDEs) were compared using current-polarization curves. Benchmark CCM cathode loading: 1.0 mg cm-2 Pt; anode CCM loading: 1.4 mgIr cm-2; benchmark CCM Tafel slope: 51.37 mV dec-1; ohmic resistance determined by EIS.",
+      "op_id": "op_5_benchmark_mea_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_xrd_crystallinity",
+        "op_4_icp_ms_assay_prep"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to the electrochemical MEA test station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate the potentiostat and EIS analyzer before control MEA testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_benchmark_ccm"
+          },
+          "description": "Pick up the commercial benchmark Pt CCM control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_benchmark_ccm"
+          },
+          "description": "Mount the commercial benchmark CCM in the PEMWE test cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "anode_ccm_loading_mgIr_cm2",
+            "value": 1.4
+          },
+          "description": "Set anode CCM loading metadata to 1.4 mgIr cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "cathode_pt_loading_mg_cm2",
+            "value": 1
+          },
+          "description": "Set benchmark cathode Pt loading metadata to 1.0 mg cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_measurement",
+            "value": "ohmic_resistance"
+          },
+          "description": "Enable EIS analysis for cell ohmic resistance determination",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire baseline polarization curve and EIS spectrum on the commercial benchmark CCM",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for benchmark MEA polarization and EIS acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read commercial benchmark CCM polarization and Tafel slope data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_benchmark_ccm"
+          },
+          "description": "Unmount the commercial benchmark CCM from the test cell rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_benchmark_ccm",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place the commercial benchmark CCM back on the electrochemical workstation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_benchmark_ccm"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Commercial Benchmark Pt CCM Control Electrochemical and EIS Baseline"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "For all cathode GDE configurations, a commercial single-side coated CCM was used on the anode side (1.4 mgIr cm-2)... The ohmic resistance of the cell is determined by EIS analysis. Stability test: 1 A cm-2 for >200 h; dynamic cycling: 25,000 cycles alternating between 1.45 V and 2 V; Tafel slope: 52.03 mV dec-1 (ALD_N50_MPL).",
+      "op_id": "op_6_ald_mea_durability",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_3_xrd_crystallinity",
+        "op_4_icp_ms_assay_prep",
+        "op_5_benchmark_mea_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to ws_characterization to retrieve the ALD Pt GDE specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the characterized ALD Pt GDE specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport the ALD Pt GDE specimen to the electrochemical test station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place the ALD Pt GDE specimen on the electrochemical workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate the potentiostat and EIS rig prior to ALD MEA durability testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Pick up the ALD Pt GDE specimen for cell assembly",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Mount the ALD Pt GDE cathode against the 1.4 mgIr cm-2 anode CCM in the PEMWE cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "anode_ccm_loading_mgIr_cm2",
+            "value": 1.4
+          },
+          "description": "Set paired commercial anode CCM loading to 1.4 mgIr cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "stability_current_density_A_cm2",
+            "value": 1
+          },
+          "description": "Set steady-state durability current density to 1 A cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "stability_duration_h",
+            "value": 200
+          },
+          "description": "Set steady-state stability test duration target to 200 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ast_cycles",
+            "value": 25000
+          },
+          "description": "Set dynamic accelerated stress test count to 25,000 cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ast_voltage_low_V",
+            "value": 1.45
+          },
+          "description": "Set lower dynamic cycling potential to 1.45 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ast_voltage_high_V",
+            "value": 2
+          },
+          "description": "Set upper dynamic cycling potential to 2.0 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire polarization, EIS, 200 h stability, and 25,000-cycle durability data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for electrochemical polarization and durability protocol execution",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read ALD MEA polarization, ohmic resistance, and durability metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_h23c6_gde"
+          },
+          "description": "Unmount the tested ALD Pt GDE specimen from the PEMWE cell rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_h23c6_gde",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place the tested ALD Pt GDE specimen back on the electrochemical station bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_h23c6_gde"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "ALD Pt GDE MEA Polarization, EIS, 200 h Stability, and 25,000-Cycle Durability Test"
+    }
+  ],
+  "paper_id": "p_pmc12913019_ald_pemwe_cathode",
+  "pmcid": "PMC12913019",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "H23C6 MPL-coated GDL substrate / ALD Pt cathode GDE (ALD_N50_MPL)",
+      "specimen_id": "spec_h23c6_gde"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Commercial benchmark Pt CCM control standard (1.0 mg cm-2 Pt cathode / 1.4 mgIr cm-2 anode)",
+      "specimen_id": "spec_benchmark_ccm"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Safe ICP-MS assay dilution buffer stock vial",
+      "specimen_id": "spec_assay_buffer_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Safe GDE Pt-loading extract stock vial",
+      "specimen_id": "spec_pt_extract_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "ICP-MS analytical assay sample vial",
+      "specimen_id": "spec_icp_assay_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_characterization",
+    "ws_electrochem"
+  ],
+  "title": "High-performance ionomer-free gas diffusion cathodes with low Pt loading for proton exchange membrane water electrolysis",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12913019_ald_pemwe_cathode",
+      "pmcid": "PMC12913019",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 98,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 79.14,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 88.17,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 102.32,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 83.37,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_electrochem"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_electrochem": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 65,
+        "mobile_step_count": 35,
+        "fixed_step_ratio": 0.65
+      }
+    }
+  }
+}

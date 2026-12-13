@@ -1,0 +1,1464 @@
+{
+  "declared_unknowns": [
+    "Reaction temperatures, heating/cooling profiles, and reaction durations for Suzuki-Miyaura coupling, SnCl2 reduction, DDQ oxidation, HBF4/TFA acidification, and NOBF4 oxidation.",
+    "Reagent masses, exact liquid dispense volumes, and solution concentrations outside the reported 1.0 x 10^-4 to 1.0 x 10^-5 M TFA titration range in CH2Cl2.",
+    "Stirring/shaking speeds (rpm), centrifugation parameters, and workup/purification protocols.",
+    "NMR spectrometer frequency (MHz), deuterated solvent identity, measurement temperature, and scan counts.",
+    "CV and DPV scan rates (mV/s), pulse amplitudes, supporting electrolyte identity/concentration, working/counter electrodes, and cell volume.",
+    "Exact acid/base reagent concentrations, dispense volumes, and equilibration times used in the >=5 C60 capture and release cycles."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    },
+    {
+      "device_id": "dev_nmr",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_spectroscopy"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d6sc01132b",
+  "initial_liquids_ul": {
+    "spec_host_guest_vial": {
+      "ad10cpp_tfa_host_solution": 300
+    },
+    "spec_macrocycle_rxn_vial": {
+      "dibromoacridine_boronate_precursors": 400
+    },
+    "spec_reagent_plate": {
+      "c60_fullerene_solution": 400,
+      "ddq_oxidant_solution": 400,
+      "hbf4_acid_solution": 400,
+      "hydroxide_base_solution": 1000,
+      "tfa_acid_ch2cl2": 1000
+    }
+  },
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "macrocyclization_synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "The synthesis of the target molecule commenced with a macrocyclization step through a double-site Suzuki-Miyaura cross-coupling reaction between the bent dibromoacridine derivative 3 and the C-shaped diboronate15,647 (Fig. 1a). Our initial strategy anticipated that the SnCl2-mediated reductive aromatization65 would yield the desired acridinium product. ... Single-crystal X-ray diffraction analysis ultimately confirmed that the product was a macrocycle with the acridinium unit hydrogenated (Ad[10]CPP-H)",
+      "op_id": "op_1_macrocyclization_and_sncl2_reduction",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation housing the fume hood synthesis reactor",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "coupling_pathway",
+            "value": "Suzuki-Miyaura_cross_coupling_SnCl2_reduction"
+          },
+          "description": "Select macrocyclization and SnCl2 reductive aromatization reactor mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "target_intermediate",
+            "value": "Ad[10]CPP-H"
+          },
+          "description": "Record target hydrogenated macrocycle product (Ad[10]CPP-H)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor bay sash",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up dibromoacridine 3 and C-shaped diboronate coupling vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Mount precursor reaction vial into fume hood reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash before starting reaction",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start Suzuki-Miyaura coupling and SnCl2-mediated reductive aromatization",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for macrocyclization and reductive aromatization to form Ad[10]CPP-H",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop fume hood reactor cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read reactor status upon Ad[10]CPP-H synthesis completion",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor sash to retrieve Ad[10]CPP-H reaction vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Unmount Ad[10]CPP-H reaction vial from reactor bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place Ad[10]CPP-H vial onto preparation deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_macrocycle_rxn_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Suzuki-Miyaura Macrocyclization and SnCl2 Reductive Aromatization to Ad[10]CPP-H"
+    },
+    {
+      "category": "redox_and_acid_conversion",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Subsequently, we endeavored to oxidize Ad[10]CPP-H using 2,3-dichloro-5,6-dicyano-1,4-benzoquinone (DDQ) to achieve the acridinium macrocycle. ... Single-crystal X-ray diffraction revealed a macrocycle of similar teardrop shape (Ad[10]CPP-OH), with the only difference being the oxidation of a C-H bond to a C-OH group compared with Ad[10]CPP-H (Fig. 1c). With the macrocycle in the anticipated oxidative state, we proceeded to acidify the sample using HBF4 to protonate the hydroxy group and induce dehydration, aiming to convert the macrocycle into the cationic acridinium-functionalized final product (Ad[10]CPP·BF4).",
+      "op_id": "op_2_ddq_oxidation_and_hbf4_dehydration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_macrocyclization_and_sncl2_reduction"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for sequential DDQ oxidation and HBF4 dehydration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "oxidation_reagent",
+            "value": "DDQ"
+          },
+          "description": "Log DDQ oxidant step for Ad[10]CPP-H to Ad[10]CPP-OH conversion",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dehydration_acid",
+            "value": "HBF4"
+          },
+          "description": "Log HBF4 acidification step for Ad[10]CPP-OH to Ad[10]CPP·BF4 dehydration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station liquid lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip before aspirating DDQ oxidant solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ddq_oxidant_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 150
+          },
+          "description": "Aspirate DDQ oxidant solution from reagent plate well",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_macrocycle_rxn_vial",
+            "volume_ul": 150
+          },
+          "description": "Dispense DDQ oxidant into Ad[10]CPP-H reaction vial to form Ad[10]CPP-OH",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject tip after DDQ oxidant transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mix reaction vial for DDQ oxidation of C-H to C-OH (Ad[10]CPP-OH)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for DDQ oxidation to Ad[10]CPP-OH to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop mixing after DDQ oxidation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "reagent": "hbf4_acid_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 150
+          },
+          "description": "Aspirate HBF4 acid solution from reagent plate well using fresh tip",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_macrocycle_rxn_vial",
+            "volume_ul": 150
+          },
+          "description": "Dispense HBF4 into Ad[10]CPP-OH vial to protonate C-OH and dehydrate to Ad[10]CPP·BF4",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip after HBF4 acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mix acidified reaction vial for dehydration to cationic Ad[10]CPP·BF4",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for HBF4-mediated dehydration equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station mixing sequence",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_macrocycle_rxn_vial",
+        "spec_reagent_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "DDQ Oxidation to Ad[10]CPP-OH and HBF4 Dehydration to Ad[10]CPP·BF4"
+    },
+    {
+      "category": "spectroscopic_characterization",
+      "control_role": null,
+      "device_id": "dev_nmr",
+      "methods_evidence": "1H NMR signals: Ha at 8.30 ppm, Hc at 7.99 ppm (distinguished from Ad[10]CPP-H signal at 5.32 ppm and Ad[10]CPP-OH signal at 2.86 ppm).",
+      "op_id": "op_3_nmr_verification_ad10cpp_bf4",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_nmr"
+      ],
+      "requires_ops": [
+        "op_1_macrocyclization_and_sncl2_reduction",
+        "op_2_ddq_oxidation_and_hbf4_dehydration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to collect converted Ad[10]CPP·BF4 vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport Ad[10]CPP·BF4 sample vial to spectroscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place sample vial onto spectroscopy bench prior to NMR calibration",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "nucleus",
+            "value": "1H"
+          },
+          "description": "Configure NMR spectrometer for 1H acquisition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "expected_ha_ppm",
+            "value": 8.3
+          },
+          "description": "Set expected acridinium Ha resonance (8.30 ppm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "expected_hc_ppm",
+            "value": 7.99
+          },
+          "description": "Set expected acridinium Hc resonance (7.99 ppm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_nmr"
+          },
+          "description": "Calibrate and shim NMR magnet before sample loading",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 1.5
+          },
+          "description": "Wait for NMR calibration and shimming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Read NMR calibration verification",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open NMR sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Mount Ad[10]CPP·BF4 sample vial in NMR probe",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR lid before spectrum acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_nmr"
+          },
+          "description": "Acquire 1H NMR spectrum confirming cationic Ad[10]CPP·BF4 formation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 2
+          },
+          "description": "Wait for 1H NMR acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_nmr"
+          },
+          "description": "Stop NMR acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Read 1H NMR peaks (Ha 8.30 ppm, Hc 7.99 ppm)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open NMR lid to unload sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Unmount Ad[10]CPP·BF4 sample vial from NMR probe",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place sample vial on spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial to return to preparation station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place Ad[10]CPP·BF4 sample vial back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_macrocycle_rxn_vial"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "1H NMR Verification of Cationic Ad[10]CPP·BF4"
+    },
+    {
+      "category": "electrochemical_control",
+      "control_role": "control",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The electrochemical behavior of Ad[10]CPP+ was elucidated through cyclic voltammetry (CV) and differential pulse voltammetry (DPV), with DPAd+ serving as a comparative control (Fig. 3c, S41 and S42). The reference compound DPAd·BF4 revealed two distinct reduction waves at -0.49 V and -1.45 V (vs. Ag/AgCl), respectively.",
+      "op_id": "op_4_dpad_electrochem_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "reference_electrode",
+            "value": "Ag/AgCl"
+          },
+          "description": "Set 3-electrode cell reference to Ag/AgCl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "expected_reduction_wave_1_v",
+            "value": -0.49
+          },
+          "description": "Set DPAd·BF4 control first reduction wave (-0.49 V vs. Ag/AgCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "expected_reduction_wave_2_v",
+            "value": -1.45
+          },
+          "description": "Set DPAd·BF4 control second reduction wave (-1.45 V vs. Ag/AgCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat cell rig against Ag/AgCl reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat calibration status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "object_id": "spec_dpad_control_vial"
+          },
+          "description": "Pick up DPAd·BF4 comparative control vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_dpad_control_vial"
+          },
+          "description": "Mount DPAd·BF4 control vial into potentiostat cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire CV and DPV voltammograms of DPAd·BF4 control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for CV and DPV scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read DPAd·BF4 control reduction potentials (-0.49 V and -1.45 V vs. Ag/AgCl)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_dpad_control_vial"
+          },
+          "description": "Unmount DPAd·BF4 control vial from potentiostat cell rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dpad_control_vial",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place DPAd·BF4 control vial back on electrochemistry station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dpad_control_vial"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Comparative Electrochemical Control (CV and DPV of DPAd·BF4)"
+    },
+    {
+      "category": "electrochemical_characterization",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The electrochemical behavior of Ad[10]CPP+ was elucidated through cyclic voltammetry (CV) and differential pulse voltammetry (DPV), with DPAd+ serving as a comparative control (Fig. 3c, S41 and S42). ... Ad[10]CPP·BF4 displays similar two single-electron reduction processes ... appearing at -1.01 V and -1.94 V, respectively.",
+      "op_id": "op_5_ad10cpp_electrochem_profiling",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_1_macrocyclization_and_sncl2_reduction",
+        "op_2_ddq_oxidation_and_hbf4_dehydration",
+        "op_3_nmr_verification_ad10cpp_bf4",
+        "op_4_dpad_electrochem_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve Ad[10]CPP·BF4 vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport Ad[10]CPP·BF4 sample vial to electrochemistry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Ad[10]CPP·BF4 sample vial on electrochemistry bench prior to calibration",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "reference_electrode",
+            "value": "Ag/AgCl"
+          },
+          "description": "Confirm Ag/AgCl reference electrode configuration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "expected_reduction_wave_1_v",
+            "value": -1.01
+          },
+          "description": "Set expected first single-electron reduction wave (-1.01 V vs. Ag/AgCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "expected_reduction_wave_2_v",
+            "value": -1.94
+          },
+          "description": "Set expected second single-electron reduction wave (-1.94 V vs. Ag/AgCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Re-calibrate potentiostat prior to sample voltammetry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1.5
+          },
+          "description": "Wait for potentiostat calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read potentiostat calibration status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Mount Ad[10]CPP·BF4 sample vial into potentiostat cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire CV and DPV voltammograms of Ad[10]CPP·BF4",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2
+          },
+          "description": "Wait for CV and DPV scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Stop potentiostat acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read Ad[10]CPP·BF4 reduction potentials (-1.01 V and -1.94 V vs. Ag/AgCl)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Unmount Ad[10]CPP·BF4 sample vial from potentiostat cell rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Ad[10]CPP·BF4 sample vial on electrochemistry bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial"
+          },
+          "description": "Pick up Ad[10]CPP·BF4 sample vial to return to preparation station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_macrocycle_rxn_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place Ad[10]CPP·BF4 sample vial back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_macrocycle_rxn_vial"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Sample Electrochemical Profiling (CV and DPV of Ad[10]CPP·BF4)"
+    },
+    {
+      "category": "host_guest_stimuli_cycling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Ad[10]CPP·TFA is also obtained by treating Ad[10]CPP-OH with excess trifluoracetic acid (TFA). ... A TFA titration experiment revealed that the interconversion between Ad[10]CPP+ and Ad[10]CPP-OH occurs within the TFA range between 1.0 x 10^-4 and 1.0 x 10^-5 M in CH2Cl2 (Fig. S26). ... Significantly, the host-guest system exhibits excellent fatigue resistance, enabling at least five consecutive cycles of chemically triggered fullerene capture and release through reversible structural transformations.",
+      "op_id": "op_6_reversible_c60_capture_release_cycling",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_nmr_verification_ad10cpp_bf4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for C60 addition and 5-cycle acid/base switching",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "tfa_titration_min_m",
+            "value": 1e-05
+          },
+          "description": "Set lower TFA interconversion threshold (1.0e-5 M in CH2Cl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "tfa_titration_max_m",
+            "value": 0.0001
+          },
+          "description": "Set upper TFA interconversion threshold (1.0e-4 M in CH2Cl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "capture_release_cycles",
+            "value": 5
+          },
+          "description": "Set reversible acid/base host-guest capture-release cycle count (5 cycles)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handler before host-guest cycling",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station prime cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean pipette tip for C60 guest addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "c60_fullerene_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 200
+          },
+          "description": "Aspirate C60 fullerene guest solution from reagent plate well",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 200
+          },
+          "description": "Dispense C60 guest solution into Ad[10]CPP·TFA host vial to form Ad[10]CPP+·C60 complex",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for initial Ad[10]CPP+·C60 host-guest binding equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 1 base addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydroxide_base_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 1 release: aspirate hydroxide base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 1 release: dispense base to convert Ad[10]CPP+ to Ad[10]CPP-OH and release C60",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 1 C60 release equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 1 TFA acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tfa_acid_ch2cl2",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 1 capture: aspirate TFA in CH2Cl2 (1.0e-4 to 1.0e-5 M titration regime)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 1 capture: dispense TFA to regenerate Ad[10]CPP+ and recapture C60",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 1 C60 capture equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 2 base addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydroxide_base_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 2 release: aspirate hydroxide base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 2 release: dispense base to convert Ad[10]CPP+ to Ad[10]CPP-OH and release C60",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 2 C60 release equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 2 TFA acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tfa_acid_ch2cl2",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 2 capture: aspirate TFA in CH2Cl2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 2 capture: dispense TFA to regenerate Ad[10]CPP+ and recapture C60",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 2 C60 capture equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 3 base addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydroxide_base_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 3 release: aspirate hydroxide base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 3 release: dispense base to release C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 3 C60 release equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 3 TFA acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tfa_acid_ch2cl2",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 3 capture: aspirate TFA in CH2Cl2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 3 capture: dispense TFA to recapture C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 3 C60 capture equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 4 base addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydroxide_base_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 4 release: aspirate hydroxide base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 4 release: dispense base to release C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 4 C60 release equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 4 TFA acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tfa_acid_ch2cl2",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 4 capture: aspirate TFA in CH2Cl2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 4 capture: dispense TFA to recapture C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 4 C60 capture equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 5 base addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hydroxide_base_solution",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 5 release: aspirate hydroxide base solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 5 release: dispense base to release C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 5 C60 release equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before Cycle 5 TFA acid addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tfa_acid_ch2cl2",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Cycle 5 capture: aspirate TFA in CH2Cl2",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_host_guest_vial",
+            "volume_ul": 100
+          },
+          "description": "Cycle 5 capture: dispense TFA to recapture C60 guest",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for Cycle 5 C60 capture equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject final pipette tip and mount clean tip for clean closeout",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run final mixing sweep after 5 acid/base capture-release cycles",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for final equilibration sweep",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station at experiment closeout",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_host_guest_vial",
+        "spec_reagent_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Reversible Acid/Base C60 Guest Capture and Release Cycling (5 Cycles)"
+    }
+  ],
+  "paper_id": "p_pmc13098699_acridinium_nanohoop",
+  "pmcid": "PMC13098699",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Dibromoacridine 3 and C-shaped diboronate macrocyclization vial (in CH2Cl2)",
+      "specimen_id": "spec_macrocycle_rxn_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "96-well reagent stock plate (DDQ, HBF4, TFA in CH2Cl2, hydroxide base, and C60)",
+      "specimen_id": "spec_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "DPAd·BF4 comparative electrochemical control vial (vs. Ag/AgCl)",
+      "specimen_id": "spec_dpad_control_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Ad[10]CPP·TFA host-guest assay vial (for C60 capture/release cycling in CH2Cl2)",
+      "specimen_id": "spec_host_guest_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_electrochem",
+    "ws_spectroscopy"
+  ],
+  "title": "A dual-responsive cationic acridinium nanohoop: redox activity and acid/base-controlled reversible guest capture and release",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13098699_acridinium_nanohoop",
+      "pmcid": "PMC13098699",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 148,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 112.48,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 124.79,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 146.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 120.74,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_spectroscopy"
+        ],
+        "flexible_stations": [
+          "ws_electrochem"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_spectroscopy": "fixed_1",
+          "ws_electrochem": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 114,
+        "mobile_step_count": 42,
+        "fixed_step_ratio": 0.7308
+      }
+    }
+  }
+}

@@ -1,0 +1,1054 @@
+{
+  "declared_unknowns": [
+    "1 h vacuum desiccator drying step (and vacuum pressure level) between lipid spin coating and thermal hydration omitted due to 5-device platform limit",
+    "Recovered GUV suspension transfer volume from the PTFE-spacer hydration chamber into light-shielded Eppendorf tubes (500 uL swelling buffer added; exact harvest recovery volume not specified)",
+    "90-degree rotated optical microscope (5x objective) interfacial meniscus profile imaging step after 1400 x g centrifugation omitted due to 5-device platform limit",
+    "Exact numeric ambient/room temperature (in C), exact 1 M pH-adjustment buffer volumes to reach pH 8.0, and exact sample volume loaded into the 1 mm Hellma quartz cell",
+    "Hydration temperature for pure DPPC (99 mol% DPPC + 1 mol% NBD-PE) and downstream zeta potential / GUV-coacervate wetting microscopy steps using PVA, PDMS, and Cy5-ssDNA"
+  ],
+  "devices": [
+    {
+      "device_id": "pipetting_station_1",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "spin_coater_1",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "hotplate_stirrer_1",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "centrifuge_1",
+      "device_type": "centrifuge",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "uv_vis_1",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "soft_matter_microfluidics",
+  "doi": "10.1038/s41467-026-71883-1",
+  "initial_liquids_ul": {
+    "cuvette_milliq_ref": {
+      "milliq_water": 350
+    },
+    "plate_reagent_stocks": {
+      "atp_working_10mM": 200,
+      "lipid_4mM_dopc_dppc_chol": 200,
+      "milliq_water": 1000,
+      "paa_stock_1000mM": 500,
+      "pdda_stock_1000mM": 500,
+      "sucrose_glucose_150mM": 1000,
+      "sucrose_swelling_200mM": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "spin_coater_1",
+      "methods_evidence": "Briefly, 50 μL of the desired lipid or lipid mixture solution at 4 mM in chloroform were spin coated onto a glass slide at 1000 rpm for 120 s at room temperature.",
+      "op_id": "op_1_lipid_spin_coating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Prime the liquid handling deck before dosing lipid formulation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Mount a fresh pipette tip for the DOPC/DPPC/cholesterol lipid formulation.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "lipid_4mM_dopc_dppc_chol",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of 4 mM ternary DOPC/DPPC/cholesterol lipid formulation.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "slide_ternary_guv",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of lipid formulation onto the glass slide substrate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Eject the used pipette tip after lipid dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open the spin coater lid before mounting the slide.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Pick up the dosed glass slide substrate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Mount the glass slide substrate onto the spin coater chuck.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close the spin coater lid before spinning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "speed_rpm",
+            "value": 1000
+          },
+          "description": "Set spin coating speed to 1000 rpm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "duration_s",
+            "value": 120
+          },
+          "description": "Set spin coating duration to 120 s.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Start the spin coating program at room temperature.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "duration_s": 2
+          },
+          "description": "Wait for spin coating to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open the spin coater lid after spinning stops.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Unmount the spin-coated glass slide substrate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "slide_ternary_guv",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the spin-coated slide back on the prep bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close the spin coater lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "plate_reagent_stocks",
+        "slide_ternary_guv"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ternary Lipid Film Dispensing and Spin Coating"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "hotplate_stirrer_1",
+      "methods_evidence": "A rectangular chamber was assembled using a PTFE spacer (25 ×35 x 5 mm), filled with 500 μL of a 200 mM sucrose solution (swelling solution), and closed with a second glass slide held with two binder clips. The dried lipid film was hydrated with this swelling solution for 30 min at 25 °C for DOPC and DOPC/cholesterol lipid films and 60 °C for DPPC/cholesterol and DOPC/DPPC/cholesterol lipid films using a heating plate equipped with a temperature controller (IKA RCT standard 2.0).",
+      "op_id": "op_2_ternary_guv_thermal_hydration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_lipid_spin_coating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to dispense swelling solution onto the ternary lipid slide.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Install a clean pipette tip for aqueous 200 mM sucrose swelling buffer.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "sucrose_swelling_200mM",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 200 mM sucrose swelling solution.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "slide_ternary_guv",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL of 200 mM sucrose swelling solution onto the DOPC/DPPC/cholesterol slide chamber.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Eject the used pipette tip after swelling buffer dosing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Pick up the hydrated DOPC/DPPC/cholesterol slide chamber.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport the slide chamber to the thermal processing workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Mount the DOPC/DPPC/cholesterol slide chamber onto the temperature-controlled heating plate.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set heating plate temperature to 60 C for DOPC/DPPC/cholesterol lipid hydration.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "key": "hydration_duration_min",
+            "value": 30
+          },
+          "description": "Set thermal hydration duration to 30 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "hotplate_stirrer_1"
+          },
+          "description": "Start thermal hydration on the heating plate at 60 C for 30 min.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "duration_s": 3
+          },
+          "description": "Wait for the 30 min GUV hydration cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_stirrer_1",
+            "object_id": "slide_ternary_guv"
+          },
+          "description": "Unmount the hydrated GUV chamber from the heating plate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "slide_ternary_guv",
+            "station_id": "ws_process"
+          },
+          "description": "Place the hydrated GUV chamber on the processing bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "plate_reagent_stocks",
+        "slide_ternary_guv"
+      ],
+      "station_id": "ws_process",
+      "title": "Thermal Hydration of DOPC/DPPC/Cholesterol Film at 60 C"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "uv_vis_1",
+      "methods_evidence": "The concentration of ATP was checked via UV-Vis spectroscopy (PerkinElmer) at 260 nm using an excitation co-efficient of 15.4 × 103 L mol-1 cm-1.",
+      "op_id": "op_3_uv_vis_reference_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the analytical measurement workstation for UV-Vis calibration and baseline.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "key": "wavelength_nm",
+            "value": 260
+          },
+          "description": "Set UV-Vis detection wavelength to 260 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "key": "extinction_coeff_L_mol_cm",
+            "value": 15400
+          },
+          "description": "Configure ATP molar extinction coefficient to 15,400 L mol^-1 cm^-1.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "key": "pathlength_mm",
+            "value": 1
+          },
+          "description": "Configure optical cell pathlength to 1 mm (0.1 cm).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "uv_vis_1"
+          },
+          "description": "Perform internal wavelength calibration on the UV-Vis spectrophotometer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for spectrophotometer calibration to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Open the UV-Vis compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_milliq_ref"
+          },
+          "description": "Pick up the Milli-Q water reference 1 mm quartz cell.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "object_id": "cuvette_milliq_ref"
+          },
+          "description": "Mount the Milli-Q water reference cell into the UV-Vis holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Close the UV-Vis compartment lid before acquiring baseline.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "uv_vis_1"
+          },
+          "description": "Acquire the Milli-Q water baseline spectrum at 260 nm.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for baseline acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Read the UV-Vis baseline spectrum.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Open the UV-Vis compartment lid to retrieve the reference cell.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "object_id": "cuvette_milliq_ref"
+          },
+          "description": "Unmount the Milli-Q water reference cell.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_milliq_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the Milli-Q water reference cell back on the measurement bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Close the UV-Vis compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "cuvette_milliq_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "UV-Vis Calibration and Milli-Q Water Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "uv_vis_1",
+      "methods_evidence": "Stock solutions of PDDA, PAA and ATP were prepared at 100 mM or 1 M (expressed in monomer concentrations) by diluting the 28 wt% PDDA solution or dissolving the appropriate amount of PAA or ATP powder using Milli-Q water and adjusting the pH to 8.0 with NaOH (1 M) or HCl (1 M). The concentration of ATP was checked via UV-Vis spectroscopy (PerkinElmer) at 260 nm using an excitation co-efficient of 15.4 × 103 L mol-1 cm-1.",
+      "op_id": "op_4_atp_stock_uv_vis_verification",
+      "requires_background_of": [
+        "uv_vis_1"
+      ],
+      "requires_calibration_of": [
+        "uv_vis_1"
+      ],
+      "requires_ops": [
+        "op_3_uv_vis_reference_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to prepare a linear-range ATP dilution (0.5 mM).",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Mount a fresh pipette tip for Milli-Q water diluent.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "milliq_water",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 285
+          },
+          "description": "Aspirate 285 uL of Milli-Q water diluent.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "cuvette_atp_uvvis",
+            "volume_ul": 285
+          },
+          "description": "Dispense 285 uL of Milli-Q water into the dedicated UV-Vis quartz cell.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Change pipette tip before aspirating ATP working stock.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "atp_working_10mM",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 15
+          },
+          "description": "Aspirate 15 uL of 10 mM ATP working stock (pH 8.0) for 0.5 mM final concentration (A260 ~ 0.77 AU in 1 mm cell).",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "cuvette_atp_uvvis",
+            "volume_ul": 15
+          },
+          "description": "Dispense 15 uL of 10 mM ATP working stock into the UV-Vis quartz cell.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Eject the used pipette tip after ATP dosing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_atp_uvvis"
+          },
+          "description": "Pick up the diluted 0.5 mM ATP UV-Vis quartz cell.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the ATP quartz cell to the measurement workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_atp_uvvis",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATP quartz cell on the measurement bench before opening the lid.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Open the UV-Vis spectrophotometer lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_atp_uvvis"
+          },
+          "description": "Pick up the 0.5 mM ATP quartz cell.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "object_id": "cuvette_atp_uvvis"
+          },
+          "description": "Mount the 0.5 mM ATP quartz cell into the UV-Vis sample holder.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Close the UV-Vis spectrophotometer lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "key": "wavelength_nm",
+            "value": 260
+          },
+          "description": "Confirm measurement wavelength at 260 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "key": "target_ph",
+            "value": 8
+          },
+          "description": "Log sample pH 8.0 on the instrument.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "uv_vis_1"
+          },
+          "description": "Acquire linear-range UV-Vis absorbance of 0.5 mM ATP at 260 nm.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis sample measurement to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Read the 260 nm absorbance to verify ATP concentration.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Open the UV-Vis lid after measurement.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1",
+            "object_id": "cuvette_atp_uvvis"
+          },
+          "description": "Unmount the ATP quartz cell from the UV-Vis holder.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_atp_uvvis",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the ATP quartz cell on the measurement bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_vis_1"
+          },
+          "description": "Close the UV-Vis lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "plate_reagent_stocks",
+        "cuvette_atp_uvvis"
+      ],
+      "station_id": "ws_measure",
+      "title": "Linear-Range ATP Dilution and UV-Vis Verification at 260 nm"
+    },
+    {
+      "category": "separation",
+      "control_role": null,
+      "device_id": "centrifuge_1",
+      "methods_evidence": "for PDDA/PAA: 200 mM PDDA and 200 mM PAA ... All systems except PDDA/ATP were formulated in sucrose/glucose medium (90 mM each, final concentration). These suspensions were placed into a 1 mm thick quartz cell (Hellma), then centrifuged at 1400 ×g for 5 minutes to favor complete macroscopic phase separation",
+      "op_id": "op_5_pdda_paa_phase_separation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_atp_stock_uv_vis_verification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the prep workstation to formulate 200 mM PDDA / 200 mM PAA in a clean 1 mm quartz cell.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Mount a fresh pipette tip for sucrose/glucose assay medium.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "sucrose_glucose_150mM",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 600
+          },
+          "description": "Aspirate 600 uL of 150 mM sucrose/glucose stock medium (90 mM each final).",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "cuvette_pdda_paa",
+            "volume_ul": 600
+          },
+          "description": "Dispense 600 uL of sucrose/glucose medium into the dedicated PDDA/PAA quartz cell.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Change tip before aspirating 1 M PDDA stock.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pdda_stock_1000mM",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 1 M PDDA stock (pH 8.0) for 200 mM final concentration.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "cuvette_pdda_paa",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL of 1 M PDDA stock into the PDDA/PAA quartz cell.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Change tip before aspirating 1 M PAA stock.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "paa_stock_1000mM",
+            "source_id": "plate_reagent_stocks",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 1 M PAA stock (pH 8.0) for 200 mM final concentration.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "cuvette_pdda_paa",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL of 1 M PAA stock into the quartz cell to form 1 mL of 200 mM PDDA/PAA coacervate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_station_1"
+          },
+          "description": "Eject the used pipette tip after PAA dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_pdda_paa"
+          },
+          "description": "Pick up the loaded PDDA/PAA 1 mm Hellma quartz cell.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport the PDDA/PAA quartz cell to the processing workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_pdda_paa",
+            "station_id": "ws_process"
+          },
+          "description": "Place the PDDA/PAA quartz cell on the processing bench before opening the centrifuge.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1"
+          },
+          "description": "Open the centrifuge lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_pdda_paa"
+          },
+          "description": "Pick up the PDDA/PAA quartz cell.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1",
+            "object_id": "cuvette_pdda_paa"
+          },
+          "description": "Mount the PDDA/PAA quartz cell in the centrifuge rotor adapter.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1"
+          },
+          "description": "Close the centrifuge lid before spinning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1",
+            "key": "rcf_xg",
+            "value": 1400
+          },
+          "description": "Set centrifugation force to 1400 x g for macroscopic phase separation.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1",
+            "key": "duration_min",
+            "value": 5
+          },
+          "description": "Set centrifugation duration to 5 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "centrifuge_1"
+          },
+          "description": "Start centrifugation at 1400 x g for 5 min.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for macroscopic phase separation centrifugation to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1"
+          },
+          "description": "Open the centrifuge lid after rotor stop.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1",
+            "object_id": "cuvette_pdda_paa"
+          },
+          "description": "Unmount the phase-separated PDDA/PAA quartz cell.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "cuvette_pdda_paa",
+            "station_id": "ws_process"
+          },
+          "description": "Place the PDDA/PAA quartz cell back on the processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "centrifuge_1"
+          },
+          "description": "Close the centrifuge lid for clean closeout.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "plate_reagent_stocks",
+        "cuvette_pdda_paa"
+      ],
+      "station_id": "ws_process",
+      "title": "PDDA/PAA Formulation and Macroscopic Phase Separation Centrifugation"
+    }
+  ],
+  "paper_id": "p_pmc13249830_guv_wetting",
+  "pmcid": "PMC13249830",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Glass Slide Lipid Substrate (DOPC/DPPC/Cholesterol)",
+      "specimen_id": "slide_ternary_guv"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "96-Well Reagent Stock Plate (Lipid, Sucrose, PDDA, PAA, ATP)",
+      "specimen_id": "plate_reagent_stocks"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.02,
+      "name": "Hellma 1 mm Quartz Cell (Milli-Q Water Reference)",
+      "specimen_id": "cuvette_milliq_ref"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.02,
+      "name": "Hellma 1 mm Quartz Cell (0.5 mM ATP UV-Vis Verification)",
+      "specimen_id": "cuvette_atp_uvvis"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.02,
+      "name": "Hellma 1 mm Quartz Cell (200 mM PDDA/PAA Coacervate)",
+      "specimen_id": "cuvette_pdda_paa"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Selective membrane wetting of phase-separated giant unilamellar vesicles by coacervate droplets",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13249830_guv_wetting",
+      "pmcid": "PMC13249830",
+      "discipline": "soft_matter_microfluidics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 5,
+      "raw_skill_steps": 99,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 106,
+          "sim_time_s": 76.02,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 106,
+          "sim_time_s": 86.55,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 106,
+          "sim_time_s": 102.47,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 109,
+          "sim_time_s": 83.48,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 53,
+        "mobile_step_count": 50,
+        "fixed_step_ratio": 0.5146
+      }
+    }
+  }
+}

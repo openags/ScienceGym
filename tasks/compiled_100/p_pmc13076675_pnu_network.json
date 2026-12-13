@@ -1,0 +1,1515 @@
+{
+  "declared_unknowns": [
+    "Exact vacuum pressure (mbar/Torr) for polyol dehydration, 120 °C flask drying, and 60 °C residual solvent removal",
+    "Exact polyol vacuum dehydration temperature (°C) and vacuum oven drying duration for flasks at 120 °C",
+    "Exact stirring speeds (rpm) for overnight room-temperature stirring, 80 °C mechanical stirring, and vigorous crosslinker mixing",
+    "Exact numeric room temperature (°C) and overnight stirring duration (hours)",
+    "Cooling rate or hold duration when cooling from 80 °C to room temperature prior to crosslinker addition",
+    "Addition flow rate (mL/min) for slow dispensing of the 10 mL crosslinker solution",
+    "Molecular weight grades of PTMEG and PEG polyols, and mold/tray geometry used during fume hood solvent evaporation",
+    "Post-synthesis purification or drying parameters for linear PNU-D control"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_drying"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1038/s41467-026-70151-6",
+  "initial_liquids_ul": {
+    "spec_crosslinker_vial": {
+      "crosslinker_solvent_b": 1000
+    },
+    "spec_polyol_vial": {
+      "dehydrated_polyol_catalyst": 1500
+    },
+    "spec_solvent_a_vial": {
+      "anhydrous_solvent_a": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "polyols (e.g., BDO, PTMEG) were vacuum dehydrated for 12 h before use, and the flasks were dried in a vacuum oven at 120 °C.",
+      "op_id": "op_1_vacuum_pretreatment",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to collect PNU reaction flask.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Pick up PNU synthesis glass reaction flask.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to vacuum drying station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door before loading flask.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU reaction flask inside vacuum oven.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door prior to baking.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 120
+          },
+          "description": "Set flask drying temperature to 120 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "atmosphere",
+            "value": "vacuum"
+          },
+          "description": "Set oven atmosphere to vacuum.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start vacuum baking of reaction flask.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for flask vacuum drying cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven status and temperature readout.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door to retrieve dried flask.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount dried PNU reaction flask from vacuum oven.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dried PNU reaction flask on preparation station.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_polyol_vial"
+          },
+          "description": "Pick up polyol feedstock vial for vacuum dehydration.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to vacuum drying station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door before loading polyol vial.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_polyol_vial"
+          },
+          "description": "Mount polyol feedstock vial inside vacuum oven.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door prior to dehydration.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "duration_h",
+            "value": 12
+          },
+          "description": "Set polyol vacuum dehydration duration to 12 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "atmosphere",
+            "value": "vacuum"
+          },
+          "description": "Set oven atmosphere to vacuum.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 12 h polyol vacuum dehydration.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for polyol vacuum dehydration cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven dehydration completion status.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_polyol_vial"
+          },
+          "description": "Unmount dehydrated polyol vial from vacuum oven.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_polyol_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dehydrated polyol vial on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pnu_flask",
+        "spec_polyol_vial"
+      ],
+      "station_id": "ws_drying",
+      "title": "Vacuum Dehydration of Polyols and Flask Baking"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_stirrer",
+      "methods_evidence": "HDI (10 equiv., 30 mmol, 5.046 g) and Bi-NOH (0.5 equiv., 1.5 mmol, 0.510 g) were dissolved in 30 mL anhydrous DMF, and the mixture was stirred overnight at room temperature under N2 atmosphere.",
+      "op_id": "op_2_precoupling_dosing_and_stirring",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_vacuum_pretreatment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for liquid handling.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "solvent_volume_ml",
+            "value": 30
+          },
+          "description": "Configure pipetting station for 30 mL anhydrous solvent A aliquot.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "monomer_mmol",
+            "value": 30
+          },
+          "description": "Record 30 mmol (5.046 g) monomer and 1.5 mmol (0.510 g) dynamic linker charge.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station liquid handling channel.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipettor priming to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Equip fresh pipette tip before aspirating solvent A feedstock.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "anhydrous_solvent_a",
+            "source_id": "spec_solvent_a_vial",
+            "volume_ul": 300
+          },
+          "description": "Aspirate scaled aliquot of anhydrous solvent A and monomer feedstock.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pnu_flask",
+            "volume_ul": 300
+          },
+          "description": "Dispense anhydrous solvent A and pre-coupling monomers into PNU flask.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace pipette tip after dispensing solvent A.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Pick up PNU reaction flask for pre-coupling stirring.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU reaction flask on stirrer plate.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set stirring temperature to room temperature (25 °C).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set sealed N2 inert atmosphere purge.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "duration_schedule",
+            "value": "overnight"
+          },
+          "description": "Set overnight stirring schedule.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start overnight room-temperature pre-coupling stirring under N2.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2
+          },
+          "description": "Wait for overnight pre-coupling reaction step.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer"
+          },
+          "description": "Read stirrer status after pre-coupling reaction.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount PNU reaction flask from stirrer plate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place PNU reaction flask on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pnu_flask",
+        "spec_solvent_a_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Dynamic Bond Pre-Coupling Dosing and Overnight N2 Stirring"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "Then PTMEG (5.5 equiv., 16.5 mmol, 16.500 g), BDO (2.5 equiv., 7.5 mmol, 0.676 g), and DBTDL (0.030 g) were added, and the solution was mechanically stirred at 80 °C for 3 h under N2 atmosphere.",
+      "op_id": "op_3_chain_extension_polymerization",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_precoupling_dosing_and_stirring"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for polyol and catalyst dosing.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "polyol_mass_g",
+            "value": 16.5
+          },
+          "description": "Set primary polyol charge parameter (16.500 g, 16.5 mmol).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "catalyst_mass_g",
+            "value": 0.03
+          },
+          "description": "Set catalyst mass parameter (0.030 g).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Equip fresh pipette tip before aspirating dehydrated polyol/catalyst mix.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dehydrated_polyol_catalyst",
+            "source_id": "spec_polyol_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate dehydrated polyol and catalyst mixture from feedstock vial.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pnu_flask",
+            "volume_ul": 500
+          },
+          "description": "Dispense dehydrated polyol and catalyst mixture into PNU flask.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip after polyol/catalyst dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Pick up PNU reaction flask for elevated-temperature polymerization.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood synthesis reactor bay.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU reaction flask inside synthesis reactor bay.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close synthesis reactor bay sash.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "temperature_c",
+            "value": 80
+          },
+          "description": "Set reactor heating temperature to 80 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "duration_h",
+            "value": 3
+          },
+          "description": "Set polymerization duration to 3 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set N2 inert atmosphere purge inside reactor.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 80 °C mechanical stirring polymerization under N2.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for 3 h polymerization reaction step.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read reactor temperature and completion telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open synthesis reactor bay sash.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount PNU reaction flask from reactor bay.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close synthesis reactor bay sash.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place PNU reaction flask on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pnu_flask",
+        "spec_polyol_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Polyol and Catalyst Addition and 80 C Polymerization"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_stirrer",
+      "methods_evidence": "The reaction system was then diluted with 100 mL anhydrous 1,4-dioxane and cooled to room temperature. Tri-NH2 (1 equiv., 3 mmol, 1.320 g) dissolved in 10 mL anhydrous 1,4-dioxane was slowly added to the reaction solution under vigorous stirring, followed by a rapid increase in viscosity and gelation.",
+      "op_id": "op_4_dilution_and_crosslinking_gelation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_chain_extension_polymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for dilution and crosslinker addition.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dilution_volume_ml",
+            "value": 100
+          },
+          "description": "Configure dilution solvent B target volume (100 mL).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "crosslinker_solution_ml",
+            "value": 10
+          },
+          "description": "Configure tri-amine crosslinker aliquot (1.320 g, 3 mmol in 10 mL solvent B).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Equip fresh pipette tip before aspirating crosslinker/solvent B mix.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "crosslinker_solvent_b",
+            "source_id": "spec_crosslinker_vial",
+            "volume_ul": 550
+          },
+          "description": "Aspirate dilution solvent B and crosslinker solution from vial.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_pnu_flask",
+            "volume_ul": 550
+          },
+          "description": "Slowly dispense dilution solvent B and crosslinker solution into PNU flask.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip after crosslinker dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Pick up PNU reaction flask for vigorous crosslinking mixing.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU reaction flask on stirrer plate.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set cooling/mixing temperature to room temperature (25 °C).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "mixing_mode",
+            "value": "vigorous_stirring"
+          },
+          "description": "Set stirrer to vigorous mixing until viscosity increase and gelation.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start vigorous stirring for crosslinking gelation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2
+          },
+          "description": "Wait for gelation under vigorous stirring.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer"
+          },
+          "description": "Read stirrer telemetry confirming gelation stage completion.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount gelled PNU flask from stirrer plate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place gelled PNU flask on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pnu_flask",
+        "spec_crosslinker_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Solvent B Dilution and Crosslinker Gelation"
+    },
+    {
+      "category": "post_processing",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "The prepared PNU gels were placed in a fume hood to evaporate the solvent at room temperature for 24 h and then placed in a vacuum oven at 60 °C for 12 h to remove the residual solvent.",
+      "op_id": "op_5_evaporation_and_vacuum_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_dilution_and_crosslinking_gelation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up PNU gel flask.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Pick up PNU gel flask for two-step solvent removal.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to fume hood reactor bay for 24 h ambient evaporation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor bay sash.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU gel flask in ventilated fume hood bay.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood sash to ventilated evaporation position.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set evaporation temperature to room temperature (25 °C).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "duration_h",
+            "value": 24
+          },
+          "description": "Set fume hood evaporation duration to 24 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start 24 h ventilated fume hood solvent evaporation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2
+          },
+          "description": "Wait for fume hood ambient solvent evaporation step.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read fume hood status after 24 h evaporation.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood sash.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount PNU gel flask from fume hood bay.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood sash.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to vacuum drying station for 60 °C residual solvent removal.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Mount PNU specimen flask inside vacuum oven.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set residual solvent removal temperature to 60 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "duration_h",
+            "value": 12
+          },
+          "description": "Set vacuum drying duration to 12 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 60 °C vacuum drying for 12 h.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for 60 °C vacuum drying cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven status after residual solvent removal.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pnu_flask"
+          },
+          "description": "Unmount dried PNU specimen flask from vacuum oven.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pnu_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dried PNU specimen flask back on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pnu_flask"
+      ],
+      "station_id": "ws_drying",
+      "title": "Ambient Solvent Evaporation and 60 C Vacuum Drying"
+    },
+    {
+      "category": "control",
+      "control_role": "control",
+      "device_id": "dev_reactor",
+      "methods_evidence": "Reference thermoplastic polyurethane (TPU): non-crosslinked control synthesized from diisocyanate monomer (10 equiv., 30 mmol), polyol A (7 equiv., 21 mmol), chain extender polyol B (3 equiv., 9 mmol), and catalyst (0.030 g) in 30 mL anhydrous solvent A without dynamic linker or tri-amine crosslinker.",
+      "op_id": "op_6_control_polymer_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_vacuum_pretreatment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for control TPU polymer dosing.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Equip fresh pipette tip before aspirating solvent A for control flask.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "anhydrous_solvent_a",
+            "source_id": "spec_solvent_a_vial",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 30 mL equivalent of anhydrous solvent A feedstock.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ctrl_flask",
+            "volume_ul": 300
+          },
+          "description": "Dispense anhydrous solvent A feedstock into control polymer flask.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to dehydrated polyol/catalyst reagent.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dehydrated_polyol_catalyst",
+            "source_id": "spec_polyol_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate dehydrated polyol and catalyst aliquot for TPU control.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ctrl_flask",
+            "volume_ul": 500
+          },
+          "description": "Dispense polyol and catalyst mixture into control polymer flask.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip after control dosing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_flask"
+          },
+          "description": "Pick up control polymer flask.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open synthesis reactor bay sash.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_ctrl_flask"
+          },
+          "description": "Mount control polymer flask inside synthesis reactor bay.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close synthesis reactor bay sash.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "temperature_c",
+            "value": 80
+          },
+          "description": "Set control polymerization temperature to 80 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "duration_h",
+            "value": 3
+          },
+          "description": "Set control polymerization duration to 3 h under N2.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set N2 atmosphere for control polymerization.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start control polymer synthesis at 80 °C.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for control polymerization cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Read reactor telemetry for control polymer run.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open synthesis reactor bay sash.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_ctrl_flask"
+          },
+          "description": "Unmount control polymer flask from reactor bay.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close synthesis reactor bay sash.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to vacuum drying station for control polymer drying.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ctrl_flask"
+          },
+          "description": "Mount control polymer flask inside vacuum oven.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set control drying temperature to 60 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "duration_h",
+            "value": 12
+          },
+          "description": "Set control vacuum drying duration to 12 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 60 °C vacuum drying of control polymer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for control polymer vacuum drying cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven status after control polymer drying.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ctrl_flask"
+          },
+          "description": "Unmount dried control polymer flask from vacuum oven.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation station for final closeout.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dried control polymer flask back on preparation station.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ctrl_flask",
+        "spec_solvent_a_vial",
+        "spec_polyol_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Reference Control Polymer (TPU/POU) Synthesis and Drying"
+    }
+  ],
+  "paper_id": "p_pmc13076675_pnu_network",
+  "pmcid": "PMC13076675",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "PNU synthesis glass reaction flask",
+      "specimen_id": "spec_pnu_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "Control TPU/POU reference polymer flask",
+      "specimen_id": "spec_ctrl_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Anhydrous aprotic solvent A and pre-coupling monomer feedstock vial",
+      "specimen_id": "spec_solvent_a_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.09,
+      "name": "Dehydrated polyol and catalyst feedstock vial",
+      "specimen_id": "spec_polyol_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.09,
+      "name": "Dilution solvent B and tri-amine crosslinker solution vial",
+      "specimen_id": "spec_crosslinker_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_drying"
+  ],
+  "title": "Minimal N-hydroxyphthalimide-urethane bonds enable superior thermomechanical stability for covalent adaptable networks",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13076675_pnu_network",
+      "pmcid": "PMC13076675",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 157,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 111.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 128.63,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 163,
+          "sim_time_s": 162.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 193,
+          "sim_time_s": 147.82,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_drying"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_drying": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 18,
+        "fixed_step_count": 112,
+        "mobile_step_count": 75,
+        "fixed_step_ratio": 0.5989
+      }
+    }
+  }
+}

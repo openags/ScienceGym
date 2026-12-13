@@ -1,0 +1,1230 @@
+{
+  "declared_unknowns": [
+    "Microscope model, objective magnification, illumination intensity, and camera exposure settings used for 24 h, 48 h, and 72 h angiogenic sprouting imaging",
+    "Pipetting station aspiration/dispense flow rates and tip immersion depths for 12-well VEGF-A121 loading and 5x serum-reduced ECGM MV2 media washes",
+    "Exact humidified incubator model and whether the 30 min VEGF-A121 loading and 24-72 h sprouting incubation steps use the same 37 C, 5% CO2 setpoint stated for collagen hydrogel polymerization",
+    "Prior upstream Stage 1-3a preparation parameters: DBCO-peptide conjugation temperature/duration/stoichiometry, TCEP reduction concentration/buffer/time, >12,000g centrifuge RPM/rotor, and biosafety fume hood model for 30 min media evaporation"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1038/s41563-026-02682-8",
+  "initial_liquids_ul": {
+    "spec_ecgm_flask": {
+      "serum_reduced_ecgm_mv2": 25000
+    },
+    "spec_vegf_flask": {
+      "vegf_a121_100ng_ml": 5000
+    }
+  },
+  "journal": "Nature Materials",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "2 ml of 100 ng ml-1 of VEGF-A121 in serum-reduced ECGM MV2 media was pipetted into 12-well plates (except for the empty scrTrAPs and empty TrAPs group).",
+      "op_id": "op_1",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid handling preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "target_volume_ul",
+            "value": 2000
+          },
+          "description": "Set pipetting transfer volume to 2000 uL (2 mL) per 12-well culture well",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the pipetting station before dosing growth factor and control media",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station prime cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load sterile pipette tip for 100 ng/mL VEGF-A121 media",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "vegf_a121_100ng_ml",
+            "source_id": "spec_vegf_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL (2 mL) of 100 ng/mL VEGF-A121 in serum-reduced ECGM MV2 media",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL VEGF-A121 media into the active 1 uM TrAP-collagen 12-well assay plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before aspirating VEGF-free serum-reduced ECGM MV2 control media",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL (2 mL) plain serum-reduced ECGM MV2 media without VEGF-A121",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL VEGF-free media into the empty TrAP/scrTrAP negative-control 12-well plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip at completion of VEGF-A121 loading setup",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vegf_flask",
+        "spec_ecgm_flask",
+        "spec_12well_trap_assay",
+        "spec_12well_empty_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "12-Well VEGF-A121 Growth Factor Loading and Empty Control Setup"
+    },
+    {
+      "category": "thermal_incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "Capillary tubes were transferred to the 12-well plates and incubated for 30 min.",
+      "op_id": "op_2",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the process workstation containing the CO2 incubator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid before retrieving the active TrAP assay plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to pick up the VEGF-loaded 12-well TrAP plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Pick up the active 12-well TrAP capillary assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry the active 12-well TrAP assay plate to the incubator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Mount the active 12-well TrAP assay plate into the incubator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid prior to 30 min VEGF-A121 loading incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "co2_pct",
+            "value": 5
+          },
+          "description": "Set incubator CO2 concentration to 5%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "incubation_duration_min",
+            "value": 30
+          },
+          "description": "Set VEGF-A121 binding incubation duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start 30 min VEGF-A121 incubation for the active TrAP assay plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for the 30 min VEGF-A121 incubation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator chamber temperature and CO2 telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to retrieve the active TrAP assay plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Unmount the active 12-well TrAP assay plate from the incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the active 12-well TrAP assay plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the active 12-well TrAP assay plate onto the preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Pick up the empty TrAP/scrTrAP negative-control 12-well plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry the negative-control 12-well plate to the incubator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Mount the negative-control 12-well plate into the incubator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid before starting matched 30 min control incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start 30 min matched incubation for the empty negative-control plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for the 30 min control incubation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator telemetry after control incubation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to retrieve the negative-control plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Unmount the negative-control 12-well plate from the incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the negative-control 12-well plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the negative-control 12-well plate onto the preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate back to the process workstation to close the incubator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid cleanly",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_12well_trap_assay",
+        "spec_12well_empty_ctrl"
+      ],
+      "station_id": "ws_process",
+      "title": "30-Minute VEGF-A121 and Matched Empty-Control Incubation"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Finally, the capillary tubes were gently washed five times, by transferring the tubes into filled wells of serum-reduced ECGM MV2 media, with each wash lasting at least 3 min.",
+      "op_id": "op_3",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid handling station to prepare five 12-well wash steps",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "wash_cycles",
+            "value": 5
+          },
+          "description": "Set multi-well media wash cycle count to 5",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "wash_duration_min",
+            "value": 3
+          },
+          "description": "Set minimum duration per wash well to 3 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for filling 5 wash wells on the active TrAP plate",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 1 (active plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 1 of active plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 2 (active plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 2 of active plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 3 (active plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 3 of active plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 4 (active plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 4 of active plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 5 (active plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_trap_assay",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 5 of active plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before filling wash wells on the empty negative-control plate",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 1 (control plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 1 of control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 2 (control plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 2 of control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 3 (control plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 3 of control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 4 (control plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 4 of control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "serum_reduced_ecgm_mv2",
+            "source_id": "spec_ecgm_flask",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL serum-reduced ECGM MV2 media for wash 5 (control plate)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_12well_empty_ctrl",
+            "volume_ul": 2000
+          },
+          "description": "Dispense 2000 uL serum-reduced ECGM MV2 media into wash well 5 of control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after completing all five media washes on both plates",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ecgm_flask",
+        "spec_12well_trap_assay",
+        "spec_12well_empty_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "Five-Cycle Serum-Reduced ECGM MV2 Media Washes"
+    },
+    {
+      "category": "thermal_incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "The bead sprouting assay was incubated in serum-reduced media and imaged at 24 h, 48 h and 72 h",
+      "op_id": "op_4",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the process workstation containing the CO2 incubator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid before loading the washed active TrAP assay plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to pick up the washed active TrAP assay plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Pick up the washed active 12-well TrAP capillary assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry the washed active TrAP assay plate to the incubator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Mount the active 12-well TrAP assay plate into the incubator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid before starting sprouting culture incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37 C for angiogenic sprouting culture",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "co2_pct",
+            "value": 5
+          },
+          "description": "Set incubator CO2 level to 5% for angiogenic sprouting culture",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "imaging_endpoint_h",
+            "value": 72
+          },
+          "description": "Set longitudinal sprouting culture span covering 24 h, 48 h, and 72 h timepoints",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start sprouting culture incubation for the active TrAP assay plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 3
+          },
+          "description": "Wait for the sprouting assay culture incubation period",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator environmental telemetry during sprouting culture",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to unload the active TrAP assay plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Unmount the active 12-well TrAP assay plate from the incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the active TrAP assay plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the active TrAP assay plate onto the preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Pick up the washed empty negative-control 12-well plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry the washed negative-control plate to the incubator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Mount the negative-control 12-well plate into the incubator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid before starting matched negative-control sprouting culture",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start matched sprouting culture incubation for the empty negative-control plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 3
+          },
+          "description": "Wait for the negative-control sprouting culture period",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator telemetry after negative-control culture incubation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to retrieve the negative-control plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Unmount the negative-control 12-well plate from the incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the negative-control plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the negative-control plate onto the preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate back to the process workstation to close the incubator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid cleanly",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_12well_trap_assay",
+        "spec_12well_empty_ctrl"
+      ],
+      "station_id": "ws_process",
+      "title": "24 h, 48 h, and 72 h Sprouting Assay Incubation in Serum-Reduced Media"
+    },
+    {
+      "category": "optical_calibration",
+      "control_role": "calibration",
+      "device_id": "dev_microscope",
+      "methods_evidence": "The bead sprouting assay was incubated in serum-reduced media and imaged at 24 h, 48 h and 72 h",
+      "op_id": "op_5",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the characterization workstation hosting the optical microscope",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "imaging_timepoints_h",
+            "value": "24_48_72"
+          },
+          "description": "Configure longitudinal sprouting imaging schedule for 24 h, 48 h, and 72 h timepoints",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_microscope"
+          },
+          "description": "Align optical path and stage focus prior to sprouting assay capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for microscope optical alignment and focus calibration to complete",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [],
+      "station_id": "ws_measure",
+      "title": "Optical Microscope Alignment and Focus Calibration"
+    },
+    {
+      "category": "microscopy_imaging",
+      "control_role": null,
+      "device_id": "dev_microscope",
+      "methods_evidence": "The bead sprouting assay was incubated in serum-reduced media and imaged at 24 h, 48 h and 72 h",
+      "op_id": "op_6",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microscope"
+      ],
+      "requires_ops": [
+        "op_4",
+        "op_5"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the characterization workstation hosting the calibrated optical microscope",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to retrieve the empty negative-control plate for sprouting imaging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Pick up the empty negative-control 12-well plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the empty negative-control plate to the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Mount the empty negative-control plate onto the microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "imaging_timepoints_h",
+            "value": "24_48_72"
+          },
+          "description": "Set acquisition protocol for 24 h, 48 h, and 72 h angiogenic sprouting timepoints",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Capture baseline sprouting images of the empty TrAP/scrTrAP negative-control plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for negative-control sprouting image capture to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read acquired sprouting image metrics for the empty negative-control plate",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_12well_empty_ctrl"
+          },
+          "description": "Unmount the empty negative-control plate from the microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the empty negative-control plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_empty_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the empty negative-control plate onto the preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Pick up the VEGF-A121 loaded 1 uM TrAP-collagen 12-well assay plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the active TrAP assay plate to the microscope workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Mount the active 12-well TrAP assay plate onto the microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Capture 24 h, 48 h, and 72 h angiogenic sprouting images of the VEGF-loaded TrAP assay plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for active TrAP sprouting image acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read acquired 24 h, 48 h, and 72 h sprouting metrics for the active TrAP assay plate",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_12well_trap_assay"
+          },
+          "description": "Unmount the active 12-well TrAP assay plate from the microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the active TrAP assay plate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_12well_trap_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the active TrAP assay plate back onto the preparation station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_12well_empty_ctrl",
+        "spec_12well_trap_assay"
+      ],
+      "station_id": "ws_measure",
+      "title": "24 h, 48 h, and 72 h Angiogenic Sprouting Imaging of Active and Empty Control Plates"
+    }
+  ],
+  "paper_id": "p_pmc13518237_force_biomaterials",
+  "pmcid": "PMC13518237",
+  "required_controls": [
+    "calibration"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "12-Well Capillary Assay Plate (Pre-Polymerized 1 uM TrAP-Collagen)",
+      "specimen_id": "spec_12well_trap_assay"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "12-Well Empty TrAP/scrTrAP Negative-Control Plate (No VEGF-A121)",
+      "specimen_id": "spec_12well_empty_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.12,
+      "name": "100 ng/mL VEGF-A121 in Serum-Reduced ECGM MV2 Flask",
+      "specimen_id": "spec_vegf_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.25,
+      "name": "Serum-Reduced ECGM MV2 Wash and Control Media Flask",
+      "specimen_id": "spec_ecgm_flask"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Force-responsive biomaterials drive tissue repair by harnessing endogenous growth factors",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13518237_force_biomaterials",
+      "pmcid": "PMC13518237",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 3,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 122,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 108.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 124.75,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 164.02,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 162,
+          "sim_time_s": 118.45,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 105,
+        "mobile_step_count": 49,
+        "fixed_step_ratio": 0.6818
+      }
+    }
+  }
+}

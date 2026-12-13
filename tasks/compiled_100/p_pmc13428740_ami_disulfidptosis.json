@@ -1,0 +1,1138 @@
+{
+  "declared_unknowns": [
+    "OGD gas mixture concentrations (O2/CO2/N2), glucose-free media volume, and chamber pressure from referenced Section 4.3",
+    "Section 4.9 cell harvesting protocol details (trypsinization, PBS washes, and 300 x g, 5 min, 4 C pelleting steps) prior to 200 uL ice-cold G6PDH extraction buffer resuspension",
+    "Centrifuge rotor radius / RPM equivalent for 12,000 x g (and 300 x g / 10,000 x g) at 4 C",
+    "G6PDH standard concentration range and units, and microplate reader model used for G6PDH, G6P, NADPH/NADP+, and GSH/GSSG assays (only Multiskan FC is named for cystine ELISA)",
+    "Parallel workflows omitted from this G6PDH enzymatic sub-protocol: ultrasonic cell disruptor (Ningbo Xinzhi; 50 Hz, 5 s on / 10 s off, 3 min), hemocytometer counting, Cystine ELISA (HRP antibody, 5x wash, TMB, stop solution), NADPH/NADP+, GSH/GSSG, G6P, siRNA/plasmid transfection, and in vivo rat LAD ligation / Vivid i echocardiography"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_centrifuge",
+      "device_type": "centrifuge",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_plate_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1038/s42003-026-10361-2",
+  "initial_liquids_ul": {
+    "spec_g6pdh_bg_reagent_vial": {
+      "g6pdh_working_solution_no_substrate": 400
+    },
+    "spec_g6pdh_working_vial": {
+      "g6pdh_detection_working_solution": 400
+    },
+    "spec_sample_vial": {
+      "h9c2_g6pdh_lysate_supernatant": 400
+    }
+  },
+  "journal": "Communications Biology",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "H9c2 cells were seeded in 6-well plates at a density of 1 x 10^5 cells per well and incubated for 24 h under normoxic conditions... subjected to OGD for 6 h.",
+      "op_id": "op_1_normoxic_ogd_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station housing the thermal culture incubator.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Pick up the H9c2 cardiomyocyte sample vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Mount the H9c2 sample vial inside the incubator.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid before thermal exposure.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37 C for normoxic culture and OGD exposure.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "normoxic_preincubation_h",
+            "value": 24
+          },
+          "description": "Set normoxic pre-incubation duration to 24 h per Methods.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "ogd_duration_h",
+            "value": 6
+          },
+          "description": "Set oxygen-glucose deprivation (OGD) exposure duration to 6 h.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start the 24 h normoxic pre-incubation and 6 h OGD cycle at 37 C.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated culture and OGD incubation to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_incubator"
+          },
+          "description": "Stop the incubator upon completion of OGD treatment.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to retrieve the treated sample vial.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Unmount the H9c2 sample vial from the incubator.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place the sample vial on the processing station bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sample_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "H9c2 24 h Normoxic Pre-Incubation and 6 h OGD Exposure at 37 C"
+    },
+    {
+      "category": "centrifugation",
+      "control_role": null,
+      "device_id": "dev_centrifuge",
+      "methods_evidence": "After centrifugation, the supernatant was carefully aspirated, and the cell pellet was resuspended in 200 uL of ice-cold G6PDH extraction solution. The suspension was gently pipetted to ensure complete lysis and centrifuged at 12,000 x g for 10 min at 4 C.",
+      "op_id": "op_2_g6pdh_lysate_centrifugation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_normoxic_ogd_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station for refrigerated centrifugation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Pick up the G6PDH-extracted cell lysate vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open the refrigerated microcentrifuge lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Mount the lysate vial into the microcentrifuge rotor.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close the microcentrifuge lid prior to spinning.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "rcf_g",
+            "value": 12000
+          },
+          "description": "Set centrifugal acceleration to 12,000 x g for G6PDH lysate clarification.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "temperature_c",
+            "value": 4
+          },
+          "description": "Set refrigerated centrifuge temperature to 4 C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "duration_min",
+            "value": 10
+          },
+          "description": "Set centrifugation duration to 10 min per G6PDH extraction Methods.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Start the 12,000 x g, 4 C centrifugation run.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated 10 min lysate clarification spin to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Stop the microcentrifuge once the rotor halts.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open the microcentrifuge lid to unload the clarified G6PDH supernatant.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Unmount the clarified G6PDH lysate vial from the rotor.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close the microcentrifuge lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place the clarified lysate vial on the processing bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sample_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Refrigerated Centrifugation at 12,000 x g and 4 C for G6PDH Lysate Clarification"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "A 50 uL aliquot of each sample or standard was added to a 96-well plate in duplicate. Then, 50 uL of G6PDH detection working solution was added to each well and mixed gently. Background control wells were prepared by adding 50 uL of G6PDH detection working solution without G6PDH substrate to separate wells containing the same samples.",
+      "op_id": "op_3_g6pdh_plate_and_bg_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_g6pdh_lysate_centrifugation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to retrieve the clarified G6PDH lysate vial.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial"
+          },
+          "description": "Pick up the clarified G6PDH lysate vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid handling and microplate preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sample_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the clarified G6PDH lysate vial onto the pipetting deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_volume_ul",
+            "value": 50
+          },
+          "description": "Configure liquid handling transfer volume to 50 uL per well.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the pipetting station lines prior to microplate dosing.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming cycle to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Attach a sterile tip before aspirating clarified G6PDH sample lysate.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "h9c2_g6pdh_lysate_supernatant",
+            "source_id": "spec_sample_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of clarified H9c2 lysate supernatant for the assay plate.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_plate_96",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of sample lysate into the G6PDH assay microplate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before dosing the paired sample aliquot into the background control plate.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "h9c2_g6pdh_lysate_supernatant",
+            "source_id": "spec_sample_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of the same clarified H9c2 lysate for background control wells.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reference_plate_96",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of sample lysate into the substrate-free background control microplate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to G6PDH detection working solution with substrate.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "g6pdh_detection_working_solution",
+            "source_id": "spec_g6pdh_working_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of G6PDH detection working solution (with substrate).",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_assay_plate_96",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of G6PDH detection working solution into the G6PDH assay plate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to substrate-free G6PDH background control working solution.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "g6pdh_working_solution_no_substrate",
+            "source_id": "spec_g6pdh_bg_reagent_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of G6PDH detection working solution without G6PDH substrate.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reference_plate_96",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of substrate-free G6PDH working solution into the background control plate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to leave the pipetting head clean.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop the pipetting station after both assay and background control plates are dosed.",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sample_vial",
+        "spec_g6pdh_working_vial",
+        "spec_g6pdh_bg_reagent_vial",
+        "spec_assay_plate_96",
+        "spec_reference_plate_96"
+      ],
+      "station_id": "ws_prep",
+      "title": "96-Well Dosing of G6PDH Assay Plate and Substrate-Free Background Control Plate"
+    },
+    {
+      "category": "incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "The plate was incubated at 37 C for 10 min in the dark.",
+      "op_id": "op_4_dark_37c_assay_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_g6pdh_plate_and_bg_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to pick up the dosed G6PDH assay plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Pick up the dosed G6PDH assay microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station housing the thermal incubator.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to load the G6PDH assay plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Mount the G6PDH assay plate inside the light-protected chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid for 37 C dark incubation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37 C per G6PDH assay Methods.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "incubation_min",
+            "value": 10
+          },
+          "description": "Set dark enzymatic incubation duration to 10 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start the 37 C, 10 min dark incubation of the G6PDH assay plate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated 10 min dark incubation of the assay plate to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_incubator"
+          },
+          "description": "Stop the incubator after assay plate incubation completes.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to unload the incubated assay plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Unmount the incubated G6PDH assay plate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_plate_96",
+            "station_id": "ws_process"
+          },
+          "description": "Place the incubated G6PDH assay plate on the processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the preparation station to retrieve the paired background control plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Pick up the dosed substrate-free background control microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to incubate the paired background control plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to load the background control plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Mount the background control plate inside the light-protected chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid for 37 C dark incubation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator temperature to 37 C for the paired background control plate.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "incubation_min",
+            "value": 10
+          },
+          "description": "Set dark incubation duration to 10 min matching the assay plate.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start the 37 C, 10 min dark incubation of the background control plate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated 10 min dark incubation of the background control plate to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_incubator"
+          },
+          "description": "Stop the incubator after background control plate incubation completes.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid to unload the background control plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Unmount the incubated background control plate.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_reference_plate_96",
+            "station_id": "ws_process"
+          },
+          "description": "Place the incubated background control plate on the processing bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_assay_plate_96",
+        "spec_reference_plate_96"
+      ],
+      "station_id": "ws_process",
+      "title": "37 C Dark Incubation (10 min) of G6PDH Assay and Background Control Plates"
+    },
+    {
+      "category": "calibration_and_baseline",
+      "control_role": "reference",
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "Background control wells were prepared by adding 50 uL of G6PDH detection working solution without G6PDH substrate to separate wells containing the same samples. The plate was incubated at 37 C for 10 min in the dark. Absorbance was measured at 450 nm using a microplate reader.",
+      "op_id": "op_5_plate_reader_baseline_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_dark_37c_assay_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to collect the incubated background control plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Pick up the incubated substrate-free background control microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microplate measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Mount the substrate-free background control microplate onto the reader tray.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid prior to baseline scan.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "wavelength_nm",
+            "value": 450
+          },
+          "description": "Set optical absorbance wavelength to 450 nm per G6PDH assay Methods.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire 450 nm background baseline on the substrate-free sample control plate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 450 nm background baseline acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid to remove the background control plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_reference_plate_96"
+          },
+          "description": "Unmount the background control microplate from the reader tray.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to return the background control plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reference_plate_96",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the substrate-free background control microplate on the preparation bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reference_plate_96"
+      ],
+      "station_id": "ws_measure",
+      "title": "450 nm Baseline Acquisition on Incubated Substrate-Free Sample Control Plate"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "A 50 uL aliquot of each sample or standard was added to a 96-well plate in duplicate. Then, 50 uL of G6PDH detection working solution was added to each well and mixed gently... The plate was incubated at 37 C for 10 min in the dark. Absorbance was measured at 450 nm using a microplate reader.",
+      "op_id": "op_6_plate_reader_absorbance_readout",
+      "requires_background_of": [
+        "dev_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_dark_37c_assay_incubation",
+        "op_5_plate_reader_baseline_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to collect the incubated G6PDH assay microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Pick up the incubated G6PDH assay microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microplate measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Mount the G6PDH assay microplate onto the reader tray.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid before absorbance acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire G6PDH enzyme activity absorbance at the baselined 450 nm reader setting.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 1.5
+          },
+          "description": "Wait for microplate absorbance scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read G6PDH assay absorbance values from the microplate reader.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid to unload the assayed plate.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_assay_plate_96"
+          },
+          "description": "Unmount the G6PDH assay microplate from the reader tray.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid so all instrument enclosures are shut.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to return the assayed microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_assay_plate_96",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the assayed G6PDH microplate onto the preparation bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_assay_plate_96"
+      ],
+      "station_id": "ws_measure",
+      "title": "G6PDH Enzyme Activity Microplate Absorbance Acquisition Against Baselined Reference"
+    }
+  ],
+  "paper_id": "p_pmc13428740_ami_disulfidptosis",
+  "pmcid": "PMC13428740",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "H9c2 Cell Pellet and Clarified G6PDH Lysate Conical Vial (Normoxia vs 6 h OGD)",
+      "specimen_id": "spec_sample_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "G6PDH Detection Working Solution Conical Vial (With Substrate)",
+      "specimen_id": "spec_g6pdh_working_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Substrate-Free G6PDH Detection Working Solution Conical Vial (Background Control)",
+      "specimen_id": "spec_g6pdh_bg_reagent_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "96-Well G6PDH Activity Assay Microplate (Sample Duplicate and Working Solution)",
+      "specimen_id": "spec_assay_plate_96"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "96-Well G6PDH Substrate-Free Background Control Microplate",
+      "specimen_id": "spec_reference_plate_96"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "SLC7A11-mediated cystine accumulation and Rac1-WRC-Arp2/3-driven actin cytoskeletal folding synergistically induce disulfidptosis in acute myocardial infarction",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 2,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13428740_ami_disulfidptosis",
+      "pmcid": "PMC13428740",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 109,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 74.29,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 85.63,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 104.8,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 93.28,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 87,
+        "mobile_step_count": 38,
+        "fixed_step_ratio": 0.696
+      }
+    }
+  }
+}

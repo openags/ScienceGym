@@ -1,0 +1,1988 @@
+{
+  "declared_unknowns": [
+    "Total batch masses/volumes for Si-MFI precursor suspension (only molar ratio 1 SiO2 : 0.28 TPAOH : 40 H2O is specified; scaled here to 2.0 mmol SiO2 = 456.0 uL 98% TEOS + 569.4 uL 20 wt% TPAOH + 985.7 uL dd-H2O)",
+    "Stirring rpm and orbital shaker speed (rpm) for precursor mixing and 18 h ageing steps",
+    "Dropwise addition rate (mL min^-1) for TEOS addition",
+    "Centrifugation speed (rpm/RCF), duration, and exact double-deionized/double-distilled wash water volumes and cycle counts for Si-MFI and Mo-MFI recovery",
+    "Exact durations for overnight drying (60 °C), FTIR activation (400 °C), and Ar sorption outgassing (200 °C), plus heating/cooling ramp rates for hydrothermal ovens and calcination furnace (550 °C)",
+    "Volume of 0.2 M NH4Cl solution used during the 1 h room-temperature ion-exchange step (scaled here at 20 mL/g = 1000.0 uL per 50 mg calcined Si-MFI)",
+    "Sample weights and preparation details (acid digestion protocol for ICP-MS; exact sample masses for XRD, SEM/STEM, TGA, Ar sorption, and VSTAR)",
+    "Exact acetone and pyridine vapor dose pressures/volumes, equilibration dwell times, and heating ramp rate up to 100 °C during in situ FTIR desorption",
+    "VSTAR sample pre-activation/outgassing conditions prior to the first acetone adsorption/desorption cycle",
+    "Dynamic breakthrough experiment apparatus and flow/concentration parameters (mentioned in the Abstract, omitted from the provided Methods text)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_char"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_char"
+    },
+    {
+      "device_id": "dev_vstar",
+      "device_type": "cryostat_stage",
+      "station_id": "ws_sorption"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1039/d6sc00536e",
+  "initial_liquids_ul": {
+    "spec_reagent_plate": {
+      "na2moo4_3wt_aq": 2200,
+      "nh4cl_0_2m_aq": 2200,
+      "tpaoh_20wt_aq": 1500
+    },
+    "spec_simfi_beaker": {
+      "dd_h2o": 985.7
+    },
+    "spec_teos_vial": {
+      "teos_98pct": 1200
+    }
+  },
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "The molar ratio of the reagents in the precursor suspension was 1SiO2 : 0.28TPAOH : 40H2O. The mixture was stirred for 1 h and then aged for 18 h at room temperature on an orbital shaker. After ageing the mixture was transferred to a pre-heated oven at 180 °C and subjected to hydrothermal treatment for 6 h. The product was separated by centrifugation and washed with double-deionized water until the pH of the supernatant was 7–8. The recovered solid product was oven-dried overnight at 60 °C and then calcined at 550 °C for 5 h to remove the organic template.",
+      "op_id": "op_1_simfi_synthesis_and_calcination",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "tpaoh_to_sio2_molar_ratio",
+            "value": 0.28
+          },
+          "description": "Set TPAOH-to-SiO2 molar ratio to 0.28",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "h2o_to_sio2_molar_ratio",
+            "value": 40
+          },
+          "description": "Set H2O-to-SiO2 molar ratio to 40",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for priming cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for 20 wt% TPAOH template solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tpaoh_20wt_aq",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 569.4
+          },
+          "description": "Aspirate 569.4 uL (0.56 mmol) of 20 wt% aqueous TPAOH solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_simfi_beaker",
+            "volume_ul": 569.4
+          },
+          "description": "Dispense 569.4 uL 20 wt% TPAOH into Si-MFI vessel containing 985.7 uL double-distilled water",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to anhydrous 98% TEOS precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "teos_98pct",
+            "source_id": "spec_teos_vial",
+            "volume_ul": 456
+          },
+          "description": "Aspirate 456.0 uL (2.00 mmol SiO2) of 98% TEOS silica precursor",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_simfi_beaker",
+            "volume_ul": 456
+          },
+          "description": "Dispense 456.0 uL 98% TEOS dropwise into TPAOH/water mixture for 1:0.28:40 stoichiometry",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after TEOS addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "post_teos_stir_min",
+            "value": 60
+          },
+          "description": "Set post-TEOS stirring duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "rt_ageing_hours",
+            "value": 18
+          },
+          "description": "Set room-temperature orbital shaker ageing duration to 18 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 1 h stirring and 18 h room-temperature ageing sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for precursor stirring and ageing step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop mixing deck after ageing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Pick up aged Si-MFI synthesis vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open thermal furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Mount Si-MFI synthesis vessel inside furnace chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid before hydrothermal treatment and calcination",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "hydrothermal_temp_c",
+            "value": 180
+          },
+          "description": "Set Si-MFI hydrothermal synthesis temperature to 180 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "hydrothermal_duration_h",
+            "value": 6
+          },
+          "description": "Set Si-MFI hydrothermal treatment duration to 6 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "drying_temp_c",
+            "value": 60
+          },
+          "description": "Set post-wash overnight drying temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "calcination_temp_c",
+            "value": 550
+          },
+          "description": "Set organic template removal calcination temperature to 550 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "calcination_duration_h",
+            "value": 5
+          },
+          "description": "Set Si-MFI template calcination duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start 180 °C hydrothermal (6 h), 60 °C drying, and 550 °C calcination (5 h) sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for Si-MFI hydrothermal synthesis and template calcination",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_furnace"
+          },
+          "description": "Stop furnace program after calcination dwell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid to unload calcined Si-MFI control vessel",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Unmount calcined Si-MFI control vessel from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place calcined Si-MFI baseline control vessel back on synthesis workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_teos_vial",
+        "spec_simfi_beaker"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Si-MFI Synthesis (1:0.28:40), 180 °C Hydrothermal (6 h), and 550 °C Calcination"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "For the preparation of Mo-MFI, 1 g of Si-MFI zeolite was mixed with 20 mL of Na2MoO4·2H2O solution (3 wt%) and stirred for 1 h. The mixture was placed in closed polypropylene bottles and transferred to an oven at 90 °C under static conditions for a period of 7 days. The hydrothermally treated product was washed extensively with double-deionized water, dried overnight at 60 °C and then calcined at 550 °C for 5 h. After calcination, the sample was ion exchanged with 0.2 M NH4Cl solution for 1 h at room temperature. The solid was recovered by centrifugation, with double distilled water, dried overnight at 60 °C and calcined at 550 °C for 5 h.",
+      "op_id": "op_2_momfi_grafting_and_ion_exchange",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_simfi_synthesis_and_calcination"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation for post-synthesis Mo modification",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "na2moo4_wt_percent",
+            "value": 3
+          },
+          "description": "Set aqueous Na2MoO4·2H2O concentration to 3 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "liquid_to_zeolite_ml_per_g",
+            "value": 20
+          },
+          "description": "Set 20 mL per 1 g Si-MFI ratio (1000 uL per 50 mg aliquot)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for 3 wt% Na2MoO4·2H2O solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "na2moo4_3wt_aq",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000.0 uL of 3 wt% Na2MoO4·2H2O solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_momfi_beaker",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000.0 uL 3 wt% Na2MoO4·2H2O onto 50 mg calcined Si-MFI aliquot",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after molybdate addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "grafting_stir_min",
+            "value": 60
+          },
+          "description": "Set molybdate mixing duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 1 h stirring of Si-MFI + 3 wt% Na2MoO4·2H2O slurry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 1 h molybdate mixing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop mixer after 1 h stirring",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Pick up molybdate-slurry vessel for 90 °C static hydrothermal and 550 °C calcination",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Mount Mo-grafted vessel inside furnace chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid before 90 °C hydrothermal and 550 °C calcination",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "mo_hydrothermal_temp_c",
+            "value": 90
+          },
+          "description": "Set static Mo-grafting hydrothermal temperature to 90 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "mo_hydrothermal_duration_days",
+            "value": 7
+          },
+          "description": "Set static Mo-grafting hydrothermal duration to 7 days",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "drying_temp_c",
+            "value": 60
+          },
+          "description": "Set post-wash overnight drying temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "calcination_temp_c",
+            "value": 550
+          },
+          "description": "Set intermediate Mo-MFI calcination temperature to 550 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "calcination_duration_h",
+            "value": 5
+          },
+          "description": "Set intermediate calcination duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Run 90 °C (7 days) static hydrothermal, 60 °C drying, and 550 °C (5 h) calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for Mo-grafting hydrothermal and intermediate calcination sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_furnace"
+          },
+          "description": "Stop furnace after intermediate 550 °C calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid to unload calcined Mo-MFI intermediate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Unmount Mo-MFI intermediate vessel from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Mo-MFI intermediate vessel back at synthesis station for NH4Cl ion exchange",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "nh4cl_molarity_m",
+            "value": 0.2
+          },
+          "description": "Set ion-exchange solution concentration to 0.2 M NH4Cl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "ion_exchange_duration_min",
+            "value": 60
+          },
+          "description": "Set room-temperature ion-exchange duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip before switching to 0.2 M NH4Cl reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nh4cl_0_2m_aq",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000.0 uL of 0.2 M NH4Cl ion-exchange solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_momfi_beaker",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000.0 uL 0.2 M NH4Cl into calcined Mo-MFI intermediate vessel",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after NH4Cl addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start 1 h room-temperature NH4Cl ion-exchange agitation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 1 h NH4Cl ion-exchange step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop agitation after ion exchange",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Pick up ion-exchanged Mo-MFI vessel for final drying and third calcination",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Mount ion-exchanged Mo-MFI vessel in furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid prior to final drying and calcination",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "final_drying_temp_c",
+            "value": 60
+          },
+          "description": "Set final overnight drying temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "final_calcination_temp_c",
+            "value": 550
+          },
+          "description": "Set final calcination temperature to 550 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "final_calcination_duration_h",
+            "value": 5
+          },
+          "description": "Set final calcination duration to 5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start final 60 °C drying and 550 °C (5 h) calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for final 550 °C Mo-MFI calcination",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_furnace"
+          },
+          "description": "Stop furnace after final calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid to unload final Mo-MFI product",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Unmount final calcined Mo-MFI vessel from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place final calcined Mo-MFI vessel on synthesis workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_momfi_beaker"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Mo-MFI Post-Synthesis Grafting (90 °C, 7 d), Calcination, and 0.2 M NH4Cl Ion Exchange"
+    },
+    {
+      "category": "characterization",
+      "control_role": "baseline_control",
+      "device_id": "dev_xrd",
+      "methods_evidence": "X-ray diffraction (XRD) patterns were recorded using a XRDynamic 500 diffractometer (Anton Paar) with Cu Kα radiation (λ = 1.54059 Å), operating at 40 kV and 40 mA.",
+      "op_id": "op_3_xrd_crystallinity_comparison",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_2_momfi_grafting_and_ion_exchange"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to structural and spectroscopic characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "radiation_wavelength_angstrom",
+            "value": 1.54059
+          },
+          "description": "Set Cu K-alpha wavelength to 1.54059 A",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "tube_voltage_kv",
+            "value": 40
+          },
+          "description": "Set X-ray tube voltage to 40 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "tube_current_ma",
+            "value": 40
+          },
+          "description": "Set X-ray tube current to 40 mA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Run XRD goniometer alignment calibration with closed enclosure",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD optical alignment calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to pick up calcined Si-MFI baseline control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Pick up calcined Si-MFI baseline control vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with Si-MFI baseline control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Mount Si-MFI baseline control on XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire baseline Si-MFI XRD diffraction pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for Si-MFI XRD scan acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read Si-MFI baseline control XRD pattern",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD lid to unload Si-MFI control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Unmount Si-MFI control from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate back to synthesis station to return Si-MFI control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Si-MFI baseline control back on synthesis station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Pick up calcined Mo-MFI specimen vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with Mo-MFI specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Mount Mo-MFI specimen on XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire Mo-MFI XRD diffraction pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for Mo-MFI XRD scan acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read Mo-MFI XRD diffraction pattern",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD lid to unload Mo-MFI specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Unmount Mo-MFI specimen from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate back to synthesis station to return Mo-MFI specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Mo-MFI specimen back on synthesis station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_simfi_beaker",
+        "spec_momfi_beaker"
+      ],
+      "station_id": "ws_char",
+      "title": "XRD Alignment and Baseline Si-MFI vs Mo-MFI Crystallinity Scan"
+    },
+    {
+      "category": "calibration_reference",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The cell was connected to a high vacuum line of 10−6 torr; the sample was kept under high vacuum overnight at 400 °C before the recording of the spectrum at 25 °C... At any step of the adsorption/desorption of acetone, in situ IR spectra were recorded at 4 cm−1 resolution (128 scans).",
+      "op_id": "op_4_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_xrd_crystallinity_comparison"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ftir_blank_disc"
+          },
+          "description": "Pick up blank optical transmission FTIR cell reference disc",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ftir_blank_disc"
+          },
+          "description": "Mount transmission FTIR background reference disc inside high-vacuum cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "high_vacuum_torr",
+            "value": 1e-06
+          },
+          "description": "Set high-vacuum line pressure to 10^-6 Torr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "baseline_temp_c",
+            "value": 25
+          },
+          "description": "Set baseline background spectrum temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "resolution_cm_inv",
+            "value": 4
+          },
+          "description": "Set FTIR spectral resolution to 4 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "scans",
+            "value": 128
+          },
+          "description": "Set co-added scan count to 128 scans",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire transmission FTIR high-vacuum background spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for 128-scan background acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read transmission FTIR background spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to unload reference disc",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ftir_blank_disc"
+          },
+          "description": "Unmount FTIR reference disc",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ftir_blank_disc",
+            "station_id": "ws_char"
+          },
+          "description": "Place transmission FTIR reference disc back on characterization station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ftir_blank_disc"
+      ],
+      "station_id": "ws_char",
+      "title": "High-Vacuum Transmission FTIR Background Reference Acquisition"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "In situ Fourier transform infrared (FTIR) spectroscopy was performed using a self-supported pellet (1 cm2, av. 20 mg, hydraulic press at 1 T cm−2). The transmission spectra were recorded with a Nexus 670 Thermo Nicolet spectrometer. The cell was connected to a high vacuum line of 10−6 torr; the sample was kept under high vacuum overnight at 400 °C before the recording of the spectrum at 25 °C. Activated samples were first brought into contact with increasing doses of acetone vapor at room temperature (the adsorption run), and then evacuated and the temperature was increased up to 100 °C (the desorption run), in order to test the desorption spectral response of adsorbed species. At any step of the adsorption/desorption of acetone, in situ IR spectra were recorded at 4 cm−1 resolution (128 scans).",
+      "op_id": "op_5_insitu_ftir_acetone_assay",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_ftir_background_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to retrieve calcined Si-MFI control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Pick up Si-MFI baseline control sample (pressed 1 cm^2, 20 mg pellet)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with Si-MFI control sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Mount Si-MFI control sample into high-vacuum transmission FTIR cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "activation_temp_c",
+            "value": 400
+          },
+          "description": "Set high-vacuum activation temperature to 400 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "adsorption_temp_c",
+            "value": 25
+          },
+          "description": "Set room-temperature acetone vapor dosing temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "desorption_max_temp_c",
+            "value": 100
+          },
+          "description": "Set vacuum desorption ceiling temperature to 100 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "pellet_area_cm2",
+            "value": 1
+          },
+          "description": "Set self-supported pellet area to 1.0 cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "pellet_mass_mg",
+            "value": 20
+          },
+          "description": "Set self-supported pellet average mass to 20.0 mg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "pellet_press_ton_per_cm2",
+            "value": 1
+          },
+          "description": "Set hydraulic pellet press pressure to 1 T cm^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire Si-MFI in situ FTIR acetone adsorption/desorption spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for Si-MFI FTIR spectral acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read Si-MFI in situ FTIR spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to unload Si-MFI control sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Unmount Si-MFI control sample from FTIR cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to return Si-MFI control sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Si-MFI control sample back on synthesis station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Pick up calcined Mo-MFI sample (pressed 1 cm^2, 20 mg pellet)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_char"
+          },
+          "description": "Navigate to characterization station with Mo-MFI sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Mount Mo-MFI sample into high-vacuum transmission FTIR cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire Mo-MFI in situ FTIR acetone adsorption/desorption spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for Mo-MFI FTIR spectral acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read Mo-MFI in situ FTIR spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR lid to unload Mo-MFI sample",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Unmount Mo-MFI sample from FTIR cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to return Mo-MFI sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Mo-MFI sample back on synthesis station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_simfi_beaker",
+        "spec_momfi_beaker"
+      ],
+      "station_id": "ws_char",
+      "title": "In Situ High-Vacuum Transmission FTIR Acetone Adsorption/Desorption Assay"
+    },
+    {
+      "category": "characterization",
+      "control_role": "cycle_2_no_reactivation",
+      "device_id": "dev_vstar",
+      "methods_evidence": "High resolution argon sorption measurements were performed at 87.3 K using a manometric sorption analyser equipped with 1, 10 and 1000 Torr pressure transducers (Autosorb 6100 from Anton Paar) over a wide range of relative pressures (from P/P0 = 10−6 to 1). Prior to the adsorption experiments, the MFI samples were outgassed overnight at 200 °C. Acetone adsorption/desorption cycles were performed at 25 °C over a relative pressure range of approximately 10−4 up to 1, using a dedicated manometric vapour sorption device (VSTAR™ Quantatec, Anton Paar, Boyton Beach, Fl) where, apart from the temperature-controlled sample cell environments, the whole system was kept at 70 °C to avoid adsorption on any cold spots. After each first adsorption/desorption cycle, a second measurement cycle was repeated consecutively without prior reactivation of the sample.",
+      "op_id": "op_6_vstar_acetone_cycling_and_ar_sorption",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_vstar"
+      ],
+      "requires_ops": [
+        "op_5_insitu_ftir_acetone_assay"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_sorption"
+          },
+          "description": "Navigate to manometric sorption workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_vstar"
+          },
+          "description": "Calibrate pressure transducers and variable-temperature sorption stage with chamber closed",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "duration_s": 1.5
+          },
+          "description": "Wait for sorption analyzer transducer calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to pick up calcined Si-MFI baseline control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Pick up Si-MFI baseline control for Ar sorption and VSTAR acetone cycling",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_sorption"
+          },
+          "description": "Navigate to sorption workstation with Si-MFI control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Open sorption analyzer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Mount Si-MFI baseline control in temperature-controlled sorption sample cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Close sorption chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "outgas_temp_c",
+            "value": 200
+          },
+          "description": "Set post-calcination overnight outgassing temperature to 200 °C prior to 87.3 K Ar sorption",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "ar_sorption_temp_k",
+            "value": 87.3
+          },
+          "description": "Set cryogenic argon physisorption temperature to 87.3 K (P/P0 = 10^-6 to 1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "vstar_cell_temp_c",
+            "value": 25
+          },
+          "description": "Set VSTAR acetone sorption sample cell temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "vstar_manifold_temp_c",
+            "value": 70
+          },
+          "description": "Set VSTAR surrounding manifold temperature to 70 °C to prevent cold-spot condensation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "vstar_p_p0_min",
+            "value": 0.0001
+          },
+          "description": "Set VSTAR acetone relative pressure start to P/P0 = 10^-4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "vstar_p_p0_max",
+            "value": 1
+          },
+          "description": "Set VSTAR acetone relative pressure upper bound to P/P0 = 1.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "acetone_cycle",
+            "value": 1
+          },
+          "description": "Configure first Si-MFI acetone adsorption/desorption cycle (plus 87.3 K Ar porosimetry)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vstar"
+          },
+          "description": "Run Si-MFI 200 °C outgassing, 87.3 K Ar sorption, and VSTAR acetone Cycle 1 at 25 °C",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "duration_s": 2
+          },
+          "description": "Wait for Si-MFI sorption Cycle 1 completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Read Si-MFI Ar porosimetry and VSTAR acetone Cycle 1 isotherm data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "acetone_cycle",
+            "value": 2
+          },
+          "description": "Configure second consecutive Si-MFI acetone adsorption/desorption cycle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "reactivation_before_cycle_2",
+            "value": "false"
+          },
+          "description": "Disable intermediate sample reactivation prior to Cycle 2 control run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vstar"
+          },
+          "description": "Run consecutive Si-MFI VSTAR acetone Cycle 2 without reactivation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "duration_s": 2
+          },
+          "description": "Wait for Si-MFI VSTAR Cycle 2 completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Read Si-MFI VSTAR acetone Cycle 2 isotherm data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Open sorption lid to unload Si-MFI control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "object_id": "spec_simfi_beaker"
+          },
+          "description": "Unmount Si-MFI control from sorption cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Close sorption chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station to return Si-MFI control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_simfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Si-MFI control back on synthesis station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Pick up calcined Mo-MFI specimen for Ar sorption and VSTAR acetone cycling",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_sorption"
+          },
+          "description": "Navigate to sorption workstation with Mo-MFI specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Open sorption chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Mount Mo-MFI specimen in temperature-controlled sorption sample cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Close sorption chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "acetone_cycle",
+            "value": 1
+          },
+          "description": "Configure first Mo-MFI acetone adsorption/desorption cycle (plus 87.3 K Ar porosimetry)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vstar"
+          },
+          "description": "Run Mo-MFI 200 °C outgassing, 87.3 K Ar sorption, and VSTAR acetone Cycle 1 at 25 °C",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "duration_s": 2
+          },
+          "description": "Wait for Mo-MFI sorption Cycle 1 completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Read Mo-MFI Ar porosimetry and VSTAR acetone Cycle 1 isotherm data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "acetone_cycle",
+            "value": 2
+          },
+          "description": "Configure second consecutive Mo-MFI acetone adsorption/desorption cycle without reactivation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "key": "reactivation_before_cycle_2",
+            "value": "false"
+          },
+          "description": "Disable intermediate sample reactivation prior to Cycle 2 control run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vstar"
+          },
+          "description": "Run consecutive Mo-MFI VSTAR acetone Cycle 2 without reactivation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "duration_s": 2
+          },
+          "description": "Wait for Mo-MFI VSTAR Cycle 2 completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Read Mo-MFI VSTAR acetone Cycle 2 isotherm data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Open sorption lid to unload Mo-MFI specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar",
+            "object_id": "spec_momfi_beaker"
+          },
+          "description": "Unmount Mo-MFI specimen from sorption cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vstar"
+          },
+          "description": "Close sorption chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis station for final specimen return",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_momfi_beaker",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place Mo-MFI specimen back on synthesis station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_simfi_beaker",
+        "spec_momfi_beaker"
+      ],
+      "station_id": "ws_sorption",
+      "title": "Post-Calcination Outgassing (200 °C), 87.3 K Ar Sorption, and VSTAR Cyclic Acetone Assay (25 °C / 70 °C)"
+    }
+  ],
+  "paper_id": "p_pmc13421383_mfi_zeolite_acetone",
+  "pmcid": "PMC13421383",
+  "required_controls": [
+    "baseline_control",
+    "reference",
+    "cycle_2_no_reactivation"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "98% tetraethyl orthosilicate (TEOS) silica precursor vial",
+      "specimen_id": "spec_teos_vial"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.14,
+      "name": "Multi-well aqueous synthesis and modification reagent plate (20 wt% TPAOH, 3 wt% Na2MoO4·2H2O, 0.2 M NH4Cl)",
+      "specimen_id": "spec_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "Pure-silica Si-MFI hydrothermal synthesis and baseline control vessel",
+      "specimen_id": "spec_simfi_beaker"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "Mo-MFI post-synthesis molybdate modification and NH4Cl ion-exchange vessel (50 mg calcined Si-MFI aliquot)",
+      "specimen_id": "spec_momfi_beaker"
+    },
+    {
+      "initial_station_id": "ws_char",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "Blank optical transmission FTIR cell background reference disc",
+      "specimen_id": "spec_ftir_blank_disc"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_char",
+    "ws_sorption"
+  ],
+  "title": "Engineering adsorption selectivity in MFI zeolites through suppression of silanol-driven water competition for efficient acetone capture",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13421383_mfi_zeolite_acetone",
+      "pmcid": "PMC13421383",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 213,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 223,
+          "sim_time_s": 139.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 223,
+          "sim_time_s": 159.47,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 223,
+          "sim_time_s": 196.39,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 257,
+          "sim_time_s": 163.46,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_char"
+        ],
+        "flexible_stations": [
+          "ws_sorption"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_char": "fixed_1",
+          "ws_sorption": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 175,
+        "mobile_step_count": 73,
+        "fixed_step_ratio": 0.7056
+      }
+    }
+  }
+}

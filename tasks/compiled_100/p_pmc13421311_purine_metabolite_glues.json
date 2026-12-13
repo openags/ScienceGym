@@ -1,0 +1,1147 @@
+{
+  "declared_unknowns": [
+    "Vitrobot blot force, blot time, and drain time, plus glow-discharge current, duration, and vacuum settings for Quantifoil cryo-EM grids",
+    "Exact room temperature (°C) for the 30-min PPAT assay pre-incubation, liquid-handling aspiration/dispense speeds, and plate centrifugation/sealing steps",
+    "Perkin Elmer EnVision microplate reader optical settings (integration time, measurement height, AlphaLisa excitation/emission wavelengths, filter sets, and gain)",
+    "Truncated continuation of the AlphaLisa metabolite-induced dissociation and stabilization protocol after 'with 10 uM of each' (dilution factor, metabolite concentrations, and incubation times)",
+    "Cellular growth assay durations, temperatures, vessel formats, seeding densities, and drug concentrations deferred to figure legends"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_thermocycler",
+      "device_type": "pcr_thermocycler",
+      "station_id": "ws_reaction"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_reaction"
+    },
+    {
+      "device_id": "dev_plate_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_readout"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1038/s41586-026-10790-3",
+  "initial_liquids_ul": {
+    "spec_alphalisa_bead_vial": {
+      "alphalisa_bead_mix": 500
+    },
+    "spec_alphalisa_plate": {
+      "ppat_nudt5_tracer_complex": 125
+    },
+    "spec_ppat_assay_plate": {
+      "ppat_nudt5_reaction_mix": 150
+    },
+    "spec_ppat_substrate_vial": {
+      "ppat_substrate_mix": 500
+    },
+    "spec_ref_buffer_plate": {
+      "hepes_assay_buffer": 250
+    }
+  },
+  "journal": "Nature",
+  "operations": [
+    {
+      "category": "calibration_and_control",
+      "control_role": "reference",
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "First, 5 uL of nucleotide dilution was added to each well, followed by 5 uL of buffer or NUDT5 (Cf = 10 uM)... Reactions were diluted 1:100 in 10 mM HEPES-NaOH pH 7.5, and 20 uL of dilution was transferred to a white 384-well microplate (Corning, 3752)... luminescence signal was measured on a Perkin Elmer EnVision microplate reader.",
+      "op_id": "op_plate_reader_ppat_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve the buffer-only reference microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Pick up the buffer-only reference control microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Carry reference microplate to the optical readout workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Mount the buffer-only reference microplate onto the plate reader carrier.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid prior to luminescence baseline acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "assay_mode",
+            "value": "glutamate_glo_luminescence"
+          },
+          "description": "Configure microplate reader mode to Glutamate-Glo luminescence for baseline acquisition.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set plate reader chamber temperature to 25 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire luminescence optical baseline using the buffer-only reference plate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for luminescence baseline acquisition cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read and log luminescence baseline reference signal from the plate reader.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid after baseline measurement.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Unmount the reference control microplate from the plate reader.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the reference microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_buffer_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reference control microplate back onto the preparation workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_buffer_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "Plate Reader Luminescence Baseline with Buffer Reference Plate"
+    },
+    {
+      "category": "reaction_setup_and_thermocycling",
+      "control_role": null,
+      "device_id": "dev_thermocycler",
+      "methods_evidence": "PPAT activity assays monitoring glutamate formation were performed in 96-well PCR plates at a final volume of 20 uL... Reaction components were incubated at room temperature for 30 min, then initiated by adding 5 uL of 4x substrate mixture containing PRPP (Cf = 1 mM; Sigma-Aldrich) and glutamine (Cf = 4 mM; Sigma-Aldrich)... Reactions proceeded for 8 min at 37 °C in a thermocycler and were quenched at 98 °C for 2 min.",
+      "op_id": "op_ppat_substrate_setup_and_thermocycle",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_plate_reader_ppat_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid-handling preparation workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_volume_per_well_ul",
+            "value": 5
+          },
+          "description": "Set pipetting station dispense volume to 5 uL per well (50 uL total across 10 reaction wells).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the liquid-handling pipetting station before substrate transfer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming cycle to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load a fresh sterile pipette tip for 4x PRPP/glutamine substrate transfer.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ppat_substrate_mix",
+            "source_id": "spec_ppat_substrate_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of 4x PRPP (1 mM final) and glutamine (4 mM final) substrate mix.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ppat_assay_plate",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of 4x substrate mix into the pre-incubated PPAT/NUDT5 reaction plate (20 uL final per well).",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and change pipette tip after completing substrate addition.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Pick up the PPAT enzymatic assay microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_reaction"
+          },
+          "description": "Transport the PPAT assay plate to the thermal reaction workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Open the programmable PCR thermocycler lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Mount the PPAT assay microplate into the thermocycler block.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Close the thermocycler heated lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "reaction_temp_c",
+            "value": 37
+          },
+          "description": "Set enzymatic catalysis step temperature to 37 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "reaction_time_min",
+            "value": 8
+          },
+          "description": "Set enzymatic catalysis hold duration to 8 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "quench_temp_c",
+            "value": 98
+          },
+          "description": "Set thermal quench step temperature to 98 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "quench_time_min",
+            "value": 2
+          },
+          "description": "Set thermal quench duration to 2 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Start the 37 °C reaction and 98 °C quench thermocycler program.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "duration_s": 3
+          },
+          "description": "Wait for thermocycler catalysis and heat-quench program to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Read thermocycler completion status and temperature log.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Open the thermocycler lid after heat quench.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Unmount the quenched PPAT assay plate from the thermocycler.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Close the thermocycler lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the quenched PPAT plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ppat_assay_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the quenched PPAT assay plate back onto the preparation workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ppat_substrate_vial",
+        "spec_ppat_assay_plate"
+      ],
+      "station_id": "ws_reaction",
+      "title": "PPAT 4x Substrate Addition and Thermocycler Catalysis/Quench"
+    },
+    {
+      "category": "optical_readout",
+      "control_role": null,
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "Reactions were diluted 1:100 in 10 mM HEPES-NaOH pH 7.5, and 20 uL of dilution was transferred to a white 384-well microplate (Corning, 3752). Then, 5 uL of Glutamate-Glo reagent (Promega, J7021) was added to each well and incubated for 2 h, and luminescence signal was measured on a Perkin Elmer EnVision microplate reader.",
+      "op_id": "op_ppat_luminescence_readout",
+      "requires_background_of": [
+        "dev_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_plate_reader_ppat_baseline",
+        "op_ppat_substrate_setup_and_thermocycle"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to collect the PPAT assay plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Pick up the PPAT luminescence assay microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Carry the PPAT assay plate to the optical readout workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Mount the PPAT assay microplate in the plate reader.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid before acquiring luminescence.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "assay_mode",
+            "value": "glutamate_glo_luminescence"
+          },
+          "description": "Set plate reader acquisition mode to Glutamate-Glo luminescence.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "reagent_incubation_h",
+            "value": 2
+          },
+          "description": "Record the 2 h Glutamate-Glo incubation parameter prior to readout.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire PPAT glutamate-formation luminescence signal across assay wells.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for luminescence acquisition scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read luminescence measurements from the microplate reader.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid after luminescence measurement.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ppat_assay_plate"
+          },
+          "description": "Unmount the PPAT assay plate from the plate reader.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the PPAT assay plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ppat_assay_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the PPAT assay plate back onto the preparation workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ppat_assay_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "PPAT Assay Luminescence Readout"
+    },
+    {
+      "category": "liquid_handling_and_incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "PPAT-V5-TwinStrep (125 nM) was incubated with N-terminally tagged wild-type NUDT5(6xHis-HA) (125 nM)... After a 4-h incubation at 25 °C, binding reactions were diluted to a final concentration of 25 nM of each component, and 12.5 uL of the dilution was mixed with 12.5 uL of 2x AlphaLisa bead mixture in binding buffer containing Strep-Tactin donor beads (40 ug/mL; Revvity, 6760002S) and anti-HA acceptor beads (20 ug/mL; Revvity, AL170C) in a light-grey 384-well plate (Revvity, 6057350)... After a 30-min incubation at 25 °C, the AlphaLisa signal was read.",
+      "op_id": "op_alphalisa_bead_addition_and_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_ppat_luminescence_readout"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation for AlphaLisa bead dispensing.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_volume_per_well_ul",
+            "value": 12.5
+          },
+          "description": "Set pipetting station dispense volume to 12.5 uL per well (125 uL total across 10 wells).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load a fresh sterile pipette tip before aspirating AlphaLisa donor/acceptor bead mix.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "alphalisa_bead_mix",
+            "source_id": "spec_alphalisa_bead_vial",
+            "volume_ul": 125
+          },
+          "description": "Aspirate 125 uL of 2x AlphaLisa Strep-Tactin donor (40 ug/mL) and anti-HA acceptor (20 ug/mL) bead mix.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_alphalisa_plate",
+            "volume_ul": 125
+          },
+          "description": "Dispense 125 uL of 2x AlphaLisa bead mixture into the diluted PPAT-NUDT5 complex microplate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace pipette tip after AlphaLisa bead addition to prevent cross-contamination.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Pick up the AlphaLisa assay microplate for thermal incubation.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_reaction"
+          },
+          "description": "Transport the AlphaLisa microplate to the incubator workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the thermal incubator chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Mount the AlphaLisa assay microplate inside the incubator.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid prior to 25 °C incubation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set incubator chamber temperature to 25 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "incubation_time_min",
+            "value": 30
+          },
+          "description": "Set AlphaLisa bead-binding incubation duration to 30 min.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start the 30 min 25 °C AlphaLisa bead incubation cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 3
+          },
+          "description": "Wait for AlphaLisa bead incubation cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Read incubator status and temperature log after incubation.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open the incubator lid after the 30 min incubation.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Unmount the AlphaLisa assay microplate from the incubator.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close the incubator lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the incubated AlphaLisa microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alphalisa_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the incubated AlphaLisa microplate back onto the preparation workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alphalisa_bead_vial",
+        "spec_alphalisa_plate"
+      ],
+      "station_id": "ws_reaction",
+      "title": "AlphaLisa 2x Bead Addition and 25 °C Incubation"
+    },
+    {
+      "category": "calibration_and_control",
+      "control_role": "reference",
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "For the measurement without supplemented AMP, tagged PPAT and NUDT5 tracer complex components were incubated at 250 nM each... After a 30-min incubation at 25 °C, the AlphaLisa signal was read using a Perkin Elmer EnVision microplate reader.",
+      "op_id": "op_plate_reader_alphalisa_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_alphalisa_bead_addition_and_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve the reference control microplate for AlphaLisa baseline.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Pick up the buffer-only and no-AMP reference control microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Carry reference microplate to the optical readout workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Mount the reference control microplate onto the plate reader carrier.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid prior to AlphaLisa baseline acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "assay_mode",
+            "value": "alphalisa_proximity"
+          },
+          "description": "Configure microplate reader mode to AlphaLisa proximity for baseline acquisition.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set plate reader chamber temperature to 25 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire AlphaLisa optical baseline using the reference control plate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for AlphaLisa baseline acquisition cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read and log AlphaLisa baseline reference signal from the plate reader.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid after AlphaLisa baseline measurement.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_buffer_plate"
+          },
+          "description": "Unmount the reference control microplate from the plate reader.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the reference microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_buffer_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reference control microplate back onto the preparation workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_buffer_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "Plate Reader AlphaLisa Baseline with Reference Plate"
+    },
+    {
+      "category": "optical_readout",
+      "control_role": null,
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "After a 30-min incubation at 25 °C, the AlphaLisa signal was read using a Perkin Elmer EnVision microplate reader.",
+      "op_id": "op_alphalisa_optical_readout",
+      "requires_background_of": [
+        "dev_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_plate_reader_alphalisa_baseline",
+        "op_alphalisa_bead_addition_and_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to pick up the incubated AlphaLisa microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Pick up the AlphaLisa interaction assay microplate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_readout"
+          },
+          "description": "Carry the AlphaLisa microplate to the optical readout workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Mount the AlphaLisa microplate onto the plate reader carrier.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid prior to AlphaLisa readout.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "assay_mode",
+            "value": "alphalisa_proximity"
+          },
+          "description": "Set plate reader mode to AlphaLisa donor-acceptor proximity readout.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set plate reader chamber temperature to 25 °C.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire AlphaLisa proximity signal from the PPAT-NUDT5 complex microplate.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for AlphaLisa optical acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read AlphaLisa binding and competition signal data from the plate reader.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open the microplate reader lid after AlphaLisa acquisition.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_alphalisa_plate"
+          },
+          "description": "Unmount the AlphaLisa microplate from the plate reader.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close the microplate reader lid for clean closeout.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation with the AlphaLisa microplate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_alphalisa_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the AlphaLisa microplate back onto the preparation workstation so all ports are unloaded and robot hands are empty.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alphalisa_plate"
+      ],
+      "station_id": "ws_readout",
+      "title": "AlphaLisa Optical Proximity Readout"
+    }
+  ],
+  "paper_id": "p_pmc13421311_purine_metabolite_glues",
+  "pmcid": "PMC13421311",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "Buffer-Only and No-AMP Reference Control Microplate",
+      "specimen_id": "spec_ref_buffer_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "PPAT Enzymatic and Luminescence Assay Microplate",
+      "specimen_id": "spec_ppat_assay_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "AlphaLisa PPAT-NUDT5 Interaction Microplate",
+      "specimen_id": "spec_alphalisa_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "4x PRPP and Glutamine Substrate Mixture Vial",
+      "specimen_id": "spec_ppat_substrate_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "2x AlphaLisa Strep-Tactin Donor and Anti-HA Acceptor Bead Vial",
+      "specimen_id": "spec_alphalisa_bead_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_reaction",
+    "ws_readout"
+  ],
+  "title": "Metabolite glues as a means of purine sensing and chemotherapeutic response",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13421311_purine_metabolite_glues",
+      "pmcid": "PMC13421311",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 110,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 81.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 95.16,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 124.5,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 135,
+          "sim_time_s": 107.39,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_reaction",
+          "ws_readout"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_reaction": "fixed_0",
+          "ws_readout": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 80,
+        "mobile_step_count": 49,
+        "fixed_step_ratio": 0.6202
+      }
+    }
+  }
+}

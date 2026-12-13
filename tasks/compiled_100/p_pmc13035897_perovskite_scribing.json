@@ -1,0 +1,1149 @@
+{
+  "declared_unknowns": [
+    "Exact precursor solution volume dispensed per small-area Glass/ITO/SnO2 substrate prior to 8000 rpm spin-coating (modeled as 50 uL per substrate)",
+    "Exact FTIR background reference substrate identity (abstracted as Blank Glass/ITO Reference Standard)",
+    "Downstream n-i-p device-completion steps (2 mg/mL PEAI passivation spin-coating/annealing, 90 mg/mL Spiro-OMeTAD HTL spin-coating, 100 nm Ag evaporation at 3.5 x 10^-4 Pa) and J-V testing are intentionally scoped out of this 6-operation perovskite film crystallization protocol",
+    "Large-area submodule slot-die coating and 365 nm picosecond laser scribing (P1/P2/P3 fluence, pulse energy, repetition rate, scan speed, and scribe line widths/pitches) are outside this small-area film protocol",
+    "Plasma cleaner RF power, process gas, and chamber pressure (only 10 min duration reported)"
+  ],
+  "devices": [
+    {
+      "device_id": "pip_dosing_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "spin_coater_1",
+      "device_type": "spin_coater",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "anneal_hotplate_1",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "ftir_microscope_1",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-026-69685-6",
+  "initial_liquids_ul": {
+    "substrate_control_psc": {},
+    "substrate_target_psc": {},
+    "vial_control_precursor": {
+      "control_perovskite_precursor": 1000
+    },
+    "vial_target_precursor": {
+      "bdecl_perovskite_precursor": 1000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "pip_dosing_deck",
+      "methods_evidence": "Control precursor formulation without BDECl (1.55 mmol PbI2, 1.5 mmol FAI, 0.3 mmol MACl in 1 mL DMF:NMP 8.5:1.5 v/v) compared against target formulation with 0.03 mmol BDECl in 1 mL DMF:NMP 8.5:1.5 v/v, dispensed onto Glass/ITO/SnO2 substrates.",
+      "op_id": "op_1_dispense_precursors",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck",
+            "key": "dmf_nmp_ratio",
+            "value": "8.5:1.5"
+          },
+          "description": "Set DMF:NMP carrier solvent ratio parameter to 8.5:1.5 v/v",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck",
+            "key": "bdecl_target_mmol_ml",
+            "value": 0.03
+          },
+          "description": "Set target BDECl additive stoichiometry to 0.03 mmol/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Prime pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Install fresh pipette tip before aspirating control precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "control_perovskite_precursor",
+            "source_id": "vial_control_precursor",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of control perovskite precursor solution (without BDECl)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "substrate_control_psc",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of control precursor onto Glass/ITO/SnO2 control substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Change pipette tip to prevent cross-contamination before aspirating BDECl-modified precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "bdecl_perovskite_precursor",
+            "source_id": "vial_target_precursor",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of target BDECl-modified perovskite precursor solution (0.03 mmol/mL BDECl)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "substrate_target_psc",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of BDECl-modified precursor onto Glass/ITO/SnO2 target substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Eject used pipette tip after substrate dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Run automated liquid-handling confirmation cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pip_dosing_deck",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station dosing sequence completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "pip_dosing_deck"
+          },
+          "description": "Stop pipetting station after dosing completion",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "vial_control_precursor",
+        "vial_target_precursor",
+        "substrate_control_psc",
+        "substrate_target_psc"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense Control and 0.03 mmol/mL BDECl Precursors onto Substrates"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "spin_coater_1",
+      "methods_evidence": "The perovskite films are obtained by spin-coating the perovskite precursor onto an ITO/SnO2 substrate at 8000 rpm for 45 s.",
+      "op_id": "op_2_spin_coat_perovskite",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dispense_precursors"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid before fetching control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve dosed control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Pick up dosed Glass/ITO/SnO2 control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return to fabrication workstation with control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Mount control substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid before spinning control film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "spin_speed_rpm",
+            "value": 8000
+          },
+          "description": "Set spin speed to 8000 rpm for control perovskite film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "spin_duration_s",
+            "value": 45
+          },
+          "description": "Set spin duration to 45 s for control perovskite film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Start spin-coating of control perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "duration_s": 2
+          },
+          "description": "Wait for 8000 rpm spin-coating sequence on control substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Stop spin coater after control film cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid to unload control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Unmount spin-coated control substrate from chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place spin-coated control substrate onto fabrication benchtop",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve dosed target substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Pick up dosed Glass/ITO/SnO2 target substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Return to fabrication workstation with target substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Mount target substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid before spinning target film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "spin_speed_rpm",
+            "value": 8000
+          },
+          "description": "Set spin speed to 8000 rpm for BDECl-modified target film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "key": "spin_duration_s",
+            "value": 45
+          },
+          "description": "Set spin duration to 45 s for BDECl-modified target film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Start spin-coating of BDECl-modified target perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "duration_s": 2
+          },
+          "description": "Wait for 8000 rpm spin-coating sequence on target substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "spin_coater_1"
+          },
+          "description": "Stop spin coater after target film cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Open spin coater lid to unload target substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Unmount spin-coated target substrate from chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place spin-coated target substrate onto fabrication benchtop",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "spin_coater_1"
+          },
+          "description": "Close spin coater lid after unloading both substrates",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "substrate_control_psc",
+        "substrate_target_psc"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Spin-Coat Control and BDECl-Modified Perovskite Films"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "anneal_hotplate_1",
+      "methods_evidence": "The films are annealed at 150 °C for 10 min.",
+      "op_id": "op_3_thermal_anneal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_spin_coat_perovskite"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Pick up spin-coated control perovskite substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Mount control substrate onto digital hotplate stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "key": "temperature_c",
+            "value": 150
+          },
+          "description": "Set annealing temperature to 150 C for control film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "key": "duration_min",
+            "value": 10
+          },
+          "description": "Set annealing duration to 10 min for control film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "anneal_hotplate_1"
+          },
+          "description": "Start thermal annealing of control perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "duration_s": 2
+          },
+          "description": "Wait for thermal annealing of control film to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "anneal_hotplate_1"
+          },
+          "description": "Stop hotplate heating after control film annealing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Unmount annealed control substrate from hotplate stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place annealed control substrate on fabrication benchtop",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Pick up spin-coated BDECl-modified target substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Mount target substrate onto digital hotplate stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "key": "temperature_c",
+            "value": 150
+          },
+          "description": "Set annealing temperature to 150 C for target film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "key": "duration_min",
+            "value": 10
+          },
+          "description": "Set annealing duration to 10 min for target film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "anneal_hotplate_1"
+          },
+          "description": "Start thermal annealing of BDECl-modified target perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "duration_s": 2
+          },
+          "description": "Wait for thermal annealing of target film to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "anneal_hotplate_1"
+          },
+          "description": "Stop hotplate heating after target film annealing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "anneal_hotplate_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Unmount annealed target substrate from hotplate stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place annealed target substrate on fabrication benchtop",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "substrate_control_psc",
+        "substrate_target_psc"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Thermally Anneal Control and Target Perovskite Films at 150 C"
+    },
+    {
+      "category": "background",
+      "control_role": "reference",
+      "device_id": "ftir_microscope_1",
+      "methods_evidence": "Fourier Transform Infrared (FTIR) Microscope (Thermo Fisher Scientific/Nicolet iN10, cooled detector): 12 s collection, 64 scans, 50 x 50 um^2 step, 4000-675 cm-1 range.",
+      "op_id": "op_4_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid for reference standard loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "ref_ito_blank"
+          },
+          "description": "Pick up blank Glass/ITO reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "ref_ito_blank"
+          },
+          "description": "Mount blank reference standard into FTIR sample compartment",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid before acquiring background spectrum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "wavenumber_min_cm1",
+            "value": 675
+          },
+          "description": "Set minimum wavenumber to 675 cm-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "description": "Set maximum wavenumber to 4000 cm-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "scans",
+            "value": 64
+          },
+          "description": "Set FTIR scan count to 64 scans",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Acquire FTIR reference background spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Read FTIR background spectrum baseline data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid to remove reference standard",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "ref_ito_blank"
+          },
+          "description": "Unmount blank reference standard from FTIR compartment",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "ref_ito_blank",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place blank reference standard back on characterization station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid after unloading reference standard",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "ref_ito_blank"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Acquire FTIR Reference Background Spectrum on Blank ITO Standard"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "ftir_microscope_1",
+      "methods_evidence": "FTIR: 12 s collection, 64 scans, 50 x 50 um^2 step, 4000-675 cm-1 range comparing control perovskite film without BDECl against BDECl-modified target film.",
+      "op_id": "op_5_ftir_control_film",
+      "requires_background_of": [
+        "ftir_microscope_1"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_thermal_anneal",
+        "op_4_ftir_background_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid before retrieving control film",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to fetch annealed control film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Pick up annealed control perovskite substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Return to characterization workstation with control film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Mount annealed control substrate in FTIR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid before measuring control film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "step_size_um",
+            "value": 50
+          },
+          "description": "Set FTIR spatial mapping step size to 50 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "collection_time_s",
+            "value": 12
+          },
+          "description": "Set FTIR collection time to 12 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Measure FTIR sample spectrum on control perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR acquisition on control film",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Read FTIR spectral output for control perovskite film",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid to unload control film",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "substrate_control_psc"
+          },
+          "description": "Unmount control substrate from FTIR compartment",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_control_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place control substrate onto characterization benchtop",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid after unloading control film",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "substrate_control_psc"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FTIR Measurement of Control Perovskite Film (Without BDECl)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "ftir_microscope_1",
+      "methods_evidence": "FTIR: 12 s collection, 64 scans, 50 x 50 um^2 step, 4000-675 cm-1 range on BDECl-modified perovskite film to probe crystallization regulation.",
+      "op_id": "op_6_ftir_target_film",
+      "requires_background_of": [
+        "ftir_microscope_1"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_thermal_anneal",
+        "op_4_ftir_background_reference",
+        "op_5_ftir_control_film"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid before retrieving BDECl target film",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to fetch annealed target film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Pick up annealed BDECl-modified target perovskite substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Return to characterization workstation with target film",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Mount annealed BDECl-modified target substrate in FTIR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid before measuring target film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "step_size_um",
+            "value": 50
+          },
+          "description": "Set FTIR spatial mapping step size to 50 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "key": "collection_time_s",
+            "value": 12
+          },
+          "description": "Set FTIR collection time to 12 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Measure FTIR sample spectrum on BDECl-modified target perovskite film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR acquisition on target film",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Read FTIR spectral output for BDECl-modified target film",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Open FTIR spectrometer lid to unload target film",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1",
+            "object_id": "substrate_target_psc"
+          },
+          "description": "Unmount target substrate from FTIR compartment",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "substrate_target_psc",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place target substrate onto characterization benchtop",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "ftir_microscope_1"
+          },
+          "description": "Close FTIR spectrometer lid after unloading target film",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "substrate_target_psc"
+      ],
+      "station_id": "ws_characterization",
+      "title": "FTIR Measurement of BDECl-Modified Target Perovskite Film"
+    }
+  ],
+  "paper_id": "p_pmc13035897_perovskite_scribing",
+  "pmcid": "PMC13035897",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Control Perovskite Precursor Vial (1.55 mmol PbI2, 1.5 mmol FAI, 0.3 mmol MACl in 1 mL DMF:NMP 8.5:1.5)",
+      "specimen_id": "vial_control_precursor"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Target BDECl-Modified Precursor Vial (1.55 mmol PbI2, 1.5 mmol FAI, 0.3 mmol MACl + 0.03 mmol BDECl in 1 mL DMF:NMP 8.5:1.5)",
+      "specimen_id": "vial_target_precursor"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Small-Area Glass/ITO/SnO2 Control Substrate (Without BDECl)",
+      "specimen_id": "substrate_control_psc"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Small-Area Glass/ITO/SnO2 Target Substrate (0.03 mmol/mL BDECl)",
+      "specimen_id": "substrate_target_psc"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Blank Glass/ITO Reference Standard",
+      "specimen_id": "ref_ito_blank"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fabrication",
+    "ws_characterization"
+  ],
+  "title": "Regulating perovskite crystallization kinetics at laser scribe lines for efficient and stable perovskite modules",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13035897_perovskite_scribing",
+      "pmcid": "PMC13035897",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 109,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 69.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 79.49,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 95.62,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 73.02,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fabrication",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_fabrication": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 86,
+        "mobile_step_count": 28,
+        "fixed_step_ratio": 0.7544
+      }
+    }
+  }
+}

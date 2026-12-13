@@ -1,0 +1,1691 @@
+{
+  "declared_unknowns": [
+    "Provided Methods excerpt truncates early in the Materials section; low-level synthesis, fabrication, and instrument operating parameters below are omitted from the excerpt while quantitative compositional and structural/functional metrics are grounded in Agent 1's extracted Results/Stages summary",
+    "ZIF-8 synthesis stoichiometry, solvent, temperature, stirring rpm, and duration (not stated in provided excerpt)",
+    "TiO2 fluorination reagent identity, concentration, reaction temperature, and duration (not stated in provided excerpt)",
+    "PLA spinning solution solvent, polymer concentration (wt%), mixing temperature, rpm, and duration (not stated in provided excerpt)",
+    "Electrospinning settings: applied voltage (kV), solution flow rate (mL·h^-1), tip-to-collector distance (cm), collector speed (rpm), needle gauge, ambient temperature, and humidity (not stated in provided excerpt)",
+    "Electrospray settings: applied voltage (kV), suspension flow rate (mL·h^-1), nozzle-to-collector distance (cm), and spray duration (not stated in provided excerpt)",
+    "FTIR mode (e.g., ATR), resolution (cm^-1), and scan count (not stated in provided excerpt)",
+    "XRD X-ray source wavelength, voltage/current, angular scan range, and scan rate (not stated in provided excerpt)",
+    "Tensile test strip dimensions, gauge length, and crosshead speed (mm·min^-1) (not stated in provided excerpt)",
+    "Surface potential measurement instrument probe bias, standoff distance, and ambient humidity (not stated in provided excerpt)",
+    "Auxiliary off-cell assays omitted from the 5-device cell: SEM/elemental mapping, TGA/DSC, XPS, N2 adsorption-desorption BET surface area, WVTR (4018 g·m^-2·d^-1), air permeability (>60 mm·s^-1 at 100 Pa), PM0.3 filtration/pressure drop (99.3%, 51.9 Pa), and antibacterial/biodegradability protocols (parameters not stated in provided excerpt)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_fab_station",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_spectroscopy"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_spectroscopy"
+    },
+    {
+      "device_id": "dev_tensile",
+      "device_type": "tensile_tester",
+      "station_id": "ws_testing"
+    },
+    {
+      "device_id": "dev_surface_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_testing"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-72873-z",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The Fourier-transform infrared (FTIR) spectra in Fig. 2g–j reveal the characteristic functional groups of MRSD-PLA across 4000–650 cm−1 (overview), 1500–1300 cm−1, 1250–1150 cm−1, and 1160–1020 cm−1 (independent instrument background reference prior to membrane spectra acquisition).",
+      "op_id": "op_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation for independent FTIR background scan",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_min_cm1",
+            "value": 650
+          },
+          "description": "Set FTIR minimum wavenumber to 650 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "description": "Set FTIR maximum wavenumber to 4000 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ftir_gold_ref"
+          },
+          "description": "Pick up the gold background reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ftir_gold_ref"
+          },
+          "description": "Mount gold reference standard in FTIR sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid prior to background acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR background reference spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR background acquisition status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ftir_gold_ref"
+          },
+          "description": "Unmount gold reference standard from FTIR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ftir_gold_ref",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place gold reference standard back onto spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ftir_gold_ref"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Collect independent FTIR gold background reference spectrum (4000-650 cm^-1)"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab_station",
+      "methods_evidence": "Using an electrospinning-electrospray technique, we fabricated membranes with anchored F-TiO2 at mass fractions of 0% (P-PLA baseline control, no ZIF-8), 2%, 4% (MRSD-PLA4, corresponding ZIF-8 mass fraction 22.2%), and 6% onto non-woven cellulose fabrics (60 g·m−2) (reported in Agent 1 extracted stage/control summary; Materials excerpt truncated before synthesis parameters).",
+      "op_id": "op_fabricate_control_and_meta_membranes",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "ftio2_mass_fraction_pct",
+            "value": 0
+          },
+          "description": "Set F-TiO2 mass fraction to 0% for pristine P-PLA control membrane",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "zif8_mass_fraction_pct",
+            "value": 0
+          },
+          "description": "Set ZIF-8 mass fraction to 0% for pristine P-PLA control membrane",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "substrate_areal_density_gsm",
+            "value": 60
+          },
+          "description": "Set non-woven cellulose substrate areal density to 60 g·m^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication chamber lid to load P-PLA control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control substrate onto collector stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Fabricate pristine P-PLA control membrane via electrospinning",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "duration_s": 2
+          },
+          "description": "Wait for P-PLA control membrane fabrication to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Read fabrication telemetry for P-PLA control membrane",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount fabricated P-PLA control membrane coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place fabricated P-PLA control membrane on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "ftio2_mass_fraction_pct",
+            "value": 4
+          },
+          "description": "Set F-TiO2 electrospray mass fraction to 4% for MRSD-PLA4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "zif8_mass_fraction_pct",
+            "value": 22.2
+          },
+          "description": "Set corresponding ZIF-8 mass fraction to 22.2% for MRSD-PLA4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "key": "substrate_areal_density_gsm",
+            "value": 60
+          },
+          "description": "Confirm non-woven cellulose substrate areal density at 60 g·m^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication chamber lid to load MRSD-PLA4 substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 collector substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 substrate onto collector stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication chamber lid before starting coupled deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_station"
+          },
+          "description": "Start coupled electrospinning-electrospray fabrication of MRSD-PLA4",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "duration_s": 2.5
+          },
+          "description": "Wait for MRSD-PLA4 electrospinning-electrospray cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Read fabrication telemetry for MRSD-PLA4 membrane",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Open fabrication chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount fabricated MRSD-PLA4 membrane coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place fabricated MRSD-PLA4 membrane on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_station"
+          },
+          "description": "Close fabrication chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_p_pla_control",
+        "spec_mrsd_pla4_membrane"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Fabricate P-PLA control and MRSD-PLA4 composite membranes"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "P-PLA (pristine PLA nanofiber membrane, 0% F-TiO2, no ZIF-8) used as baseline control across FTIR; The Fourier-transform infrared (FTIR) spectra in Fig. 2g–j reveal characteristic functional groups of MRSD-PLA across 4000–650 cm−1 (overview), 1500–1300 cm−1, 1250–1150 cm−1, and 1160–1020 cm−1 with key peaks at 3135, 2928, 1750, 1480, 1383, 1180, and 1080 cm−1.",
+      "op_id": "op_ftir_control_and_sample",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_ftir_background_reference",
+        "op_fabricate_control_and_meta_membranes"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to collect P-PLA control membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport P-PLA control membrane to spectroscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Stage P-PLA control membrane on spectroscopy bench before opening FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_min_cm1",
+            "value": 650
+          },
+          "description": "Set FTIR minimum wavenumber to 650 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavenumber_max_cm1",
+            "value": 4000
+          },
+          "description": "Set FTIR maximum wavenumber to 4000 cm^-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control membrane in FTIR stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Measure baseline FTIR spectrum of P-PLA control membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for P-PLA FTIR acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read P-PLA control FTIR spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount P-PLA control membrane from FTIR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place P-PLA control membrane onto spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to retrieve MRSD-PLA4 membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport MRSD-PLA4 membrane to spectroscopy workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Stage MRSD-PLA4 membrane on spectroscopy bench before opening FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 membrane in FTIR stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Measure FTIR spectrum of MRSD-PLA4 composite membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for MRSD-PLA4 FTIR acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read MRSD-PLA4 FTIR spectrum and compare functional group peaks against P-PLA",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount MRSD-PLA4 membrane from FTIR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place MRSD-PLA4 membrane onto spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_p_pla_control",
+        "spec_mrsd_pla4_membrane"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire FTIR spectra for P-PLA control and MRSD-PLA4 meta-membrane"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "P-PLA (pristine PLA nanofiber membrane, 0% F-TiO2, no ZIF-8) used as baseline control across XRD; X-ray diffraction (XRD) analysis was employed to verify the successful incorporation of ZIF-8, showing characteristic ZIF-8 peaks at 7.3°, 10.5°, and 12.8° corresponding to the (011), (002), and (112) crystal planes.",
+      "op_id": "op_xrd_control_and_sample",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_fabricate_control_and_meta_membranes",
+        "op_ftir_control_and_sample"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation for XRD alignment and diffraction measurement",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "target_peak_011_deg",
+            "value": 7.3
+          },
+          "description": "Configure ZIF-8 (011) diagnostic peak monitor at 7.3 degrees 2-theta",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "target_peak_002_deg",
+            "value": 10.5
+          },
+          "description": "Configure ZIF-8 (002) diagnostic peak monitor at 10.5 degrees 2-theta",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "target_peak_112_deg",
+            "value": 12.8
+          },
+          "description": "Configure ZIF-8 (112) diagnostic peak monitor at 12.8 degrees 2-theta",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer with enclosure lid closed",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD alignment calibration to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid to load P-PLA control membrane",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control membrane onto XRD sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid before X-ray acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire baseline XRD pattern of P-PLA control membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for P-PLA control XRD scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read P-PLA control XRD pattern verifying absence of ZIF-8 reflections",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount P-PLA control membrane from XRD holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place P-PLA control membrane onto spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid to load MRSD-PLA4 membrane",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 membrane onto XRD sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid before X-ray acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD pattern of MRSD-PLA4 membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for MRSD-PLA4 XRD scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read MRSD-PLA4 XRD pattern verifying ZIF-8 peaks at 7.3°, 10.5°, and 12.8°",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount MRSD-PLA4 membrane from XRD holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place MRSD-PLA4 membrane onto spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_p_pla_control",
+        "spec_mrsd_pla4_membrane"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Align XRD and compare crystal phases of P-PLA control vs MRSD-PLA4"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "Compared with P-PLA, MRSD-PLA demonstrated higher tensile strength and elastic modulus in both horizontal and vertical sampling orientations (Supplementary Fig. 5).",
+      "op_id": "op_tensile_biaxial_comparison",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_fabricate_control_and_meta_membranes",
+        "op_xrd_control_and_sample"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to mechanical and functional testing workstation to zero tensile load cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "sampling_orientation",
+            "value": "horizontal"
+          },
+          "description": "Set sampling orientation to horizontal for P-PLA control test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell before loading P-PLA control specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1
+          },
+          "description": "Wait for tensile load-cell zeroing to settle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to pick up P-PLA control membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport P-PLA control membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control membrane in tensile grips (horizontal orientation)",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Run horizontal tensile test on P-PLA control membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1.5
+          },
+          "description": "Wait for P-PLA horizontal tensile test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read horizontal tensile strength and elastic modulus of P-PLA control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount P-PLA control membrane from tensile grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Return to spectroscopy workstation to stage P-PLA control safely before re-zeroing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place P-PLA control membrane on spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to testing workstation to configure vertical orientation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "sampling_orientation",
+            "value": "vertical"
+          },
+          "description": "Set sampling orientation to vertical for P-PLA control test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell before vertical P-PLA test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1
+          },
+          "description": "Wait for tensile load-cell zeroing to settle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to pick up P-PLA control membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport P-PLA control membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control membrane in tensile grips (vertical orientation)",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Run vertical tensile test on P-PLA control membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1.5
+          },
+          "description": "Wait for P-PLA vertical tensile test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read vertical tensile strength and elastic modulus of P-PLA control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount P-PLA control membrane from tensile grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Return P-PLA control membrane to spectroscopy bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place P-PLA control membrane on spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to testing workstation to configure horizontal orientation for MRSD-PLA4",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "sampling_orientation",
+            "value": "horizontal"
+          },
+          "description": "Set sampling orientation to horizontal for MRSD-PLA4 test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell before loading MRSD-PLA4",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1
+          },
+          "description": "Wait for tensile load-cell zeroing to settle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to pick up MRSD-PLA4 membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport MRSD-PLA4 membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 membrane in tensile grips (horizontal orientation)",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Run horizontal tensile test on MRSD-PLA4 membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1.5
+          },
+          "description": "Wait for MRSD-PLA4 horizontal tensile test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read horizontal tensile strength and elastic modulus of MRSD-PLA4",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount MRSD-PLA4 membrane from tensile grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Return MRSD-PLA4 membrane to spectroscopy bench before re-zeroing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place MRSD-PLA4 membrane on spectroscopy bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to testing workstation to configure vertical orientation for MRSD-PLA4",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "sampling_orientation",
+            "value": "vertical"
+          },
+          "description": "Set sampling orientation to vertical for MRSD-PLA4 test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell before vertical MRSD-PLA4 test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1
+          },
+          "description": "Wait for tensile load-cell zeroing to settle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to pick up MRSD-PLA4 membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport MRSD-PLA4 membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 membrane in tensile grips (vertical orientation)",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Run vertical tensile test on MRSD-PLA4 membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 1.5
+          },
+          "description": "Wait for MRSD-PLA4 vertical tensile test to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read vertical tensile strength and elastic modulus of MRSD-PLA4",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount MRSD-PLA4 membrane from tensile grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Return MRSD-PLA4 membrane to spectroscopy bench for staging before surface potential test",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place MRSD-PLA4 membrane on spectroscopy bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_p_pla_control",
+        "spec_mrsd_pla4_membrane"
+      ],
+      "station_id": "ws_testing",
+      "title": "Zero tensile tester and compare P-PLA vs MRSD-PLA4 in horizontal and vertical orientations"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_surface_prober",
+      "methods_evidence": "PLA@ZIF-8 membrane used as control to decouple ZIF-8 charge storage/WVTR effects from F-TiO2 hydrophobicity, surface potential, and filtration efficiency; synergistic combination with surface-anchored F-TiO2 nanoblocks was crucial for achieving superior hydrophobicity, the highest surface potential, and optimal filtration efficiency (PM0.3 filtration efficiency of 99.3%, pressure drop 51.9 Pa, quality factor 0.11 Pa^-1).",
+      "op_id": "op_surface_potential_electrostatic_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_surface_prober"
+      ],
+      "requires_ops": [
+        "op_fabricate_control_and_meta_membranes",
+        "op_tensile_biaxial_comparison"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to testing workstation to calibrate surface-potential probe stage",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "key": "measurement_mode",
+            "value": "surface_potential"
+          },
+          "description": "Configure electrical probe station for electrostatic surface potential measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "key": "ftio2_mass_fraction_pct",
+            "value": 0
+          },
+          "description": "Log 0% F-TiO2 baseline condition for P-PLA control measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_surface_prober"
+          },
+          "description": "Calibrate electrostatic surface-potential probe while stage is unloaded",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "duration_s": 1
+          },
+          "description": "Wait for probe calibration to settle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to retrieve P-PLA control membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Pick up P-PLA control membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport P-PLA control membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Mount P-PLA control membrane onto surface-potential probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_surface_prober"
+          },
+          "description": "Measure baseline electrostatic surface potential of P-PLA control membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for P-PLA surface-potential acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober"
+          },
+          "description": "Read baseline surface potential value of P-PLA control membrane",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "object_id": "spec_p_pla_control"
+          },
+          "description": "Unmount P-PLA control membrane from probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_p_pla_control",
+            "station_id": "ws_testing"
+          },
+          "description": "Place P-PLA control membrane on testing bench for closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "key": "ftio2_mass_fraction_pct",
+            "value": 4
+          },
+          "description": "Log 4% F-TiO2 condition for MRSD-PLA4 surface-potential measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to spectroscopy workstation to retrieve MRSD-PLA4 membrane",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Pick up MRSD-PLA4 membrane from spectroscopy bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Transport MRSD-PLA4 membrane to testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Mount MRSD-PLA4 membrane onto surface-potential probe stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_surface_prober"
+          },
+          "description": "Measure enhanced electrostatic surface potential of MRSD-PLA4 membrane",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for MRSD-PLA4 surface-potential acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober"
+          },
+          "description": "Read enhanced surface potential verifying ZIF-8/F-TiO2 electrostatic synergy",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_surface_prober",
+            "object_id": "spec_mrsd_pla4_membrane"
+          },
+          "description": "Unmount MRSD-PLA4 membrane from probe stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mrsd_pla4_membrane",
+            "station_id": "ws_testing"
+          },
+          "description": "Place MRSD-PLA4 membrane on testing bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_p_pla_control",
+        "spec_mrsd_pla4_membrane"
+      ],
+      "station_id": "ws_testing",
+      "title": "Calibrate probe and measure electrostatic surface potential of P-PLA vs MRSD-PLA4"
+    }
+  ],
+  "paper_id": "p_pmc13376554_mrsd_pla_membranes",
+  "pmcid": "PMC13376554",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_spectroscopy",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.03,
+      "name": "FTIR_Gold_Background_Reference",
+      "specimen_id": "spec_ftir_gold_ref"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "P_PLA_Pristine_Control_Membrane",
+      "specimen_id": "spec_p_pla_control"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "MRSD_PLA4_Meta_Membrane_Coupon",
+      "specimen_id": "spec_mrsd_pla4_membrane"
+    }
+  ],
+  "stations": [
+    "ws_fabrication",
+    "ws_spectroscopy",
+    "ws_testing"
+  ],
+  "title": "Hierarchically heterogeneous interface structuring strategy for microenvironment-regulating and self-decontaminating biodegradable meta-membranes",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13376554_mrsd_pla_membranes",
+      "pmcid": "PMC13376554",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 183,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 195,
+          "sim_time_s": 149.43,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 195,
+          "sim_time_s": 170.77,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 195,
+          "sim_time_s": 211.54,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 223,
+          "sim_time_s": 166.68,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_spectroscopy",
+          "ws_testing"
+        ],
+        "flexible_stations": [
+          "ws_fabrication"
+        ],
+        "station_owner": {
+          "ws_spectroscopy": "fixed_0",
+          "ws_testing": "fixed_1",
+          "ws_fabrication": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 22,
+        "fixed_step_count": 147,
+        "mobile_step_count": 67,
+        "fixed_step_ratio": 0.6869
+      }
+    }
+  }
+}

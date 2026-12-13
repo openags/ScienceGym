@@ -1,0 +1,1390 @@
+{
+  "declared_unknowns": [
+    "Exact dispensed liquid volumes (uL or mL) for spin-coating DPPT-TT:SEBS, SEBS M1943, and drop-casting SEBS H1062 onto substrates",
+    "Exact temperature, duration, and reagent concentration for OTS surface functionalization of SiO2/Si wafers",
+    "Exact overnight drying duration/temperature for cast SEBS H1062 film and overnight curing duration for PDMS stamp at 60 C",
+    "Exact PDMS stamp transfer pressure, contact dwell time, temperature, and peeling speed during film dry-transfer steps",
+    "Spin-coating speed/duration and annealing details for the DPPT-TT:SEBS film specifically in the fully stretchable transistor and MIS devices",
+    "Vacuum pressure thresholds for OFET and KPFM Ag evaporations (only stretchable gate specifies < 5.0e-6 torr) and shadow mask alignment tolerances",
+    "Optical power/irradiance levels for 830, 635, 520, and 450 nm colored light sources and white LED intensity sweep step values",
+    "Gate/drain voltage sweep ranges, step sizes, scan rates on KEITHLEY 4200/2636B, and LCR meter AC frequency/amplitude"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_glovebox",
+      "device_type": "glovebox",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-71589-4",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "To prepare the semiconductor layer, DPPT-TT and SEBS H1062 were blended at 2:8 weight ratio and dissolved in anhydrous chlorobenzene at 120 °C for 4 h (0.7 wt% total concentration).",
+      "op_id": "op_1_solution_formulation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_blend_vial"
+          },
+          "description": "Pick semiconductor blend vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_blend_vial"
+          },
+          "description": "Mount blend vial onto hotplate stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "temperature_c",
+            "value": 120
+          },
+          "description": "Set dissolution temperature to 120 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "duration_h",
+            "value": 4
+          },
+          "description": "Set dissolution duration to 4 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "concentration_wt_pct",
+            "value": 0.7
+          },
+          "description": "Record blend concentration 0.7 wt% (2:8 DPPT-TT:SEBS H1062)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start heated mixing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for heated dissolution process",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_blend_vial"
+          },
+          "description": "Unmount blend vial from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_blend_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place blend vial back on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_blend_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dissolve DPPT-TT:SEBS H1062 semiconductor blend at 120 C"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "The solution was spin-coated onto the OTS-treated Si wafer with 300 nm of SiO2 layer at 1000 rpm for 1 min... M1943 dielectric spin-coat = 1500 rpm for 1 min (thickness = 1.5 μm).",
+      "op_id": "op_2_spin_coating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_solution_formulation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Pick OTS-treated SiO2/Si OFET wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Mount OFET wafer on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_rpm",
+            "value": 1000
+          },
+          "description": "Set semiconductor spin speed to 1000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_duration_s",
+            "value": 60
+          },
+          "description": "Set spin duration to 60 s (1 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start spin coating OFET semiconductor layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for OFET spin coating completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Unmount OFET wafer from spin coater",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place OFET wafer on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Pick stretchable SEBS H1062 substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Mount stretchable substrate on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_rpm",
+            "value": 1500
+          },
+          "description": "Set M1943 dielectric spin speed to 1500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_duration_s",
+            "value": 60
+          },
+          "description": "Set spin duration to 60 s (1 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start spin coating SEBS M1943 dielectric layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for dielectric spin coating completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Unmount stretchable substrate from spin coater",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place stretchable substrate on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ofet_wafer",
+        "spec_stretchable_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Spin-coat semiconductor and M1943 dielectric films"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_glovebox",
+      "methods_evidence": "followed by thermal annealing at 180 °C for 1 h in a N2 atmosphere glove box [H2O < 0.01 parts per million (ppm) and O2 < 0.01 ppm].",
+      "op_id": "op_3_n2_glovebox_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_spin_coating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect OFET wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Pick OFET wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Mount OFET wafer inside N2 glovebox annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close glovebox antechamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_temperature_c",
+            "value": 180
+          },
+          "description": "Set annealing temperature to 180 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_duration_min",
+            "value": 60
+          },
+          "description": "Set annealing duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "h2o_o2_max_ppm",
+            "value": 0.01
+          },
+          "description": "Set N2 glovebox purity limit (<0.01 ppm H2O and O2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start N2 thermal annealing of OFET wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 2.5
+          },
+          "description": "Wait for OFET N2 annealing process",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Stop glovebox annealing stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Unmount annealed OFET wafer from glovebox",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer",
+            "station_id": "ws_fab"
+          },
+          "description": "Place annealed OFET wafer on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect stretchable coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Pick stretchable substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Mount stretchable coupon inside N2 glovebox annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close glovebox antechamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_temperature_c",
+            "value": 180
+          },
+          "description": "Set annealing temperature to 180 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_duration_min",
+            "value": 60
+          },
+          "description": "Set annealing duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start N2 thermal annealing of stretchable coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 2.5
+          },
+          "description": "Wait for stretchable coupon annealing process",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Stop glovebox annealing stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Unmount stretchable coupon from glovebox",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon",
+            "station_id": "ws_fab"
+          },
+          "description": "Place stretchable coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close glovebox antechamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ofet_wafer",
+        "spec_stretchable_coupon"
+      ],
+      "station_id": "ws_fab",
+      "title": "Thermally anneal films in N2 glovebox at 180 C"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "The Ag was deposited as a gate electrode onto the stretchable substrate under high vacuum condition of below 5.0 × 10−6 torr (deposition rate: 2 Å/s, thickness: 50 nm).",
+      "op_id": "op_4_ag_electrode_evaporation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_n2_glovebox_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Pick annealed OFET wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Mount OFET wafer inside evaporator stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "base_pressure_torr",
+            "value": 5e-06
+          },
+          "description": "Set high-vacuum target below 5.0e-6 torr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "deposition_rate_a_s",
+            "value": 2
+          },
+          "description": "Set Ag deposition rate to 2 A/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ag_thickness_nm",
+            "value": 50
+          },
+          "description": "Set Ag electrode thickness to 50 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start Ag electrode thermal evaporation on OFET wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for OFET Ag evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Stop evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Unmount OFET wafer from evaporator stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer",
+            "station_id": "ws_fab"
+          },
+          "description": "Place OFET wafer on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Pick stretchable coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Mount stretchable coupon inside evaporator stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "base_pressure_torr",
+            "value": 5e-06
+          },
+          "description": "Set high-vacuum target below 5.0e-6 torr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "deposition_rate_a_s",
+            "value": 2
+          },
+          "description": "Set Ag deposition rate to 2 A/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ag_thickness_nm",
+            "value": 50
+          },
+          "description": "Set Ag gate and S/D electrode thickness to 50 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start Ag electrode evaporation on stretchable coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for stretchable coupon Ag evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Stop evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Unmount stretchable coupon from evaporator stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon",
+            "station_id": "ws_fab"
+          },
+          "description": "Place stretchable coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ofet_wafer",
+        "spec_stretchable_coupon"
+      ],
+      "station_id": "ws_fab",
+      "title": "Deposit 50 nm Ag electrodes under high vacuum"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_prober",
+      "methods_evidence": "Optical power calibration using light meter (VICTOR 1010D; conversion factor 6,830,000 lx = 1 W/cm2) for white LED and optical power meter for 254 nm UV lamp; zero gate-bias (VG = 0 V) readout baseline and bare Si reference.",
+      "op_id": "op_5_prober_cal_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_ag_electrode_evaporation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vg_bias_v",
+            "value": 0
+          },
+          "description": "Set baseline gate bias VG = 0 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "lux_to_w_cm2_factor",
+            "value": 6830000
+          },
+          "description": "Set optical power conversion factor 6830000 lx = 1 W/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical prober and optical power reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for prober calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_wafer"
+          },
+          "description": "Pick bare Si / pristine reference wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ref_wafer"
+          },
+          "description": "Mount reference wafer onto electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire pristine baseline electrical reference measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for baseline reference acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read pristine reference electrical baseline",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop electrical prober acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ref_wafer"
+          },
+          "description": "Unmount reference wafer from prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reference wafer back on measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate prober and acquire pristine reference baseline"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "Increasing the programming gate bias (VP) from 10 V to 60 V, while keeping the light intensity and duration fixed (10 mW/cm2 for 5 s), progressively strengthens the memory effect; erasing at VE = -30 V, 254 nm UV 80 μW/cm2, 10 s; retention at VG = 0 V, 1,000 P-E cycles, Peltier 30-50 °C.",
+      "op_id": "op_6_optoelectrical_testing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_ag_electrode_evaporation",
+        "op_5_prober_cal_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation to collect OFET wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Pick fabricated OFET wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Mount OFET wafer onto electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "program_vp_v",
+            "value": 50
+          },
+          "description": "Set optical programming gate bias VP = 50 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "white_led_mw_cm2",
+            "value": 10
+          },
+          "description": "Set white LED intensity to 10 mW/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "program_duration_s",
+            "value": 5
+          },
+          "description": "Set programming illumination duration to 5 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire visible-light programmed memory state on OFET wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for programming sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read programmed drain current and memory ratio",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "erase_ve_v",
+            "value": -30
+          },
+          "description": "Set UV erasing gate bias VE = -30 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "uv_254nm_uw_cm2",
+            "value": 80
+          },
+          "description": "Set 254 nm UV irradiance to 80 uW/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "erase_duration_s",
+            "value": 10
+          },
+          "description": "Set UV erasing duration to 10 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire 254 nm UV erased recovery state",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for UV erasing sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read erased baseline electrical state",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop prober acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ofet_wafer"
+          },
+          "description": "Unmount OFET wafer from electrical prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ofet_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place OFET wafer on measurement workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication workstation to collect stretchable coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Pick fabricated stretchable transistor coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Mount stretchable coupon onto electrical prober stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "endurance_pe_cycles",
+            "value": 1000
+          },
+          "description": "Set P-E endurance test to 1000 cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "readout_vg_v",
+            "value": 0
+          },
+          "description": "Set non-volatile retention readout bias VG = 0 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "peltier_temp_c",
+            "value": 50
+          },
+          "description": "Set Peltier stage temperature sweep upper point to 50 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire retention, endurance, and thermal stability data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for retention and endurance acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read retention and endurance metrics from prober",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop prober acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_stretchable_coupon"
+          },
+          "description": "Unmount stretchable coupon from electrical prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_stretchable_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place stretchable coupon on measurement workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ofet_wafer",
+        "spec_stretchable_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "Run optoelectrical programming, UV erasing, retention and endurance tests"
+    }
+  ],
+  "paper_id": "p_pmc13243582_stretchable_memory",
+  "pmcid": "PMC13243582",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "DPPT-TT:SEBS H1062 (2:8, 0.7 wt%) semiconductor blend vial",
+      "specimen_id": "spec_blend_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "OTS-treated SiO2/Si wafer (300 nm SiO2) for OFET memory",
+      "specimen_id": "spec_ofet_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "SEBS H1062 elastomer-cast stretchable transistor substrate",
+      "specimen_id": "spec_stretchable_coupon"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Bare Si / pristine unprogrammed reference wafer",
+      "specimen_id": "spec_ref_wafer"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_measure"
+  ],
+  "title": "Reconfigurable skin electronics enabled by intrinsically stretchable photoelectric memory transistors",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Non-magnetic wafer handling tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    },
+    {
+      "home_station_id": "ws_fab",
+      "kind": "pdms_stamp",
+      "name": "Sylgard 184 PDMS dry-transfer stamp (10:1, cured at 60 C)",
+      "tool_id": "tool_pdms_stamp"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13243582_stretchable_memory",
+      "pmcid": "PMC13243582",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 138,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 97.14,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 109.06,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 126.56,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 154,
+          "sim_time_s": 106.65,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_fab"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_fab": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 93,
+        "mobile_step_count": 53,
+        "fixed_step_ratio": 0.637
+      }
+    }
+  }
+}

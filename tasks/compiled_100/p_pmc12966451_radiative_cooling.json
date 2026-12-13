@@ -1,0 +1,1517 @@
+{
+  "declared_unknowns": [
+    "Safe buffer proxy substitution: pa66_acid_buffer_proxy (5000 uL = 2 x 2500 uL) substitutes for 2.5 ml formic acid + 2.5 ml acetic acid per 1 g PA66, and ethanol pigment carrier in Stage 2 is represented by a safe aqueous proxy at the fabrication station",
+    "Simulator 5-specimen budget consolidation: XN PA66 thickness gradient (15-75 um) and individual primary/mixed pigment formulations (Fe2O3, alpha-FeOOH, Fe4[Fe(CN)6]3) are represented by spec_x30_white_control and spec_x30_colored_coupon",
+    "Simulator 5-device / 6-operation budget consolidation: standalone SEM (~100 nm PA66 fiber diameter verification) and UV-Vis-NIR spectrophotometer (0.3-2.5 um solar spectrum; ~750 nm red, ~600 nm yellow, ~450 nm blue reflectance peaks) are omitted from the robotic cell",
+    "Dissolution stirring duration for PA66 at 40 C until clear solution",
+    "Exact electrospinning durations per target PA66 thickness (15-75 um) and collector drum diameter",
+    "Hot-pressing duration and applied pressure at 110 C for PE-laminated XNP films",
+    "Pigment dispersion concentrations, ethanol carrier volumes, stirring duration, and ultrasonic cleaning time/power/frequency",
+    "Substrate pre-heating temperature, spray gun pressure, nozzle-to-substrate distance, spray speed, and evaporation duration",
+    "Exact tilt-angle step size for VERTEX 80 v angle-dependent MIR emission/reflection sweep (10-60 deg)",
+    "Quantum cascade laser output power, incidence angle, beam spot size, and sample-to-detector distance",
+    "Duration of indoor/outdoor thermal and heating-power monitoring tests and MWIR/LWIR camera working distances",
+    "Analytical balance model and precision used for m1 and m2 film mass measurements"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_thermal_rig",
+      "device_type": "outdoor_test_rig",
+      "station_id": "ws_testing"
+    },
+    {
+      "device_id": "dev_laser_bench",
+      "device_type": "optical_bench",
+      "station_id": "ws_testing"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-69045-4",
+  "initial_liquids_ul": {
+    "spec_pa66_precursor_vial": {
+      "pa66_acid_buffer_proxy": 5000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "PA66 (Rhawn, Mw = 679) was dissolved in formic acid/acetic acid with a temperature of 40 C and magnetic stirring at 500 rpm until it formed a clear solution. The ratio of solute and solvent is 1 g PA66: 2.5 ml formic acid: 2.5 ml acetic acid.",
+      "op_id": "op_1_prepare_pa66_precursor",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation and fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dissolution_temp_c",
+            "value": 40
+          },
+          "description": "Set PA66 precursor dissolution temperature to 40 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "stir_speed_rpm",
+            "value": 500
+          },
+          "description": "Set magnetic stirring speed to 500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station fluid lines before transferring PA66 precursor",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean tip for PA66 precursor solvent proxy transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pa66_acid_buffer_proxy",
+            "source_id": "spec_pa66_precursor_vial",
+            "volume_ul": 2500
+          },
+          "description": "Aspirate first 2500 uL aliquot (2.5 mL formic acid proxy) of PA66 precursor solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_electrospin_flask",
+            "volume_ul": 2500
+          },
+          "description": "Dispense 2500 uL aliquot into the dedicated pigment-free electrospinning reservoir flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pa66_acid_buffer_proxy",
+            "source_id": "spec_pa66_precursor_vial",
+            "volume_ul": 2500
+          },
+          "description": "Aspirate second 2500 uL aliquot (2.5 mL acetic acid proxy) of PA66 precursor solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_electrospin_flask",
+            "volume_ul": 2500
+          },
+          "description": "Dispense second 2500 uL aliquot into the dedicated electrospinning reservoir flask (5000 uL total per 1 g PA66)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after completing PA66 precursor transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start heated stirring cycle on dedicated PA66 precursor flask until clear solution forms",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for PA66 precursor dissolution and homogenization cycle to complete",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pa66_precursor_vial",
+        "spec_electrospin_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Prepare Dedicated PA66 Electrospinning Precursor Solution (2.5 mL + 2.5 mL Proxy)"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "The as-prepared solution was electrospun at a tip-to-collector distance of 15 cm, 25.5 kV, 0.1 ml h-1 with 18-gauge needle tips onto a 25 um Al-foil drum rotating at 80 rpm (20 C, ~40% RH) to form XN films (15-75 um; X30 = 30 um, ~100 nm fibers), optionally hot-pressed with ~30 um PE film at 110 C, and spray-coated with ethanol-dispersed Fe2O3, alpha-FeOOH, and Fe4[Fe(CN)6]3 pigments onto pre-heated X30 using a spray gun (SATHN, W-71).",
+      "op_id": "op_2_fabricate_white_and_colored_x30",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_prepare_pa66_precursor"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Ensure robot is positioned at the preparation and fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid to load unpigmented white X30 control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Pick unpigmented white X30 control coupon (25 um Al substrate)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Mount white X30 control coupon on the rotating drum collector stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid before electrospinning white X30 control film",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "electrospin_voltage_kv",
+            "value": 25.5
+          },
+          "description": "Set electrospinning high voltage to 25.5 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "flow_rate_ml_h",
+            "value": 0.1
+          },
+          "description": "Set syringe pump flow rate to 0.1 mL/h with 18-gauge needle tip",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "tip_to_collector_cm",
+            "value": 15
+          },
+          "description": "Set tip-to-collector distance to 15 cm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "collector_rpm",
+            "value": 80
+          },
+          "description": "Set drum collector rotation speed to 80 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "ambient_temp_c",
+            "value": 20
+          },
+          "description": "Set enclosure ambient temperature to 20 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "relative_humidity_pct",
+            "value": 40
+          },
+          "description": "Set enclosure relative humidity to 40%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "target_pa66_thickness_um",
+            "value": 30
+          },
+          "description": "Set target PA66 thickness to 30 um (X30 from 15-75 um XN series)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "target_fiber_diameter_nm",
+            "value": 100
+          },
+          "description": "Set target electrospun PA66 nanofiber diameter to ~100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start electrospinning run for unpigmented white X30 control film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2
+          },
+          "description": "Wait for unpigmented X30 electrospinning run to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid to unload white X30 control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Unmount unpigmented white X30 control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place white X30 control coupon onto preparation workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Pick second X30 coupon for sequential electrospinning, PE lamination, and pigment spray-coating",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Mount colored X30 coupon inside fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid before sequential lamination and pigment spray-coating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "hot_press_temp_c",
+            "value": 110
+          },
+          "description": "Set optional PE film (~30 um) hot-press lamination temperature to 110 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pe_film_thickness_um",
+            "value": 30
+          },
+          "description": "Set PE lamination film thickness parameter to 30 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "pigment_spray_series",
+            "value": "Fe2O3_alphaFeOOH_Fe4FeCN6_3"
+          },
+          "description": "Configure sequential W-71 spray-coating on pre-heated X30 with inorganic pigment series (m1 to m2 mass loading)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start sequential electrospinning, lamination, and pigment spray-coating cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 3
+          },
+          "description": "Wait for film fabrication and solvent evaporation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid to retrieve finished colored X30 coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Unmount colored X30 film coupon from fabrication stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place colored X30 film coupon onto preparation workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid at completion of fabrication stage",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_x30_white_control",
+        "spec_x30_colored_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Electrospin White X30 Control and Fabricate Pigment-Coated Colored X30 Film"
+    },
+    {
+      "category": "calibration_background",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The mid-infrared spectrum (2.5-20 um) was measured using a Thermo Fisher Scientific Nicolet IS50R spectrophotometer loaded with a Pike 4P-GPS-020-SL integrating sphere against an uncoated aluminum reference background standard.",
+      "op_id": "op_3_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the spectroscopy characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid before loading aluminum reference plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Pick uncoated aluminum reference plate standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Mount aluminum reference plate on FTIR integrating-sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid before acquiring background spectrum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_range_um",
+            "value": "2.5-20"
+          },
+          "description": "Set mid-infrared spectral range to 2.5-20 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR integrating-sphere background spectrum with aluminum reference plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read recorded FTIR background baseline spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid to remove aluminum reference plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Unmount aluminum reference plate from FTIR port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_reference_std",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place aluminum reference plate back on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid after unloading reference plate",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_reference_std"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Acquire FTIR Integrating-Sphere Background Spectrum with Aluminum Reference Plate"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "The FTIR spectrum was measured by Nicolet IS10 (peaks 1630, 1534, 1274, 935, 685, 577 cm-1); mid-infrared spectrum (2.5-20 um) was measured by Nicolet IS50R with integrating sphere (Pike, 4P-GPS-020-SL); angle-dependent MIR thermal emission/reflection spectra (10 to 60 deg) were measured by Bruker VERTEX 80 v with tilt stage.",
+      "op_id": "op_4_ftir_mir_sample_measurement",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_fabricate_white_and_colored_x30",
+        "op_3_ftir_background_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid before fetching white X30 control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation bench to pick white X30 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Pick unpigmented white X30 control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry white X30 control coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Mount white X30 control coupon onto FTIR sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid before baseline sample scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_min_um",
+            "value": 2.5
+          },
+          "description": "Set lower MIR wavelength bound to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_max_um",
+            "value": 20
+          },
+          "description": "Set upper MIR wavelength bound to 20.0 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "ftir_peaks_cm_1",
+            "value": "1630,1534,1274,935,685,577"
+          },
+          "description": "Configure PA66 characteristic FTIR peak monitoring bands (1630-577 cm-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "tilt_angle_sweep_deg",
+            "value": "10-60"
+          },
+          "description": "Configure angle-dependent MIR tilt sweep from 10 deg to 60 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire broadband and angle-resolved MIR spectra for unpigmented white X30 control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for white X30 control MIR sweep to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read white X30 control FTIR and angle-dependent MIR spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid to unload white X30 control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Unmount white X30 control coupon from FTIR holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place white X30 control coupon temporarily on characterization bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid while returning control coupon",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Pick white X30 control coupon to return it to preparation bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place white X30 control coupon back on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to load colored X30 coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid prior to fetching colored X30 coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick colored X30 coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Pick pigment-coated colored X30 coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry colored X30 coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Mount colored X30 coupon onto FTIR sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid before colored sample measurement",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "tilt_angle_min_deg",
+            "value": 10
+          },
+          "description": "Set angle-resolved MIR tilt sweep start angle to 10 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "tilt_angle_max_deg",
+            "value": 60
+          },
+          "description": "Set angle-resolved MIR tilt sweep end angle to 60 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire broadband MIR (2.5-20 um) and 10-60 deg angle-dependent spectra for colored X30 film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for colored X30 MIR spectral sweep to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read colored X30 MIR camouflage (3-5 um, 8-14 um) and cooling (5-8 um, 14-20 um) data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR spectrometer lid to retrieve colored X30 coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Unmount colored X30 coupon from FTIR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place colored X30 coupon temporarily on characterization bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR spectrometer lid safely",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Pick colored X30 coupon to return it to preparation bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place colored X30 coupon onto preparation workstation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_x30_white_control",
+        "spec_x30_colored_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure Broadband FTIR and 10-60 deg Angle-Dependent MIR Spectra of White Control and Colored X30 Films"
+    },
+    {
+      "category": "thermal_control_testing",
+      "control_role": "control",
+      "device_id": "dev_thermal_rig",
+      "methods_evidence": "A 10 cm x 10 cm Kapton heater sheet was set to 55 C (~5.2 W baseline power in uncovered control groups); sample temperature was maintained at 55 C via feedback circuit and recorded with K-type thermocouples (Asmik MIK R6000C) and power meter (Chroma 66205) alongside MWIR (3-5 um, Telops FAST M200) and LWIR (8-14 um, Fluke TiX580) thermal imaging.",
+      "op_id": "op_5_thermal_radiative_cooling_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_thermal_rig"
+      ],
+      "requires_ops": [
+        "op_2_fabricate_white_and_colored_x30"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to the thermal and laser testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "key": "heater_setpoint_c",
+            "value": 55
+          },
+          "description": "Set 10 cm x 10 cm Kapton heater feedback setpoint to 55 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "key": "uncovered_control_power_w",
+            "value": 5.2
+          },
+          "description": "Set uncovered Kapton heater control baseline power to 5.2 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "key": "mwir_band_um",
+            "value": "3-5"
+          },
+          "description": "Configure MWIR thermal camera band to 3-5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "key": "lwir_band_um",
+            "value": "8-14"
+          },
+          "description": "Configure LWIR thermal camera band to 8-14 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_thermal_rig"
+          },
+          "description": "Calibrate uncovered Kapton heater control group at 55 C (~5.2 W) and thermocouple DAQ",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "duration_s": 1.5
+          },
+          "description": "Wait for uncovered Kapton control baseline stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to fetch white X30 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Pick unpigmented white X30 control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Carry white X30 control coupon to thermal test rig",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Mount white X30 control coupon onto the 55 C Kapton heater stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermal_rig"
+          },
+          "description": "Start radiative cooling power and MWIR/LWIR imaging test on white X30 control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "duration_s": 2
+          },
+          "description": "Wait for white X30 control thermal equilibrium logging",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig"
+          },
+          "description": "Read white X30 control heating power, thermocouple, MWIR (3-5 um), and LWIR (8-14 um) data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Unmount white X30 control coupon from Kapton heater stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workstation to place white X30 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place white X30 control coupon back on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Pick colored X30 coupon for radiative cooling and multispectral camouflage test",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Carry colored X30 coupon to thermal test rig",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Mount colored X30 coupon onto the 55 C Kapton heater stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermal_rig"
+          },
+          "description": "Start 55 C feedback heating power and MWIR/LWIR camouflage test on colored X30 film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "duration_s": 2
+          },
+          "description": "Wait for colored X30 steady-state thermocouple and power logging",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig"
+          },
+          "description": "Read colored X30 Chroma 66205 heating power, thermocouple temperature, MWIR (3-5 um), and LWIR (8-14 um) data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermal_rig",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Unmount colored X30 coupon from Kapton heater stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place colored X30 coupon back on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_x30_white_control",
+        "spec_x30_colored_coupon"
+      ],
+      "station_id": "ws_testing",
+      "title": "Calibrate 55 C Kapton Heater Control and Measure Radiative Cooling and MWIR/LWIR Camouflage"
+    },
+    {
+      "category": "optical_camouflage_testing",
+      "control_role": null,
+      "device_id": "dev_laser_bench",
+      "methods_evidence": "A quantum cascade laser (Block Engineering, LaserTune) was controlled to emit 10.6 um light and an optical power meter (MKS Ophir 3 A) recorded the back-signal power Pr with the aluminum plate or foil reference and Ps with the sample to calculate Ps/Pr.",
+      "op_id": "op_6_laser_back_reflection_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_laser_bench"
+      ],
+      "requires_ops": [
+        "op_2_fabricate_white_and_colored_x30"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Navigate to the thermal and laser testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "key": "laser_wavelength_um",
+            "value": 10.6
+          },
+          "description": "Set quantum cascade laser emission wavelength to 10.6 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Align 10.6 um quantum cascade laser and MKS Ophir 3 A optical power meter path",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for optical bench laser alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to fetch aluminum reference plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Pick uncoated aluminum reference plate for 10.6 um Pr baseline measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Carry aluminum reference plate to the 10.6 um laser optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Mount aluminum reference plate in optical bench target holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Acquire 10.6 um laser back-reflection baseline power Pr on aluminum reference plate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for Pr optical power acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Read aluminum reference back-signal power Pr",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_al_reference_std"
+          },
+          "description": "Unmount aluminum reference plate from optical bench holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Return to characterization workstation to store aluminum reference plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_reference_std",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place aluminum reference plate back on characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick white X30 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Pick white X30 control coupon for 10.6 um laser back-reflection measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Carry white X30 control coupon to laser optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Mount white X30 control coupon onto laser optical bench holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Acquire 10.6 um laser back-reflection power Ps for white X30 control film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for white X30 control Ps acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Read white X30 control back-signal power Ps to compute Ps/Pr",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_x30_white_control"
+          },
+          "description": "Unmount white X30 control coupon from laser optical bench holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workstation to place white X30 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_white_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place white X30 control coupon back on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Pick colored X30 coupon for 10.6 um laser back-reflection measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_testing"
+          },
+          "description": "Carry colored X30 coupon to laser optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Mount colored X30 coupon onto laser optical bench holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Acquire 10.6 um laser back-reflection power Ps for colored X30 film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for colored X30 Ps acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench"
+          },
+          "description": "Read colored X30 back-signal power Ps to compute Ps/Pr",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_laser_bench",
+            "object_id": "spec_x30_colored_coupon"
+          },
+          "description": "Unmount colored X30 coupon from laser optical bench holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation for final experiment closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_x30_colored_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place colored X30 coupon back on preparation bench leaving all hands empty and ports unloaded",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_reference_std",
+        "spec_x30_white_control",
+        "spec_x30_colored_coupon"
+      ],
+      "station_id": "ws_testing",
+      "title": "Measure 10.6 um Quantum Cascade Laser Back-Reflection Pr and Ps (White vs. Colored X30)"
+    }
+  ],
+  "paper_id": "p_pmc12966451_radiative_cooling",
+  "pmcid": "PMC12966451",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "PA66 Precursor Solution Vial (Safe Buffer Proxy for 1 g PA66 : 2.5 mL Formic Acid : 2.5 mL Acetic Acid)",
+      "specimen_id": "spec_pa66_precursor_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.15,
+      "name": "PA66 Electrospinning Reservoir Flask (Dedicated Pigment-Free Precursor Feed Vessel)",
+      "specimen_id": "spec_electrospin_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Unpigmented White X30 Bilayer Control Film Coupon (30 um PA66 on 25 um Al; XN 15-75 um Baseline)",
+      "specimen_id": "spec_x30_white_control"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Pigment-Sprayed Colored X30 Bilayer Film Coupon (Representative Fe2O3 / alpha-FeOOH / Fe4[Fe(CN)6]3 Series)",
+      "specimen_id": "spec_x30_colored_coupon"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "Uncoated Aluminum Reference Plate Standard (FTIR Integrating-Sphere & 10.6 um Laser Pr Baseline)",
+      "specimen_id": "spec_al_reference_std"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_characterization",
+    "ws_testing"
+  ],
+  "title": "Hierarchical design and scalable production of radiative cooling film featuring multispectral camouflage",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micrometer_caliper",
+      "name": "Precision Micrometer Caliper for XN Film Thickness Measurement",
+      "tool_id": "tool_micrometer"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "spray_gun",
+      "name": "Pigment Spray Gun Assembly (SATHN W-71)",
+      "tool_id": "tool_spray_gun"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 5,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc12966451_radiative_cooling",
+      "pmcid": "PMC12966451",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 154,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 131.18,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 151.67,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 201.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 193,
+          "sim_time_s": 145.94,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_testing"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_testing": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 18,
+        "fixed_step_count": 112,
+        "mobile_step_count": 71,
+        "fixed_step_ratio": 0.612
+      }
+    }
+  }
+}

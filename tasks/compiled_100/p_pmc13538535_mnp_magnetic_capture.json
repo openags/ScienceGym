@@ -1,0 +1,1036 @@
+{
+  "declared_unknowns": [
+    "Exact droplet volumes corresponding to 'several drops', 'a drop', and 'a small amount' of Fe3+-MNP suspension and alkaline KBH4/KOH reducing buffer (modeled as nominal microliter aliquots in simulation)",
+    "Offline preparation and natural drying duration, ambient temperature, and humidity for the pre-dried single-particle glass substrate (0.01 g/L MNP, 0.9 mmol/L Fe3+, pre-stirred 1 h at 600 rpm) prior to KBH4 addition",
+    "Experiment 2 high-concentration magnetic capture (9 mmol/L Fe3+, 0.1 g/L MNP) uses an analogous capture workflow not instantiated as a separate 6th specimen under the 5-specimen labware budget",
+    "Glass substrate dimensions and surface pre-treatment (deferred to Supplementary Note 1)",
+    "Rectangular magnet magnetic flux density (Tesla/Gauss), dimensions, and exact stand-off distance beside the glass substrate",
+    "Optical microscope (Carl Zeiss Axiotech vario 100 HD) objective magnification, illumination mode/wavelength, and total video recording duration",
+    "Catalytic pyrolysis (CatPyr) reactor temperatures, heating rates, gas atmosphere, and residence times linking captured MNP waste to the Fe/C nanocomposite electrode (not specified in main Methods excerpt)",
+    "Electrochemical workstation (CHI760E) cell configuration, electrolyte composition, reference/counter electrodes, voltage window, and scan rate (deferred to Supplementary Note 8)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_storage_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting_station",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_hotplate_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_optical_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_potentiostat_cell",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-76418-2",
+  "initial_liquids_ul": {
+    "spec_dried_single_particle_substrate": {},
+    "spec_fe_mnp_09_vial": {
+      "fe3_09_mnp_01_suspension": 5000
+    },
+    "spec_glass_substrate": {},
+    "spec_reducing_vial": {
+      "alkaline_reducing_buffer": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "mixing",
+      "control_role": null,
+      "device_id": "dev_hotplate_stirrer",
+      "methods_evidence": "Fe3+ ions-fed MNP suspension (Fe3+ ions: 0.9 mmol L−1; MNP: 0.1 g L−1; pre-stirring for 1 h at 600 rpm)",
+      "op_id": "op_1_suspension_premix",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to retrieve the 0.9 mmol/L Fe3+ - 0.1 g/L MNP stock vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fe_mnp_09_vial"
+          },
+          "description": "Pick up the 0.9 mmol/L Fe3+ - 0.1 g/L MNP suspension vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing workstation with the suspension vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "object_id": "spec_fe_mnp_09_vial"
+          },
+          "description": "Mount the suspension vial onto the magnetic stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "key": "stir_speed_rpm",
+            "value": 600
+          },
+          "description": "Set magnetic stirring speed to 600 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "key": "duration_min",
+            "value": 60
+          },
+          "description": "Set pre-stirring duration to 60 min (1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "key": "fe3_concentration_mmol_l",
+            "value": 0.9
+          },
+          "description": "Record Experiment 1 baseline Fe3+ concentration (0.9 mmol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "key": "mnp_concentration_g_l",
+            "value": 0.1
+          },
+          "description": "Record bulk MNP concentration (0.1 g L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate_stirrer"
+          },
+          "description": "Start pre-stirring the Fe3+-MNP suspension",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "duration_s": 2
+          },
+          "description": "Wait for pre-stirring completion in simulation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate_stirrer"
+          },
+          "description": "Stop the magnetic stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate_stirrer",
+            "object_id": "spec_fe_mnp_09_vial"
+          },
+          "description": "Unmount the homogenized Fe3+-MNP suspension vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fe_mnp_09_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the homogenized suspension vial back at the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fe_mnp_09_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Pre-Mix Experiment 1 Fe3+-Fed MNP Suspension"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "several drops of Fe3+ ions-fed MNP suspension ... were dropped on a glass substrate, and then a small amount of the KBH4 solution (1 mol L−1 in 0.1 mol L−1 KOH) was added to the MNP solution.",
+      "op_id": "op_2_bulk_droplet_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_suspension_premix"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation liquid handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "reducing_buffer_mol_l",
+            "value": 1
+          },
+          "description": "Record KBH4 reducing reagent concentration (1 mol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "koh_buffer_mol_l",
+            "value": 0.1
+          },
+          "description": "Record KOH supporting concentration (0.1 mol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime the pipetting station deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Attach a clean pipette tip for the Fe3+-MNP suspension",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fe3_09_mnp_01_suspension",
+            "source_id": "spec_fe_mnp_09_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate pre-mixed 0.9 mmol/L Fe3+ - 0.1 g/L MNP suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_glass_substrate",
+            "volume_ul": 100
+          },
+          "description": "Dispense Fe3+-MNP suspension drops onto the Experiment 1 glass substrate dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Change pipette tip before switching to the alkaline reducing buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "alkaline_reducing_buffer",
+            "source_id": "spec_reducing_vial",
+            "volume_ul": 30
+          },
+          "description": "Aspirate alkaline reducing reagent buffer (1 mol/L KBH4 in 0.1 mol/L KOH)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_glass_substrate",
+            "volume_ul": 30
+          },
+          "description": "Add alkaline reducing buffer onto the wet Fe3+-MNP droplet to initiate in situ magnetization",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject used pipette tip after bulk assay dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Complete pipetting station dosing sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting station dosing sequence completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Stop the pipetting station deck",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fe_mnp_09_vial",
+        "spec_reducing_vial",
+        "spec_glass_substrate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense Experiment 1 Wet MNP Suspension and Reducing Buffer"
+    },
+    {
+      "category": "optical_imaging",
+      "control_role": null,
+      "device_id": "dev_optical_microscope",
+      "methods_evidence": "The microscope was focused on the reaction solution, and images were recorded. The movie was made by recording images with 10 frames per second (FPS). After the reaction, a rectangular magnet was placed beside the glass substrate near the solution side. The microscope was focused on the reaction solution, and images were recorded. The movie was made by recording images with 10 FPS.",
+      "op_id": "op_3_bulk_magnetization_and_capture",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_microscope"
+      ],
+      "requires_ops": [
+        "op_2_bulk_droplet_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation to align the optical microscope",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Align and focus the optical microscope before mounting the reaction substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to pick up the Experiment 1 glass substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_substrate"
+          },
+          "description": "Pick up the Experiment 1 glass substrate dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation with the glass substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_glass_substrate"
+          },
+          "description": "Mount the Experiment 1 glass substrate onto the optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "frame_rate_fps",
+            "value": 10
+          },
+          "description": "Set microscopy video capture rate to 10 FPS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "fe3_concentration_mmol_l",
+            "value": 0.9
+          },
+          "description": "Log Experiment 1 Fe3+ concentration (0.9 mmol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "mnp_concentration_g_l",
+            "value": 0.1
+          },
+          "description": "Log bulk MNP concentration (0.1 g L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Record 10 FPS microscopy movie of the in situ magnetization reaction prior to magnet placement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for in situ magnetization video capture completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Read recorded in situ magnetization microscopy movie data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to retrieve the rectangular capture magnet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_rect_magnet"
+          },
+          "description": "Pick up the rectangular benchtop capture magnet",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate back to the measurement workstation with the rectangular magnet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_rect_magnet",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the rectangular magnet beside the Experiment 1 glass substrate near the solution side",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Record 10 FPS microscopy movie of Experiment 1 dynamic magnetic capture (0.9 mmol/L Fe3+)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for dynamic magnetic capture video recording completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Read recorded Experiment 1 dynamic magnetic capture microscopy data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_glass_substrate"
+          },
+          "description": "Unmount the Experiment 1 glass substrate from the microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to return the glass substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_glass_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the Experiment 1 glass substrate back at the preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation to retrieve the rectangular magnet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_rect_magnet"
+          },
+          "description": "Pick up the rectangular magnet from the measurement workstation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to store the magnet",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "tool_rect_magnet",
+            "station_id": "ws_prep"
+          },
+          "description": "Return the rectangular magnet to its home preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_glass_substrate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Record Experiment 1 In Situ Magnetization and Magnetic Capture Assay"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "To avoid the effect of generated bubbles on the observation of the reaction process on the MNP surface, the Fe3+ ions-fed MNP suspension was naturally dried. Then, a small amount of the KBH4 solution (1 mol L−1 in 0.1 mol L−1 KOH) was added to react with the MNP particles.",
+      "op_id": "op_4_single_particle_reducing_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation housing the pre-dried single-particle substrate (0.01 g/L MNP, 0.9 mmol/L Fe3+)",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "reducing_buffer_mol_l",
+            "value": 1
+          },
+          "description": "Record KBH4 reducing reagent concentration (1 mol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "koh_buffer_mol_l",
+            "value": 0.1
+          },
+          "description": "Record KOH supporting concentration (0.1 mol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime the pipetting station deck prior to single-particle KBH4 addition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Attach a fresh pipette tip for the alkaline reducing buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "alkaline_reducing_buffer",
+            "source_id": "spec_reducing_vial",
+            "volume_ul": 15
+          },
+          "description": "Aspirate alkaline reducing reagent buffer (1 mol/L KBH4 in 0.1 mol/L KOH)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dried_single_particle_substrate",
+            "volume_ul": 15
+          },
+          "description": "Dispense alkaline reducing buffer onto the naturally dried 0.01 g/L MNP single-particle substrate immediately before imaging",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject used pipette tip after single-particle dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Complete single-particle reagent dosing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Stop the pipetting station deck",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reducing_vial",
+        "spec_dried_single_particle_substrate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Add Reducing Buffer to Naturally Dried Single-Particle Substrate"
+    },
+    {
+      "category": "optical_imaging",
+      "control_role": null,
+      "device_id": "dev_optical_microscope",
+      "methods_evidence": "a drop of Fe3+ ions-fed MNP suspension (Fe3+ ions: 0.9 mmol L−1; MNP: 0.01 g L−1; pre-stirring for 1 h at 600 rpm) was dropped on a glass substrate. To avoid the effect of generated bubbles on the observation of the reaction process on the MNP surface, the Fe3+ ions-fed MNP suspension was naturally dried. Then, a small amount of the KBH4 solution (1 mol L−1 in 0.1 mol L−1 KOH) was added to react with the MNP particles.",
+      "op_id": "op_5_single_particle_optical_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_microscope"
+      ],
+      "requires_ops": [
+        "op_4_single_particle_reducing_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation to align the optical microscope for single-particle imaging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Align the optical microscope stage and focus optics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to pick up the single-particle substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dried_single_particle_substrate"
+          },
+          "description": "Pick up the naturally dried single-particle substrate freshly dosed with KBH4/KOH buffer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation with the single-particle substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_dried_single_particle_substrate"
+          },
+          "description": "Mount the single-particle substrate onto the optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "frame_rate_fps",
+            "value": 10
+          },
+          "description": "Set microscopy video capture rate to 10 FPS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "mnp_concentration_g_l",
+            "value": 0.01
+          },
+          "description": "Log diluted single-particle MNP concentration (0.01 g L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "fe3_concentration_mmol_l",
+            "value": 0.9
+          },
+          "description": "Log Fe3+ concentration (0.9 mmol L-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Capture 10 FPS optical microscopy video of the single-particle surface magnetization reaction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for single-particle optical video capture completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Read single-particle optical microscopy movie data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_dried_single_particle_substrate"
+          },
+          "description": "Unmount the single-particle substrate from the microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dried_single_particle_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the single-particle substrate back at the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dried_single_particle_substrate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Record Single-Particle Dried-Substrate Optical Assay"
+    },
+    {
+      "category": "electrochemical_characterization",
+      "control_role": null,
+      "device_id": "dev_potentiostat_cell",
+      "methods_evidence": "The catalytic performance of the MNP waste-derived Fe/C materials was evaluated using an electrochemical workstation (CHI760E). Detailed test procedures can be found in Supplementary Note 8.",
+      "op_id": "op_6_electrochemical_catalyst_eval",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat_cell"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation to calibrate the electrochemical potentiostat",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat_cell"
+          },
+          "description": "Calibrate the CHI760E potentiostat workstation prior to electrode testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to retrieve the pre-synthesized Fe/C electrode specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fec_electrode"
+          },
+          "description": "Pick up the MNP waste-derived Fe/C nanocomposite electrode specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the measurement workstation with the Fe/C electrode specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat_cell",
+            "object_id": "spec_fec_electrode"
+          },
+          "description": "Mount the Fe/C nanocomposite electrode onto the 3-electrode potentiostat cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat_cell",
+            "key": "instrument_model",
+            "value": "CHI760E"
+          },
+          "description": "Set electrochemical workstation model identifier to CHI760E",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat_cell"
+          },
+          "description": "Acquire electrochemical catalytic performance measurements on CHI760E",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat_cell",
+            "duration_s": 2.5
+          },
+          "description": "Wait for electrochemical measurement acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat_cell"
+          },
+          "description": "Read electrochemical catalyst evaluation results",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat_cell",
+            "object_id": "spec_fec_electrode"
+          },
+          "description": "Unmount the Fe/C electrode specimen from the potentiostat cell rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fec_electrode",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the Fe/C electrode specimen back onto the preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fec_electrode"
+      ],
+      "station_id": "ws_measure",
+      "title": "Evaluate MNP-Derived Fe/C Electrocatalyst Performance"
+    }
+  ],
+  "paper_id": "p_pmc13538535_mnp_magnetic_capture",
+  "pmcid": "PMC13538535",
+  "required_controls": [],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Fe3+ (0.9 mmol/L) - MNP (0.1 g/L) Baseline Pre-Mix Vial",
+      "specimen_id": "spec_fe_mnp_09_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Alkaline Reducing Reagent Buffer Vial (1 mol/L KBH4 in 0.1 mol/L KOH)",
+      "specimen_id": "spec_reducing_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.03,
+      "name": "Glass Substrate Dish (Experiment 1 Wet Bulk and Magnetic Capture)",
+      "specimen_id": "spec_glass_substrate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.03,
+      "name": "Naturally Dried Single-Particle Glass Substrate (0.01 g/L MNP, 0.9 mmol/L Fe3+)",
+      "specimen_id": "spec_dried_single_particle_substrate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "MNP Waste-Derived Fe/C Nanocomposite Electrode Specimen",
+      "specimen_id": "spec_fec_electrode"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Dynamic magnetic capture-catalytic pyrolysis for aquatic micro- and nanoplastic management",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "magnet_block",
+      "name": "Rectangular Benchtop Capture Magnet",
+      "tool_id": "tool_rect_magnet"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13538535_mnp_magnetic_capture",
+      "pmcid": "PMC13538535",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 93,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 95.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 111.71,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 160.25,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 125,
+          "sim_time_s": 115.07,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 54,
+        "mobile_step_count": 61,
+        "fixed_step_ratio": 0.4696
+      }
+    }
+  }
+}

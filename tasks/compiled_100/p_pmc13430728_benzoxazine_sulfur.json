@@ -1,0 +1,1314 @@
+{
+  "declared_unknowns": [
+    "Exact monomer, sulfur, and Zn(DTC)2 catalyst masses/molar ratios and batch reaction scales",
+    "Stirring speed (rpm) for thermal (180 C) and catalytic (135 C) bulk polymerizations",
+    "Duration of thermal (180 C), catalytic (135 C), and photo-mediated (25 C) reactions",
+    "Light source model, absolute irradiance/power density (mW cm-2 or W), and lamp-to-sample distance",
+    "Lead acetate trap solution concentration, volume, gas flow rate, and sampling duration",
+    "NMR spectrometer operating frequency (MHz), deuterated solvent, probe temperature, and acquisition parameters",
+    "PXRD radiation source, 2-theta scan range, step size, and scan rate for PbS phase confirmation"
+  ],
+  "devices": [
+    {
+      "device_id": "balance_1",
+      "device_type": "analytical_balance",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "hotplate_1",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "photoreactor_1",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "xrd_1",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "nmr_1",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d6sc04441g",
+  "initial_liquids_ul": {},
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": "control",
+      "device_id": "hotplate_1",
+      "methods_evidence": "copolymerized with S8 under three distinct reaction conditions namely (i) conventional high-temperature polymerization at 180 C (copolymer denoted as poly(Ca-r-S) - Delta), (ii) a lower-temperature reaction at 135 C in the presence of zinc dibutyldithiocarbamate, Zn(DTC)2 (copolymer denoted as poly(Ca-r-S) - (c))",
+      "op_id": "op_1_thermal_and_catalytic_controls",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick thermal control vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Pick conventional thermal control vial (Ca + S8)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Mount thermal control vial onto heated stirring reactor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "key": "temperature_c",
+            "value": 180
+          },
+          "description": "Set conventional thermal polymerization temperature to 180 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "key": "stirring_mode",
+            "value": "vigorous"
+          },
+          "description": "Set vigorous stirring mode for bulk copolymerization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "hotplate_1"
+          },
+          "description": "Start 180 C thermal control copolymerization for poly(Ca-r-S) - Delta",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 180 C thermal control synthesis completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1"
+          },
+          "description": "Read hotplate temperature and thermal run telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Unmount poly(Ca-r-S) - Delta thermal control vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_thermal_delta",
+            "station_id": "ws_prep"
+          },
+          "description": "Place thermal control vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "vial_catalytic_zn"
+          },
+          "description": "Pick Zn(DTC)2-catalyzed thermal control vial (Ca + S8 + Zn(DTC)2)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "object_id": "vial_catalytic_zn"
+          },
+          "description": "Mount catalytic control vial onto heated stirring reactor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "key": "temperature_c",
+            "value": 135
+          },
+          "description": "Set Zn(DTC)2 catalytic polymerization temperature to 135 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "key": "catalyst",
+            "value": "Zn(DTC)2"
+          },
+          "description": "Record zinc dibutyldithiocarbamate catalyst condition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "key": "stirring_mode",
+            "value": "vigorous"
+          },
+          "description": "Set vigorous stirring mode for catalytic bulk copolymerization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "hotplate_1"
+          },
+          "description": "Start 135 C catalytic copolymerization for poly(Ca-r-S) - (c)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 135 C catalytic control synthesis completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1"
+          },
+          "description": "Read hotplate temperature and catalytic run telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "hotplate_1",
+            "object_id": "vial_catalytic_zn"
+          },
+          "description": "Unmount poly(Ca-r-S) - (c) catalytic control vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_catalytic_zn",
+            "station_id": "ws_prep"
+          },
+          "description": "Place catalytic control vial back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "vial_thermal_delta",
+        "vial_catalytic_zn"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Thermal (180 C) and Zn(DTC)2 Catalytic (135 C) Control Syntheses"
+    },
+    {
+      "category": "control",
+      "control_role": "control",
+      "device_id": "photoreactor_1",
+      "methods_evidence": "initial screening experiments highlighted the critical role of irradiation wavelength in controlling monomer reactivity (Ca, S8, and their mixture) (Table S1); Dark control (no irradiation): Ca + S8 mixture kept in the dark showed no reaction; Near-UV wavelength control: irradiation at 320-390 nm resulted in incomplete conversion.",
+      "op_id": "op_2_photochemical_wavelength_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to open photoreactor bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Open fume-hood photoreactor enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve photochemical control vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_ctrl"
+          },
+          "description": "Pick photochemical dark/near-UV control vial (Ca + S8)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "object_id": "vial_photo_ctrl"
+          },
+          "description": "Mount photochemical control vial inside photoreactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Close fume-hood photoreactor enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set ambient reaction temperature to 25 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "intensity_pct",
+            "value": 0
+          },
+          "description": "Set irradiation intensity to 0% for dark control (no irradiation)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "photoreactor_1"
+          },
+          "description": "Start dark control monitoring run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "duration_s": 1.5
+          },
+          "description": "Wait for dark control observation period",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Read dark control status (no reaction observed)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "wavelength_min_nm",
+            "value": 320
+          },
+          "description": "Set lower near-UV bandpass wavelength to 320 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "wavelength_max_nm",
+            "value": 390
+          },
+          "description": "Set upper near-UV bandpass wavelength to 390 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "intensity_pct",
+            "value": 100
+          },
+          "description": "Set near-UV irradiation intensity to 100%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "photoreactor_1"
+          },
+          "description": "Start 320-390 nm near-UV wavelength control run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "duration_s": 2
+          },
+          "description": "Wait for near-UV wavelength control exposure",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Read near-UV control telemetry (incomplete conversion)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Open fume-hood photoreactor enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "object_id": "vial_photo_ctrl"
+          },
+          "description": "Unmount photochemical control vial from photoreactor bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place photochemical control vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to close photoreactor lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Close fume-hood photoreactor enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "vial_photo_ctrl"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Dark (0%) and Near-UV (320-390 nm) Photochemical Controls"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "photoreactor_1",
+      "methods_evidence": "a room-temperature, light-mediated polymerization at 25 C (copolymer denoted as poly(Ca-r-S) - sun); Visible light: 400-500 nm; ambient temperature (25 C).",
+      "op_id": "op_3_visible_light_copolymerization",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_photochemical_wavelength_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to open photoreactor bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Open fume-hood photoreactor enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick visible-light reaction vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Pick solvent-free visible-light reaction vial (Ca + S8)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Mount photo-mediated reaction vial inside photoreactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Close fume-hood photoreactor enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "wavelength_min_nm",
+            "value": 400
+          },
+          "description": "Set lower visible-light bandpass wavelength to 400 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "wavelength_max_nm",
+            "value": 500
+          },
+          "description": "Set upper visible-light bandpass wavelength to 500 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set room-temperature photoreaction setpoint to 25 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "key": "intensity_pct",
+            "value": 100
+          },
+          "description": "Set visible-light irradiation intensity to 100%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "photoreactor_1"
+          },
+          "description": "Start 400-500 nm visible-light copolymerization for poly(Ca-r-S) - sun",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "duration_s": 3
+          },
+          "description": "Wait for visible-light copolymerization completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Read photoreactor temperature, irradiance, and completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Open fume-hood photoreactor enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1",
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Unmount poly(Ca-r-S) - sun vial from photoreactor bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_sun",
+            "station_id": "ws_prep"
+          },
+          "description": "Place poly(Ca-r-S) - sun vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to close photoreactor lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "photoreactor_1"
+          },
+          "description": "Close fume-hood photoreactor enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "vial_photo_sun"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Visible-Light (400-500 nm, 25 C) Copolymerization of poly(Ca-r-S) - sun"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "balance_1",
+      "methods_evidence": "Evolution of toxic H2S during each reaction condition was assessed and quantified by passing the generated gas through a colorless lead acetate solution, Fig. 2ii... Gravimetric analysis showed that the heat + catalyst reaction generated ~3-fold less PbS",
+      "op_id": "op_4_gravimetric_pbs_h2s_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "balance_1"
+      ],
+      "requires_ops": [
+        "op_1_thermal_and_catalytic_controls",
+        "op_3_visible_light_copolymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for microbalance calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "balance_1"
+          },
+          "description": "Tare analytical microbalance draft chamber before weighing PbS trap",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "balance_1",
+            "duration_s": 1
+          },
+          "description": "Wait for balance zero/tare stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "balance_1"
+          },
+          "description": "Open analytical microbalance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Pick lead acetate H2S capture / PbS precipitate trap vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "balance_1",
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Mount PbS precipitate trap vial onto analytical balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "balance_1"
+          },
+          "description": "Close analytical microbalance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "balance_1",
+            "key": "analyte",
+            "value": "PbS_precipitate"
+          },
+          "description": "Set gravimetric assay analyte identifier to PbS precipitate",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "balance_1"
+          },
+          "description": "Acquire gravimetric mass reading of captured PbS precipitate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "balance_1",
+            "duration_s": 2
+          },
+          "description": "Wait for stabilized gravimetric measurement",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "balance_1"
+          },
+          "description": "Read gravimetric PbS precipitate mass telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "balance_1"
+          },
+          "description": "Open analytical microbalance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "balance_1",
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Unmount PbS precipitate trap vial from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "vial_pbs_trap",
+            "station_id": "ws_prep"
+          },
+          "description": "Place PbS precipitate trap vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "balance_1"
+          },
+          "description": "Close analytical microbalance draft shield lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "vial_pbs_trap"
+      ],
+      "station_id": "ws_prep",
+      "title": "Gravimetric Lead Acetate (PbS Precipitate) H2S Evolution Assay"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "xrd_1",
+      "methods_evidence": "passing the generated gas through a colorless lead acetate solution, Fig. 2ii; Powder X-ray diffractometer (PXRD, black precipitate phase confirmation)",
+      "op_id": "op_5_pxrd_pbs_phase_confirmation",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "xrd_1"
+      ],
+      "requires_ops": [
+        "op_4_gravimetric_pbs_h2s_assay"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation for PXRD alignment",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "xrd_1"
+          },
+          "description": "Align powder X-ray diffractometer goniometer optics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1",
+            "duration_s": 1
+          },
+          "description": "Wait for PXRD optical alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1"
+          },
+          "description": "Open PXRD sample chamber enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve PbS precipitate trap vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Pick PbS precipitate specimen vial for PXRD confirmation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1",
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Mount PbS precipitate specimen onto PXRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1"
+          },
+          "description": "Close PXRD sample chamber enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1",
+            "key": "target_phase",
+            "value": "PbS"
+          },
+          "description": "Set phase-matching target to PbS black precipitate",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "xrd_1"
+          },
+          "description": "Acquire PXRD diffraction pattern of lead acetate precipitate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1",
+            "duration_s": 2.5
+          },
+          "description": "Wait for PXRD scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1"
+          },
+          "description": "Read PXRD diffraction phase confirmation for PbS",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1"
+          },
+          "description": "Open PXRD sample chamber enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1",
+            "object_id": "vial_pbs_trap"
+          },
+          "description": "Unmount PbS precipitate specimen from PXRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_pbs_trap",
+            "station_id": "ws_prep"
+          },
+          "description": "Place PbS precipitate specimen back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to close PXRD lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "xrd_1"
+          },
+          "description": "Close PXRD sample chamber enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "vial_pbs_trap"
+      ],
+      "station_id": "ws_characterization",
+      "title": "PXRD Phase Confirmation of Lead Acetate PbS Precipitate"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "nmr_1",
+      "methods_evidence": "The progression of oxazine ring-opening was monitored by following the characteristic Ar-CH2-N and O-CH2-N resonances... To confirm C-H one-bond correlations associated with these newly formed signals, 1H-13C HSQC spectra were acquired (Fig. S13)... Further validation was obtained from 13C and DEPT NMR analyses (Fig. 3)",
+      "op_id": "op_6_nmr_copolymer_and_control_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "nmr_1"
+      ],
+      "requires_ops": [
+        "op_1_thermal_and_catalytic_controls",
+        "op_2_photochemical_wavelength_control",
+        "op_3_visible_light_copolymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation for NMR calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "nmr_1"
+          },
+          "description": "Calibrate NMR spectrometer lock and shim channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "duration_s": 1
+          },
+          "description": "Wait for NMR shim/lock calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Open NMR spectrometer sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick thermal control copolymer vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Pick poly(Ca-r-S) - Delta thermal control vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Mount poly(Ca-r-S) - Delta vial into NMR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Close NMR spectrometer sample lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "key": "experiment_type",
+            "value": "1H_HSQC_13C_DEPT"
+          },
+          "description": "Select 1H, 1H-13C HSQC, and 13C/DEPT NMR acquisition suite",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "nmr_1"
+          },
+          "description": "Acquire NMR spectra for thermal control poly(Ca-r-S) - Delta",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "duration_s": 2
+          },
+          "description": "Wait for NMR acquisition completion on thermal control",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Read 1H, HSQC, and 13C/DEPT NMR spectra for poly(Ca-r-S) - Delta",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Open NMR spectrometer sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "object_id": "vial_thermal_delta"
+          },
+          "description": "Unmount poly(Ca-r-S) - Delta vial from NMR spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_thermal_delta",
+            "station_id": "ws_prep"
+          },
+          "description": "Place thermal control vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Pick poly(Ca-r-S) - sun photo-mediated copolymer vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Mount poly(Ca-r-S) - sun vial into NMR spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Close NMR spectrometer sample lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "key": "experiment_type",
+            "value": "1H_HSQC_13C_DEPT"
+          },
+          "description": "Select 1H, 1H-13C HSQC, and 13C/DEPT NMR acquisition suite",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "nmr_1"
+          },
+          "description": "Acquire NMR spectra for photo-mediated poly(Ca-r-S) - sun",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "duration_s": 2
+          },
+          "description": "Wait for NMR acquisition completion on photo-mediated copolymer",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Read 1H, HSQC, and 13C/DEPT NMR spectra verifying Ar-CH2-N and O-CH2-N ring-opening",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Open NMR spectrometer sample lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1",
+            "object_id": "vial_photo_sun"
+          },
+          "description": "Unmount poly(Ca-r-S) - sun vial from NMR spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "vial_photo_sun",
+            "station_id": "ws_prep"
+          },
+          "description": "Place poly(Ca-r-S) - sun vial back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to close NMR lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "nmr_1"
+          },
+          "description": "Close NMR spectrometer sample lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "vial_thermal_delta",
+        "vial_photo_sun"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Comparative 1H, HSQC, and 13C-DEPT NMR Verification"
+    }
+  ],
+  "paper_id": "p_pmc13430728_benzoxazine_sulfur",
+  "pmcid": "PMC13430728",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Thermal Control Bulk Mixture Vial (Ca + S8 -> poly(Ca-r-S) - Delta)",
+      "specimen_id": "vial_thermal_delta"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Catalytic Control Bulk Mixture Vial (Ca + S8 + Zn(DTC)2 -> poly(Ca-r-S) - (c))",
+      "specimen_id": "vial_catalytic_zn"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Visible-Light Reaction Vial (Ca + S8 -> poly(Ca-r-S) - sun)",
+      "specimen_id": "vial_photo_sun"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Photochemical Dark & Near-UV Control Vial (Ca + S8)",
+      "specimen_id": "vial_photo_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Lead Acetate H2S Capture / PbS Precipitate Trap Vial",
+      "specimen_id": "vial_pbs_trap"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Visible light-driven benign synthesis of benzoxazine–sulfur copolymers: high-performance materials for electrochemical applications",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13430728_benzoxazine_sulfur",
+      "pmcid": "PMC13430728",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 133,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 145,
+          "sim_time_s": 128.17,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 145,
+          "sim_time_s": 148.6,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 145,
+          "sim_time_s": 200.8,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 158,
+          "sim_time_s": 122.91,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 91,
+        "mobile_step_count": 57,
+        "fixed_step_ratio": 0.6149
+      }
+    }
+  }
+}

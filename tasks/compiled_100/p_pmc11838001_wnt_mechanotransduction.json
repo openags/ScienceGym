@@ -1,0 +1,947 @@
+{
+  "declared_unknowns": [
+    "Exact fluid volumes dispensed for DPBS and cell culture media during AFM fluid-cell calibration and probing (simulated as 500 uL DPBS and 1000 uL media).",
+    "Exact ambient laboratory temperature (C) during tissue AFM measurements beyond ambient room conditions and 37 C for live-cell AFM.",
+    "AFM force-curve approach/retraction velocity (um/s), ramp distance, and dwell time.",
+    "Exact dimensions and thickness of the transparent plastic plate and magnetic field strength/dimensions of the four securing magnets.",
+    "Xe plasma FIB-SEM milling durations, beam dwell times, chamber pressure, and exact stage tilt angles during trenching, shaping, and polishing.",
+    "Confocal microscope model, objective magnification/NA, laser excitation/emission wavelengths, pinhole size, and z-stack step size used for downstream image metrology."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pfib_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1126/sciadv.adq0638",
+  "initial_liquids_ul": {
+    "spec_dpbs_vial": {
+      "dpbs_buffer": 5000
+    },
+    "spec_media_vial": {
+      "culture_media_chir": 5000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "microfabrication_metrology",
+      "control_role": null,
+      "device_id": "dev_pfib_sem",
+      "methods_evidence": "Dual-beam plasma focused ion beam milling and scanning electron microscopy were performed with a Xe plasma Tescan S8252X on MikroMasch CSC12 350-um by 35-um silicon probes (Cr-Au coating, nominal k = 0.05 N/m). Initial trenching was done with a 30-kV, 1-nA beam, intermediate shaping at 30 kV and 100 pA, and final polishing at 30 kV and 10 pA; nanoneedle base width was 250 nm at 1.4-um height and 408 nm at 3-um height.",
+      "op_id": "op_1_nanoneedle_pfib_sem",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_pfib_sem"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station housing PFIB-SEM and staged probe chip",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_afm_probe_chip"
+          },
+          "description": "Pick Cr-Au silicon AFM probe chip (CSC12)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Open PFIB-SEM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "object_id": "spec_afm_probe_chip"
+          },
+          "description": "Mount silicon AFM probe chip on PFIB-SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Close PFIB-SEM chamber lid before vacuum/beam operation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "key": "beam_voltage_kv",
+            "value": 30
+          },
+          "description": "Set Xe plasma FIB accelerating voltage to 30 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "key": "trenching_current_na",
+            "value": 1
+          },
+          "description": "Set initial trenching beam current to 1 nA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "key": "shaping_current_pa",
+            "value": 100
+          },
+          "description": "Set intermediate shaping beam current to 100 pA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "key": "polishing_current_pa",
+            "value": 10
+          },
+          "description": "Set final polishing beam current to 10 pA for 250-nm/408-nm nanoneedle geometry",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Align electron/ion beams before milling and inspection imaging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for PFIB-SEM alignment and multi-step milling sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Capture SEM inspection micrograph of milled nanoneedle tip geometry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM image acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Read nanoneedle dimensional metrology from SEM detector",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Open PFIB-SEM chamber lid to unload probe chip",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem",
+            "object_id": "spec_afm_probe_chip"
+          },
+          "description": "Unmount fabricated nanoneedle probe chip from PFIB-SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pfib_sem"
+          },
+          "description": "Close PFIB-SEM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_afm_probe_chip",
+            "station_id": "ws_process"
+          },
+          "description": "Place fabricated nanoneedle probe chip back on processing station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_afm_probe_chip"
+      ],
+      "station_id": "ws_process",
+      "title": "Nanoneedle probe PFIB-SEM microfabrication and SEM metrology"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting",
+      "methods_evidence": "Force measurements were obtained in contact mode within medium solution (calibration steps and sample measurements were performed in DPBS for tissue and tissue culture media for cells). CHIR-treated NHEK keratinocytes were grown in a monolayer on 35-mm tissue culture plastic petri dishes and treated with CHIR (3 and 6 uM for qPCR and 6 uM for Simple Western) for 48 hours.",
+      "op_id": "op_2_fluid_and_reagent_dispensing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench and liquid handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "aspirate_rate_ul_s",
+            "value": 100
+          },
+          "description": "Set pipetting station aspiration flow rate to 100 uL/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Prime liquid handling manifold before reagent transfer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Mount fresh sterile pipette tip before DPBS aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dpbs_buffer",
+            "source_id": "spec_dpbs_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL DPBS buffer for tissue AFM immersion cell",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_tissue_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL DPBS onto magnet-mounted tissue substrate plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change pipette tip before switching to CHIR culture media to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "culture_media_chir",
+            "source_id": "spec_media_vial",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000 uL 6 uM CHIR culture media from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cell_dish",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000 uL 6 uM CHIR culture media into 35-mm NHEK keratinocyte dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Eject used tip and load clean tip at end of liquid handling sequence",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dpbs_vial",
+        "spec_media_vial",
+        "spec_tissue_plate",
+        "spec_cell_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense DPBS immersion buffer and 6 uM CHIR stimulation media"
+    },
+    {
+      "category": "afm_calibration_and_control",
+      "control_role": "reference",
+      "device_id": "dev_afm",
+      "methods_evidence": "Skin was laid flat on a transparent plastic plate and secured on all four corners using small magnets. Surrounding normal skin measurements were taken >3 mm away from the wound edge. Calibration steps and sample measurements were performed in DPBS for tissue at ambient temperature. For the spherical probe (k ~ 0.03 N/m), thermal tuning and inverse optical lever sensitivity were calculated immediately before sample measurement; low trigger force of 2 nN kept tissue indentation depth <90 nm (<1% thickness) with >=3 consecutive force measurements per point.",
+      "op_id": "op_3_afm_tissue_calibration_and_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_2_fluid_and_reagent_dispensing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to pick magnet-mounted tissue plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tissue_plate"
+          },
+          "description": "Pick magnet-mounted tissue plate immersed in DPBS buffer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to metrology station housing Asylum MFP-3D AFM",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM acoustic/draft enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_tissue_plate"
+          },
+          "description": "Mount tissue plate onto AFM inverted light microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid before optical lever calibration and probing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "spring_constant_n_m",
+            "value": 0.03
+          },
+          "description": "Set nominal spherical probe spring constant k = 0.03 N/m for thermal tuning",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "temperature_c",
+            "value": 22
+          },
+          "description": "Set ambient tissue measurement temperature to 22 C in DPBS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "trigger_force_nn",
+            "value": 2
+          },
+          "description": "Set contact-mode trigger force to 2 nN to limit indentation <90 nm (<1% thickness)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "replicates_per_site",
+            "value": 3
+          },
+          "description": "Set technical replicate force curves to 3 per indexed site (>3 mm normal control and wound quadrants)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align AFM laser and run DPBS thermal tuning and inverse optical lever sensitivity calibration",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM cantilever thermal calibration in DPBS",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture contact-mode force-indentation curves across wound quadrants and >3 mm normal skin control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for AFM force-curve acquisition across indexed sites",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read Young's modulus and indentation depth telemetry from AFM controller",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid to unload tissue plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_tissue_plate"
+          },
+          "description": "Unmount tissue plate from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tissue_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Return tissue plate to preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_tissue_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "AFM DPBS calibration and tissue wound vs >3 mm normal skin control probing"
+    },
+    {
+      "category": "cell_incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "CHIR-treated NHEK keratinocytes were grown in a monolayer on 35-mm tissue culture plastic petri dishes and treated with CHIR (3 and 6 uM for qPCR and 6 uM for Simple Western) for 48 hours.",
+      "op_id": "op_4_keratinocyte_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_fluid_and_reagent_dispensing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to pick 35-mm keratinocyte dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Pick 35-mm NHEK keratinocyte monolayer petri dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station housing thermal/CO2 incubator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Load 35-mm keratinocyte dish inside incubator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator door before starting 48-hour stimulation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set incubator chamber temperature to 37 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "duration_hr",
+            "value": 48
+          },
+          "description": "Set CHIR stimulation incubation duration to 48 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "chir_concentration_um",
+            "value": 6
+          },
+          "description": "Record 6 uM CHIR stimulation condition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start 48-hour cell culture incubation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated 48-hour CHIR incubation cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_incubator"
+          },
+          "description": "Stop incubator cycle at 48-hour endpoint",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator door to retrieve stimulated cell dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Unload 35-mm keratinocyte dish from incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator door",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cell_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place stimulated keratinocyte dish on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cell_dish"
+      ],
+      "station_id": "ws_process",
+      "title": "48-hour 37 C keratinocyte CHIR stimulation incubation"
+    },
+    {
+      "category": "afm_force_spectroscopy",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "Measurements were carried out at 37 C for cells in tissue culture media. For the nanoneedle, the spring constant (nominal k = 0.05 N/m) was determined via the Asylum Get Real routine (Sader + thermal tuning in air) and optical sensitivity in situ by thermal tuning in cell media. Nanoneedle AFM studies used a trigger force of 10 nN to ensure adequate membrane penetration, achieving 0.1 to 2.3 um indentation depth (0.7 to 15.3% of keratinocyte height).",
+      "op_id": "op_5_afm_cell_nanoneedle_probing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_1_nanoneedle_pfib_sem",
+        "op_3_afm_tissue_calibration_and_control",
+        "op_4_keratinocyte_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to pick stimulated keratinocyte dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Pick 35-mm NHEK keratinocyte dish for live-cell nanoneedle AFM",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to metrology station housing AFM",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Mount 35-mm keratinocyte dish onto 37 C AFM live-cell stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid before in situ media calibration and probing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "temperature_c",
+            "value": 37
+          },
+          "description": "Set AFM live-cell stage heater to 37 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "spring_constant_n_m",
+            "value": 0.05
+          },
+          "description": "Set nanoneedle cantilever spring constant k = 0.05 N/m (Get Real Sader + thermal tuning)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "trigger_force_nn",
+            "value": 10
+          },
+          "description": "Set nanoneedle trigger force to 10 nN for intracellular membrane penetration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "replicates_per_site",
+            "value": 3
+          },
+          "description": "Set >=3 consecutive force measurements per live cell site",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Perform in situ thermal tuning calibration of optical lever sensitivity in cell media",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for in situ nanoneedle calibration in media",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture 10-nN nanoneedle force-indentation curves on live NHEK keratinocytes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for live-cell nanoneedle force spectroscopy run",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read live-cell cortical/intracellular stiffness and indentation telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid to unload cell dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_cell_dish"
+          },
+          "description": "Unmount 35-mm keratinocyte dish from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench for clean closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cell_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place 35-mm keratinocyte dish on preparation workbench so all ports are unloaded and hands are empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cell_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Live-cell 37 C nanoneedle AFM force spectroscopy"
+    }
+  ],
+  "paper_id": "p_pmc11838001_wnt_mechanotransduction",
+  "pmcid": "PMC11838001",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "Cr-Au Silicon AFM Probe Chip (MikroMasch CSC12)",
+      "specimen_id": "spec_afm_probe_chip"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "DPBS Immersion Buffer Vial",
+      "specimen_id": "spec_dpbs_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Tissue Culture Media and 6 uM CHIR Vial",
+      "specimen_id": "spec_media_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "Magnet-Mounted Tissue Plate (Wound and >3 mm Normal Skin Control)",
+      "specimen_id": "spec_tissue_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "35-mm NHEK Keratinocyte Monolayer Petri Dish",
+      "specimen_id": "spec_cell_dish"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Wnt signaling modulates mechanotransduction in the epidermis to drive hair follicle regeneration",
+  "tools": [],
+  "year": 2025,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc11838001_wnt_mechanotransduction",
+      "pmcid": "PMC11838001",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 5,
+      "raw_skill_steps": 85,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 94,
+          "sim_time_s": 67.83,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 94,
+          "sim_time_s": 78.28,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 94,
+          "sim_time_s": 102.02,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 105,
+          "sim_time_s": 75.21,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 52,
+        "mobile_step_count": 45,
+        "fixed_step_ratio": 0.5361
+      }
+    }
+  }
+}

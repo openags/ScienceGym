@@ -1,0 +1,1106 @@
+{
+  "declared_unknowns": [
+    "Exact constant pressure value (Pa/mbar), flow rate, and carrier buffer formulation for the microfluidic constriction assay",
+    "Microfluidic constriction width, length, inter-constriction spacing, and device material (only channel height 190 um is specified)",
+    "AFM cantilever spring constant (kc), deflection sensitivity calibration values, piezo approach/hold speeds, and exact normal force range",
+    "Doxycycline concentration, buffer volume, and incubation duration/temperature for AFM spheroid treatment",
+    "Microplate well volume, incubator temperature/CO2 settings, microscope objective/wavelength, and total time-lapse duration/frame interval for spheroid fusion imaging",
+    "Standard culture media and reagent details deferred to the Supplementary Information"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_microfluidic",
+      "device_type": "microfluidic_pump",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "soft_matter_microfluidics",
+  "doi": "10.1038/s41563-026-02553-2",
+  "initial_liquids_ul": {
+    "spec_edta_buffer_vial": {
+      "edta_0_3mm_buffer": 1000
+    },
+    "spec_kd_test_vial": {
+      "irsp53_kd_spheroid_suspension": 1000
+    },
+    "spec_scr_control_vial": {
+      "scr_spheroid_suspension": 1000
+    }
+  },
+  "journal": "Nature Materials",
+  "operations": [
+    {
+      "category": "microfluidic_rheology",
+      "control_role": "scr_control",
+      "device_id": "dev_microfluidic",
+      "methods_evidence": "First, we measured the bulk rheological properties of DCIS spheroids using a microfluidic device containing a series of constrictions that impose rapid and repeated deformations35. Spheroids of comparable size were flowed through the device under constant pressure, and the transit time through the first constriction—representing the rate-limiting step—was used as an indirect measure of viscous resistance. (Channel height: 190 um; n = 261 SCR spheroids across 3 independent experiments)",
+      "op_id": "op_1_constriction_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect SCR control spheroid vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_scr_control_vial"
+          },
+          "description": "Pick up SCR control spheroid assay suspension vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport SCR control vial to microfluidic processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "object_id": "spec_scr_control_vial"
+          },
+          "description": "Mount SCR control vial onto microfluidic constriction pump inlet",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "channel_height_um",
+            "value": 190
+          },
+          "description": "Configure microfluidic constriction channel height to 190 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "flow_mode",
+            "value": "constant_pressure"
+          },
+          "description": "Set flow controller to constant pressure mode for constriction transit",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "sample_group",
+            "value": "SCR_control_n261"
+          },
+          "description": "Record sample cohort identifier for SCR control (n = 261 across 3 experiments)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Prime microfluidic constriction channels before sample flow",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "duration_s": 1
+          },
+          "description": "Wait for microfluidic channel priming stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Start constant-pressure flow through serial constrictions",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "duration_s": 2.5
+          },
+          "description": "Allow spheroids to transit first constriction under constant pressure",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Read first-constriction transit time and flow telemetry for SCR control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Stop microfluidic pump after SCR control acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "object_id": "spec_scr_control_vial"
+          },
+          "description": "Unmount SCR control vial from microfluidic pump",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workbench with SCR control vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_scr_control_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place SCR control vial back onto preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_scr_control_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Microfluidic Constriction Deformation Assay (SCR Control)"
+    },
+    {
+      "category": "microfluidic_rheology",
+      "control_role": null,
+      "device_id": "dev_microfluidic",
+      "methods_evidence": "Spheroids of comparable size were flowed through the device under constant pressure, and the transit time through the first constriction—representing the rate-limiting step—was used as an indirect measure of viscous resistance. (n = 248 IRSp53_KD spheroids across 3 independent experiments; ~50% reduction in first-constriction transit time vs SCR)",
+      "op_id": "op_2_constriction_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_constriction_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect IRSp53_KD test vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_kd_test_vial"
+          },
+          "description": "Pick up IRSp53_KD test spheroid assay suspension vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport IRSp53_KD test vial to microfluidic processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "object_id": "spec_kd_test_vial"
+          },
+          "description": "Mount IRSp53_KD test vial onto microfluidic constriction pump inlet",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "channel_height_um",
+            "value": 190
+          },
+          "description": "Verify microfluidic constriction channel height at 190 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "flow_mode",
+            "value": "constant_pressure"
+          },
+          "description": "Maintain constant pressure flow mode matching SCR control run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "key": "sample_group",
+            "value": "IRSp53_KD_n248"
+          },
+          "description": "Record sample cohort identifier for IRSp53_KD (n = 248 across 3 experiments)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Prime microfluidic channels with IRSp53_KD suspension",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "duration_s": 1
+          },
+          "description": "Wait for priming equilibrium",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Start constant-pressure constriction transit for IRSp53_KD spheroids",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "duration_s": 2
+          },
+          "description": "Allow spheroids to traverse first constriction under constant pressure",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Read first-constriction transit time telemetry for IRSp53_KD spheroids",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_microfluidic"
+          },
+          "description": "Stop microfluidic pump after IRSp53_KD acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microfluidic",
+            "object_id": "spec_kd_test_vial"
+          },
+          "description": "Unmount IRSp53_KD test vial from microfluidic pump",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workbench with IRSp53_KD test vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_kd_test_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place IRSp53_KD test vial back onto preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_kd_test_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Microfluidic Constriction Deformation Assay (IRSp53_KD)"
+    },
+    {
+      "category": "mechanical_characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "To probe the mechanical properties under large, controlled deformations, we next performed atomic force microscopy (AFM) measurements using stiff, tipless cantilevers to compress the spheroids to strains comparable with those experienced in a microfluidic assay36. (Piezo displacement Z = 10-15 um; n = 11 spheroids across 2 independent experiments)",
+      "op_id": "op_3_afm_compression",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_2_constriction_test"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station to open AFM enclosure lid before sample loading",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM acoustic/environmental enclosure lid with empty hands",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect non-adherent AFM dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_afm_dish"
+          },
+          "description": "Pick up non-adherent AFM compression spheroid dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport AFM dish to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_afm_dish"
+          },
+          "description": "Mount non-adherent AFM dish directly onto open AFM piezo sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid before cantilever alignment and compression",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "piezo_displacement_um",
+            "value": 12.5
+          },
+          "description": "Set controlled piezo Z-compression displacement to 12.5 um (10-15 um range)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "cantilever_mode",
+            "value": "stiff_tipless_kc"
+          },
+          "description": "Select stiff tipless cantilever configuration for spheroid compression",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align laser deflection detector and calibrate cantilever spring constant kc",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM deflection sensitivity and kc calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Execute piezo Z-compression and capture force-deflection curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for AFM spheroid compression cycle across n = 11 spheroids",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read cortical/surface tension compression curves from AFM detector",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM piezo scan and retract cantilever",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid for sample retrieval",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_afm_dish"
+          },
+          "description": "Unmount non-adherent AFM dish from AFM sample stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench with AFM dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_afm_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place AFM dish back on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Return to characterization station to close AFM enclosure lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid after unloading sample",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_afm_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Atomic Force Microscopy (AFM) Spheroid Compression"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "SCR and IRSp53_KD cells were used to form spheroids of defined size (500, 2,500 and 5,000 cells). Size-matched spheroid pairs were mixed and fusion followed over time. SCR and IRSp53_KD spheroids were generated using +/-0.3 mM of EDTA (EDTA0.3) and fused as above.",
+      "op_id": "op_4_fusion_prep",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_afm_compression"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for microplate liquid handling",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "spheroid_cell_counts",
+            "value": "500,2500,5000"
+          },
+          "description": "Configure size-matched spheroid pair cohorts (500, 2,500, and 5,000 cells)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "edta_concentration_mm",
+            "value": 0.3
+          },
+          "description": "Set EDTA chelating buffer dosing concentration to 0.3 mM (EDTA0.3)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station liquid handling lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh sterile pipette tip before SCR suspension aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "scr_spheroid_suspension",
+            "source_id": "spec_scr_control_vial",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL of SCR control spheroid suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fusion_plate",
+            "volume_ul": 150
+          },
+          "description": "Dispense 150 uL of SCR control suspension into fusion assay microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip to prevent cross-contamination before IRSp53_KD aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "irsp53_kd_spheroid_suspension",
+            "source_id": "spec_kd_test_vial",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL of IRSp53_KD test spheroid suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fusion_plate",
+            "volume_ul": 150
+          },
+          "description": "Dispense 150 uL of IRSp53_KD suspension into fusion assay microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before aspirating 0.3 mM EDTA chelating buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "edta_0_3mm_buffer",
+            "source_id": "spec_edta_buffer_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 0.3 mM EDTA chelating buffer (EDTA0.3)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fusion_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of EDTA0.3 buffer into designated reduced-adhesion test wells",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after EDTA0.3 dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run automated microplate pair-mixing sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for spheroid pair settling and mixing in microplate wells",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station after plate preparation",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_scr_control_vial",
+        "spec_kd_test_vial",
+        "spec_edta_buffer_vial",
+        "spec_fusion_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Size-Matched Spheroid Pair & EDTA0.3 Microplate Preparation"
+    },
+    {
+      "category": "optical_imaging",
+      "control_role": "untreated_control",
+      "device_id": "dev_microscope",
+      "methods_evidence": "Size-matched spheroid pairs were mixed and fusion followed over time. (SCR vs IRSp53_KD across 500, 2,500, and 5,000 cells; untreated -EDTA baseline SCR n = 6 and IRSp53_KD n = 5 pairs; scale bar 100 um; extracted sigma/eta: 5.7e-2 ms^-1 SCR vs 1.1e-1 ms^-1 IRSp53_KD)",
+      "op_id": "op_5_fusion_control_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microscope"
+      ],
+      "requires_ops": [
+        "op_4_fusion_prep"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect fusion assay microplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Pick up spheroid pair fusion assay 96-well microplate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport fusion assay microplate to optical imaging station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Mount fusion assay microplate onto optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "spheroid_sizes_cells",
+            "value": "500,2500,5000"
+          },
+          "description": "Configure imaging positions for 500, 2,500, and 5,000 cell spheroid pairs",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "edta_condition",
+            "value": "untreated_0mM"
+          },
+          "description": "Select untreated (-EDTA) SCR control and baseline wells for time-lapse imaging",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "scale_bar_um",
+            "value": 100
+          },
+          "description": "Set optical spatial calibration scale bar reference to 100 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_microscope"
+          },
+          "description": "Align optical microscope illumination and stage focus before capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for optical autofocus alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Acquire time-lapse stills to track neck radius r and spheroid radius R",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2.5
+          },
+          "description": "Wait for time-lapse coalescence imaging of untreated control pairs",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read fusion rate Gamma and normalized neck radius (r/R)^2_inf telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_microscope"
+          },
+          "description": "Stop optical time-lapse acquisition for untreated control cohort",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Unmount fusion assay microplate from optical microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workbench with fusion assay microplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fusion_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place fusion assay microplate on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fusion_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Size-Matched Spheroid Fusion Time-Lapse Imaging (Controls)"
+    },
+    {
+      "category": "optical_imaging",
+      "control_role": null,
+      "device_id": "dev_microscope",
+      "methods_evidence": "SCR and IRSp53_KD spheroids were generated using +/-0.3 mM of EDTA (EDTA0.3) and fused as above. (Sample counts: n = 7 SCR + EDTA, 8 IRSp53_KD + EDTA pairs across 2 independent experiments; scale bar 100 um; control (r/R)^2_inf ~ 0.80 +/- 0.05 vs EDTA-treated ~ 1)",
+      "op_id": "op_6_fusion_edta_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microscope"
+      ],
+      "requires_ops": [
+        "op_5_fusion_control_imaging"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect fusion microplate for EDTA0.3 imaging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Pick up fusion assay microplate containing EDTA0.3-treated pairs",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport fusion assay microplate to optical microscope station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Mount fusion assay microplate onto optical microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "edta_concentration_mm",
+            "value": 0.3
+          },
+          "description": "Select 0.3 mM EDTA (EDTA0.3) reduced-adhesion assay wells",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "key": "scale_bar_um",
+            "value": 100
+          },
+          "description": "Set optical calibration scale bar to 100 um for EDTA0.3 coalescence series",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_microscope"
+          },
+          "description": "Re-align optical microscope focus on EDTA0.3-treated spheroid pairs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 1
+          },
+          "description": "Wait for optical focus alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_microscope"
+          },
+          "description": "Capture time-lapse coalescence images for EDTA0.3-treated SCR and IRSp53_KD pairs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "duration_s": 2.5
+          },
+          "description": "Wait for full EDTA0.3 spheroid fusion time-lapse acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope"
+          },
+          "description": "Read fusion rate Gamma and final normalized neck radius (r/R)^2_inf near 1.0",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_microscope"
+          },
+          "description": "Stop optical microscope acquisition after EDTA0.3 cohort completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microscope",
+            "object_id": "spec_fusion_plate"
+          },
+          "description": "Unmount fusion assay microplate from optical microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workbench with fusion assay microplate for final stowage",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fusion_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place fusion assay microplate onto preparation workbench with hands empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fusion_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "EDTA0.3 Reduced-Adhesion Spheroid Fusion Imaging"
+    }
+  ],
+  "paper_id": "p_pmc13323089_active_wetting",
+  "pmcid": "PMC13323089",
+  "required_controls": [
+    "scr_control",
+    "untreated_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "SCR control spheroid assay suspension vial",
+      "specimen_id": "spec_scr_control_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "IRSp53_KD test spheroid assay suspension vial",
+      "specimen_id": "spec_kd_test_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "0.3 mM EDTA chelating buffer vial (EDTA0.3)",
+      "specimen_id": "spec_edta_buffer_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.06,
+      "name": "Non-adherent AFM compression spheroid dish",
+      "specimen_id": "spec_afm_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "Spheroid pair fusion assay 96-well microplate",
+      "specimen_id": "spec_fusion_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Mechanisms of active wetting and fluidification in epithelial cell collectives",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Fine-tip laboratory tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13323089_active_wetting",
+      "pmcid": "PMC13323089",
+      "discipline": "soft_matter_microfluidics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 101,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 111,
+          "sim_time_s": 91.0,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 111,
+          "sim_time_s": 105.15,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 111,
+          "sim_time_s": 145.32,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 103.24,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 62,
+        "mobile_step_count": 64,
+        "fixed_step_ratio": 0.4921
+      }
+    }
+  }
+}

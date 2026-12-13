@@ -1,0 +1,1801 @@
+{
+  "declared_unknowns": [
+    "Stirring speed (rpm) for the 16 h 1 M perovskite precursor solution mixing on the hotplate stirrer.",
+    "Individual solvent durations and ultrasonic bath power/frequency within the 30 min FTO substrate cleaning step.",
+    "Oxygen plasma cleaner power, chamber pressure, and gas flow rate during the 5 min FTO plasma treatment (consolidated with FTO solvent cleaning and the 70 C/60 min TiCl4 chemical bath into dev_fume_hood due to the 5-device/6-operation catalog limits).",
+    "Compact TiO2 substrate preheating temperature and duration prior to perovskite spin-coating.",
+    "Exact PTES molar percentage within the reported 3-6 mol% range relative to DMAPbI3 (modeled as 10.0 uL neat PTES per 1000 uL 1 M precursor, ~4.3 mol%) and precursor dispense volume onto 2 x 2 cm2 substrates (modeled as 50.0 uL).",
+    "Dispense volumes, spin-coater acceleration ramp rates, and solvents for SA (0.5 mg/mL aqueous), PTABr (1 mg/mL), and Spiro-OMeTAD HTL coating; interleaved spin-coating steps (op_4) and thermal annealing plus 16-24 h Spiro-OMeTAD oxidation (op_5) are consolidated into macro-stages due to the 6-operation protocol limit.",
+    "Thermal evaporation base chamber pressure and Au deposition rate (A/s) for the 75 nm top electrode."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_fume_hood",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_post"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_post"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-026-69687-4",
+  "initial_liquids_ul": {
+    "spec_vial_precursor_1m": {
+      "perovskite_1m_base": 2000
+    },
+    "spec_vial_ptes_additive": {
+      "ptes_neat": 100
+    },
+    "spec_vial_target_mix": {}
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_fume_hood",
+      "methods_evidence": "Fluorine-doped tin oxide glass (FTO, 2*2 cm2) is cleaned for 30 min with detergent, deionized water, acetone, ethanol, and deionized water. Then, FTO is treated with oxygen plasma for 5 min. The TiO2 layer was deposited by immersing FTO glass substrates in 200 mL aqueous solution containing 4.5 mL titanium tetrachloride at 70 C for 60 min, then rinsed with distilled water",
+      "op_id": "op_1_clean_plasma_and_tio2_etl",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to wet preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "fto_cleaning_min",
+            "value": 30
+          },
+          "description": "Set 30 min multi-solvent FTO cleaning duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "solvent_sequence",
+            "value": "detergent_di_acetone_ethanol_di"
+          },
+          "description": "Configure FTO cleaning solvent sequence",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "o2_plasma_min",
+            "value": 5
+          },
+          "description": "Record 5 min O2 plasma surface activation step",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "aqueous_bath_ml",
+            "value": 200
+          },
+          "description": "Set TiCl4 aqueous chemical bath volume to 200 mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "ticl4_bath_ml",
+            "value": 4.5
+          },
+          "description": "Set TiCl4 precursor volume to 4.5 mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "ticl4_bath_temp_c",
+            "value": 70
+          },
+          "description": "Set TiO2 chemical bath temperature to 70 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "ticl4_bath_min",
+            "value": 60
+          },
+          "description": "Set TiO2 chemical bath immersion time to 60 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open fume hood reactor sash",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Load target FTO substrate into wet bay for cleaning, plasma, and TiCl4 bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Run cleaning, O2 plasma, 70 C TiCl4 bath, and DI rinse for target FTO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "duration_s": 2
+          },
+          "description": "Wait for target TiO2/FTO preparation sequence to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Stop wet reactor bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open fume hood reactor sash to retrieve target TiO2/FTO substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount target TiO2/FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place target TiO2/FTO substrate at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Load control FTO substrate into wet bay for cleaning, plasma, and TiCl4 bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Run cleaning, O2 plasma, 70 C TiCl4 bath, and DI rinse for control FTO",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "duration_s": 2
+          },
+          "description": "Wait for control TiO2/FTO preparation sequence to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Stop wet reactor bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open fume hood reactor sash to retrieve control TiO2/FTO substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount control TiO2/FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place control TiO2/FTO substrate at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close fume hood reactor sash after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_target",
+        "spec_fto_control"
+      ],
+      "station_id": "ws_prep",
+      "title": "Clean FTO, O2 Plasma Treat, and Deposit Compact TiO2 ETL"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "the perovskite precursor solution (1M) was prepared by dissolving 0.634g DMAPbI3, 0.2676g CsI, 7.5mg PEAI, 2.5mg DMACl, and 10mg PbAc2 in DMF/DMSO mixed solvent (volume ratio = 4:1)... For the target devices, PTES was added at 3-6% of the DMAPbI3 molar amount.",
+      "op_id": "op_2_formulate_ptes_precursor",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication liquid handling station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "solvent_ratio_dmf_dmso",
+            "value": "4:1"
+          },
+          "description": "Set DMF/DMSO 4:1 v/v carrier solvent metadata",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "base_precursor_molarity_m",
+            "value": 1
+          },
+          "description": "Set 1 M base perovskite precursor concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "ptes_mol_pct_target",
+            "value": 4.3
+          },
+          "description": "Set PTES addition within 3-6 mol% of DMAPbI3 (10 uL neat PTES per 1000 uL 1 M base)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for 1 M base precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "perovskite_1m_base",
+            "source_id": "spec_vial_precursor_1m",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000 uL of 1 M CsPbI3 base precursor without PTES",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_target_mix",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000 uL of 1 M base precursor into empty target mixing vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to neat PTES additive",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ptes_neat",
+            "source_id": "spec_vial_ptes_additive",
+            "volume_ul": 10
+          },
+          "description": "Aspirate 10.0 uL of neat PTES (~4.3 mol% of 1 mmol DMAPbI3, within 3-6 mol% range)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_target_mix",
+            "volume_ul": 10
+          },
+          "description": "Dispense 10.0 uL neat PTES into target precursor vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change to clean pipette tip after formulation",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Confirm dispensing sequence completion on pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting deck reset",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting deck",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_precursor_1m",
+        "spec_vial_ptes_additive",
+        "spec_vial_target_mix"
+      ],
+      "station_id": "ws_fab",
+      "title": "Formulate PTES-Modified 1 M Perovskite Precursor"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "The TiO2 layer was... annealed at 200 C for 30 min. ... the perovskite precursor solution (1M) was prepared... in DMF/DMSO mixed solvent (volume ratio = 4:1), which was stirred for 16 h.",
+      "op_id": "op_3_stir_precursor_and_anneal_tio2",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_clean_plasma_and_tio2_etl",
+        "op_2_formulate_ptes_precursor"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station to retrieve target precursor vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_target_mix"
+          },
+          "description": "Pick formulated PTES-modified precursor vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Transport target precursor vial to hotplate stirrer station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_target_mix",
+            "station_id": "ws_post"
+          },
+          "description": "Place target precursor vial at hotplate station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stirring_time_h",
+            "value": 16
+          },
+          "description": "Set 16 h magnetic stirring duration on hotplate stirrer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_target_mix"
+          },
+          "description": "Pick target precursor vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_vial_target_mix"
+          },
+          "description": "Mount target precursor vial onto hotplate magnetic stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 16 h ambient stirring of PTES-modified precursor",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for 16 h precursor stirring completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_vial_target_mix"
+          },
+          "description": "Unmount stirred target precursor vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Return stirred target precursor vial to fabrication liquid handling station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_target_mix",
+            "station_id": "ws_fab"
+          },
+          "description": "Place stirred target precursor vial at fabrication station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve target TiO2/FTO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Transport target TiO2/FTO substrate to hotplate station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_post"
+          },
+          "description": "Stage target TiO2/FTO substrate at hotplate station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "tio2_anneal_temp_c",
+            "value": 200
+          },
+          "description": "Set compact TiO2 annealing temperature to 200 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "tio2_anneal_min",
+            "value": 30
+          },
+          "description": "Set compact TiO2 annealing duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target TiO2/FTO substrate onto 200 C hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 30 min TiO2 anneal at 200 C for target substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for target TiO2 annealing to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate after target TiO2 anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount annealed target TiO2/FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_post"
+          },
+          "description": "Place annealed target TiO2/FTO substrate at post station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve control TiO2/FTO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Transport control TiO2/FTO substrate to hotplate station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_post"
+          },
+          "description": "Stage control TiO2/FTO substrate at hotplate station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control TiO2/FTO substrate onto 200 C hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 30 min TiO2 anneal at 200 C for control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for control TiO2 annealing to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate after control TiO2 anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount annealed control TiO2/FTO substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_post"
+          },
+          "description": "Place annealed control TiO2/FTO substrate at post station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_target_mix",
+        "spec_fto_target",
+        "spec_fto_control"
+      ],
+      "station_id": "ws_post",
+      "title": "Stir PTES Precursor 16 h and Anneal TiO2 ETL at 200 C"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "Before spin-coating the perovskite precursor solution, spin-coat 0.5 mg/mL of SA aqueous solution at a speed of 4000 rpm for 20 s... The perovskite precursor solution was spin-coated on the top of preheated compact TiO2 substrate at 600 rpm for 6 s, 3000 rpm for the 30 s. At 15 seconds to the end of the spin coating, 300 uL of antisolvent ethyl acetate (EA) were dropped within 1 s. ... 1 mg/ml of PTABr was applied to the upper surface of CsPbI3 at 4000 rpm 20 s... Subsequently, the Spiro-OMeTAD hole transport layer (HTL) was prepared by dynamic spin coating at 1500 rpm for 30 s.",
+      "op_id": "op_4_spin_coat_sa_perovskite_htl",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_stir_precursor_and_anneal_tio2"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Navigate to hotplate station to pick up target TiO2/FTO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Transport target substrate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_fab"
+          },
+          "description": "Place target substrate at fabrication bench for precursor dispensing",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for target precursor dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "perovskite_1m_base",
+            "source_id": "spec_vial_target_mix",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50.0 uL of formulated target precursor base from spec_vial_target_mix",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_target",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50.0 uL formulated target precursor base onto target substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before transferring PTES fraction from target mix",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ptes_neat",
+            "source_id": "spec_vial_target_mix",
+            "volume_ul": 0.5
+          },
+          "description": "Aspirate 0.5 uL PTES modifier fraction from spec_vial_target_mix",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_target",
+            "volume_ul": 0.5
+          },
+          "description": "Dispense 0.5 uL PTES modifier fraction onto target substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change to clean pipette tip after target dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sa_conc_mg_ml",
+            "value": 0.5
+          },
+          "description": "Set SA interfacial modifier concentration to 0.5 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sa_rpm",
+            "value": 4000
+          },
+          "description": "Set SA spin speed to 4000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sa_duration_s",
+            "value": 20
+          },
+          "description": "Set SA spin duration to 20 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step1_rpm",
+            "value": 600
+          },
+          "description": "Set perovskite step 1 spin speed to 600 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step1_duration_s",
+            "value": 6
+          },
+          "description": "Set perovskite step 1 duration to 6 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step2_rpm",
+            "value": 3000
+          },
+          "description": "Set perovskite step 2 spin speed to 3000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_step2_duration_s",
+            "value": 30
+          },
+          "description": "Set perovskite step 2 duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "antisolvent_ea_ul",
+            "value": 300
+          },
+          "description": "Set ethyl acetate antisolvent drip volume to 300 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "antisolvent_drip_time_remaining_s",
+            "value": 15
+          },
+          "description": "Set EA antisolvent drop timing at 15 s before end of spin coating",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "antisolvent_drip_duration_s",
+            "value": 1
+          },
+          "description": "Set EA antisolvent drop completion within 1 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "ptabr_conc_mg_ml",
+            "value": 1
+          },
+          "description": "Set PTABr passivation concentration to 1 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "ptabr_rpm",
+            "value": 4000
+          },
+          "description": "Set PTABr spin speed to 4000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "ptabr_duration_s",
+            "value": 20
+          },
+          "description": "Set PTABr spin duration to 20 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spiro_htl_rpm",
+            "value": 1500
+          },
+          "description": "Set Spiro-OMeTAD dynamic spin speed to 1500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spiro_htl_duration_s",
+            "value": 30
+          },
+          "description": "Set Spiro-OMeTAD spin duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid for target substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Execute SA, PTES-CsPbI3 (+EA drip), PTABr, and Spiro-OMeTAD spin-coating sequence on target substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for target stack spin coating to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid to unload target stack",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount spin-coated target stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_fab"
+          },
+          "description": "Place spin-coated target stack at fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Navigate to hotplate station to retrieve control TiO2/FTO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control TiO2/FTO substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Transport control substrate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_fab"
+          },
+          "description": "Place control substrate at fabrication bench for control precursor dispensing",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for 1 M control precursor without PTES",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "perovskite_1m_base",
+            "source_id": "spec_vial_precursor_1m",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50.0 uL of 1 M control precursor without PTES from spec_vial_precursor_1m",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_control",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50.0 uL control 1 M precursor onto control substrate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change to clean pipette tip after control dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid for control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control substrate onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Execute identical SA, control CsPbI3 (+EA drip), PTABr, and Spiro-OMeTAD spin-coating sequence on control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control stack spin coating to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid to unload control stack",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount spin-coated control stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_fab"
+          },
+          "description": "Place spin-coated control stack at fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid after unloading control stack",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_target",
+        "spec_fto_control",
+        "spec_vial_target_mix",
+        "spec_vial_precursor_1m"
+      ],
+      "station_id": "ws_fab",
+      "title": "Dispense Precursors and Spin-Coat SA, CsPbI3 (+EA), PTABr, and Spiro-OMeTAD"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "spin-coat 0.5 mg/mL of SA aqueous solution at a speed of 4000 rpm for 20 s, and then anneal at 100 C for 10 min. ... After that, the precursor film was annealed at 180 C for 10 min in the air (RH 25-75%). ... 1 mg/ml of PTABr was applied to the upper surface of CsPbI3 at 4000 rpm 20 s and annealed at 100 C for 10 min. Subsequently, the Spiro-OMeTAD hole transport layer (HTL) was prepared by dynamic spin coating at 1500 rpm for 30 s. The resulting films are then oxidized for 16-24 h.",
+      "op_id": "op_5_anneal_stack_and_oxidize_htl",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_spin_coat_sa_perovskite_htl"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station to pick up target film stack",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target film stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Transport target film stack to hotplate annealing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_post"
+          },
+          "description": "Stage target film stack at hotplate station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "sa_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set SA interlayer anneal temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "sa_anneal_min",
+            "value": 10
+          },
+          "description": "Set SA interlayer anneal duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "perovskite_anneal_temp_c",
+            "value": 180
+          },
+          "description": "Set CsPbI3 crystallization anneal temperature to 180 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "perovskite_anneal_min",
+            "value": 10
+          },
+          "description": "Set CsPbI3 crystallization anneal duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ambient_rh_range_pct",
+            "value": "25-75"
+          },
+          "description": "Record ambient air processing humidity window of 25-75% RH",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ptabr_anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set PTABr passivation anneal temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "ptabr_anneal_min",
+            "value": 10
+          },
+          "description": "Set PTABr passivation anneal duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "spiro_oxidation_h",
+            "value": "16-24"
+          },
+          "description": "Record 16-24 h Spiro-OMeTAD air oxidation stage",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target film stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target film stack onto hotplate annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start thermal annealing sequence for target film stack",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for target thermal annealing and HTL oxidation stage to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount annealed target film stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_post"
+          },
+          "description": "Place annealed target film stack at post station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station to pick up control film stack",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control film stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Transport control film stack to hotplate annealing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_post"
+          },
+          "description": "Stage control film stack at hotplate station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control film stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control film stack onto hotplate annealing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start identical thermal annealing sequence for control film stack",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for control thermal annealing and HTL oxidation stage to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount annealed control film stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_post"
+          },
+          "description": "Place annealed control film stack at post station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_target",
+        "spec_fto_control"
+      ],
+      "station_id": "ws_post",
+      "title": "Anneal Interlayers/Perovskite (180 C, 25-75% RH) and Oxidize HTL"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "Finally, a 75 nm thick Au layer was deposited by thermal evaporation.",
+      "op_id": "op_6_evaporate_au_electrodes",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_5_anneal_stack_and_oxidize_htl"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_post"
+          },
+          "description": "Navigate to post-processing station thermal evaporator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "au_thickness_nm",
+            "value": 75
+          },
+          "description": "Set Au top electrode deposition thickness to 75 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid for target device stack",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick oxidized target device stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target device stack inside evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid before Au evaporation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start 75 nm Au thermal evaporation on target stack",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 75 nm Au deposition on target stack to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Stop thermal evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid to unload target device",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount completed target CsPbI3 solar cell stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_post"
+          },
+          "description": "Place completed target device at post station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid for control device stack",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick oxidized control device stack",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control device stack inside evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid before Au evaporation on control stack",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start 75 nm Au thermal evaporation on control stack",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 75 nm Au deposition on control stack to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Stop thermal evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid to unload control device",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount completed control CsPbI3 solar cell stack",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_post"
+          },
+          "description": "Place completed control device at post station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_target",
+        "spec_fto_control"
+      ],
+      "station_id": "ws_post",
+      "title": "Deposit 75 nm Au Top Electrodes onto Target and Control Stacks"
+    }
+  ],
+  "paper_id": "p_pmc13066400_moisture_cspbi3",
+  "pmcid": "PMC13066400",
+  "required_controls": [],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Target PTES-modified CsPbI3 solar cell FTO/TiO2/SA/perovskite/PTABr/Spiro/Au stack (2x2 cm2)",
+      "specimen_id": "spec_fto_target"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.025,
+      "name": "Control CsPbI3 solar cell stack without PTES (2x2 cm2)",
+      "specimen_id": "spec_fto_control"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.045,
+      "name": "Control 1 M CsPbI3 precursor vial without PTES (DMF:DMSO 4:1)",
+      "specimen_id": "spec_vial_precursor_1m"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.035,
+      "name": "Neat PTES moisture-responsive additive vial",
+      "specimen_id": "spec_vial_ptes_additive"
+    },
+    {
+      "initial_station_id": "ws_fab",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Target PTES-modified 1 M perovskite precursor mixing vial",
+      "specimen_id": "spec_vial_target_mix"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_post"
+  ],
+  "title": "Moisture-responsive crystallization strategy for efficient CsPbI3 solar cells fabricated under high-humidity conditions",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13066400_moisture_cspbi3",
+      "pmcid": "PMC13066400",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 190,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 196,
+          "sim_time_s": 128.81,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 196,
+          "sim_time_s": 146.15,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 196,
+          "sim_time_s": 173.42,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 220,
+          "sim_time_s": 152.34,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fab",
+          "ws_post"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_fab": "fixed_0",
+          "ws_post": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 157,
+        "mobile_step_count": 57,
+        "fixed_step_ratio": 0.7336
+      }
+    }
+  }
+}

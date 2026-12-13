@@ -1,0 +1,1213 @@
+{
+  "declared_unknowns": [
+    "Low-temperature AFM/STM operating temperature (in K) is not specified in the provided text",
+    "UHV chamber base pressure and vacuum conditions during annealing and spectroscopy are not specified",
+    "Annealing duration, heating/cooling rates, and SrTiO3(001) crystal doping/dimensions/vendor are not specified",
+    "AFM/STM tip material, preparation/cleaning procedure, and tip geometry are not specified",
+    "qPlus AFM oscillator parameters (resonant frequency f0, spring constant k, quality factor Q, oscillation amplitude A) are omitted in the provided excerpt",
+    "Voltage sweep ranges and sweep rates for dI/dV, FERT dZ/dV, and df(V)/Gamma(V) spectra, as well as dI/dV modulation amplitude and frequency, are not specified",
+    "Magnetic field strengths (in T) and field-orientation/sweep parameters used for Kohler's rule mobility extraction are not specified in the provided excerpt"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_anneal_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_anneal"
+    },
+    {
+      "device_id": "dev_afm_stm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1038/s43246-026-01208-8",
+  "initial_liquids_ul": {},
+  "journal": "Communications Materials",
+  "operations": [
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_anneal_furnace",
+      "methods_evidence": "Overview STM image of the reduced STO surface after annealing at T = 1050 °C, (It = 1 pA, Vs = 1 V) with an inset showing a close-up STM image of the STO surface with atomic resolution; resulting sqrt(5) x sqrt(5) square lattice parameters a = b = 0.86 ± 0.02 nm.",
+      "op_id": "op_1_substrate_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_anneal"
+          },
+          "description": "Navigate to the thermal annealing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Open the tube furnace annealing chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the SrTiO3(001) single-crystal substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_anneal"
+          },
+          "description": "Carry the SrTiO3(001) substrate to the annealing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Mount the SrTiO3(001) substrate inside the annealing furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Close the annealing furnace lid prior to heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace",
+            "key": "temperature_C",
+            "value": 1050
+          },
+          "description": "Set annealing temperature to 1050 °C to generate oxygen vacancies and sqrt(5) x sqrt(5) surface reconstruction",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Start thermal reduction annealing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for thermal annealing cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Stop annealing furnace heating cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Open the annealing furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Unmount the reduced SrTiO3(001) substrate from the furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_anneal"
+          },
+          "description": "Temporarily place the substrate on the annealing station bench to free gripper before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_anneal_furnace"
+          },
+          "description": "Close the annealing furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return with the reduced substrate to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reduced SrTiO3(001) substrate back on the preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sto_reduced"
+      ],
+      "station_id": "ws_anneal",
+      "title": "SrTiO3(001) Thermal Reduction Annealing at 1050 °C"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_afm_stm",
+      "methods_evidence": "Contact potential difference (CPD) correction (VCPD = -1.2 V lateral voltage shift) applied to experimental Δf(V) and Γ(V) spectra, calibrated prior to surface spectroscopy on the AFM/STM stage.",
+      "op_id": "op_2_afm_stm_alignment",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_substrate_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_ref"
+          },
+          "description": "Pick up the gold calibration reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the gold calibration reference to the microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_gold_cal_ref"
+          },
+          "description": "Mount the gold reference standard onto the AFM/STM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "v_cpd_correction_V",
+            "value": -1.2
+          },
+          "description": "Configure contact potential difference reference shift VCPD = -1.2 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Run qPlus AFM/STM tip-sample alignment and calibration routine",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "duration_s": 2
+          },
+          "description": "Wait for alignment and calibration stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Read alignment and calibration telemetry from AFM/STM controller",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_gold_cal_ref"
+          },
+          "description": "Unmount the gold calibration reference from the AFM/STM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the gold reference on the microscopy bench to free gripper before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_ref"
+          },
+          "description": "Pick up the gold calibration reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_cal_ref",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the gold calibration reference back on the preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_cal_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "qPlus AFM/STM Probe Alignment and CPD Reference Calibration"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "negative_control",
+      "device_id": "dev_afm_stm",
+      "methods_evidence": "Pristine (non-reduced) SrTiO3(001) surface measured by FERT spectroscopy as a negative reference where image potential states (IPS) are completely absent (Fig. S3a), using It = 1 pA, Amod = 50 mV, fmod = 611 Hz.",
+      "op_id": "op_3_pristine_fert_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm_stm"
+      ],
+      "requires_ops": [
+        "op_2_afm_stm_alignment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_pristine_ctrl"
+          },
+          "description": "Pick up the pristine (non-reduced) SrTiO3(001) control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the pristine control substrate to the microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_pristine_ctrl"
+          },
+          "description": "Mount the pristine SrTiO3(001) control substrate onto the AFM/STM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "spectroscopy_mode",
+            "value": "FERT_dZ_dV"
+          },
+          "description": "Select constant-current field-emission resonance tunneling (FERT dZ/dV) mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "tunneling_current_pA",
+            "value": 1
+          },
+          "description": "Set constant-current STM feedback setpoint It = 1 pA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "bias_modulation_mV",
+            "value": 50
+          },
+          "description": "Set lock-in bias modulation amplitude Amod = 50 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "modulation_frequency_Hz",
+            "value": 611
+          },
+          "description": "Set lock-in modulation frequency fmod = 611 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Acquire FERT dZ/dV negative control spectrum on pristine SrTiO3(001)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "duration_s": 2
+          },
+          "description": "Wait for FERT control spectrum acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Read FERT control spectrum verifying absence of image potential states",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Stop spectroscopy acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_pristine_ctrl"
+          },
+          "description": "Unmount the pristine SrTiO3(001) control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_pristine_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the pristine control substrate on the microscopy bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_pristine_ctrl"
+          },
+          "description": "Pick up the pristine control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_pristine_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the pristine control substrate back on the preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sto_pristine_ctrl"
+      ],
+      "station_id": "ws_measure",
+      "title": "Pristine SrTiO3(001) Negative Control FERT Spectroscopy"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm_stm",
+      "methods_evidence": "Figure 1a shows an overview STM image of monoatomic steps and large terraces without any sign of contamination (It = 1 pA, Vs = 1 V, a = b = 0.86 ± 0.02 nm), and dI/dV spectra (Fig. 1e) resolve band gap Eg = 3.25 eV, oxygen vacancy states OA (-0.7 eV), OB (-1.1 eV), TP (-1.3 eV), and 2DEG sub-bands E1 (~ -40 meV), E2 (~ -87 meV), and E3 (~ -112 meV).",
+      "op_id": "op_4_stm_topography_and_didv",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm_stm"
+      ],
+      "requires_ops": [
+        "op_1_substrate_annealing",
+        "op_2_afm_stm_alignment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the thermally reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the reduced SrTiO3(001) substrate to the microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Mount the reduced SrTiO3(001) substrate onto the AFM/STM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "imaging_mode",
+            "value": "STM_topography_and_dIdV"
+          },
+          "description": "Configure instrument for constant-current STM topography and dI/dV STS point spectroscopy",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "tunneling_current_pA",
+            "value": 1
+          },
+          "description": "Set tunneling current setpoint It = 1 pA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "sample_bias_V",
+            "value": 1
+          },
+          "description": "Set STM imaging sample bias Vs = 1 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Capture STM surface topography and dI/dV spectra of 2DEG sub-bands and oxygen vacancies",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for STM topographic scan and dI/dV spectrum acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Read STM lattice parameters and dI/dV sub-band peak energies",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Stop STM/STS acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Unmount the reduced SrTiO3(001) substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the reduced substrate on the microscopy bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reduced substrate back on the preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sto_reduced"
+      ],
+      "station_id": "ws_measure",
+      "title": "STM Topography and dI/dV Spectroscopy of 2DEG Sub-bands"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm_stm",
+      "methods_evidence": "Single FERT spectra of the reduced STO surface showing the series of nth IPS (It = 1 pA, Amod = 50 mV, fmod = 611 Hz). Experimentally, we acquired dZ/dV spectroscopic measurements near the STO surface by a continuous sweep of the tip-sample voltage Vs while keeping the tunneling current constant with the STM feedback loop (IPS n = 1 to 9, local work function phi = 4.2 eV).",
+      "op_id": "op_5_reduced_fert_ips_spectroscopy",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm_stm"
+      ],
+      "requires_ops": [
+        "op_3_pristine_fert_control",
+        "op_4_stm_topography_and_didv"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the reduced substrate to the microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Mount the reduced SrTiO3(001) substrate onto the AFM/STM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "spectroscopy_mode",
+            "value": "FERT_dZ_dV"
+          },
+          "description": "Set spectroscopy mode to constant-current FERT dZ/dV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "tunneling_current_pA",
+            "value": 1
+          },
+          "description": "Set tunneling current feedback setpoint It = 1 pA",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "bias_modulation_mV",
+            "value": 50
+          },
+          "description": "Set bias modulation amplitude Amod = 50 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "modulation_frequency_Hz",
+            "value": 611
+          },
+          "description": "Set lock-in modulation frequency fmod = 611 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Acquire FERT dZ/dV spectra across reconstructed surface patches, defects, and domain boundaries",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for FERT dZ/dV bias sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Read FERT IPS peak series (n = 1..9) and local work function (phi = 4.2 eV)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Stop FERT spectroscopy acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Unmount the reduced SrTiO3(001) substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the reduced substrate on the microscopy bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reduced substrate back on the preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sto_reduced"
+      ],
+      "station_id": "ws_measure",
+      "title": "Reduced SrTiO3(001) FERT (dZ/dV) Image Potential State Spectroscopy"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm_stm",
+      "methods_evidence": "With the tip oscillating at a distance Z of about 5 nm above the STO surface, we measure the frequency shift Δf and mechanical dissipation Γ of the qPlus AFM coupled to the STO's 2DEG while varying the tip-sample voltage Vs (with VCPD = -1.2 V lateral voltage shift correction and magnetic field dependence for sub-band mobility extraction via Kohler's rule).",
+      "op_id": "op_6_qplus_afm_dissipation_spectroscopy",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm_stm"
+      ],
+      "requires_ops": [
+        "op_5_reduced_fert_ips_spectroscopy"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the reduced substrate to the microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Mount the reduced SrTiO3(001) substrate onto the qPlus AFM/STM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "spectroscopy_mode",
+            "value": "qPlus_AFM_df_gamma"
+          },
+          "description": "Switch instrument to qPlus AFM frequency-shift and mechanical dissipation spectroscopy mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "tip_sample_distance_nm",
+            "value": 5
+          },
+          "description": "Retract oscillating qPlus tip to distance Z = 5 nm above the STO surface",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "key": "v_cpd_correction_V",
+            "value": -1.2
+          },
+          "description": "Apply contact potential difference shift VCPD = -1.2 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Acquire bias-dependent frequency shift df(V) and dissipation Gamma(V) spectra under electric and magnetic fields",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "duration_s": 3
+          },
+          "description": "Wait for qPlus AFM bias and field spectroscopy acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Read qPlus AFM frequency shift and mechanical dissipation spectra",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Stop qPlus AFM spectroscopy acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Open the AFM/STM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm",
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Unmount the reduced SrTiO3(001) substrate from the AFM/STM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the reduced substrate on the microscopy bench before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm_stm"
+          },
+          "description": "Close the AFM/STM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced"
+          },
+          "description": "Pick up the reduced SrTiO3(001) substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sto_reduced",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the reduced SrTiO3(001) substrate back on the preparation workbench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sto_reduced"
+      ],
+      "station_id": "ws_measure",
+      "title": "qPlus AFM Frequency-Shift and Dissipation Spectroscopy"
+    }
+  ],
+  "paper_id": "p_pmc13526642_srtio3_afm",
+  "pmcid": "PMC13526642",
+  "required_controls": [
+    "reference",
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "SrTiO3(001) single-crystal substrate (for 1050 °C thermal reduction)",
+      "specimen_id": "spec_sto_reduced"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "Pristine (non-reduced) SrTiO3(001) control substrate",
+      "specimen_id": "spec_sto_pristine_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.025,
+      "name": "Gold reference standard for AFM/STM alignment and VCPD calibration",
+      "specimen_id": "spec_gold_cal_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_anneal",
+    "ws_measure"
+  ],
+  "title": "Mechanical detection of sub-band mobilities of two-dimensional electron gas on reduced SrTiO3(001) surface",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "UHV wafer transfer tweezers",
+      "tool_id": "tool_uhv_tweezers"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "probe_sensor",
+      "name": "Oscillating qPlus AFM/STM sensor tip assembly",
+      "tool_id": "tool_qplus_probe"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13526642_srtio3_afm",
+      "pmcid": "PMC13526642",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 3,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 122,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 128.82,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 151.98,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 214.56,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 133,
+          "sim_time_s": 130.44,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_anneal"
+        ],
+        "flexible_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_anneal": "fixed_0",
+          "ws_prep": "mobile_0",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 2,
+        "fixed_arm_count": 1,
+        "handoff_count": 2,
+        "fixed_step_count": 14,
+        "mobile_step_count": 111,
+        "fixed_step_ratio": 0.112
+      }
+    }
+  }
+}

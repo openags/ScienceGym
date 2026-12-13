@@ -1,0 +1,1108 @@
+{
+  "declared_unknowns": [
+    "Exact impregnation precursor concentrations, solvent volumes, drying temperature/time, and flash Joule heating voltage, temperature, and duration",
+    "Instrument models, X-ray tube wavelength/power, and NMR operating frequency/solvent/internal standard",
+    "LSV scan rate, EIS frequency range and AC amplitude, and exact composition/pH of the chloride-free baseline electrolyte",
+    "Anodic and cathodic H-type cell chamber volumes, membrane/separator specification, cathode identity, and mixing ratio/agitation speed/duration for chloropropanol-to-PO conversion",
+    "Electrolysis duration per potential step (1.8 to 2.2 V vs. RHE) and total duration of the 0.5 A cm^-2 constant-current test"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_nmr",
+      "device_type": "nmr_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-70733-4",
+  "initial_liquids_ul": {
+    "spec_anodic_vial": {
+      "anodic_chloropropanol_electrolyte": 5000
+    },
+    "spec_cathodic_vial": {
+      "cathodic_alkaline_electrolyte": 5000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "Inductively coupled plasma atomic emission spectroscopy (ICP-AES) determined the Li mass loading to be 5.2 wt%. The X-ray diffraction (XRD) patterns of both Li-Co3O4 and Co3O4 matched well with the standard card of Co3O4 (PDF #97-002-8158).",
+      "op_id": "op_xrd_structural_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry bench to retrieve Li-Co3O4 catalyst coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up Li-Co3O4 catalyst coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport Li-Co3O4 catalyst coupon to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage Li-Co3O4 coupon on characterization bench before opening XRD lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up Li-Co3O4 catalyst coupon for mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Mount Li-Co3O4 catalyst coupon onto XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "li_loading_wt_pct",
+            "value": 5.2
+          },
+          "description": "Record catalyst Li doping mass loading (5.2 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "reference_pdf_card",
+            "value": "97-002-8158"
+          },
+          "description": "Set Co3O4 standard XRD reference card (PDF #97-002-8158)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD optics and sample stage before data acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD beam alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD diffraction pattern of Li-Co3O4 catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for XRD pattern acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read acquired XRD pattern verifying Co3O4 spinel phase",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Unmount Li-Co3O4 catalyst coupon from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Set Li-Co3O4 coupon briefly on bench to free gripper for lid closure",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up Li-Co3O4 catalyst coupon to return to electrochemistry bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Return to electrochemistry station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Li-Co3O4 catalyst coupon back on electrochemistry bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_li_co3o4_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "XRD phase verification of Li-Co3O4 catalyst"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": "baseline",
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "After replacing the electrolyte with 0.5 mol/L NaCl, both Co3O4 and Li-Co3O4 showed largely increase in current density; LSV 80% iR-compensation resistance was 3 ohm for Co3O4, and at 2.2 V vs. RHE in 0.5 mol/L NaCl, Co3O4 achieved a PO yield of 4.0 mol/m2/h and 75.2% F.E. (76.4% F.E.AC).",
+      "op_id": "op_electrochem_baseline_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_xrd_structural_verification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Position at electrochemistry station to retrieve pristine Co3O4 control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_co3o4_control"
+          },
+          "description": "Pick up pristine Co3O4 control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_co3o4_control"
+          },
+          "description": "Mount pristine Co3O4 control coupon into potentiostat H-type cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_nacl_mol_l",
+            "value": 0.5
+          },
+          "description": "Set simulated seawater electrolyte concentration to 0.5 mol/L NaCl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_ph",
+            "value": 6.5
+          },
+          "description": "Set simulated neutral seawater pH to 6.5",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "applied_potential_v_vs_rhe",
+            "value": 2.2
+          },
+          "description": "Set applied electrolysis potential to 2.2 V vs. RHE",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ir_compensation_ohm",
+            "value": 3
+          },
+          "description": "Set 80% iR-compensation cell resistance to 3 ohm for Co3O4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "c3h6_flow_sccm",
+            "value": 30
+          },
+          "description": "Set propylene (C3H6) reactant gas feed rate to 30 SCCM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat reference and open-circuit baseline",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run baseline LSV and constant-potential electrolysis on Co3O4 control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for baseline electrolysis data acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read baseline electrochemical current and charge logs for Co3O4 control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_co3o4_control"
+          },
+          "description": "Unmount pristine Co3O4 control coupon from potentiostat rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_co3o4_control",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place pristine Co3O4 control coupon back on electrochemistry bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_co3o4_control"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Baseline Co3O4 electrochemical evaluation"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "Electrocatalytic performance of Li-Co3O4 for propylene oxidation was evaluated in a H-type cell using simulated neutral seawater (0.5 mol/L NaCl, pH 6.5) at 25 °C with 30 SCCM C3H6 and 1 ohm iR-compensation; at 2.2 V vs. RHE, PO yield reached 20.6 mol/m2/h with 99.0% F.E., maintaining >100 h stability and 78.9 mol/m2/h (84.5% F.E.) at 0.5 A cm^-2 (~4.2 V vs. RHE).",
+      "op_id": "op_electrochem_li_co3o4_epoxidation",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_xrd_structural_verification",
+        "op_electrochem_baseline_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Position at electrochemistry station to retrieve Li-Co3O4 catalyst coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up Li-Co3O4 catalyst coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Mount Li-Co3O4 working electrode into potentiostat H-type cell rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_nacl_mol_l",
+            "value": 0.5
+          },
+          "description": "Set simulated seawater electrolyte concentration to 0.5 mol/L NaCl",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "electrolyte_ph",
+            "value": 6.5
+          },
+          "description": "Set simulated neutral seawater pH to 6.5",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set electrochemical cell temperature to 25 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "applied_potential_v_vs_rhe",
+            "value": 2.2
+          },
+          "description": "Set electrolysis potential to 2.2 V vs. RHE",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "ir_compensation_ohm",
+            "value": 1
+          },
+          "description": "Set 80% iR-compensation resistance to 1 ohm for Li-Co3O4",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "c3h6_flow_sccm",
+            "value": 30
+          },
+          "description": "Set propylene (C3H6) feed flow rate to 30 SCCM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "durability_duration_h",
+            "value": 100
+          },
+          "description": "Configure durability protocol horizon parameter (100 h stability benchmark)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat channel prior to Li-Co3O4 electrolysis",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Start propylene epoxidation electrolysis on Li-Co3O4 catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 3
+          },
+          "description": "Wait for electrochemical epoxidation run to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read electrochemical current density, F.E.AC (99.3%), and charge logs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Unmount Li-Co3O4 catalyst coupon from potentiostat rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Li-Co3O4 catalyst coupon back on electrochemistry bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_li_co3o4_coupon"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Li-Co3O4 seawater propylene epoxidation"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "1H nuclear magnetic resonance (1H NMR) and gas chromatography-mass spectrometry (GC-MS) analyses revealed that the anodic electrooxidation products was chloropropanol. The cathodic reaction was characterized by vigorous hydrogen evolution, rendering the electrolyte alkaline. By simply mixing the post-reaction anodic and cathodic electrolytes, efficient conversion of chloropropanol to PO was achieved.",
+      "op_id": "op_electrolyte_mixing_conversion",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_electrochem_li_co3o4_epoxidation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to liquid handling and preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling pipetting station channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh sterile pipette tip for cathodic alkaline electrolyte transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cathodic_alkaline_electrolyte",
+            "source_id": "spec_cathodic_vial",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000 uL post-reaction cathodic alkaline electrolyte",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_anodic_vial",
+            "volume_ul": 1000
+          },
+          "description": "Dispense 1000 uL cathodic alkaline electrolyte into anodic chloropropanol vial to convert chloropropanol to PO",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip at completion of electrolyte mixing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Initiate deck agitation cycle to mix anodic and cathodic electrolytes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrolyte mixing and chloropropanol-to-PO conversion",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_anodic_vial",
+        "spec_cathodic_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Mix anodic and cathodic electrolytes"
+    },
+    {
+      "category": "analytical_quantification",
+      "control_role": null,
+      "device_id": "dev_nmr",
+      "methods_evidence": "1H nuclear magnetic resonance (1H NMR) and gas chromatography-mass spectrometry (GC-MS) analyses revealed that the anodic electrooxidation products was chloropropanol, and mixing post-reaction anodic and cathodic electrolytes converted chloropropanol to PO (20.6 mol/m2/h, 99.0% F.E. at 2.2 V vs. RHE).",
+      "op_id": "op_nmr_po_quantification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_nmr"
+      ],
+      "requires_ops": [
+        "op_electrolyte_mixing_conversion"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve mixed PO product vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial"
+          },
+          "description": "Pick up mixed PO product vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport mixed PO product vial to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage mixed PO product vial on bench before opening NMR hatch",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open benchtop NMR spectrometer sample hatch",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial"
+          },
+          "description": "Pick up mixed PO product vial for NMR loading",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_anodic_vial"
+          },
+          "description": "Mount mixed PO product vial into NMR spectrometer probe holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR spectrometer sample hatch",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "key": "target_analyte",
+            "value": "propylene_oxide"
+          },
+          "description": "Configure NMR acquisition channel for propylene oxide quantification",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_nmr"
+          },
+          "description": "Calibrate and shim NMR magnetic field lock",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 1
+          },
+          "description": "Wait for NMR calibration and shimming to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_nmr"
+          },
+          "description": "Acquire 1H NMR spectrum of converted PO product mixture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 1H NMR spectral acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Read 1H NMR spectrum confirming PO formation and Faradaic efficiency",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Open NMR spectrometer sample hatch",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr",
+            "object_id": "spec_anodic_vial"
+          },
+          "description": "Unmount mixed PO product vial from NMR probe holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial",
+            "station_id": "ws_characterization"
+          },
+          "description": "Set vial briefly on bench to free gripper for hatch closure",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nmr"
+          },
+          "description": "Close NMR spectrometer sample hatch",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial"
+          },
+          "description": "Pick up mixed PO product vial to return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to sample preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_anodic_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place mixed PO product vial back on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_anodic_vial"
+      ],
+      "station_id": "ws_characterization",
+      "title": "1H NMR quantification of PO"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "Durability tests of Li-Co3O4 showed slight decreases in current density and F.E. over 100 hours of electrolysis in 0.5 mol/L NaCl, while post-reaction characterizations confirmed that the Li-Co3O4 retained its structural stability (matching Co3O4 PDF #97-002-8158).",
+      "op_id": "op_xrd_post_reaction_stability",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_nmr_po_quantification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry station to retrieve post-reaction Li-Co3O4 coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up post-reaction Li-Co3O4 catalyst coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport post-reaction Li-Co3O4 coupon to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage post-reaction Li-Co3O4 coupon on bench before opening XRD lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up post-reaction Li-Co3O4 coupon for XRD mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Mount post-reaction Li-Co3O4 coupon onto XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "reference_pdf_card",
+            "value": "97-002-8158"
+          },
+          "description": "Set Co3O4 reference card (PDF #97-002-8158) for post-reaction stability check",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD optics prior to post-reaction scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD optical alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire post-reaction XRD pattern of Li-Co3O4 catalyst",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for post-reaction XRD acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read post-reaction XRD pattern confirming retained spinel structure",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Unmount post-reaction Li-Co3O4 coupon from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Set coupon briefly on bench to free gripper for lid closure",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon"
+          },
+          "description": "Pick up Li-Co3O4 coupon for final stowage",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Return to electrochemistry station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_li_co3o4_coupon",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Li-Co3O4 coupon back on electrochemistry bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_li_co3o4_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Post-reaction XRD structural stability check"
+    }
+  ],
+  "paper_id": "p_pmc13136360_seawater_epoxidation",
+  "pmcid": "PMC13136360",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Li-Co3O4 catalyst coupon (5.2 wt% Li)",
+      "specimen_id": "spec_li_co3o4_coupon"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Pristine Co3O4 control coupon",
+      "specimen_id": "spec_co3o4_control"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Post-reaction anodic chloropropanol electrolyte vial (0.5 mol/L NaCl)",
+      "specimen_id": "spec_anodic_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Post-reaction cathodic alkaline electrolyte vial (0.5 mol/L NaCl)",
+      "specimen_id": "spec_cathodic_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_electrochem",
+    "ws_characterization"
+  ],
+  "title": "Chlorine radical-mediated electrochemical propylene epoxidation from seawater",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13136360_seawater_epoxidation",
+      "pmcid": "PMC13136360",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 105,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 88.42,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 100.42,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 126.29,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 101.33,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_characterization",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_electrochem"
+        ],
+        "station_owner": {
+          "ws_characterization": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_electrochem": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 67,
+        "mobile_step_count": 51,
+        "fixed_step_ratio": 0.5678
+      }
+    }
+  }
+}

@@ -1,0 +1,1087 @@
+{
+  "declared_unknowns": [
+    "Hydrogel scaffold polymerization concentrations (DMA, BIS, APS), reaction solvent volume, temperature, and polymerization duration",
+    "Thiol-Michael partial crosslinking solvent, temperature, and duration; UV photopolymerization wavelength (nm), irradiance (mW/cm^2), and exposure duration",
+    "LABCONCO 4.5 lyophilizer condenser temperature, vacuum pressure, and drying duration; gold sputter current, pressure, and film thickness",
+    "WAXS X-ray wavelength, beamline/source parameters, detector distance, and exposure time; ATR-FTIR, Raman, and AFM acquisition settings",
+    "Specimen dimensions, Zwick Roell / Instron UTM crosshead speeds, load cell capacities, and cyclic loading cycle counts",
+    "Mettler Toledo DSC1 heating/cooling temperature range, ramp rate (C/min), purge gas, and sample mass (truncated in source text)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_uv_aligner",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_waxs",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1038/s41467-026-69432-x",
+  "initial_liquids_ul": {
+    "spec_balceh_aligned": {},
+    "spec_balceh_polydomain_ctrl": {},
+    "spec_dma_bis_aps_vial": {
+      "dma_bis_aps_aqueous": 2000
+    },
+    "spec_lce_table1_vial": {
+      "rm257_hdda_petmp_tea_5cb_hmp": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "hydrogel_synthesis",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "A hydrogel scaffold was prepared by polymerizing the hydrophilic monomer N,N-dimethylacrylamide (DMA) with the crosslinker N,N'-methylenebis(acrylamide) (BIS) in an aqueous medium... Hydrogel swelling ratio: ~1100% (aqueous), >120% (organic solvents).",
+      "op_id": "op_1_dma_bis_hydrogel_scaffold",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for DMA/BIS hydrogel scaffold synthesis.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "monomer_system",
+            "value": "DMA_BIS_APS_aqueous"
+          },
+          "description": "Configure aqueous DMA monomer, BIS crosslinker, and APS initiator dispensing program.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "bare_hydrogel_aqueous_swelling_pct",
+            "value": 1100
+          },
+          "description": "Record target aqueous swelling ratio (~1100%) of polymerized bare DMA/BIS hydrogel scaffold.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station liquid lines prior to hydrogel precursor dispensing.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount clean pipette tip for DMA/BIS/APS aqueous precursor solution.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dma_bis_aps_aqueous",
+            "source_id": "spec_dma_bis_aps_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL aqueous DMA/BIS/APS hydrogel monomer solution.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_balceh_aligned",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL aqueous DMA/BIS/APS solution into aligned-sample scaffold mold.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Replace pipette tip before dispensing into control scaffold mold.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dma_bis_aps_aqueous",
+            "source_id": "spec_dma_bis_aps_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL aqueous DMA/BIS/APS hydrogel monomer solution for polydomain control.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_balceh_polydomain_ctrl",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL aqueous DMA/BIS/APS solution into polydomain control scaffold mold.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after hydrogel precursor dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Initiate hydrogel polymerization and aqueous swelling conditioning cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 3
+          },
+          "description": "Wait for porous DMA/BIS hydrogel scaffold formation and swelling before LCE infusion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop hydrogel scaffold conditioning cycle on pipetting deck.",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dma_bis_aps_vial",
+        "spec_balceh_aligned",
+        "spec_balceh_polydomain_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "DMA/BIS Hydrogel Scaffold Polymerization and Swelling"
+    },
+    {
+      "category": "precursor_infusion",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Such solvent swelling is essential for the loading of LCE precursors... (compositions for BALCEH is provided in Table 1). Table 1 1:1.5 hydrogel:LCE weight ratio formulation (mg): RM257 63.5, HDDA 4, HMP 5, PETMP 7.5, TEA 3, 5CB 15. A partially crosslinked LCE was synthesized via a thiol-Michael addition reaction.",
+      "op_id": "op_2_lce_precursor_infusion",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dma_bis_hydrogel_scaffold"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation for LCE precursor infusion into pre-formed hydrogel scaffolds.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "hydrogel_lce_weight_ratio",
+            "value": "1:1.5"
+          },
+          "description": "Set Table 1 hydrogel-to-LCE weight ratio formulation (1:1.5).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "table1_lce_components_mg",
+            "value": "RM257:63.5,HDDA:4,HMP:5,PETMP:7.5,TEA:3,5CB:15"
+          },
+          "description": "Record Table 1 mass composition (mg) of RM257, HDDA, HMP, PETMP, TEA, and 5CB.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "organic_solvent_swelling_min_pct",
+            "value": 120
+          },
+          "description": "Set minimum scaffold organic solvent swelling (>120%) required for LCE precursor loading.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting lines for LCE precursor infusion solution.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip prior to aspirating LCE precursor mixture.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "rm257_hdda_petmp_tea_5cb_hmp",
+            "source_id": "spec_lce_table1_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL RM257/HDDA/PETMP/TEA/5CB/HMP precursor solution for aligned specimen.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_balceh_aligned",
+            "volume_ul": 500
+          },
+          "description": "Infuse LCE precursor solution into pre-formed DMA/BIS hydrogel scaffold (aligned sample).",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Replace pipette tip before infusing polydomain control scaffold.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "rm257_hdda_petmp_tea_5cb_hmp",
+            "source_id": "spec_lce_table1_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL RM257/HDDA/PETMP/TEA/5CB/HMP precursor solution for polydomain control.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_balceh_polydomain_ctrl",
+            "volume_ul": 500
+          },
+          "description": "Infuse LCE precursor solution into pre-formed DMA/BIS hydrogel scaffold (polydomain control).",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after LCE precursor infusion.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start precursor infusion and partial thiol-Michael addition crosslinking step.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 3
+          },
+          "description": "Wait for LCE precursor infusion and partial thiol-Michael addition crosslinking in both scaffolds.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop infusion and thiol-Michael conditioning cycle.",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_lce_table1_vial",
+        "spec_balceh_aligned",
+        "spec_balceh_polydomain_ctrl"
+      ],
+      "station_id": "ws_prep",
+      "title": "Table 1 LCE Precursor Infusion and Thiol-Michael Crosslinking"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_uv_aligner",
+      "methods_evidence": "Subsequently, tensile strain was applied to align the selected mesogen, followed by UV-induced crosslinking under the applied strain. This process resulted in a uniaxially aligned (monodomain) LCE network in the prepared BALCEH. Unstretched polydomain BALCEH control (prepared without tensile strain).",
+      "op_id": "op_3_strain_alignment_uv_cure",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_lce_precursor_infusion"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect LCE-infused hydrogel composite for stretching.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Pick partially crosslinked BALCEH composite for uniaxial alignment.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport BALCEH composite to uniaxial stretching and UV curing station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Open UV curing and uniaxial stretching bay lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Mount BALCEH composite into uniaxial tensile stretching fixture.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Close UV curing bay lid prior to applying tensile strain and UV irradiation.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "key": "uniaxial_tensile_strain_pct",
+            "value": 150
+          },
+          "description": "Apply ~150% uniaxial tensile strain to align mesogens prior to UV curing.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "key": "uv_crosslink_mode",
+            "value": "monodomain_strained_cure"
+          },
+          "description": "Select UV photopolymerization mode under applied uniaxial strain.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Start UV-induced crosslinking of stretched BALCEH composite.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "duration_s": 3
+          },
+          "description": "Wait for UV photopolymerization to lock in monodomain LCE alignment.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Stop UV irradiation after monodomain curing.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Open UV curing bay lid to unload aligned BALCEH specimen.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Unmount uniaxially aligned BALCEH specimen.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Close UV curing bay lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_aligned",
+            "station_id": "ws_process"
+          },
+          "description": "Place cured uniaxially aligned BALCEH specimen on processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation to retrieve polydomain control composite.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Pick partially crosslinked polydomain control composite.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport polydomain control composite to UV curing bay.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Open UV curing bay lid for unstrained control photopolymerization.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Mount control composite onto fixture without tensile strain.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Close UV curing bay lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "key": "uniaxial_tensile_strain_pct",
+            "value": 0
+          },
+          "description": "Set tensile strain to 0% for unstretched polydomain BALCEH control.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "key": "uv_crosslink_mode",
+            "value": "polydomain_unstretched_control"
+          },
+          "description": "Select UV photopolymerization mode without applied tensile strain.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Start UV-induced crosslinking of unstretched polydomain control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "duration_s": 3
+          },
+          "description": "Wait for UV photopolymerization of unstretched polydomain control to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Stop UV irradiation for polydomain control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Open UV curing bay lid to unload polydomain control specimen.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner",
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Unmount cured polydomain control specimen.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uv_aligner"
+          },
+          "description": "Close UV curing bay lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_polydomain_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Place cured polydomain control specimen on processing bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_balceh_aligned",
+        "spec_balceh_polydomain_ctrl"
+      ],
+      "station_id": "ws_process",
+      "title": "Uniaxial Strain Alignment and UV Photopolymerization (Aligned vs Control)"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_waxs",
+      "methods_evidence": "Azimuthal intensity profiles in Fig. 1i were obtained by accounting the signal at 2theta ~ 14 deg.",
+      "op_id": "op_4_waxs_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation for WAXS goniometer and angle calibration.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_waxs_cal_standard"
+          },
+          "description": "Pick WAXS scattering angle calibration standard.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS diffractometer chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_waxs_cal_standard"
+          },
+          "description": "Mount WAXS calibration standard onto sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid prior to beam alignment.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "key": "calibration_two_theta_deg",
+            "value": 14
+          },
+          "description": "Set target scattering angle calibration region around 2theta ~ 14 deg.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_waxs"
+          },
+          "description": "Execute WAXS beam and goniometer alignment calibration.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "duration_s": 1.5
+          },
+          "description": "Wait for WAXS alignment calibration to converge.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Read WAXS calibration alignment verification metrics.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS chamber lid to remove calibration standard.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_waxs_cal_standard"
+          },
+          "description": "Unmount WAXS calibration standard.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_waxs_cal_standard",
+            "station_id": "ws_measure"
+          },
+          "description": "Place WAXS calibration standard back on characterization bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_waxs_cal_standard"
+      ],
+      "station_id": "ws_measure",
+      "title": "WAXS Scattering Angle Calibration"
+    },
+    {
+      "category": "scattering_characterization",
+      "control_role": null,
+      "device_id": "dev_waxs",
+      "methods_evidence": "Azimuthal intensity profiles in Fig. 1i were obtained by accounting the signal at 2theta ~ 14 deg; orientational order parameter S = 0.53 (uniaxially stretched ~150%).",
+      "op_id": "op_5_waxs_aligned_anisotropy",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_waxs"
+      ],
+      "requires_ops": [
+        "op_3_strain_alignment_uv_cure",
+        "op_4_waxs_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to collect uniaxially aligned BALCEH specimen.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Pick cured uniaxially aligned BALCEH specimen.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport uniaxially aligned BALCEH specimen to characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Mount uniaxially aligned BALCEH specimen onto WAXS stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid prior to X-ray scattering acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "key": "azimuthal_two_theta_deg",
+            "value": 14
+          },
+          "description": "Configure azimuthal scattering profile integration at 2theta ~ 14 deg.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "key": "expected_order_parameter_S",
+            "value": 0.53
+          },
+          "description": "Record expected orientational order parameter S = 0.53 for monodomain BALCEH.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_waxs"
+          },
+          "description": "Acquire 2D WAXS scattering pattern of uniaxially aligned BALCEH.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "duration_s": 2
+          },
+          "description": "Wait for 2D WAXS scattering acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Read WAXS azimuthal intensity profile and orientational order parameter S.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_balceh_aligned"
+          },
+          "description": "Unmount uniaxially aligned BALCEH specimen from WAXS stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_aligned",
+            "station_id": "ws_measure"
+          },
+          "description": "Place uniaxially aligned BALCEH specimen on characterization bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_balceh_aligned"
+      ],
+      "station_id": "ws_measure",
+      "title": "WAXS Anisotropy Analysis of Uniaxially Aligned BALCEH"
+    },
+    {
+      "category": "scattering_characterization",
+      "control_role": "polydomain_control",
+      "device_id": "dev_waxs",
+      "methods_evidence": "Unstretched polydomain BALCEH control (prepared without tensile strain; WAXS order parameter S = 0.17 vs. 0.53, uniform WAXS ring at 2theta ~ 14 deg).",
+      "op_id": "op_6_waxs_polydomain_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_waxs"
+      ],
+      "requires_ops": [
+        "op_3_strain_alignment_uv_cure",
+        "op_4_waxs_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to collect unstretched polydomain BALCEH control.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Pick cured unstretched polydomain BALCEH control specimen.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport polydomain control specimen to characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Mount unstretched polydomain BALCEH control onto WAXS stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid prior to X-ray scattering acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "key": "azimuthal_two_theta_deg",
+            "value": 14
+          },
+          "description": "Configure azimuthal scattering profile integration at 2theta ~ 14 deg.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "key": "expected_order_parameter_S",
+            "value": 0.17
+          },
+          "description": "Record expected orientational order parameter S = 0.17 (isotropic ring) for polydomain control.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_waxs"
+          },
+          "description": "Acquire 2D WAXS scattering pattern of unstretched polydomain control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "duration_s": 2
+          },
+          "description": "Wait for 2D WAXS scattering acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Read WAXS azimuthal scattering profile verifying isotropic polydomain baseline.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Open WAXS chamber lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs",
+            "object_id": "spec_balceh_polydomain_ctrl"
+          },
+          "description": "Unmount polydomain control specimen from WAXS stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_waxs"
+          },
+          "description": "Close WAXS chamber lid for clean experiment closeout.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_balceh_polydomain_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place polydomain control specimen on characterization bench leaving robot hands empty.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_balceh_polydomain_ctrl"
+      ],
+      "station_id": "ws_measure",
+      "title": "WAXS Control Measurement of Unstretched Polydomain BALCEH"
+    }
+  ],
+  "paper_id": "p_pmc13096211_balceh_composite",
+  "pmcid": "PMC13096211",
+  "required_controls": [
+    "calibration",
+    "polydomain_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Aqueous DMA/BIS/APS Hydrogel Precursor Vial",
+      "specimen_id": "spec_dma_bis_aps_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "RM257/HDDA/PETMP/TEA/5CB/HMP LCE Precursor Vial (Table 1, 1:1.5)",
+      "specimen_id": "spec_lce_table1_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "Uniaxially Stretched BALCEH Monodomain Specimen (1:1.5)",
+      "specimen_id": "spec_balceh_aligned"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "Unstretched Polydomain BALCEH Control Specimen (1:1.5)",
+      "specimen_id": "spec_balceh_polydomain_ctrl"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "WAXS Scattering Angle Calibration Standard (2theta Reference)",
+      "specimen_id": "spec_waxs_cal_standard"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Coupling programmable shape morphing and solvent-fueled propulsion in a soft bicontinuous composite",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 2,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13096211_balceh_composite",
+      "pmcid": "PMC13096211",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 3,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 102,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 69.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 77.9,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 91.43,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 76.82,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 69,
+        "mobile_step_count": 37,
+        "fixed_step_ratio": 0.6509
+      }
+    }
+  }
+}

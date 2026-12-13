@@ -1,0 +1,1332 @@
+{
+  "declared_unknowns": [
+    "Dispense volume or mass of degassed PDMS pre-polymer per 15 cm substrate",
+    "Vacuum chamber pressure during the 30-minute degassing step",
+    "Stage 2 spin-coating speeds (rpm) and durations (s) for thinner vs. thicker PDMS films",
+    "Target and measured cured PDMS film thicknesses (SMART SENOR AR932D) for thinner and thicker cooler designs",
+    "UV-VIS-NIR (Agilent Cary 6000i) and MIR (Nicolet iS50) wavelength ranges, spectral resolution, scan speed, and incidence angles",
+    "Outdoor measurement campaign durations, data-logger sampling intervals, and PM2.5 concentration ranges"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_outdoor_rig",
+      "device_type": "outdoor_test_rig",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41377-026-02391-6",
+  "initial_liquids_ul": {},
+  "journal": "Light, Science & Applications",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "A Sylgard 184 (Dow Corning) mixture is prepared by blending the base elastomer and the curing agent at a 10:1 weight ratio. The mixture is stirred for five minutes and then degassed in a vacuum chamber for 30 minutes until no bubbles remain.",
+      "op_id": "op_1_mix_and_degas_pdms",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_mixture_beaker"
+          },
+          "description": "Pick up the 10:1 Sylgard 184 mixture beaker",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_mixture_beaker"
+          },
+          "description": "Mount mixture beaker on stirrer/hotplate for 5-minute blending",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "mix_ratio_weight",
+            "value": "10:1"
+          },
+          "description": "Record 10:1 base elastomer to curing agent weight ratio",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stir_duration_min",
+            "value": 5
+          },
+          "description": "Set stirring duration to 5 minutes",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start magnetic stirring",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for 5-minute stirring cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop stirrer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum chamber lid before transferring beaker",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_mixture_beaker"
+          },
+          "description": "Unmount stirred PDMS mixture beaker from stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pdms_mixture_beaker"
+          },
+          "description": "Mount PDMS mixture beaker inside vacuum degassing chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum chamber lid prior to degassing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "degas_duration_min",
+            "value": 30
+          },
+          "description": "Set vacuum degassing duration to 30 minutes",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 30-minute vacuum degassing until bubbles are removed",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for vacuum degassing cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop vacuum degassing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum chamber lid after venting",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_pdms_mixture_beaker"
+          },
+          "description": "Unmount degassed PDMS mixture beaker",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_mixture_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place degassed PDMS beaker on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_mixture_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Mix Sylgard 184 (10:1) and Vacuum Degas PDMS Pre-Polymer"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "For each sample, the degassed PDMS pre-polymer is dispensed onto the center of the commercial silver-coated aluminum plate (Alanod, 4400AG) with a diameter of 15 cm. The spin-coating cycle consists of two stages: First, a constant initial spin is at 500 rpm for ten seconds to ensure uniform coverage of the substrate. Next, the spin speed is varied to control the final film thickness.",
+      "op_id": "op_2_spin_coat_pdms_emitters",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_mix_and_degas_pdms"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to spin-coating process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Pick up first 15 cm silver-coated Al plate for thinner PDMS emitter",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Mount thinner-emitter substrate on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "substrate_diameter_cm",
+            "value": 15
+          },
+          "description": "Configure 15 cm substrate diameter",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "stage1_speed_rpm",
+            "value": 500
+          },
+          "description": "Set Stage 1 initial spin speed to 500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "stage1_duration_s",
+            "value": 10
+          },
+          "description": "Set Stage 1 spin duration to 10 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "emitter_variant",
+            "value": "thinner_pdms_emitter"
+          },
+          "description": "Select Stage 2 high-speed profile for thinner PDMS emitter",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start two-stage spin-coating cycle for thinner PDMS film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for two-stage spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Unmount coated thinner PDMS plate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Place coated thinner PDMS plate on process station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Pick up second 15 cm silver-coated Al plate for thicker PDMS emitter",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Mount thicker-emitter substrate on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "stage1_speed_rpm",
+            "value": 500
+          },
+          "description": "Set Stage 1 initial spin speed to 500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "stage1_duration_s",
+            "value": 10
+          },
+          "description": "Set Stage 1 spin duration to 10 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "emitter_variant",
+            "value": "thicker_pdms_emitter"
+          },
+          "description": "Select Stage 2 lower-speed profile for thicker PDMS emitter",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start two-stage spin-coating cycle for thicker PDMS film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for two-stage spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Unmount coated thicker PDMS plate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate",
+            "station_id": "ws_process"
+          },
+          "description": "Place coated thicker PDMS plate on process station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_thin_plate",
+        "spec_pdms_thick_plate"
+      ],
+      "station_id": "ws_process",
+      "title": "Two-Stage Spin Coat Thinner and Thicker PDMS Emitters"
+    },
+    {
+      "category": "thermal_curing",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "The coated substrates are subsequently transferred to a leveled hotplate and cured at 80 °C for two hours to form solid, cross-linked PDMS films as transparent emitters.",
+      "op_id": "op_3_thermal_cure_pdms",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_spin_coat_pdms_emitters"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to process station to retrieve coated thinner PDMS plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Pick up spin-coated thinner PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station with leveled hotplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Mount thinner PDMS plate onto leveled hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "cure_temperature_c",
+            "value": 80
+          },
+          "description": "Set hotplate curing temperature to 80 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "cure_duration_hr",
+            "value": 2
+          },
+          "description": "Set thermal curing duration to 2 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 80 C thermal curing of thinner PDMS film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2.5
+          },
+          "description": "Wait for thermal curing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate heating",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Unmount cured thinner PDMS plate from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cured thinner PDMS plate on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate back to process station for thicker PDMS plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Pick up spin-coated thicker PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station with leveled hotplate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Mount thicker PDMS plate onto leveled hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "cure_temperature_c",
+            "value": 80
+          },
+          "description": "Set hotplate curing temperature to 80 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "cure_duration_hr",
+            "value": 2
+          },
+          "description": "Set thermal curing duration to 2 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start 80 C thermal curing of thicker PDMS film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2.5
+          },
+          "description": "Wait for thermal curing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate heating",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Unmount cured thicker PDMS plate from hotplate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cured thicker PDMS plate on preparation bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_thin_plate",
+        "spec_pdms_thick_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Thermally Cure Coated PDMS Emitter Plates at 80 C"
+    },
+    {
+      "category": "calibration_reference",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "MIR transmission and reflection spectra are measured using a Fourier transform infrared (FTIR) spectrometer (Thermo Fisher Scientific, Nicolet iS50) equipped with an integrating sphere (PIKE, Mid-IR IntegratIR) and a variable specular reflection accessory (PIKE, VEEMAX III), referencing the uncoated commercial silver-coated aluminum plate (Alanod, 4400AG, 15 cm diameter).",
+      "op_id": "op_4_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_thermal_cure_pdms"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_alanod_reference_plate"
+          },
+          "description": "Pick up uncoated Alanod 4400AG silver-coated Al reference plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_alanod_reference_plate"
+          },
+          "description": "Mount uncoated reference plate onto FTIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "accessory",
+            "value": "PIKE_MidIR_IntegratIR_VEEMAX_III"
+          },
+          "description": "Configure Nicolet iS50 with PIKE Mid-IR IntegratIR and VEEMAX III before background scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR MIR background spectrum on uncoated Alanod 4400AG reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_alanod_reference_plate"
+          },
+          "description": "Unmount uncoated Alanod 4400AG reference plate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_alanod_reference_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place uncoated reference plate back onto measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_alanod_reference_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire FTIR MIR Background on Uncoated Alanod 4400AG Reference Plate"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "MIR transmission and reflection spectra are measured using a Fourier transform infrared (FTIR) spectrometer (Thermo Fisher Scientific, Nicolet iS50) equipped with an integrating sphere (PIKE, Mid-IR IntegratIR) and a variable specular reflection accessory (PIKE, VEEMAX III).",
+      "op_id": "op_5_ftir_mir_spectroscopy",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_ftir_background_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve cured thinner PDMS plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Pick up cured thinner PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage thinner PDMS plate at measurement station before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Pick up staged thinner PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Mount thinner PDMS plate onto FTIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire MIR transmission and reflection spectra for thinner PDMS emitter",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR sample scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR MIR spectrum for thinner PDMS emitter",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Unmount thinner PDMS plate from FTIR port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place thinner PDMS plate on measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve cured thicker PDMS plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Pick up cured thicker PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage thicker PDMS plate at measurement station before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Pick up staged thicker PDMS plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Mount thicker PDMS plate onto FTIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire MIR transmission and reflection spectra for thicker PDMS emitter",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR sample scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR MIR spectrum for thicker PDMS emitter",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Unmount thicker PDMS plate from FTIR port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place thicker PDMS plate on measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR compartment lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_thin_plate",
+        "spec_pdms_thick_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure FTIR MIR Transmission and Reflection Spectra of Cured PDMS Emitters"
+    },
+    {
+      "category": "thermal_radiative_testing",
+      "control_role": null,
+      "device_id": "dev_outdoor_rig",
+      "methods_evidence": "The concentration of PM2.5 is measured and recorded with an air quality monitor (BLATN, BR-SMART). Temperatures are measured using K-type thermocouples (Omega, TT-K-30-SLE), and a temperature data logger (Omega, RDXL6SD) is utilized for real-time temperature acquisition. Solar irradiance power is measured with a pyranometer (KIPP & ZONEN, CMP22), and a data logger (KIPP & ZONEN, METEON) is employed to capture real-time data. The humidity is recorded using a humidity recorder (Jingchuang, GSP-6). The ambient temperature and relative humidity are measured in a Stevenson screen situated 1.5 meters above ground level.",
+      "op_id": "op_6_outdoor_radiative_cooling_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_outdoor_rig"
+      ],
+      "requires_ops": [
+        "op_5_ftir_mir_spectroscopy"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to outdoor radiative cooling measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "key": "stevenson_screen_height_m",
+            "value": 1.5
+          },
+          "description": "Set Stevenson screen ambient T/RH sensor height to 1.5 m above ground",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "key": "daq_channels",
+            "value": "K_thermocouple_CMP22_BRSMART_GSP6"
+          },
+          "description": "Configure thermocouple, pyranometer, PM2.5, and humidity DAQ channels before calibration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Calibrate pyranometer, thermocouples, PM2.5 monitor, and humidity logger before testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "duration_s": 1
+          },
+          "description": "Wait for outdoor DAQ calibration stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Pick up thinner PDMS emitter plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Mount thinner PDMS emitter plate onto outdoor radiative cooling test stand",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Start real-time logging of thinner PDMS emitter temperature, solar irradiance, RH, and PM2.5",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "duration_s": 2.5
+          },
+          "description": "Wait for clear-sky and haze-condition outdoor logging interval",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Read logged temperature, irradiance, humidity, and PM2.5 data for thinner PDMS emitter",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Stop outdoor DAQ logging for thinner PDMS emitter",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "object_id": "spec_pdms_thin_plate"
+          },
+          "description": "Unmount thinner PDMS emitter plate from outdoor test stand",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thin_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place thinner PDMS emitter plate back on measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Pick up thicker PDMS emitter plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Mount thicker PDMS emitter plate onto outdoor radiative cooling test stand",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Start real-time logging of thicker PDMS emitter temperature, solar irradiance, RH, and PM2.5",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "duration_s": 2.5
+          },
+          "description": "Wait for clear-sky and haze-condition outdoor logging interval",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Read logged temperature, irradiance, humidity, and PM2.5 data for thicker PDMS emitter",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_outdoor_rig"
+          },
+          "description": "Stop outdoor DAQ logging for thicker PDMS emitter",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_rig",
+            "object_id": "spec_pdms_thick_plate"
+          },
+          "description": "Unmount thicker PDMS emitter plate from outdoor test stand",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pdms_thick_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place thicker PDMS emitter plate back on measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pdms_thin_plate",
+        "spec_pdms_thick_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Evaluate Subambient Daytime Radiative Cooling Outdoors Under Clear and Hazy Conditions"
+    }
+  ],
+  "paper_id": "p_pmc13291325_pdms_cooling",
+  "pmcid": "PMC13291325",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.15,
+      "name": "Sylgard 184 10:1 PDMS Pre-Polymer Mixture Beaker",
+      "specimen_id": "spec_pdms_mixture_beaker"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.12,
+      "name": "Thinner PDMS Emitter on 15 cm Silver-Coated Al Plate",
+      "specimen_id": "spec_pdms_thin_plate"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.14,
+      "name": "Thicker PDMS Emitter on 15 cm Silver-Coated Al Plate",
+      "specimen_id": "spec_pdms_thick_plate"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.11,
+      "name": "Uncoated Alanod 4400AG Silver-Coated Al Reference Plate (15 cm)",
+      "specimen_id": "spec_alanod_reference_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Subambient daytime radiative cooling to mitigate haze-induced amplification of urban heat islands",
+  "tools": [
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Plate Handling Tweezers",
+      "tool_id": "tool_plate_tweezers"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "thickness_gauge",
+      "name": "SMART SENOR AR932D Coating Thickness Gauge",
+      "tool_id": "tool_thickness_gauge"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13291325_pdms_cooling",
+      "pmcid": "PMC13291325",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 133,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 141,
+          "sim_time_s": 104.53,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 141,
+          "sim_time_s": 118.56,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 141,
+          "sim_time_s": 141.39,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 147,
+          "sim_time_s": 114.74,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 98,
+        "mobile_step_count": 42,
+        "fixed_step_ratio": 0.7
+      }
+    }
+  }
+}

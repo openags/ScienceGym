@@ -1,0 +1,1208 @@
+{
+  "declared_unknowns": [
+    "DLP exposure duration, light irradiance (mW/cm^2), and Z-axis stage step parameters for GelMA and peptide-4T layers (beyond 405 nm wavelength and 10 min ColMA:GelMA coating exposure)",
+    "Concentration (wt % or mM) of aqueous DGREFEFKa-4T-KaFEFERGD bioink and exact LAP concentration in second-layer ink",
+    "Exact ColMA:GelMA ratio and full series of GelMA:PEGDA ratios beyond 1:1",
+    "Washing/rinsing buffer compositions, volumes, and durations between DLP printing layers and microscopy metrology",
+    "Rheometer model, plate geometry, gap height, temperature, strain amplitude, and full frequency sweep range (Hz)",
+    "Fluorescence microscope model, objective magnification, excitation/emission filter wavelengths, and camera exposure time for 4T imaging",
+    "NRVM culture medium composition, incubation temperature/CO2 percentage, culture duration, calcium flux indicator settings, and photostimulation wavelength/pulse parameters"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_storage_bench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipette_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_dlp_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabricate"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_fabricate"
+    },
+    {
+      "device_id": "dev_fluorescence_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1021/acscentsci.6c00713",
+  "initial_liquids_ul": {
+    "spec_control_construct_dish": {},
+    "spec_gelma_bioink_vial": {
+      "gelma_10pct_lap_bioink": 500
+    },
+    "spec_nrvm_suspension_vial": {
+      "nrvm_cell_suspension": 200
+    },
+    "spec_peptide4t_bioink_vial": {
+      "peptide_4t_bioink": 300
+    },
+    "spec_peptide_construct_dish": {}
+  },
+  "journal": "ACS Central Science",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipette_deck",
+      "methods_evidence": "GelMA precursor (5%, 10%, and 15% w/v) formulated with 0.5 wt % lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP) photoinitiator for DLP hydrogel base fabrication.",
+      "op_id": "op_01_bioink_formulation_and_base_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample preparation and liquid handling station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "gelma_concentration_wt_pct",
+            "value": 10
+          },
+          "description": "Set GelMA bioink concentration parameter (10% w/v)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "lap_photoinitiator_wt_pct",
+            "value": 0.5
+          },
+          "description": "Set LAP photoinitiator concentration parameter (0.5 wt %)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Prime the pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Load a fresh sterile pipette tip for GelMA bioink handling",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "gelma_10pct_lap_bioink",
+            "source_id": "spec_gelma_bioink_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10% w/v GelMA + 0.5 wt % LAP bioink for control construct",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_control_construct_dish",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of GelMA bioink into the bare control construct dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "gelma_10pct_lap_bioink",
+            "source_id": "spec_gelma_bioink_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 10% w/v GelMA + 0.5 wt % LAP bioink for test construct",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_peptide_construct_dish",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL of GelMA bioink into the peptide-4T test construct dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Eject and replace tip after completing GelMA bioink dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Run automated gentle deck agitation to level bioink layers",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "duration_s": 1.5
+          },
+          "description": "Wait for bioink leveling cycle to complete",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gelma_bioink_vial",
+        "spec_control_construct_dish",
+        "spec_peptide_construct_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense GelMA-LAP Bioink for Control and Test Bases"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_dlp_printer",
+      "methods_evidence": "The hydrogel base layer was fabricated using DLP to produce either a flat or microgrooved architecture (50 um line width x 50 um gaps) enclosed by a 200 um thick and 100 um tall surrounding wall, yielding a 7 mm x 7 mm x 0.1 mm construct under 405 nm light.",
+      "op_id": "op_02_first_layer_dlp_hydrogel_base",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_bioink_formulation_and_base_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication station containing the DLP bioprinter",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "wavelength_nm",
+            "value": 405
+          },
+          "description": "Set DLP illumination wavelength to 405 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "microgroove_width_um",
+            "value": 50
+          },
+          "description": "Set microgroove line width and gap parameter to 50 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "wall_thickness_um",
+            "value": 200
+          },
+          "description": "Set surrounding wall thickness to 200 um (7 mm x 7 mm x 0.1 mm construct)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP bioprinter enclosure lid for control construct loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station to retrieve bare control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Pick up the bare control construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Transport control construct dish to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Mount control construct dish onto DLP bioprinter build stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP bioprinter enclosure lid before 405 nm photopolymerization",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Start 405 nm DLP projection to photopolymerize bare GelMA control base",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "duration_s": 2
+          },
+          "description": "Wait for first-layer DLP photopolymerization of control construct",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP bioprinter lid after control base fabrication",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Unmount fabricated bare GelMA control construct dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport control construct dish back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place bare GelMA control construct dish on prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication station to close DLP enclosure before next cycle",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP enclosure lid after unloading control dish",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP enclosure lid for test construct base fabrication",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve test construct dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Pick up the test construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Transport test construct dish to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Mount test construct dish onto DLP bioprinter build stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP enclosure lid before 405 nm exposure",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Start 405 nm DLP projection to print test hydrogel base layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "duration_s": 2
+          },
+          "description": "Wait for first-layer DLP photopolymerization of test construct",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP enclosure lid after test base fabrication",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Unmount fabricated test hydrogel base dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return test hydrogel base dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place test hydrogel base dish on prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication station to close DLP enclosure lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP bioprinter enclosure lid at operation end",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_control_construct_dish",
+        "spec_peptide_construct_dish"
+      ],
+      "station_id": "ws_fabricate",
+      "title": "First-Layer DLP Bioprinting of Hydrogel Bases"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_dlp_printer",
+      "methods_evidence": "Specifically, Ka residues of DGREFEFKa-4T-KaFEFERGD serve as reactive handles for covalent cross-linking with methacrylate groups of GelMA under 405 nm light in the presence of LAP photoinitiator, patterning 400 um arm-width cross structures.",
+      "op_id": "op_03_second_layer_peptide4t_dlp",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_02_first_layer_dlp_hydrogel_base"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for peptide-4T bioink dispensing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Change pipette tip before aspirating peptide-4T bioink",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "peptide_4t_bioink",
+            "source_id": "spec_peptide4t_bioink_vial",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL of aqueous DGREFEFKa-4T-KaFEFERGD bioink",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_peptide_construct_dish",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL of peptide-4T bioink onto the printed GelMA test construct",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Change tip after peptide-4T bioink dispensing to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication station to configure second-layer DLP cross-linking",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "wavelength_nm",
+            "value": 405
+          },
+          "description": "Set second-layer DLP wavelength to 405 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "cross_arm_width_um",
+            "value": 400
+          },
+          "description": "Set test cross pattern nominal arm width to 400 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP bioprinter enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up peptide-4T-dosed test dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Pick up the peptide-4T-dosed test construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Transport test construct dish to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Mount test construct dish onto DLP bioprinter stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP bioprinter enclosure lid before second-layer 405 nm cross-linking",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Start 405 nm DLP patterning of 400 um peptide-4T cross interface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "duration_s": 2
+          },
+          "description": "Wait for covalent cross-linking of Ka handles to GelMA methacrylates",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP bioprinter enclosure lid after second-layer patterning",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Unmount patterned peptide-4T construct dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return patterned peptide-4T construct dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place patterned peptide-4T construct dish on prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication station to close DLP enclosure lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP bioprinter enclosure lid at operation end",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_peptide4t_bioink_vial",
+        "spec_peptide_construct_dish"
+      ],
+      "station_id": "ws_fabricate",
+      "title": "Dose Peptide-4T Bioink and Second-Layer DLP Patterning"
+    },
+    {
+      "category": "metrology",
+      "control_role": "control",
+      "device_id": "dev_fluorescence_microscope",
+      "methods_evidence": "Nonconductive bare GelMA hydrogel base substrates without peptide-4T overlay serve as nonfluorescent background controls for 4T chromophore fluorescence imaging and ROI intensity quantification.",
+      "op_id": "op_04_control_fluorescence_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_02_first_layer_dlp_hydrogel_base"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "key": "roi_width_um",
+            "value": 100
+          },
+          "description": "Configure fluorescence quantification ROI width to 100 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "key": "roi_height_um",
+            "value": 100
+          },
+          "description": "Configure fluorescence quantification ROI height to 100 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_fluorescence_microscope"
+          },
+          "description": "Run optical alignment and calibration on fluorescence microscope before imaging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for fluorescence microscope alignment calibration to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve bare GelMA control construct",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Pick up the bare GelMA control construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport bare GelMA control construct dish to microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Mount bare GelMA control construct dish on microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_fluorescence_microscope"
+          },
+          "description": "Capture baseline control fluorescence image of nonfluorescent GelMA substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for baseline control image capture to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope"
+          },
+          "description": "Read control hydrogel baseline fluorescence intensity from microscope",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "object_id": "spec_control_construct_dish"
+          },
+          "description": "Unmount bare GelMA control construct dish from microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return bare GelMA control construct dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_control_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place bare GelMA control construct dish on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_control_construct_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Align Microscope and Acquire Bare GelMA Control Baseline"
+    },
+    {
+      "category": "metrology",
+      "control_role": null,
+      "device_id": "dev_fluorescence_microscope",
+      "methods_evidence": "Mean fluorescence intensity was measured by selecting a 100 um x 100 um rectangular region of interest within the patterned area of peptide-4T, specifically avoiding large dark imperfections visible on the GelMA surface, alongside 400 um cross arm width metrology.",
+      "op_id": "op_05_peptide4t_fluorescence_metrology",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_fluorescence_microscope"
+      ],
+      "requires_ops": [
+        "op_03_second_layer_peptide4t_dlp",
+        "op_04_control_fluorescence_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to microscopy metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "key": "target_arm_width_um",
+            "value": 400
+          },
+          "description": "Set target cross pattern arm width metrology reference to 400 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "key": "roi_size_um",
+            "value": 100
+          },
+          "description": "Set artifact-free rectangular ROI size to 100 um x 100 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve patterned peptide-4T dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Pick up the patterned peptide-4T construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport patterned peptide-4T construct dish to microscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Mount patterned peptide-4T construct dish onto calibrated microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_fluorescence_microscope"
+          },
+          "description": "Capture intrinsic 4T chromophore fluorescence micrograph of cross pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 4T fluorescence microscopy acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope"
+          },
+          "description": "Read pattern arm width and 100 um x 100 um ROI mean fluorescence intensity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fluorescence_microscope",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Unmount patterned peptide-4T construct dish from microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return patterned peptide-4T construct dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place patterned peptide-4T construct dish on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_peptide_construct_dish"
+      ],
+      "station_id": "ws_measure",
+      "title": "Fluorescence Microscopy Metrology of Peptide-4T Pattern Fidelity"
+    },
+    {
+      "category": "assay",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "This walled geometry is critical for concentrating the NRVM seeding suspension (320,000 cells in 30 uL) within the construct boundaries, ensuring reproducible cell-substrate contact prior to culture incubation.",
+      "op_id": "op_06_nrvm_seeding_and_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_05_peptide4t_fluorescence_metrology"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for NRVM cell suspension seeding",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "seeding_volume_ul",
+            "value": 30
+          },
+          "description": "Set NRVM seeding dispense volume to 30 uL per construct",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "cell_load_count",
+            "value": 320000
+          },
+          "description": "Log target NRVM cell load parameter (320,000 cells)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Load a fresh sterile tip before aspirating NRVM assay suspension",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nrvm_cell_suspension",
+            "source_id": "spec_nrvm_suspension_vial",
+            "volume_ul": 30
+          },
+          "description": "Aspirate 30 uL of NRVM assay suspension (320,000 cells)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_peptide_construct_dish",
+            "volume_ul": 30
+          },
+          "description": "Dispense 30 uL NRVM suspension inside the 200 um walled construct boundary",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Change pipette tip after cell suspension seeding",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to fabrication/culture station containing the incubator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator chamber lid for seeded construct loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up seeded construct dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Pick up the NRVM-seeded peptide-4T construct dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Transport seeded construct dish to incubator station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Mount seeded construct dish inside the culture incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator chamber lid before starting incubation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start culture incubation to establish NRVM-substrate contact",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for controlled culture incubation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator chamber lid after culture cycle",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_peptide_construct_dish"
+          },
+          "description": "Unmount seeded construct dish from incubator",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return incubated construct dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_peptide_construct_dish",
+            "station_id": "ws_prep"
+          },
+          "description": "Place incubated construct dish back on prep station for closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabricate"
+          },
+          "description": "Navigate to incubator station to close chamber lid at experiment closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator chamber lid so all device lids remain closed at closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nrvm_suspension_vial",
+        "spec_peptide_construct_dish"
+      ],
+      "station_id": "ws_fabricate",
+      "title": "Seed NRVM Suspension into Walled Construct and Incubate"
+    }
+  ],
+  "paper_id": "p_pmc13614055_optoelectronic_peptide",
+  "pmcid": "PMC13614055",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "GelMA 10% w/v + 0.5 wt% LAP Bioink Vial",
+      "specimen_id": "spec_gelma_bioink_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "DGREFEFKa-4T-KaFEFERGD Peptide-4T Bioink Vial",
+      "specimen_id": "spec_peptide4t_bioink_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "NRVM Assay Suspension Vial (320,000 cells in 30 uL)",
+      "specimen_id": "spec_nrvm_suspension_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Bare GelMA Microgrooved Control Construct Dish (7x7 mm)",
+      "specimen_id": "spec_control_construct_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Peptide-4T Patterned Hydrogel Construct Dish (400 um Cross)",
+      "specimen_id": "spec_peptide_construct_dish"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fabricate",
+    "ws_measure"
+  ],
+  "title": "Spatially Resolved Photostimulation of Cardiac Activity Using Optoelectronic Peptides",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Stainless Precision Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Single-Channel Micropipette (10-100 uL)",
+      "tool_id": "tool_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13614055_optoelectronic_peptide",
+      "pmcid": "PMC13614055",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 116,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 112.05,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 131.03,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 181.63,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 149,
+          "sim_time_s": 114.71,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fabricate",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_fabricate": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 90,
+        "mobile_step_count": 51,
+        "fixed_step_ratio": 0.6383
+      }
+    }
+  }
+}

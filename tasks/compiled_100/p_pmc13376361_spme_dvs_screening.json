@@ -1,0 +1,1456 @@
+{
+  "declared_unknowns": [
+    "Exact reagent amounts, solvents, temperatures, and reaction times for synthesizing the 13 initial screening MOFs and the 4 additional ZIFs (ZIF-70, ZIF-11, ZIF-90, ZIF-67) deferred to Supplementary Information Sections 2.2 and 2.3",
+    "PAA polymer binder concentration, heating-curing temperature profile and duration, and polyimide (PI) blank experiment details deferred to reference 32 and Supplementary Information Section 4",
+    "Exact wash solvent volumes for sequential DMF, ethanol, and methanol rinsing and vacuum pressure during 80 C, 12 h vacuum drying",
+    "DVS instrument model, loaded sample mass, and total adsorption run time before reaching +/- 0.1 mg / 60 min equilibrium",
+    "GC-FID instrument model, carrier gas identity, FID detector temperature, H2/air/makeup gas flow rates, and oven ramp timing ambiguity (10 C/min in 5 min from 40 C to 230 C)",
+    "Instrument models and operating settings for SEM, XRD, and BET surface area analysis",
+    "Food simulant migration soaking, optimized HS-SPME extraction, and spiked recovery parameters appearing beyond the truncated Methods excerpt"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_microbalance",
+      "device_type": "analytical_balance",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_hs_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_gc_fid",
+      "device_type": "hplc_chromatograph",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s42004-026-02034-2",
+  "initial_liquids_ul": {},
+  "journal": "Communications Chemistry",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "First, in a 20-mL headspace vial, 2-nitroimidazole (0.72 mmol), benzimidazole (0.24 mmol), and zinc nitrate (0.24 mmol) were completely dissolved in 6 mL of a mixed solvent of N, N-dimethylformamide and N, N-diethylformamide (1:1), sealed, and reacted at 100 °C for 72 h. The product was sequentially cleaned with N, n-dimethylformamide, ethanol, and methanol. Then, it was soaked in methanol for 12 h and vacuum-dried at 80 °C for 12 h for later use.",
+      "op_id": "op_1_mof_synthesis_and_purification",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up ZIF-68 synthesis headspace vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Pick up 20-mL headspace vial containing 6 mL 1:1 DMF/DEF ZIF-68 precursor solution",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal processing station for solvothermal synthesis and drying",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open thermal/vacuum chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Mount sealed 20-mL synthesis vial inside thermal/vacuum chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close chamber lid before solvothermal heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "solvent_volume_ml",
+            "value": 6
+          },
+          "description": "Log 6.0 mL 1:1 DMF/DEF mixed solvent volume in 20-mL vial",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "reaction_temperature_c",
+            "value": 100
+          },
+          "description": "Set solvothermal reaction temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "reaction_time_h",
+            "value": 72
+          },
+          "description": "Set solvothermal reaction duration to 72 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 100 C solvothermal synthesis reaction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 72 h solvothermal reaction cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop heating cycle before sequential solvent wash and vacuum drying",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "wash_sequence",
+            "value": "DMF_ethanol_methanol"
+          },
+          "description": "Record sequential DMF, ethanol, and methanol cleaning prior to methanol soak",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "methanol_soak_time_h",
+            "value": 12
+          },
+          "description": "Record 12 h methanol soaking duration prior to vacuum drying",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "vacuum_dry_temperature_c",
+            "value": 80
+          },
+          "description": "Set vacuum drying temperature to 80 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "vacuum_dry_time_h",
+            "value": 12
+          },
+          "description": "Set vacuum drying duration to 12 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 80 C vacuum drying cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 12 h vacuum drying completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop vacuum drying cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open chamber lid to retrieve purified ZIF-68 powder vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Unmount dried ZIF-68 powder vial from chamber",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close thermal/vacuum chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place purified ZIF-68 powder vial on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_zif68_powder_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "ZIF-68 Solvothermal Synthesis, Sequential Solvent Wash, and Vacuum Drying"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_microbalance",
+      "methods_evidence": "The material activation conditions were as follows: activating temperature: 150 °C; activating time: 3 h; degassing method: atmospheric purge... the atmosphere gas was a mixture of 10% vinyl acetate/nitrogen, the adsorption temperature was 30 °C, and the adsorption equilibrium condition was considered to be equilibrium with a fluctuation of ± 0.1 mg/60 min. The total atmospheric gas flow rate was 400 SCCM",
+      "op_id": "op_2_dvs_activation_and_vapor_sorption_screening",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microbalance"
+      ],
+      "requires_ops": [
+        "op_1_mof_synthesis_and_purification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve purified ZIF-68 material vial for DVS screening",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Pick up ZIF-68 adsorbent vial for 150 C atmospheric purge activation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal station for DVS purge activation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open thermal chamber lid for material activation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Mount ZIF-68 material vial inside activation chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close chamber lid prior to 150 C atmospheric purge activation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "activation_temperature_c",
+            "value": 150
+          },
+          "description": "Set DVS material activation temperature to 150 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "activation_time_h",
+            "value": 3
+          },
+          "description": "Set DVS material activation duration to 3 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "degassing_method",
+            "value": "atmospheric_purge"
+          },
+          "description": "Set degassing method to atmospheric purge",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 150 C atmospheric purge activation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for 3 h activation degassing completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop activation chamber",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open chamber lid after activation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Unmount activated ZIF-68 material vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close thermal chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to microbalance station for DVS gravimetric vapor sorption screening",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place activated ZIF-68 vial temporarily on prep bench before taring microbalance",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_microbalance"
+          },
+          "description": "Tare analytical microbalance with draft shield closed prior to sorption measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "atmosphere_gas",
+            "value": "10%_vinyl_acetate_in_nitrogen"
+          },
+          "description": "Configure atmosphere gas mixture to 10% vinyl acetate/nitrogen",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "adsorption_temperature_c",
+            "value": 30
+          },
+          "description": "Set DVS adsorption temperature to 30 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "gas_flow_rate_sccm",
+            "value": 400
+          },
+          "description": "Set total atmospheric gas flow rate to 400 SCCM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "equilibrium_fluctuation_mg_per_60min",
+            "value": 0.1
+          },
+          "description": "Set adsorption equilibrium criterion to +/- 0.1 mg per 60 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Open microbalance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Pick up activated ZIF-68 adsorbent vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Mount activated ZIF-68 vial onto gravimetric sorption balance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Close draft shield lid before acquiring vapor sorption data",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_microbalance"
+          },
+          "description": "Acquire gravimetric dynamic vapor sorption equilibrium mass curve",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "duration_s": 2.5
+          },
+          "description": "Wait for +/- 0.1 mg/60 min adsorption equilibrium",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Read DVS equilibrium adsorption capacity from microbalance",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Open microbalance draft shield lid after equilibrium readout",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "object_id": "spec_zif68_powder_vial"
+          },
+          "description": "Unmount ZIF-68 vial from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Close microbalance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_zif68_powder_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place screened ZIF-68 material vial back on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_zif68_powder_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "DVS Activation and Gravimetric Vapor Sorption Adsorbent Screening"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_microbalance",
+      "methods_evidence": "The SPME probes (13 initial screening materials and 5 further research materials) were prepared by controlling the coating material mass to ~1.0 mg according to the polyamide acid (PAA) heating-curing method. By preparing 3–5 parallel samples per needle, we varied the coating amount. The SPME probe with the coating amount closest to 1.0 mg was selected and heated to form the probe32. Then, the SPME probe/fiber was loaded into a modified 5-μL high Gaoge injection needle",
+      "op_id": "op_3_spme_probe_curing_and_mass_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_microbalance"
+      ],
+      "requires_ops": [
+        "op_2_dvs_activation_and_vapor_sorption_screening"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for SPME coating mass selection (~1.0 mg target)",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "TARE",
+            "device_id": "dev_microbalance"
+          },
+          "description": "Tare analytical microbalance with draft shield closed prior to weighing probe",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "target_coating_mass_mg",
+            "value": 1
+          },
+          "description": "Set target ZIF-68 coating mass verification threshold to ~1.0 mg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "key": "parallel_samples_per_needle",
+            "value": 5
+          },
+          "description": "Record preparation of 3-5 parallel replicate samples per needle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Open microbalance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Pick up ZIF-68 coated SPME probe needle closest to 1.0 mg coating mass",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Mount selected SPME probe onto microbalance pan",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Close draft shield lid for 0.1 mg gravimetric verification",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_microbalance"
+          },
+          "description": "Acquire coating mass measurement (~1.0 mg)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "duration_s": 1.5
+          },
+          "description": "Wait for balance mass stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Read verified coating mass from microbalance",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Open microbalance draft shield lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Unmount verified SPME probe from balance pan",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_microbalance"
+          },
+          "description": "Close microbalance draft shield lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal station for PAA heating-curing of selected probe",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open thermal curing chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Mount selected ZIF-68 SPME probe inside curing chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close chamber lid prior to PAA heating-curing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "curing_method",
+            "value": "PAA_heating_curing"
+          },
+          "description": "Configure polyamide acid (PAA) heating-curing method",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start PAA heating-curing cycle for SPME probe immobilization",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for PAA heating-curing cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop thermal curing chamber",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open chamber lid to retrieve cured SPME probe",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Unmount cured ZIF-68 SPME probe loaded in modified 5-uL Gaoge needle",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close thermal curing chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_spme_probe_zif68",
+            "station_id": "ws_prep"
+          },
+          "description": "Place assembled ZIF-68 SPME probe on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_spme_probe_zif68"
+      ],
+      "station_id": "ws_prep",
+      "title": "SPME Probe ~1.0 mg Coating Verification and PAA Heating-Curing"
+    },
+    {
+      "category": "calibration_control",
+      "control_role": "reference",
+      "device_id": "dev_gc_fid",
+      "methods_evidence": "Polyimide (PI) coating blank experiment (Supplementary Information Section 4)... GC conditions: inlet temperature: 230 °C; shunt ratio: 5:1; flow: 2 mL·min−1; injection time: 30 s; column: DB-624, 60 m × 0.32 mm × 1.8 μm. Heating procedure: the temperature was first maintained at 40 °C for 3 min and subsequently increased to 230 °C at 10 °C·min−1 in 5 min.",
+      "op_id": "op_4_gc_fid_calibration_and_pi_blank_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to analytical chromatography station for GC-FID calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "inlet_temperature_c",
+            "value": 230
+          },
+          "description": "Set GC-FID desorption inlet temperature to 230 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "split_ratio",
+            "value": "5:1"
+          },
+          "description": "Set GC inlet shunt/split ratio to 5:1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "column_flow_ml_min",
+            "value": 2
+          },
+          "description": "Set DB-624 capillary column flow rate to 2.0 mL/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "column_spec",
+            "value": "DB-624_60m_0.32mm_1.8um"
+          },
+          "description": "Confirm DB-624 capillary column (60 m x 0.32 mm x 1.8 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_initial_temp_c",
+            "value": 40
+          },
+          "description": "Set initial oven temperature to 40 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_initial_hold_min",
+            "value": 3
+          },
+          "description": "Set initial 40 C hold duration to 3 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_ramp_rate_c_per_min",
+            "value": 10
+          },
+          "description": "Set column oven ramp rate to 10 C/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_final_temp_c",
+            "value": 230
+          },
+          "description": "Set final column oven temperature to 230 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Calibrate GC-FID detector before baseline acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "duration_s": 1.5
+          },
+          "description": "Wait for GC-FID calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up Polyimide (PI) coating blank reference probe",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pi_blank_probe"
+          },
+          "description": "Pick up Polyimide (PI) coating blank control SPME probe",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to chromatography station with PI blank probe",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Open GC-FID inlet housing lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "object_id": "spec_pi_blank_probe"
+          },
+          "description": "Mount PI blank reference probe into GC-FID desorption inlet",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Close GC-FID housing lid before blank baseline acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "desorption_time_s",
+            "value": 30
+          },
+          "description": "Set thermal desorption injection time to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Acquire blank baseline chromatogram with Polyimide (PI) coating control probe",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "duration_s": 2
+          },
+          "description": "Wait for PI blank baseline chromatogram completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Read blank baseline signal from GC-FID",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Open GC-FID housing lid after blank run",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "object_id": "spec_pi_blank_probe"
+          },
+          "description": "Unmount PI blank reference probe from desorption inlet",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Close GC-FID housing lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station to return reference probe",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pi_blank_probe",
+            "station_id": "ws_prep"
+          },
+          "description": "Place PI blank reference probe back on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pi_blank_probe"
+      ],
+      "station_id": "ws_characterization",
+      "title": "GC-FID Calibration and Polyimide (PI) Blank Baseline Control"
+    },
+    {
+      "category": "extraction",
+      "control_role": null,
+      "device_id": "dev_hs_stirrer",
+      "methods_evidence": "A 5-mL 10.0-μg·mL−1 aqueous standard solution of vinyl acetate was transferred into a 20-mL headspace vial. The headspace vial contained a magnetic stir bar and was placed in a water bath using a temperature-controlled magnetic stirrer... HS-SPME conditions: extraction temperature: 30 °C; extraction time: 15 min; salt concentration: 30%; agitation speed: 600 rpm.",
+      "op_id": "op_5_hs_spme_headspace_extraction",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_spme_probe_curing_and_mass_verification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up 20-mL headspace vial with 5.0 mL of 10.0 ug/mL vinyl acetate standard",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_va_std_hs_vial"
+          },
+          "description": "Pick up 20-mL sealed headspace vial (5.0 mL 10.0 ug/mL aqueous vinyl acetate, 30% salt, magnetic stir bar)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to temperature-controlled magnetic stirrer water-bath station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "object_id": "spec_va_std_hs_vial"
+          },
+          "description": "Mount 20-mL headspace standard vial into stirrer water bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "sample_volume_ml",
+            "value": 5
+          },
+          "description": "Log 5.0 mL aqueous vinyl acetate standard volume in 20-mL headspace vial",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "analyte_std_conc_ug_ml",
+            "value": 10
+          },
+          "description": "Log 10.0 ug/mL aqueous vinyl acetate standard concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "salt_concentration_pct",
+            "value": 30
+          },
+          "description": "Set headspace vial salt concentration to 30%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "extraction_temperature_c",
+            "value": 30
+          },
+          "description": "Set HS-SPME water-bath extraction temperature to 30 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "extraction_time_min",
+            "value": 15
+          },
+          "description": "Set HS-SPME extraction duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "key": "agitation_speed_rpm",
+            "value": 600
+          },
+          "description": "Set magnetic stir bar agitation speed to 600 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hs_stirrer"
+          },
+          "description": "Start 15 min temperature-controlled magnetic stirring HS-SPME extraction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 15 min HS-SPME headspace extraction completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hs_stirrer"
+          },
+          "description": "Stop magnetic stirrer water bath after extraction",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer"
+          },
+          "description": "Read water-bath extraction telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hs_stirrer",
+            "object_id": "spec_va_std_hs_vial"
+          },
+          "description": "Unmount 20-mL headspace standard vial from stirrer water bath",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station to stow headspace standard vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_va_std_hs_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place 20-mL headspace standard vial back on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_va_std_hs_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "HS-SPME Water-Bath Headspace Extraction (10.0 ug/mL Vinyl Acetate, 30% Salt)"
+    },
+    {
+      "category": "assay",
+      "control_role": null,
+      "device_id": "dev_gc_fid",
+      "methods_evidence": "GC conditions: inlet temperature: 230 °C; shunt ratio: 5:1; flow: 2 mL·min−1; injection time: 30 s; column: DB-624, 60 m × 0.32 mm × 1.8 μm. Heating procedure: the temperature was first maintained at 40 °C for 3 min and subsequently increased to 230 °C at 10 °C·min−1 in 5 min.",
+      "op_id": "op_6_gc_fid_desorption_and_quantification",
+      "requires_background_of": [
+        "dev_gc_fid"
+      ],
+      "requires_calibration_of": [
+        "dev_gc_fid"
+      ],
+      "requires_ops": [
+        "op_4_gc_fid_calibration_and_pi_blank_baseline",
+        "op_5_hs_spme_headspace_extraction"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick up ZIF-68 SPME probe for GC-FID desorption",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Pick up ZIF-68 SPME probe after HS-SPME extraction",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to GC-FID chromatography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Open GC-FID inlet housing lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Mount ZIF-68 SPME probe into 230 C GC-FID desorption inlet",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Close GC-FID housing lid before thermal desorption and separation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "inlet_temperature_c",
+            "value": 230
+          },
+          "description": "Set GC-FID desorption inlet temperature to 230 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "split_ratio",
+            "value": "5:1"
+          },
+          "description": "Set inlet shunt/split ratio to 5:1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "column_flow_ml_min",
+            "value": 2
+          },
+          "description": "Set DB-624 capillary column flow rate to 2.0 mL/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "desorption_time_s",
+            "value": 30
+          },
+          "description": "Set thermal desorption injection time to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_initial_temp_c",
+            "value": 40
+          },
+          "description": "Set initial oven temperature to 40 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_initial_hold_min",
+            "value": 3
+          },
+          "description": "Maintain initial 40 C oven temperature for 3 min hold",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_ramp_rate_c_per_min",
+            "value": 10
+          },
+          "description": "Set column oven ramp rate to 10 C/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "key": "oven_final_temp_c",
+            "value": 230
+          },
+          "description": "Set final column oven temperature to 230 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Start GC-FID thermal desorption and DB-624 chromatographic acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "duration_s": 2.5
+          },
+          "description": "Wait for GC-FID separation and FID peak integration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Read vinyl acetate peak area from GC-FID chromatogram",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Open GC-FID housing lid for clean closeout unloading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid",
+            "object_id": "spec_spme_probe_zif68"
+          },
+          "description": "Unmount ZIF-68 SPME probe from GC-FID inlet port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_gc_fid"
+          },
+          "description": "Close GC-FID housing lid for clean closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station to stow probe",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_spme_probe_zif68",
+            "station_id": "ws_prep"
+          },
+          "description": "Place ZIF-68 SPME probe back on prep station leaving robot hands empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_spme_probe_zif68"
+      ],
+      "station_id": "ws_characterization",
+      "title": "GC-FID Thermal Desorption and Vinyl Acetate Quantification Assay"
+    }
+  ],
+  "paper_id": "p_pmc13376361_spme_dvs_screening",
+  "pmcid": "PMC13376361",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.045,
+      "name": "ZIF-68 20-mL Headspace Synthesis and Adsorbent Vial (6 mL 1:1 DMF/DEF)",
+      "specimen_id": "spec_zif68_powder_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "syringe",
+      "mass_kg": 0.025,
+      "name": "ZIF-68 Coated Modified 5-uL Gaoge SPME Probe (~1.0 mg PAA-Cured Coating)",
+      "specimen_id": "spec_spme_probe_zif68"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "syringe",
+      "mass_kg": 0.025,
+      "name": "Polyimide (PI) Coating Blank SPME Reference Probe",
+      "specimen_id": "spec_pi_blank_probe"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "20-mL Sealed Headspace Vial (5.0 mL 10.0 ug/mL Vinyl Acetate Std, 30% Salt, Stir Bar)",
+      "specimen_id": "spec_va_std_hs_vial"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_characterization"
+  ],
+  "title": "A screening strategy for vinyl acetate materials for solid-phase microextraction based on dynamic vapor sorption",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13376361_spme_dvs_screening",
+      "pmcid": "PMC13376361",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 149,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 159,
+          "sim_time_s": 95.66,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 159,
+          "sim_time_s": 110.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 159,
+          "sim_time_s": 139.87,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 194,
+          "sim_time_s": 124.77,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 113,
+        "mobile_step_count": 72,
+        "fixed_step_ratio": 0.6108
+      }
+    }
+  }
+}

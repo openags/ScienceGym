@@ -1,0 +1,1206 @@
+{
+  "declared_unknowns": [
+    "CVD graphene growth temperature, gas precursors, flow rates, pressure, and duration on 4-inch Ge wafer",
+    "Raman spectroscopy laser wavelength, power, objective, and integration time",
+    "AFM scan area, tip model, and scan rate (only RMS roughness 0.292-0.497 nm reported)",
+    "SOI wafer top Si thickness, buried oxide thickness, doping level, and circular Si membrane diameter",
+    "PDMS stamp geometry, pick-up/transfer temperature, contact force, and peel velocity",
+    "Ion implantation species, energy, dose, and post-implant annealing temperature/time for Si and Ge ohmic contacts",
+    "Ti/Au and Au GSG pad deposition method (e.g., e-beam evaporation/sputtering) and metal layer thicknesses",
+    "Graphene patterning lithography and etching parameters (resist, exposure, plasma gas, power, time)",
+    "ALD Al2O3 precursors, deposition temperature, cycle count, and film thickness",
+    "Wet etching chemical composition, concentration, temperature, and etch duration for opening Al2O3 windows",
+    "High-frequency RF S-parameter measurement protocol, VNA settings, frequency range, calibration standards, and de-embedding details (omitted/truncated from provided Methods excerpt)",
+    "Full numerical parameters for capacitance and fT speed modelling (provided excerpt truncates mid-equation 3)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cvd_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_transfer_bay",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_pvd_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-71447-3",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_cvd_furnace",
+      "methods_evidence": "The barristor uses epitaxial single-layer graphene grown on a 4-inch n-type <110> germanium wafer using chemical vapour deposition (CVD) (Fig. 1a).",
+      "op_id": "op1_cvd_graphene_growth",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the wafer preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Open the CVD tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the 4-inch n-type <110> Ge wafer substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Load the Ge wafer into the CVD tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Close the CVD tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "wafer_diameter_in",
+            "value": 4
+          },
+          "description": "Set substrate diameter parameter to 4 inches",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "substrate_orientation",
+            "value": "n_type_110_Ge"
+          },
+          "description": "Configure substrate crystal orientation as n-type <110> Ge",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "key": "target_graphene_layers",
+            "value": 1
+          },
+          "description": "Set target epitaxial graphene layer count to monolayer (1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Start CVD epitaxial graphene growth",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for CVD epitaxial graphene growth cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Open the CVD tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Unload the graphene/Ge wafer from the CVD tube furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the graphene/Ge wafer onto the preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cvd_furnace"
+          },
+          "description": "Close the CVD tube furnace lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ge_wafer"
+      ],
+      "station_id": "ws_prep",
+      "title": "Epitaxial Monolayer Graphene Growth on 4-Inch Ge Wafer via CVD"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_raman",
+      "methods_evidence": "Raman spectroscopy confirmed the formation of a single-crystal monolayer graphene, while atomic force microscopy (AFM) gave the root mean square (RMS) roughness values ranging from 0.292 to 0.497 nm, indicating the flatness across the wafer-scale film (Supplementary Fig. 1).",
+      "op_id": "op2_raman_graphene_verify",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op1_cvd_graphene_growth"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the characterization station for Raman calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open the Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Pick up the silicon-gold calibration standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Mount the calibration standard inside the Raman spectrometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close the Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Run spectral calibration on the Raman spectrometer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Raman spectrometer calibration to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open the Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Unmount the calibration standard from the Raman spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the calibration standard back on the characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close the Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to the preparation station to retrieve the graphene/Ge wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the graphene/Ge wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the graphene/Ge wafer to the characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage the graphene/Ge wafer on the characterization bench before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open the Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the graphene/Ge wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Mount the graphene/Ge wafer onto the Raman spectrometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close the Raman spectrometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "expected_rms_roughness_nm",
+            "value": 0.395
+          },
+          "description": "Record reference wafer-scale RMS roughness midpoint (0.292-0.497 nm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "target_film",
+            "value": "single_crystal_monolayer_graphene"
+          },
+          "description": "Set inspection target to single-crystal monolayer graphene",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align Raman laser focus on the graphene/Ge wafer surface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 1
+          },
+          "description": "Wait for optical autofocus alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire Raman spectrum to confirm monolayer graphene crystallinity",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2
+          },
+          "description": "Wait for Raman spectrum acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read Raman spectral verification results",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open the Raman spectrometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Unmount the graphene/Ge wafer from the Raman spectrometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the graphene/Ge wafer onto the characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close the Raman spectrometer enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_reference",
+        "spec_ge_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Raman Calibration and Monolayer Graphene Verification"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_transfer_bay",
+      "methods_evidence": "The circular Si membrane was fabricated from the top Si layer of a silicon-on-insulator (SOI) wafer and transferred onto the graphene using a polydimethylsiloxane (PDMS) stamp (Fig. 1d, Methods, Supplementary Fig. 2). ... After patterning the graphene, a Si/graphene/Ge heterostructure was obtained, as shown in the false-coloured scanning electron microscope (SEM) image (Fig. 1d). To fabricate electrodes for high-frequency characterisation, first, an Al2O3 dielectric layer was deposited by atomic layer deposition (ALD). Wet etching was then applied to open a window in the Al2O3 layer, exposing a defined region of the Ge surface for ion implantation to form an ohmic contact... The same etching process was subsequently used to expose the Si and graphene contacts.",
+      "op_id": "op3_si_membrane_transfer_and_dielectric",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op2_raman_graphene_verify"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the device integration process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Open the precision fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_soi_wafer"
+          },
+          "description": "Pick up the SOI donor wafer containing the circular Si membrane",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "object_id": "spec_soi_wafer"
+          },
+          "description": "Mount the SOI donor wafer in the transfer bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Close the fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "key": "process_step",
+            "value": "pdms_stamp_si_membrane_pickup"
+          },
+          "description": "Select PDMS stamp pick-up of circular single-crystal Si membrane from SOI wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Execute PDMS stamp pick-up from the SOI donor wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for Si membrane release onto the PDMS stamp",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Open the fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "object_id": "spec_soi_wafer"
+          },
+          "description": "Unmount the SOI donor wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_soi_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Place the SOI donor wafer back onto the process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Close the fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the characterization station to retrieve the graphene/Ge wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the graphene/Ge wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport the graphene/Ge wafer to the process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Stage the graphene/Ge wafer on the process bench before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Open the fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the graphene/Ge wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Mount the graphene/Ge wafer in the fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Close the fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "key": "process_step",
+            "value": "si_transfer_graphene_pattern_ald_al2o3_window_etch"
+          },
+          "description": "Configure Si membrane transfer onto graphene/Ge, graphene patterning, ALD Al2O3, and contact window opening",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "key": "heterostructure_scale_um",
+            "value": 20
+          },
+          "description": "Set heterostructure SEM verification feature scale (20 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Run Si membrane bonding, graphene patterning, and Al2O3 dielectric window processing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "duration_s": 2.5
+          },
+          "description": "Wait for heterostructure integration and dielectric window processing to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Open the fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Unmount the processed Si/graphene/Ge device wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Place the Si/graphene/Ge device wafer onto the process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_transfer_bay"
+          },
+          "description": "Close the fabrication bay lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_soi_wafer",
+        "spec_ge_wafer"
+      ],
+      "station_id": "ws_process",
+      "title": "PDMS Si Membrane Transfer, Patterning, and Al2O3 Dielectric Windowing"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_pvd_evaporator",
+      "methods_evidence": "Ti/Au was used to form an ohmic contact with the Si membrane after ion implantation (Supplementary Fig. 3a). ... A Ti/Au contact was also formed directly on the graphene, providing an ohmic contact (Supplementary Fig. 3c, d). ... Finally, Au GSG pads were fabricated on the dielectric layer, connected to the underlying exposed contacts (Fig. 1c, Methods). Fig. 1e shows the fabricated Si/graphene/Ge barristor array.",
+      "op_id": "op4_ohmic_and_gsg_metallization",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op3_si_membrane_transfer_and_dielectric"
+      ],
+      "skills": [
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open the sputter/PVD evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the Si/graphene/Ge device wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Mount the Si/graphene/Ge device wafer inside the PVD evaporator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close the PVD evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "contact_stack",
+            "value": "Ti_Au_ohmic_Si_Ge_graphene"
+          },
+          "description": "Select Ti/Au ohmic contact metallization for Si, Ge, and graphene contacts",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "pad_architecture",
+            "value": "Au_GSG_2x3_array"
+          },
+          "description": "Select Au ground-signal-ground (GSG) electrode pads for the 2 x 3 barristor array",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "key": "array_optical_scale_um",
+            "value": 100
+          },
+          "description": "Set 2 x 3 array optical pitch reference scale (100 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Start PVD deposition of Ti/Au ohmic contacts and Au GSG pads",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for metallization cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Open the PVD evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Unmount the metallized barristor array wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Place the metallized barristor array wafer onto the process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_pvd_evaporator"
+          },
+          "description": "Close the PVD evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ge_wafer"
+      ],
+      "station_id": "ws_process",
+      "title": "Ti/Au Ohmic Contact and Au GSG Electrode Pad Metallization"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "control",
+      "device_id": "dev_prober",
+      "methods_evidence": "Graphene/Ge Schottky junction baseline characterization (on/off current ratio 10^3, ideality factor 1.29, barrier height 0.22 eV; Supplementary Fig. 4); Graphene/Si Schottky junction baseline characterization (on/off current ratio 10^6, ideality factor 1.55, barrier height 0.64 eV; Supplementary Fig. 4).",
+      "op_id": "op5_prober_cal_and_schottky_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Pick up the calibration standard substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Mount the calibration standard onto the electrical probe station chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate the electrical probe station and source-measure channels",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical prober calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Unmount the calibration standard from the prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the calibration standard back on the characterization bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_schottky_control"
+          },
+          "description": "Pick up the Graphene/Ge and Graphene/Si Schottky junction control array",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_schottky_control"
+          },
+          "description": "Mount the Schottky junction control array onto the probe station chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temperature_K",
+            "value": 300
+          },
+          "description": "Set stage temperature to room temperature (300 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ge_graphene_barrier_eV",
+            "value": 0.22
+          },
+          "description": "Configure baseline Graphene/Ge Schottky barrier verification target (0.22 eV, ideality 1.29)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "si_graphene_barrier_eV",
+            "value": 0.64
+          },
+          "description": "Configure baseline Graphene/Si Schottky barrier verification target (0.64 eV, ideality 1.55)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire two-terminal I-V baseline curves on the Schottky junction control array",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for control I-V sweep acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read Schottky junction baseline metrics (on/off ratios and ideality factors)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_schottky_control"
+          },
+          "description": "Unmount the Schottky junction control array from the probe station chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_schottky_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the Schottky junction control array onto the characterization bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_reference",
+        "spec_schottky_control"
+      ],
+      "station_id": "ws_measure",
+      "title": "Probe Station Calibration and Schottky Junction Baseline Control"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "When the barristor operates, the graphene is grounded, and reverse biases (VGS and VDS) are applied to the Si gate and Ge drain, respectively... When VGS varies from 0 to 6 V, the gate current density IG increases by approximately 300 uA/cm2, while the drain current density ID increases by more than 70 A/cm2... In fact, a beta of 5.6 x 10^5 at room temperature is achieved at VGS = 1.2 V and VDS = 5 V (Fig. 2d)... Multiple barristors were fabricated and measured, and had a current gain beta with a sample size of 61 and a peak value of 1.8 x 10^7 (Fig. 2e).",
+      "op_id": "op6_barristor_dc_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op4_ohmic_and_gsg_metallization",
+        "op5_prober_cal_and_schottky_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the process station to retrieve the metallized barristor array wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Pick up the metallized Si/graphene/Ge barristor array wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the barristor array wafer to the characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Mount the barristor array wafer onto the electrical probe station chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temperature_K",
+            "value": 300
+          },
+          "description": "Set measurement temperature to room temperature (300 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_start_V",
+            "value": 0
+          },
+          "description": "Set gate reverse bias sweep start VGS = 0 V (with graphene grounded)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_stop_V",
+            "value": 6
+          },
+          "description": "Set gate reverse bias sweep stop VGS = 6 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vds_bias_V",
+            "value": 5
+          },
+          "description": "Set drain reverse bias VDS = 5 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sample_count",
+            "value": 61
+          },
+          "description": "Configure automated wafer-scale probing across 61 barristor devices",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire DC input (IG-VGS), transfer (ID-VGS), and output (ID-VDS) characteristics on Au GSG pads",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 61-device room-temperature DC sweeps to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read measured IG, ID, and common-emitter current gain beta (5.6e5 at VGS=1.2 V, peak 1.8e7)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ge_wafer"
+          },
+          "description": "Unmount the barristor array wafer from the probe station chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ge_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place the barristor array wafer onto the characterization bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ge_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Room-Temperature DC Electrical Characterization of Si/Graphene/Ge Barristor Array"
+    }
+  ],
+  "paper_id": "p_pmc13237246_si_graphene_barristor",
+  "pmcid": "PMC13237246",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.08,
+      "name": "4-inch n-type <110> Ge Wafer Substrate (Si/Graphene/Ge Barristor Wafer)",
+      "specimen_id": "spec_ge_wafer"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.07,
+      "name": "SOI Wafer Donor (Circular Single-Crystal Si Membrane)",
+      "specimen_id": "spec_soi_wafer"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Graphene/Ge and Graphene/Si Schottky Junction Baseline Control Array",
+      "specimen_id": "spec_schottky_control"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Silicon-Gold Raman and Electrical Probe Calibration Standard",
+      "specimen_id": "spec_cal_reference"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "A high-frequency silicon-graphene-germanium barristor",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Non-Marring Wafer Handling Tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "vacuum_pen",
+      "name": "Cleanroom Wafer Vacuum Wand",
+      "tool_id": "tool_vacuum_pen"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13237246_si_graphene_barristor",
+      "pmcid": "PMC13237246",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 116,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 99.4,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 112.74,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 126,
+          "sim_time_s": 133.21,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 102.24,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 5,
+        "fixed_step_count": 97,
+        "mobile_step_count": 23,
+        "fixed_step_ratio": 0.8083
+      }
+    }
+  }
+}

@@ -1,0 +1,2461 @@
+{
+  "declared_unknowns": [
+    "Photolithography parameters: photoresist type, spin-coating rpm/duration, bake temperatures, UV exposure wavelength/energy, and developer chemistry",
+    "RF sputtering parameters for Au, Pd, and Pt: RF power, base/working pressure, gas flow rates, substrate temperature, deposition rate/duration, and exact Au/Pt electrode thicknesses",
+    "SiO2 insulation layer thickness, deposition method, and etching process for the 200 um circular window",
+    "SAM deposition solution parameters: solvent identity, molar concentration of 1,10-decanedithiol (C10) and comparative aliphatic/aromatic dithiols, incubation temperature, rinsing solvent, and drying procedure; simulated robotic liquid-handling volumes (2000 uL stock, 500 uL dispensed) are placeholder automation volumes not specified in the paper",
+    "Exact sweep ranges of SAM growth times and Pd film thicknesses tested during optimization (only optimal 24 h and ~80 nm reported)",
+    "Electrical characterization and probe-station calibration parameters: open/short/zero calibration procedure, I-V voltage sweep range, scan rate, and applied bias voltage/current during resistance and sensing measurements",
+    "Gas sensing chamber and flow parameters: chamber volume, total gas flow rate (sccm), carrier/balance gas identity, exact ambient room temperature (deg C), relative humidity, and gas exposure/recovery cycle durations",
+    "Analytical instrument operating settings for XRD (cubic (111) Pd verification), SEM (~80 nm film), HRTEM/EDX (~2 nm C10 SAM and S distribution), and XPS (S-Pd 2p3/2 = 164.0 eV, 2p1/2 = 162.7 eV; S-Au 2p3/2 = 163.1 eV, 2p1/2 = 162.0 eV); XRD and XPS are unmodelled here due to the 5-device / 2-per-station cap and absence of XPS in the instrument catalog",
+    "Wafer dicing parameters and Au wire ball-bonding settings (wire diameter, bonding temperature, ultrasonic power, force)",
+    "Wheatstone bridge-amplifier circuit component values, excitation voltage, gain, and wireless transmission protocol/sampling rate"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sputter",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_sem_tem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-69499-6",
+  "initial_liquids_ul": {
+    "spec_c10_vial": {
+      "c10_decanedithiol_sam_solution": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "Figure 6a shows an array of H2 sensor devices fabricated on a 4-inch Si/SiO2 wafer via standard photolithography processes. ... To avoid electrical short-circuiting between the lower Au electrode and the upper Pt electrode, a SiO2 insulation layer was deposited over the Au electrode, leaving only a 200 um circular window for selective SAM formation. ... Notably, due to the use of RF sputtering for Au deposition, the resulting Au films exhibited a nanodot morphology (Supplementary Fig. 4). ... Conventional planar-structured Pd sensor (parallel-patterned electrodes coated with Pd sensing film) as architectural control; Floating-structured Pd sensor without a dithiol SAM layer ('w/o SAM') as interfacial control.",
+      "op_id": "op_1_au_nanodot_sputter_and_window_pattern",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to prepare RF sputter chamber",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open RF sputter evaporator lid before loading target wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to collect the 4-inch Si/SiO2 target wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up the 4-inch Si/SiO2 sensor wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport target wafer to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount target wafer onto sputter deposition chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid prior to lower Au nanodot and SiO2 deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "target_layers",
+            "value": "Au_nanodot_plus_SiO2_insulation"
+          },
+          "description": "Set RF sputtering sequence for lower Au nanodot electrode and SiO2 insulation layer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "wafer_diameter_inch",
+            "value": 4
+          },
+          "description": "Set substrate diameter to 4 inches",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of lower Au nanodots and SiO2 insulation layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 2
+          },
+          "description": "Wait for lower Au nanodot and SiO2 sputtering to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator after lower electrode and SiO2 deposition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read RF sputtering deposition status for lower Au/SiO2 layers",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount target wafer from sputter chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return target wafer to preparation station staging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place target wafer on preparation station while closing sputter lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter lid and open fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid for photolithography window patterning",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up target wafer for window patterning",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up target wafer for 200 um window patterning",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport target wafer to fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount target wafer onto photolithography stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid before patterning 200 um circular windows",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "process_mode",
+            "value": "photolithography_window_patterning"
+          },
+          "description": "Set fabrication bay mode to photolithography window etching",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "sam_window_diameter_um",
+            "value": 200
+          },
+          "description": "Set circular active window diameter in SiO2 insulation layer to 200 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start photolithography patterning of 200 um circular windows exposing Au nanodots",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 1.5
+          },
+          "description": "Wait for photolithography patterning of 200 um windows to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication bay after window patterning",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read photolithography alignment and 200 um window patterning status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount patterned target wafer from photolithography stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return patterned target wafer to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place patterned target wafer on preparation station for subsequent SAM assembly",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close fabrication bay and open sputter lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open RF sputter evaporator lid for floating w/o SAM control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up floating w/o SAM control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Pick up floating w/o SAM interfacial control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport floating w/o SAM control substrate to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Mount floating w/o SAM control substrate onto sputter chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "target_layers",
+            "value": "Au_nanodot_plus_SiO2_insulation_wo_SAM_ctrl"
+          },
+          "description": "Configure lower Au nanodot and SiO2 insulation deposition for w/o SAM control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of lower Au nanodots and SiO2 on w/o SAM control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 1.5
+          },
+          "description": "Wait for lower electrode and SiO2 deposition on w/o SAM control substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read deposition status for w/o SAM control lower layers",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Unmount w/o SAM control substrate from sputter chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return w/o SAM control substrate to preparation station staging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam",
+            "station_id": "ws_prep"
+          },
+          "description": "Place w/o SAM control substrate on preparation station while closing sputter lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter lid and open fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid for 200 um window patterning on w/o SAM control",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up w/o SAM control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Pick up w/o SAM control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport w/o SAM control substrate to fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Mount w/o SAM control substrate onto photolithography stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "sam_window_diameter_um",
+            "value": 200
+          },
+          "description": "Set 200 um circular window diameter on w/o SAM control substrate",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start photolithography window patterning on w/o SAM control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 1.5
+          },
+          "description": "Wait for window patterning on w/o SAM control substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read window patterning status for w/o SAM control substrate",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Unmount w/o SAM control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return w/o SAM control substrate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam",
+            "station_id": "ws_prep"
+          },
+          "description": "Place patterned w/o SAM control substrate back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close fabrication bay and reopen for planar control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid for parallel planar electrode patterning",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up planar control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Pick up planar Pd sensor architectural control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport planar control substrate to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Mount planar control substrate onto photolithography stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "process_mode",
+            "value": "parallel_planar_electrode_patterning"
+          },
+          "description": "Set patterning mode to parallel planar electrodes for architectural control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start parallel electrode photolithography patterning on planar control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 1.5
+          },
+          "description": "Wait for parallel electrode patterning on planar control",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read parallel electrode patterning status for planar control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Unmount planar control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return planar control substrate to preparation station staging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar",
+            "station_id": "ws_prep"
+          },
+          "description": "Place planar control substrate on preparation station while switching to sputter bay",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close fabrication bay and open sputter evaporator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter evaporator lid for planar control lower electrode deposition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up planar control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Pick up planar control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport planar control substrate to sputter evaporator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Mount planar control substrate onto sputter chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "target_layers",
+            "value": "parallel_planar_lower_electrodes"
+          },
+          "description": "Configure RF sputtering for parallel planar lower electrodes",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of parallel planar lower electrodes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 1.5
+          },
+          "description": "Wait for parallel electrode sputtering to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read parallel electrode sputtering status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter evaporator lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Unmount planar control substrate from sputter chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return planar control substrate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar",
+            "station_id": "ws_prep"
+          },
+          "description": "Place planar control substrate back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter evaporator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_si_wafer",
+        "spec_ctrl_no_sam",
+        "spec_ctrl_planar"
+      ],
+      "station_id": "ws_process",
+      "title": "RF-Sputter Lower Au Nanodots/SiO2 and Pattern 200 um Circular SAM Windows"
+    },
+    {
+      "category": "wet_chemistry",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Here the incorporated dithiol SAM molecule is 1,10-decanedithiol (C10). HRTEM analysis reveals a uniform interfacial layer (~2 nm) in intimate contact with both Pd and Au ... Thus, the optimized SAM growth time for such a sensor architecture design was determined with 24 h. ... Floating-structured Pd sensor without a dithiol SAM layer ('w/o SAM') as interfacial control.",
+      "op_id": "op_2_c10_sam_selective_assembly",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_au_nanodot_sputter_and_window_pattern"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for selective C10 SAM assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "sam_molecule",
+            "value": "1,10-decanedithiol (C10)"
+          },
+          "description": "Select 1,10-decanedithiol (C10) SAM molecule for chemisorption onto Au nanodots",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "sam_growth_time_h",
+            "value": 24
+          },
+          "description": "Set optimized SAM growth time to 24 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "target_sam_thickness_nm",
+            "value": 2
+          },
+          "description": "Set target interfacial SAM thickness to ~2 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "treated_substrate",
+            "value": "spec_si_wafer_only_controls_excluded"
+          },
+          "description": "Apply C10 SAM selectively to spec_si_wafer while excluding w/o SAM and planar controls",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling lines on pipetting station",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount a fresh pipette tip before aspirating C10 SAM deposition solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "c10_decanedithiol_sam_solution",
+            "source_id": "spec_c10_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL (simulated handling volume) of 1,10-decanedithiol (C10) SAM solution from source vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sam_dish",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL of C10 SAM solution into the SAM incubation dish for selective Au-window chemisorption",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after dispensing C10 SAM solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start selective 24 h C10 SAM assembly cycle on patterned Au nanodot windows",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for simulated C10 SAM assembly process to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station upon SAM assembly completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read C10 SAM assembly completion status",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_c10_vial",
+        "spec_sam_dish"
+      ],
+      "station_id": "ws_prep",
+      "title": "Selective 1,10-Decanedithiol (C10) SAM Chemisorption onto 200 um Au Windows"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "Under these conditions, a Pd film thickness of ~80 nm exhibited the highest H2 sensitivity and optimal response/recovery dynamics (Supplementary Fig. 12). ... Each individual sensor chip was diced into 2 x 2 mm, with the C10 SAM layer selectively formed within circular regions of 200 um diameter, over which the Pd sensing film was deposited. ... Furthermore, sensor chips were packaged using Au wire ball-bonding techniques.",
+      "op_id": "op_3_pd_pt_sputter_dicing_packaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_au_nanodot_sputter_and_window_pattern",
+        "op_2_c10_sam_selective_assembly"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to open sputter evaporator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up SAM-functionalized wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up the C10 SAM-functionalized target wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport target wafer to processing station for Pd/Pt sputtering",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount C10 SAM target wafer onto sputter chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid prior to ~80 nm Pd and upper Pt deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "pd_film_thickness_nm",
+            "value": 80
+          },
+          "description": "Set optimized Pd sensing film thickness to ~80 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "electrode_stack",
+            "value": "Au_nanodot/C10_SAM/Pd_80nm/Pt_upper"
+          },
+          "description": "Configure floating Pd-SAM-Au heterostructure capped with upper Pt electrode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of ~80 nm Pd sensing film and upper Pt electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Pd/Pt RF sputtering cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read deposited ~80 nm Pd and Pt stack parameters",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount completed Pd/Pt target wafer from sputter chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return target wafer to preparation station staging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place target wafer on preparation station while closing sputter lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter lid and open fabrication bay for dicing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid for post-deposition wafer dicing and MEMS wire-bonding",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up target wafer for singulation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up completed target wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport target wafer to fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount target wafer onto dicing and packaging bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid prior to 2 x 2 mm singulation and Au wire ball-bonding",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "dicing_die_size_mm",
+            "value": "2x2"
+          },
+          "description": "Set post-deposition singulated chip dimensions to 2 x 2 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "packaging_method",
+            "value": "Au_wire_ball_bonding"
+          },
+          "description": "Enable MEMS packaging via Au wire ball-bonding",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start post-deposition wafer dicing (2 x 2 mm) and Au wire ball-bonding packaging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2
+          },
+          "description": "Wait for wafer singulation and MEMS wire-bonding to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read wafer singulation and Au wire ball-bonding status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount singulated/packaged target wafer specimen",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return target wafer specimen to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place target wafer specimen back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close fabrication bay and open sputter lid for w/o SAM control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter evaporator lid for w/o SAM control Pd/Pt deposition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up w/o SAM control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Pick up floating w/o SAM control substrate (bypassed SAM assembly)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport w/o SAM control substrate to sputter evaporator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Mount w/o SAM control substrate onto sputter chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "pd_film_thickness_nm",
+            "value": 80
+          },
+          "description": "Set ~80 nm Pd sensing film thickness for w/o SAM control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "electrode_stack",
+            "value": "Au_nanodot/wo_SAM/Pd_80nm/Pt_upper"
+          },
+          "description": "Deposit Pd/Pt directly on Au nanodots without SAM interfacial layer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of ~80 nm Pd and Pt on w/o SAM control substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Pd/Pt sputtering on w/o SAM control substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read Pd/Pt deposition status for w/o SAM control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Unmount w/o SAM control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return w/o SAM control substrate to preparation station staging",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam",
+            "station_id": "ws_prep"
+          },
+          "description": "Place w/o SAM control substrate on preparation station while closing sputter lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter lid and open fabrication bay for w/o SAM dicing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid for 2 x 2 mm singulation of w/o SAM control chip",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up w/o SAM control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Pick up w/o SAM control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport w/o SAM control substrate to fabrication bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Mount w/o SAM control substrate onto dicing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "dicing_die_size_mm",
+            "value": "2x2"
+          },
+          "description": "Singulate w/o SAM control chip to 2 x 2 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start 2 x 2 mm singulation on w/o SAM control chip",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 1.5
+          },
+          "description": "Wait for w/o SAM control chip singulation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication bay",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read singulation status for w/o SAM control chip",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Unmount w/o SAM control chip",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return w/o SAM control chip to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam",
+            "station_id": "ws_prep"
+          },
+          "description": "Place w/o SAM control chip on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close fabrication bay and open sputter lid for planar control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter evaporator lid for planar Pd control deposition",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick up planar control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Pick up planar Pd control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport planar control substrate to sputter evaporator",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Mount planar control substrate onto sputter chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "pd_film_thickness_nm",
+            "value": 80
+          },
+          "description": "Set ~80 nm Pd sensing film thickness over parallel planar electrodes",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "electrode_stack",
+            "value": "planar_parallel_electrodes/Pd_80nm"
+          },
+          "description": "Configure conventional planar Pd control coating",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start RF sputtering of ~80 nm Pd film on planar architectural control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Pd film deposition on planar control substrate",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sputter"
+          },
+          "description": "Stop sputter evaporator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read Pd deposition status for planar architectural control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputter chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Unmount planar control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return planar control substrate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar",
+            "station_id": "ws_prep"
+          },
+          "description": "Place completed planar control substrate back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to close sputter evaporator lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputter evaporator lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_si_wafer",
+        "spec_ctrl_no_sam",
+        "spec_ctrl_planar"
+      ],
+      "station_id": "ws_process",
+      "title": "RF-Sputter 80 nm Pd/Pt Stack, Dice 2x2 mm Chips, and Au Wire Ball-Bond Package"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem_tem",
+      "methods_evidence": "Scanning electron microscopy (SEM) imaging (inset of Fig. 2d and Supplementary Fig. 5) further demonstrates the formation of a uniform, densely packed Pd film with a thickness of approximately 80 nm. ... cross-sectional high-resolution transmission electron microscopy (HRTEM) combined with energy-dispersive X-ray spectroscopy (EDX) mapping and line profiling was conducted on the Pd-SAM-Au junction within the sensor device (Fig. 2e-g). HRTEM analysis reveals a uniform interfacial layer (~2 nm) in intimate contact with both Pd and Au. ... 3 independent experiments for SEM/TEM micrographs.",
+      "op_id": "op_4_sem_tem_interfacial_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem_tem"
+      ],
+      "requires_ops": [
+        "op_3_pd_pt_sputter_dicing_packaging"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station to open electron microscope chamber lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open SEM/TEM chamber lid before retrieving C10 SAM specimen",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve C10 SAM sensor specimen for microscopy",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up C10 SAM sensor specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport C10 SAM sensor specimen to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount C10 SAM specimen onto electron microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close SEM/TEM chamber lid prior to beam alignment and imaging",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "verified_pd_thickness_nm",
+            "value": 80
+          },
+          "description": "Set SEM target verification thickness for uniform Pd film (~80 nm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "verified_sam_thickness_nm",
+            "value": 2
+          },
+          "description": "Set HRTEM interfacial layer target thickness (~2 nm C10 SAM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "edx_element_map",
+            "value": "S_interfacial_distribution"
+          },
+          "description": "Enable EDX mapping and line profiling of sulfur across Pd-SAM-Au junction",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "independent_replicates_n",
+            "value": 3
+          },
+          "description": "Acquire n = 3 independent experimental replicates for SEM/TEM micrographs",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Align electron microscope optics and stage before micrograph capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electron beam alignment to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Capture SEM (~80 nm Pd) and HRTEM/EDX (~2 nm C10 SAM and S mapping) micrographs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM/HRTEM/EDX micrograph and elemental mapping acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Stop electron microscope acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Read SEM/HRTEM/EDX structural and interfacial verification outputs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open SEM/TEM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount C10 SAM specimen from electron microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return C10 SAM specimen to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place C10 SAM specimen back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station to close SEM/TEM chamber lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close SEM/TEM chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_si_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "SEM and HRTEM/EDX Verification of 80 nm Pd Film and 2 nm C10 SAM Junction"
+    },
+    {
+      "category": "characterization",
+      "control_role": "negative_control",
+      "device_id": "dev_prober",
+      "methods_evidence": "Conventional planar-structured Pd sensor (parallel-patterned electrodes coated with Pd sensing film) as architectural control; Floating-structured Pd sensor without a dithiol SAM layer ('w/o SAM') as interfacial control ... Subsequently, H2 sensing performance was further evaluated under 1000 ppm H2 at room temperature (Fig. 2j and Supplementary Fig. 9 and Fig. 10).",
+      "op_id": "op_5_control_devices_h2_sensing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_3_pd_pt_sputter_dicing_packaging"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station to calibrate electrical probe station before control runs",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical probe station and source-measure analyzer prior to sensing measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical probe station calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to collect planar Pd architectural control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Pick up planar-structured Pd sensor architectural control",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport planar control to electrical probe station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Mount planar Pd control onto calibrated electrical probe station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "control_architecture",
+            "value": "planar_parallel_electrodes"
+          },
+          "description": "Log architectural control identity as conventional planar Pd sensor",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "h2_concentration_ppm",
+            "value": 1000
+          },
+          "description": "Set test gas exposure concentration to 1000 ppm H2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "temperature_regime",
+            "value": "room_temperature"
+          },
+          "description": "Set ambient sensing condition to room temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire baseline resistance and 1000 ppm H2 response on planar Pd control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for planar Pd control H2 sensing acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop probe station acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read electrical sensing data for planar Pd architectural control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ctrl_planar"
+          },
+          "description": "Unmount planar Pd control from probe station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return planar Pd control to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_planar",
+            "station_id": "ws_prep"
+          },
+          "description": "Place planar Pd control back on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Pick up floating w/o SAM interfacial control chip",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport w/o SAM control chip to electrical probe station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Mount w/o SAM control chip onto calibrated electrical probe station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "control_architecture",
+            "value": "floating_wo_SAM"
+          },
+          "description": "Log interfacial control identity as floating Pd sensor without SAM (w/o SAM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "h2_concentration_ppm",
+            "value": 1000
+          },
+          "description": "Set H2 exposure concentration to 1000 ppm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sensing_cycles_n",
+            "value": 4
+          },
+          "description": "Configure n = 4 repeated H2 sensing cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire baseline resistance and 1000 ppm H2 cycling data on w/o SAM control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for w/o SAM control cycling acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop probe station acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read electrical sensing response for w/o SAM interfacial control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_ctrl_no_sam"
+          },
+          "description": "Unmount w/o SAM control chip from probe station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return w/o SAM control chip to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ctrl_no_sam",
+            "station_id": "ws_prep"
+          },
+          "description": "Place w/o SAM control chip back on preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ctrl_planar",
+        "spec_ctrl_no_sam"
+      ],
+      "station_id": "ws_measure",
+      "title": "Electrical Probing and 1000 ppm H2 Control Tests (Planar Pd and Floating w/o SAM)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "To assess these metrics, 25 sensor chips were randomly selected from various regions across the wafer and characterized using a semiconductor parameter analyzer in conjunction with a probe station (Fig. 6b). The baseline resistances of all tested devices remained within 4.2 ohm, and the sensing responses to 1000 ppm H2 exhibited minimal variation, ranging around 0.56% ... Sensor response to H2 concentrations ranging from 1 to 1000 ppm with integrated circuitry.",
+      "op_id": "op_6_c10_sam_wafer_h2_sensing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_sem_tem_interfacial_verification",
+        "op_5_control_devices_h2_sensing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve C10 SAM sensor chips",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Pick up C10 SAM-engineered Pd/Au crossbar sensor specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport C10 SAM sensor specimen to electrical probe station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Mount C10 SAM sensor specimen onto calibrated probe station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sampled_chip_count",
+            "value": 25
+          },
+          "description": "Sample 25 randomly selected sensor chips across the 4-inch wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "max_baseline_resistance_ohm",
+            "value": 4.2
+          },
+          "description": "Verify baseline resistance threshold within 4.2 ohm across all 25 chips",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "h2_concentration_min_ppm",
+            "value": 1
+          },
+          "description": "Set lower H2 test concentration limit to 1 ppm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "h2_concentration_max_ppm",
+            "value": 1000
+          },
+          "description": "Set upper H2 test concentration to 1000 ppm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "expected_response_1000ppm_pct",
+            "value": 0.56
+          },
+          "description": "Log benchmark ~0.56% sensing response at 1000 ppm H2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sensing_cycles_n",
+            "value": 4
+          },
+          "description": "Configure n = 4 repeated H2 sensing cycles per tested device",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "readout_circuit",
+            "value": "Wheatstone_bridge_amplifier_comparison"
+          },
+          "description": "Compare direct readout against integrated Wheatstone bridge-amplifier platform",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire wafer-scale I-V baselines and 1-1000 ppm H2 dynamic response curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for wafer-scale H2 sensing and cycling acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop probe station acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read baseline resistance (<= 4.2 ohm) and 1-1000 ppm H2 sensing responses",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_si_wafer"
+          },
+          "description": "Unmount C10 SAM sensor specimen from probe station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return C10 SAM sensor specimen to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place C10 SAM sensor specimen back on preparation station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_si_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Wafer-Scale Electrical Probing and 1-1000 ppm H2 Sensing on C10 SAM Device"
+    }
+  ],
+  "paper_id": "p_pmc13009183_pd_h2_sensor",
+  "pmcid": "PMC13009183",
+  "required_controls": [
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "4-inch Si/SiO2 Crossbar Sensor Wafer (C10 SAM Device)",
+      "specimen_id": "spec_si_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.04,
+      "name": "C10 SAM Incubation Dish (24 h Self-Assembly)",
+      "specimen_id": "spec_sam_dish"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "1,10-Decanedithiol (C10) SAM Deposition Solution Vial (Simulated)",
+      "specimen_id": "spec_c10_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.02,
+      "name": "Floating-Structured Pd Sensor Control without SAM (w/o SAM)",
+      "specimen_id": "spec_ctrl_no_sam"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.02,
+      "name": "Conventional Planar-Structured Pd Sensor Architectural Control",
+      "specimen_id": "spec_ctrl_planar"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Interfacial stress decoupling enables stable palladium-based hydrogen sensing",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Non-Magnetic Wafer Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "vacuum_pen",
+      "name": "Wafer Vacuum Handling Pen",
+      "tool_id": "tool_vacuum_pen"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13009183_pd_h2_sensor",
+      "pmcid": "PMC13009183",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 280,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 290,
+          "sim_time_s": 244.68,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 290,
+          "sim_time_s": 285.59,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 290,
+          "sim_time_s": 387.73,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 367,
+          "sim_time_s": 260.83,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 52,
+        "fixed_step_count": 222,
+        "mobile_step_count": 135,
+        "fixed_step_ratio": 0.6218
+      }
+    }
+  }
+}

@@ -1,0 +1,1228 @@
+{
+  "declared_unknowns": [
+    "Inlet tube dimensions and remaining gripper design/fabrication details truncated in Methods excerpt",
+    "Operating wavelengths, optical power, and photodetector signal-loss calibration thresholds for stretchable optical fiber tactile and curvature sensors",
+    "Camera resolution, frame rate, focal length (pinhole calibration parameters), and distance sensor model/wavelength",
+    "Studio box illumination intensity (lux) and color temperature",
+    "Carbon M1 3D printer layer height, UV exposure duration, and thermal/UV post-curing parameters",
+    "Rotational harvesting module motor RPM, torque, and rotation angle settings",
+    "Pneumatic control valve switching frequencies, tubing inner diameters, and pressure ramp rates",
+    "Pulling speed/rate and load cell sampling frequency during blocking and pulling force tests",
+    "FEM/FEA software package, constitutive material model coefficients, mesh density, and boundary conditions",
+    "Exact gripper mass (stated only relatively as 1 kg being 1600% / >16x gripper weight)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_tensile",
+      "device_type": "tensile_tester",
+      "station_id": "ws_mechanics"
+    },
+    {
+      "device_id": "dev_sensor_daq",
+      "device_type": "electrical_prober",
+      "station_id": "ws_mechanics"
+    },
+    {
+      "device_id": "dev_optical_bench",
+      "device_type": "optical_bench",
+      "station_id": "ws_vision"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1038/s41467-026-70588-9",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_printer",
+      "methods_evidence": "In Fig. 2a, b, we show images of the fingers printed on the build platform, along with the corresponding material properties and stress-strain relationships... the finger actuator has bases measuring 21.85 and 10 mm, legs of 52.83 mm, and a height of 12 mm. The finger holder has a pentagonal shape, with each side measuring 22.35 mm and a height of 20.75 mm. Each face of the holder features a rectangular cavity measuring 11 mm by 8.95 mm by 5.65 mm...",
+      "op_id": "op_1_fabricate_gripper",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation and fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open Carbon M1 3D printer bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Pick five-finger soft gripper build plate assembly",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Mount gripper build plate onto 3D printer platform",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close 3D printer bay lid before fabrication",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "rigid_modulus_gpa",
+            "value": 1.7
+          },
+          "description": "Set rigid resin Young's modulus parameter (1.7 GPa)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "soft_elastomer_modulus_mpa",
+            "value": 1
+          },
+          "description": "Set SIL 30 elastomer Young's modulus parameter (1 MPa)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "finger_leg_length_mm",
+            "value": 52.83
+          },
+          "description": "Set finger actuator leg length to 52.83 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "holder_side_length_mm",
+            "value": 22.35
+          },
+          "description": "Set pentagonal finger holder side length to 22.35 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_printer"
+          },
+          "description": "Start 3D printing fabrication sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "duration_s": 3
+          },
+          "description": "Wait for multi-material fabrication cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Read fabrication completion status and build dimensions",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open 3D printer bay lid after fabrication",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Unmount fabricated five-finger gripper assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly",
+            "station_id": "ws_prep"
+          },
+          "description": "Place fabricated gripper assembly on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close 3D printer bay lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gripper_assembly"
+      ],
+      "station_id": "ws_prep",
+      "title": "3D Print Rigid and Soft Finger Bodies and Pentagonal Holder"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "The rigid material E = 1.7 GPa γult = 0.3) exhibits a tensile strength of ~40 MPa, while the soft material’s (SIL 30, E = 1 MPa, γult = 3.5) tensile strength is about 4 MPa.",
+      "op_id": "op_2_tensile_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_gripper"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell prior to coupon measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to retrieve tensile coupons",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tensile_coupon"
+          },
+          "description": "Pick rigid resin and SIL 30 tensile coupons",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_tensile_coupon"
+          },
+          "description": "Mount tensile coupons in universal testing frame grips",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "test_mode",
+            "value": "uniaxial_tensile"
+          },
+          "description": "Set universal testing frame to uniaxial tensile mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "target_strain_limit",
+            "value": 3.5
+          },
+          "description": "Set ultimate strain test limit to 3.5 for SIL 30 characterization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start tensile stress-strain measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2.5
+          },
+          "description": "Wait for tensile extension sweep to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read Young's modulus and tensile strength (~40 MPa rigid, ~4 MPa SIL 30)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_tensile_coupon"
+          },
+          "description": "Unmount tensile coupons from testing frame",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_tensile_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Return tensile coupons to preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_tensile_coupon"
+      ],
+      "station_id": "ws_mechanics",
+      "title": "Characterize Rigid Resin and SIL 30 Tensile Stress-Strain Behavior"
+    },
+    {
+      "category": "actuation_characterization",
+      "control_role": "baseline",
+      "device_id": "dev_sensor_daq",
+      "methods_evidence": "Each finger can bend up to 240° at 70 kPa, which matches the experimental findings... The maximum workspace area is around 14,000 mm² at 0 kPa, and the minimum is about 200 mm² at 80 kPa (1500% of the original area).",
+      "op_id": "op_3_pneumatic_baseline_and_actuation",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sensor_daq"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_gripper"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical and pneumatic DAQ station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Calibrate optical-fiber tactile/curvature DAQ and pneumatic pressure controller",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect assembled five-finger gripper",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Pick assembled five-finger soft robotic gripper",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical and pneumatic DAQ station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Mount gripper onto pneumatic actuation and optical-fiber DAQ rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "key": "pneumatic_pressure_kpa",
+            "value": 0
+          },
+          "description": "Set internal pneumatic pressure to 0 kPa for unactuated baseline control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Acquire 0 kPa unactuated baseline workspace area (~14,000 mm^2)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 0 kPa baseline acquisition to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Read unactuated 0 kPa baseline workspace area and optical fiber signal",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "key": "pneumatic_pressure_kpa",
+            "value": 70
+          },
+          "description": "Set pneumatic actuation pressure to 70 kPa for finger bending test (up to 240 deg)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Acquire bending angle and optical-fiber signal loss at 70 kPa",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "duration_s": 2
+          },
+          "description": "Wait for 70 kPa pneumatic inflation and bending acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Read 70 kPa finger bending angle (240 deg) and curvature sensor signal",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "key": "pneumatic_pressure_kpa",
+            "value": 80
+          },
+          "description": "Set pneumatic actuation pressure to 80 kPa for minimum workspace area test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Acquire contracted workspace area (~200 mm^2 within 2 s) at 80 kPa",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "duration_s": 2
+          },
+          "description": "Wait for 2 s actuation response at 80 kPa",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq"
+          },
+          "description": "Read 80 kPa workspace contraction (~200 mm^2) and sensor telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sensor_daq",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Unmount gripper assembly from pneumatic DAQ rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly",
+            "station_id": "ws_prep"
+          },
+          "description": "Place gripper assembly back on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gripper_assembly"
+      ],
+      "station_id": "ws_mechanics",
+      "title": "Measure Unactuated 0 kPa Baseline and Pneumatic Bending & Workspace Contraction"
+    },
+    {
+      "category": "mechanical_testing",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "Figure 3a, b shows the blocking force exerted by a finger against a rigid object, reaching 1.26 N at 100 kPa... The pulling force increases with input pressure, reaching a maximum of 8.10 N at 130 kPa... for a 2 cm diameter hemispherical object, the gripper achieves about 1.63 N at 100 kPa, whereas a 5 cm diameter hemispherical object yields ~5.18 N at the same pressure... vertical load capacity tests show that the gripper can easily handle up to 1 kg—1600% of its weight",
+      "op_id": "op_4_blocking_and_pulling_force",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_gripper",
+        "op_2_tensile_characterization",
+        "op_3_pneumatic_baseline_and_actuation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero mechanical force transducer before blocking and pulling force tests",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to pick gripper assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Pick five-finger gripper assembly for single-finger blocking force test",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Mount gripper assembly onto mechanical force test fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "test_mode",
+            "value": "blocking_force"
+          },
+          "description": "Configure mechanical tester for single-finger blocking force measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "pneumatic_pressure_kpa",
+            "value": 100
+          },
+          "description": "Set finger actuation pressure to 100 kPa for blocking force test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start single-finger blocking force test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2
+          },
+          "description": "Wait for blocking force plateau measurement",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read single-finger blocking force (1.26 N at 100 kPa)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_gripper_assembly"
+          },
+          "description": "Unmount gripper assembly after blocking force test",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gripper_assembly",
+            "station_id": "ws_prep"
+          },
+          "description": "Place gripper assembly on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_hemisphere_rig"
+          },
+          "description": "Pick hemispherical test objects (2-5 cm) and calibrated load tray (100-1000 g)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_mechanics"
+          },
+          "description": "Navigate to mechanical testing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_hemisphere_rig"
+          },
+          "description": "Mount hemispherical grasping and vertical load test rig on mechanical frame",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "test_mode",
+            "value": "pulling_force_and_vertical_load"
+          },
+          "description": "Set mechanical tester to horizontal pulling force and vertical load mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "max_pressure_kpa",
+            "value": 130
+          },
+          "description": "Set upper pneumatic pressure sweep to 130 kPa (max 8.10 N pulling force)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "max_vertical_load_g",
+            "value": 1000
+          },
+          "description": "Set maximum vertical load calibration mass to 1000 g (1 kg)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "replicate_trials_n",
+            "value": 7
+          },
+          "description": "Set number of pulling force replicate trials to n = 7",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start hemispherical pulling force and vertical load tests",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2.5
+          },
+          "description": "Wait for pulling detachment and 1 kg load capacity test cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read pulling force curves (1.63-8.10 N) and 1000 g vertical lift result",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_hemisphere_rig"
+          },
+          "description": "Unmount hemispherical grasping and vertical load rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_hemisphere_rig",
+            "station_id": "ws_prep"
+          },
+          "description": "Place hemispherical and vertical load rig on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gripper_assembly",
+        "spec_hemisphere_rig"
+      ],
+      "station_id": "ws_mechanics",
+      "title": "Measure Finger Blocking Force, Hemispherical Pulling Force, and Load Capacity"
+    },
+    {
+      "category": "sensor_calibration",
+      "control_role": "reference",
+      "device_id": "dev_optical_bench",
+      "methods_evidence": "Figure 4a and Supplementary Fig. 4 show the experimental setup, which includes a studio box for consistent lighting, as well as a gripper, camera, and distance sensor positioned in the same location... We tested standard objects—a cube, sphere, and pyramid of different sizes (3, 4, and 5 cm)... Each object was placed at distances of 8, 10, or 12 cm from the camera... n = 5 for shape detection at all tested distances",
+      "op_id": "op_5_vision_sensor_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_bench"
+      ],
+      "requires_ops": [
+        "op_1_fabricate_gripper"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_vision"
+          },
+          "description": "Navigate to optical studio box and vision characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Align collocated palm camera, distance sensor, and studio-box height platform",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to collect standard reference objects and color swatches",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_targets"
+          },
+          "description": "Pick standard geometric (3-5 cm) and HSV color calibration target plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_vision"
+          },
+          "description": "Navigate to optical studio box and vision station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_cal_targets"
+          },
+          "description": "Mount calibration targets onto height-adjustable platform inside constant-lighting studio box",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "camera_distance_mm",
+            "value": 80
+          },
+          "description": "Set camera-to-object distance to 80 mm (8 cm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "reference_size_cm",
+            "value": 4
+          },
+          "description": "Set nominal reference object dimension (3, 4, 5 cm series)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "hsv_hue_range_max",
+            "value": 180
+          },
+          "description": "Set OpenCV HSV hue channel scale to 0-180 for color swatch calibration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire HSV color swatches and shape/size calibration frames at 80 mm (n = 5)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for 80 mm vision and pinhole size calibration capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read 80 mm color HSV hue, shape classification, and size MAPE (<1.8% for cubes)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "camera_distance_mm",
+            "value": 100
+          },
+          "description": "Adjust platform height to 100 mm (10 cm) camera-to-object distance",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire shape and pinhole size calibration frames at 100 mm (n = 5)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 100 mm calibration capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read 100 mm distance and shape classification accuracy (~100%)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "camera_distance_mm",
+            "value": 120
+          },
+          "description": "Adjust platform height to 120 mm (12 cm) camera-to-object distance",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire shape and pinhole size calibration frames at 120 mm (n = 5)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for 120 mm calibration capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read 120 mm distance and shape/size calibration metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_cal_targets"
+          },
+          "description": "Unmount standard calibration targets from optical platform",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_targets",
+            "station_id": "ws_prep"
+          },
+          "description": "Return standard calibration target plate to preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_targets"
+      ],
+      "station_id": "ws_vision",
+      "title": "Calibrate Palm Camera and Distance Sensor Using Standard Color and Geometric Targets"
+    },
+    {
+      "category": "multimodal_evaluation",
+      "control_role": null,
+      "device_id": "dev_optical_bench",
+      "methods_evidence": "Real-time demonstrations validate the system’s ability to assess ripeness using multimodal data (vision, tactile, and curvature) and successfully harvest greenhouse strawberries with minimal damage.",
+      "op_id": "op_6_multimodal_ripeness_harvesting",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_bench"
+      ],
+      "requires_ops": [
+        "op_3_pneumatic_baseline_and_actuation",
+        "op_4_blocking_and_pulling_force",
+        "op_5_vision_sensor_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_vision"
+          },
+          "description": "Navigate to optical and multimodal harvesting test bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Verify optical and sensor-fusion alignment before fruit assessment",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workbench to retrieve greenhouse strawberry specimens",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_strawberry_tray"
+          },
+          "description": "Pick greenhouse strawberry tray (unripe, partially ripe, fully ripe St-1 to St-3)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_vision"
+          },
+          "description": "Navigate to optical and multimodal harvesting test bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_strawberry_tray"
+          },
+          "description": "Mount strawberry specimen tray on multimodal evaluation stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "actuation_pressure_kpa",
+            "value": 80
+          },
+          "description": "Set harvesting actuation pressure to 80 kPa (response within 2 s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "camera_distance_mm",
+            "value": 100
+          },
+          "description": "Set palm camera and distance sensor working distance to 100 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "sensor_fusion_channels",
+            "value": 13
+          },
+          "description": "Enable all 13 multimodal channels (vision, distance, optical-fiber tactile and curvature)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire multimodal ripeness classification and non-destructive harvesting data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for real-time ripeness classification and harvesting actuation cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read HSV ripeness hue, optical-fiber softness/curvature loss, and harvest outcome",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_strawberry_tray"
+          },
+          "description": "Unmount strawberry specimen tray after multimodal harvesting evaluation",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workbench for clean closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_strawberry_tray",
+            "station_id": "ws_prep"
+          },
+          "description": "Place strawberry specimen tray back on preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_strawberry_tray"
+      ],
+      "station_id": "ws_vision",
+      "title": "Perform Multimodal Vision-Tactile Ripeness Assessment and Strawberry Harvesting"
+    }
+  ],
+  "paper_id": "p_pmc13172540_soft_gripper",
+  "pmcid": "PMC13172540",
+  "required_controls": [
+    "baseline",
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Five-finger soft robotic gripper assembly (rigid E=1.7 GPa + SIL 30 E=1 MPa + 13 sensors)",
+      "specimen_id": "spec_gripper_assembly"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "3D-printed rigid resin and SIL 30 elastomer tensile test coupons",
+      "specimen_id": "spec_tensile_coupon"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.15,
+      "name": "Standard geometric (3-5 cm cube/sphere/pyramid) and HSV color calibration target plate",
+      "specimen_id": "spec_cal_targets"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.25,
+      "name": "Hemispherical grasping test objects (2-5 cm) and calibrated load tray (100-1000 g)",
+      "specimen_id": "spec_hemisphere_rig"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.12,
+      "name": "Greenhouse strawberry specimens (unripe, partially ripe, fully ripe: St-1 to St-3)",
+      "specimen_id": "spec_strawberry_tray"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_mechanics",
+    "ws_vision"
+  ],
+  "title": "Sensor fusion of touch & vision in soft manipulators for fruit picking",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Precision assembly tweezers for optical fiber and sensor routing",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_vision",
+      "kind": "vacuum_pen",
+      "name": "Soft-tip specimen handling vacuum pen",
+      "tool_id": "tool_vacuum_pen"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13172540_soft_gripper",
+      "pmcid": "PMC13172540",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 116,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 104.07,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 119.96,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 163.3,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 160,
+          "sim_time_s": 118.78,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_mechanics",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_vision"
+        ],
+        "station_owner": {
+          "ws_mechanics": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_vision": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 87,
+        "mobile_step_count": 63,
+        "fixed_step_ratio": 0.58
+      }
+    }
+  }
+}

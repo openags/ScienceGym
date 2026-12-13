@@ -1,0 +1,1162 @@
+{
+  "declared_unknowns": [
+    "Spin-coating speeds (rpm), baking temperatures, and layer thicknesses for PVA, PMMA (495 K), and photoresist films",
+    "Photolithography exposure wavelength, dose, and developer solution/duration",
+    "Aluminum etch-mask deposition method, film thickness, and deposition rate",
+    "Reactive ion etching (RIE) gas composition, flow rates, RF power, chamber pressure, and etch time",
+    "Aqueous alkaline mask-dissolution buffer (NaOH) concentration, volume, temperature, and immersion duration, as well as DI water rinse volumes and durations",
+    "Vacuum pressure level during the 400 C, 3 h PMMA removal annealing step",
+    "Exact room temperature value (C) and vacuum pressure during AFM force curve acquisition",
+    "Contact force setpoint during the 200 C tip-sample annealing step, exact calibrated spring constants (k), tip radii, and force-curve trigger/turnaround thresholds"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_vac_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1038/s41467-024-54484-8",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "Graphite micro-wells were prepared by exfoliating single crystal graphite flakes on SiO2/Si substrates, followed by lithographic definition of 2.5 μm round islands on a photoresist layer. An aluminum film was deposited as the etched mask. Reactive ion etching created 100 nm deep graphite micro-wells...",
+      "op_id": "op_1_fabricate_microwells",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Pick graphite-on-SiO2/Si substrate wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Mount substrate wafer in fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid before processing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "island_diameter_um",
+            "value": 2.5
+          },
+          "description": "Set lithographic round island diameter to 2.5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "rie_etch_depth_nm",
+            "value": 100
+          },
+          "description": "Set reactive ion etching depth to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "etch_mask_material",
+            "value": "aluminum"
+          },
+          "description": "Configure aluminum thin-film etch mask",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start lithography, mask deposition, and RIE micro-well fabrication",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2
+          },
+          "description": "Wait for micro-well fabrication cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Read fabrication bay status and etch completion telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Unmount patterned graphite micro-well wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place graphite micro-well wafer on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graphite_well_wafer"
+      ],
+      "station_id": "ws_prep",
+      "title": "Fabricate 2.5 um, 100 nm deep graphite micro-wells on SiO2/Si"
+    },
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_bath",
+      "methods_evidence": "...the aluminum mask was dissolved using NaOH, followed by de-ionized water rinsing... The monolayer graphene was firstly exfoliated onto a polymer bilayer film on a Si wafer. The film consists of a water-soluble bottom layer (polyvinyl alcohol, PVA) and a top layer of PMMA (polymethyl methacrylate, molecular weight 495 K). The graphene/PMMA film was released from the substrate by dissolving PVA in de-ionized water and then picked up by a washer.",
+      "op_id": "op_2_mask_rinse_and_pva_release",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_fabricate_microwells"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve graphite micro-well wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Pick graphite micro-well wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open solvent rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Mount graphite micro-well wafer in rinse bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "bath_sequence",
+            "value": "alkaline_mask_dissolution_then_DI_water_rinse"
+          },
+          "description": "Set bath sequence for alkaline mask dissolution and DI water rinse",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_bath"
+          },
+          "description": "Start mask dissolution and DI water rinsing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "duration_s": 1.5
+          },
+          "description": "Wait for mask dissolution and rinse cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Read rinse bath completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Unmount rinsed graphite micro-well wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer",
+            "station_id": "ws_process"
+          },
+          "description": "Place rinsed graphite micro-well wafer on process station for annealing",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve graphene/PVA/PMMA wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphene_polymer_wafer"
+          },
+          "description": "Pick monolayer graphene on PVA/PMMA Si wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open rinse bath lid for PVA dissolution release",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_graphene_polymer_wafer"
+          },
+          "description": "Mount graphene/PVA/PMMA wafer in DI water bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "bath_sequence",
+            "value": "DI_water_PVA_dissolution_release"
+          },
+          "description": "Select DI water PVA dissolution mode for graphene/PMMA film release",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "key": "pmma_mw_kda",
+            "value": 495
+          },
+          "description": "Record PMMA carrier molecular weight (495 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_bath"
+          },
+          "description": "Start DI water PVA dissolution for wet release",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "duration_s": 1.5
+          },
+          "description": "Wait for PVA dissolution and film release",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Read rinse bath release completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Open rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath",
+            "object_id": "spec_graphene_polymer_wafer"
+          },
+          "description": "Unmount released graphene/PMMA wafer assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_bath"
+          },
+          "description": "Close rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphene_polymer_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place graphene/polymer wafer back on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graphite_well_wafer",
+        "spec_graphene_polymer_wafer"
+      ],
+      "station_id": "ws_process",
+      "title": "Dissolve Al mask, rinse in DI water, and wet-release graphene/PMMA"
+    },
+    {
+      "category": "thermal_annealing",
+      "control_role": null,
+      "device_id": "dev_vac_oven",
+      "methods_evidence": "Following that, the graphene was aligned and placed over the graphite micro-well, and the PMMA film was removed through vacuum annealing at 400 oC for 3 h.",
+      "op_id": "op_3_vacuum_anneal_pmma_removal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_fabricate_microwells",
+        "op_2_mask_rinse_and_pva_release"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station where rinsed micro-well wafer is staged",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Pick graphite micro-well substrate with aligned graphene/PMMA film",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Open vacuum annealing chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Mount aligned graphene/graphite micro-well substrate in vacuum oven",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Close vacuum annealing chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "target_well_diameter_um",
+            "value": 2.5
+          },
+          "description": "Record 2.5 um micro-well alignment target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "temperature_C",
+            "value": 400
+          },
+          "description": "Set vacuum annealing temperature to 400 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "key": "duration_h",
+            "value": 3
+          },
+          "description": "Set vacuum annealing duration to 3 h for PMMA removal",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Start 400 C vacuum annealing for PMMA removal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for vacuum annealing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Read vacuum annealing chamber telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Open vacuum annealing chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Unmount annealed graphene/graphite micro-well sample",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vac_oven"
+          },
+          "description": "Close vacuum annealing chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to AFM measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place annealed sample on measurement station for in-situ AFM annealing",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graphite_well_wafer"
+      ],
+      "station_id": "ws_process",
+      "title": "Align graphene over micro-wells and remove PMMA by 400 C vacuum annealing"
+    },
+    {
+      "category": "preconditioning",
+      "control_role": "in_situ_anneal_control",
+      "device_id": "dev_afm",
+      "methods_evidence": "Before the experiment, the samples were annealed in situ under vacuum (pressure ~10−5 Pa) at 200 oC for 30 min, and then the AFM tip was brought into contact with the sample for annealing at 200 oC for another 30 min to remove possible adsorption of impurities.",
+      "op_id": "op_4_insitu_vacuum_anneal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_vacuum_anneal_pmma_removal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to AFM measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Pick graphene/graphite micro-well sample staged at measurement station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM vacuum chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Mount sample in AFM vacuum chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM vacuum chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "vacuum_pressure_Pa",
+            "value": 1e-05
+          },
+          "description": "Set AFM chamber vacuum pressure to ~1e-5 Pa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "sample_anneal_temp_C",
+            "value": 200
+          },
+          "description": "Set sample-only in-situ anneal temperature to 200 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "sample_anneal_duration_min",
+            "value": 30
+          },
+          "description": "Set sample-only in-situ anneal duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "tip_contact_anneal_temp_C",
+            "value": 200
+          },
+          "description": "Set tip-in-contact in-situ anneal temperature to 200 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "tip_contact_anneal_duration_min",
+            "value": 30
+          },
+          "description": "Set tip-in-contact in-situ anneal duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align AFM tip into contact for 200 C in-situ impurity removal annealing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for in-situ sample and tip-contact vacuum annealing",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM vacuum and heater telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM vacuum chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Unmount pre-conditioned graphene/graphite sample",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM vacuum chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place pre-conditioned sample on measurement station during calibration",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graphite_well_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "In-situ 200 C vacuum annealing (sample-only and tip-in-contact)"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_afm",
+      "methods_evidence": "The cantilevers’ spring constant (k) were calibrated by the thermal noise method and the sensitivity of the optical lever system was calibrated on hard SiO2 samples with limited deformation.",
+      "op_id": "op_5_cantilever_and_lever_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_insitu_vacuum_anneal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve hard SiO2 calibration standard",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sio2_cal_standard"
+          },
+          "description": "Pick hard SiO2 optical lever calibration standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to AFM measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_sio2_cal_standard"
+          },
+          "description": "Mount hard SiO2 calibration substrate in AFM",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "spring_constant_cal_method",
+            "value": "thermal_noise"
+          },
+          "description": "Select thermal noise method for cantilever spring constant calibration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "nominal_spring_constant_N_m",
+            "value": 0.2
+          },
+          "description": "Set nominal cantilever spring constant to 0.2 N/m",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "cantilever_types",
+            "value": "AN-CSG01_and_ContDLC"
+          },
+          "description": "Specify inert Si (AN-CSG01) and DLC-coated (ContDLC) cantilevers",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Run optical lever sensitivity and thermal-noise spring constant calibration on SiO2",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM cantilever and optical lever calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read calibrated spring constant k and optical lever sensitivity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_sio2_cal_standard"
+          },
+          "description": "Unmount hard SiO2 calibration substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sio2_cal_standard",
+            "station_id": "ws_prep"
+          },
+          "description": "Place SiO2 calibration standard back on prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sio2_cal_standard"
+      ],
+      "station_id": "ws_measure",
+      "title": "Calibrate cantilever spring constant and optical lever sensitivity on SiO2"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "Static force curve measurements were carried out using an AFM (SPI SPA 300) with inert silicon AFM tips (AN-CSG01, ~0.2 N/m) or diamond-like carbon coated tips (ContDLC, ~0.2 N/m) in vacuum at room temperature. ... Quasi-static force curves were collected through recording the cantilever bending displacement (z) while sweeping the piezo displacement (d) at a fixed range from 0 nm to 200 nm with a speed of 40 nm/s. The recorded z (d) are converted into force curve based on F = k ∙ z.",
+      "op_id": "op_6_afm_force_curve_acquisition",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_4_insitu_vacuum_anneal",
+        "op_5_cantilever_and_lever_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to AFM measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Pick pre-conditioned graphene/graphite micro-well sample",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Mount graphene/graphite micro-well sample in AFM",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "afm_model",
+            "value": "SPI_SPA_300"
+          },
+          "description": "Configure SPI SPA 300 vacuum AFM measurement mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "tip_pair",
+            "value": "AN-CSG01_Si_vs_ContDLC_DLC"
+          },
+          "description": "Select dual-tip comparison (AN-CSG01 Si and ContDLC DLC)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "nominal_spring_constant_N_m",
+            "value": 0.2
+          },
+          "description": "Apply calibrated cantilever spring constant (~0.2 N/m nominal)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "piezo_sweep_min_nm",
+            "value": 0
+          },
+          "description": "Set piezo displacement sweep start to 0 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "piezo_sweep_max_nm",
+            "value": 200
+          },
+          "description": "Set piezo displacement sweep end to 200 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "piezo_sweep_speed_nm_s",
+            "value": 40
+          },
+          "description": "Set piezo sweep speed to 40 nm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "region_comparison",
+            "value": "suspended_over_2.5um_well_vs_supported_on_graphite"
+          },
+          "description": "Configure comparative force curves over suspended and supported graphene regions",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Acquire quasi-static force curves z(d) in vacuum at room temperature",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for AFM force-curve sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read recorded z(d) force curve data for F = k * z conversion",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_graphite_well_wafer"
+          },
+          "description": "Unmount graphene/graphite micro-well sample",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_graphite_well_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place sample back on prep station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_graphite_well_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire quasi-static AFM force curves on suspended vs supported graphene"
+    }
+  ],
+  "paper_id": "p_pmc11696292_graphene_vdw_afm",
+  "pmcid": "PMC11696292",
+  "required_controls": [
+    "in_situ_anneal_control",
+    "calibration"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Single-crystal graphite flake on SiO2/Si substrate",
+      "specimen_id": "spec_graphite_well_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Monolayer graphene on PVA/PMMA bilayer Si wafer",
+      "specimen_id": "spec_graphene_polymer_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Hard SiO2 optical lever calibration substrate",
+      "specimen_id": "spec_sio2_cal_standard"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Many-body van der Waals interactions in multilayer structures studied by atomic force microscopy",
+  "tools": [],
+  "year": 2025,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc11696292_graphene_vdw_afm",
+      "pmcid": "PMC11696292",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 115,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 123,
+          "sim_time_s": 75.41,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 123,
+          "sim_time_s": 87.77,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 123,
+          "sim_time_s": 111.61,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 141,
+          "sim_time_s": 96.64,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 65,
+        "mobile_step_count": 68,
+        "fixed_step_ratio": 0.4887
+      }
+    }
+  }
+}

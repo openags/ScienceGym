@@ -1,0 +1,1257 @@
+{
+  "declared_unknowns": [
+    "Thermal evaporator model, applied evaporation voltage/current, boat temperature, deposition rate, and exact In2Se3 / Se-TeOx film thicknesses",
+    "Film thickness monitor instrument model (e.g., quartz crystal microbalance)",
+    "Substrate cleaning procedure prior to thermal evaporation",
+    "Au (30 nm) contact deposition method, vacuum pressure, deposition rate, and exact sequence relative to post-annealing (unmodeled within the 6-op cap)",
+    "Hot-plate temperature ramp rates and N2 glove box O2/H2O impurity levels",
+    "XRD scan 2-theta range, step size, X-ray source/wavelength, and scan speed",
+    "Keithley 4200 SCS-A and 4225 RPM voltage sweep ranges, step sizes, pulse widths, rise/fall times, and frequencies for FET, TLM/SCLC, and complementary inverter testing",
+    "Specific fabrication sequence and mask dimensions for the 20 nm HfO2 gate dielectric FETs (Ci = 385.65 nF cm^-2, epsilon_r = 8.7)",
+    "Additional paper characterization and test stages outside the 5-device / 6-op simulation scope: individual TLM/SCLC control FET probing (Dit evaluated at VGS = 0 V), complementary inverter VTC probing, 633 nm Raman (HEDA-SERA, AC 220 V), FIB/EBSD (Helios 600 / Quantax CrystAlign 400) + TEM (JEOL/JEM-2200FS) + STEM (Titan G2 60-300), XPS/UPS (Nexsa G2), UV-vis (V-770 JASCO, 1.45 eV bandgap), contact-mode AFM/PFM (NX-10 Park Systems), and 0.54 T glove-box van der Pauw Hall measurements"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_workbench",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_glovebox",
+      "device_type": "glovebox",
+      "station_id": "ws_fab"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-026-72553-y",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "The In2Se3 powder was placed on a W boat, and voltage was applied under vacuum pressure below 1.0 × 10−6 Torr to deposit the semiconductor film via thermal evaporation. The distance between the W boat and the evaporation substrate was ≈25 cm. The film thickness was monitored during evaporation.",
+      "op_id": "op_1_evaporate_in2se3_film",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Pick 4-inch p+ Si/110 nm SiO2 substrate wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Mount substrate wafer ~25 cm above W boat in evaporator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid before pumping down",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "vacuum_pressure_torr",
+            "value": 1e-06
+          },
+          "description": "Set chamber vacuum below 1.0e-6 Torr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "source_substrate_distance_cm",
+            "value": 25
+          },
+          "description": "Set W boat to substrate distance to 25 cm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "in2se3_powder_purity_pct",
+            "value": 99.99
+          },
+          "description": "Record In2Se3 evaporation source purity (99.99%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "in2se3_powder_diameter_um",
+            "value": "3-6"
+          },
+          "description": "Record In2Se3 source powder diameter (3-6 um)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start thermal evaporation of In2Se3 semiconductor film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for thermal evaporation and film thickness monitoring",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Read in-situ film thickness and vacuum pressure log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Unmount as-deposited In2Se3 wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place as-deposited In2Se3 wafer back on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate back to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_in2se3_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "Thermal evaporation of In2Se3 thin film"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_glovebox",
+      "methods_evidence": "Post-annealing was conducted on a hot plate in a N2 environment glove box for 4 h at 250 °C.",
+      "op_id": "op_2_anneal_in2se3_kappa",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_evaporate_in2se3_film"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Pick as-deposited In2Se3 wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Mount wafer onto hot plate inside N2 glovebox",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_temperature_c",
+            "value": 250
+          },
+          "description": "Set glovebox hot plate temperature to 250 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_duration_h",
+            "value": 4
+          },
+          "description": "Set post-annealing duration to 4 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set inert nitrogen glovebox atmosphere",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start 250 C N2 post-annealing to crystallize kappa-phase In2Se3",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 3
+          },
+          "description": "Wait for 4 h thermal annealing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Read glovebox temperature and N2 atmosphere log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Unmount annealed kappa-In2Se3 wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place annealed wafer on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate back to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_in2se3_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "N2 glove-box post-annealing of In2Se3 to kappa phase"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "a blended source composed of TeO2 powder (99.995% trace metals basis, Sigma-Aldrich, 400 mg) and Se powder (99%, Alfa Aesar, 11 mg) was placed on a W boat and evaporated under identical vacuum conditions. ... A complementary inverter was fabricated by monolithically applying n-type κ-In2Se3 and p-type Se-alloyed TeOx, where the κ-In2Se3 semiconductor film was first deposited to form the n-type channel, followed by the deposition of the p-type layer via thermal evaporation.",
+      "op_id": "op_3_evaporate_se_teox_inverter",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_anneal_in2se3_kappa"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Pick n-kappa-In2Se3 complementary inverter wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Mount inverter wafer 25 cm above blended TeO2/Se W boat",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "teo2_source_mass_mg",
+            "value": 400
+          },
+          "description": "Set TeO2 evaporation powder charge to 400 mg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "se_source_mass_mg",
+            "value": 11
+          },
+          "description": "Set Se powder charge to 11 mg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "vacuum_pressure_torr",
+            "value": 1e-06
+          },
+          "description": "Set chamber vacuum below 1.0e-6 Torr",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "source_substrate_distance_cm",
+            "value": 25
+          },
+          "description": "Set W boat to substrate distance to 25 cm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start thermal evaporation of p-type Se-alloyed TeOx layer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Se-alloyed TeOx thermal evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Read deposition thickness and vacuum log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Unmount complementary inverter wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_inverter_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place inverter wafer back on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate back to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_inverter_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "Thermal evaporation of p-type Se-alloyed TeOx for complementary inverter"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_glovebox",
+      "methods_evidence": "The as-deposited films were post-annealed on a hot plate in a N2 glove box at 225 °C for 0.5 h.",
+      "op_id": "op_4_anneal_se_teox_inverter",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_evaporate_se_teox_inverter"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox antechamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Pick as-deposited Se-alloyed TeOx complementary inverter wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Mount inverter wafer onto hot plate inside N2 glovebox",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_temperature_c",
+            "value": 225
+          },
+          "description": "Set glovebox hot plate temperature to 225 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "anneal_duration_h",
+            "value": 0.5
+          },
+          "description": "Set post-annealing duration to 0.5 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "key": "atmosphere",
+            "value": "N2"
+          },
+          "description": "Set inert nitrogen glovebox atmosphere",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_glovebox"
+          },
+          "description": "Start 225 C N2 post-annealing of Se-alloyed TeOx film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "duration_s": 2
+          },
+          "description": "Wait for 0.5 h N2 annealing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Read glovebox temperature and N2 atmosphere log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Open N2 glovebox chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox",
+            "object_id": "spec_inverter_wafer"
+          },
+          "description": "Unmount post-annealed complementary inverter wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_inverter_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place post-annealed inverter wafer back on preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab"
+          },
+          "description": "Navigate back to fabrication station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_glovebox"
+          },
+          "description": "Close N2 glovebox chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_inverter_wafer"
+      ],
+      "station_id": "ws_fab",
+      "title": "N2 glove-box post-annealing of p-type Se-alloyed TeOx"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "The crystal structure was analyzed through XRD (Rigaku/D/MAX-2500/PC)",
+      "op_id": "op_5_xrd_phase_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_2_anneal_in2se3_kappa"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_xrd_cal_ref"
+          },
+          "description": "Pick Si/Au calibration reference wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_xrd_cal_ref"
+          },
+          "description": "Mount calibration reference wafer on XRD goniometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Run goniometer and beam alignment calibration on XRD",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD alignment routine to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_xrd_cal_ref"
+          },
+          "description": "Unmount calibration reference wafer from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_xrd_cal_ref",
+            "station_id": "ws_prep"
+          },
+          "description": "Place calibration reference wafer back on workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Pick annealed kappa-In2Se3 wafer for XRD scan",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Mount annealed kappa-In2Se3 wafer on XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "xrd_instrument_model",
+            "value": "Rigaku/D/MAX-2500/PC"
+          },
+          "description": "Configure Rigaku/D/MAX-2500/PC XRD scan mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "target_phase",
+            "value": "kappa_In2Se3"
+          },
+          "description": "Set target crystal phase analysis for kappa-In2Se3",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire XRD diffraction pattern of annealed kappa-In2Se3 film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD diffraction scan acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read acquired XRD diffraction peak intensities",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Unmount kappa-In2Se3 wafer from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Return kappa-In2Se3 wafer to preparation workbench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate back to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD diffractometer enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_xrd_cal_ref",
+        "spec_in2se3_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "XRD alignment and kappa-In2Se3 crystal structure analysis"
+    },
+    {
+      "category": "electrical_characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "A 24×24 FET array was fabricated on a 4-inch p + Si substrate (resistivity 1–100 Ω cm) with a 110 nm SiO2 layer. By applying stencil shadow masks for depositing the In2Se3 film and contact metal (Au 30 nm), uniformly patterned 576 FETs with a Wg / Lg = 1050 µm / 100 µm were fabricated. ... TFT measurements using the SMU and PMU were performed with a Keithley 4200 SCS-A. For the PMU, a pulse signal was generated from the Keithley 4225 RPM.",
+      "op_id": "op_6_electrical_probe_fet_array",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_2_anneal_in2se3_kappa",
+        "op_4_anneal_se_teox_inverter",
+        "op_5_xrd_phase_characterization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate Keithley 4200 SCS-A SMU and Keithley 4225 RPM PMU probe station",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical probe calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Pick 4-inch 24x24 kappa-In2Se3 FET array wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Mount 24x24 FET array wafer onto electrical prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "sio2_thickness_nm",
+            "value": 110
+          },
+          "description": "Set gate dielectric thickness to 110 nm SiO2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "dielectric_capacitance_nf_cm2",
+            "value": 31.36
+          },
+          "description": "Set 110 nm SiO2 gate capacitance Ci = 31.36 nF cm^-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "array_fet_count",
+            "value": 576
+          },
+          "description": "Set wafer-scale 24x24 FET array count to 576 devices",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "channel_wg_um",
+            "value": 1050
+          },
+          "description": "Set FET channel width Wg = 1050 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "channel_lg_um",
+            "value": 100
+          },
+          "description": "Set FET channel length Lg = 100 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "au_contact_thickness_nm",
+            "value": 30
+          },
+          "description": "Record shadow-masked Au contact thickness (30 nm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "measurement_setup",
+            "value": "Keithley_4200_SCS_A_SMU_PMU_4225_RPM"
+          },
+          "description": "Configure Keithley 4200 SCS-A SMU/PMU and 4225 RPM pulse setup",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire SMU and PMU electrical characteristics across 24x24 FET array",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for SMU/PMU measurement acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read wafer-scale FET electrical and pulse characterization data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_in2se3_wafer"
+          },
+          "description": "Unmount 24x24 FET array wafer from prober chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_in2se3_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Return 24x24 FET array wafer to preparation workbench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_in2se3_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "SMU/PMU electrical probing of 24x24 kappa-In2Se3 FET array"
+    }
+  ],
+  "paper_id": "p_pmc13338133_in2se3_transistors",
+  "pmcid": "PMC13338133",
+  "required_controls": [],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.08,
+      "name": "4-inch p+ Si/110 nm SiO2 wafer (24x24 kappa-In2Se3 FET array)",
+      "specimen_id": "spec_in2se3_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.08,
+      "name": "Monolithic n-kappa-In2Se3 / p-Se-TeOx complementary inverter wafer",
+      "specimen_id": "spec_inverter_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Si/Au XRD alignment calibration reference wafer",
+      "specimen_id": "spec_xrd_cal_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_fab",
+    "ws_measure"
+  ],
+  "title": "Wafer-scale uniform non-ferroelectric κ-phase In2Se3 transistors",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "vacuum_pen",
+      "name": "Wafer Vacuum Handling Pen",
+      "tool_id": "tool_vacuum_pen"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Cleanroom Wafer Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13338133_in2se3_transistors",
+      "pmcid": "PMC13338133",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 126,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 123.37,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 143.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 196.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 120.33,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_fab",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_fab": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 95,
+        "mobile_step_count": 43,
+        "fixed_step_ratio": 0.6884
+      }
+    }
+  }
+}

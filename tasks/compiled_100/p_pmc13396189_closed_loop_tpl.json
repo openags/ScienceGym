@@ -1,0 +1,1998 @@
+{
+  "declared_unknowns": [
+    "Exact wavelength of the frequency-converted printing laser comb",
+    "Photoresist dispensing volume, glass substrate dimensions/cleaning protocol, and exact post-processing development reagents, temperatures, and durations",
+    "Objective lens OL1 magnification and numerical aperture (NA)",
+    "AFM scan settings (tip radius, scan rate, contact/tapping mode) and SEM accelerating voltage/coating details",
+    "Ambient temperature and humidity during the 14-hour continuous fabrication run",
+    "Remaining three closed-loop FZP focal spot FWHM values and uniformity percentage"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_dev_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_tpl_rig",
+      "device_type": "fabrication_station",
+      "station_id": "ws_lithography"
+    },
+    {
+      "device_id": "dev_optical_bench",
+      "device_type": "optical_bench",
+      "station_id": "ws_lithography"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_metrology"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_metrology"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1038/s41467-026-73972-7",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_optical_bench",
+      "methods_evidence": "We used a standard 1951 United States Air Force (USAF) resolution target to characterize the spectrum-encoding phase imaging results, where the target was placed at the focal plane of OL1. Figure 2a shows the retrieved phase image of the resolution target (element 6 of group 9), which has a lateral resolution of 1.10 µm. ... the s.d. are 0.065 rad for 15 ms, 0.002 rad for 0.2 sec, and 0.001 rad for 2 sec.",
+      "op_id": "op_01_optical_cal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to retrieve the USAF target",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_usaf_target"
+          },
+          "description": "Pick up the 1951 USAF resolution test target",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry the USAF target to the optical lithography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_usaf_target"
+          },
+          "description": "Mount the 1951 USAF target at the focal plane of OL1 on the optical bench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "wavelength_nm",
+            "value": 1052
+          },
+          "description": "Set dual-comb phase imaging wavelength to 1052 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "phase_rate_hz",
+            "value": 360
+          },
+          "description": "Set in-situ spectrum-encoding phase measurement rate to 360 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "averaging_time_s",
+            "value": 2
+          },
+          "description": "Set phase averaging time to 2.0 s for 0.001 rad (4.8 nm) sensitivity check",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Align optical bench dual-comb imaging path onto group 9 element 6 (1.10 um lateral resolution)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 1.5
+          },
+          "description": "Wait for optical alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire spectrum-encoding phase calibration image of the USAF target",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for phase image acquisition and averaging",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read retrieved phase calibration and sensitivity metrics from the optical bench",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_usaf_target"
+          },
+          "description": "Unmount the 1951 USAF resolution target from the optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to the preparation station with the USAF target",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_usaf_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the USAF target back on the preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_usaf_target"
+      ],
+      "station_id": "ws_lithography",
+      "title": "Optical Phase-Imaging Calibration with 1951 USAF Target"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_tpl_rig",
+      "methods_evidence": "we printed an 9 × 8 array of single-layer slabs (4.7 µm × 11.9 µm) using nine different laser powers (7–63 mW in steps of 7 mW) and eight different laser pulses (5,000 – 40,000 in steps of 5000) at a scanning speed of 30 mm/sec; and a voxel distance of 100 nm. ... we printed a single-layer slab (15 µm × 15 µm) on a glass substrate using an average laser power of 45 mW and a laser scanning speed of 30 mm/s ... extracted the phase profiles with an averaging time of 47 ms",
+      "op_id": "op_02_param_sweep_and_slab_printing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_optical_cal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for the calibration substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up the glass substrate coated with IPL-780 photopolymer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Transport substrate to the lithography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage calibration substrate on lithography station before opening enclosure",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open the two-photon lithography enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up the staged calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Mount calibration substrate onto the XYZ stage of the TPL rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close the two-photon lithography enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "laser_power_range_mw",
+            "value": "7-63"
+          },
+          "description": "Configure 9x8 parameter sweep laser powers from 7 to 63 mW in 7 mW steps",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "pulses_per_voxel_range",
+            "value": "5000-40000"
+          },
+          "description": "Configure laser pulse counts from 5000 to 40000 in 5000 steps",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "scan_speed_mm_s",
+            "value": 30
+          },
+          "description": "Set XYZ stage scanning speed to 30 mm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "voxel_distance_nm",
+            "value": 100
+          },
+          "description": "Set voxel spacing to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "slab_laser_power_mw",
+            "value": 45
+          },
+          "description": "Set laser power to 45 mW for the 15x15 um shrinkage test slab",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "phase_averaging_ms",
+            "value": 47
+          },
+          "description": "Set in-situ phase profile averaging time to 47 ms",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Start two-photon printing of the 9x8 array and 15x15 um slab with in-situ phase tracking",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for two-photon printing and in-situ phase recording to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Read pre-development in-situ phase differences (0.01-1.41 rad) from TPL rig",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open TPL enclosure lid after printing",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Unmount printed calibration substrate from TPL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage printed substrate temporarily on lithography station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close the TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up the printed calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport substrate to preparation station for post-exposure development",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage substrate on preparation station before opening development bath",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open the post-exposure development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up calibration substrate for development",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Mount calibration substrate inside the development bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close the development bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "key": "process_mode",
+            "value": "post_exposure_development"
+          },
+          "description": "Select post-exposure development rinse cycle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Start post-exposure development of the printed calibration array and slab",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for post-exposure development cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open the development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Unmount developed calibration substrate from the bath",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place developed substrate on preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close the development bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_substrate"
+      ],
+      "station_id": "ws_lithography",
+      "title": "Parameter Sweep Array & Shrinkage Slab Two-Photon Printing and Development"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "To correlate the measured phase differences with the part heights, the heights of the printed structures were measured by an AFM. ... mean absolute difference between dual-comb and AFM in center region: 14.19 nm.",
+      "op_id": "op_03_afm_height_and_shrinkage",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_02_param_sweep_and_slab_printing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to metrology station to calibrate the AFM",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "calibration_mode",
+            "value": "cantilever_laser_align"
+          },
+          "description": "Configure AFM cantilever optical lever alignment mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align the AFM cantilever and detector prior to sample measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve the developed calibration substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up the developed calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Carry calibration substrate to the metrology station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_metrology"
+          },
+          "description": "Stage substrate on metrology station before opening AFM lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open the AFM acoustic/draft enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up staged calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Mount calibration substrate onto the AFM sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close the AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "target_structure",
+            "value": "9x8_array_and_15um_slab"
+          },
+          "description": "Target the 9x8 parameter sweep slabs and 15x15 um shrinkage test slab",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "phase_height_slope_rad_per_um",
+            "value": 0.207
+          },
+          "description": "Record linear calibration slope 0.207 rad/um for height-phase correlation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture AFM topography height profiles across printed slabs",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for AFM topography scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read AFM height data and verify 14.19 nm mean absolute difference vs dual-comb phase",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open the AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Unmount calibration substrate from the AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_metrology"
+          },
+          "description": "Stage substrate temporarily on metrology station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close the AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate"
+          },
+          "description": "Pick up the measured calibration substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return substrate to the preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_substrate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place calibration substrate back at the preparation station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_substrate"
+      ],
+      "station_id": "ws_metrology",
+      "title": "AFM Height Calibration & Post-Development Shrinkage Verification"
+    },
+    {
+      "category": "fabrication",
+      "control_role": "control",
+      "device_id": "dev_tpl_rig",
+      "methods_evidence": "For comparison, the designed phase profile was printed via both open-loop and closed-loop TPL using the same printing parameters as Fig. 3. The printed structures by both methods underwent identical post-processing steps. ... Next, we designed and fabricated an eight-level phase-type FZP lens via both open-loop and closed-loop TPL.",
+      "op_id": "op_04_open_loop_control_fabrication",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_03_afm_height_and_shrinkage"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for the open-loop control substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Pick up the open-loop control glass substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry open-loop control substrate to the lithography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage control substrate on lithography station before opening TPL lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open the TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Pick up staged open-loop control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Mount open-loop control substrate onto the TPL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close the TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "control_mode",
+            "value": "open_loop"
+          },
+          "description": "Disable closed-loop feedback for open-loop control fabrication run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "doe_levels",
+            "value": 11
+          },
+          "description": "Load 11-level DOE pattern (100x100 pixels, 7.90 um pixel size)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "fzp_levels",
+            "value": 8
+          },
+          "description": "Load 8-level FZP lens pattern (800x800 um2, 4 foci, 4 mm focal length)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "laser_power_mw",
+            "value": 45
+          },
+          "description": "Set laser power to 45 mW matching Fig. 3 parameters",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "scan_speed_mm_s",
+            "value": 30
+          },
+          "description": "Set stage scanning speed to 30 mm/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Start open-loop TPL printing of control DOE and FZP structures",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for open-loop TPL printing to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open the TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Unmount open-loop control substrate from TPL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage control substrate temporarily on lithography station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close the TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Pick up open-loop control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport control substrate to preparation station for identical post-processing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage control substrate before opening development bath",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open the development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Pick up staged control substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Mount control substrate inside development bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close the development bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "key": "process_mode",
+            "value": "post_exposure_development"
+          },
+          "description": "Select identical post-exposure development parameters",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Start development of open-loop control structures",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for development cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open the development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Unmount developed open-loop control substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place developed control substrate at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close the development bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_doe_open_loop"
+      ],
+      "station_id": "ws_lithography",
+      "title": "Open-Loop Control Fabrication & Development of 11-Level DOE and 8-Level FZP"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_tpl_rig",
+      "methods_evidence": "First, we designed an 11-level DOE with 100 × 100 pixels (pixel size: 7.90 µm × 7.90 µm) to shape a laser beam into a pattern of letter “A”. ... continuous fabrication run duration: 14 hours with <100 nm absolute errors ... The FZP lens was designed for 800-nm light source with four foci, each with a focal length of 4 mm; the FZP lens has a size of 800 × 800 µm2.",
+      "op_id": "op_05_closed_loop_doe_fzp_fabrication",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_03_afm_height_and_shrinkage"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for closed-loop DOE substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up closed-loop DOE glass substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Transport DOE substrate to lithography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage DOE substrate before opening TPL lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open the TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up staged DOE substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Mount DOE substrate on TPL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close the TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "control_mode",
+            "value": "closed_loop_360hz_phase_feedback"
+          },
+          "description": "Enable closed-loop 360 Hz dual-comb phase feedback control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "doe_levels",
+            "value": 11
+          },
+          "description": "Configure 11-level DOE (100x100 pixels, 7.90 um pixel size)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "laser_power_mw",
+            "value": 45
+          },
+          "description": "Set nominal laser power to 45 mW at 30 mm/s scan speed",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "max_abs_error_nm",
+            "value": 100
+          },
+          "description": "Enforce closed-loop height error tolerance below 100 nm over 14-hour run",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Start closed-loop TPL fabrication of the 11-level DOE",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for closed-loop DOE printing and real-time phase correction",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Read closed-loop phase error log verifying <100 nm absolute errors",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Unmount closed-loop DOE substrate from TPL stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage DOE substrate temporarily on lithography station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up closed-loop DOE substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Carry DOE substrate to preparation station for development",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage DOE substrate before opening bath lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up DOE substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Mount DOE substrate in development bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close development bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Run post-exposure development on closed-loop DOE",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for DOE development completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Unmount developed closed-loop DOE substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place developed closed-loop DOE substrate at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close development bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Pick up closed-loop 8-level FZP substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry FZP substrate to lithography station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage FZP substrate before opening TPL lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Pick up FZP substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Mount FZP substrate onto TPL stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "fzp_levels",
+            "value": 8
+          },
+          "description": "Configure 8-level phase-type FZP lens (800x800 um2, 4 foci, 4 mm focal length)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "key": "design_wavelength_nm",
+            "value": 800
+          },
+          "description": "Set FZP phase design wavelength to 800 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Start closed-loop TPL fabrication of the 8-level FZP lens",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for closed-loop FZP fabrication completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Read closed-loop FZP phase feedback log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Open TPL enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Unmount closed-loop FZP substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop",
+            "station_id": "ws_lithography"
+          },
+          "description": "Stage FZP substrate temporarily on lithography station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tpl_rig"
+          },
+          "description": "Close TPL enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Pick up closed-loop FZP substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return FZP substrate to preparation station for development",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage FZP substrate before opening bath lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Pick up FZP substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Mount FZP substrate in development bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close development bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Start post-exposure development on closed-loop FZP lens",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for FZP development completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Open development bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Unmount developed FZP substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place developed FZP substrate at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dev_bath"
+          },
+          "description": "Close development bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_doe_closed_loop",
+        "spec_fzp_closed_loop"
+      ],
+      "station_id": "ws_lithography",
+      "title": "Closed-Loop TPL Fabrication & Development of 11-Level DOE and 8-Level FZP"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_optical_bench",
+      "methods_evidence": "To test the fabricated DOEs, a laser beam with a center wavelength of 800 nm was applied to illuminate the DOEs, which were positioned at the front focal plane of an imaging lens; to record the results, a CCD camera (mer-050-560u3m, Daheng Imaging) was placed at the back focal plane of the lens ... SEM tilt angle: 30°; measured image SNR: 13.93 (closed-loop) vs. 4.94 (open-loop). ... closed-loop F4 FWHM: 7.4 µm vs open-loop FWHMs: 7.93, 9.95, 10.35, 14.92 µm.",
+      "op_id": "op_06_sem_and_optical_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem",
+        "dev_optical_bench"
+      ],
+      "requires_ops": [
+        "op_01_optical_cal",
+        "op_04_open_loop_control_fabrication",
+        "op_05_closed_loop_doe_fzp_fabrication"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to metrology station to align SEM electron beam",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "alignment_mode",
+            "value": "beam_and_stage_align"
+          },
+          "description": "Configure SEM alignment before imaging DOE morphology",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align SEM column and stage prior to sample capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SEM alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve closed-loop DOE substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up closed-loop 11-level DOE substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Carry DOE substrate to metrology station for SEM inspection",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_metrology"
+          },
+          "description": "Stage DOE substrate before opening SEM chamber lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up DOE substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Mount closed-loop DOE substrate on tilted SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "tilt_angle_deg",
+            "value": 30
+          },
+          "description": "Set SEM stage tilt angle to 30 degrees",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture 30-degree tilted SEM micrograph of the 11-level DOE",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM image capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM surface morphology image data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open the SEM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Unmount DOE substrate from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_metrology"
+          },
+          "description": "Stage DOE substrate temporarily on metrology station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close the SEM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Pick up closed-loop DOE substrate for 800 nm optical testing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry DOE substrate to the optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Mount closed-loop DOE at front focal plane of imaging lens on optical bench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "test_wavelength_nm",
+            "value": 800
+          },
+          "description": "Set optical test laser center wavelength to 800 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "detector",
+            "value": "CCD_mer_050_560u3m"
+          },
+          "description": "Select Daheng Imaging CCD camera at back focal plane",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "structure_type",
+            "value": "11_level_DOE_closed_loop"
+          },
+          "description": "Log closed-loop DOE sample identifier",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire 800 nm diffraction pattern of letter A from closed-loop DOE",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for CCD diffraction image acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read closed-loop DOE diffraction SNR (13.93) from optical bench",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_doe_closed_loop"
+          },
+          "description": "Unmount closed-loop DOE substrate from optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return closed-loop DOE substrate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place closed-loop DOE substrate at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Pick up closed-loop 8-level FZP lens substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry closed-loop FZP lens to the optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Mount closed-loop FZP lens on the 800 nm optical characterization bench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "structure_type",
+            "value": "8_level_FZP_closed_loop"
+          },
+          "description": "Set optical test target to closed-loop 8-level FZP lens (4 foci, 4 mm focal length)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire 800 nm four-focus intensity profiles of closed-loop FZP lens",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for FZP focal spot CCD capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read closed-loop FZP F4 FWHM (7.4 um vs 7.392 um theoretical design)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_fzp_closed_loop"
+          },
+          "description": "Unmount closed-loop FZP lens from optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return closed-loop FZP lens to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fzp_closed_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place closed-loop FZP lens back at preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Pick up open-loop control DOE and FZP substrate for comparative optical testing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_lithography"
+          },
+          "description": "Carry open-loop control substrate to optical bench",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Mount open-loop control substrate on the 800 nm optical bench",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "key": "structure_type",
+            "value": "open_loop_DOE_and_FZP_control"
+          },
+          "description": "Set optical test target to open-loop control DOE and FZP structures",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Acquire 800 nm diffraction and focal spot control baseline from open-loop structures",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "duration_s": 2
+          },
+          "description": "Wait for open-loop control CCD acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench"
+          },
+          "description": "Read open-loop DOE SNR (4.94) and FZP FWHMs (7.93, 9.95, 10.35, 14.92 um; 67.41% uniformity)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_bench",
+            "object_id": "spec_doe_open_loop"
+          },
+          "description": "Unmount open-loop control substrate from optical bench",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return open-loop control substrate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_doe_open_loop",
+            "station_id": "ws_prep"
+          },
+          "description": "Place open-loop control substrate back at preparation station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_doe_closed_loop",
+        "spec_fzp_closed_loop",
+        "spec_doe_open_loop"
+      ],
+      "station_id": "ws_lithography",
+      "title": "SEM Morphology & 800 nm Optical Diffraction and Focal Spot Characterization"
+    }
+  ],
+  "paper_id": "p_pmc13396189_closed_loop_tpl",
+  "pmcid": "PMC13396189",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "1951 USAF Resolution Test Target (Group 9 Element 6)",
+      "specimen_id": "spec_usaf_target"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Glass Substrate with IPL-780 Photopolymer (9x8 Calibration Array & 15um Slab)",
+      "specimen_id": "spec_cal_substrate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Open-Loop Control 11-Level DOE & 8-Level FZP Glass Substrate",
+      "specimen_id": "spec_doe_open_loop"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Closed-Loop 11-Level DOE Glass Substrate (100x100 px)",
+      "specimen_id": "spec_doe_closed_loop"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.04,
+      "name": "Closed-Loop 8-Level Phase-Type FZP Lens Substrate (800x800 um2)",
+      "specimen_id": "spec_fzp_closed_loop"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_lithography",
+    "ws_metrology"
+  ],
+  "title": "Closed-loop high-precision two-photon lithography based on a multiplexed single-cavity dual-comb laser",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Precision Wafer Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13396189_closed_loop_tpl",
+      "pmcid": "PMC13396189",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 220,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 230,
+          "sim_time_s": 179.36,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 230,
+          "sim_time_s": 205.49,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 230,
+          "sim_time_s": 254.91,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 294,
+          "sim_time_s": 217.41,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_lithography",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_metrology"
+        ],
+        "station_owner": {
+          "ws_lithography": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_metrology": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 34,
+        "fixed_step_count": 192,
+        "mobile_step_count": 93,
+        "fixed_step_ratio": 0.6737
+      }
+    }
+  }
+}

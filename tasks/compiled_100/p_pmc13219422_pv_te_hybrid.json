@@ -1,0 +1,1569 @@
+{
+  "declared_unknowns": [
+    "Catalog-instrument co-parameterization: indoor SS-X50 AM 1.5 G solar simulator, Keithley 2400 source measure unit (SMU), and 298 K / 313 K thermal control stage are co-parameterized onto dev_outdoor_test_rig (outdoor_test_rig); voltage sweep range (V_start to V_end) and temperature-control apparatus details are unspecified in the Methods.",
+    "Catalog-instrument co-parameterization: intermediate hotplate thermal anneals (SnO2 170 C 30 min, PbI2/CsI 70 C 1 min, 2D spacer 70 C 30 s, FAI/MACl 160 C 12 min), post-SnO2 UV-ozone treatment (10 min), 70 C 4 h PbI2/CsI precursor stirring, and ~65% RH air vs. N2 glovebox atmosphere transitions are co-parameterized onto dev_spin_coater (spin_coater).",
+    "Catalog-instrument co-parameterization: high-vacuum thermal evaporation (1.0e-4 Pa, 12 nm MoO3, 100 nm Ag) and optical profilometer active-area verification (0.04-0.36 cm2 in 0.04 cm2 steps) are co-parameterized onto dev_sputter_evaporator (sputter_evaporator); evaporation deposition rates (A/s) are unspecified.",
+    "Catalog-instrument co-parameterization: Bi2Te3 thermoelectric integration (1MD02-024-03, 24 p-n pairs, 2.0x2.0x0.9 mm, leg 0.2x0.2x0.3 mm, 3.32-3.5 Ohm, 10.0 mV/K), 5x5 mm brass plate welding, 0.2 mm PTM7950 PCM (~8.5 W/mK) bonding, and conductive silver-paste/Cu wiring are co-parameterized onto dev_fabrication_station (fabrication_station); soldering temperature and paste cure times are unspecified.",
+    "Pre-operation assumption and omitted parallel branches: ultrasonic ITO substrate cleaning (15 min each in detergent, DI water, acetone, IPA; N2 blow-dry; 20 min UV-ozone) is assumed pre-completed prior to op_1 due to the 5-device/6-operation benchmark cap; parallel OSC-TE (PM6:L8-BO, ZnO 200 C 1 h, NMA 120 C 10 min, MoOx/Ag), flexible 14.4 cm2 module, and PDMS/BN/Al2O3/DM cooling fabric branches are omitted to preserve a focused single-trajectory execution of the >50% efficiency PSC-TE system.",
+    "Omitted solution-coating details: SnO2 spin-coating rpm/duration, ThPyI spin duration, dispensed precursor solution volumes on spin chucks, spin ramp/acceleration rates, and solar simulator calibration standard/irradiance details (Methods truncated at 'calib') are unspecified in the paper."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipetting_station",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fabrication_station",
+      "device_type": "fabrication_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_sputter_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_outdoor_test_rig",
+      "device_type": "outdoor_test_rig",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-71389-w",
+  "initial_liquids_ul": {
+    "spec_sno2_stock_vial": {
+      "sno2_15wt_dispersion": 1000
+    },
+    "spec_sno2_working_beaker": {
+      "deionized_water": 500
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "The SnO2 electron transport layer (2.5 wt%, diluted by water) was coated on the ITO substrate and annealed in air at 170 °C for 30 minutes. (100 uL of 15 wt% SnO2 stock diluted into 500 uL deionized water yields 600 uL of 2.5 wt% SnO2 ETL working dispersion.)",
+      "op_id": "op_1_dilute_sno2_etl_precursor",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for liquid precursor dilution",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Load clean pipette tip before SnO2 stock aspiration",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime pipetting station liquid handling lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "reagent": "sno2_15wt_dispersion",
+            "source_id": "spec_sno2_stock_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of 15 wt% SnO2 colloidal dispersion stock",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sno2_working_beaker",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL SnO2 stock into 500 uL deionized water to form 2.5 wt% ETL working solution",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject used tip after SnO2 dispensing to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "stock_sno2_wt_pct",
+            "value": 15
+          },
+          "description": "Record stock SnO2 colloidal concentration (15 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "target_sno2_wt_pct",
+            "value": 2.5
+          },
+          "description": "Set target diluted SnO2 ETL concentration to 2.5 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "dilution_ratio_v_v",
+            "value": "1:5_in_DI_water"
+          },
+          "description": "Set aqueous dilution ratio (100 uL stock in 500 uL DI water)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Run pipetting deck orbital mixing cycle for homogeneous 2.5 wt% SnO2 dispersion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SnO2 ETL dispersion mixing completion",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sno2_stock_vial",
+        "spec_sno2_working_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Aqueous Dilution of 15 wt% SnO2 to 2.5 wt% ETL Precursor"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "The SnO2 electron transport layer (2.5 wt%, diluted by water) was coated on the ITO substrate and annealed in air at 170 °C for 30 minutes... UV-ozone 10 min... 1.5 M PbI2 with 2 mol % CsI in DMF/DMSO (94/6) stirred at 70 °C for 4 h, spin 1500 rpm for 30 s, dry 70 °C for 1 min; 2D spacer (2 mg/mL): spin 2000 rpm for 30 s, anneal 70 °C for 30 s; FAI/MACl (90:9 mg/mL): spin 2000 rpm for 35 s, anneal 160 °C for 12 min (~65% RH); transfer to N2 glovebox: ThPyI (4 mg/mL): spin 5000 rpm; Spiro-OMeTAD: spin 6000 rpm for 30 s.",
+      "op_id": "op_2_spin_coat_psc_stacks",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dilute_sno2_etl_precursor"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to open spin coater",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid for PV-only control substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick PV-only control ITO substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Pick pre-cleaned PV-only control ITO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station with PV-only control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Mount PV-only control coupon onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid before multi-layer deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_wt_pct",
+            "value": 2.5
+          },
+          "description": "Set diluted SnO2 ETL concentration to 2.5 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_anneal_temp_C",
+            "value": 170
+          },
+          "description": "Set SnO2 air anneal temperature to 170 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_anneal_min",
+            "value": 30
+          },
+          "description": "Set SnO2 air anneal duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "post_sno2_uv_ozone_min",
+            "value": 10
+          },
+          "description": "Set post-SnO2 UV-ozone surface activation to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pbi2_csi_spin_rpm",
+            "value": 1500
+          },
+          "description": "Set 1.5 M PbI2 + 2 mol% CsI (DMF/DMSO 94:6, stirred 70 C 4 h) spin speed to 1500 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pbi2_csi_spin_s",
+            "value": 30
+          },
+          "description": "Set PbI2/CsI spin duration to 30 s (dry 70 C 1 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spacer_2d_spin_rpm",
+            "value": 2000
+          },
+          "description": "Set 2D spacer (2 mg/mL) spin speed to 2000 rpm (30 s, anneal 70 C 30 s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "fai_macl_spin_rpm",
+            "value": 2000
+          },
+          "description": "Set FAI/MACl (90:9 mg/mL) spin speed to 2000 rpm for 35 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_anneal_temp_C",
+            "value": 160
+          },
+          "description": "Set perovskite air anneal to 160 C for 12 min at ~65% RH",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_anneal_min",
+            "value": 12
+          },
+          "description": "Set perovskite anneal duration to 12 min (~65% RH air) before N2 glovebox transfer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "thpyi_spin_rpm",
+            "value": 5000
+          },
+          "description": "Set N2-glovebox ThPyI (4 mg/mL) passivation spin speed to 5000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spiro_ometad_spin_rpm",
+            "value": 6000
+          },
+          "description": "Set N2-glovebox Spiro-OMeTAD HTL spin speed to 6000 rpm for 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start multi-layer PSC spin-coating and co-parameterized annealing sequence for control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for control PSC stack deposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Unmount coated PV-only control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell",
+            "station_id": "ws_process"
+          },
+          "description": "Place coated PV-only control coupon onto processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid for PSC-TE hybrid substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to pick PSC-TE ITO substrate coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Pick pre-cleaned PSC-TE ITO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station with PSC-TE substrate coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Mount PSC-TE coupon onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid before multi-layer deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_wt_pct",
+            "value": 2.5
+          },
+          "description": "Set diluted SnO2 ETL concentration to 2.5 wt%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_anneal_temp_C",
+            "value": 170
+          },
+          "description": "Set SnO2 air anneal temperature to 170 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "sno2_anneal_min",
+            "value": 30
+          },
+          "description": "Set SnO2 air anneal duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "post_sno2_uv_ozone_min",
+            "value": 10
+          },
+          "description": "Set post-SnO2 UV-ozone surface activation to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pbi2_csi_spin_rpm",
+            "value": 1500
+          },
+          "description": "Set 1.5 M PbI2 + 2 mol% CsI spin speed to 1500 rpm (30 s, dry 70 C 1 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spacer_2d_spin_rpm",
+            "value": 2000
+          },
+          "description": "Set 2D spacer (2 mg/mL) spin speed to 2000 rpm (30 s, anneal 70 C 30 s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "fai_macl_spin_rpm",
+            "value": 2000
+          },
+          "description": "Set FAI/MACl (90:9 mg/mL) spin speed to 2000 rpm for 35 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_anneal_temp_C",
+            "value": 160
+          },
+          "description": "Set perovskite air anneal to 160 C for 12 min at ~65% RH",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "perovskite_anneal_min",
+            "value": 12
+          },
+          "description": "Set perovskite anneal duration to 12 min (~65% RH air) before N2 glovebox transfer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "thpyi_spin_rpm",
+            "value": 5000
+          },
+          "description": "Set N2-glovebox ThPyI (4 mg/mL) passivation spin speed to 5000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spiro_ometad_spin_rpm",
+            "value": 6000
+          },
+          "description": "Set N2-glovebox Spiro-OMeTAD HTL spin speed to 6000 rpm for 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start multi-layer PSC spin-coating and co-parameterized annealing sequence for PSC-TE coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for PSC-TE stack deposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Unmount coated PSC-TE coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid",
+            "station_id": "ws_process"
+          },
+          "description": "Place coated PSC-TE coupon onto processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid at end of spin coating stage",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pv_control_cell",
+        "spec_psc_te_hybrid"
+      ],
+      "station_id": "ws_process",
+      "title": "Sequential Spin-Coating and Annealing of PSC Device Stacks"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_sputter_evaporator",
+      "methods_evidence": "Finally, a 12 nm MoO3 layer and 100 nm Ag layer were deposited by thermal evaporation under a pressure of 1.0 × 10−4 Pa. The effective area for the devices was 0.04–0.36 cm2 (step: 0.04 cm2), determined using an optical profilometer.",
+      "op_id": "op_3_evaporate_moo3_ag_electrodes",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_spin_coat_psc_stacks"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station for thermal evaporation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Pick coated PV-only control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Mount control coupon behind 0.04 cm2 shadow mask in evaporator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "vacuum_pressure_Pa",
+            "value": 0.0001
+          },
+          "description": "Set chamber vacuum pressure to 1.0e-4 Pa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "moo3_thickness_nm",
+            "value": 12
+          },
+          "description": "Set MoO3 hole-blocking layer thickness to 12 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "ag_thickness_nm",
+            "value": 100
+          },
+          "description": "Set Ag top electrode thickness to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "active_area_cm2",
+            "value": 0.04
+          },
+          "description": "Set single-cell control shadow mask area to 0.04 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Start high-vacuum thermal evaporation for PV-only control cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control cell electrode evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Unmount finished PV-only control cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell",
+            "station_id": "ws_process"
+          },
+          "description": "Place PV-only control cell onto processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid for PSC-TE coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Pick coated PSC-TE coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Mount PSC-TE coupon behind 0.36 cm2 parallel-module shadow mask",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "vacuum_pressure_Pa",
+            "value": 0.0001
+          },
+          "description": "Set chamber vacuum pressure to 1.0e-4 Pa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "moo3_thickness_nm",
+            "value": 12
+          },
+          "description": "Set MoO3 hole-blocking layer thickness to 12 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "ag_thickness_nm",
+            "value": 100
+          },
+          "description": "Set Ag top electrode thickness to 100 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "key": "active_area_cm2",
+            "value": 0.36
+          },
+          "description": "Set area-matched parallel PV module shadow mask to 0.36 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Start high-vacuum thermal evaporation for PSC-TE device",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for PSC-TE electrode evaporation completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Open thermal evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Unmount PSC-TE PV sub-assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid",
+            "station_id": "ws_process"
+          },
+          "description": "Place PSC-TE PV sub-assembly onto processing station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter_evaporator"
+          },
+          "description": "Close thermal evaporator chamber lid at end of evaporation stage",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pv_control_cell",
+        "spec_psc_te_hybrid"
+      ],
+      "station_id": "ws_process",
+      "title": "High-Vacuum Thermal Evaporation of 12 nm MoO3 and 100 nm Ag Electrodes"
+    },
+    {
+      "category": "assembly",
+      "control_role": null,
+      "device_id": "dev_fabrication_station",
+      "methods_evidence": "In the PV-TE hybrid systems, the TE cells were attached to the bottom of the PV cell using a phase change thermal interface material (PCM). Polished brass plates (5 mm × 5 mm) were welded to both sides of each TE cell (1MD02-024-03, N = 24 p-n junctions, 2 mm × 2 mm × 0.9 mm; leg 0.2 mm × 0.2 mm × 0.3 mm; internal resistance 3.32–3.5 ohm; Seebeck 10.0 mV/K)... PTM7950 (0.2 mm thick, ~8.5 W/mK)... parallel PV modules wired in series with series-connected TE modules via copper wires and conductive silver paste.",
+      "op_id": "op_4_assemble_psc_te_hybrid",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_evaporate_moo3_ag_electrodes"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to open fabrication/assembly bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station"
+          },
+          "description": "Open fabrication station lid for PV-TE hybrid assembly",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve PSC-TE PV sub-assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Pick PSC-TE PV sub-assembly coupon (leaving PV-only control unmounted)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station with PSC-TE coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Mount PSC-TE coupon onto TE bonding and wiring fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station"
+          },
+          "description": "Close fabrication station lid before automated assembly cycle",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "te_cell_model",
+            "value": "1MD02-024-03"
+          },
+          "description": "Specify micro Bi2Te3 thermoelectric module model 1MD02-024-03",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "te_pn_pairs",
+            "value": 24
+          },
+          "description": "Set number of Bi2Te3 p-n junctions per TE cell to 24",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "te_cell_dims_mm",
+            "value": "2.0x2.0x0.9"
+          },
+          "description": "Set Bi2Te3 TE cell dimensions to 2.0 x 2.0 x 0.9 mm (leg 0.2x0.2x0.3 mm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "te_internal_resistance_ohm",
+            "value": 3.4
+          },
+          "description": "Set Bi2Te3 internal resistance midpoint to 3.4 ohm (3.32-3.5 ohm range)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "te_seebeck_mV_per_K",
+            "value": 10
+          },
+          "description": "Set TE Seebeck coefficient to 10.0 mV/K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "brass_plate_dims_mm",
+            "value": "5.0x5.0"
+          },
+          "description": "Set polished brass heat-spreader plate footprint to 5.0 x 5.0 mm on both TE faces",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "pcm_interface_spec",
+            "value": "PTM7950_0.2mm_8.5W_mK"
+          },
+          "description": "Specify 0.2 mm PTM7950 phase-change thermal interface (~8.5 W/mK) between PV underside and TE module",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "key": "electrical_wiring_topology",
+            "value": "parallel_PV_series_with_TE_Ag_paste_Cu"
+          },
+          "description": "Set Cu-wire soldering and Ag-paste series connection between 0.36 cm2 parallel PV module and TE module",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fabrication_station"
+          },
+          "description": "Start PCM thermal bonding, brass heat-spreader mounting, and Cu/Ag-paste wiring cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "duration_s": 2.5
+          },
+          "description": "Wait for PSC-TE hybrid integration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station"
+          },
+          "description": "Open fabrication station lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Unmount integrated PSC-TE hybrid device coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid",
+            "station_id": "ws_prep"
+          },
+          "description": "Place integrated PSC-TE hybrid coupon onto preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fabrication_station"
+          },
+          "description": "Close fabrication station lid at end of assembly operation",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_psc_te_hybrid"
+      ],
+      "station_id": "ws_prep",
+      "title": "Bi2Te3 Thermoelectric, PCM, Brass Spreader, and Series Wiring Integration"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_outdoor_test_rig",
+      "methods_evidence": "The photocurrent was measured under AM 1.5 G illumination using an SS-X50 solar simulator, calib... (Independent pre-measurement calibration of AM 1.5 G solar-thermal test stand and DAQ at 298 K baseline).",
+      "op_id": "op_5_calibrate_solar_thermal_rig",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station for independent rig calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Pick AM 1.5 G calibration reference standard cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Mount calibration reference cell onto solar-thermal test rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "illumination_spectrum",
+            "value": "AM1.5G"
+          },
+          "description": "Set solar simulator spectrum to AM 1.5 G",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "irradiance_W_m2",
+            "value": 1000
+          },
+          "description": "Set nominal AM 1.5 G irradiance to 1000 W/m2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "temperature_K",
+            "value": 298
+          },
+          "description": "Set calibration stage temperature to 298 K baseline",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Calibrate solar-thermal test rig and SMU/DAQ against reference cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "duration_s": 1.5
+          },
+          "description": "Wait for solar-thermal rig calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Read calibration reference output from test rig DAQ",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_cal_reference"
+          },
+          "description": "Unmount calibration reference cell from test rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cal_reference",
+            "station_id": "ws_measure"
+          },
+          "description": "Place calibration reference cell back onto measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cal_reference"
+      ],
+      "station_id": "ws_measure",
+      "title": "Independent AM 1.5 G Solar-Thermal Test Rig Calibration"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_outdoor_test_rig",
+      "methods_evidence": "Series-connected PV parallel modules and area-matched TE modules achieved efficiencies of 42.03% (PSC-TE) at 298 K, and 50.28% at 313 K under AM 1.5 G illumination... J-V characteristics were obtained using a Keithley 2400 source measure unit, scan speed 0.02 V s−1 and dwell time 20 ms, compared against 0.04 cm2 PV-only single-cell baseline at 298 K.",
+      "op_id": "op_6_measure_control_and_psc_te_jv",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_outdoor_test_rig"
+      ],
+      "requires_ops": [
+        "op_3_evaporate_moo3_ag_electrodes",
+        "op_4_assemble_psc_te_hybrid",
+        "op_5_calibrate_solar_thermal_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve PV-only control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Pick 0.04 cm2 PV-only control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station with PV-only control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Mount PV-only control coupon onto calibrated solar-thermal test rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "irradiance_W_m2",
+            "value": 1000
+          },
+          "description": "Set AM 1.5 G irradiance to 1000 W/m2 for PV-only control scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "temperature_K",
+            "value": 298
+          },
+          "description": "Set stage temperature to 298 K for PV-only control baseline",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "scan_speed_V_s",
+            "value": 0.02
+          },
+          "description": "Set Keithley 2400 J-V scan speed to 0.02 V/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "dwell_time_ms",
+            "value": 20
+          },
+          "description": "Set J-V dwell time to 20 ms",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "active_area_cm2",
+            "value": 0.04
+          },
+          "description": "Set PV-only single-cell active area to 0.04 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Start AM 1.5 G J-V sweep for PV-only control cell at 298 K",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "duration_s": 2
+          },
+          "description": "Wait for 298 K PV-only control J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Read baseline J-V curve from PV-only control cell",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_pv_control_cell"
+          },
+          "description": "Unmount PV-only control coupon from test rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pv_control_cell",
+            "station_id": "ws_measure"
+          },
+          "description": "Place PV-only control coupon onto measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to retrieve integrated PSC-TE hybrid device",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Pick integrated PSC-TE hybrid device coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station with PSC-TE hybrid coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Mount PSC-TE hybrid coupon onto calibrated solar-thermal test rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "irradiance_W_m2",
+            "value": 1000
+          },
+          "description": "Set AM 1.5 G irradiance to 1000 W/m2 for 298 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "temperature_K",
+            "value": 298
+          },
+          "description": "Set stage temperature to 298 K for PSC-TE baseline measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "scan_speed_V_s",
+            "value": 0.02
+          },
+          "description": "Set J-V scan speed to 0.02 V/s for 298 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "dwell_time_ms",
+            "value": 20
+          },
+          "description": "Set J-V dwell time to 20 ms for 298 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "active_area_cm2",
+            "value": 0.36
+          },
+          "description": "Set area-matched PSC-TE hybrid footprint to 0.36 cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Start AM 1.5 G J-V sweep for PSC-TE hybrid at 298 K",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "duration_s": 2
+          },
+          "description": "Wait for 298 K PSC-TE J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Read PSC-TE J-V curve and power output at 298 K (42.03% benchmark)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "irradiance_W_m2",
+            "value": 1000
+          },
+          "description": "Set AM 1.5 G irradiance to 1000 W/m2 for 313 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "temperature_K",
+            "value": 313
+          },
+          "description": "Elevate stage temperature to 313 K for elevated thermal-TE coupling scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "scan_speed_V_s",
+            "value": 0.02
+          },
+          "description": "Set J-V scan speed to 0.02 V/s for 313 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "dwell_time_ms",
+            "value": 20
+          },
+          "description": "Set J-V dwell time to 20 ms for 313 K PSC-TE scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "key": "active_area_cm2",
+            "value": 0.36
+          },
+          "description": "Confirm area-matched PSC-TE hybrid footprint at 0.36 cm2 for 313 K scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Start AM 1.5 G J-V sweep for PSC-TE hybrid at 313 K",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "duration_s": 2
+          },
+          "description": "Wait for 313 K PSC-TE J-V sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig"
+          },
+          "description": "Read PSC-TE J-V curve and power output at 313 K (50.28% benchmark)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_outdoor_test_rig",
+            "object_id": "spec_psc_te_hybrid"
+          },
+          "description": "Unmount PSC-TE hybrid coupon from test rig",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_psc_te_hybrid",
+            "station_id": "ws_measure"
+          },
+          "description": "Place PSC-TE hybrid coupon onto measurement station for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pv_control_cell",
+        "spec_psc_te_hybrid"
+      ],
+      "station_id": "ws_measure",
+      "title": "AM 1.5 G J-V Characterization of PV-Only Control (298 K) and PSC-TE Hybrid (298 K, 313 K)"
+    }
+  ],
+  "paper_id": "p_pmc13219422_pv_te_hybrid",
+  "pmcid": "PMC13219422",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "AM 1.5 G Solar Simulator Calibration Reference Cell",
+      "specimen_id": "spec_cal_reference"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Single-Cell PSC PV-Only Control Coupon (0.04 cm2)",
+      "specimen_id": "spec_pv_control_cell"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "PSC-TE Hybrid Device Coupon (0.36 cm2 PV + 1MD02-024-03 Bi2Te3/PCM/Brass)",
+      "specimen_id": "spec_psc_te_hybrid"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "SnO2 15 wt% Colloidal Dispersion Stock Vial",
+      "specimen_id": "spec_sno2_stock_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.04,
+      "name": "Diluted 2.5 wt% SnO2 ETL Working Vessel (500 uL DI Water)",
+      "specimen_id": "spec_sno2_working_beaker"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Solution-processed photovoltaic and thermoelectric hybrid systems with efficiency exceeding 50%",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "PTFE Wafer Handling Tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13219422_pv_te_hybrid",
+      "pmcid": "PMC13219422",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 156,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 93.36,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 106.48,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 164,
+          "sim_time_s": 131.48,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 175,
+          "sim_time_s": 106.25,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 8,
+        "fixed_step_count": 109,
+        "mobile_step_count": 58,
+        "fixed_step_ratio": 0.6527
+      }
+    }
+  }
+}

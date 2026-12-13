@@ -1,0 +1,1347 @@
+{
+  "declared_unknowns": [
+    "Exact lipid composition, protein-to-lipid ratio, detergent type/concentration, and base buffer salt identities (Methods excerpt specifies lipid reconstitution and attachment onto the ATR-FTIR crystal at pH 8 without listing exact reagent recipes).",
+    "Exact ATR-FTIR spectrometer model, ATR crystal material/geometry, spectral resolution (cm-1), interferogram scan count, 501 nm light power/intensity, and flow-system pump rate (mL/min) or buffer-exchange cycle duration.",
+    "Exact stock volumes and lipid-film deposition volume applied to the ATR-FTIR crystal.",
+    "Full experimental protocols for any complementary structural or mutant control assays not included in the provided ATR-FTIR Methods excerpt."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_storage",
+      "device_type": "storage_workbench",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_incubator",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_flow_pump",
+      "device_type": "microfluidic_pump",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41467-026-77716-5",
+  "initial_liquids_ul": {
+    "spec_buffer_reagent_plate": {
+      "cacl2_0_5_to_50mm_buffer": 300,
+      "cation_free_h2o_buffer": 300,
+      "d2o_exchange_buffer": 200,
+      "lipid_reconstitution_mix": 100,
+      "mgcl2_5mm_buffer": 200,
+      "nacl_100mm_buffer": 200,
+      "olpvr1_protein_stock": 100
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "sample_prep",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Purified OLPVR1 samples were reconstituted into lipid membranes at pH 8 prior to attachment onto the ATR-FTIR crystal for buffer-exchange difference spectroscopy.",
+      "op_id": "op_1_olpvr1_lipid_reconstitution_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "buffer_ph",
+            "value": 8
+          },
+          "description": "Set reconstitution buffer pH to 8.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "olpvr1_stock_ul",
+            "value": 50
+          },
+          "description": "Set purified OLPVR1 aliquot volume (50 uL)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "lipid_mix_ul",
+            "value": 50
+          },
+          "description": "Set lipid reconstitution suspension volume (50 uL)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "cation_free_buffer_ul",
+            "value": 100
+          },
+          "description": "Set cation-free pH 8 H2O buffer volume (100 uL)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station fluidic lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for purified OLPVR1 stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "olpvr1_protein_stock",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL purified OLPVR1 protein stock",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reconstitution_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL OLPVR1 stock into reconstitution mixing vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to lipid reconstitution mix",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "lipid_reconstitution_mix",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL lipid reconstitution suspension",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reconstitution_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL lipid suspension into reconstitution mixing vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to cation-free pH 8 H2O buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cation_free_h2o_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL cation-free pH 8 H2O reconstitution buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reconstitution_vial",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL cation-free buffer into reconstitution mixing vial (200 uL total)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start mixing cycle for OLPVR1 lipid suspension",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for suspension mixing completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station mixing cycle",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_buffer_reagent_plate",
+        "spec_reconstitution_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "OLPVR1 Lipid-Membrane Reconstitution Reagent Dosing"
+    },
+    {
+      "category": "incubation",
+      "control_role": null,
+      "device_id": "dev_incubator",
+      "methods_evidence": "Reconstituted OLPVR1 lipid membranes were equilibrated at pH 8 and 283 K prior to ATR-FTIR flow-cell difference spectroscopy.",
+      "op_id": "op_2_lipid_reconstitution_incubation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_olpvr1_lipid_reconstitution_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to pick up reconstitution vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial"
+          },
+          "description": "Pick up OLPVR1 lipid-reconstitution mixing vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to thermal equilibration workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Stage reconstitution vial at process station before opening incubator lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial"
+          },
+          "description": "Pick up reconstitution vial for mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_reconstitution_vial"
+          },
+          "description": "Mount OLPVR1 lipid reconstitution vial inside thermal incubator",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "temperature_k",
+            "value": 283
+          },
+          "description": "Set equilibration temperature to 283 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "key": "buffer_ph",
+            "value": 8
+          },
+          "description": "Set equilibration pH to 8.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_incubator"
+          },
+          "description": "Start lipid-membrane reconstitution and equilibration cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "duration_s": 2
+          },
+          "description": "Wait for OLPVR1 lipid reconstitution equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_incubator"
+          },
+          "description": "Stop incubator cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Open incubator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator",
+            "object_id": "spec_reconstitution_vial"
+          },
+          "description": "Unmount equilibrated OLPVR1 reconstitution vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place vial temporarily at process station before closing lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_incubator"
+          },
+          "description": "Close incubator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial"
+          },
+          "description": "Pick up equilibrated OLPVR1 reconstitution vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_reconstitution_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Return OLPVR1 reconstitution vial to preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reconstitution_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Thermal Equilibration of Reconstituted OLPVR1 Membranes at 283 K"
+    },
+    {
+      "category": "reference_measurement",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "Two experimental modes were performed at pH 8 and 283 K: (i) presence-minus-absence difference of Ca2+ by the flow system (dark vs. 501 nm illumination) and (ii) light-minus-dark difference spectra in cation-free vs. ion-present H2O and D2O buffers.",
+      "op_id": "op_3_ftir_background_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_lipid_reconstitution_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve cation-free dark-state ATR-FTIR reference crystal",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal"
+          },
+          "description": "Pick up cation-free dark-state ATR-FTIR reference crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to ATR-FTIR measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage reference crystal at measurement workstation before opening FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open ATR-FTIR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal"
+          },
+          "description": "Pick up ATR-FTIR reference crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_atr_ref_crystal"
+          },
+          "description": "Mount cation-free dark-state reference crystal onto ATR-FTIR cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close ATR-FTIR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "temperature_k",
+            "value": 283
+          },
+          "description": "Set ATR-FTIR spectrometer temperature controller to 283 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "buffer_ph",
+            "value": 8
+          },
+          "description": "Set ATR-FTIR assay pH to 8.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "cacl2_baseline_mm",
+            "value": 0
+          },
+          "description": "Set cation-free baseline Ca2+ concentration (0 mM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire cation-free dark-state ATR-FTIR background reference spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 1.5
+          },
+          "description": "Wait for ATR-FTIR background interferogram scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read ATR-FTIR background reference receipt",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open ATR-FTIR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_atr_ref_crystal"
+          },
+          "description": "Unmount ATR-FTIR reference crystal",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reference crystal on measurement bench before closing FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close ATR-FTIR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal"
+          },
+          "description": "Pick up ATR-FTIR reference crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_ref_crystal",
+            "station_id": "ws_prep"
+          },
+          "description": "Return ATR-FTIR reference crystal to preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_atr_ref_crystal"
+      ],
+      "station_id": "ws_measure",
+      "title": "ATR-FTIR Cation-Free Dark-State Background Reference Acquisition"
+    },
+    {
+      "category": "sample_prep",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Buffer-exchange ATR-FTIR measurements used Buffer A/B pairs across Ca2+ concentrations (0.5 to 50 mM), cation comparisons (100 mM NaCl, 5 mM MgCl2, and 5 mM CaCl2 vs. cation-free), and H2O vs. D2O isotope exchange at pH 8 and 283 K.",
+      "op_id": "op_4_flow_buffer_series_preparation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_lipid_reconstitution_incubation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "cacl2_titration_min_mm",
+            "value": 0.5
+          },
+          "description": "Set Ca2+ titration lower bound (0.5 mM CaCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "cacl2_titration_max_mm",
+            "value": 50
+          },
+          "description": "Set Ca2+ titration upper bound (50 mM CaCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "nacl_comparison_mm",
+            "value": 100
+          },
+          "description": "Set monovalent cation comparison buffer (100 mM NaCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "mgcl2_comparison_mm",
+            "value": 5
+          },
+          "description": "Set divalent Mg2+ comparison buffer (5 mM MgCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "cacl2_comparison_mm",
+            "value": 5
+          },
+          "description": "Set divalent Ca2+ comparison buffer (5 mM CaCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh tip for cation-free pH 8 H2O buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cation_free_h2o_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL cation-free pH 8 H2O reference buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL cation-free buffer into flow-exchange reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to 100 mM NaCl buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nacl_100mm_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL 100 mM NaCl pH 8 buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL 100 mM NaCl buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to 5 mM MgCl2 buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "mgcl2_5mm_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL 5 mM MgCl2 pH 8 buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL 5 mM MgCl2 buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to 0.5-50 mM CaCl2 titration buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cacl2_0_5_to_50mm_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL 0.5-50 mM CaCl2 titration pH 8 buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL CaCl2 titration buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to D2O isotope-exchange buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "d2o_exchange_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL D2O pH 8 isotope-exchange buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL D2O buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip after buffer preparation",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_buffer_reagent_plate",
+        "spec_flow_reservoir_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "ATR-FTIR Cation Comparison, Ca2+ Titration, and D2O Buffer Preparation"
+    },
+    {
+      "category": "sample_prep",
+      "control_role": null,
+      "device_id": "dev_flow_pump",
+      "methods_evidence": "Difference spectra were obtained using a buffer-exchange flow system (alternating Buffer A and Buffer B across Ca2+ concentrations 0.5-50 mM, 100 mM NaCl, 5 mM MgCl2, 5 mM CaCl2, and H2O vs. D2O) at pH 8 and 283 K.",
+      "op_id": "op_5_flow_exchange_conditioning",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_ftir_background_reference",
+        "op_4_flow_buffer_series_preparation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect flow-exchange buffer reservoir vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_flow_reservoir_vial"
+          },
+          "description": "Pick up flow-exchange buffer reservoir vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement workstation flow system",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "object_id": "spec_flow_reservoir_vial"
+          },
+          "description": "Mount flow-exchange buffer reservoir vial onto microfluidic buffer-exchange pump",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "temperature_k",
+            "value": 283
+          },
+          "description": "Set flow-exchange loop temperature to 283 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "buffer_ph",
+            "value": 8
+          },
+          "description": "Set flow buffer pH to 8.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "flow_mode",
+            "value": "buffer_A_vs_B_exchange"
+          },
+          "description": "Configure alternating Buffer A / Buffer B flow-exchange cycle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_flow_pump"
+          },
+          "description": "Prime ATR-FTIR buffer-exchange flow lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_flow_pump"
+          },
+          "description": "Start buffer-exchange perfusion across ATR-FTIR flow cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "duration_s": 1.5
+          },
+          "description": "Wait for Buffer A/B flow equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_flow_pump"
+          },
+          "description": "Stop priming/conditioning flow cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "object_id": "spec_flow_reservoir_vial"
+          },
+          "description": "Unmount flow-exchange buffer reservoir vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_flow_reservoir_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Return flow-exchange buffer reservoir vial to preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_flow_reservoir_vial"
+      ],
+      "station_id": "ws_measure",
+      "title": "ATR-FTIR Buffer-Exchange Flow System Priming and Conditioning"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "Flow-based presence-minus-absence Ca2+ (0.5-50 mM) and 501 nm light-minus-dark ATR-FTIR difference spectra at pH 8 and 283 K compare cation-free vs. 100 mM NaCl, 5 mM MgCl2, and 5 mM CaCl2 in H2O vs. D2O, resolving diagnostic bands at 1717, 1741, 1680, 1666/1657, 1199/1183, 1003, and 979 cm-1.",
+      "op_id": "op_6_ftir_ca_difference_spectroscopy",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_lipid_reconstitution_incubation",
+        "op_3_ftir_background_reference",
+        "op_5_flow_exchange_conditioning"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to dose final Ca2+/D2O flow assay aliquot and collect sample crystal",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh tip for Ca2+ titration buffer dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cacl2_0_5_to_50mm_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL CaCl2 titration buffer (0.5-50 mM series, pH 8)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL CaCl2 titration buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to D2O isotope-exchange buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "d2o_exchange_buffer",
+            "source_id": "spec_buffer_reagent_plate",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL D2O pH 8 buffer for isotope-exchange difference scan",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_flow_reservoir_vial",
+            "volume_ul": 50
+          },
+          "description": "Dispense 50 uL D2O buffer into flow reservoir vial",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal"
+          },
+          "description": "Pick up lipid-reconstituted OLPVR1 ATR-FTIR sample crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to ATR-FTIR characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage ATR-FTIR sample crystal at measurement station before opening FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open ATR-FTIR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal"
+          },
+          "description": "Pick up OLPVR1 ATR-FTIR sample crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_atr_sample_crystal"
+          },
+          "description": "Mount reconstituted OLPVR1 sample crystal onto ATR-FTIR flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close ATR-FTIR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "temperature_k",
+            "value": 283
+          },
+          "description": "Set flow-cell assay temperature to 283 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "buffer_ph",
+            "value": 8
+          },
+          "description": "Set flow-cell assay pH to 8.0",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "illumination_nm",
+            "value": 501
+          },
+          "description": "Set actinic illumination wavelength to 501 nm for light-minus-dark and Ca2+ flow difference",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "cacl2_titration_min_mm",
+            "value": 0.5
+          },
+          "description": "Set Ca2+ titration range minimum (0.5 mM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "cacl2_titration_max_mm",
+            "value": 50
+          },
+          "description": "Set Ca2+ titration range maximum (50 mM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "nacl_comparison_mm",
+            "value": 100
+          },
+          "description": "Set monovalent cation comparison condition (100 mM NaCl)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "mgcl2_comparison_mm",
+            "value": 5
+          },
+          "description": "Set divalent Mg2+ comparison condition (5 mM MgCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "cacl2_comparison_mm",
+            "value": 5
+          },
+          "description": "Set divalent Ca2+ comparison condition (5 mM CaCl2)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "solvent_isotope_modes",
+            "value": "H2O_vs_D2O"
+          },
+          "description": "Select H2O vs D2O isotope-exchange comparison mode at pH 8 and 283 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_flow_pump",
+            "key": "diagnostic_ir_bands_cm1",
+            "value": "1717,1741,1680,1666/1657,1199/1183,1003,979"
+          },
+          "description": "Record diagnostic IR marker bands (1717, 1741, 1680, 1666/1657, 1199/1183, 1003, 979 cm-1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire 501 nm illuminated and Ca2+ flow-difference ATR-FTIR sample spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for ATR-FTIR sample interferogram acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read ATR-FTIR difference spectrum output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open ATR-FTIR spectrometer lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_atr_sample_crystal"
+          },
+          "description": "Unmount OLPVR1 ATR-FTIR sample crystal",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal",
+            "station_id": "ws_measure"
+          },
+          "description": "Place sample crystal on measurement bench before closing FTIR lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close ATR-FTIR spectrometer lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal"
+          },
+          "description": "Pick up OLPVR1 ATR-FTIR sample crystal",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_atr_sample_crystal",
+            "station_id": "ws_prep"
+          },
+          "description": "Return OLPVR1 ATR-FTIR sample crystal to preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_buffer_reagent_plate",
+        "spec_flow_reservoir_vial",
+        "spec_atr_sample_crystal"
+      ],
+      "station_id": "ws_measure",
+      "title": "ATR-FTIR 501 nm Light-Induced and Ca2+ Flow-Difference Spectroscopy (H2O/D2O, Ion Series)"
+    }
+  ],
+  "paper_id": "p_pmc13582892_viral_channelrhodopsin",
+  "pmcid": "PMC13582892",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.14,
+      "name": "ATR-FTIR Assay Reagent Plate (OLPVR1, Lipid Mix, Cation-Free, NaCl/MgCl2/CaCl2, D2O Buffers)",
+      "specimen_id": "spec_buffer_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "OLPVR1 Lipid-Reconstitution Mixing Vial",
+      "specimen_id": "spec_reconstitution_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "ATR-FTIR Flow-Exchange Buffer Reservoir Vial (Buffer A/B)",
+      "specimen_id": "spec_flow_reservoir_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "Cation-Free Dark-State ATR-FTIR Reference Crystal (pH 8)",
+      "specimen_id": "spec_atr_ref_crystal"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "ATR-FTIR Sample Crystal Coupon (Reconstituted OLPVR1 Film)",
+      "specimen_id": "spec_atr_sample_crystal"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Molecular mechanism of calcium inhibition in viral channelrhodopsins",
+  "tools": [
+    {
+      "home_station_id": "ws_measure",
+      "kind": "tweezers",
+      "name": "Precision Crystal Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 2,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13582892_viral_channelrhodopsin",
+      "pmcid": "PMC13582892",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 131,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 90.73,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 104.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 127.85,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 160,
+          "sim_time_s": 107.67,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 14,
+        "fixed_step_count": 116,
+        "mobile_step_count": 38,
+        "fixed_step_ratio": 0.7532
+      }
+    }
+  }
+}

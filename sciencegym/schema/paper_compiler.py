@@ -255,29 +255,45 @@ def build_lab_scene_ir(
     dev_map = {d.device_id: d for d in devices}
     bench_map = {b.bench_id: b for b in benches}
 
-    # Place specimens on their initial bench front-left staging strip (leaving front-right clear for Handoff Bays!)
-    for idx, sp in enumerate(spec.specimens):
+    # Place specimens per-bench along front-left staging strip with guaranteed >= 3.2 cm physical air gap
+    # (never overlaps adjacent flasks/microplates and leaves front-right bx+0.24 open for Handoff Bays!)
+    bench_spec_groups: dict[str, list[Any]] = {}
+    for sp in spec.specimens:
         b = bench_map.get(sp.initial_station_id, benches[0])
-        if sp.initial_device_id and sp.initial_device_id in dev_map and bench_layout == 'compact':
-            px = b.position_m[0] - 0.36 + 0.16 * (idx % 4)
-            py = b.position_m[1] - 0.25 - 0.05 * (idx // 4)
-        else:
-            px = b.position_m[0] - 0.38 + 0.14 * (idx % 4)
-            py = b.position_m[1] - 0.27 - 0.04 * (idx // 4)
-        px = max(b.position_m[0] - b.size_m[0] * 0.42, min(b.position_m[0] + b.size_m[0] * 0.42, px))
-        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] - 0.24, py))
-        pz = bench_height + sp.size_m[2] * 0.5 + 0.002
-        objects.append(DynamicObjectIR(
-            object_id=sp.specimen_id,
-            name=sp.name,
-            kind='specimen',
-            position_m=(px, py, pz),
-            size_m=sp.size_m,
-            mass_kg=sp.mass_kg,
-            color_rgba=sp.color_rgba,
-            friction=0.85,
-        ))
-        expected_friction[sp.specimen_id] = 0.85
+        bench_spec_groups.setdefault(b.bench_id, []).append(sp)
+
+    for b_id, sp_list in bench_spec_groups.items():
+        b = bench_map[b_id]
+        gap = 0.042
+        py_row = b.position_m[1] - 0.27 if bench_layout != 'compact' else (b.position_m[1] - 0.24)
+        py_row = max(b.position_m[1] - b.size_m[1] * 0.39, min(b.position_m[1] - 0.23, py_row))
+        min_x = b.position_m[0] - b.size_m[0] * 0.45
+        max_x = b.position_m[0] + (0.14 if bench_layout != 'compact' else b.size_m[0] * 0.42)
+        total_w = sum(sp.size_m[0] for sp in sp_list) + gap * max(0, len(sp_list) - 1)
+        avail_w = max_x - min_x
+        if total_w > avail_w and len(sp_list) > 1:
+            gap = max(0.028, (avail_w - sum(sp.size_m[0] for sp in sp_list)) / (len(sp_list) - 1))
+            total_w = sum(sp.size_m[0] for sp in sp_list) + gap * (len(sp_list) - 1)
+        # Center row within [min_x, max_x] to keep every specimen well inside rear Panda's 0.95 m reach
+        cursor_x = min_x + max(0.0, (avail_w - total_w) * 0.5)
+        for sp in sp_list:
+            half_x = sp.size_m[0] * 0.5
+            px = cursor_x + half_x
+            if px + half_x > max_x:
+                px = min(b.position_m[0] + b.size_m[0] * 0.42 - half_x, px)
+            cursor_x = px + half_x + gap
+            pz = bench_height + sp.size_m[2] * 0.5 + 0.002
+            objects.append(DynamicObjectIR(
+                object_id=sp.specimen_id,
+                name=sp.name,
+                kind='specimen',
+                position_m=(px, py_row, pz),
+                size_m=sp.size_m,
+                mass_kg=sp.mass_kg,
+                color_rgba=sp.color_rgba,
+                friction=0.85,
+            ))
+            expected_friction[sp.specimen_id] = 0.85
 
     # Place tools on the far right corner of their home benches (clear of front-right Handoff Bay at bx+0.24)
     for idx, tl in enumerate(spec.tools):

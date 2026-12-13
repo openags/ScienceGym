@@ -1,0 +1,1213 @@
+{
+  "declared_unknowns": [
+    "Oxime-formation derivatization protocol details (reagents, concentrations, volumes, temperatures, reaction durations, and vessels mentioned in Abstract but absent from Methods)",
+    "Drying method, temperature, and duration between each of the 5 drop-casting cycles on the silicon wafer",
+    "Solution concentration, solvent, and silicon wafer dimensions/cleaning procedure used for XPS drop-casting",
+    "XPS vacuum chamber pressure, pass energy, energy step size, dwell time, and charge neutralization parameters",
+    "FTIR sample physical form/mass/volume loaded onto the ATR stage, spectral wavenumber range (cm^-1), and spectral resolution (cm^-1)",
+    "UV–Vis scan wavelength range (nm), scan speed, slit width, exact room temperature (°C), quartz cuvette path length and fill volume, and whether a water blank reference cuvette was measured"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_xps",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_surface"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_surface"
+    },
+    {
+      "device_id": "dev_uvvis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_uvvis"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s42004-026-02020-8",
+  "initial_liquids_ul": {
+    "spec_pof_stock": {
+      "pof_aqueous_stock": 1500
+    },
+    "spec_water_vial": {
+      "deionized_water": 2000
+    }
+  },
+  "journal": "Communications Chemistry",
+  "operations": [
+    {
+      "category": "sample_preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "XPS samples were prepared by drop-casting 100 μL of sample solution and drying on a silicon wafer. The process was repeated five times to obtain a thick coating. The POF solution was prepared at 0.1 mg/mL in water.",
+      "op_id": "op_1_dropcast_and_solution_prep",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to sample preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "drop_cast_cycles",
+            "value": 5
+          },
+          "description": "Configure 5 drop-casting cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "aliquot_volume_ul",
+            "value": 100
+          },
+          "description": "Set drop-cast aliquot volume to 100 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "target_uvvis_conc_mg_ml",
+            "value": 0.1
+          },
+          "description": "Set target UV-Vis POF concentration to 0.1 mg/mL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the liquid handling deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Attach clean pipette tip for POF stock",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF aqueous stock (cycle 1/5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_silicon_wafer",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL onto silicon wafer (cycle 1/5)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Allow drop-cast layer 1 to dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF aqueous stock (cycle 2/5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_silicon_wafer",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL onto silicon wafer (cycle 2/5)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Allow drop-cast layer 2 to dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF aqueous stock (cycle 3/5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_silicon_wafer",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL onto silicon wafer (cycle 3/5)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Allow drop-cast layer 3 to dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF aqueous stock (cycle 4/5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_silicon_wafer",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL onto silicon wafer (cycle 4/5)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Allow drop-cast layer 4 to dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF aqueous stock (cycle 5/5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_silicon_wafer",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL onto silicon wafer (cycle 5/5)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Allow final drop-cast coating to dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before preparing UV-Vis cuvette solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pof_aqueous_stock",
+            "source_id": "spec_pof_stock",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL POF stock for 0.1 mg/mL UV-Vis dilution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_quartz_cuvette",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL POF stock into quartz cuvette",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to deionized water reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "deionized_water",
+            "source_id": "spec_water_vial",
+            "volume_ul": 900
+          },
+          "description": "Aspirate 900 uL deionized water for 0.1 mg/mL dilution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_quartz_cuvette",
+            "volume_ul": 900
+          },
+          "description": "Dispense 900 uL deionized water into quartz cuvette",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run mixing cycle on liquid handling deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for solution homogenization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace tip after liquid preparation",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pof_stock",
+        "spec_water_vial",
+        "spec_silicon_wafer",
+        "spec_quartz_cuvette"
+      ],
+      "station_id": "ws_prep",
+      "title": "Drop-cast POF onto silicon wafer and prepare 0.1 mg/mL UV-Vis solution"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xps",
+      "methods_evidence": "XPS measurements were carried out at the Swagelok Center for Surface Analysis of Materials, Case Western Reserve University, with PHI 5000 Versaprobe Scanning ESCA microprobe (Physical Electronics, Chanhassen, MN) equipped with an Al (Kα) X-ray radiation source (1486.6 eV, 46 W) and spot size of 200 μm.",
+      "op_id": "op_2_xps_align_and_acquire",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xps"
+      ],
+      "requires_ops": [
+        "op_1_dropcast_and_solution_prep"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to surface characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "key": "xray_energy_ev",
+            "value": 1486.6
+          },
+          "description": "Set Al K-alpha X-ray energy to 1486.6 eV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "key": "xray_power_w",
+            "value": 46
+          },
+          "description": "Set X-ray source power to 46 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "key": "spot_size_um",
+            "value": 200
+          },
+          "description": "Set microprobe spot size to 200 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xps"
+          },
+          "description": "Align and calibrate XPS X-ray microprobe before sample measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "duration_s": 2
+          },
+          "description": "Wait for beam and stage alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps"
+          },
+          "description": "Open XPS chamber lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to retrieve coated wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Pick coated silicon wafer substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to surface characterization station with coated wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Mount coated silicon wafer inside XPS chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps"
+          },
+          "description": "Close XPS chamber lid before acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xps"
+          },
+          "description": "Acquire survey and high-resolution C 1s XPS spectra",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "duration_s": 3
+          },
+          "description": "Wait for XPS spectral acquisition to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps"
+          },
+          "description": "Read acquired XPS C 1s and elemental data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps"
+          },
+          "description": "Open XPS chamber lid to unload wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps",
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Unmount coated silicon wafer from XPS stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to stage wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_silicon_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place coated silicon wafer back at sample prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to surface characterization station to close XPS lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xps"
+          },
+          "description": "Close XPS chamber lid with empty gripper",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_silicon_wafer"
+      ],
+      "station_id": "ws_surface",
+      "title": "Align XPS Al K-alpha microprobe and acquire C 1s spectra"
+    },
+    {
+      "category": "calibration_and_background",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "Samples were loaded on an attenuated total reflectance (ATR), and a liquid nitrogen-cooled MCT detector was used. FTIR spectra were collected for 100 scans, and atmospheric compensation was applied to remove H2O and CO2 on OPUS (version 8.5.29, Bruker).",
+      "op_id": "op_3_ftir_atr_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to surface characterization station for FTIR background",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "scans",
+            "value": 100
+          },
+          "description": "Set FTIR scan count to 100 scans",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "detector",
+            "value": "LN2_cooled_MCT"
+          },
+          "description": "Configure liquid nitrogen-cooled MCT detector",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "atmospheric_compensation",
+            "value": "H2O_CO2_OPUS_8.5.29"
+          },
+          "description": "Enable H2O and CO2 atmospheric compensation in OPUS 8.5.29",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR-ATR compartment lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Pick spectral reference standard from surface station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Mount spectral reference standard onto FTIR-ATR stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR-ATR compartment lid before background scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR-ATR background reference spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for 100-scan FTIR background collection",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR-ATR lid after background scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Unmount spectral reference standard from FTIR-ATR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_standard",
+            "station_id": "ws_surface"
+          },
+          "description": "Place spectral reference standard back onto surface station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR-ATR compartment lid with empty gripper",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_standard"
+      ],
+      "station_id": "ws_surface",
+      "title": "Acquire FTIR-ATR background reference spectrum"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "Samples were loaded on an attenuated total reflectance (ATR), and a liquid nitrogen-cooled MCT detector was used. FTIR spectra were collected for 100 scans, and atmospheric compensation was applied to remove H2O and CO2 on OPUS (version 8.5.29, Bruker).",
+      "op_id": "op_4_ftir_atr_sample_acquire",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dropcast_and_solution_prep",
+        "op_2_xps_align_and_acquire",
+        "op_3_ftir_atr_background"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to surface characterization station for FTIR sample scan",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "scans",
+            "value": 100
+          },
+          "description": "Confirm 100-scan setting on FTIR spectrometer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR-ATR compartment lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to pick POF-coated wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Pick POF-coated silicon wafer specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate back to surface characterization station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Mount POF-coated silicon wafer onto FTIR-ATR crystal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR-ATR compartment lid before sample acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire 100-scan FTIR-ATR sample spectrum with atmospheric compensation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2.5
+          },
+          "description": "Wait for FTIR sample scan and OPUS atmospheric compensation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR-ATR absorbance spectrum (1055, 1339, 1568, 3200 cm^-1)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR-ATR compartment lid to unload wafer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_silicon_wafer"
+          },
+          "description": "Unmount POF-coated silicon wafer from FTIR-ATR stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to return wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_silicon_wafer",
+            "station_id": "ws_prep"
+          },
+          "description": "Place silicon wafer back on sample preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Return to surface characterization station to close FTIR lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR-ATR compartment lid with empty gripper",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_silicon_wafer"
+      ],
+      "station_id": "ws_surface",
+      "title": "Acquire FTIR-ATR sample spectrum with atmospheric compensation"
+    },
+    {
+      "category": "calibration_and_background",
+      "control_role": "reference",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "UV–Vis measurements were carried out with Lambda1050 UV–Vis-NIR system (Perkin Elmer, Waltham, MA). Measurements were taken in a quartz cuvette at room temperature.",
+      "op_id": "op_5_uvvis_cal_and_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_ftir_atr_background"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Navigate to UV-Vis-NIR spectroscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "temperature_mode",
+            "value": "room_temperature"
+          },
+          "description": "Set UV-Vis measurement temperature mode to room temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Run wavelength and photometric calibration on UV-Vis-NIR spectrophotometer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis internal calibration sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis sample compartment lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to surface station to fetch reference standard",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Pick spectral reference standard",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Navigate to UV-Vis station with reference standard",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Mount reference standard in UV-Vis reference holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis compartment lid before baseline measurement",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire UV-Vis-NIR baseline spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis baseline scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis compartment lid to remove reference standard",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_ref_standard"
+          },
+          "description": "Unmount reference standard from UV-Vis compartment",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_surface"
+          },
+          "description": "Navigate to surface station to return reference standard",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_standard",
+            "station_id": "ws_surface"
+          },
+          "description": "Place reference standard back on surface station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Return to UV-Vis station to close compartment lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis compartment lid with empty gripper",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_standard"
+      ],
+      "station_id": "ws_uvvis",
+      "title": "Calibrate UV-Vis-NIR spectrophotometer and record baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uvvis",
+      "methods_evidence": "UV–Vis measurements were carried out with Lambda1050 UV–Vis-NIR system (Perkin Elmer, Waltham, MA). The POF solution was prepared at 0.1 mg/mL in water. Measurements were taken in a quartz cuvette at room temperature.",
+      "op_id": "op_6_uvvis_sample_measurement",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_1_dropcast_and_solution_prep",
+        "op_5_uvvis_cal_and_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Navigate to UV-Vis-NIR spectroscopy station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "concentration_mg_ml",
+            "value": 0.1
+          },
+          "description": "Log sample concentration as 0.1 mg/mL aqueous POF",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "solvent",
+            "value": "water"
+          },
+          "description": "Log aqueous solvent matrix",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis compartment lid with empty gripper",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to pick quartz cuvette",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_quartz_cuvette"
+          },
+          "description": "Pick quartz cuvette containing 0.1 mg/mL POF solution",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Navigate to UV-Vis station with quartz cuvette",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_quartz_cuvette"
+          },
+          "description": "Mount quartz cuvette in UV-Vis sample cell holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis compartment lid before sample scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Measure UV-Vis absorption spectrum of 0.1 mg/mL POF solution",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis sample spectral scan",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis absorption spectrum (225 nm peak with visible tail)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open UV-Vis compartment lid to unload quartz cuvette",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_quartz_cuvette"
+          },
+          "description": "Unmount quartz cuvette from UV-Vis sample holder",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation station to return cuvette",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_quartz_cuvette",
+            "station_id": "ws_prep"
+          },
+          "description": "Place quartz cuvette back at sample preparation station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_uvvis"
+          },
+          "description": "Return to UV-Vis station for final lid closeout",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close UV-Vis compartment lid with empty gripper",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_quartz_cuvette"
+      ],
+      "station_id": "ws_uvvis",
+      "title": "Measure UV-Vis absorption spectrum of 0.1 mg/mL POF cuvette"
+    }
+  ],
+  "paper_id": "p_pmc13314977_hydroxylated_fullerene",
+  "pmcid": "PMC13314977",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Hydroxylated C60 (POF) Aqueous Stock Vial",
+      "specimen_id": "spec_pof_stock"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Deionized Water Buffer/Solvent Vial",
+      "specimen_id": "spec_water_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.03,
+      "name": "Silicon Wafer Substrate (Drop-Cast POF Film)",
+      "specimen_id": "spec_silicon_wafer"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.04,
+      "name": "Quartz Optical Cuvette (0.1 mg/mL POF Solution)",
+      "specimen_id": "spec_quartz_cuvette"
+    },
+    {
+      "initial_station_id": "ws_surface",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.04,
+      "name": "Spectral Reference & Blank Standard",
+      "specimen_id": "spec_ref_standard"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_surface",
+    "ws_uvvis"
+  ],
+  "title": "Resolving a three-decade misassignment in hydroxylated C60 chemistry",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13314977_hydroxylated_fullerene",
+      "pmcid": "PMC13314977",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 118,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 103.11,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 117.84,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 128,
+          "sim_time_s": 150.93,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 143,
+          "sim_time_s": 111.27,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_surface",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_uvvis"
+        ],
+        "station_owner": {
+          "ws_surface": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_uvvis": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 86,
+        "mobile_step_count": 48,
+        "fixed_step_ratio": 0.6418
+      }
+    }
+  }
+}

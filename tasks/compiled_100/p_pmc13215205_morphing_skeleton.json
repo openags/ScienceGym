@@ -1,0 +1,1115 @@
+{
+  "declared_unknowns": [
+    "LCE mold dimensions, degassing vacuum pressure/duration, and LCE thermal curing temperature (only 24 hours duration is stated)",
+    "AgNW wash solvent volumes, centrifugation/filtration parameters, and final ethanol dispersion concentration/volume",
+    "Laser cutting and laser engraving power, speed, wavelength, and pattern geometry for PI mask and structural paper",
+    "AgNW drop-cast volume and hot-plate drying duration at 50 C",
+    "PDMS base-to-curing-agent ratio, spin-coating speed (rpm), acceleration, and duration",
+    "Air plasma power/pressure/gas flow settings, lamination pressure and duration, and silver epoxy curing conditions",
+    "Formlabs Form 4 resin material type, layer thickness, and washing/post-curing settings",
+    "Programmable DC power supply voltage/current profiles for Joule heating actuation and digital oscilloscope sampling rate/trigger settings",
+    "Mechanical compression/puncture testing beyond electrical/drop-impact rig scope (0.2 mm/s loading rate, 200 um conical indenter max load), SEM/optical microscopy magnification and accelerating voltage, free-fall test object mass/geometry, and exact number of repeated drop-impact trials per height"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipette",
+      "device_type": "pipetting_station",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_hotplate",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_fab",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_spin",
+      "device_type": "spin_coater",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1126/sciadv.aed2516",
+  "initial_liquids_ul": {
+    "spec_agno3_beaker": {
+      "AgNO3_0_094M_in_EG": 60000
+    },
+    "spec_agnw_pvp_flask": {
+      "PVP_0_147M_in_EG": 60000
+    },
+    "spec_cucl2_vial": {
+      "CuCl2_24mM_in_EG": 250
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "To prepare the LCE precursor solution, 2 g of the mesogenic monomer RM257 ... was first dissolved in 0.7 g of toluene at 85°C, followed by cooling to room temperature. Subsequently, 0.42 g of the chain extender ... 0.18 g of the cross-linker ... and 0.012 g of the photoinitiator ... were added. The mixture was reheated to 85°C to ensure full dissolution. A catalyst solution-dipropyl amine (2 wt % in toluene, 0.288 g) was then introduced into the system. After thorough mixing and degassing, the solution was transferred into a mold and thermally cured for 24 hours. The resulting LCE film was uniaxially stretched to 100% uniaxial strain and subsequently exposed to ultraviolet light (365 nm, 20 mJ/cm2) for 10 min to complete the alignment fixation.",
+      "op_id": "op_1_lce_precursor_and_uv_fixation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_lce_flask"
+          },
+          "description": "Pick LCE precursor mixture flask",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_lce_flask"
+          },
+          "description": "Mount LCE precursor flask on hotplate stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "dissolution_temperature_c",
+            "value": 85
+          },
+          "description": "Set RM257/toluene dissolution and reheat temperature to 85 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "rm257_monomer_mass_g",
+            "value": 2
+          },
+          "description": "Record 2 g mesogenic monomer RM257 mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "toluene_solvent_mass_g",
+            "value": 0.7
+          },
+          "description": "Record 0.7 g toluene solvent mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "chain_extender_mass_g",
+            "value": 0.42
+          },
+          "description": "Record 0.42 g chain extender mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "crosslinker_mass_g",
+            "value": 0.18
+          },
+          "description": "Record 0.18 g cross-linker mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "photoinitiator_mass_g",
+            "value": 0.012
+          },
+          "description": "Record 0.012 g photoinitiator mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "catalyst_2wt_pct_mass_g",
+            "value": 0.288
+          },
+          "description": "Record 0.288 g 2 wt % dipropyl amine in toluene catalyst mass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "thermal_cure_duration_h",
+            "value": 24
+          },
+          "description": "Record 24 h mold thermal cure duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "uniaxial_stretch_strain_pct",
+            "value": 100
+          },
+          "description": "Record 100% uniaxial stretching strain prior to UV alignment fixation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Record 365 nm UV exposure wavelength",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "uv_dose_mj_cm2",
+            "value": 20
+          },
+          "description": "Record 20 mJ/cm2 UV exposure dose",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "uv_exposure_duration_min",
+            "value": 10
+          },
+          "description": "Record 10 min UV alignment fixation duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start LCE precursor heated dissolution and mixing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2
+          },
+          "description": "Wait for LCE precursor thermal dissolution and mixing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stirrer after LCE precursor preparation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_lce_flask"
+          },
+          "description": "Unmount LCE precursor flask from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_lce_flask",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place LCE precursor flask back on synthesis workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_lce_flask"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "LCE Precursor Formulation, Thermal Cure, Stretching and UV Alignment"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_hotplate",
+      "methods_evidence": "60 ml of a 0.147 M polyvinylpyrrolidone (PVP; molecular weight ~40,000; Sigma-Aldrich) solution in ethylene glycol (EG) was prepared in a flask equipped with a magnetic stir bar. The mixture was placed in an oil bath maintained at 151.5°C and stirred at 260 rpm for 1 hour. Following this, 200 μl of a 24 mM CuCl2 solution ... in EG was injected into the reaction mixture. Subsequently, 60 ml of a 0.094 M AgNO3 solution in EG ... was added to initiate nanowire formation. Following formation of the nanowires after 2 hours, the reaction was stopped and the AgNW solution was cooled to room temperature. The AgNW was first washed with acetone and then with ethanol to remove EG and PVP. Last, the nanowires were dispersed in ethanol for further use (79).",
+      "op_id": "op_2_agnw_dosing_and_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Load fresh pipette tip for CuCl2/EG injection",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "CuCl2_24mM_in_EG",
+            "source_id": "spec_cucl2_vial",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 24 mM CuCl2 solution in ethylene glycol",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_agnw_pvp_flask",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL CuCl2/EG into 60 mL 0.147 M PVP/EG reaction flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Change pipette tip before aspirating AgNO3 precursor solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "AgNO3_0_094M_in_EG",
+            "source_id": "spec_agno3_beaker",
+            "volume_ul": 60000
+          },
+          "description": "Aspirate 60 mL (60000 uL) of 0.094 M AgNO3 solution in ethylene glycol",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_agnw_pvp_flask",
+            "volume_ul": 60000
+          },
+          "description": "Dispense 60 mL AgNO3/EG into PVP/CuCl2/EG reaction flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette"
+          },
+          "description": "Eject used pipette tip after AgNW precursor dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "object_id": "spec_agnw_pvp_flask"
+          },
+          "description": "Pick dosed AgNW synthesis flask",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_agnw_pvp_flask"
+          },
+          "description": "Mount AgNW synthesis flask onto hotplate magnetic stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "pvp_eg_concentration_mol_l",
+            "value": 0.147
+          },
+          "description": "Record 0.147 M PVP (MW ~40000) in EG concentration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "pvp_eg_volume_ml",
+            "value": 60
+          },
+          "description": "Record 60 mL PVP/EG solution volume",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "oil_bath_temperature_c",
+            "value": 151.5
+          },
+          "description": "Set oil bath temperature to 151.5 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "stir_speed_rpm",
+            "value": 260
+          },
+          "description": "Set magnetic stir bar speed to 260 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "preheat_duration_h",
+            "value": 1
+          },
+          "description": "Record 1 h preheat/stir duration prior to precursor injection",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "nanowire_growth_duration_h",
+            "value": 2
+          },
+          "description": "Record 2 h AgNW growth reaction duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "key": "wash_and_dispersion_solvents",
+            "value": "acetone_wash_then_ethanol_wash_and_dispersion"
+          },
+          "description": "Record sequential acetone and ethanol wash and final ethanol dispersion",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Start heated magnetic stirring for AgNW synthesis",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "duration_s": 2.5
+          },
+          "description": "Wait for AgNW nanowire synthesis reaction step",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_hotplate"
+          },
+          "description": "Stop hotplate stirrer to cool AgNW dispersion to room temperature",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hotplate",
+            "object_id": "spec_agnw_pvp_flask"
+          },
+          "description": "Unmount AgNW synthesis flask from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_agnw_pvp_flask",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place AgNW synthesis flask back on synthesis workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_agnw_pvp_flask",
+        "spec_cucl2_vial",
+        "spec_agno3_beaker"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "AgNW Precursor Liquid Dosing and Oil-Bath Synthesis"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab",
+      "methods_evidence": "A patterned mask was fabricated by laser-cutting a thin PI film affixed to a glass substrate. ... The endoskeleton and exoskeleton were fabricated using a Formlabs Form 4 SLA 3D printer to construct rigid structural components for integration with soft functional layers. ... The origami interface was prepared by laser engraving structural paper to locally reduce thickness and create hinge-like regions.",
+      "op_id": "op_3_pi_mask_sla_and_origami_fab",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid before loading substrate plate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Pick MIPM fabrication substrate and assembly coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Mount MIPM substrate coupon inside fabrication station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid prior to laser/SLA processing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "mask_fabrication",
+            "value": "laser_cut_PI_film_on_glass_substrate"
+          },
+          "description": "Configure laser cutting of thin polyimide (PI) film mask affixed to glass substrate",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "rigid_skeleton_printer",
+            "value": "Formlabs_Form_4_SLA_3D_printer"
+          },
+          "description": "Configure Formlabs Form 4 SLA 3D printing of rigid exoskeleton and endoskeleton segments",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "key": "origami_interface_process",
+            "value": "laser_engraved_structural_paper_hinges"
+          },
+          "description": "Configure laser engraving of structural paper for compliant origami hinge regions",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab"
+          },
+          "description": "Start PI mask laser cutting, SLA skeleton printing, and origami engraving",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "duration_s": 2.5
+          },
+          "description": "Wait for fabrication bay completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fab"
+          },
+          "description": "Stop fabrication station after mask and structural layer fabrication",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Open fabrication station lid to unload coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Unmount MIPM coupon with patterned PI mask and structural parts",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place MIPM coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab"
+          },
+          "description": "Close fabrication station lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mipm_coupon"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "PI Mask Laser Cutting, SLA Skeleton Printing and Origami Engraving"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_spin",
+      "methods_evidence": "The synthesized AgNW dispersion was then drop cast onto the masked glass slide and placed on a hot plate at 50°C to facilitate solvent evaporation. Once dried, the PI mask, along with the AgNW deposited on its surface, was peeled off, leaving behind the desired conductive pattern. Liquid PDMS (SYLGARD 184, Dow Inc.) was subsequently applied over the patterned AgNW, followed by spin coating to achieve a uniform film thickness. The AgNW/PDMS composite was thermally cured at 70°C for 1 hour. To enable strong interfacial bonding, both the PDMS surface and the prepared LCE ribbon were treated with air plasma for 20 s before being laminated together under pressure. Electrical connections were established by attaching copper wires to the ends of the conductive patterns using silver epoxy (MG Chemicals).",
+      "op_id": "op_4_pdms_sensing_spin_coating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_lce_precursor_and_uv_fixation",
+        "op_2_agnw_dosing_and_synthesis",
+        "op_3_pi_mask_sla_and_origami_fab"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin"
+          },
+          "description": "Open spin coater lid before loading masked/patterned AgNW coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Pick MIPM sensing coupon following PI mask patterning and AgNW drop-casting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Mount MIPM sensing coupon onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin"
+          },
+          "description": "Close spin coater lid prior to PDMS spin deposition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "key": "encapsulation_elastomer",
+            "value": "SYLGARD_184_liquid_PDMS"
+          },
+          "description": "Select SYLGARD 184 liquid PDMS for uniform sensing-layer spin coating",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "key": "pre_dry_hotplate_temp_c",
+            "value": 50
+          },
+          "description": "Record 50 C hot-plate evaporation temperature used prior to PI mask peel-off",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "key": "pdms_thermal_cure_temp_c",
+            "value": 70
+          },
+          "description": "Record 70 C post-spin PDMS thermal curing temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "key": "pdms_thermal_cure_duration_h",
+            "value": 1
+          },
+          "description": "Record 1 h PDMS thermal curing duration prior to 20 s air-plasma LCE lamination",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin"
+          },
+          "description": "Start PDMS spin coating to achieve uniform encapsulation film thickness",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "duration_s": 2
+          },
+          "description": "Wait for spin-coating deposition cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin"
+          },
+          "description": "Stop spin coater after PDMS film leveling",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin"
+          },
+          "description": "Open spin coater lid to unload encapsulated coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Unmount MIPM sensing coupon from spin coater chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place encapsulated MIPM coupon on fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mipm_coupon"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "PDMS Spin Coating over Patterned AgNW Sensing Layer"
+    },
+    {
+      "category": "calibration",
+      "control_role": "sensing_calibration",
+      "device_id": "dev_prober",
+      "methods_evidence": "Unless otherwise specified, all mechanical testing, sensing calibration, and actuation experiments were conducted under controlled laboratory conditions at room temperature (22° to 24°C) and ambient humidity (~40 to 50% relative humidity).",
+      "op_id": "op_5_sensing_calibration_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_pdms_sensing_spin_coating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to collect assembled MIPM coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Pick assembled MIPM coupon for ambient sensing calibration",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry MIPM coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Mount MIPM coupon onto electrical prober and DAQ station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ambient_temperature_range_c",
+            "value": "22-24"
+          },
+          "description": "Record controlled room temperature range (22 to 24 C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "relative_humidity_range_pct",
+            "value": "40-50"
+          },
+          "description": "Record controlled ambient relative humidity range (~40 to 50%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Run AgNW/PDMS sensing baseline calibration routine",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for sensing calibration stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read baseline sensing calibration output",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop calibration routine",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Unmount calibrated MIPM coupon from prober stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place calibrated MIPM coupon on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mipm_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Sensing Calibration Under Controlled Ambient Laboratory Conditions"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "Electrical signals generated during impact were collected using a digital oscilloscope. The MIPM was powered by a programmable DC power supply, and actuation was controlled via a microcontroller-based circuit. Drop-impact experiments were conducted using a free-fall setup, in which the test object was released from predefined heights. For quantitative impact measurements, drop heights ranging from 100 to 400 mm were investigated with repeated trials at each height. Pressure-sensitive paper (Fujifilm Prescale Low Pressure) was used to characterize the contact area and contact force, while an accelerometer was used to measure the peak acceleration.",
+      "op_id": "op_6_actuation_and_drop_impact_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_pdms_sensing_spin_coating",
+        "op_5_sensing_calibration_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Pick calibrated MIPM assembly coupon for actuation and drop-impact testing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Mount MIPM assembly coupon onto electrical actuation and impact DAQ rig",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "drop_height_range_mm",
+            "value": "100-400"
+          },
+          "description": "Set free-fall drop-impact height sweep (100 to 400 mm with repeated trials)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "actuation_power_and_control",
+            "value": "programmable_DC_power_supply_and_microcontroller_circuit"
+          },
+          "description": "Configure programmable DC power supply and microcontroller LCE actuation circuit",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "impact_signal_daq",
+            "value": "digital_oscilloscope_and_accelerometer"
+          },
+          "description": "Configure digital oscilloscope electrical sensing capture and peak-acceleration accelerometer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "contact_force_film",
+            "value": "Fujifilm_Prescale_Low_Pressure"
+          },
+          "description": "Configure Fujifilm Prescale Low Pressure film for contact area and force mapping",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ambient_temperature_range_c",
+            "value": "22-24"
+          },
+          "description": "Record controlled room temperature range (22 to 24 C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "relative_humidity_range_pct",
+            "value": "40-50"
+          },
+          "description": "Record controlled ambient relative humidity range (~40 to 50%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire oscilloscope impact signals and DC actuation response across drop trials",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for actuation and drop-impact DAQ sequence",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read oscilloscope and accelerometer impact response telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_prober"
+          },
+          "description": "Stop actuation and impact acquisition rig",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_mipm_coupon"
+          },
+          "description": "Unmount MIPM coupon from electrical prober and DAQ station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mipm_coupon",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place MIPM coupon onto characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mipm_coupon"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Active DC Actuation, Oscilloscope Sensing and Drop-Impact Characterization"
+    }
+  ],
+  "paper_id": "p_pmc13215205_morphing_skeleton",
+  "pmcid": "PMC13215205",
+  "required_controls": [
+    "sensing_calibration"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.15,
+      "name": "LCE Precursor Mixture Flask (RM257/Toluene/Catalyst)",
+      "specimen_id": "spec_lce_flask"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "AgNW Reaction Flask (60 mL 0.147 M PVP in EG)",
+      "specimen_id": "spec_agnw_pvp_flask"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "CuCl2 Catalyst Stock Vial (24 mM in EG)",
+      "specimen_id": "spec_cucl2_vial"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.16,
+      "name": "AgNO3 Precursor Beaker (60 mL 0.094 M in EG)",
+      "specimen_id": "spec_agno3_beaker"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.09,
+      "name": "MIPM Assembly Coupon (PI Mask, AgNW/PDMS, LCE, SLA/Origami)",
+      "specimen_id": "spec_mipm_coupon"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_fabrication",
+    "ws_characterization"
+  ],
+  "title": "Armadillo-inspired active morphing skeletons for soft machines",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13215205_morphing_skeleton",
+      "pmcid": "PMC13215205",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 100,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 57.56,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 64.45,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 72.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 105,
+          "sim_time_s": 60.04,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_fabrication"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_fabrication": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 71,
+        "mobile_step_count": 26,
+        "fixed_step_ratio": 0.732
+      }
+    }
+  }
+}

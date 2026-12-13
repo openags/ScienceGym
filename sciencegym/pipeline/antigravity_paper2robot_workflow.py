@@ -29,6 +29,7 @@ OUT_DIR = REPO_ROOT / 'tasks' / 'compiled_100'
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 EXT_CACHE_DIR = Path(r'F:\ScienceGym_hub\pmc_extractions_cache')
 EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+SKIP_FILE = EXT_CACHE_DIR / 'skipped_pmcids.json'
 
 
 async def _run_cli(*cli_args: str) -> dict | list:
@@ -272,9 +273,11 @@ async def convert_single_paper(
         critic_prompt = (
             f"You are Agent 5 (Scientific Fidelity & Anti-Template QA Critic) for ScienceGym.\n"
             f"Audit this COMPLETE, dual-mode physics-verified robotic experiment protocol digest against the original paper's Methods.\n"
-            f"Note: the digest lists ALL operations, specimens, parameters, liquid actions, buttons, controls, and Methods quotes without truncation.\n"
-            f"Score 1-5 on scientific fidelity (`fidelity_score_1_to_5`) and anti-template craftsmanship (`anti_template_score_1_to_5`), "
-            f"setting `approved=true` when fidelity >= 4 and anti_template >= 4.\n\n"
+            f"Note: ScienceGym abstracts a full paper into 4-6 robotic automation stages mapped onto its 33-device modular catalog "
+            f"(so co-parameterizing an unlisted specialty tool onto the closest catalog instrument and noting it in `declared_unknowns` is valid and expected). "
+            f"Focus strictly on: (a) faithful preservation of the paper's real experimental sequence & quantitative parameters, "
+            f"(b) real paper-specific specimens/reagents/controls without invented contradictory values, and (c) non-template craftsmanship.\n"
+            f"Score 1-5 on `fidelity_score_1_to_5` and `anti_template_score_1_to_5`; set `approved=true` when fidelity >= 4 and anti_template >= 4.\n\n"
             f"ORIGINAL PAPER: {paper['title']} ({paper['journal']} {paper['year']})\n"
             f"METHODS EXCERPT:\n{methods_text[:5500]}\n\n"
             f"COMPLETE VERIFIED PROTOCOL DIGEST:\n{_compact_protocol_digest(protocol)}"
@@ -285,17 +288,28 @@ async def convert_single_paper(
             role=f'Critic {pmcid}',
             model=model_tier,
         )
+        initial_fidelity = int(critique.get('fidelity_score_1_to_5', 0))
+        initial_anti_template = int(critique.get('anti_template_score_1_to_5', 0))
 
         critic_refined = False
-        if not critique.get('approved', True) or int(critique.get('fidelity_score_1_to_5', 5)) < 4:
+        if not critique.get('approved', True) or initial_fidelity < 4:
             refine_prompt = (
-                f"Agent 5 (Scientific QA Critic) scored your protocol fidelity={critique.get('fidelity_score_1_to_5')}/5, "
-                f"anti_template={critique.get('anti_template_score_1_to_5')}/5 and flagged these scientific fidelity issues:\n"
+                f"Agent 5 (Scientific QA Critic) scored your protocol fidelity={initial_fidelity}/5, "
+                f"anti_template={initial_anti_template}/5 and flagged these scientific fidelity issues:\n"
                 + '\n'.join(f'  - {iss}' for iss in critique.get('issues', []))
-                + "\n\nUpgrade the protocol to address these issues while keeping 100% dual-mode physical verifiability."
+                + "\n\nUpgrade the protocol to fix ALL scientific fidelity issues while keeping 100% dual-mode physical verifiability."
             )
             refined_proto = await architect(refine_prompt, protocol_schema)
             ver2 = await _verify_protocol_async(refined_proto)
+            # Give refined protocol 1 fast verification repair round if it had a minor skill/lid typo
+            if not ver2['passed']:
+                fix2_prompt = (
+                    "Your scientifically refined protocol had these Agent 4 verification errors:\n"
+                    + '\n'.join(f'  - {e}' for e in ver2['errors'])
+                    + "\nFix these technical errors while keeping ALL your scientific fidelity improvements."
+                )
+                refined_proto = await architect(fix2_prompt, protocol_schema)
+                ver2 = await _verify_protocol_async(refined_proto)
             if ver2['passed']:
                 protocol = refined_proto
                 ver = ver2
@@ -317,6 +331,8 @@ async def convert_single_paper(
             'round_1_passed': round_1_passed,
             'repair_rounds': repair_rounds,
             'critic_refined': critic_refined,
+            'initial_critic_fidelity': initial_fidelity,
+            'initial_critic_anti_template': initial_anti_template,
             'critic_approved': bool(critique.get('approved', True)),
             'critic_fidelity_score': int(critique.get('fidelity_score_1_to_5', 0)),
             'critic_anti_template_score': int(critique.get('anti_template_score_1_to_5', 0)),
@@ -354,23 +370,35 @@ max_repair_rounds = int(args.get('max_repair_rounds', 3))
 model_tier = str(args.get('model_tier', 'flash'))
 skip_existing = bool(args.get('skip_existing', True))
 
-existing_pmcids: list[str] = []
+existing_pmcids: set[str] = set()
+skipped_map: dict[str, str] = {}
+if SKIP_FILE.exists():
+    try:
+        skipped_map = json.loads(SKIP_FILE.read_text(encoding='utf-8'))
+    except Exception:
+        skipped_map = {}
 if skip_existing:
+    existing_pmcids.update(skipped_map.keys())
     for p in OUT_DIR.glob('*.json'):
         if p.stem in {'index', 'conversion_metrics'}:
             continue
         try:
             d = json.loads(p.read_text(encoding='utf-8'))
             if d.get('pmcid'):
-                existing_pmcids.append(str(d['pmcid']))
+                existing_pmcids.add(str(d['pmcid']))
         except Exception:
             pass
 
 phase('Fetch Full PMC Methods & Catalog Schema')
 cat = await _run_cli('catalog_guide')
-papers = await _run_cli('fetch_batch', '--batch-size', str(batch_size), '--exclude-json', json.dumps(existing_pmcids))
-with_methods = [p for p in papers if p.get('methods_chars', 0) >= 350]
-log(f'Fetched full Methods text for {len(with_methods)}/{len(papers)} diverse OA papers (skipping {len(existing_pmcids)} already certified).')
+papers = await _run_cli('fetch_batch', '--batch-size', str(batch_size), '--exclude-json', json.dumps(sorted(existing_pmcids)))
+with_methods = []
+for p in papers:
+    if p.get('methods_chars', 0) >= 350:
+        with_methods.append(p)
+    else:
+        skipped_map[str(p['pmcid'])] = 'no_methods'
+log(f'Fetched full Methods text for {len(with_methods)}/{len(papers)} diverse OA papers (skipping {len(existing_pmcids)} certified/skipped).')
 
 phase('5-Agent Closed-Loop Paper-to-Robot Synthesis')
 results = await parallel(
@@ -384,6 +412,12 @@ results = await parallel(
         model_tier=model_tier,
     ),
 )
+
+# Record skipped / safety-filtered / theoretical / unverified PMCIDs so future batches move cleanly to fresh papers
+for r in results:
+    if r.get('status') in {'skipped_no_methods', 'skipped_theoretical', 'error', 'failed_verification'}:
+        skipped_map[str(r['pmcid'])] = str(r.get('status'))
+SKIP_FILE.write_text(json.dumps(skipped_map, indent=2) + '\n', encoding='utf-8')
 
 phase('Aggregate Certified Benchmark Manifest & Metrics')
 certified = [r for r in results if r.get('status') == 'certified']

@@ -1,0 +1,892 @@
+{
+  "declared_unknowns": [
+    "Exact ELISA microplate format (e.g., 96-well vs 384-well), reader model, optical wavelengths, incubation times/temperatures, wash buffer compositions, and working liquid transfer volumes (100 uL/well simulated as standard 96-well assay volume)",
+    "Specific Fmoc-amino acid monomer quantities/masses, resin loading scale, and reaction vessel volumes beyond the Scheme 1 stoichiometric equivalents and 10 mL HFIP:DCM (3:7) cleavage volume",
+    "Intermediate purification, solvent evaporation, and serial dilution protocols converting synthesized bicyclic peptides 5a-5k into plated ELISA assay dilutions (abstracted onto spec_elisa_plate)",
+    "Exact ambient temperature (deg C) corresponding to room temperature (r.t.) steps and stirring speed (rpm) during the 12 h HATU/DIEA macrolactamization"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_plate_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1038/s42004-026-01886-y",
+  "initial_liquids_ul": {
+    "spec_eptifibatide_7_vial": {
+      "eptifibatide_7_assay_buffer": 500
+    },
+    "spec_rgdyk_6_vial": {
+      "rgdyk_6_assay_buffer": 500
+    }
+  },
+  "journal": "Communications Chemistry",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "a 20% piperidine in DMF for 10 min (twice); b Fmoc-AA-OH (4.0 eq.), TBTU (4.0 eq.), DIEA (12.0 eq.), DMF, 1 h; c 2 mg/ml I2 in DMF, N2, 2 h; d HFIP:DCM (3:7), 10 ml, r.t., 2 h",
+      "op_id": "op_1_spps_oxidation_cleavage",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation containing the fume hood synthesis reactor",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood synthesis reactor sash with empty hands",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_library_vial"
+          },
+          "description": "Pick 2-CTC resin synthesis vessel for bicyclic peptide library 5a-5k",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_library_vial"
+          },
+          "description": "Mount 2-CTC resin synthesis vessel inside N2-purged reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor sash before solid-phase coupling, oxidation, and cleavage",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "deprotection_piperidine_pct",
+            "value": 20
+          },
+          "description": "Set Fmoc deprotection reagent concentration to 20% piperidine in DMF (10 min, twice)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "coupling_fmoc_aa_equiv",
+            "value": 4
+          },
+          "description": "Set Scheme 1 step b stoichiometry: Fmoc-AA-OH (4.0 eq.), TBTU (4.0 eq.), DIEA (12.0 eq.), 1 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "oxidation_i2_mg_ml",
+            "value": 2
+          },
+          "description": "Set tryptathionine oxidation to 2 mg/mL I2 in DMF under N2 for 2 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "cleavage_hfip_dcm_ml",
+            "value": 10
+          },
+          "description": "Set resin cleavage volume to 10 mL HFIP:DCM (3:7) at r.t. for 2 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start automated SPPS cycles, N2-purged I2 oxidation, and HFIP:DCM cleavage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated SPPS, oxidation, and resin cleavage completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open reactor sash with empty hands after cleavage completion",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_library_vial"
+          },
+          "description": "Unmount cleaved linear peptide library 5a-5k vessel from reactor bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_library_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaved library 5a-5k vessel on ws_prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close reactor sash after unloading vessel",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_library_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Fmoc SPPS, I2 Oxidation, and Resin Cleavage (Library 5a-5k)"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_stirrer",
+      "methods_evidence": "e HATU (2.0 eq.), DIEA (2.2 eq.), 0 oC to r.t., 12 h; f TFA:TIPS:H2O (95:2.5:2.5), 30 min.",
+      "op_id": "op_2_macrolactamization_deprotection",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_spps_oxidation_cleavage"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ws_prep to retrieve cleaved peptide library 5a-5k vessel",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_library_vial"
+          },
+          "description": "Pick cleaved peptide library 5a-5k vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport library 5a-5k vessel to ws_process hotplate-stirrer station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_library_vial"
+          },
+          "description": "Mount library 5a-5k vessel onto stirring stage for solution-phase cyclization",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "cyclization_hatu_equiv",
+            "value": 2
+          },
+          "description": "Set HATU coupling stoichiometry to 2.0 eq. for macrolactamization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "cyclization_diea_equiv",
+            "value": 2.2
+          },
+          "description": "Set DIEA base stoichiometry to 2.2 eq. for macrolactamization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "cyclization_time_h",
+            "value": 12
+          },
+          "description": "Set macrolactamization duration to 12 h (0 oC to r.t.)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "global_deprotection_min",
+            "value": 30
+          },
+          "description": "Set TFA:TIPS:H2O (95:2.5:2.5) global side-chain deprotection time to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start solution-phase bicyclization and global deprotection stirring cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for bicyclization and global deprotection sequence completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_library_vial"
+          },
+          "description": "Unmount deprotected bicyclic octapeptide library 5a-5k vessel from stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_library_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place bicyclic peptide library 5a-5k vessel onto ws_process bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_library_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Solution-Phase Macrolactamization and Global Deprotection (5a-5k)"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "The inhibitory activity of these peptides towards six integrins (a5b1, avb3, avb5, avb6, aIIbb3, and avb8) was assessed employing an ELISA with integrin-extracellular matrix competing experiments (see Table 1). As reference compounds we used Kessler's c(RGDyK) (6) and the cyclic disulfide-bridged heptapeptide Eptifibatide (7) with specificities for avb3 and aIIbb3, respectively",
+      "op_id": "op_3_elisa_control_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_macrolactamization_deprotection"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ws_prep liquid handling deck for ELISA reference control dosing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "control_compounds_count",
+            "value": 2
+          },
+          "description": "Configure dosing for 2 reference peptide controls: c(RGDyK) (6) and Eptifibatide (7)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "integrin_subtypes_count",
+            "value": 6
+          },
+          "description": "Configure plate layout across 6 integrin subtypes (a5b1, avb3, avb5, avb6, aIIbb3, avb8)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling manifold before aspirating reference peptides",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh sterile tip for reference control c(RGDyK) (6)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "rgdyk_6_assay_buffer",
+            "source_id": "spec_rgdyk_6_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate Kessler's c(RGDyK) (6) reference control solution in assay buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ref_control_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense c(RGDyK) (6) control solution into designated reference wells of ELISA control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to Eptifibatide (7) control reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "eptifibatide_7_assay_buffer",
+            "source_id": "spec_eptifibatide_7_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate Eptifibatide (7) reference control solution in assay buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ref_control_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense Eptifibatide (7) control solution into designated reference wells of ELISA control plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to leave pipettor clean",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run automated plate mixing sequence for dosed control wells",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for control plate mixing cycle completion",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_rgdyk_6_vial",
+        "spec_eptifibatide_7_vial",
+        "spec_ref_control_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Liquid Handling of Reference Controls c(RGDyK) (6) and Eptifibatide (7)"
+    },
+    {
+      "category": "control_and_baseline",
+      "control_role": "reference",
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "As reference compounds we used Kessler's c(RGDyK) (6) and the cyclic disulfide-bridged heptapeptide Eptifibatide (7) with specificities for avb3 and aIIbb3, respectively ... reference 6 avb3 IC50 = 31.4 +/- 0.8 nM; reference 7 aIIbb3 IC50 = 2.4 +/- 0.5 nM.",
+      "op_id": "op_4_elisa_control_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_elisa_control_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ws_prep to collect dosed ELISA reference control plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_control_plate"
+          },
+          "description": "Pick dosed reference control and blank ELISA microplate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport reference control plate to ws_measure plate reader station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_control_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reference control plate onto ws_measure staging area to free gripper before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader lid with empty hands",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_control_plate"
+          },
+          "description": "Pick reference control plate from ws_measure staging area",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_control_plate"
+          },
+          "description": "Mount reference control plate onto microplate reader carrier",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader lid before baseline measurement",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "integrin_subtypes_count",
+            "value": 6
+          },
+          "description": "Set screened integrin subtype count to 6",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "control_6_avb3_ic50_nm",
+            "value": 31.4
+          },
+          "description": "Log reference c(RGDyK) (6) avb3 IC50 benchmark (31.4 nM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "control_7_aiibb3_ic50_nm",
+            "value": 2.4
+          },
+          "description": "Log reference Eptifibatide (7) aIIbb3 IC50 benchmark (2.4 nM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire ELISA baseline and c(RGDyK)/Eptifibatide reference control curves",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for microplate reader baseline scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read baseline and reference control optical signal",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader lid with empty hands after baseline scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_ref_control_plate"
+          },
+          "description": "Unmount reference control plate from reader carrier",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ref_control_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place reference control plate onto ws_measure bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader lid with empty hands",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ref_control_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Competitive ELISA Baseline with c(RGDyK) (6) and Eptifibatide (7) Controls"
+    },
+    {
+      "category": "biological_assay",
+      "control_role": null,
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "The inhibitory activity of these peptides towards six integrins (a5b1, avb3, avb5, avb6, aIIbb3, and avb8) was assessed employing an ELISA with integrin-extracellular matrix competing experiments (see Table 1). ... bicyclic octapeptides (5a-5k) ... compound 5j avb3 IC50 = 0.7 +/- 0.1 nM vs. 164 +/- 24.0 nM for aIIbb3.",
+      "op_id": "op_5_elisa_library_screening",
+      "requires_background_of": [
+        "dev_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_macrolactamization_deprotection",
+        "op_4_elisa_control_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ws_prep to retrieve competitive ELISA assay plate for library 5a-5k",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_elisa_plate"
+          },
+          "description": "Pick integrin-ECM competitive ELISA plate for bicyclic peptides 5a-5k",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport ELISA assay plate to ws_measure plate reader station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_elisa_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place ELISA assay plate onto ws_measure staging area to free gripper before opening lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader lid with empty hands",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_elisa_plate"
+          },
+          "description": "Pick ELISA assay plate from ws_measure staging area",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_elisa_plate"
+          },
+          "description": "Mount ELISA assay plate onto microplate reader carrier",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader lid before acquisition",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "integrin_subtypes_count",
+            "value": 6
+          },
+          "description": "Configure readout across 6 integrin subtypes (a5b1, avb3, avb5, avb6, aIIbb3, avb8)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "library_compounds_count",
+            "value": 11
+          },
+          "description": "Set library size parameter to 11 bicyclic octapeptides (5a-5k)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "lead_5j_avb3_ic50_nm",
+            "value": 0.7
+          },
+          "description": "Log lead peptide 5j avb3 IC50 target (0.7 nM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "lead_5j_aiibb3_ic50_nm",
+            "value": 164
+          },
+          "description": "Log lead peptide 5j aIIbb3 IC50 selectivity benchmark (164.0 nM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire competitive integrin-ECM ELISA inhibition readout for library 5a-5k",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2.5
+          },
+          "description": "Wait for microplate reader optical readout scan",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read competitive ELISA IC50 inhibition data across six integrins for 5a-5k",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader lid with empty hands for closeout",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_elisa_plate"
+          },
+          "description": "Unmount ELISA assay plate from reader carrier",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_elisa_plate",
+            "station_id": "ws_measure"
+          },
+          "description": "Place ELISA assay plate onto ws_measure bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_elisa_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Competitive Integrin-ECM ELISA Screening of Bicyclic Peptide Library 5a-5k"
+    }
+  ],
+  "paper_id": "p_pmc12901313_bicyclic_peptide",
+  "pmcid": "PMC12901313",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "2-CTC Resin & Bicyclic Octapeptide Library (5a-5k) Synthesis Vessel",
+      "specimen_id": "spec_library_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Reference Control c(RGDyK) (6) ELISA Buffer Stock Vial",
+      "specimen_id": "spec_rgdyk_6_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Reference Control Eptifibatide (7) ELISA Buffer Stock Vial",
+      "specimen_id": "spec_eptifibatide_7_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.09,
+      "name": "Integrin-ECM ELISA Reference Control & Blank 96-Well Plate",
+      "specimen_id": "spec_ref_control_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.09,
+      "name": "Integrin-ECM Competitive ELISA 96-Well Assay Plate (Library 5a-5k)",
+      "specimen_id": "spec_elisa_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Identification of an αvβ3-targeting bicyclic peptide with atypical norArg-Gly-Asp sequence",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Multichannel Micropipette",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Stainless Sample Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "initial_critic_fidelity": 3,
+    "initial_critic_anti_template": 3,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12901313_bicyclic_peptide",
+      "pmcid": "PMC12901313",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 5,
+      "raw_skill_steps": 77,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 82,
+          "sim_time_s": 55.03,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 82,
+          "sim_time_s": 62.62,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 82,
+          "sim_time_s": 75.69,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 89,
+          "sim_time_s": 66.92,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 5,
+        "fixed_step_count": 65,
+        "mobile_step_count": 19,
+        "fixed_step_ratio": 0.7738
+      }
+    }
+  }
+}

@@ -1,0 +1,2410 @@
+{
+  "declared_unknowns": [
+    "Instrument proxy: 'stiffness_tester' (tensile_tester) substitutes for the Anton Paar 25 mm parallel-plate shear-controlled rheometer; oscillatory shear frequency (Hz), strain amplitude (%), and test temperature (C) are not specified in the Methods excerpt.",
+    "Off-deck cell culture branch: cell line/type, seeding density, culture medium composition, incubator temperature (C), and CO2 percentage for the 24 h culture prior to fixation and RCI are omitted in the Methods excerpt and not executed on a separate culture incubator in this 5-device workcell.",
+    "Branch separation: the un-inverted colloidal-probe AFM nanoindentation branch (6 um polystyrene bead, 100 nm depth, 2 um/s velocity over 2 x 2 um2) is distinct from the fixed RCI-inverted liquid contact-mode AFM topography branch (op_6) and is not executed on the dehydrated, NOA63-cured backside.",
+    "PDMS curing temperature, curing duration, and vacuum degassing pressure/duration during replica moulding and double casting.",
+    "Plasma treatment gas, RF power (W), pressure, and exposure duration, plus exact ethanol treatment duration for convex PDMS double casting.",
+    "UV sterilization lamp wavelength/irradiance and exact liquid dispensing volumes for buffer washes, RGD coupling, blocking, fixation, immunostaining, and NOA63 optical adhesive.",
+    "Secondary antibody dilution ratio, incubation temperature, and exact Hoechst 33342 / phalloidin incubation temperatures.",
+    "Nitrogen drying flow rate/pressure and duration during RCI, plus coverslip pressing force and peel-off speed/angle.",
+    "AFM contact-mode scan rate (Hz), imaging setpoint force (nN), cantilever spring constants (MSCT, FESP-V2), liquid imaging buffer identity, and confocal laser excitation/emission wavelengths."
+  ],
+  "devices": [
+    {
+      "device_id": "pipetting_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "stiffness_tester",
+      "device_type": "tensile_tester",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "uv_fab_bay",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "confocal_scope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "afm_rig",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1038/s41467-026-76866-w",
+  "initial_liquids_ul": {
+    "reagent_plate_func": {
+      "blocking_reagent_0_2mm": 1000,
+      "ethanol_100pct": 1000,
+      "ethanol_70pct": 1000,
+      "noa63_uv_adhesive": 500,
+      "photolinker_0_5mg_ml": 1000,
+      "rgd_peptide_1mm_carb": 1000
+    },
+    "reagent_plate_stain": {
+      "anti_paxillin_1_250": 500,
+      "hoechst_33342_1ug_ml": 500,
+      "paraformaldehyde_4pct": 1000,
+      "phalloidin_af488_1_200": 500,
+      "secondary_af546_bsa": 500
+    },
+    "vial_pbs_wash": {
+      "pbs_1x": 5000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication_and_mechanical_control",
+      "control_role": "control",
+      "device_id": "stiffness_tester",
+      "methods_evidence": "Two different ratios of elastomer to curing agent were used for Sylgard 184, 1:10 and 1:30, resulting in Young's moduli of 1 MPa and 200 kPa, respectively. The mechanical properties of the PDMS substrates were characterized using small-amplitude oscillatory shear tests performed with an Anton Paar shear-controlled rheometer, equipped with a 25 mm diameter parallel plate geometry. Concave surfaces were formed by replica moulding against microlens arrays (Suss Microoptics) used as masters. Direct measurements of FA tilting were performed on mechanically stable PDMS substrates (200 and 1000 kPa).",
+      "op_id": "op_1_substrate_moulding_stiffness_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "stiffness_tester"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to prepare replica moulding bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open fabrication bay lid before loading curved PDMS dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick curved PDMS assay dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick curved microlens-moulded PDMS assay dish (1:10 ratio)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry curved PDMS dish to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount curved PDMS dish into replica moulding bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close fabrication bay lid prior to moulding cycle",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "sylgard_184_ratio",
+            "value": "1:10"
+          },
+          "description": "Set Sylgard 184 elastomer-to-curing-agent ratio to 1:10 (1 MPa / 1000 kPa)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Start replica moulding cycle against microlens array master",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for curved PDMS replica moulding cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open fabrication bay lid after moulding",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount moulded curved PDMS dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_process"
+          },
+          "description": "Set curved PDMS dish down briefly to close lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick curved PDMS dish to return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place curved PDMS dish at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "stiffness_tester"
+          },
+          "description": "Zero mechanical stiffness tester prior to control measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "duration_s": 1
+          },
+          "description": "Wait for mechanical tester zeroing to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick flat planar PDMS control dish (Sylgard 184 1:30, 200 kPa)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Mount flat PDMS control dish on mechanical tester",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "key": "sylgard_184_ratio",
+            "value": "1:30"
+          },
+          "description": "Record Sylgard 184 ratio 1:30 for flat 200 kPa control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "key": "target_youngs_modulus_kpa",
+            "value": 200
+          },
+          "description": "Set target Young's modulus verification to 200 kPa for 1:30 PDMS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "key": "plate_geometry_diameter_mm",
+            "value": 25
+          },
+          "description": "Set parallel-plate fixture diameter to 25 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "stiffness_tester"
+          },
+          "description": "Run mechanical stiffness verification on 1:30 flat PDMS control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "duration_s": 2
+          },
+          "description": "Wait for mechanical stiffness verification to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester"
+          },
+          "description": "Read verified 200 kPa modulus for flat PDMS control",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Unmount flat PDMS control dish from mechanical tester",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place flat PDMS control dish back at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick curved PDMS assay dish (Sylgard 184 1:10, 1000 kPa)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount curved PDMS assay dish on mechanical tester",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "key": "sylgard_184_ratio",
+            "value": "1:10"
+          },
+          "description": "Record Sylgard 184 ratio 1:10 for 1000 kPa (1 MPa) PDMS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "key": "target_youngs_modulus_kpa",
+            "value": 1000
+          },
+          "description": "Set target Young's modulus verification to 1000 kPa (1 MPa) for 1:10 PDMS",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "stiffness_tester"
+          },
+          "description": "Run mechanical stiffness verification on 1:10 PDMS substrate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "duration_s": 2
+          },
+          "description": "Wait for 1000 kPa PDMS stiffness verification to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester"
+          },
+          "description": "Read verified 1000 kPa modulus for 1:10 PDMS substrate",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "stiffness_tester",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount curved PDMS assay dish from mechanical tester",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place curved PDMS assay dish back at prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay"
+      ],
+      "station_id": "ws_prep",
+      "title": "Mould PDMS Substrates and Verify 200 and 1000 kPa Stiffness Controls"
+    },
+    {
+      "category": "surface_functionalization",
+      "control_role": null,
+      "device_id": "uv_fab_bay",
+      "methods_evidence": "The PDMS surfaces were first treated with a bifunctional photolinker, N-sulphosuccinimidyl-6-(4'-azido-2'-nitrophenylamino)hexanoate (sulpho-SANPAH 0.5 mg mL-1 in deionized water, Thermo Fisher Scientific), activated by UV light (50 W, 365 nm, Ted Pella Inc) for 20 min serving as a cross-linking agent for peptides immobilization. Following PBS washes, the substrates were incubated overnight at 4 C with a 1 mM RGD solution in 50 mM carbonate buffer (pH 8.5). Unreacted NHS groups were blocked using 0.2 mM ethanolamine (Sigma) at 4 C for 30 min.",
+      "op_id": "op_2_surface_functionalization_uv_activation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_substrate_moulding_stiffness_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Align to processing station before navigating to liquid-handling deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for photolinker dispensing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "pipetting_deck"
+          },
+          "description": "Prime pipetting station fluidics lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Load fresh pipette tip for 0.5 mg/mL photolinker",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "photolinker_0_5mg_ml",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL photolinker (0.5 mg/mL in DI water)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 200
+          },
+          "description": "Dispense photolinker onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "photolinker_0_5mg_ml",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL photolinker (0.5 mg/mL in DI water)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 200
+          },
+          "description": "Dispense photolinker onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Eject tip after photolinker dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to open UV bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV bay lid for flat PDMS control activation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to collect flat PDMS control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick photolinker-treated flat PDMS control dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry flat PDMS control dish to UV bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Mount flat PDMS control dish inside UV bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV bay lid prior to 365 nm photolinker activation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Set UV activation wavelength to 365 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_power_w",
+            "value": 50
+          },
+          "description": "Set UV activation power to 50 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "exposure_duration_min",
+            "value": 20
+          },
+          "description": "Set UV photolinker exposure time to 20 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Start 365 nm UV activation on flat PDMS control dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for flat PDMS control UV activation to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV bay lid after flat control activation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Unmount UV-activated flat PDMS control dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Set flat PDMS control dish down briefly to close lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick flat PDMS control dish to return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place UV-activated flat PDMS control dish at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to open UV bay for curved dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV bay lid for curved PDMS assay dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to collect curved PDMS assay dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick photolinker-treated curved PDMS assay dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry curved PDMS assay dish to UV bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount curved PDMS assay dish inside UV bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV bay lid prior to 365 nm activation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Set UV activation wavelength to 365 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_power_w",
+            "value": 50
+          },
+          "description": "Set UV activation power to 50 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "exposure_duration_min",
+            "value": 20
+          },
+          "description": "Set UV photolinker exposure time to 20 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Start 365 nm UV activation on curved PDMS assay dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for curved PDMS UV activation to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV bay lid after curved dish activation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount UV-activated curved PDMS assay dish",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_process"
+          },
+          "description": "Set curved PDMS dish down briefly to close UV bay lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick curved PDMS assay dish to return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place UV-activated curved PDMS dish at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Load fresh tip for PBS washes on both substrates",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS wash buffer for flat control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS wash onto UV-activated flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS wash buffer for curved assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS wash onto UV-activated curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to 1 mM RGD peptide solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "rgd_peptide_1mm_carb",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 1 mM RGD in 50 mM carbonate buffer (pH 8.5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 200
+          },
+          "description": "Dispense RGD solution onto flat PDMS control dish (4 C overnight coupling)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "rgd_peptide_1mm_carb",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 1 mM RGD in 50 mM carbonate buffer (pH 8.5)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 200
+          },
+          "description": "Dispense RGD solution onto curved PDMS assay dish (4 C overnight coupling)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to 0.2 mM ethanolamine blocking buffer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "blocking_reagent_0_2mm",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 0.2 mM blocking reagent (4 C, 30 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 200
+          },
+          "description": "Dispense blocking buffer onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "blocking_reagent_0_2mm",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL of 0.2 mM blocking reagent (4 C, 30 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 200
+          },
+          "description": "Dispense blocking buffer onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Eject tip after surface functionalization sequence",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay",
+        "reagent_plate_func",
+        "vial_pbs_wash"
+      ],
+      "station_id": "ws_process",
+      "title": "Photolinker UV Activation, PBS Wash, and RGD Peptide Coupling"
+    },
+    {
+      "category": "fixation_and_immunostaining",
+      "control_role": null,
+      "device_id": "pipetting_deck",
+      "methods_evidence": "After 24 h from culture, cells were washed twice in PBS, fixed for 20 min in 4% paraformaldehyde (Sigma), washed twice in PBS... Anti-paxillin monoclonal antibody (ab32084 Abcam, 1:250 dilution) was employed to visualize FAs... Paxillin antibody was incubated for 1.5 h at room temperature. After three washes with PBS 1x, the samples were incubated for 1 h with species-specific secondary antibodies conjugated with Alexa Fluor 546 and Alexa Fluor 488 (Invitrogen), diluted in 3% BSA/PBS 1x solution. Nuclei were stained with Hoechst 33342 (Invitrogen) at a concentration of 1 ug/ml for 15 min. To visualize actin filaments, cells were stained with Alexa Fluor 488 phalloidin (Invitrogen, A12379) at a dilution of 1:200 in PBS 1x for 1 h. Before inversion, cells were stained for paxillin.",
+      "op_id": "op_3_fixation_and_immunostaining",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_surface_functionalization_uv_activation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for post-culture fixation and immunostaining",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "post_culture_time_h",
+            "value": 24
+          },
+          "description": "Record 24 h post-culture harvest timepoint prior to fixation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "fixative_paraformaldehyde_pct",
+            "value": 4
+          },
+          "description": "Record 4% paraformaldehyde fixation concentration (20 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "anti_paxillin_dilution",
+            "value": "1:250"
+          },
+          "description": "Record anti-paxillin antibody dilution (1:250, 1.5 h at room temp)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck",
+            "key": "phalloidin_dilution",
+            "value": "1:200"
+          },
+          "description": "Record Alexa Fluor 488 phalloidin dilution (1:200 in PBS 1x, 1 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Load fresh tip for pre-fixation PBS wash on both dishes",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS 1x wash buffer for flat control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense pre-fixation PBS wash onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS 1x wash buffer for curved assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense pre-fixation PBS wash onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to 4% paraformaldehyde fixative",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "paraformaldehyde_4pct",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 4% paraformaldehyde fixative (20 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense 4% paraformaldehyde onto flat PDMS control dish prior to staining",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "paraformaldehyde_4pct",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 4% paraformaldehyde fixative (20 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense 4% paraformaldehyde onto curved PDMS assay dish prior to staining",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before post-fixation PBS washes",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL post-fixation PBS wash buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense post-fixation PBS wash onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL post-fixation PBS wash buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense post-fixation PBS wash onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to anti-paxillin (1:250) antibody",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "anti_paxillin_1_250",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL anti-paxillin primary antibody (1:250)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 150
+          },
+          "description": "Dispense anti-paxillin antibody onto fixed flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "anti_paxillin_1_250",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL anti-paxillin primary antibody (1:250)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 150
+          },
+          "description": "Dispense anti-paxillin antibody onto fixed curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before PBS 1x washes prior to secondary antibody",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS 1x wash buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS 1x wash onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS 1x wash buffer",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS 1x wash onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to Alexa Fluor 546 secondary antibody in 3% BSA/PBS 1x",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "secondary_af546_bsa",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Alexa Fluor 546 secondary antibody in 3% BSA/PBS 1x (spectrally orthogonal to 488 nm phalloidin)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 150
+          },
+          "description": "Dispense Alexa Fluor 546 secondary antibody onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "secondary_af546_bsa",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Alexa Fluor 546 secondary antibody in 3% BSA/PBS 1x",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 150
+          },
+          "description": "Dispense Alexa Fluor 546 secondary antibody onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to Hoechst 33342 nuclear stain (1 ug/mL)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "hoechst_33342_1ug_ml",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Hoechst 33342 nuclear stain (1 ug/mL, 15 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 150
+          },
+          "description": "Dispense Hoechst 33342 nuclear stain onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "hoechst_33342_1ug_ml",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Hoechst 33342 nuclear stain (1 ug/mL, 15 min)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 150
+          },
+          "description": "Dispense Hoechst 33342 nuclear stain onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to Alexa Fluor 488 phalloidin actin stain (1:200)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "phalloidin_af488_1_200",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Alexa Fluor 488 phalloidin (1:200 in PBS 1x, 1 h)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 150
+          },
+          "description": "Dispense Alexa Fluor 488 phalloidin onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "phalloidin_af488_1_200",
+            "source_id": "reagent_plate_stain",
+            "volume_ul": 150
+          },
+          "description": "Aspirate 150 uL Alexa Fluor 488 phalloidin (1:200 in PBS 1x, 1 h)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 150
+          },
+          "description": "Dispense Alexa Fluor 488 phalloidin onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Eject tip after fixation and immunostaining sequence",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay",
+        "reagent_plate_stain",
+        "vial_pbs_wash"
+      ],
+      "station_id": "ws_prep",
+      "title": "Fix 24 h Cells with 4% PFA and Execute Paxillin/Actin/Nuclear Staining"
+    },
+    {
+      "category": "sample_inversion_rci",
+      "control_role": null,
+      "device_id": "uv_fab_bay",
+      "methods_evidence": "...washed twice in PBS, rinsed with 70 and 100% ethanol for 30 s each and then dried in a flow of nitrogen. A droplet of UV optical adhesive (NOA63, Norland) was distributed on the sample and pressed with a coverslip. The sample was exposed to UV light (365 nm, 22 mW/cm2, Ted Pella Inc) for 5 min to solidify the adhesive. Then, the coverslip-attached adhesive was gently peeled off the PDMS substrates, exposing the backside of the cell. Direct measurements of FA tilting were performed on mechanically stable PDMS substrates (200 and 1000 kPa).",
+      "op_id": "op_4_reverse_cell_imprinting_uv_cure",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_fixation_and_immunostaining"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Align robot to processing station before navigating to prep deck",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for RCI dehydration and NOA63 adhesive dispensing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Load fresh tip for pre-dehydration PBS washes on both dishes",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS wash buffer for flat PDMS control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS wash onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "pbs_1x",
+            "source_id": "vial_pbs_wash",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL PBS wash buffer for curved PDMS assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense PBS wash onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to 70% ethanol rinse (30 s)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ethanol_70pct",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 70% ethanol rinse for flat control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense 70% ethanol rinse onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "ethanol_70pct",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 70% ethanol rinse for curved assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense 70% ethanol rinse onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to 100% ethanol rinse (30 s)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ethanol_100pct",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 100% ethanol rinse for flat control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 300
+          },
+          "description": "Dispense 100% ethanol rinse onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "ethanol_100pct",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 300
+          },
+          "description": "Aspirate 300 uL 100% ethanol rinse for curved assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 300
+          },
+          "description": "Dispense 100% ethanol rinse onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Change tip before switching to NOA63 UV optical adhesive",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "noa63_uv_adhesive",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL NOA63 UV optical adhesive for flat control dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_flat_ctrl",
+            "volume_ul": 100
+          },
+          "description": "Dispense NOA63 optical adhesive droplet onto flat PDMS control dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "noa63_uv_adhesive",
+            "source_id": "reagent_plate_func",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL NOA63 UV optical adhesive for curved assay dish",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "dish_pdms_curved_assay",
+            "volume_ul": 100
+          },
+          "description": "Dispense NOA63 optical adhesive droplet onto curved PDMS assay dish",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "pipetting_deck"
+          },
+          "description": "Eject tip after NOA63 adhesive dispensing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to open UV curing bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV curing bay lid for flat PDMS control RCI cure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick flat PDMS control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick NOA63-coated flat PDMS control dish (200 kPa)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry flat PDMS control dish to UV curing bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Mount flat PDMS control dish inside UV curing bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV curing bay lid prior to NOA63 solidification",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Set UV curing wavelength to 365 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_irradiance_mw_cm2",
+            "value": 22
+          },
+          "description": "Set UV curing irradiance to 22 mW/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_cure_duration_min",
+            "value": 5
+          },
+          "description": "Set NOA63 UV cure duration to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Start 365 nm UV curing of NOA63 on flat control dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for flat control NOA63 UV curing to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV curing bay lid after flat control curing",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Unmount cured RCI flat PDMS control assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Set flat control assembly down briefly to close UV bay lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV curing bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick cured RCI flat PDMS control dish to stage at measurement station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry cured RCI flat control dish to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place cured RCI flat control dish at measurement station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate back to processing station to open UV bay for curved dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV curing bay lid for curved PDMS assay RCI cure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to pick curved PDMS assay dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick NOA63-coated curved PDMS assay dish (1000 kPa)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry curved PDMS assay dish to UV curing bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount curved PDMS assay dish inside UV curing bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV curing bay lid prior to curved sample NOA63 curing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_wavelength_nm",
+            "value": 365
+          },
+          "description": "Set UV curing wavelength to 365 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_irradiance_mw_cm2",
+            "value": 22
+          },
+          "description": "Set UV curing irradiance to 22 mW/cm2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "key": "uv_cure_duration_min",
+            "value": 5
+          },
+          "description": "Set NOA63 UV cure duration to 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Start 365 nm UV curing of NOA63 on curved assay dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for curved assay NOA63 UV curing to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Open UV curing bay lid after curved sample curing",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount cured RCI curved PDMS assay assembly",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_process"
+          },
+          "description": "Set curved assay dish down briefly to close UV bay lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "uv_fab_bay"
+          },
+          "description": "Close UV curing bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick cured RCI curved assay dish to stage at measurement station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry cured RCI curved assay dish to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_measure"
+          },
+          "description": "Place cured RCI curved assay dish at measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay",
+        "reagent_plate_func",
+        "vial_pbs_wash"
+      ],
+      "station_id": "ws_process",
+      "title": "Dehydrate and UV-Cure NOA63 Optical Adhesive for RCI Inversion"
+    },
+    {
+      "category": "optical_confocal_metrology",
+      "control_role": null,
+      "device_id": "confocal_scope",
+      "methods_evidence": "To scan the backside of cells, we used a commercial AFM (JPK Nanowizard II AFM, JPK Instruments) to image the cell basal side mounted on a 700 LSM confocal microscope (Carl Zeiss). Fluorescence images used for correlation with AFM measurements were acquired after inversion using a Zeiss 40x water-immersion objective.",
+      "op_id": "op_5_correlative_confocal_fluorescence_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "confocal_scope"
+      ],
+      "requires_ops": [
+        "op_4_reverse_cell_imprinting_uv_cure"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station where RCI samples are staged",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "confocal_scope"
+          },
+          "description": "Align 700 LSM confocal stage prior to fluorescence acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for confocal stage alignment to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick inverted RCI flat PDMS control dish from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Mount inverted RCI flat PDMS control dish on confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "key": "objective_magnification",
+            "value": "40x_water_immersion"
+          },
+          "description": "Select Zeiss 40x water-immersion objective",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "confocal_scope"
+          },
+          "description": "Capture 40x water-immersion fluorescence image on flat control dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "duration_s": 2
+          },
+          "description": "Wait for flat control confocal fluorescence capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope"
+          },
+          "description": "Read flat control confocal fluorescence dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Unmount flat PDMS control dish from confocal stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place flat PDMS control dish back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick inverted RCI curved PDMS assay dish from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount inverted RCI curved PDMS assay dish on confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "key": "objective_magnification",
+            "value": "40x_water_immersion"
+          },
+          "description": "Select Zeiss 40x water-immersion objective",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "confocal_scope"
+          },
+          "description": "Capture 40x water-immersion fluorescence image on curved assay dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "duration_s": 2
+          },
+          "description": "Wait for curved assay confocal fluorescence capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope"
+          },
+          "description": "Read curved assay confocal fluorescence dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "confocal_scope",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount curved PDMS assay dish from confocal stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_measure"
+          },
+          "description": "Place curved PDMS assay dish back on measurement bench for AFM transfer",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire 40x Water-Immersion Confocal Fluorescence Images on RCI Samples"
+    },
+    {
+      "category": "afm_metrology",
+      "control_role": null,
+      "device_id": "afm_rig",
+      "methods_evidence": "To scan the backside of cells, we used a commercial AFM (JPK Nanowizard II AFM, JPK Instruments) to image the cell basal side mounted on a 700 LSM confocal microscope (Carl Zeiss). Fixed cells were scanned in liquid in contact mode using triangular shaped, reflective gold-coated silicon nitride cantilevers (MSCT, Bruker) or with rectangular silicon cantilevers (FESP-V2, Bruker).",
+      "op_id": "op_6_afm_liquid_contact_topography",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "afm_rig"
+      ],
+      "requires_ops": [
+        "op_5_correlative_confocal_fluorescence_imaging"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station to open AFM enclosure",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Open AFM enclosure lid for flat control dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick inverted RCI flat PDMS control dish from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Mount inverted RCI flat PDMS control dish on AFM liquid-mode stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Close AFM enclosure lid prior to cantilever alignment and contact-mode scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "key": "scan_mode",
+            "value": "liquid_contact_mode"
+          },
+          "description": "Set AFM imaging mode to liquid contact mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "key": "cantilever_model",
+            "value": "MSCT_or_FESP_V2"
+          },
+          "description": "Specify MSCT or FESP-V2 contact-mode cantilever",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "afm_rig"
+          },
+          "description": "Align JPK Nanowizard II AFM cantilever photodiode before capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM cantilever alignment to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "afm_rig"
+          },
+          "description": "Acquire liquid contact-mode AFM basal topography on flat control dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for flat control AFM contact-mode topography scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Read flat control AFM basal topography height matrix z(x,y)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Open AFM enclosure lid after flat control scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Unmount flat PDMS control dish from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_measure"
+          },
+          "description": "Place flat PDMS control dish on measurement bench while closing AFM lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Open AFM enclosure lid for curved assay dish",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick inverted RCI curved PDMS assay dish from measurement bench",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Mount inverted RCI curved PDMS assay dish on AFM liquid-mode stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Close AFM enclosure lid prior to curved assay contact-mode scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "key": "scan_mode",
+            "value": "liquid_contact_mode"
+          },
+          "description": "Set AFM imaging mode to liquid contact mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "key": "cantilever_model",
+            "value": "MSCT_or_FESP_V2"
+          },
+          "description": "Specify MSCT or FESP-V2 contact-mode cantilever",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "afm_rig"
+          },
+          "description": "Acquire liquid contact-mode AFM basal topography on curved assay dish",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "duration_s": 3
+          },
+          "description": "Wait for curved assay AFM contact-mode topography scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Read curved assay AFM basal topography height matrix z(x,y)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Open AFM enclosure lid after curved assay scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig",
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Unmount curved PDMS assay dish from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_measure"
+          },
+          "description": "Place curved PDMS assay dish down briefly to close AFM lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "afm_rig"
+          },
+          "description": "Close AFM enclosure lid for clean experiment closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl"
+          },
+          "description": "Pick flat PDMS control dish for return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to store flat PDMS control dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_flat_ctrl",
+            "station_id": "ws_prep"
+          },
+          "description": "Place flat PDMS control dish at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate back to measurement station to collect curved assay dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay"
+          },
+          "description": "Pick curved PDMS assay dish for return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for final sample storage",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "dish_pdms_curved_assay",
+            "station_id": "ws_prep"
+          },
+          "description": "Place curved PDMS assay dish at prep station with empty hands",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "dish_pdms_flat_ctrl",
+        "dish_pdms_curved_assay"
+      ],
+      "station_id": "ws_measure",
+      "title": "Acquire Liquid Contact-Mode AFM Basal Topography on RCI Samples"
+    }
+  ],
+  "paper_id": "p_pmc13601540_curvature_mechanosensing",
+  "pmcid": "PMC13601540",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Flat Planar PDMS Control Dish (Sylgard 184 1:30, 200 kPa)",
+      "specimen_id": "dish_pdms_flat_ctrl"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "Curved Microlens-Moulded PDMS Assay Dish (Sylgard 184 1:10, 1000 kPa)",
+      "specimen_id": "dish_pdms_curved_assay"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "Functionalization and RCI Reagent Source Microplate",
+      "specimen_id": "reagent_plate_func"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "Fixative and Immunostaining Reagent Microplate",
+      "specimen_id": "reagent_plate_stain"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "PBS 1x Wash Buffer Vial",
+      "specimen_id": "vial_pbs_wash"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Substrate curvature and stiffness equivalence in governing cell mechanosensing",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Precision Air-Displacement Micropipette",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Fine-Tip Non-Magnetic Coverslip Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "vacuum_pen",
+      "name": "Cleanroom Substrate Vacuum Pen",
+      "tool_id": "tool_vacuum_pen"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 2,
+    "critic_refined": true,
+    "initial_critic_fidelity": 2,
+    "initial_critic_anti_template": 4,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13601540_curvature_mechanosensing",
+      "pmcid": "PMC13601540",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 263,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 275,
+          "sim_time_s": 219.47,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 275,
+          "sim_time_s": 249.78,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 275,
+          "sim_time_s": 302.06,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 299,
+          "sim_time_s": 236.02,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 20,
+        "fixed_step_count": 203,
+        "mobile_step_count": 85,
+        "fixed_step_ratio": 0.7049
+      }
+    }
+  }
+}

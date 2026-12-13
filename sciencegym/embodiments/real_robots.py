@@ -260,7 +260,7 @@ def _build_franka_panda(
     for j in joints:
         if j['name'] in ik_joints:
             act_lines.append(
-                f'    <position name="act_{j["name"]}" joint="{j["name"]}" kp="320" kv="32" ctrlrange="{j["range"]}" forcerange="-87 87"/>'
+                f'    <position name="act_{j["name"]}" joint="{j["name"]}" kp="800" kv="52" ctrlrange="{j["range"]}" forcerange="-180 180"/>'
             )
         elif j['name'] in grip_joints:
             act_lines.append(
@@ -564,7 +564,7 @@ def _build_unitree_g1(
                 'ee_site': r_site,
                 'joints': r_arm_j,
                 'grip': r_grip_j,
-                'neutral_q': [-0.35, -0.25, 0.0, 0.90, 0.0, 0.0, 0.0],
+                'neutral_q': [-0.55, -0.22, 0.0, -0.25, 0.0, 0.0, 0.0],
                 'grip_open': 0.05,
                 'grip_closed': 0.95,
                 'weld_relpose': '0.135 -0.015 -0.015 1 0 0 0',
@@ -575,7 +575,7 @@ def _build_unitree_g1(
                 'ee_site': l_site,
                 'joints': l_arm_j,
                 'grip': l_grip_j,
-                'neutral_q': [-0.35, 0.25, 0.0, 0.90, 0.0, 0.0, 0.0],
+                'neutral_q': [-0.55, 0.22, 0.0, -0.25, 0.0, 0.0, 0.0],
                 'grip_open': -0.05,
                 'grip_closed': -0.95,
                 'weld_relpose': '0.135 0.015 -0.015 1 0 0 0',

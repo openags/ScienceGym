@@ -1,0 +1,1428 @@
+{
+  "declared_unknowns": [
+    "Pre-alloyed powder synthesis parameters, particle size distribution, and ink formulation (binder, solvent, dispersant, solid loading, viscosity)",
+    "Ink-extrusion printer model and printing settings (nozzle diameter, extrusion pressure, print speed, layer height, substrate material)",
+    "Debinding temperature schedule, heating rate, dwell time, and atmosphere/vacuum parameters",
+    "Sintering furnace ramp rates, atmosphere/inert gas or vacuum level, and Te-vapor containment/crucible setup",
+    "Diffusion bonding temperature, applied uniaxial pressure, duration, and atmosphere for joining LaTe1.47 to Ni",
+    "Metallographic preparation protocol (mounting resin, grinding/polishing grits, lubricants)",
+    "SEM instrument model, accelerating voltage, working distance, detector type, and magnifications",
+    "XRD instrument model, radiation wavelength, 2theta scan range, step size, and scan speed",
+    "Seebeck coefficient, thermal/electrical transport (zT at 1250 K), and creep testing instrument models, applied stresses, temperatures, and atmospheres",
+    "Physical specimen dimensions and exact geometric dimensions of planar, wavy, and ribbed interfaces"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_fabrication"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_thermal"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_thermal"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-026-72616-0",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_printer",
+      "methods_evidence": "LaTe1.47 legs are created by ink-extrusion printing of pre-alloyed powders, followed by debinding and sintering at high temperature; ... Furthermore, the ink printing methodology enables printing and diffusion bonding of non-flat interfaces between a LaTe1.47 leg and a Ni electrode",
+      "op_id": "op_01_ink_extrusion_printing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to the fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "composition_target",
+            "value": "LaTe1.47"
+          },
+          "description": "Select pre-alloyed LaTe1.47 extrusion ink composition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "interface_geometry",
+            "value": "ribbed_interlocking"
+          },
+          "description": "Configure ribbed non-flat interlocking Ni-interface geometry",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open fabrication printer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Pick up LaTe1.47 green-body coupon substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Mount LaTe1.47 substrate onto printing build stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close fabrication printer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_printer"
+          },
+          "description": "Start ink-extrusion printing of LaTe1.47 leg with ribbed Ni-interface features",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for ink-extrusion printing of LaTe1.47 leg to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open fabrication printer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Unmount printed LaTe1.47 leg specimen from printer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close fabrication printer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place printed LaTe1.47 leg specimen back onto fabrication workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "key": "composition_target",
+            "value": "LaTe1.45"
+          },
+          "description": "Switch pre-alloyed extrusion ink composition to LaTe1.45 comparison control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open fabrication printer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Pick up LaTe1.45 comparison substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Mount LaTe1.45 substrate onto printing build stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close fabrication printer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_printer"
+          },
+          "description": "Start ink-extrusion printing of LaTe1.45 comparison leg",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for ink-extrusion printing of LaTe1.45 comparison leg to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Open fabrication printer enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Unmount printed LaTe1.45 comparison specimen from printer stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_printer"
+          },
+          "description": "Close fabrication printer enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl",
+            "station_id": "ws_fabrication"
+          },
+          "description": "Place printed LaTe1.45 comparison specimen back onto fabrication workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_late147_leg",
+        "spec_late145_ctrl"
+      ],
+      "station_id": "ws_fabrication",
+      "title": "Ink-Extrusion Printing of LaTe1.47 and LaTe1.45 Thermoelectric Legs"
+    },
+    {
+      "category": "synthesis",
+      "control_role": "sintering_control",
+      "device_id": "dev_furnace",
+      "methods_evidence": "To maximize powder densification while mitigating Te sublimation and oxidation, pressure-less sintering for 2 and 8 h at 1400 °C and 0.5 h at 1450 °C was conducted on Ca-doped ink-cast samples with a composition of La2.22Ca0.78Te4.",
+      "op_id": "op_02_sintering_optimization_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_ink_extrusion_printing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to retrieve Ca-doped ink-cast control sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Pick up Ca-doped La2.22Ca0.78Te4 sintering control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "sinter_temp_c",
+            "value": 1400
+          },
+          "description": "Set pressure-less sintering target temperature to 1400 °C (optimal condition vs 1450 °C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "dwell_time_h",
+            "value": 8
+          },
+          "description": "Set sintering dwell duration to 8 h (optimal condition vs 2 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "pressure_mode",
+            "value": "pressureless"
+          },
+          "description": "Set furnace mode to pressure-less sintering to mitigate Te sublimation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Load Ca-doped La2.22Ca0.78Te4 control specimen into tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start pressure-less sintering cycle at 1400 °C for 8 h",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for debinding and pressure-less sintering cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Unload sintered Ca-doped La2.22Ca0.78Te4 control specimen from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ca_doped_green",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place sintered Ca-doped control specimen on thermal workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ca_doped_green"
+      ],
+      "station_id": "ws_thermal",
+      "title": "Pressure-less Sintering Optimization on Ca-Doped La2.22Ca0.78Te4 Control"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "The LaTe1.47 composition demonstrates greater powder sintering compared to the LaTe1.45 composition despite the overall volumetric shrinkage during debinding and sintering of both samples being similar (39.6 and 38.6%, respectively). ... The first step of the simulation involves uniform cooling of the entire leg/electrode assembly from 1273 to 298 K to model the residual stresses that build up during cooling, after diffusional bonding.",
+      "op_id": "op_03_sintering_and_diffusion_bonding",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_02_sintering_optimization_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to retrieve printed LaTe1.47 leg",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Pick up printed LaTe1.47 leg with ribbed Ni electrode coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "sinter_temp_c",
+            "value": 1400
+          },
+          "description": "Set optimal sintering temperature to 1400 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "dwell_time_h",
+            "value": 8
+          },
+          "description": "Set optimal sintering dwell time to 8 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "bonding_cooling_start_k",
+            "value": 1273
+          },
+          "description": "Set post-bonding cooling start temperature to 1273 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "bonding_cooling_end_k",
+            "value": 298
+          },
+          "description": "Set post-bonding cooling end temperature to 298 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Load LaTe1.47 leg assembly into tube furnace for sintering and diffusion bonding",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start debinding, sintering (38.6% shrinkage), and Ni diffusion bonding cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for sintering and diffusion-bonding cooling cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Unload sintered and diffusion-bonded LaTe1.47 leg assembly from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place sintered LaTe1.47 leg assembly on thermal workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to retrieve LaTe1.45 comparison coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Pick up printed LaTe1.45 comparison coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Load LaTe1.45 comparison coupon into tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start debinding and sintering cycle for LaTe1.45 (39.6% shrinkage)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 3
+          },
+          "description": "Wait for LaTe1.45 sintering cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Unload sintered LaTe1.45 comparison coupon from furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place sintered LaTe1.45 comparison coupon on thermal workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_late147_leg",
+        "spec_late145_ctrl"
+      ],
+      "station_id": "ws_thermal",
+      "title": "Debinding, Optimal Sintering (1400 °C, 8 h), and Ni Diffusion Bonding"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "Through ImageJ analysis on cross-sectional SEM micrographs, shown in Figure S3, normalized XRD patterns, provided in Figure S4, and measurements of the Seebeck coefficient, shown in Figure S5, we conclude that sintering for 8 h at 1400 °C provides the optimal conditions to maximize densification and the Seebeck coefficient performance while minimizing oxide content.",
+      "op_id": "op_04_xrd_phase_analysis",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_03_sintering_and_diffusion_bonding"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align and calibrate X-ray diffractometer optics prior to phase scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD goniometer alignment to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "normalization_mode",
+            "value": "normalized_intensity"
+          },
+          "description": "Configure normalized XRD pattern acquisition to assess oxide impurity content",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal workstation to retrieve sintered Ca-doped control sample",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Pick up sintered Ca-doped La2.22Ca0.78Te4 control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Mount Ca-doped La2.22Ca0.78Te4 specimen onto XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire normalized XRD diffraction pattern for Ca-doped specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD scan acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read normalized XRD phase and oxide content spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_ca_doped_green"
+          },
+          "description": "Unmount Ca-doped specimen from XRD sample stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_ca_doped_green",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place Ca-doped specimen on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal workstation to retrieve sintered LaTe1.47 leg assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Pick up sintered LaTe1.47 leg assembly",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Mount sintered LaTe1.47 leg specimen onto XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire normalized XRD diffraction pattern for LaTe1.47 leg",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for XRD scan acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read normalized XRD phase purity data for LaTe1.47 leg",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Unmount LaTe1.47 leg specimen from XRD sample stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place LaTe1.47 leg specimen on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ca_doped_green",
+        "spec_late147_leg"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Normalized XRD Phase and Oxide Content Analysis"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem",
+      "methods_evidence": "Through ImageJ analysis on cross-sectional SEM micrographs, shown in Figure S3, normalized XRD patterns, provided in Figure S4, and measurements of the Seebeck coefficient, shown in Figure S5, we conclude that sintering for 8 h at 1400 °C provides the optimal conditions to maximize densification and the Seebeck coefficient performance while minimizing oxide content.",
+      "op_id": "op_05_sem_microstructure_porosity",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [
+        "op_04_xrd_phase_analysis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "description": "Align electron beam and focus calibration on benchtop SEM",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1.5
+          },
+          "description": "Wait for SEM beam alignment to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "analysis_mode",
+            "value": "cross_section_porosity_imagej"
+          },
+          "description": "Set cross-sectional SEM imaging mode for ImageJ porosity and densification analysis",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Pick up sintered LaTe1.47 leg assembly from characterization workstation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Mount LaTe1.47 cross-section assembly onto SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture cross-sectional SEM micrograph of LaTe1.47 leg and Ni interface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM micrograph capture to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM porosity and densification micrograph metrics for LaTe1.47",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Unmount LaTe1.47 leg assembly from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place LaTe1.47 leg assembly on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal workstation to retrieve sintered LaTe1.45 comparison coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Pick up sintered LaTe1.45 comparison coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate back to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Mount LaTe1.45 comparison coupon onto SEM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "description": "Capture cross-sectional SEM micrograph of LaTe1.45 pore morphology",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "description": "Wait for SEM micrograph capture to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Read SEM porosity comparison data for LaTe1.45",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Open SEM specimen chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_late145_ctrl"
+          },
+          "description": "Unmount LaTe1.45 comparison coupon from SEM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "description": "Close SEM specimen chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_late145_ctrl",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place LaTe1.45 comparison coupon on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_late147_leg",
+        "spec_late145_ctrl"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Cross-Sectional SEM Microstructure and Porosity Analysis"
+    },
+    {
+      "category": "characterization",
+      "control_role": "reference",
+      "device_id": "dev_prober",
+      "methods_evidence": "LaTe1.47 thermoelectric figure of merit zT = 1.49 ± 0.24 at 1250 K; dense hot-pressed LaTe1.46 diffusional creep stress exponent n = 1.9. ... Additionally, the creep properties used from Fig. 5 were measured on dense, hot-pressed LaTe1.46.",
+      "op_id": "op_06_seebeck_zt_benchmark",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_05_sem_microstructure_porosity"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate to thermal workstation hosting the thermoelectric probe station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical probe and source-measure channels prior to Seebeck/zT testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical probe calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "measurement_temp_k",
+            "value": 1250
+          },
+          "description": "Set high-temperature thermoelectric evaluation target to 1250 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "creep_stress_exponent_n",
+            "value": 1.9
+          },
+          "description": "Record reference diffusional creep stress exponent n = 1.9 for thermomechanical correlation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "station_id": "ws_fabrication"
+          },
+          "description": "Navigate to fabrication workstation to retrieve dense hot-pressed LaTe1.46 reference specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late146_ref"
+          },
+          "description": "Pick up dense hot-pressed LaTe1.46 reference benchmark specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate back to thermal workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_late146_ref"
+          },
+          "description": "Mount dense hot-pressed LaTe1.46 reference specimen onto probe station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire benchmark Seebeck and thermoelectric transport measurements on LaTe1.46 reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for high-temperature transport acquisition on LaTe1.46 reference to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read benchmark transport and zT reference data for hot-pressed LaTe1.46",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_late146_ref"
+          },
+          "description": "Unmount dense hot-pressed LaTe1.46 reference specimen from probe station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_late146_ref",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place LaTe1.46 reference specimen onto thermal workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to characterization workstation to retrieve ink-extruded LaTe1.47 leg assembly",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Pick up ink-extruded LaTe1.47 leg assembly",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_thermal"
+          },
+          "description": "Navigate back to thermal workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Mount ink-extruded LaTe1.47 leg onto probe station for 1250 K zT evaluation",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire Seebeck coefficient and zT (1.49 ± 0.24 at 1250 K) on ink-extruded LaTe1.47 leg",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "description": "Wait for high-temperature Seebeck and zT acquisition on LaTe1.47 leg to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read measured Seebeck coefficient and figure-of-merit zT for LaTe1.47 leg",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_late147_leg"
+          },
+          "description": "Unmount LaTe1.47 leg assembly from probe station",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_late147_leg",
+            "station_id": "ws_thermal"
+          },
+          "description": "Place LaTe1.47 leg assembly onto thermal workstation for clean experiment closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_late146_ref",
+        "spec_late147_leg"
+      ],
+      "station_id": "ws_thermal",
+      "title": "High-Temperature Seebeck and zT Benchmarking against Dense LaTe1.46"
+    }
+  ],
+  "paper_id": "p_pmc13350995_la3te4_thermoelectric",
+  "pmcid": "PMC13350995",
+  "required_controls": [
+    "sintering_control",
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.045,
+      "name": "Ink-extruded LaTe1.47 leg with ribbed Ni electrode coupon",
+      "specimen_id": "spec_late147_leg"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.044,
+      "name": "Ink-extruded LaTe1.45 composition comparison coupon",
+      "specimen_id": "spec_late145_ctrl"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.038,
+      "name": "Ink-cast Ca-doped La2.22Ca0.78Te4 sintering trial coupon",
+      "specimen_id": "spec_ca_doped_green"
+    },
+    {
+      "initial_station_id": "ws_fabrication",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Dense hot-pressed LaTe1.46 reference benchmark",
+      "specimen_id": "spec_late146_ref"
+    }
+  ],
+  "stations": [
+    "ws_fabrication",
+    "ws_thermal",
+    "ws_characterization"
+  ],
+  "title": "Extrusion-printed La3-xTe4 legs with interlocking Ni electrode for high-temperature thermoelectric devices",
+  "tools": [
+    {
+      "home_station_id": "ws_thermal",
+      "kind": "tweezers",
+      "name": "Alumina high-temperature specimen tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "initial_critic_fidelity": 4,
+    "initial_critic_anti_template": 5,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc13350995_la3te4_thermoelectric",
+      "pmcid": "PMC13350995",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 148,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 160,
+          "sim_time_s": 124.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 160,
+          "sim_time_s": 141.44,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 160,
+          "sim_time_s": 168.85,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 176,
+          "sim_time_s": 150.09,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_thermal",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_fabrication"
+        ],
+        "station_owner": {
+          "ws_thermal": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_fabrication": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 113,
+        "mobile_step_count": 54,
+        "fixed_step_ratio": 0.6766
+      }
+    }
+  }
+}
