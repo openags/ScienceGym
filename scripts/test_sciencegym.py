@@ -192,6 +192,32 @@ def test_xpolicylab_websocket_roundtrip() -> None:
     print('[PASS] XPolicyLab-compatible WebSocket + MessagePack Client/Server roundtrip verified')
 
 
+def test_dual_mode_deployment() -> None:
+    """Verify both `all_mobile` and `hybrid_workcell` multi-robot modes across flagships + OpenUSD."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for pid in list_available_papers(tier='flagship'):
+            for mode in ('all_mobile', 'hybrid_workcell'):
+                usd_p = Path(tmp) / f'{pid}_{mode}.usda'
+                env = make_env(
+                    pid,
+                    backend='isaacsim',
+                    embodiment='wheeled_humanoid',
+                    deployment_mode=mode,
+                    backend_kwargs={'usd_export_path': usd_p},
+                )
+                res, _ = run_oracle(env)
+                assert res.passed, f'{pid}/{mode} failed: {res.failure_reason}'
+                mjcf, rmeta = compile_scene_to_mjcf(env.scene_ir, env.embodiment)
+                assert len(rmeta['robots']) == env.deployment_plan['robot_count']
+                if mode == 'hybrid_workcell':
+                    assert env.deployment_plan['fixed_arm_count'] >= 1
+                    assert env.deployment_plan['handoff_count'] >= 1
+                    assert 'HandoffBay_' in usd_p.read_text(encoding='utf-8')
+                    assert 'handoff_pad_' in mjcf
+                env.close()
+    print('[PASS] Dual-mode deployment (all_mobile vs hybrid_workcell + Handoff Bays + MJCF/OpenUSD) verified')
+
+
 if __name__ == '__main__':
     assert set(list_backends()) == {'isaacsim', 'kinematic', 'mujoco'}
     assert {'fixed_arm', 'mobile_manipulator', 'wheeled_humanoid', 'legged_humanoid'}.issubset(set(list_embodiments()))
@@ -199,6 +225,7 @@ if __name__ == '__main__':
     test_all_curated_and_flagship_papers()
     test_cooling_all_11_branches()
     test_heterogeneous_embodiment_boundaries()
+    test_dual_mode_deployment()
     test_interruption_recovery_and_dual_backend_exports()
     test_xpolicylab_websocket_roundtrip()
-    print('\nALL SCIENCEGYM UNIFIED ARCHITECTURE TESTS PASSED (6/6)')
+    print('\nALL SCIENCEGYM UNIFIED ARCHITECTURE TESTS PASSED (7/7)')

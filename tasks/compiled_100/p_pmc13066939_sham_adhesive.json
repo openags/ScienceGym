@@ -1,0 +1,1071 @@
+{
+  "declared_unknowns": [
+    "Exact overnight NMP evaporation duration in the fume hood and exact vacuum-drying pressure, temperature, and duration for coated 3/8-inch aluminum discs.",
+    "Exact FTIR spectral range, resolution, scan count, and sampling mode (e.g., ATR vs. transmission/reflection) on the Shimadzu IRTracer-100.",
+    "Monomer synthesis protocols for DHMAAB and DMA (referenced only to literature citations in the paper).",
+    "UV-vis pH-switching parameters (exact 1 M NaOH and 1 M HCl aliquot volumes, cuvette sample volume, LAMBDA 35 wavelength scan range, scan speed, and slit width) and FE-SEM parameters (accelerating voltage, working distance, magnification, sputter-coating) omitted from this 6-operation coating-to-FTIR sub-protocol.",
+    "Clarification of EIS perturbation amplitude unit printed as '5 mV s-1' (typically 5 mV RMS/peak amplitude) and exact DC bias potential during EIS, plus Abstract-only JKR contact mechanics and XPS parameters absent from the Methods excerpt."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fume_hood",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_drying"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_drying"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_spectroscopy"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d5sc07881d",
+  "initial_liquids_ul": {
+    "spec_precursor_plate": {
+      "cat_pvdf_precursor": 100,
+      "sha_pvdf_precursor": 100
+    }
+  },
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "spectroscopy_baseline",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "The coated samples were vacuum dried and analyzed using FTIR spectroscopy (IRTracer-100, Shimadzu Corporation; Kyoto, Japan).",
+      "op_id": "op_1_ftir_background",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Navigate to the FTIR spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Pick up the uncoated gold reference standard for FTIR background acquisition.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Mount the gold reference standard onto the FTIR sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire the FTIR background reference spectrum.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background spectrum acquisition to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read the recorded FTIR background reference data.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_ref"
+          },
+          "description": "Unmount the gold reference standard from the FTIR stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_ref",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place the gold reference standard back onto the spectroscopy workstation.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_ref"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire FTIR Background Spectrum Using Gold Reference Standard"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "For comparison, a catechol-based copolymer (CAT) was synthesized using DMA instead of DHMAAB with a monomer ratio of 7 : 1 : 1 : 0.3. ... The adhesive precursor solution was prepared by dissolving the adhesive polymer and PVDF in NMP at a weight ratio of 9 : 1 at final polymer concentrations of 100 and 11 mg mL-1, respectively. 15 uL of precursor solution was pipetted onto an Al disc (3/8\" diameter)...",
+      "op_id": "op_2_pipette_precursor_coatings",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the liquid-handling preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "polymer_conc_mg_ml",
+            "value": 100
+          },
+          "description": "Set adhesive polymer concentration parameter to 100 mg/mL.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "pvdf_conc_mg_ml",
+            "value": 11
+          },
+          "description": "Set PVDF binder concentration parameter to 11 mg/mL (9:1 polymer:PVDF weight ratio).",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "polymer_pvdf_weight_ratio",
+            "value": "9:1"
+          },
+          "description": "Record 9:1 polymer-to-PVDF weight ratio for precursor formulation.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the automated pipetting station.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming cycle.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load a fresh pipette tip for SHA/PVDF precursor deposition.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "sha_pvdf_precursor",
+            "source_id": "spec_precursor_plate",
+            "volume_ul": 15
+          },
+          "description": "Aspirate 15 uL of SHA/PVDF precursor solution from the precursor plate.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_al_disc_sha",
+            "volume_ul": 15
+          },
+          "description": "Dispense 15 uL of SHA/PVDF precursor solution onto the 3/8-inch SHA Al disc.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to CAT control copolymer precursor.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cat_pvdf_precursor",
+            "source_id": "spec_precursor_plate",
+            "volume_ul": 15
+          },
+          "description": "Aspirate 15 uL of CAT/PVDF control precursor solution from the precursor plate.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_al_disc_cat",
+            "volume_ul": 15
+          },
+          "description": "Dispense 15 uL of CAT/PVDF control precursor solution onto the 3/8-inch CAT control Al disc.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used pipette tip to leave the pipetting deck clean.",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_precursor_plate",
+        "spec_al_disc_sha",
+        "spec_al_disc_cat"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense SHA/PVDF and CAT/PVDF Control Precursors onto 3/8-inch Aluminum Discs"
+    },
+    {
+      "category": "solvent_evaporation",
+      "control_role": null,
+      "device_id": "dev_fume_hood",
+      "methods_evidence": "15 uL of precursor solution was pipetted onto an Al disc (3/8\" diameter) and left in a fume hood overnight to allow complete evaporation of NMP (Fig. S2).",
+      "op_id": "op_3_fume_hood_overnight_evap",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_pipette_precursor_coatings"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to retrieve the coated SHA Al disc.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Pick up the SHA/PVDF-coated Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Transport the SHA/PVDF-coated Al disc to the drying workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "key": "evaporation_stage",
+            "value": "overnight_nmp_evap"
+          },
+          "description": "Log overnight NMP solvent evaporation stage in the fume hood.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open the fume hood reactor sash/lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Place the SHA/PVDF-coated Al disc inside the fume hood bay.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close the fume hood sash/lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Start fume hood ventilation for overnight NMP evaporation of the SHA coating.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "duration_s": 3
+          },
+          "description": "Wait for simulated overnight NMP evaporation cycle on the SHA Al disc.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Stop the fume hood evaporation cycle for the SHA Al disc.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open the fume hood sash/lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Unmount the NMP-evaporated SHA Al disc from the fume hood bay.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha",
+            "station_id": "ws_drying"
+          },
+          "description": "Stage the NMP-evaporated SHA Al disc on the drying workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close the fume hood sash/lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to retrieve the coated CAT control Al disc.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Pick up the CAT/PVDF-coated control Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Transport the CAT/PVDF-coated control Al disc to the drying workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open the fume hood sash/lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Mount the CAT/PVDF control Al disc inside the fume hood bay.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close the fume hood sash/lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Start fume hood ventilation for overnight NMP evaporation of the CAT control coating.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "duration_s": 3
+          },
+          "description": "Wait for simulated overnight NMP evaporation cycle on the CAT control Al disc.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Stop the fume hood evaporation cycle for the CAT control Al disc.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Open the fume hood sash/lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Unmount the NMP-evaporated CAT control Al disc from the fume hood bay.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat",
+            "station_id": "ws_drying"
+          },
+          "description": "Stage the NMP-evaporated CAT control Al disc on the drying workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fume_hood"
+          },
+          "description": "Close the fume hood sash/lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_disc_sha",
+        "spec_al_disc_cat"
+      ],
+      "station_id": "ws_drying",
+      "title": "Evaporate NMP Overnight in Fume Hood for SHA and CAT Coated Discs"
+    },
+    {
+      "category": "thermal_drying",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "15 uL of precursor solution was pipetted onto an Al disc (3/8\" diameter) and left in a fume hood overnight to allow complete evaporation of NMP (Fig. S2). The coated samples were vacuum dried and analyzed using FTIR spectroscopy (IRTracer-100, Shimadzu Corporation; Kyoto, Japan).",
+      "op_id": "op_4_vacuum_drying_al_discs",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_fume_hood_overnight_evap"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to the drying workstation housing the vacuum drying chamber.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "drying_stage",
+            "value": "post_fume_hood_vacuum_dry"
+          },
+          "description": "Log post-evaporation vacuum-drying stage parameter.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Pick up the NMP-evaporated SHA Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum drying chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Mount the SHA Al disc inside the vacuum drying chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum drying chamber door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start vacuum drying of the SHA/PVDF-coated Al disc.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for vacuum drying of the SHA Al disc to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop the vacuum drying cycle before venting.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum drying chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Unmount the vacuum-dried SHA Al disc.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha",
+            "station_id": "ws_drying"
+          },
+          "description": "Place the vacuum-dried SHA Al disc on the drying workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum drying chamber door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Pick up the NMP-evaporated CAT control Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum drying chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Mount the CAT control Al disc inside the vacuum drying chamber.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum drying chamber door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start vacuum drying of the CAT/PVDF control Al disc.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 3
+          },
+          "description": "Wait for vacuum drying of the CAT control Al disc to finish.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop the vacuum drying cycle before venting.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open the vacuum drying chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Unmount the vacuum-dried CAT control Al disc.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat",
+            "station_id": "ws_drying"
+          },
+          "description": "Place the vacuum-dried CAT control Al disc on the drying workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close the vacuum drying chamber door.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_disc_sha",
+        "spec_al_disc_cat"
+      ],
+      "station_id": "ws_drying",
+      "title": "Vacuum Dry SHA and CAT Coated Aluminum Discs Post-Evaporation"
+    },
+    {
+      "category": "spectroscopy_measurement",
+      "control_role": "control",
+      "device_id": "dev_ftir",
+      "methods_evidence": "For comparison, a catechol-based copolymer (CAT) was synthesized using DMA instead of DHMAAB with a monomer ratio of 7 : 1 : 1 : 0.3. ... The coated samples were vacuum dried and analyzed using FTIR spectroscopy (IRTracer-100, Shimadzu Corporation; Kyoto, Japan).",
+      "op_id": "op_5_ftir_cat_control",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ftir_background",
+        "op_4_vacuum_drying_al_discs"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to the drying workstation to retrieve the vacuum-dried CAT control Al disc.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Pick up the vacuum-dried CAT/PVDF control Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport the CAT control Al disc to the FTIR spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Mount the CAT/PVDF control Al disc onto the FTIR sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire the FTIR spectrum of the CAT/PVDF control coating.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR spectrum acquisition of the CAT control sample.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read the acquired CAT control FTIR spectrum.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_disc_cat"
+          },
+          "description": "Unmount the CAT control Al disc from the FTIR stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_cat",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place the CAT control Al disc onto the spectroscopy workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_disc_cat"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire Comparative FTIR Spectrum of Vacuum-Dried CAT Control Coating"
+    },
+    {
+      "category": "spectroscopy_measurement",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "The coated samples were vacuum dried and analyzed using FTIR spectroscopy (IRTracer-100, Shimadzu Corporation; Kyoto, Japan).",
+      "op_id": "op_6_ftir_sha_sample",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ftir_background",
+        "op_4_vacuum_drying_al_discs",
+        "op_5_ftir_cat_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_drying"
+          },
+          "description": "Navigate to the drying workstation to retrieve the vacuum-dried SHA Al disc.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Pick up the vacuum-dried SHA/PVDF-coated Al disc.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Transport the SHA Al disc to the FTIR spectroscopy workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Mount the SHA/PVDF-coated Al disc onto the FTIR sample stage.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire the FTIR spectrum of the SHA/PVDF adhesive coating.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR spectrum acquisition of the SHA sample.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read the acquired SHA/PVDF coating FTIR spectrum.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open the FTIR spectrometer sample compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_al_disc_sha"
+          },
+          "description": "Unmount the SHA Al disc from the FTIR stage.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_disc_sha",
+            "station_id": "ws_spectroscopy"
+          },
+          "description": "Place the SHA Al disc onto the spectroscopy workstation deck.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close the FTIR spectrometer sample compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_disc_sha"
+      ],
+      "station_id": "ws_spectroscopy",
+      "title": "Acquire FTIR Spectrum of Vacuum-Dried SHA/PVDF Adhesive Coating"
+    }
+  ],
+  "paper_id": "p_pmc13066939_sham_adhesive",
+  "pmcid": "PMC13066939",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "Precursor Source Microplate (SHA/PVDF and CAT/PVDF in NMP)",
+      "specimen_id": "spec_precursor_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.025,
+      "name": "3/8-inch Aluminum Disc Substrate (SHA/PVDF Coating)",
+      "specimen_id": "spec_al_disc_sha"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.025,
+      "name": "3/8-inch Aluminum Disc Control Substrate (CAT/PVDF Coating)",
+      "specimen_id": "spec_al_disc_cat"
+    },
+    {
+      "initial_station_id": "ws_spectroscopy",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.05,
+      "name": "Uncoated Gold Reference Standard for FTIR Background",
+      "specimen_id": "spec_gold_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_drying",
+    "ws_spectroscopy"
+  ],
+  "title": "Salicylhydroxamic acid as an electro-responsive and switchable adhesive molecule",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Precision Substrate Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Manual Micropipette Backup (2-20 uL)",
+      "tool_id": "tool_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc13066939_sham_adhesive",
+      "pmcid": "PMC13066939",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 102,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 83.58,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 94.83,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 108,
+          "sim_time_s": 111.61,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 115,
+          "sim_time_s": 91.45,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_drying",
+          "ws_spectroscopy"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_drying": "fixed_0",
+          "ws_spectroscopy": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 83,
+        "mobile_step_count": 26,
+        "fixed_step_ratio": 0.7615
+      }
+    }
+  }
+}

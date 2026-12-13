@@ -1,0 +1,1216 @@
+{
+  "declared_unknowns": [
+    "Exact SF extraction protocol parameters (NaHCO3 and LiBr concentrations, bath temperatures, and durations)",
+    "Exact target viscosity range (Pa*s or cP) for the Step 1 and Step 2 SF-NP spinning dopes in formic acid",
+    "Automated rolling system operating parameters (yarn feed speed, immersion bath volume, roller geometry, winder rpm, and inter-step drying time/temperature)",
+    "Industrial weaving machine settings (loom speed, warp/weft tension, and woven Mie-Silk areal density)",
+    "ALD deposition conditions (chamber temperature, precursors, cycle count, and resulting ZrO2 film thickness on the 1 cm x 1 cm silicon substrate) and J.A. Woollam ellipsometry scan parameters",
+    "Scan resolution, number of co-added scans, and incidence angle for Bruker VERTEX 80 integrating sphere and VERTEX 70 ATR FTIR measurements",
+    "Mechanical testing parameters (tensile strain rate, compression load/displacement amplitude, and abrasion cycle load) and additional comparative textile controls (commercial silk 128 g m^-2, commercial acetate 167 g m^-2) beyond the 5-specimen core protocol"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_speedmixer_hood",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fab_bay",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_tensile",
+      "device_type": "tensile_tester",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_ftir",
+      "device_type": "ftir_spectrometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1126/sciadv.aea4369",
+  "initial_liquids_ul": {},
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_speedmixer_hood",
+      "methods_evidence": "The obtained SF foam and NPs were thoroughly mixed in formic acid at various mass ratios using a SpeedMixer (Flack Tek Inc., DAC 150.1 FVZ-K) at 3000 rpm for 15 min. (Step 1 dope: 0.5% SF, 50% NPs; Step 2 dope: 1% SF, 30% NPs; optimal ZrO2 NP size 100-600 nm).",
+      "op_id": "op_1_dope_prep",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation housing the formic-acid SpeedMixer fume hood bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Open fume hood reactor sash to load Step 1 SF-NP spinning dope vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Ensure robot base is centered at preparation workstation before picking Step 1 vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dope_step1_vial"
+          },
+          "description": "Pick up Step 1 spinning dope vial (0.5% SF, 50% ZrO2 NPs in formic acid carrier)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "object_id": "spec_dope_step1_vial"
+          },
+          "description": "Mount Step 1 spinning dope vial into enclosed SpeedMixer chuck inside fume hood",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Close fume hood reactor sash before planetary SpeedMixer operation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "carrier_solvent",
+            "value": "formic_acid"
+          },
+          "description": "Set solvent carrier record to formic acid for Step 1 SF-NP dope mixing",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "sf_mass_pct",
+            "value": 0.5
+          },
+          "description": "Set Step 1 silk fibroin foam mass fraction to 0.5%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "zro2_np_mass_pct",
+            "value": 50
+          },
+          "description": "Set Step 1 ZrO2 nanoparticle mass fraction to 50%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "mixing_speed_rpm",
+            "value": 3000
+          },
+          "description": "Set SpeedMixer planetary rotation speed to 3000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "mixing_duration_min",
+            "value": 15
+          },
+          "description": "Set SpeedMixer homogenization duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Start SpeedMixer homogenization of Step 1 SF-NP spinning dope",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "duration_s": 2
+          },
+          "description": "Wait for Step 1 SF-NP dope planetary mixing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Read SpeedMixer telemetry for Step 1 spinning dope formulation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Open fume hood reactor sash to unload Step 1 dope vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "object_id": "spec_dope_step1_vial"
+          },
+          "description": "Unmount homogenized Step 1 SF-NP dope vial from SpeedMixer chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dope_step1_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place homogenized Step 1 spinning dope vial onto preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Center robot base at preparation workstation before picking Step 2 dope vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_dope_step2_vial"
+          },
+          "description": "Pick up Step 2 spinning dope vial (1.0% SF, 30% ZrO2 NPs in formic acid carrier)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "object_id": "spec_dope_step2_vial"
+          },
+          "description": "Mount Step 2 spinning dope vial into enclosed SpeedMixer chuck inside fume hood",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Close fume hood reactor sash before homogenizing Step 2 formulation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "sf_mass_pct",
+            "value": 1
+          },
+          "description": "Set Step 2 silk fibroin foam mass fraction to 1.0%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "zro2_np_mass_pct",
+            "value": 30
+          },
+          "description": "Set Step 2 ZrO2 nanoparticle mass fraction to 30%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "mixing_speed_rpm",
+            "value": 3000
+          },
+          "description": "Confirm SpeedMixer rotation speed at 3000 rpm for Step 2 formulation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "key": "mixing_duration_min",
+            "value": 15
+          },
+          "description": "Confirm SpeedMixer mixing duration at 15 min for Step 2 formulation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Start SpeedMixer homogenization of Step 2 SF-NP spinning dope",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "duration_s": 2
+          },
+          "description": "Wait for Step 2 SF-NP dope planetary mixing cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Read SpeedMixer telemetry for Step 2 spinning dope formulation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Open fume hood reactor sash to unload Step 2 spinning dope vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood",
+            "object_id": "spec_dope_step2_vial"
+          },
+          "description": "Unmount homogenized Step 2 SF-NP dope vial from SpeedMixer chuck",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_dope_step2_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place homogenized Step 2 spinning dope vial onto preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_speedmixer_hood"
+          },
+          "description": "Close fume hood reactor sash after completing both dope formulations",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_dope_step1_vial",
+        "spec_dope_step2_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Two-Step SF-NP Formic-Acid Spinning Dope Formulation"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_fab_bay",
+      "methods_evidence": "The resulting homogeneous solution was transferred to a polytetrafluoroethylene container equipped with a horizontal guide lever. Silk yarns (40/44D 6F-low twist) were fed through rollers and immersed in the SF-NP solution (Step 1: 0.5% SF, 50% NPs; Step 2: 1% SF, 30% NPs)... Last, the Mie-Silk yarns were woven into a plain-structured textile using an industrial weaving machine.",
+      "op_id": "op_2_dip_coat_weave",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dope_prep"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation for two-step dip-coating and plain weaving",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Open fabrication bay lid to mount 40/44D 6F-low twist silk yarn substrate",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Center robot base at processing workstation before picking yarn substrate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Pick up 40/44D 6F-low twist silk yarn/textile substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Mount silk substrate into PTFE roller dip-coating and weaving fixture",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Close fabrication bay lid prior to Step 1 roller dip-coating pass",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "process_stage",
+            "value": "step1_roller_dip_coating"
+          },
+          "description": "Configure Stage 1 automated PTFE roller dip-coating pass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "sf_mass_pct",
+            "value": 0.5
+          },
+          "description": "Set Step 1 coating bath silk fibroin loading to 0.5%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "zro2_np_mass_pct",
+            "value": 50
+          },
+          "description": "Set Step 1 coating bath ZrO2 nanoparticle loading to 50%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Run Step 1 automated roller dip-coating bath immersion and winding pass",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for Step 1 roller dip-coating pass to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Read Step 1 dip-coating stage completion telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "process_stage",
+            "value": "interstep_dry_and_step2_dip_coating"
+          },
+          "description": "Configure Stage 2 inter-step drying and Step 2 roller dip-coating pass",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "sf_mass_pct",
+            "value": 1
+          },
+          "description": "Set Step 2 coating bath silk fibroin loading to 1.0%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "zro2_np_mass_pct",
+            "value": 30
+          },
+          "description": "Set Step 2 coating bath ZrO2 nanoparticle loading to 30%",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Run inter-step drying and Step 2 automated roller dip-coating pass",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "duration_s": 2
+          },
+          "description": "Wait for inter-step drying and Step 2 dip-coating pass to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Read Step 2 dip-coating and yarn winding telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "process_stage",
+            "value": "industrial_plain_weaving"
+          },
+          "description": "Configure Stage 3 industrial plain-structure textile weaving",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "yarn_spec",
+            "value": "40_44D_6F_low_twist"
+          },
+          "description": "Set coated yarn specification to 40/44D 6F-low twist",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "key": "weave_structure",
+            "value": "plain_weave"
+          },
+          "description": "Set loom weave architecture to plain-structured textile",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Start industrial weaving of coated Mie-Silk yarns into plain textile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "duration_s": 2.5
+          },
+          "description": "Wait for industrial plain-weaving cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Read weaving bay telemetry confirming plain-structured Mie-Silk textile completion",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Open fabrication bay lid to unload woven Mie-Silk textile coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Unmount fabricated Mie-Silk textile coupon from fabrication fixture",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place woven Mie-Silk textile coupon onto processing workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_bay"
+          },
+          "description": "Close fabrication bay lid after unloading Mie-Silk coupon",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mie_silk_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "Multi-Stage Automated Roller Dip-Coating and Plain Weaving"
+    },
+    {
+      "category": "optical_reference",
+      "control_role": "reference",
+      "device_id": "dev_ftir",
+      "methods_evidence": "For measurements in the 2- to 25-um range, an FTIR spectrophotometer (VERTEX 80, Bruker) with a gold integrating sphere was used.",
+      "op_id": "op_3_ftir_reference",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation for FTIR gold integrating sphere background scan",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open Bruker VERTEX 80 FTIR integrating sphere sample compartment lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Center robot base at characterization workstation before picking gold reference",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_bg_ref"
+          },
+          "description": "Pick up gold integrating sphere FTIR background reference mirror",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_bg_ref"
+          },
+          "description": "Mount gold reference standard onto FTIR integrating sphere port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid before acquiring background reference spectrum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_range_um",
+            "value": "2.0-25.0"
+          },
+          "description": "Set VERTEX 80 FTIR spectral scan range to 2.0-25.0 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "integrating_sphere",
+            "value": "gold"
+          },
+          "description": "Configure FTIR optical path with gold integrating sphere attachment",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BACKGROUND",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire FTIR gold integrating sphere background reference spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2
+          },
+          "description": "Wait for FTIR background reference scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read FTIR background reference spectrum confirmation",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR compartment lid to unload gold reference standard",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_gold_bg_ref"
+          },
+          "description": "Unmount gold reference standard from FTIR integrating sphere port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gold_bg_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place gold reference standard back onto characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid after removing gold reference",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gold_bg_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "FTIR Gold Integrating Sphere Background Reference"
+    },
+    {
+      "category": "optical_characterization",
+      "control_role": null,
+      "device_id": "dev_ftir",
+      "methods_evidence": "For measurements in the 2- to 25-um range, an FTIR spectrophotometer (VERTEX 80, Bruker) with a gold integrating sphere was used.",
+      "op_id": "op_4_ftir_mie_silk",
+      "requires_background_of": [
+        "dev_ftir"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_dip_coat_weave",
+        "op_3_ftir_reference"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to collect pristine woven Mie-Silk coupon prior to fatigue testing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Pick up woven Mie-Silk textile coupon for VERTEX 80 FTIR characterization",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport Mie-Silk textile coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Mie-Silk textile coupon onto characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open Bruker VERTEX 80 FTIR sample compartment lid for textile loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Center robot base at characterization workstation before picking Mie-Silk coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Pick up woven Mie-Silk textile coupon for FTIR measurement",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Mount Mie-Silk textile coupon onto FTIR gold integrating sphere sample port",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid before acquiring sample spectrum",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "wavelength_range_um",
+            "value": "2.0-25.0"
+          },
+          "description": "Set VERTEX 80 FTIR sample scan range to 2.0-25.0 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "key": "integrating_sphere",
+            "value": "gold"
+          },
+          "description": "Confirm gold integrating sphere optical configuration for hemispherical MIR/LWIR measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_ftir"
+          },
+          "description": "Acquire 2.0-25.0 um FTIR reflectance and transmittance spectrum for Mie-Silk textile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "duration_s": 2.5
+          },
+          "description": "Wait for VERTEX 80 FTIR 2.0-25.0 um sample acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Read acquired VERTEX 80 FTIR MIR/LWIR spectral reflectance and emissivity data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Open FTIR sample compartment lid after measurement",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Unmount Mie-Silk textile coupon from FTIR sample port",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Mie-Silk textile coupon onto characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ftir"
+          },
+          "description": "Close FTIR sample compartment lid after unloading specimen",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mie_silk_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "VERTEX 80 FTIR Gold Integrating Sphere Characterization of Mie-Silk"
+    },
+    {
+      "category": "mechanical_control",
+      "control_role": "baseline_control",
+      "device_id": "dev_tensile",
+      "methods_evidence": "Moreover, tensile testing revealed that Mie-Silk yarns maintained a maximum load comparable to pristine silk yarns (fig. S13).",
+      "op_id": "op_5_tensile_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation for pristine silk yarn tensile baseline control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell prior to testing pristine silk control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Center robot base at processing workstation before picking pristine silk control",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_silk_ctrl"
+          },
+          "description": "Pick up pristine 40/44D 6F-low twist silk yarn baseline control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_pristine_silk_ctrl"
+          },
+          "description": "Mount pristine silk control specimen into universal mechanical testing grips",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "test_mode",
+            "value": "uniaxial_tensile_maximum_load"
+          },
+          "description": "Configure tensile tester for uniaxial maximum-load baseline comparison",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start uniaxial tensile test on pristine silk yarn baseline control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2
+          },
+          "description": "Wait for pristine silk control tensile test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read pristine silk baseline tensile maximum load data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_pristine_silk_ctrl"
+          },
+          "description": "Unmount pristine silk control specimen from tensile tester grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_pristine_silk_ctrl",
+            "station_id": "ws_process"
+          },
+          "description": "Place pristine silk control specimen back onto processing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pristine_silk_ctrl"
+      ],
+      "station_id": "ws_process",
+      "title": "Pristine Silk Yarn Tensile Baseline Control Measurement"
+    },
+    {
+      "category": "mechanical_characterization",
+      "control_role": null,
+      "device_id": "dev_tensile",
+      "methods_evidence": "Moreover, tensile testing revealed that Mie-Silk yarns maintained a maximum load comparable to pristine silk yarns (fig. S13)... In addition, cyclic compression and release tests up to 10,000 cycles showed less than 5% load reduction without structural damage.",
+      "op_id": "op_6_tensile_mie_silk",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_tensile"
+      ],
+      "requires_ops": [
+        "op_2_dip_coat_weave",
+        "op_4_ftir_mie_silk",
+        "op_5_tensile_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to characterization workstation to retrieve Mie-Silk coupon after FTIR measurement",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Pick up Mie-Silk textile coupon for mechanical tensile and fatigue testing",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport Mie-Silk textile coupon back to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place Mie-Silk textile coupon onto processing workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_tensile"
+          },
+          "description": "Zero tensile tester load cell prior to Mie-Silk mechanical durability testing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Center robot base at processing workstation before picking Mie-Silk coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Pick up Mie-Silk textile coupon for mechanical grips mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Mount Mie-Silk textile coupon into universal mechanical testing grips",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "test_mode",
+            "value": "tensile_and_cyclic_compression"
+          },
+          "description": "Configure universal tester for tensile load and cyclic compression-release testing",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "key": "compression_cycles",
+            "value": 10000
+          },
+          "description": "Set cyclic compression and release test endurance count to 10,000 cycles",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tensile"
+          },
+          "description": "Start tensile load and 10,000-cycle compression-release mechanical test on Mie-Silk",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "duration_s": 2.5
+          },
+          "description": "Wait for tensile and 10,000-cycle compression-release test to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile"
+          },
+          "description": "Read Mie-Silk tensile maximum load and cyclic compression retention metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_tensile",
+            "object_id": "spec_mie_silk_coupon"
+          },
+          "description": "Unmount Mie-Silk textile coupon from tensile tester grips",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mie_silk_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place Mie-Silk textile coupon back onto processing workstation for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mie_silk_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "Mie-Silk Tensile and 10,000-Cycle Compression Fatigue Testing"
+    }
+  ],
+  "paper_id": "p_pmc12959399_mie_silk",
+  "pmcid": "PMC12959399",
+  "required_controls": [
+    "reference",
+    "baseline_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Step 1 SF-NP Spinning Dope Vial (0.5% SF, 50% ZrO2 NPs in Formic Acid)",
+      "specimen_id": "spec_dope_step1_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "Step 2 SF-NP Spinning Dope Vial (1.0% SF, 30% ZrO2 NPs in Formic Acid)",
+      "specimen_id": "spec_dope_step2_vial"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "40/44D 6F Silk Yarn / Woven Plain-Structured Mie-Silk Textile Coupon",
+      "specimen_id": "spec_mie_silk_coupon"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Pristine 40/44D 6F-Low Twist Silk Yarn Baseline Control",
+      "specimen_id": "spec_pristine_silk_ctrl"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.03,
+      "name": "Gold Integrating Sphere FTIR Background Reference Standard",
+      "specimen_id": "spec_gold_bg_ref"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Scalable Mie-Silk textile for dual-mode personal cooling indoors and outdoors",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12959399_mie_silk",
+      "pmcid": "PMC12959399",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 119,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 127,
+          "sim_time_s": 74.69,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 127,
+          "sim_time_s": 84.01,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 127,
+          "sim_time_s": 96.5,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 122,
+          "sim_time_s": 79.81,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_measure"
+        ],
+        "flexible_stations": [
+          "ws_prep"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_measure": "fixed_1",
+          "ws_prep": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 79,
+        "mobile_step_count": 36,
+        "fixed_step_ratio": 0.687
+      }
+    }
+  }
+}

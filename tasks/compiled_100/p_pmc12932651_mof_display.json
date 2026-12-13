@@ -1,0 +1,822 @@
+{
+  "declared_unknowns": [
+    "Magnetic stirring speed (rpm) during Cu-BTC synthesis and 15 min polymer surface modification.",
+    "Ultrasonication power and frequency (W, kHz) for polymer dissolution, Cu-BTC modification, and ink dispersion.",
+    "Exact vacuum drying pressure (Pa / mbar) and overnight durations for Cu-BTC (70 C) and Cu-BTC-PEI (50 C) drying.",
+    "Centrifugation speed and duration for Cu-BTC washing steps and the 3x pre-characterization ethanol washes.",
+    "SEM/EDS accelerating voltage (kV) and working distance (mm), plus exact aliquot drying duration on silicon wafer.",
+    "Exact two-color ink volume injected into the 3 cm x 3 cm x 100 um ITO display cell and cell sealing parameters."
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_sonicator",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_sem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1038/s41377-025-02095-3",
+  "initial_liquids_ul": {
+    "spec_cu_precursor_vial": {
+      "cu_nitrate_0_02M_aq": 2000
+    },
+    "spec_cubtc_flask": {
+      "btc_pvp_dmf_ethanol_mix": 8000
+    },
+    "spec_pei_10k_vial": {
+      "pei_10000_ethanol_10mg_ml": 1000
+    }
+  },
+  "journal": "Light, Science & Applications",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Cu-BTC: Typically, 5 mL of ethanol solution of PVP (10 g L-1), 25 mL of dimethyl formamide (DMF), 25 mL of ethanol solution of BTC (0.10 M), and 25 mL of aqueous solution of Cu(NO3)2.3H2O (0.02 M), were added in turn every 10 min, and thoroughly stirred. (Executed here at scaled 1000 uL aliquot into 8 mL reaction vessel.)",
+      "op_id": "op_01_cubtc_precursor_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_flow_rate_ul_s",
+            "value": 100
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for aqueous Cu(NO3)2 precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "cu_nitrate_0_02M_aq",
+            "source_id": "spec_cu_precursor_vial",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 0.02 M Cu(NO3)2.3H2O aqueous precursor",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cubtc_flask",
+            "volume_ul": 1000
+          },
+          "description": "Dispense aqueous Cu(NO3)2 precursor into PVP/DMF/BTC ethanol reaction flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Discard used pipette tip",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cu_precursor_vial",
+        "spec_cubtc_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dose 0.02 M Cu(NO3)2 Precursor into Cu-BTC Synthesis Flask"
+    },
+    {
+      "category": "synthesis_heating",
+      "control_role": null,
+      "device_id": "dev_oven",
+      "methods_evidence": "Subsequently, the resulting mixture was poured into a stainless-steel vessel and then heated up in the oven at 80 C for 24 h. After cooling overnight, the product was washed with anhydrous ethanol three times by centrifugation, and dried in vacuum at 70 C to obtain a blue powder.",
+      "op_id": "op_02_cubtc_solvothermal_heating",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_01_cubtc_precursor_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "temperature_c",
+            "value": 80
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "key": "duration_h",
+            "value": 24
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_oven"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "duration_s": 2.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_oven"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask",
+            "station_id": "ws_prep"
+          },
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubtc_flask"
+      ],
+      "station_id": "ws_process",
+      "title": "Solvothermal Synthesis of Blue Cu-BTC at 80 C for 24 h"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "PEI (M.W.: 1800, 10,000, and 25,000 g mol-1) ... were ultrasonically dissolved in anhydrous ethanol with the settled concentration of 10 mg mL-1, respectively. At the same time, M-BTC microparticles were dispersed in anhydrous ethanol with a settled concentration of 1.5 mg mL-1. Subsequently, 250 uL of polymer solution was dropwise added into 8 mL of M-BTC dispersion. (Using PEI MW 10,000 g/mol and Cu-BTC.)",
+      "op_id": "op_03_pei10k_polymer_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_02_cubtc_solvothermal_heating"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "dispense_flow_rate_ul_s",
+            "value": 50
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh pipette tip for PEI (MW 10,000) solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pei_10000_ethanol_10mg_ml",
+            "source_id": "spec_pei_10k_vial",
+            "volume_ul": 250
+          },
+          "description": "Aspirate 250 uL of 10 mg/mL PEI (MW 10,000 g/mol) in anhydrous ethanol",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cubtc_flask",
+            "volume_ul": 250
+          },
+          "description": "Dispense 250 uL PEI-10000 dropwise into 8 mL Cu-BTC dispersion (1:5 mass ratio)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Discard used pipette tip to prevent cross-contamination",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_pei_10k_vial",
+        "spec_cubtc_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dropwise Dose 250 uL PEI-10000 into 8 mL Cu-BTC Dispersion"
+    },
+    {
+      "category": "synthesis_mixing",
+      "control_role": null,
+      "device_id": "dev_sonicator",
+      "methods_evidence": "Subsequently, 250 uL of polymer solution was dropwise added into 8 mL of M-BTC dispersion, and then ultrasonicated for 15 min, followed by magnetic stirring for 15 min.",
+      "op_id": "op_04_ultrasonic_polymer_modification",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_03_pei10k_polymer_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "key": "duration_min",
+            "value": 15
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sonicator"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sonicator"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask",
+            "station_id": "ws_prep"
+          },
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubtc_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonicate Cu-BTC + PEI-10000 Mixture for 15 min"
+    },
+    {
+      "category": "synthesis_mixing",
+      "control_role": "control",
+      "device_id": "dev_stirrer",
+      "methods_evidence": "...ultrasonicated for 15 min, followed by magnetic stirring for 15 min. Next, the mixture was collected by centrifugation (8000 rpm, 10 min) and washed twice with anhydrous ethanol. The final product was obtained by vacuum drying overnight at 50 C. (Parallel unmodified Cu-BTC control dispersion processed under identical 15 min ambient stirring.)",
+      "op_id": "op_05_magnetic_stirring_with_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_04_ultrasonic_polymer_modification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "duration_min",
+            "value": 15
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubtc_flask"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_flask",
+            "station_id": "ws_prep"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_unmodified_control"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubtc_unmodified_control"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "duration_min",
+            "value": 15
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_cubtc_unmodified_control"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cubtc_unmodified_control",
+            "station_id": "ws_prep"
+          },
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cubtc_flask",
+        "spec_cubtc_unmodified_control"
+      ],
+      "station_id": "ws_process",
+      "title": "Magnetically Stir Cu-BTC-PEI-10000 and Unmodified Control for 15 min"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem",
+      "methods_evidence": "The microscopic morphologies of the resulting MOF microparticles were photographed by SEM (Ultra 55, Zeiss, Germany). The related elemental compositions were analyzed by energy dispersive spectroscopy (Dual QUANTAX 200, Bruker, Germany) with an XFlash6 dual-probe (Bruker, Germany). All the samples were the ethanol dispersion solutions of the resulting MOF microparticles with the fixed concentration of 1 mg mL-1. Each 10 uL of the sample dispersion was taken out on the silicon wafer till dried out, and then were sprayed with platinum particles (thickness: 15 nm).",
+      "op_id": "op_06_sem_eds_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem"
+      ],
+      "requires_ops": [
+        "op_05_magnetic_stirring_with_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_si_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "key": "acquisition_mode",
+            "value": "SEM_EDS"
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem"
+          },
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem",
+            "object_id": "spec_si_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_si_wafer",
+            "station_id": "ws_measure"
+          },
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_si_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Align and Acquire SEM/EDS Morphology on Cu-BTC-PEI-10000 Wafer"
+    }
+  ],
+  "paper_id": "p_pmc12932651_mof_display",
+  "pmcid": "PMC12932651",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.045,
+      "name": "Aqueous Cu(NO3)2.3H2O Precursor Stock Vial (0.02 M)",
+      "specimen_id": "spec_cu_precursor_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.15,
+      "name": "Cu-BTC Synthesis and PEI-10000 Modification Vessel (PVP/DMF/BTC in Ethanol)",
+      "specimen_id": "spec_cubtc_flask"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.045,
+      "name": "PEI Polymer Modifier Vial (MW 10,000 g/mol, 10 mg/mL in Anhydrous Ethanol)",
+      "specimen_id": "spec_pei_10k_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Unmodified Cu-BTC Control Dispersion Vial (1.5 mg/mL in Ethanol, No Polymer)",
+      "specimen_id": "spec_cubtc_unmodified_control"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.025,
+      "name": "Cu-BTC-PEI-10000 Drop-Cast Silicon Wafer (10 uL at 1 mg/mL, 15 nm Pt)",
+      "specimen_id": "spec_si_wafer"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Colored polymer-reinforced metal-organic framework microparticles with high charge-to-mass ratio for electrophoretic display",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12932651_mof_display",
+      "pmcid": "PMC12932651",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 76,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 84,
+          "sim_time_s": 54.23,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 84,
+          "sim_time_s": 61.76,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 84,
+          "sim_time_s": 74.67,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 65.24,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 62,
+        "mobile_step_count": 33,
+        "fixed_step_ratio": 0.6526
+      }
+    }
+  }
+}

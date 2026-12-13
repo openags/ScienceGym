@@ -1,0 +1,1107 @@
+{
+  "declared_unknowns": [
+    "In situ electrochemical AFM instrument model, cantilever/tip specifications, scan rate, scan size, and applied potentials (mentioned in Abstract, omitted from Methods)",
+    "Exact CO2 gas flow rate set on the flow meter",
+    "Exact centrifugation speed, duration, and wash solvent volumes for CuO NSs collection; intermediate BiNSs centrifugation (13,000 rpm, 3 min) and 3x water/ethanol wash abstracted between dosing and drying within the 5-device workcell limit",
+    "Exact potentiostatic voltages, current densities, and gas chromatography parameters used to quantify Faradaic efficiency during 2600-hour CO2ER stability tests",
+    "Exact spray-coating nozzle parameters and infrared drying lamp temperature/duration for PTFE and Bi/C GDE coating",
+    "Exact ambient temperature, relative humidity, and duration of overnight drying for Au/C GDE"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipette_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_metrology"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_metrology"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1126/sciadv.aea1941",
+  "initial_liquids_ul": {
+    "spec_vial_binss_rxn": {
+      "bi_precursor_eg_solution": 20000
+    },
+    "spec_vial_nabh4": {
+      "nabh4_reductant_2_25mg_ml": 5000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_pipette_deck",
+      "methods_evidence": "Typically, 20 ml of ethylene glycol mixed with 145 mg of Bi(NO3)3·5H2O was ultrasonicated until a homogeneous transparent solution was achieved. Then, 4 ml of NaBH4 (2.25 mg/ml) was gradually added at a controlled rate of 16 ml/hour while keeping the temperature at 25°C.",
+      "op_id": "op_1_binss_reductant_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "dispense_rate_ml_per_h",
+            "value": 16
+          },
+          "description": "Set controlled NaBH4 reductant addition rate to 16 ml/hour",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Maintain reaction temperature at 25°C during reduction",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Prime liquid handling lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Mount fresh pipette tip for NaBH4 reductant solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nabh4_reductant_2_25mg_ml",
+            "source_id": "spec_vial_nabh4",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate first 1000 uL aliquot of 2.25 mg/ml NaBH4 solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_binss_rxn",
+            "volume_ul": 1000
+          },
+          "description": "Dispense first 1000 uL aliquot into Bi(NO3)3·5H2O ethylene glycol solution",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "nabh4_reductant_2_25mg_ml",
+            "source_id": "spec_vial_nabh4",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate second 1000 uL aliquot of 2.25 mg/ml NaBH4 solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_binss_rxn",
+            "volume_ul": 1000
+          },
+          "description": "Dispense second 1000 uL aliquot into Bi(NO3)3·5H2O ethylene glycol solution",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "nabh4_reductant_2_25mg_ml",
+            "source_id": "spec_vial_nabh4",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate third 1000 uL aliquot of 2.25 mg/ml NaBH4 solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_binss_rxn",
+            "volume_ul": 1000
+          },
+          "description": "Dispense third 1000 uL aliquot into Bi(NO3)3·5H2O ethylene glycol solution",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "nabh4_reductant_2_25mg_ml",
+            "source_id": "spec_vial_nabh4",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate fourth 1000 uL aliquot (total 4 ml) of 2.25 mg/ml NaBH4 solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_vial_binss_rxn",
+            "volume_ul": 1000
+          },
+          "description": "Dispense fourth 1000 uL aliquot into Bi(NO3)3·5H2O ethylene glycol solution",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Eject pipette tip after completing 4 ml NaBH4 addition",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipette_deck"
+          },
+          "description": "Run controlled reduction agitation cycle at 25°C",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipette_deck",
+            "duration_s": 2
+          },
+          "description": "Wait for BiNSs black precipitate formation",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_nabh4",
+        "spec_vial_binss_rxn"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dose NaBH4 Reductant at 16 ml/h into Bi(NO3)3 Ethylene Glycol Solution"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "The resulting black precipitates were subsequently collected by centrifugation at 13,000 rpm for 3 min, washed three times with water and ethanol, and dried for 3 hours at 45°C under vacuum conditions to obtain BiNSs.",
+      "op_id": "op_2_binss_vacuum_drying",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_binss_reductant_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Pick up BiNSs precipitate reaction vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Mount BiNSs precipitate vessel inside vacuum drying chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door prior to evacuation and heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "temperature_c",
+            "value": 45
+          },
+          "description": "Set vacuum drying temperature to 45°C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "duration_min",
+            "value": 180
+          },
+          "description": "Set vacuum drying duration to 180 min (3 hours)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 45°C vacuum drying of BiNSs precipitate",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2.5
+          },
+          "description": "Wait for simulated vacuum drying cycle completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Read vacuum oven temperature and chamber pressure log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum oven door after cycle completion",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Unmount dried BiNSs powder vessel from vacuum oven",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport dried BiNSs vessel to staging workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_binss_rxn",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place dried BiNSs vessel on staging workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workstation to close vacuum oven door",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close vacuum oven door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_binss_rxn"
+      ],
+      "station_id": "ws_prep",
+      "title": "Vacuum Dry BiNSs Precipitate at 45°C for 3 Hours"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "X-ray diffraction (XRD) spectra were obtained using a powder x-ray diffractometer (Bruker D8 Advance) equipped with a Cu K x-ray tube and scanned over a range of 20° to 80° at a scan rate of 10° per min.",
+      "op_id": "op_3_binss_xrd_scan",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_2_binss_vacuum_drying"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to metrology workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open Bruker D8 Advance XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to staging workstation to retrieve dried BiNSs powder vessel",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Pick up dried BiNSs powder specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Transport dried BiNSs specimen to metrology workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Mount dried BiNSs powder specimen onto XRD sample holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD radiation safety enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_start_deg",
+            "value": 20
+          },
+          "description": "Set XRD 2-theta start angle to 20 degrees",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_end_deg",
+            "value": 80
+          },
+          "description": "Set XRD 2-theta end angle to 80 degrees",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_rate_deg_per_min",
+            "value": 10
+          },
+          "description": "Set XRD scan rate to 10 degrees per min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "xray_source",
+            "value": "Cu_K"
+          },
+          "description": "Configure Cu K X-ray tube source",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer and beam optics before scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire powder XRD pattern of BiNSs from 20° to 80°",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for XRD pattern acquisition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read acquired BiNSs powder XRD diffraction pattern",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_vial_binss_rxn"
+          },
+          "description": "Unmount BiNSs specimen from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport BiNSs specimen to staging workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_vial_binss_rxn",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place BiNSs specimen on staging workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Return to metrology workstation to close XRD lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_binss_rxn"
+      ],
+      "station_id": "ws_metrology",
+      "title": "Acquire Powder XRD Pattern of Synthesized BiNSs (20° to 80°)"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The targeted CuNS working electrode was prepared by electrochemically reducing a CuO NS–coated electrode in a flow cell. This process used 5 M TMAC as the electrolyte and was conducted under a galvanostatic model for 60 min (at 10 mA cm−2).",
+      "op_id": "op_4_cuns_galvanostatic_reduction",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Pick up CuO NS-coated GDE coupon (2.5 mg cm-2 loading)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Mount CuO NS-coated GDE into 5 M TMAC electrochemical flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "tmac_electrolyte_m",
+            "value": 5
+          },
+          "description": "Set catholyte concentration to 5 M TMAC",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "current_density_ma_per_cm2",
+            "value": 10
+          },
+          "description": "Set galvanostatic reduction current density to 10 mA cm-2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "duration_min",
+            "value": 60
+          },
+          "description": "Set galvanostatic reduction duration to 60 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat/galvanostat channel against Ag|AgCl (3.5 M KCl) reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for potentiostat calibration stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Run 60-min galvanostatic reduction of CuO NS to CuNS working electrode",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for galvanostatic reduction completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read galvanostatic reduction potential-time profile",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Unmount reduced CuNS working electrode GDE from flow cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cuo_gde",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place reduced CuNS working electrode GDE onto electrochemistry workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cuo_gde"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Electrochemically Reduce CuO NS GDE to CuNS in 5 M TMAC Flow Cell"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "The electrochemical tests were conducted using an electrochemical workstation equipped with a standard three-electrode system (DH7001A, Donghua Testing Technology Co., Ltd.). The LSV experiments were performed with a scan rate of 50 mV s−1. EIS tests were carried out by applying an open circuit voltage with an amplitude of 5 mV in a frequency range from 100 kHz to 0.1 Hz.",
+      "op_id": "op_5_co2er_lsv_eis_testing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_4_cuns_galvanostatic_reduction"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Pick up reduced CuNS working electrode GDE",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Mount CuNS working electrode GDE in three-electrode flow cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "lsv_scan_rate_mv_per_s",
+            "value": 50
+          },
+          "description": "Set LSV scan rate to 50 mV s-1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_amplitude_mv",
+            "value": 5
+          },
+          "description": "Set EIS open-circuit perturbation amplitude to 5 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_freq_max_hz",
+            "value": 100000
+          },
+          "description": "Set EIS upper frequency limit to 100 kHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "eis_freq_min_hz",
+            "value": 0.1
+          },
+          "description": "Set EIS lower frequency limit to 0.1 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Verify three-electrode potentiostat calibration before LSV/EIS scans",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 1
+          },
+          "description": "Wait for open-circuit baseline stabilization",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire LSV and open-circuit EIS spectra for acidic CO2ER",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait for LSV and EIS sweep completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read LSV polarization curve and Nyquist EIS impedance data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cuo_gde"
+          },
+          "description": "Unmount CuNS working electrode GDE from potentiostat cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cuo_gde",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place CuNS working electrode GDE onto electrochemistry workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cuo_gde"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "Acquire Acidic CO2ER LSV and Open-Circuit EIS on CuNS Electrode"
+    },
+    {
+      "category": "metrology",
+      "control_role": "control",
+      "device_id": "dev_raman",
+      "methods_evidence": "In situ Raman spectra were collected using a confocal Raman microscope (WITec Alpha 300R). A 633-nm laser with a power of 10 mW and a grating of 600 grooves/mm, along with a 50× objective (Zeiss LD EC Epiplan-Neofluar Dic), was used. Each spectrum was obtained with an acquisition time of 120 s and one accumulation. ... The electrolyte involved was a 0.05 M H2SO4 aqueous solution without cations, with 5 M TMA+, or with 3 M K+.",
+      "op_id": "op_6_raman_k_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Navigate to metrology workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open WITec Alpha 300R confocal Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Navigate to electrochemistry workstation to retrieve 3 M K+ Raman control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_k_control_cell"
+          },
+          "description": "Pick up in situ Raman cell containing Au/C GDE and 0.05 M H2SO4 + 3 M K+ control electrolyte",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Transport 3 M K+ control Raman cell to metrology workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_k_control_cell"
+          },
+          "description": "Mount 3 M K+ control Raman cell onto microscope stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close confocal Raman enclosure lid before laser calibration",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "laser_wavelength_nm",
+            "value": 633
+          },
+          "description": "Set excitation laser wavelength to 633 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "laser_power_mw",
+            "value": 10
+          },
+          "description": "Set laser power to 10 mW",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "grating_grooves_per_mm",
+            "value": 600
+          },
+          "description": "Set spectrometer grating to 600 grooves/mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "objective_magnification",
+            "value": 50
+          },
+          "description": "Select 50x Zeiss LD EC Epiplan-Neofluar Dic objective",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "acquisition_time_s",
+            "value": 120
+          },
+          "description": "Set spectrum acquisition time to 120 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "accumulations",
+            "value": 1
+          },
+          "description": "Set spectrum accumulation count to 1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Calibrate confocal Raman spectrometer wavenumber axis",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align 50x objective onto Au/C GDE interface inside control cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire 3 M K+ inorganic cation control in situ Raman spectrum",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 120-s Raman control acquisition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read acquired 3 M K+ control Raman spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open confocal Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_k_control_cell"
+          },
+          "description": "Unmount 3 M K+ control Raman cell from microscope stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport 3 M K+ control Raman cell back to electrochemistry workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_k_control_cell",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place 3 M K+ control Raman cell on electrochemistry workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_metrology"
+          },
+          "description": "Return to metrology workstation to close confocal Raman lid",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close confocal Raman enclosure lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_k_control_cell"
+      ],
+      "station_id": "ws_metrology",
+      "title": "Acquire In Situ Confocal Raman Control Spectrum in 0.05 M H2SO4 + 3 M K+"
+    }
+  ],
+  "paper_id": "p_pmc13127569_cation_co2er",
+  "pmcid": "PMC13127569",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "2.25 mg/ml NaBH4 Reductant Solution Vial",
+      "specimen_id": "spec_vial_nabh4"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Bi(NO3)3·5H2O Ethylene Glycol Reaction Vial (145 mg in 20 ml)",
+      "specimen_id": "spec_vial_binss_rxn"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "CuO NS-Coated GDE Working Electrode (2 cm x 2 cm, 2.5 mg cm-2)",
+      "specimen_id": "spec_cuo_gde"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "optical_cuvette",
+      "mass_kg": 0.06,
+      "name": "Au/C GDE In Situ Raman Control Cell (0.05 M H2SO4 + 3 M K+)",
+      "specimen_id": "spec_k_control_cell"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_electrochem",
+    "ws_metrology"
+  ],
+  "title": "Dynamic assembly of interfacial organic cations enables highly stable and selective CO2 electroreduction in acid",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc13127569_cation_co2er",
+      "pmcid": "PMC13127569",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 104,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 73.53,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 83.63,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 116,
+          "sim_time_s": 105.18,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 113,
+          "sim_time_s": 67.02,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_metrology"
+        ],
+        "flexible_stations": [
+          "ws_electrochem"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_metrology": "fixed_1",
+          "ws_electrochem": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 5,
+        "fixed_step_count": 63,
+        "mobile_step_count": 40,
+        "fixed_step_ratio": 0.6117
+      }
+    }
+  }
+}

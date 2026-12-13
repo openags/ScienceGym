@@ -1,0 +1,1315 @@
+{
+  "declared_unknowns": [
+    "Exact colloid mill feed flow rate, rotor rpm/diameter, and numerical ambient room temperature in °C",
+    "Exact precursor quantities for Mg:Mn = 2:1, 3:1, and 4:1 synthesis variants and washing liquid volumes per 3x DI/ethanol cycle",
+    "Selection criterion for a single representative calcination temperature (550 °C used here as a representative point from the paper's 200, 250, 350, 450, 550, 650 °C series)",
+    "Exact batch adsorption pH, reaction temperature, and agitation rpm during the 1 h simultaneous and 1 h + 1 h sequential mixing phases, as well as the t=1 h sequential liquid transfer pause inside the 6-operation cell budget",
+    "Centrifuge rotor radius and operating temperature during the 2100 x g, 3 min solid-liquid separation",
+    "Off-bench analytical parameters beyond the 5-device cell limit or omitted in Methods: XRD tube voltage/current and step size; supernatant ICP-OES (PerkinElmer 8300) and ICP-MS (PerkinElmer NexION 300X) wavelengths, isotopes, and dilution factors; XPS, FE-SEM, TEM-EDX, EPR, and XAFS acquisition settings"
+  ],
+  "devices": [
+    {
+      "device_id": "d_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "d_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "d_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "d_centrifuge",
+      "device_type": "centrifuge",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "d_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "analytical_environmental",
+  "doi": "10.1038/s41467-026-68326-2",
+  "initial_liquids_ul": {
+    "spec_assay_a_2x": {
+      "safe_assay_a_2x": 5000
+    },
+    "spec_assay_b_2x": {
+      "safe_assay_b_2x": 5000
+    },
+    "spec_di_water": {
+      "deionized_water": 5000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis_coprecipitation",
+      "control_role": null,
+      "device_id": "d_stirrer",
+      "methods_evidence": "The Mg(NO3)2·6H2O (1.0 mol) and Mn(NO3)2·4H2O (0.2 mol) were firstly dissolved in 100 mL deionized water. Meanwhile, NaOH (1.92 mol) and H2O2 (1 mL) were also dissolved in another 100 mL deionized water. Then, the two solutions were poured into the colloid mill at the same flow rates with rotating of 210 × g at room temperature. The slurry was aged at 60 °C for 4 h. The products were washed with deionized and ethanol for three times, respectively, and dried at 60 °C drying for 12 h to obtain LDH (Mg:Mn = 5:1).",
+      "op_id": "op_1_ldh_coprecipitation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for MgMn-LDH co-precipitation synthesis",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Pick MgMn-LDH powder synthesis dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Mount MgMn-LDH synthesis dish onto hotplate stirrer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "mg_salt_mol",
+            "value": 1
+          },
+          "description": "Set Mg(NO3)2·6H2O precursor quantity to 1.0 mol in 100 mL DI water",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "mn_salt_mol",
+            "value": 0.2
+          },
+          "description": "Set Mn(NO3)2·4H2O precursor quantity to 0.2 mol (Mg:Mn = 5:1)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "naoh_mol_and_h2o2_ml",
+            "value": "1.92 mol NaOH + 1 mL H2O2 in 100 mL DI water"
+          },
+          "description": "Record alkaline/oxidant co-precipitation feed composition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "colloid_mill_rcf_xg",
+            "value": 210
+          },
+          "description": "Set co-precipitation shear mixing equivalent to 210 x g at room temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "aging_temp_c",
+            "value": 60
+          },
+          "description": "Set slurry hydrothermal aging temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "aging_duration_h",
+            "value": 4
+          },
+          "description": "Set slurry aging duration to 4 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "wash_cycles",
+            "value": "3x DI water + 3x ethanol"
+          },
+          "description": "Record 3x deionized water and 3x ethanol washing protocol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "drying_temp_c",
+            "value": 60
+          },
+          "description": "Set post-wash drying temperature to 60 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "drying_duration_h",
+            "value": 12
+          },
+          "description": "Set post-wash drying duration to 12 h to yield MgMn-LDH powder",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "d_stirrer"
+          },
+          "description": "Start co-precipitation mixing, 60 °C aging, and drying program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for co-precipitation and 60 °C aging/drying stage to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Unmount dried MgMn-LDH powder dish from hotplate stirrer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder",
+            "station_id": "ws_prep"
+          },
+          "description": "Place dried MgMn-LDH powder dish at prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ldo_powder"
+      ],
+      "station_id": "ws_prep",
+      "title": "Co-Precipitation, 60 °C Aging, Washing, and Drying of MgMn-LDH Powder"
+    },
+    {
+      "category": "synthesis_calcination",
+      "control_role": null,
+      "device_id": "d_furnace",
+      "methods_evidence": "MgMn-LDO was obtained by calcined the MgMn-LDH at different temperatures (200, 250, 350, 450, 550, and 650 °C) for 3 h in air, with a heating rate of 5 °C·min‒1.",
+      "op_id": "op_2_ldo_calcination",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ldh_coprecipitation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to collect dried MgMn-LDH powder dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Pick dried MgMn-LDH powder dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport MgMn-LDH powder dish to thermal processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace"
+          },
+          "description": "Open tube furnace chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Mount MgMn-LDH powder dish inside tube furnace",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace"
+          },
+          "description": "Close tube furnace lid prior to calcination",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "key": "calcination_series_c",
+            "value": "200, 250, 350, 450, 550, 650"
+          },
+          "description": "Record experimental calcination temperature series (200–650 °C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "key": "temperature_c",
+            "value": 550
+          },
+          "description": "Set representative calcination setpoint to 550 °C from the 200–650 °C series",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "key": "ramp_rate_c_per_min",
+            "value": 5
+          },
+          "description": "Set heating ramp rate to 5 °C/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "key": "duration_h",
+            "value": 3
+          },
+          "description": "Set isothermal calcination duration to 3 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "key": "atmosphere",
+            "value": "air"
+          },
+          "description": "Set calcination atmosphere to air",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "d_furnace"
+          },
+          "description": "Start thermal calcination to convert MgMn-LDH into MgMn-LDO powder",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for thermal calcination run to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace"
+          },
+          "description": "Open tube furnace lid after cooling",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Unmount calcined MgMn-LDO powder dish from tube furnace",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "d_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return calcined MgMn-LDO powder dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder",
+            "station_id": "ws_prep"
+          },
+          "description": "Place calcined MgMn-LDO powder dish at prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ldo_powder"
+      ],
+      "station_id": "ws_process",
+      "title": "Thermal Calcination of MgMn-LDH to MgMn-LDO Powder (200–650 °C Series)"
+    },
+    {
+      "category": "liquid_handling_assay",
+      "control_role": "monometallic_control",
+      "device_id": "d_pipettor",
+      "methods_evidence": "batch experiments were conducted with initial concentrations of 100 mg L−1 AsIII and 200 mg L⁻¹ Cd2+ in 100 mL solution with 0.10 × g LDO adsorbent. Three independent experiments (AsIII-only, Cd2+-only, and AsIII/Cd2+ co-contamination) were started simultaneously... Parallel experiments involved sequential addition: the complementary heavy metal was introduced to respective monometallic systems after initial 1 h adsorption, followed by 1 h reaction prior to centrifugation.",
+      "op_id": "op_3_parallel_assay_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_ldo_calcination"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for parallel control and co-contamination batch dosing",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "d_pipettor"
+          },
+          "description": "Prime liquid handling lines prior to dosing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for fluidic priming to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Load sterile tip for Well A1 monometallic AsIII-only control (2x Assay A)",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_a_2x",
+            "source_id": "spec_assay_a_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay A (200 mg/L AsIII-surrogate) for Well A1 AsIII-only control",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay A into Well A1 (1.0 mg MgMn-LDO)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before dosing Well B1 simultaneous Condition 3",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_a_2x",
+            "source_id": "spec_assay_a_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay A for Well B1 simultaneous Condition 3",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay A into Well B1 simultaneous Condition 3 (1.0 mg MgMn-LDO)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before dosing Well B3 sequential Condition 2 t=0 phase",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_a_2x",
+            "source_id": "spec_assay_a_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay A for Well B3 sequential Condition 2 (AsIII at 0 min, Cd2+ at 1 h)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay A into Well B3 sequential Condition 2 (1.0 mg MgMn-LDO)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before switching to 2x Safe Assay B reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_b_2x",
+            "source_id": "spec_assay_b_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay B (400 mg/L Cd2+-surrogate) for Well A2 Cd2+-only control",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay B into Well A2 monometallic Cd2+-only control (1.0 mg MgMn-LDO)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before dispensing 2x Safe Assay B into Well B1 simultaneous Condition 3",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_b_2x",
+            "source_id": "spec_assay_b_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay B for Well B1 simultaneous Condition 3 (final 100 mg/L A + 200 mg/L B in 1.0 mL)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay B into Well B1 simultaneous Condition 3",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before dosing Well B2 sequential Condition 1 t=0 phase",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "safe_assay_b_2x",
+            "source_id": "spec_assay_b_2x",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of 2x Safe Assay B for Well B2 sequential Condition 1 (Cd2+ at 0 min, AsIII at 1 h)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL 2x Safe Assay B into Well B2 sequential Condition 1 (1.0 mg MgMn-LDO)",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before switching to deionized water diluent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "deionized_water",
+            "source_id": "spec_di_water",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL DI water to bring Well A1 AsIII-only control to 1000 uL (100 mg/L final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL DI water into Well A1 monometallic AsIII-only control",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Change pipette tip before diluting Well A2 Cd2+-only control",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "deionized_water",
+            "source_id": "spec_di_water",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL DI water to bring Well A2 Cd2+-only control to 1000 uL (200 mg/L final)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_batch_plate",
+            "volume_ul": 500
+          },
+          "description": "Dispense 500 uL DI water into Well A2 monometallic Cd2+-only control",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor"
+          },
+          "description": "Eject used pipette tip after completing parallel dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor",
+            "key": "scale_factor",
+            "value": "1:100 micro-batch (1.0 mg LDO in 1.0 mL = 1.0 g/L, matching 0.10 g in 100 mL)"
+          },
+          "description": "Record exact 1:100 solid-to-liquid ratio scaling",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor",
+            "key": "final_conc_a_mg_l",
+            "value": 100
+          },
+          "description": "Record final AsIII-surrogate concentration of 100 mg/L after 1:1 dilution",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor",
+            "key": "final_conc_b_mg_l",
+            "value": 200
+          },
+          "description": "Record final Cd2+-surrogate concentration of 200 mg/L after 1:1 dilution",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "d_pipettor"
+          },
+          "description": "Confirm parallel dosing manifest completion on pipetting deck",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for pipetting deck cycle finalization",
+          "skill": "wait_process"
+        }
+      ],
+      "specimen_ids": [
+        "spec_assay_a_2x",
+        "spec_assay_b_2x",
+        "spec_di_water",
+        "spec_batch_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Parallel Dosing of Monometallic Controls, Simultaneous (Cond. 3), and Sequential (Cond. 1 & 2) Assays"
+    },
+    {
+      "category": "batch_adsorption_mixing",
+      "control_role": null,
+      "device_id": "d_stirrer",
+      "methods_evidence": "Three independent experiments (AsIII-only, Cd2+-only, and AsIII/Cd2+ co-contamination) were started simultaneously. After 1 h adsorption with continuous mixing, suspensions were centrifuged... Parallel experiments involved sequential addition: the complementary heavy metal was introduced to respective monometallic systems after initial 1 h adsorption, followed by 1 h reaction prior to centrifugation.",
+      "op_id": "op_4_batch_adsorption_mixing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_parallel_assay_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for continuous batch adsorption agitation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Pick dosed parallel assay plate containing monometallic, simultaneous, and sequential wells",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Mount parallel assay plate onto agitation/mixing platform",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "phase1_mixing_h",
+            "value": 1
+          },
+          "description": "Set initial continuous mixing duration to 1 h for monometallic, Cond. 3, and sequential Phase 1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "sequential_cond1_schedule",
+            "value": "Cd2+ at 0 min -> AsIII (500 uL 2x) introduced at 1 h -> 1 h reaction"
+          },
+          "description": "Record Condition 1 sequential addition schedule",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "sequential_cond2_schedule",
+            "value": "AsIII at 0 min -> Cd2+ (500 uL 2x) introduced at 1 h -> 1 h reaction"
+          },
+          "description": "Record Condition 2 sequential addition schedule",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "key": "phase2_sequential_mixing_h",
+            "value": 1
+          },
+          "description": "Set post-sequential complementary analyte continuous mixing duration to 1 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "d_stirrer"
+          },
+          "description": "Start continuous batch adsorption mixing program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for continuous batch adsorption mixing stage to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_stirrer",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Unmount reacted batch assay plate from stirrer platform",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place reacted batch assay plate at prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_batch_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Continuous Batch Adsorption Agitation (1 h Simultaneous/Monometallic and 1 h + 1 h Sequential)"
+    },
+    {
+      "category": "centrifugation_separation",
+      "control_role": null,
+      "device_id": "d_centrifuge",
+      "methods_evidence": "After 1 h adsorption with continuous mixing, suspensions were centrifuged (2100 × g, 3 min) for solid-liquid separation.",
+      "op_id": "op_5_centrifugal_separation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_batch_adsorption_mixing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to retrieve reacted assay plate",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Pick reacted batch assay plate for centrifugal solid-liquid separation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport batch assay plate to processing station centrifuge",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge"
+          },
+          "description": "Open centrifuge rotor lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Mount batch assay plate onto centrifuge rotor carrier",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge"
+          },
+          "description": "Close centrifuge lid prior to spin",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge",
+            "key": "rcf_xg",
+            "value": 2100
+          },
+          "description": "Set relative centrifugal force to 2100 x g",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge",
+            "key": "duration_min",
+            "value": 3
+          },
+          "description": "Set centrifugation duration to 3 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "d_centrifuge"
+          },
+          "description": "Start centrifugation for solid-liquid separation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge",
+            "duration_s": 2
+          },
+          "description": "Wait for 2100 x g centrifugation cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge"
+          },
+          "description": "Open centrifuge lid after rotor comes to rest",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Unmount separated solid-liquid assay plate from centrifuge",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "d_centrifuge"
+          },
+          "description": "Close centrifuge lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return separated assay plate to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place separated assay plate at prep station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_batch_plate"
+      ],
+      "station_id": "ws_process",
+      "title": "Centrifugal Solid-Liquid Separation at 2100 x g for 3 min"
+    },
+    {
+      "category": "characterization_xrd",
+      "control_role": null,
+      "device_id": "d_xrd",
+      "methods_evidence": "The crystal structure of resulting sample was analyzed by a powder X-ray diffraction device (JDX-3530, Tokyo, Japan) using Cu Kα radiation (λ = 1.5418 Å) with a 2θ value ranging from 5° to 70° with a scanning speed of 10° min‒1. ... all obtained solids after centrifugation were characterized by XRD.",
+      "op_id": "op_6_xrd_pre_and_post_sorption",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "d_xrd"
+      ],
+      "requires_ops": [
+        "op_5_centrifugal_separation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station for powder XRD alignment calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "d_xrd"
+          },
+          "description": "Align XRD goniometer prior to baseline and post-sorption powder scans",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD alignment calibration to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station to collect pre-sorption MgMn-LDO baseline powder dish",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Pick pre-sorption MgMn-LDO baseline powder dish",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport pre-sorption MgMn-LDO powder dish to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Open XRD enclosure lid for pre-sorption baseline scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Mount pre-sorption MgMn-LDO baseline powder onto XRD stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Close XRD enclosure lid before X-ray scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "key": "two_theta_start_deg",
+            "value": 5
+          },
+          "description": "Set XRD 2θ start angle to 5°",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "key": "two_theta_end_deg",
+            "value": 70
+          },
+          "description": "Set XRD 2θ end angle to 70°",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "key": "scan_speed_deg_per_min",
+            "value": 10
+          },
+          "description": "Set XRD scanning speed to 10°/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "key": "wavelength_angstrom",
+            "value": 1.5418
+          },
+          "description": "Set Cu Kα radiation wavelength to 1.5418 Å",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "d_xrd"
+          },
+          "description": "Acquire pre-sorption MgMn-LDO baseline powder diffraction pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for pre-sorption baseline XRD scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Read pre-sorption MgMn-LDO baseline XRD spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Open XRD enclosure lid after pre-sorption baseline scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "object_id": "spec_ldo_powder"
+          },
+          "description": "Unmount pre-sorption MgMn-LDO powder dish from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return pre-sorption MgMn-LDO powder dish to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ldo_powder",
+            "station_id": "ws_prep"
+          },
+          "description": "Place pre-sorption MgMn-LDO powder dish at prep station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Pick post-centrifugation batch plate containing reacted solids (monometallic, Cond. 1, 2, 3)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport post-sorption solids to XRD measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Open XRD enclosure lid for post-sorption solid diffraction scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Mount post-sorption separated solids onto XRD sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Close XRD enclosure lid prior to post-sorption scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "key": "sample_phase",
+            "value": "post_sorption_centrifuged_solids_cond1_2_3_and_controls"
+          },
+          "description": "Tag XRD acquisition for post-sorption centrifuged solids across all reaction conditions",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "d_xrd"
+          },
+          "description": "Acquire post-sorption XRD diffraction patterns for phase transformation comparison",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for post-sorption XRD scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Read post-sorption XRD diffraction dataset",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Open XRD enclosure lid after post-sorption scan",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd",
+            "object_id": "spec_batch_plate"
+          },
+          "description": "Unmount post-sorption solids from XRD stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "d_xrd"
+          },
+          "description": "Close XRD enclosure lid for clean closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return post-sorption sample plate to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_batch_plate",
+            "station_id": "ws_prep"
+          },
+          "description": "Place post-sorption sample plate back at prep station with empty hands",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ldo_powder",
+        "spec_batch_plate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Powder XRD Characterization of Pre-Sorption MgMn-LDO Control and Post-Sorption Centrifuged Solids"
+    }
+  ],
+  "paper_id": "p_pmc12905375_ldh_mineralization",
+  "pmcid": "PMC12905375",
+  "required_controls": [
+    "monometallic_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "petri_dish",
+      "mass_kg": 0.08,
+      "name": "MgMn-LDH/LDO Powder Adsorbent (Mg:Mn 5:1)",
+      "specimen_id": "spec_ldo_powder"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.12,
+      "name": "Safe Assay Buffer A 2x Stock (200 mg/L AsIII-surrogate)",
+      "specimen_id": "spec_assay_a_2x"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.12,
+      "name": "Safe Assay Buffer B 2x Stock (400 mg/L Cd2+-surrogate)",
+      "specimen_id": "spec_assay_b_2x"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.12,
+      "name": "Deionized Water Buffer Vial",
+      "specimen_id": "spec_di_water"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.15,
+      "name": "Parallel Micro-Batch Assay Plate (1.0 mg MgMn-LDO per 1.0 mL Well)",
+      "specimen_id": "spec_batch_plate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Spatiotemporally ordered topological transformation in layered double hydroxides enables synergistic mineralization of AsIII/Cd2+",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 5,
+    "verification_metrics": {
+      "paper_id": "p_pmc12905375_ldh_mineralization",
+      "pmcid": "PMC12905375",
+      "discipline": "analytical_environmental",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 128,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 91.35,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 104.25,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 129.61,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 108.19,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 12,
+        "fixed_step_count": 100,
+        "mobile_step_count": 47,
+        "fixed_step_ratio": 0.6803
+      }
+    }
+  }
+}

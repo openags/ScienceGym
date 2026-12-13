@@ -1,0 +1,1131 @@
+{
+  "declared_unknowns": [
+    "Silicon wafer size, crystal orientation, and thickness",
+    "Bulk-cusp microstructure dimensions (cusp spacing, height, cross/square geometry)",
+    "Spin-coating dispense volume, ramp rate, and spin duration",
+    "SUSS MA6 UV wavelength, irradiance/dose, and exposure duration",
+    "AZ-400K developer dilution ratio and development time/temperature",
+    "DRIE gas composition, flow rates, RF power, pressure, and etch depth/duration",
+    "Post-etch acetone/ethanol/DI water rinse volumes and durations",
+    "Pluto-T plasma cleaner process gas and chamber pressure",
+    "Single-droplet volume and continuous-injection flow rate for spreading tests",
+    "DSA100S measurement temperature and DV2T viscometer spindle/rpm/temperature",
+    "Gold sputter-coating thickness/current, EVO10 SEM beam voltage, and DCM8 laser wavelength/objective"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cleaning_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_fab_plasma",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_pipetting_station",
+      "device_type": "pipetting_station",
+      "station_id": "ws_measure"
+    },
+    {
+      "device_id": "dev_optical_microscope",
+      "device_type": "optical_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "soft_matter_microfluidics",
+  "doi": "10.1038/s41467-025-68237-8",
+  "initial_liquids_ul": {
+    "spec_vial_test_liquids": {
+      "castor_oil": 2000,
+      "deionized_water": 5000,
+      "ethanol": 5000,
+      "paraffin_oil": 2000,
+      "white_oil": 2000
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "substrate_preparation",
+      "control_role": null,
+      "device_id": "dev_cleaning_bath",
+      "methods_evidence": "silicon wafers were first immersed in a freshly prepared piranha solution (H2SO4:H2O2 = 7:3) for 30 min, followed by sequential rinsing with deionized water, ethanol, and acetone, and baked at 100 °C for 10 min.",
+      "op_id": "op_preclean_wafer",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Go to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Pick silicon wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Mount wafer in cleaning bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close cleaning bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "piranha_ratio_h2so4_h2o2",
+            "value": "7:3"
+          },
+          "description": "Set piranha ratio 7:3",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "immersion_duration_min",
+            "value": 30
+          },
+          "description": "Set piranha immersion 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "rinse_sequence",
+            "value": "deionized_water_ethanol_acetone"
+          },
+          "description": "Set sequential DI water/ethanol/acetone rinse",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "bake_temperature_c",
+            "value": 100
+          },
+          "description": "Set drying bake 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "bake_duration_min",
+            "value": 10
+          },
+          "description": "Set bake duration 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start piranha clean and rinse",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2.5
+          },
+          "description": "Wait for clean and bake",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Read cleaning bath status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open cleaning bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Unmount cleaned wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_prep",
+            "station_id": "ws_prep"
+          },
+          "description": "Place wafer on prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close cleaning bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_prep"
+      ],
+      "station_id": "ws_prep",
+      "title": "Piranha (H2SO4:H2O2 7:3) pre-clean, DI water/ethanol/acetone rinse, and 100 C bake"
+    },
+    {
+      "category": "lithography_coating",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "A positive photoresist (AZ4620, MicroChemicals, Germany) was spin-coated at 3000 rpm using a Laurell WS-650-23 coater, and prebaked in two steps (5 min at 60 °C and 20 min at 90 °C).",
+      "op_id": "op_spin_coat_wafer",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_preclean_wafer"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Go to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Pick dried silicon wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Mount wafer on Laurell coater",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "photoresist",
+            "value": "AZ4620"
+          },
+          "description": "Select AZ4620 positive photoresist",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_rpm",
+            "value": 3000
+          },
+          "description": "Set spin speed 3000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "prebake_step1_temp_c",
+            "value": 60
+          },
+          "description": "Set prebake step 1 60 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "prebake_step1_min",
+            "value": 5
+          },
+          "description": "Set prebake step 1 5 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "prebake_step2_temp_c",
+            "value": 90
+          },
+          "description": "Set prebake step 2 90 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "prebake_step2_min",
+            "value": 20
+          },
+          "description": "Set prebake step 2 20 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Start AZ4620 spin and prebake",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for spin-coat and prebake",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Read spin coater telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_wafer_prep"
+          },
+          "description": "Unmount coated wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_prep",
+            "station_id": "ws_prep"
+          },
+          "description": "Place wafer on prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_prep"
+      ],
+      "station_id": "ws_prep",
+      "title": "Spin-coat AZ4620 photoresist at 3000 rpm and two-step prebake (60 C 5 min, 90 C 20 min)"
+    },
+    {
+      "category": "etching_plasma_aging",
+      "control_role": null,
+      "device_id": "dev_fab_plasma",
+      "methods_evidence": "UV exposure on SUSS MA6, developed in AZ-400K, DRIE etched for bulk-cusp microstructures, stripped with acetone, ethanol, and DI water, plasma-treated (Pluto-T, 100 W, 10 s; CA ~95° to ~15°), and aged 48 h (25 °C, 30% RH) to ~35°.",
+      "op_id": "op_litho_drie_plasma",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_spin_coat_wafer"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Go to process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_fab"
+          },
+          "description": "Pick patterned wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "object_id": "spec_wafer_fab"
+          },
+          "description": "Mount wafer in fabrication bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "key": "uv_aligner_and_developer",
+            "value": "SUSS_MA6_AZ400K"
+          },
+          "description": "Set SUSS MA6 and AZ-400K step",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "key": "drie_and_strip_sequence",
+            "value": "DRIE_acetone_ethanol_DI_water"
+          },
+          "description": "Set DRIE and solvent strip sequence",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "key": "pluto_t_plasma_power_w",
+            "value": 100
+          },
+          "description": "Set Pluto-T plasma power 100 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "key": "pluto_t_plasma_duration_s",
+            "value": 10
+          },
+          "description": "Set plasma duration 10 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "key": "ambient_aging_hours",
+            "value": 48
+          },
+          "description": "Set 48 h aging at 25 C 30% RH",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Start litho, DRIE, plasma, aging",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "duration_s": 2.5
+          },
+          "description": "Wait for fabrication and plasma cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Read fabrication and plasma telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Open fabrication bay lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma",
+            "object_id": "spec_wafer_fab"
+          },
+          "description": "Unmount processed wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_wafer_fab",
+            "station_id": "ws_process"
+          },
+          "description": "Place wafer on process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_fab_plasma"
+          },
+          "description": "Close fabrication bay lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_wafer_fab"
+      ],
+      "station_id": "ws_process",
+      "title": "SUSS MA6 UV, AZ-400K dev, DRIE bulk-cusp etch, strip, Pluto-T plasma (100 W, 10 s), and 48 h aging"
+    },
+    {
+      "category": "liquid_dosing",
+      "control_role": "vehicle_control",
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "Binary ethanol-deionized water mixtures (0%, 20%, 40%, 60%, 80%, 100% v/v) and three comparative oils (white oil, paraffin oil, castor oil) were dosed onto separate wafer positions for spreading and contact angle tests.",
+      "op_id": "op_dose_test_liquids",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_litho_drie_plasma"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Go to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Pick aged cross-cusp wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Mount wafer on liquid dosing stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "ethanol_series_pct",
+            "value": "0_20_40_60_80_100"
+          },
+          "description": "Set 0-100% ethanol series",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "reference_oils",
+            "value": "white_paraffin_castor"
+          },
+          "description": "Set three comparative reference oils",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime pipetting lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Load clean tip for DI water control",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "deionized_water",
+            "source_id": "spec_vial_test_liquids",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL DI water (0% control)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cross_cusp_wafer",
+            "volume_ul": 50
+          },
+          "description": "Dispense DI water droplet onto wafer",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Change tip before ethanol transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ethanol",
+            "source_id": "spec_vial_test_liquids",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL ethanol (100% endpoint)",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cross_cusp_wafer",
+            "volume_ul": 50
+          },
+          "description": "Dispense ethanol droplet onto wafer",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Change tip before reference oil transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "white_oil",
+            "source_id": "spec_vial_test_liquids",
+            "volume_ul": 50
+          },
+          "description": "Aspirate 50 uL white oil reference",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_cross_cusp_wafer",
+            "volume_ul": 50
+          },
+          "description": "Dispense white oil droplet onto wafer",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject tip and load clean tip",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Execute multi-droplet array dosing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 2
+          },
+          "description": "Wait for droplet dosing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Read dosing telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Unmount dosed cross-cusp wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cross_cusp_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place wafer on measurement bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_vial_test_liquids",
+        "spec_cross_cusp_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Dose 0-100% ethanol-DI water series and reference oils onto cross-cusp wafer"
+    },
+    {
+      "category": "optical_characterization",
+      "control_role": null,
+      "device_id": "dev_optical_microscope",
+      "methods_evidence": "OCA20 contact angle (~95° pre-plasma, ~15° post-plasma, ~35° after 48 h at 25 °C/30% RH), DSA100S surface tension, DV2T viscosity, and DCM8 3D confocal morphology measured in triplicate (3 droplets per wafer, 3 measurements per droplet); SEM after gold sputter coating.",
+      "op_id": "op_confocal_cross_cusp",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_microscope"
+      ],
+      "requires_ops": [
+        "op_dose_test_liquids"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Go to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Pick cross-cusp wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Mount wafer on optical/confocal stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "pre_post_aged_ca_deg",
+            "value": "95_15_35"
+          },
+          "description": "Log pre/post/48h contact angles (95/15/35 deg)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "aging_temp_c_rh_pct",
+            "value": "25C_30RH"
+          },
+          "description": "Log 25 C and 30% RH ambient conditions",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "droplet_positions_per_wafer",
+            "value": 3
+          },
+          "description": "Set 3 separate droplet positions per wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "measurements_per_droplet",
+            "value": 3
+          },
+          "description": "Set 3 repeat readings per droplet",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "independent_replicates",
+            "value": 3
+          },
+          "description": "Set triplicate independent measurements",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Align OCA20/DCM8 optical focus",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for optical alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Capture contact angle and 3D confocal data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for optical acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Read goniometry and confocal metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_cross_cusp_wafer"
+          },
+          "description": "Unmount cross-cusp wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cross_cusp_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place wafer on measurement bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cross_cusp_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure cross-cusp wafer contact angle (OCA20) and 3D morphology (DCM8) in triplicate (3x3)"
+    },
+    {
+      "category": "control_measurement",
+      "control_role": "baseline_control",
+      "device_id": "dev_optical_microscope",
+      "methods_evidence": "Cross-cusp vs. square-cusp bulk microstructure geometries evaluated across three independent measurements per surface/liquid (3 droplets at separate wafer positions, 3 measurements per droplet) alongside DSA100S surface tension and DV2T dynamic viscosity baselines.",
+      "op_id": "op_confocal_square_cusp_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_optical_microscope"
+      ],
+      "requires_ops": [
+        "op_confocal_cross_cusp"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Go to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_square_cusp_wafer"
+          },
+          "description": "Pick square-cusp control wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_square_cusp_wafer"
+          },
+          "description": "Mount control wafer on optical stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "control_geometry",
+            "value": "square_cusp"
+          },
+          "description": "Set square-cusp geometric control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "droplet_positions_per_wafer",
+            "value": 3
+          },
+          "description": "Set 3 droplet positions on control wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "measurements_per_droplet",
+            "value": 3
+          },
+          "description": "Set 3 repeat measurements per droplet",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "key": "independent_replicates",
+            "value": 3
+          },
+          "description": "Set triplicate independent replicates",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Align optical focus on control wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 1.5
+          },
+          "description": "Wait for control optical alignment",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Capture square-cusp control morphology",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "duration_s": 2
+          },
+          "description": "Wait for control capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope"
+          },
+          "description": "Read control optical metrics",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_optical_microscope",
+            "object_id": "spec_square_cusp_wafer"
+          },
+          "description": "Unmount control wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_square_cusp_wafer",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control wafer on bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_square_cusp_wafer"
+      ],
+      "station_id": "ws_measure",
+      "title": "Measure square-cusp geometric control wafer in triplicate (3 droplets x 3 readings)"
+    }
+  ],
+  "paper_id": "p_pmc12913607_bulk_cusp",
+  "pmcid": "PMC12913607",
+  "required_controls": [
+    "vehicle_control",
+    "baseline_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Cross-cusp silicon wafer (piranha H2SO4:H2O2 7:3 pre-clean and AZ4620 spin-coat)",
+      "specimen_id": "spec_wafer_prep"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Silicon wafer for SUSS MA6 UV, AZ-400K dev, DRIE, and Pluto-T plasma (100 W, 10 s)",
+      "specimen_id": "spec_wafer_fab"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "48 h aged cross-cusp microstructured silicon wafer (~35 deg CA)",
+      "specimen_id": "spec_cross_cusp_wafer"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "48 h aged square-cusp microstructured silicon wafer (geometric control)",
+      "specimen_id": "spec_square_cusp_wafer"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Test liquids: DI water (0%), ethanol (20-100%), white/paraffin/castor oils",
+      "specimen_id": "spec_vial_test_liquids"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Bulk-cusp microstructure for controllable multi-directional liquid spreading",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Wafer handling tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "micropipette",
+      "name": "Droplet dosing micropipette",
+      "tool_id": "tool_micropipette"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": false,
+    "repair_rounds": 1,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 1,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc12913607_bulk_cusp",
+      "pmcid": "PMC12913607",
+      "discipline": "soft_matter_microfluidics",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 102,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 59.59,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 66.24,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 110,
+          "sim_time_s": 71.92,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 104,
+          "sim_time_s": 59.24,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 0,
+        "fixed_step_count": 80,
+        "mobile_step_count": 17,
+        "fixed_step_ratio": 0.8247
+      }
+    }
+  }
+}

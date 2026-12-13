@@ -1,0 +1,901 @@
+{
+  "declared_unknowns": [
+    "Upstream catalyst and MOF synthesis parameters outside this 6-operation benchmark window: exact H2PtCl6*6H2O and HAuCl4*3H2O stock concentrations/volumes, autoclave vessel volume/fill ratio, centrifuge speed/duration, wash volumes, and 100 C / 150 C vacuum-oven pressure setpoints",
+    "Exact electrospinning durations ('multiple hours' / 'several hours'), needle gauge, and collector roller rotation speed (rpm) for MIL@PAN, Pt/TiO2@PVDF, and bilayer HHE NFMs",
+    "Triphasic reactor stirring speed (rpm), pre-reaction ultrasound dispersion duration/power, reactor headspace volume, and GC gas aliquot injection volume, column, carrier gas, and detector settings",
+    "Off-protocol characterization acquisition settings (SEM/TEM, XRD 2-theta range/scan rate, UV-Vis, FTIR resolution/scans, N2 physisorption degassing, ThermoStar MS) and outdoor radiative-cooling chamber dimensions / duration",
+    "Remainder of the truncated biphasic vapor-fed hydrogen production protocol after overnight 80 C oven drying"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_electrospinner",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_humidity_chamber",
+      "device_type": "incubator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_solar_rig",
+      "device_type": "outdoor_test_rig",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1038/s41467-025-67511-z",
+  "initial_liquids_ul": {
+    "spec_di_water_vial": {
+      "di_water": 30000
+    },
+    "spec_triphasic_beaker": {}
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "control_preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "For H2 production measurement of Pt/TiO2 particles in DI water, 20 ml of deionized water was added to the transparent reactor chamber. To prepare the catalyst suspension, 20 mg of Pt/TiO2 nanoparticles were immersed in water and subsequently added to a stirring rotor.",
+      "op_id": "op_1_prepare_triphasic_suspension",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the sample and liquid preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "water_volume_ml",
+            "value": 20
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "catalyst_mass_mg",
+            "value": 20
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the liquid handling station lines with ultrapure DI water.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount a fresh tip for DI water dispensing.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "di_water",
+            "source_id": "spec_di_water_vial",
+            "volume_ul": 20000
+          },
+          "description": "Aspirate 20 mL (20000 uL) ultrapure DI water (18.2 MOhm*cm).",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_triphasic_beaker",
+            "volume_ul": 20000
+          },
+          "description": "Dispense 20 mL (20000 uL) DI water onto 20 mg Pt/TiO2 nanoparticles in the transparent reactor beaker.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject pipette tip after dispensing DI water.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start stirring/mixing of the triphasic Pt/TiO2 aqueous suspension.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station mixing cycle.",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_di_water_vial",
+        "spec_triphasic_beaker"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense 20 mL DI Water onto 20 mg Pt/TiO2 for Triphasic Control Suspension"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_electrospinner",
+      "methods_evidence": "Key electrospinning parameters, including a 15 cm working distance, a 1 mL·h⁻¹ flow rate, and a 20 kV applied voltage, were meticulously controlled... under constant ambient conditions (25 ± 1 °C, 50 ± 3% RH). Resultant solution was electrospun under 1 mL·h−1 feeding rate, 20 kV voltage, and the tip-roller distance of 15 cm was maintained... ambient temperature and RH were 25 ± 1 °C and 50 ± 3%, respectively.",
+      "op_id": "op_2_electrospin_hhe_nfm",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the membrane fabrication and conditioning station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "key": "working_distance_cm",
+            "value": 15
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "key": "flow_rate_ml_h",
+            "value": 1
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "key": "voltage_kv",
+            "value": 20
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "key": "ambient_temp_c",
+            "value": 25
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "key": "ambient_rh_percent",
+            "value": 50
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Open the electrospinning enclosure door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Pick up the electrospinning collector substrate plate.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Mount the collector substrate inside the electrospinning chamber for bilayer MIL@PAN and Pt/TiO2@PVDF deposition.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Close the electrospinning safety enclosure door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Start bilayer HHE NFM electrospinning at 20 kV, 1 mL/h, 15 cm distance.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "duration_s": 3
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Stop electrospinning deposition after bilayer membrane formation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Open the electrospinning enclosure door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Unmount the fabricated bilayer HHE NFM specimen from the electrospinner.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate",
+            "station_id": "ws_process"
+          },
+          "description": "Place the fabricated HHE NFM specimen onto the processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_electrospinner"
+          },
+          "description": "Close the electrospinning enclosure door.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nfm_substrate"
+      ],
+      "station_id": "ws_process",
+      "title": "Electrospin Bilayer HHE Nanofiber Membrane (MIL@PAN + Pt/TiO2@PVDF)"
+    },
+    {
+      "category": "conditioning",
+      "control_role": null,
+      "device_id": "dev_humidity_chamber",
+      "methods_evidence": "Subsequently, the samples were transferred to a constant temperature and humidity testing machine (QHP-150BE, LICHEN Technology) set to 25 °C and varying RH levels... the samples underwent repeated 6-h adsorption periods at 90% RH and 25 °C... Membrane: 0.0004 m2 HHE NFM pre-saturated at 25 °C and 90% RH (0 mL liquid water)",
+      "op_id": "op_3_presaturate_hhe_nfm",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_electrospin_hhe_nfm"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station hosting the constant temperature and humidity chamber.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "key": "rh_percent",
+            "value": 90
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "key": "adsorption_duration_h",
+            "value": 6
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Open the constant temperature and humidity chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Pick up the fabricated bilayer HHE NFM specimen.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Mount the HHE NFM specimen inside the humidity chamber for atmospheric moisture pre-saturation.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Close the humidity chamber door.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Start 25 C and 90% RH moisture pre-saturation cycle.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "duration_s": 3
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Stop humidity chamber cycle after moisture saturation.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Open the humidity chamber door.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Unmount the moisture-pre-saturated HHE NFM specimen.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate",
+            "station_id": "ws_process"
+          },
+          "description": "Place the pre-saturated HHE NFM specimen onto the processing bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_humidity_chamber"
+          },
+          "description": "Close the humidity chamber door.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nfm_substrate"
+      ],
+      "station_id": "ws_process",
+      "title": "Pre-Saturate Bilayer HHE NFM at 25 C and 90% RH in Humidity Chamber"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_solar_rig",
+      "methods_evidence": "The light source used in the experiment is a 300 W xenon lamp, which is coupled with an AM 1.5 G filter (Fig. S21). The height of the light source is adjusted to ensure that the light intensity reaching the solution surface is maintained at 1000 W·m-2.",
+      "op_id": "op_4_calibrate_solar_rig",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to the photocatalytic hydrogen measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "lamp_power_w",
+            "value": 300
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "irradiance_w_m2",
+            "value": 1000
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "optical_filter",
+            "value": "AM1.5G"
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Calibrate the 300 W Xe lamp with AM 1.5 G filter to 1000 W/m2 at the reactor plane.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Read calibrated solar irradiance baseline on the test rig.",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [],
+      "station_id": "ws_measure",
+      "title": "Calibrate 300 W Xe Lamp and AM 1.5 G Irradiance to 1000 W/m2"
+    },
+    {
+      "category": "photocatalytic_control",
+      "control_role": "triphasic_control",
+      "device_id": "dev_solar_rig",
+      "methods_evidence": "For H2 production measurement of Pt/TiO2 particles in DI water, 20 ml of deionized water was added to the transparent reactor chamber. To prepare the catalyst suspension, 20 mg of Pt/TiO2 nanoparticles were immersed in water and subsequently added to a stirring rotor... The light source used in the experiment is a 300 W xenon lamp, which is coupled with an AM 1.5 G filter (Fig. S21). The height of the light source is adjusted to ensure that the light intensity reaching the solution surface is maintained at 1000 W·m-2. An injection of argon gas was carried out for a duration of 30 minutes to purge and remove as much air as possible from the reactor. During the photocatalytic reaction, gas samples were collected from the reactor at hourly intervals. The gas composition of the samples was subsequently quantitatively measured using meteorological chromatography (GC) to determine the H2 yield within the reactor.",
+      "op_id": "op_5_triphasic_control_h2_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_solar_rig"
+      ],
+      "requires_ops": [
+        "op_1_prepare_triphasic_suspension",
+        "op_4_calibrate_solar_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation station to retrieve the triphasic Pt/TiO2 control beaker.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_triphasic_beaker"
+          },
+          "description": "Pick up the triphasic 20 mg Pt/TiO2 in 20 mL DI water control beaker.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport the triphasic control beaker to the photocatalytic measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "object_id": "spec_triphasic_beaker"
+          },
+          "description": "Mount the triphasic control beaker onto the calibrated solar reactor stand.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "lamp_power_w",
+            "value": 300
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "irradiance_w_m2",
+            "value": 1000
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "ar_purge_min",
+            "value": 30
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "gc_sampling_interval_h",
+            "value": 1
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Start 30 min Ar purge, 1000 W/m2 AM 1.5G irradiation, and hourly GC H2 sampling for triphasic control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "duration_s": 3
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Read triphasic control H2 evolution yield from the reactor DAQ.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Stop irradiation on the photocatalytic test stand.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "object_id": "spec_triphasic_beaker"
+          },
+          "description": "Unmount the triphasic control beaker from the test stand.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return the triphasic control beaker to the preparation station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_triphasic_beaker",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the triphasic control beaker back on the preparation bench.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_triphasic_beaker"
+      ],
+      "station_id": "ws_measure",
+      "title": "Run Triphasic Liquid-Water Pt/TiO2 Photocatalytic H2 Control Assay"
+    },
+    {
+      "category": "photocatalytic_testing",
+      "control_role": null,
+      "device_id": "dev_solar_rig",
+      "methods_evidence": "The light source used in the experiment is a 300 W xenon lamp, which is coupled with an AM 1.5 G filter (Fig. S21). The height of the light source is adjusted to ensure that the light intensity reaching the solution surface is maintained at 1000 W·m-2. An injection of argon gas was carried out for a duration of 30 minutes to purge and remove as much air as possible from the reactor. During the photocatalytic reaction, gas samples were collected from the reactor at hourly intervals. The gas composition of the samples was subsequently quantitatively measured using meteorological chromatography (GC) to determine the H2 yield within the reactor.",
+      "op_id": "op_6_hhe_nfm_gas_phase_h2_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_solar_rig"
+      ],
+      "requires_ops": [
+        "op_3_presaturate_hhe_nfm",
+        "op_4_calibrate_solar_rig"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to the processing station to pick up the pre-saturated HHE NFM specimen.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Pick up the moisture-pre-saturated 0.0004 m2 bilayer HHE NFM specimen.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry the pre-saturated HHE NFM specimen to the photocatalytic measurement station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Mount the water-free pre-saturated HHE NFM specimen onto the calibrated solar reactor stand.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "membrane_area_m2",
+            "value": 0.0004
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "liquid_water_ml",
+            "value": 0
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "lamp_power_w",
+            "value": 300
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "irradiance_w_m2",
+            "value": 1000
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "ar_purge_min",
+            "value": 30
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "key": "gc_sampling_interval_h",
+            "value": 1
+          },
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Start 30 min Ar purge, 1000 W/m2 AM 1.5G irradiation, and hourly GC H2 sampling for water-free HHE NFM.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "duration_s": 3
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Read gas-phase H2 production yield from the pre-saturated HHE NFM reactor.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_solar_rig"
+          },
+          "description": "Stop irradiation on the photocatalytic test stand.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_solar_rig",
+            "object_id": "spec_nfm_substrate"
+          },
+          "description": "Unmount the HHE NFM specimen from the reactor stand.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Return the tested HHE NFM specimen to the processing station.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nfm_substrate",
+            "station_id": "ws_process"
+          },
+          "description": "Place the HHE NFM specimen back on the processing bench for clean closeout.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nfm_substrate"
+      ],
+      "station_id": "ws_measure",
+      "title": "Run Water-Free Gas-Phase Photocatalytic H2 Assay on Pre-Saturated HHE NFM"
+    }
+  ],
+  "paper_id": "p_pmc12887035_hhe_hydrogen",
+  "pmcid": "PMC12887035",
+  "required_controls": [
+    "calibration",
+    "triphasic_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Ultrapure DI water stock vial (18.2 MOhm*cm, 30 mL)",
+      "specimen_id": "spec_di_water_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "beaker",
+      "mass_kg": 0.12,
+      "name": "Transparent Pyrex reactor cell with 20 mg finished Pt/TiO2 nanoparticles and stirring rotor (triphasic control)",
+      "specimen_id": "spec_triphasic_beaker"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.03,
+      "name": "Electrospinning collector substrate and fabricated 0.0004 m2 bilayer HHE NFM (MIL@PAN + Pt/TiO2@PVDF)",
+      "specimen_id": "spec_nfm_substrate"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Electricity-free hydrogen production from the air",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 3,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12887035_hhe_hydrogen",
+      "pmcid": "PMC12887035",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 83,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 91,
+          "sim_time_s": 58.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 91,
+          "sim_time_s": 66.1,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 91,
+          "sim_time_s": 82.81,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 96,
+          "sim_time_s": 64.95,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_process",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_process": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 49,
+        "mobile_step_count": 39,
+        "fixed_step_ratio": 0.5568
+      }
+    }
+  }
+}

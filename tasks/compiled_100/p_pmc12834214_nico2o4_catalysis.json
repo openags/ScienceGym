@@ -1,0 +1,1240 @@
+{
+  "declared_unknowns": [
+    "Hydrothermal synthesis precursor reagents, concentrations, volumes, solvent ratios, reaction temperature, and duration",
+    "Calcination temperature, heating ramp rate, gas atmosphere, and holding duration",
+    "Carbon cloth (CC) substrate dimensions, pretreatment cleaning steps, and catalyst mass loading",
+    "Au cathode fabrication/preparation method, dimensions, and SERS surface activation details",
+    "Electrolyte composition, pH, HMF concentration, cell volume, separator/membrane type, and CO2 gas flow rate",
+    "Electrochemical test durations, scan rates, reference/counter electrode models, and product quantification instruments (e.g., HPLC/GC) for FDCA, CO, and H2",
+    "Powder XRD diffractometer (NiO PDF # 44-1159, Co3O4 PDF # 43-1003, NiCo2O4 PDF # 20-0781; wavelength, 2theta range, scan speed): omitted as a separate 6th device due to ScienceGym 5-device cap; crystal planes (111),(220),(311),(222),(400) verified via SAED and 0.234 nm (111) lattice fringes via HRTEM in dev_sem_tem",
+    "XPS spectrometer (Ni 2p3/2 & 2p1/2 and Co 2p3/2 & 2p1/2; Ni2+/Ni3+ = 0.48/1 in NiCo2O4 vs 0.43/1 in NiO; Co2+/Co3+ = 2.27 vs 1.43; X-ray source, pass energy, BE calibration): no XPS device_type exists in the ScienceGym 33-device catalog",
+    "SEM and TEM/HRTEM instrument models and accelerating voltages",
+    "In situ SERS excitation laser wavelength, laser power, integration/acquisition time, and applied potential step sequence"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_hydrothermal",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_sem_tem",
+      "device_type": "electron_microscope",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_potentiostat",
+      "device_type": "potentiostat_cell",
+      "station_id": "ws_electrochem"
+    },
+    {
+      "device_id": "dev_raman",
+      "device_type": "raman_spectrometer",
+      "station_id": "ws_electrochem"
+    }
+  ],
+  "discipline": "chemistry_catalysis",
+  "doi": "10.1039/d5sc10014c",
+  "initial_liquids_ul": {},
+  "journal": "Chemical Science",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_hydrothermal",
+      "methods_evidence": "NiCo2O4 supported on CC was synthesized by the hydrothermal-calcination method (Fig. S1). NiO and Co3O4 were synthesized by the same method as that for the comparison sample.",
+      "op_id": "op_1_hydrothermal_growth",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Go to synthesis bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Open reactor bay",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick CC substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Mount NiCo2O4 CC substrate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Close reactor bay",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "key": "target_phase",
+            "value": "NiCo2O4_precursor_on_CC"
+          },
+          "description": "Set NiCo2O4 precursor target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Start hydrothermal growth",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "duration_s": 2
+          },
+          "description": "Wait hydrothermal growth",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Read reactor status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Open reactor bay",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Unmount NiCo2O4 precursor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place NiCo2O4 precursor",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Close reactor bay",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Open reactor bay",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Pick control CC plate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Mount Co3O4/NiO CC controls",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Close reactor bay",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "key": "target_phases",
+            "value": "Co3O4_and_NiO_precursors_on_CC"
+          },
+          "description": "Set Co3O4/NiO control targets",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Start control hydrothermal growth",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "duration_s": 2
+          },
+          "description": "Wait control growth",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Read reactor status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Open reactor bay",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Unmount control precursors",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place control precursors",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_hydrothermal"
+          },
+          "description": "Close reactor bay",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_nico2o4",
+        "spec_cc_controls"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Hydrothermal Precursor Growth for NiCo2O4, Co3O4, and NiO on CC"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "NiCo2O4 supported on CC was synthesized by the hydrothermal-calcination method (Fig. S1). NiO and Co3O4 were synthesized by the same method as that for the comparison sample.",
+      "op_id": "op_2_thermal_calcination",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_hydrothermal_growth"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Go to synthesis bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick NiCo2O4 precursor",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Mount NiCo2O4 precursor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "target_oxide",
+            "value": "NiCo2O4"
+          },
+          "description": "Set NiCo2O4 calcination target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start NiCo2O4 calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2
+          },
+          "description": "Wait NiCo2O4 calcination",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read furnace telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Unmount calcined NiCo2O4/CC",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place calcined NiCo2O4/CC",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Pick control precursors",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Mount Co3O4/NiO precursors",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "target_oxides",
+            "value": "Co3O4_and_NiO"
+          },
+          "description": "Set Co3O4/NiO calcination targets",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start control calcination",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2
+          },
+          "description": "Wait control calcination",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read furnace telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Unmount calcined Co3O4/NiO controls",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place calcined Co3O4/NiO controls",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close furnace lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_nico2o4",
+        "spec_cc_controls"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Thermal Calcination of NiCo2O4 and Co3O4/NiO Comparison Controls"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "dev_sem_tem",
+      "methods_evidence": "The morphology of the obtained electrocatalysts is observed by scanning electron microscopy (SEM) and transmission electron microscopy (TEM). ... Co3O4 nanosheet array, NiO linear cluster comparison sample; XPS baseline comparison: Ni2+/Ni3+ = 0.43/1 (NiO), Co2+/Co3+ = 1.43 (Co3O4).",
+      "op_id": "op_3_em_controls",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem_tem"
+      ],
+      "requires_ops": [
+        "op_2_thermal_calcination"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Go to characterization bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Align electron optics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Go to synthesis bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Pick Co3O4/NiO controls",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport controls to characterization",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage controls on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open EM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Pick Co3O4/NiO controls",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Mount controls in EM",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close EM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "control_morphologies",
+            "value": "Co3O4_nanosheet_NiO_linear_cluster"
+          },
+          "description": "Set Co3O4/NiO control imaging mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Capture control SEM/TEM baselines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 2
+          },
+          "description": "Wait control capture",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Read control EM data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open EM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_cc_controls"
+          },
+          "description": "Unmount controls from EM",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_controls",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place controls on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close EM chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_controls"
+      ],
+      "station_id": "ws_characterization",
+      "title": "EM Alignment and Co3O4/NiO Comparison Control Characterization"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_sem_tem",
+      "methods_evidence": "HRTEM images enlarge the blue framed area of a single nanosheet and show clear lattice fringes with a spacing of 0.234 nm, which corresponds to the (111) crystal plane of NiCo2O4 (Fig. S4). The SAED patterns correspond to (111), (220), (311), (222) and (400) crystal planes (Fig. S5) ... Ni, Co and O elements on the surface of the catalyst are evenly distributed (Fig. S6).",
+      "op_id": "op_4_em_nico2o4",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_sem_tem"
+      ],
+      "requires_ops": [
+        "op_2_thermal_calcination",
+        "op_3_em_controls"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Go to synthesis bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick NiCo2O4/CC coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport NiCo2O4/CC to characterization",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_characterization"
+          },
+          "description": "Stage NiCo2O4/CC on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open EM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick NiCo2O4/CC coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Mount NiCo2O4/CC in EM",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close EM chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "target_d_spacing_nm",
+            "value": 0.234
+          },
+          "description": "Set 0.234 nm (111) target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "key": "saed_planes",
+            "value": "(111),(220),(311),(222),(400)"
+          },
+          "description": "Set SAED plane indices",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Capture SEM, HRTEM, SAED, EDS",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "duration_s": 2
+          },
+          "description": "Wait EM/EDS acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Read HRTEM/SAED/EDS outputs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Open EM chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Unmount NiCo2O4/CC from EM",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place NiCo2O4/CC on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_sem_tem"
+          },
+          "description": "Close EM chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_nico2o4"
+      ],
+      "station_id": "ws_characterization",
+      "title": "SEM, HRTEM (0.234 nm), SAED, and Ni/Co/O Mapping of NiCo2O4/CC"
+    },
+    {
+      "category": "electrochemistry",
+      "control_role": null,
+      "device_id": "dev_potentiostat",
+      "methods_evidence": "We construct an anode catalyst NiCo2O4 ... which achieves a faradaic efficiency (FE) for 2,5-furandicarboxylic acid (FDCA) of 99.1% at 1.5 V vs. RHE. The CO2-HMF coupled system with NiCo2O4 as an anode and Au as a cathode at a low cell voltage of 1.7 V affords a total energy conversion efficiency of 43.3%; the FEFDCA of the anode is 91.9%, and the FE of the cathode is 94.7% (66.1% for CO and 28.6% for H2).",
+      "op_id": "op_5_electrochem_testing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_potentiostat"
+      ],
+      "requires_ops": [
+        "op_4_em_nico2o4"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Go to electrochemistry bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Calibrate potentiostat cell rig",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Go to characterization bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick NiCo2O4/CC anode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Transport anode to electrochemistry",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Mount anode in potentiostat cell",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "hmfor_potential_v_vs_rhe",
+            "value": 1.5
+          },
+          "description": "Set 1.5 V vs RHE HMFOR potential",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "key": "coupled_cell_voltage_v",
+            "value": 1.7
+          },
+          "description": "Set 1.7 V coupled cell voltage",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Acquire HMFOR and coupled cell data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "duration_s": 2.5
+          },
+          "description": "Wait electrochemical electrolysis",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat"
+          },
+          "description": "Read FE_FDCA and energy efficiency",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_potentiostat",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Unmount NiCo2O4/CC anode",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place NiCo2O4/CC on bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_nico2o4"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "HMFOR (1.5 V vs RHE) and Coupled CO2-HMF (1.7 V) Electrolysis"
+    },
+    {
+      "category": "spectroscopy",
+      "control_role": null,
+      "device_id": "dev_raman",
+      "methods_evidence": "In order to detect and track the dynamic evolution of the intermediate products at both ends of the CO2-HMF coupled system in real time, in situ Raman spectroscopy (SERS) ... HMFOR: 479 and 555 cm-1 (Ni3+-O), 487 and 606 cm-1 (CoOOH), HMF (1653 cm-1), FDCA (982 cm-1) ... CO2RR: 195 and 388 cm-1 (Au-CO/CO, no 2100 cm-1), *CO2- (1394 cm-1) and *COOH (1563-1686 cm-1).",
+      "op_id": "op_6_insitu_sers",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_raman"
+      ],
+      "requires_ops": [
+        "op_5_electrochem_testing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_electrochem"
+          },
+          "description": "Go to electrochemistry bay",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_raman"
+          },
+          "description": "Calibrate Raman spectrometer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_raman"
+          },
+          "description": "Align confocal Raman optics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Pick NiCo2O4/CC anode",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Mount anode in Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "anode_sers_bands_cm1",
+            "value": "479,555,487,606,1653,982"
+          },
+          "description": "Track HMFOR SERS bands",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire anodic in situ SERS",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2
+          },
+          "description": "Wait anodic SERS integration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read anodic SERS spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_cc_nico2o4"
+          },
+          "description": "Unmount NiCo2O4/CC anode",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_cc_nico2o4",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place NiCo2O4/CC on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_au_cathode_ref"
+          },
+          "description": "Pick Au cathode reference",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_au_cathode_ref"
+          },
+          "description": "Mount Au cathode in Raman stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "key": "cathode_sers_bands_cm1",
+            "value": "195,388,1394,1563-1686"
+          },
+          "description": "Track CO2RR SERS bands",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_raman"
+          },
+          "description": "Acquire cathodic in situ SERS",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "duration_s": 2
+          },
+          "description": "Wait cathodic SERS integration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Read cathodic SERS spectrum",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Open Raman enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman",
+            "object_id": "spec_au_cathode_ref"
+          },
+          "description": "Unmount Au cathode reference",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_au_cathode_ref",
+            "station_id": "ws_electrochem"
+          },
+          "description": "Place Au cathode on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_raman"
+          },
+          "description": "Close Raman enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cc_nico2o4",
+        "spec_au_cathode_ref"
+      ],
+      "station_id": "ws_electrochem",
+      "title": "In Situ SERS Intermediate Tracking on NiCo2O4 Anode and Au Cathode"
+    }
+  ],
+  "paper_id": "p_pmc12834214_nico2o4_catalysis",
+  "pmcid": "PMC12834214",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Bare Carbon Cloth (CC) Working Substrate for NiCo2O4 Anode",
+      "specimen_id": "spec_cc_nico2o4"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "Bare Carbon Cloth (CC) Comparison Control Plate for Co3O4 and NiO",
+      "specimen_id": "spec_cc_controls"
+    },
+    {
+      "initial_station_id": "ws_electrochem",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.04,
+      "name": "Au Cathode and SERS Reference Electrode Coupon",
+      "specimen_id": "spec_au_cathode_ref"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_characterization",
+    "ws_electrochem"
+  ],
+  "title": "Engineering the electronic structure of Ni–Co bimetallic sites toward efficient electrochemical biomass upgrading and CO2 reduction",
+  "tools": [
+    {
+      "home_station_id": "ws_synthesis",
+      "kind": "tweezers",
+      "name": "Carbon Cloth Handling Tweezers",
+      "tool_id": "tool_tweezers_prep"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12834214_nico2o4_catalysis",
+      "pmcid": "PMC12834214",
+      "discipline": "chemistry_catalysis",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 125,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 102.09,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 115.44,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 137,
+          "sim_time_s": 131.21,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 136,
+          "sim_time_s": 109.69,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_synthesis",
+          "ws_electrochem"
+        ],
+        "flexible_stations": [
+          "ws_characterization"
+        ],
+        "station_owner": {
+          "ws_synthesis": "fixed_0",
+          "ws_electrochem": "fixed_1",
+          "ws_characterization": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 3,
+        "fixed_step_count": 88,
+        "mobile_step_count": 38,
+        "fixed_step_ratio": 0.6984
+      }
+    }
+  }
+}

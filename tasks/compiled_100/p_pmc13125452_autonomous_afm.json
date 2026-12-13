@@ -1,0 +1,1203 @@
+{
+  "declared_unknowns": [
+    "Shaking speed (rpm) and exact overnight incubation duration (h) for assay suspension growth",
+    "Centrifuge temperature (C) during 7000 x g harvests and spin duration/temperature/wash cycle count for 100 kDa Amicon Ultra purification",
+    "Desiccator vacuum/pressure level or desiccant medium during the 2 h drying step",
+    "Exact rinse volume per wash for the 4x DNA minicircle buffer washes and DNA origami imaging buffer rinse",
+    "Thermal annealing ramp step rate (C/min) between 80 C and 25 C over ~16 h",
+    "Nitrogen gas flow rate/pressure and drying duration for DNA origami mica substrates",
+    "AFM imaging settings (instrument, probe, mode, setpoint, amplitude, scan size, pixel resolution, and air vs. liquid medium) for fixed assay suspensions, DNA origami, and nanostructured surfaces",
+    "Experimental conditions for lambda-Int recombination, NdeI restriction digestion, and preparation of nanostructured surfaces mentioned in the Abstract"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipetting_station",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_thermocycler",
+      "device_type": "pcr_thermocycler",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_centrifuge",
+      "device_type": "centrifuge",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_desiccator",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "microscopy_metrology",
+  "doi": "10.1038/s41467-026-70421-3",
+  "initial_liquids_ul": {
+    "spec_buffer_vial": {
+      "tris_mg_deposition_buffer": 200
+    },
+    "spec_dilution_plate": {
+      "pbs_assay_suspension": 100
+    },
+    "spec_origami_vial": {
+      "dna_origami_folding_mix": 100
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_thermocycler",
+      "methods_evidence": "folded by mixing the M13 scaffold with staple strands at a 1:10 scaffold:staple molar ratio in folding buffer (5 mM Tris, 1 mM EDTA, 12.5 mM MgCl2, pH 8.0). The mixture was thermally annealed from 80 °C to 25 °C over ~16 h.",
+      "op_id": "op1_dna_origami_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to sample preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Open thermocycler lid before loading folding mixture vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Pick up DNA origami folding mixture vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Mount DNA origami folding mixture vial into thermocycler block",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Close thermocycler lid before thermal annealing ramp",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "start_temp_c",
+            "value": 80
+          },
+          "description": "Set initial annealing temperature to 80 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "end_temp_c",
+            "value": 25
+          },
+          "description": "Set final annealing temperature to 25 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "key": "duration_hours",
+            "value": 16
+          },
+          "description": "Set thermal annealing ramp duration to 16 h",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Start thermal annealing program",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "duration_s": 3
+          },
+          "description": "Wait for simulated thermal annealing ramp to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Stop thermocycler upon completion",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Open thermocycler lid to retrieve annealed DNA origami vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler",
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Unmount DNA origami vial from thermocycler",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place DNA origami vial on preparation workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_thermocycler"
+          },
+          "description": "Close thermocycler lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_origami_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "DNA Origami Thermal Annealing (80 C to 25 C)"
+    },
+    {
+      "category": "purification",
+      "control_role": null,
+      "device_id": "dev_centrifuge",
+      "methods_evidence": "harvested by centrifugation at 7000 × g for 12 min... Folded structures were purified from excess staples using 100 kDa centrifugal filters (Amicon Ultra) with buffer exchange into 10 mM Tris, 10 mM MgCl2 (pH 8.0).",
+      "op_id": "op2_centrifugal_purification",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op1_dna_origami_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect sample vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Pick up annealed DNA origami vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport DNA origami vial to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place DNA origami vial on processing workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open centrifuge lid before loading sample tube",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Pick up DNA origami vial for centrifugation",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Mount DNA origami vial into microcentrifuge rotor",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close centrifuge lid before spinning",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "rcf_xg",
+            "value": 7000
+          },
+          "description": "Set relative centrifugal force to 7000 x g",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "duration_min",
+            "value": 12
+          },
+          "description": "Set spin duration to 12 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "key": "filter_mwco_kda",
+            "value": 100
+          },
+          "description": "Set centrifugal filter cutoff parameter to 100 kDa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Start centrifugal purification spin",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "duration_s": 2.5
+          },
+          "description": "Wait for centrifugal purification to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Stop centrifuge after spin completes",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Open centrifuge lid to unload purified vial",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge",
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Unmount purified DNA origami vial from centrifuge rotor",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place purified vial on processing workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_centrifuge"
+          },
+          "description": "Close centrifuge lid after unloading",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial"
+          },
+          "description": "Pick up purified DNA origami vial to return to prep station",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Return to preparation workstation with purified vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_origami_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place purified DNA origami vial on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_origami_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Centrifugal Harvest and 100 kDa Filter Purification"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting_station",
+      "methods_evidence": "Purified origami was diluted to 2 nM in deposition buffer (10 mM Tris, 10 mM MgCl2, pH 8.0) and 10 uL was placed onto freshly cleaved mica for 2-3 min... suspensions were diluted tenfold, and a 20 uL droplet was deposited onto freshly cleaved mica for 10 min. Subsequently, the PBS concentration was gradually reduced every minute (90%, 70%, 50%, 30%, 20%, and 10%).",
+      "op_id": "op3_buffer_dilution_and_mixing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op2_centrifugal_purification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to liquid handling workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "target_conc_nm",
+            "value": 2
+          },
+          "description": "Set target DNA origami dilution concentration to 2 nM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "droplet_volume_ul",
+            "value": 10
+          },
+          "description": "Set mica deposition droplet volume to 10 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "key": "pbs_gradient_steps_pct",
+            "value": "90,70,50,30,20,10"
+          },
+          "description": "Configure stepwise PBS dilution gradient protocol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Prime liquid handling lines prior to pipetting",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Mount fresh pipette tip for deposition buffer transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "tris_mg_deposition_buffer",
+            "source_id": "spec_buffer_vial",
+            "volume_ul": 90
+          },
+          "description": "Aspirate 90 uL Tris-MgCl2 deposition buffer from stock vial",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dilution_plate",
+            "volume_ul": 90
+          },
+          "description": "Dispense 90 uL deposition buffer into dilution microplate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Replace pipette tip before aspirating purified DNA origami sample",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "dna_origami_folding_mix",
+            "source_id": "spec_origami_vial",
+            "volume_ul": 10
+          },
+          "description": "Aspirate 10 uL purified DNA origami stock for tenfold dilution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dilution_plate",
+            "volume_ul": 10
+          },
+          "description": "Dispense 10 uL DNA origami into dilution microplate well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Eject and replace used pipette tip to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Start automated dilution mixing and mica droplet dosing cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_station",
+            "duration_s": 2
+          },
+          "description": "Wait for pipetting and adsorption mixing cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting_station"
+          },
+          "description": "Stop pipetting station upon completion",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_buffer_vial",
+        "spec_origami_vial",
+        "spec_dilution_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "Buffer Exchange, Serial Dilution, and Mica Deposition Prep"
+    },
+    {
+      "category": "drying",
+      "control_role": null,
+      "device_id": "dev_desiccator",
+      "methods_evidence": "The remaining liquid was gently removed using filter paper, and the samples were dried in a desiccator for 2 h prior to AFM imaging.",
+      "op_id": "op4_substrate_desiccation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op3_buffer_dilution_and_mixing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve mica specimen disk",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Pick up prepared freshly cleaved mica specimen disk",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport mica specimen disk to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample",
+            "station_id": "ws_process"
+          },
+          "description": "Place mica specimen disk on processing workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator"
+          },
+          "description": "Open desiccator chamber lid before loading mica specimen disk",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Pick up mica specimen disk for desiccation drying",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator",
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Mount mica specimen disk inside desiccator chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator"
+          },
+          "description": "Close desiccator chamber lid prior to drying",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator",
+            "key": "drying_duration_min",
+            "value": 120
+          },
+          "description": "Set desiccation drying duration to 120 min (2 h)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator",
+            "key": "temperature_c",
+            "value": 25
+          },
+          "description": "Set ambient drying temperature to 25 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_desiccator"
+          },
+          "description": "Start desiccator drying cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator",
+            "duration_s": 2
+          },
+          "description": "Wait for desiccator drying process to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_desiccator"
+          },
+          "description": "Stop desiccator cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator"
+          },
+          "description": "Open desiccator lid to retrieve dried mica disk",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator",
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Unmount dried mica specimen disk from desiccator chamber",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample",
+            "station_id": "ws_process"
+          },
+          "description": "Place dried mica specimen disk on processing workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_desiccator"
+          },
+          "description": "Close desiccator lid after unloading",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mica_sample"
+      ],
+      "station_id": "ws_process",
+      "title": "Mica Substrate Desiccation Drying (2 h)"
+    },
+    {
+      "category": "calibration_and_control",
+      "control_role": "control",
+      "device_id": "dev_afm",
+      "methods_evidence": "Linearized DNA minicircle control obtained via restriction enzyme digestion (NdeI) alongside 339 bp and 251 bp circular DNA minicircles... AFM measurements of DNA minicircles were performed in liquid on Multimode 8 and FastScan Bio AFM systems in PeakForce Tapping mode, using Peakforce HiResB and FastScan D probes. AFM images were taken at a PeakForce Tapping amplitude of 10 nm with PeakForce frequencies of 4-8 kHz and PeakForce setpoints from 5 to 20 mV at 512 × 512 pixels to ensure a resolution >=1 nm/pixel.",
+      "op_id": "op5_afm_reference_alignment",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op4_substrate_desiccation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to retrieve linearized DNA minicircle control disk",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control"
+          },
+          "description": "Pick up control/reference mica specimen disk",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport control/reference mica disk to AFM measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control mica disk on AFM workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM acoustic enclosure lid before mounting control disk",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control"
+          },
+          "description": "Pick up control/reference mica specimen disk",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mica_control"
+          },
+          "description": "Mount control mica disk onto AFM sample stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid before probe alignment and imaging",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_amplitude_nm",
+            "value": 10
+          },
+          "description": "Set PeakForce Tapping amplitude to 10 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_frequency_khz",
+            "value": 6
+          },
+          "description": "Set PeakForce Tapping frequency to 6 kHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_setpoint_mv",
+            "value": 12
+          },
+          "description": "Set PeakForce setpoint to 12 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "pixels_per_line",
+            "value": 512
+          },
+          "description": "Set AFM scan resolution grid to 512 x 512 pixels",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align AFM laser and calibrate PeakForce cantilever deflection sensitivity",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM alignment and calibration to stabilize",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture control/reference PeakForce Tapping AFM topography scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control AFM scan acquisition to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read control/reference AFM scan metrics and calibration status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan controller",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid to unload control mica disk",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mica_control"
+          },
+          "description": "Unmount control mica disk from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control mica disk on AFM workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid after unloading control disk",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control"
+          },
+          "description": "Pick up control mica disk to return to prep storage",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation with control disk",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place control mica disk back on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mica_control"
+      ],
+      "station_id": "ws_measure",
+      "title": "AFM Laser Alignment and Control Scan (NdeI Reference Disk)"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "AFM measurements of DNA minicircles were performed in liquid on Multimode 8 and FastScan Bio AFM systems in PeakForce Tapping mode, using Peakforce HiResB and FastScan D probes. AFM images were taken at a PeakForce Tapping amplitude of 10 nm with PeakForce frequencies of 4-8 kHz and PeakForce setpoints from 5 to 20 mV at 512 × 512 pixels to ensure a resolution ≥1 nm/pixel.",
+      "op_id": "op6_afm_sample_imaging",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op4_substrate_desiccation",
+        "op5_afm_reference_alignment"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing workstation to collect dried sample mica disk",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Pick up dried sample mica disk",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport sample mica disk to AFM measurement workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample",
+            "station_id": "ws_measure"
+          },
+          "description": "Place sample mica disk on AFM workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid before mounting sample disk",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Pick up sample mica disk for mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Mount sample mica disk onto calibrated AFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid prior to sample scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_amplitude_nm",
+            "value": 10
+          },
+          "description": "Set PeakForce Tapping amplitude to 10 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_frequency_khz",
+            "value": 8
+          },
+          "description": "Set PeakForce Tapping frequency to 8 kHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "peakforce_setpoint_mv",
+            "value": 15
+          },
+          "description": "Set PeakForce setpoint to 15 mV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "pixels_per_line",
+            "value": 512
+          },
+          "description": "Set AFM scan grid to 512 x 512 pixels (>=1 nm/pixel)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture autonomous PeakForce Tapping AFM image of DNA sample",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 3
+          },
+          "description": "Wait for high-resolution AFM image capture to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read acquired AFM topography data from instrument",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM acquisition controller",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid for final sample unloading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Unmount sample mica disk from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample",
+            "station_id": "ws_measure"
+          },
+          "description": "Place sample mica disk on AFM workstation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid for clean instrument closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample"
+          },
+          "description": "Pick up sample mica disk to return to preparation storage",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate back to preparation workstation with imaged sample disk",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_mica_sample",
+            "station_id": "ws_prep"
+          },
+          "description": "Place imaged sample mica disk on preparation workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_mica_sample"
+      ],
+      "station_id": "ws_measure",
+      "title": "PeakForce Tapping AFM Imaging of DNA Sample"
+    }
+  ],
+  "paper_id": "p_pmc13125452_autonomous_afm",
+  "pmcid": "PMC13125452",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "DNA origami folding mixture vial (M13 scaffold and staples in Tris-EDTA-MgCl2 buffer)",
+      "specimen_id": "spec_origami_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Deposition and wash buffer vial (20 mM HEPES-3 mM NiCl2 / 10 mM Tris-10 mM MgCl2)",
+      "specimen_id": "spec_buffer_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "96-well buffer dilution and assay mixing plate (with 1X PBS fixed assay suspension)",
+      "specimen_id": "spec_dilution_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.02,
+      "name": "Freshly cleaved mica specimen disk (DNA origami and assay sample)",
+      "specimen_id": "spec_mica_sample"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.02,
+      "name": "Linearized DNA minicircle control and nanostructured reference mica disk (NdeI control)",
+      "specimen_id": "spec_mica_control"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Synthetic data-driven deep learning for label-free autonomous atomic force microscopy",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "critic_approved": false,
+    "critic_fidelity_score": 1,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc13125452_autonomous_afm",
+      "pmcid": "PMC13125452",
+      "discipline": "microscopy_metrology",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 116,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 86.11,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 98.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 124,
+          "sim_time_s": 120.74,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 140,
+          "sim_time_s": 107.39,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 75,
+        "mobile_step_count": 57,
+        "fixed_step_ratio": 0.5682
+      }
+    }
+  }
+}

@@ -1,0 +1,1435 @@
+{
+  "declared_unknowns": [
+    "O2 flow rate, chamber pressure, and ramp/cooling rates for the 1020 C, 6 h sapphire pre-annealing step",
+    "Exact sputtering durations, deposition rates, and SEC Cu layer thickness for each alloy composition (5-50 at% CuNi, CuPt, CuPd, CuPtNi)",
+    "Temperature gradient value (C/cm) and ramp/cooling rates for the 1000 C Cu(111) and SATF annealing steps",
+    "Downstream nanoscale/atomic characterizations (AFM 66-image Ra=0.173 nm mapping, SEM 5 kV / EBSD 20 kV, STEM 200 kV / GPA, STM, LEEM, TOF-SIMS) omitted to preserve the 6-operation synthesis-to-verification horizon",
+    "Downstream epitaxial graphene growth recipe on CuPtNi(111), AR-P5350 photolithography, PPC/PDMS dry transfer, Cr/Au contact evaporation, and cryogenic magnetotransport (1.7-298 K, 8 T) omitted because precursor/lithography/transfer/lock-in parameters are not disclosed in the Methods excerpt"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_sputter",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_deposition"
+    },
+    {
+      "device_id": "dev_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_annealing"
+    },
+    {
+      "device_id": "dev_om",
+      "device_type": "optical_microscope",
+      "station_id": "ws_characterization"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41467-025-68196-0",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "thin_film_deposition",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "Prior to deposition, sapphire wafers were annealed in O2 for 6 h at 1020 °C to eliminate lattice defects and improve surface morphology. Subsequently, a 500nm-thick Cu film was deposited onto the sapphire substrates by direct current (DC) magnetron sputtering (150 W, room temperature, basal pressure less than 1 × 10−5 Pa, QAM-4 W, ULVAC).",
+      "op_id": "op_1_cu_seed_sputter",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_deposition"
+          },
+          "description": "Navigate to thin-film deposition workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick O2-preannealed 4-inch c-plane sapphire wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open DC magnetron sputtering chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount sapphire wafer on sputtering substrate holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputtering chamber lid prior to pump-down",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "substrate_preanneal",
+            "value": "O2_1020C_6h"
+          },
+          "description": "Record upstream O2 pre-annealing condition of sapphire substrate",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "dc_power_w",
+            "value": 150
+          },
+          "description": "Set DC magnetron sputtering power to 150 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "base_pressure_pa",
+            "value": 1e-05
+          },
+          "description": "Set chamber base pressure below 1e-5 Pa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "substrate_temp",
+            "value": "room_temperature"
+          },
+          "description": "Set substrate stage temperature to room temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "deposited_layer",
+            "value": "Cu_seed_template"
+          },
+          "description": "Select Cu sputtering target for initial seed film",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "target_thickness_nm",
+            "value": 500
+          },
+          "description": "Set Cu seed film target thickness to 500 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start 500 nm Cu DC magnetron sputtering",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 500 nm Cu seed deposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read quartz crystal monitor thickness and vacuum telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputtering chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount 500 nm Cu-coated sapphire wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputtering chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_deposition"
+          },
+          "description": "Place 500 nm Cu/sapphire wafer on deposition workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_satf_wafer"
+      ],
+      "station_id": "ws_deposition",
+      "title": "DC Magnetron Sputtering of 500 nm Cu Seed Film onto Sapphire"
+    },
+    {
+      "category": "template_crystallization",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "The resulting Cu/sapphire wafers were then annealed at 1000 °C under a controlled temperature gradient34, in a flow of 900 sccm Ar and 100 sccm H2 at atmospheric pressure for 30 minutes",
+      "op_id": "op_2_cu111_template_anneal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_cu_seed_sputter"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_deposition"
+          },
+          "description": "Navigate to deposition workstation to retrieve Cu/sapphire wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick 500 nm Cu/sapphire wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_annealing"
+          },
+          "description": "Carry Cu/sapphire wafer to annealing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open high-temperature tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount Cu/sapphire wafer inside temperature-gradient furnace zone",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid prior to gas purge and heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "anneal_stage",
+            "value": "Cu111_template_crystallization"
+          },
+          "description": "Select single-crystal Cu(111) template crystallization recipe",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "temperature_c",
+            "value": 1000
+          },
+          "description": "Set crystallization annealing temperature to 1000 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "thermal_profile",
+            "value": "controlled_temperature_gradient"
+          },
+          "description": "Enable controlled temperature gradient for twin-boundary-free growth",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "ar_flow_sccm",
+            "value": 900
+          },
+          "description": "Set Ar gas flow rate to 900 sccm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "h2_flow_sccm",
+            "value": 100
+          },
+          "description": "Set H2 reducing gas flow rate to 100 sccm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "pressure_atm",
+            "value": 1
+          },
+          "description": "Set furnace pressure to atmospheric (1.0 atm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "duration_min",
+            "value": 30
+          },
+          "description": "Set annealing duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start Cu(111)/sapphire gradient crystallization anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 30 min Cu(111) template crystallization anneal completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read furnace temperature and Ar/H2 flow telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid after cooldown",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount single-crystal Cu(111)/sapphire template wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_annealing"
+          },
+          "description": "Place crystallized Cu(111)/sapphire wafer on annealing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_satf_wafer"
+      ],
+      "station_id": "ws_annealing",
+      "title": "Gradient Ar/H2 Crystallization Anneal of Single-Crystal Cu(111)/Sapphire Template"
+    },
+    {
+      "category": "alloy_and_sec_deposition",
+      "control_role": null,
+      "device_id": "dev_sputter",
+      "methods_evidence": "Ni, Pt, Pd and corresponding SEC Cu layers were sequentially deposited onto the Cu(111) template by DC magnetron sputtering (150 W, room temperature, basal pressure less than 1 × 10−5 Pa, QAM-4 W, ULVAC), with sputtering times adjusted to achieve the desired film thicknesses. (Composition range: 5–50 at%; 10 at% for 4-inch binary/ternary wafers)",
+      "op_id": "op_3_sec_cuptni_sputter",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_cu111_template_anneal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_annealing"
+          },
+          "description": "Navigate to annealing workstation to retrieve Cu(111)/sapphire template",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick single-crystal Cu(111)/sapphire template wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_deposition"
+          },
+          "description": "Carry Cu(111)/sapphire template to deposition workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open DC magnetron sputtering chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount Cu(111)/sapphire template in sputtering chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputtering chamber lid prior to evacuation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "dc_power_w",
+            "value": 150
+          },
+          "description": "Set DC magnetron sputtering power to 150 W",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "base_pressure_pa",
+            "value": 1e-05
+          },
+          "description": "Set chamber base pressure below 1e-5 Pa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "substrate_temp",
+            "value": "room_temperature"
+          },
+          "description": "Maintain substrate at room temperature during sequential sputtering",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "alloy_system",
+            "value": "CuPtNi"
+          },
+          "description": "Select ternary CuPtNi alloy film configuration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "alloy_elements",
+            "value": "Pt_Ni"
+          },
+          "description": "Specify sequential Pt and Ni alloying target depositions onto Cu(111)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "alloy_composition_at_pct",
+            "value": 10
+          },
+          "description": "Set target alloying concentration to 10 at% for 4-inch wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "key": "sec_capping_layer",
+            "value": "Cu_surface_energy_compensation"
+          },
+          "description": "Enable sequential SEC Cu capping layer deposition to suppress dewetting",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_sputter"
+          },
+          "description": "Start sequential Pt, Ni, and SEC Cu sputtering onto Cu(111) template",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "duration_s": 2.5
+          },
+          "description": "Wait for Pt/Ni and SEC Cu layer deposition completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Read sputtering thickness and base pressure telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Open sputtering chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount SEC Cu/Pt/Ni/Cu(111)/sapphire multilayer wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_sputter"
+          },
+          "description": "Close sputtering chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_deposition"
+          },
+          "description": "Place multilayer wafer on deposition workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_satf_wafer"
+      ],
+      "station_id": "ws_deposition",
+      "title": "Sequential Sputtering of Pt, Ni (10 at% CuPtNi) and SEC Cu Layers onto Cu(111)"
+    },
+    {
+      "category": "thermal_alloying",
+      "control_role": null,
+      "device_id": "dev_furnace",
+      "methods_evidence": "Subsequently, the as-deposited alloy wafers were then annealed at 1000 °C under a flow of 1000 sccm Ar and 50 sccm H2 at atmospheric pressure for 30 minutes",
+      "op_id": "op_4_sec_alloy_anneal",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_sec_cuptni_sputter"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_deposition"
+          },
+          "description": "Navigate to deposition workstation to retrieve multilayer wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick as-deposited SEC Cu/Pt/Ni/Cu(111) wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_annealing"
+          },
+          "description": "Carry multilayer wafer to annealing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount multilayer wafer in tube furnace hot zone",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid prior to Ar/H2 alloying anneal",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "anneal_stage",
+            "value": "SEC_CuPtNi_alloying"
+          },
+          "description": "Select high-temperature SEC alloy homogenization recipe",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "temperature_c",
+            "value": 1000
+          },
+          "description": "Set alloying anneal temperature to 1000 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "ar_flow_sccm",
+            "value": 1000
+          },
+          "description": "Set Ar carrier gas flow to 1000 sccm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "h2_flow_sccm",
+            "value": 50
+          },
+          "description": "Set H2 reducing gas flow to 50 sccm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "pressure_atm",
+            "value": 1
+          },
+          "description": "Set atmospheric pressure (1.0 atm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "key": "duration_min",
+            "value": 30
+          },
+          "description": "Set alloying anneal duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_furnace"
+          },
+          "description": "Start 1000 C Ar/H2 alloying anneal for SEC CuPtNi(111) SATF",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 30 min alloying anneal completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Read furnace thermal and Ar/H2 flow telemetry",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Open tube furnace lid after cooldown",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount annealed single-crystal SEC CuPtNi(111) SATF wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_furnace"
+          },
+          "description": "Close tube furnace lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_annealing"
+          },
+          "description": "Place annealed SEC CuPtNi(111) wafer on annealing workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_satf_wafer"
+      ],
+      "station_id": "ws_annealing",
+      "title": "High-Temperature Ar/H2 Alloying Anneal of SEC CuPtNi(111) SATF"
+    },
+    {
+      "category": "optical_dewetting_assay",
+      "control_role": "negative_control",
+      "device_id": "dev_om",
+      "methods_evidence": "for each 4-inch SATF wafer, a total of 413 OM images were automatically acquired at 2.5× magnification, which would be subsequently stitched to generate a high-resolution, full-wafer reconstructed image... Binary and ternary SATFs fabricated without the surface-energy-compensated (SEC) Cu layer (control wafers compared for dewetting hole counts and morphology)... Wafer-edge exclusion mask applied during automated OM dewetting-hole image analysis to avoid edge recognition artifacts",
+      "op_id": "op_5_om_dewetting_assay",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_om"
+      ],
+      "requires_ops": [
+        "op_4_sec_alloy_anneal"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_annealing"
+          },
+          "description": "Navigate to annealing workstation to pick SEC CuPtNi(111) wafer",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick annealed SEC CuPtNi(111) SATF wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Carry SEC SATF wafer to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount SEC CuPtNi(111) wafer onto automated OM stitching stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "key": "magnification_x",
+            "value": 2.5
+          },
+          "description": "Set objective magnification to 2.5x",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "key": "stitched_images_count",
+            "value": 413
+          },
+          "description": "Configure automated full-wafer grid to acquire 413 OM images",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "key": "edge_exclusion_mask",
+            "value": "enabled"
+          },
+          "description": "Enable wafer-edge exclusion mask for dewetting-hole counting",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "key": "assay_target",
+            "value": "SEC_CuPtNi_111_dewetting_holes"
+          },
+          "description": "Tag acquisition run for SEC CuPtNi(111) wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_om"
+          },
+          "description": "Align OM motorized stage and autofocus on SEC wafer surface",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "duration_s": 1.5
+          },
+          "description": "Wait for OM stage autofocus alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_om"
+          },
+          "description": "Capture 413 stitched OM images across SEC CuPtNi(111) wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "duration_s": 2.5
+          },
+          "description": "Wait for 413-frame full-wafer OM stitching completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_om"
+          },
+          "description": "Read automated dewetting-hole count for SEC CuPtNi(111) wafer",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount SEC CuPtNi(111) wafer from OM motorized stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place SEC CuPtNi(111) wafer on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_nonsec_control"
+          },
+          "description": "Pick non-SEC CuPtNi control wafer lacking SEC Cu capping layer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "object_id": "spec_nonsec_control"
+          },
+          "description": "Mount non-SEC control wafer onto automated OM stitching stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "key": "assay_target",
+            "value": "non_SEC_CuPtNi_control_dewetting_holes"
+          },
+          "description": "Update assay target tag to non-SEC negative control wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_om"
+          },
+          "description": "Re-align OM autofocus and stage origin on non-SEC control wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "duration_s": 1.5
+          },
+          "description": "Wait for OM autofocus alignment on control wafer",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_om"
+          },
+          "description": "Capture 413 stitched OM images across non-SEC control wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "duration_s": 2.5
+          },
+          "description": "Wait for non-SEC control OM stitching completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_om"
+          },
+          "description": "Read dewetting-hole count on non-SEC control wafer for comparison",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_om",
+            "object_id": "spec_nonsec_control"
+          },
+          "description": "Unmount non-SEC control wafer from OM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nonsec_control",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place non-SEC control wafer back on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_satf_wafer",
+        "spec_nonsec_control"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Automated 413-Image Stitched OM Dewetting-Hole Assay (SEC vs Non-SEC Control)"
+    },
+    {
+      "category": "structural_characterization",
+      "control_role": "reference",
+      "device_id": "dev_xrd",
+      "methods_evidence": "XRD (Bruker D8 ADVANCE, with a Cu Kα radiation, 40 kV and 40 mA, step 0.02°)... Rigaku SmartLabXE (in-plane XRD: 40 kV, 30 mA, 0.3 deg grazing angle, 0.016 deg theta-2theta step, 0.1 deg phi step)... Single-crystal Cu(111)/sapphire template (baseline substrate prior to alloying layer deposition)",
+      "op_id": "op_6_xrd_crystal_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op_4_sec_alloy_anneal",
+        "op_5_om_dewetting_assay"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Confirm robot position at characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu111_ref"
+          },
+          "description": "Pick single-crystal Cu(111)/sapphire baseline reference wafer",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD diffractometer radiation safety enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_cu111_ref"
+          },
+          "description": "Mount baseline Cu(111)/sapphire reference wafer on XRD goniometer",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid before X-ray alignment and scan",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_mode",
+            "value": "out_of_plane_theta_2theta"
+          },
+          "description": "Select out-of-plane theta-2theta Bragg-Brentano XRD scan mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "xray_voltage_kv",
+            "value": 40
+          },
+          "description": "Set Cu K-alpha X-ray tube voltage to 40 kV",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "xray_current_ma",
+            "value": 40
+          },
+          "description": "Set X-ray tube current to 40 mA for out-of-plane scan",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_step_deg",
+            "value": 0.02
+          },
+          "description": "Set out-of-plane theta-2theta step size to 0.02 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer zero-offset and sample height on Cu(111) reference",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for XRD goniometer alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire out-of-plane theta-2theta XRD baseline of Cu(111)/sapphire",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for reference out-of-plane XRD scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read Cu(111) reference out-of-plane diffraction peaks",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_cu111_ref"
+          },
+          "description": "Unmount baseline Cu(111) reference wafer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_cu111_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place baseline Cu(111) reference wafer back on characterization workstation",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Pick SEC CuPtNi(111) SATF wafer for out-of-plane and in-plane XRD",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Mount SEC CuPtNi(111) SATF wafer on XRD goniometer stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "specimen_label",
+            "value": "SEC_CuPtNi_111_SATF"
+          },
+          "description": "Update specimen metadata label to SEC CuPtNi(111) SATF wafer",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Re-align goniometer sample z-height for SEC CuPtNi(111) wafer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for sample height alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire out-of-plane theta-2theta XRD spectrum of SEC CuPtNi(111) SATF",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "description": "Wait for SATF out-of-plane XRD acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read out-of-plane (111)/(222) diffraction peaks of SEC CuPtNi(111) SATF",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "scan_mode",
+            "value": "in_plane_phi_scan"
+          },
+          "description": "Switch XRD geometry to in-plane grazing-incidence phi scan mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "xray_current_ma",
+            "value": 30
+          },
+          "description": "Adjust X-ray tube current to 30 mA for in-plane grazing-incidence XRD",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "grazing_angle_deg",
+            "value": 0.3
+          },
+          "description": "Set grazing incidence angle to 0.3 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "theta2theta_step_deg",
+            "value": 0.016
+          },
+          "description": "Set in-plane 2theta step size to 0.016 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "phi_step_deg",
+            "value": 0.1
+          },
+          "description": "Set azimuthal phi scan step size to 0.1 deg",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "key": "symmetry_interval_deg",
+            "value": 120
+          },
+          "description": "Configure 120 deg threefold symmetry check to verify absence of twin boundaries",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align grazing-incidence optics at 0.3 deg for in-plane phi scan",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "description": "Wait for grazing-incidence alignment completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire in-plane phi scan verifying 120 deg threefold single-crystal symmetry",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2.5
+          },
+          "description": "Wait for in-plane phi scan completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Read in-plane phi diffraction profile confirming twin-boundary-free single crystallinity",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Open XRD enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_satf_wafer"
+          },
+          "description": "Unmount SEC CuPtNi(111) SATF wafer from XRD goniometer",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "description": "Close XRD enclosure lid for clean closeout",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_satf_wafer",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place SEC CuPtNi(111) SATF wafer cleanly on characterization workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_cu111_ref",
+        "spec_satf_wafer"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Out-of-Plane Theta-2Theta and In-Plane Phi XRD Verification of Single-Crystal CuPtNi(111)"
+    }
+  ],
+  "paper_id": "p_pmc12887032_single_crystal_alloy",
+  "pmcid": "PMC12887032",
+  "required_controls": [
+    "negative_control",
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_deposition",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "4-inch O2-preannealed (1020 C, 6 h) c-plane sapphire / SEC CuPtNi(111) SATF wafer",
+      "specimen_id": "spec_satf_wafer"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "4-inch non-SEC CuPtNi alloy control wafer (annealed without SEC Cu capping layer)",
+      "specimen_id": "spec_nonsec_control"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Single-crystal Cu(111)/sapphire baseline reference template wafer",
+      "specimen_id": "spec_cu111_ref"
+    }
+  ],
+  "stations": [
+    "ws_deposition",
+    "ws_annealing",
+    "ws_characterization"
+  ],
+  "title": "Surface-energy-compensated fabrication of single-crystal alloy films with atomic-scale flatness",
+  "tools": [
+    {
+      "home_station_id": "ws_deposition",
+      "kind": "vacuum_pen",
+      "name": "Wafer handling vacuum wand",
+      "tool_id": "tool_vacuum_pen"
+    },
+    {
+      "home_station_id": "ws_characterization",
+      "kind": "tweezers",
+      "name": "Anti-static PTFE wafer tweezers",
+      "tool_id": "tool_wafer_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": true,
+    "critic_fidelity_score": 4,
+    "critic_anti_template_score": 4,
+    "verification_metrics": {
+      "paper_id": "p_pmc12887032_single_crystal_alloy",
+      "pmcid": "PMC12887032",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 3,
+      "operations": 6,
+      "raw_skill_steps": 145,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 83.57,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 92.93,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 155,
+          "sim_time_s": 103.98,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 157,
+          "sim_time_s": 91.61,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_characterization",
+          "ws_annealing"
+        ],
+        "flexible_stations": [
+          "ws_deposition"
+        ],
+        "station_owner": {
+          "ws_characterization": "fixed_0",
+          "ws_annealing": "fixed_1",
+          "ws_deposition": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 5,
+        "fixed_step_count": 104,
+        "mobile_step_count": 45,
+        "fixed_step_ratio": 0.698
+      }
+    }
+  }
+}

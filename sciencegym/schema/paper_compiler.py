@@ -37,6 +37,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'manifest.json'
 VIEWER_DATA_DIR = REPO_ROOT / 'viewer' / 'task_explorer_v1' / 'data'
 TASKS_DIR = REPO_ROOT / 'tasks'
+COMPILED_100_DIR = TASKS_DIR / 'compiled_100'
 
 BUILTIN_WORKFLOWS = ('microplate_workflow',) + FLAGSHIP_PAPER_IDS
 
@@ -99,13 +100,24 @@ DOMAIN_HINTS: dict[str, str] = {
 
 
 def list_available_papers(tier: str | None = None) -> list[str]:
-    """List curated executable ScienceGym papers (`tier='flagship'` -> 3 gold flagships; `None` -> all 48 curated)."""
+    """List executable ScienceGym papers:
+      - `tier='flagship'`     -> 3 gold flagships
+      - `tier='compiled_100'` -> multi-agent compiled & verified papers under `tasks/compiled_100/`
+      - `tier='all'`          -> curated 48 + all multi-agent compiled papers
+      - `tier=None`           -> curated 48 baseline (3 flagship + 45 gold families)
+    """
     if tier == 'flagship':
         return list(FLAGSHIP_PAPER_IDS)
+    if tier == 'compiled_100':
+        if not COMPILED_100_DIR.exists():
+            return []
+        return sorted(p.stem for p in COMPILED_100_DIR.glob('*.json') if p.stem != 'index')
     curated: list[str] = list(BUILTIN_WORKFLOWS)
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
         curated.extend(f['id'] for f in manifest['families'])
+    if tier == 'all' and COMPILED_100_DIR.exists():
+        curated.extend(p.stem for p in COMPILED_100_DIR.glob('*.json') if p.stem != 'index')
     return sorted(set(curated))
 
 
@@ -161,21 +173,21 @@ def build_lab_scene_ir(
     if bench_layout == 'compact':
         b = BenchIR(
             bench_id='bench_main',
-            position_m=(0.0, 0.45, bench_height * 0.5),
-            size_m=(1.50, 0.72, bench_height),
+            position_m=(0.0, 0.48, bench_height * 0.5),
+            size_m=(1.46, 0.70, bench_height),
             friction=0.75,
         )
         benches.append(b)
         expected_friction['bench_main'] = b.friction
         n_dev = max(1, len(dev_ids))
-        xs = [0.0] if n_dev == 1 else [-0.52 + 1.04 * i / (n_dev - 1) for i in range(n_dev)]
+        xs = [0.0] if n_dev == 1 else [-0.48 + 0.96 * i / (n_dev - 1) for i in range(n_dev)]
         for i, dev_id in enumerate(dev_ids):
             dspec = get_device_spec(spec.device_types[dev_id])
             # Scale down slightly in compact tabletop mode so everything sits cleanly within 0.85 m reach
-            sx = min(dspec.size_m[0], 0.28)
-            sy = min(dspec.size_m[1], 0.26)
+            sx = min(dspec.size_m[0], 0.26)
+            sy = min(dspec.size_m[1], 0.24)
             sz = min(dspec.size_m[2], 0.20)
-            pos = (xs[i], 0.44, bench_height + sz * 0.5)
+            pos = (xs[i], 0.50, bench_height + sz * 0.5)
             devices.append(DeviceIR(
                 device_id=dev_id,
                 device_type=dspec.device_type,
@@ -190,26 +202,27 @@ def build_lab_scene_ir(
                 friction=dspec.friction,
             ))
             expected_friction[dev_id] = dspec.friction
-        spawn_xy = (0.0, -0.05)
+        spawn_xy = (0.0, -0.16)
     else:
-        # Arrange distinct benches along an open-front U/row layout
-        # Bench spacing 1.35 m along X so mobile/wheeled/legged robots navigate between stations
+        # Arrange distinct benches along an open-front laboratory row (spacing 1.38 m along X)
+        # Bench y = 0.58, depth = 0.74 -> front edge y = 0.21, rear edge y = 0.95.
+        # Guarantees >= 13 cm front clearance for mobile robots AND 0.85 m reach for rear-mounted hybrid Pandas!
         n_st = max(1, len(station_ids))
         bench_pos_map: dict[str, tuple[float, float]] = {}
         for idx, st_id in enumerate(station_ids):
-            x = (idx - (n_st - 1) / 2.0) * 1.35
-            y = 0.66
+            x = (idx - (n_st - 1) / 2.0) * 1.38
+            y = 0.58
             b = BenchIR(
                 bench_id=st_id,
                 position_m=(x, y, bench_height * 0.5),
-                size_m=(1.14, 0.84, bench_height),
+                size_m=(1.14, 0.74, bench_height),
                 friction=0.75,
             )
             benches.append(b)
             bench_pos_map[st_id] = (x, y)
             expected_friction[st_id] = b.friction
 
-        # Place devices cleanly onto their assigned station benches (rear half, front face >= y=0.51)
+        # Place devices cleanly onto their assigned station benches (rear half, front face >= y=0.40)
         per_station: dict[str, list[str]] = {st: [] for st in station_ids}
         for dev_id in dev_ids:
             st = spec.device_stations.get(dev_id, station_ids[0])
@@ -221,7 +234,7 @@ def build_lab_scene_ir(
             offsets = [0.0] if k == 1 else [-0.26 + 0.52 * i / (k - 1) for i in range(k)]
             for i, dev_id in enumerate(st_devs):
                 dspec = get_device_spec(spec.device_types[dev_id])
-                pos = (bx + offsets[i], by + 0.08, bench_height + dspec.size_m[2] * 0.5)
+                pos = (bx + offsets[i], by + 0.04, bench_height + dspec.size_m[2] * 0.5)
                 devices.append(DeviceIR(
                     device_id=dev_id,
                     device_type=dspec.device_type,
@@ -237,24 +250,22 @@ def build_lab_scene_ir(
                 ))
                 expected_friction[dev_id] = dspec.friction
         first_bx = bench_pos_map[station_ids[0]][0]
-        spawn_xy = (first_bx, -0.15)
+        spawn_xy = (first_bx, -0.18)
 
     dev_map = {d.device_id: d for d in devices}
     bench_map = {b.bench_id: b for b in benches}
 
-    # Place specimens on their initial bench/staging surface with collision-free spacing (>= 15 cm pitch)
+    # Place specimens on their initial bench front-left staging strip (leaving front-right clear for Handoff Bays!)
     for idx, sp in enumerate(spec.specimens):
         b = bench_map.get(sp.initial_station_id, benches[0])
         if sp.initial_device_id and sp.initial_device_id in dev_map and bench_layout == 'compact':
-            dev = dev_map[sp.initial_device_id]
-            px = dev.position_m[0] - 0.22 + 0.15 * (idx % 4)
-            py = max(b.position_m[1] - b.size_m[1] * 0.40, dev.position_m[1] - 0.24)
+            px = b.position_m[0] - 0.36 + 0.16 * (idx % 4)
+            py = b.position_m[1] - 0.25 - 0.05 * (idx // 4)
         else:
-            px = b.position_m[0] - 0.30 + 0.16 * (idx % 4)
-            py = b.position_m[1] - 0.28 - 0.07 * (idx // 4)
-        # Keep every specimen strictly inside its bench footprint & clear of rear instruments
+            px = b.position_m[0] - 0.38 + 0.14 * (idx % 4)
+            py = b.position_m[1] - 0.27 - 0.04 * (idx // 4)
         px = max(b.position_m[0] - b.size_m[0] * 0.42, min(b.position_m[0] + b.size_m[0] * 0.42, px))
-        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] - 0.25, py))
+        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] - 0.24, py))
         pz = bench_height + sp.size_m[2] * 0.5 + 0.002
         objects.append(DynamicObjectIR(
             object_id=sp.specimen_id,
@@ -268,11 +279,11 @@ def build_lab_scene_ir(
         ))
         expected_friction[sp.specimen_id] = 0.85
 
-    # Place tools on their home benches
+    # Place tools on the far right corner of their home benches (clear of front-right Handoff Bay at bx+0.24)
     for idx, tl in enumerate(spec.tools):
         b = bench_map.get(tl.home_station_id, benches[0])
-        px = b.position_m[0] + 0.28 - 0.08 * (idx % 4)
-        py = b.position_m[1] - 0.24
+        px = b.position_m[0] + 0.44 - 0.06 * (idx % 2)
+        py = b.position_m[1] - 0.25
         pz = bench_height + tl.size_m[2] * 0.5 + 0.002
         objects.append(DynamicObjectIR(
             object_id=tl.tool_id,
@@ -286,10 +297,10 @@ def build_lab_scene_ir(
         ))
         expected_friction[tl.tool_id] = 0.85
 
-    span_x = max(4.0, len(benches) * 1.6 + 2.0)
+    span_x = max(4.2, len(benches) * 1.65 + 2.0)
     cameras = [
-        CameraIR('overview_cam', (0.0, -2.2, 2.25), (0.0, 0.55, 0.85), width=320, height=240, fov_deg=55.0),
-        CameraIR('front_cam', (spawn_xy[0], -1.35, 1.45), (spawn_xy[0], 0.65, 0.88), width=320, height=240, fov_deg=52.0),
+        CameraIR('overview_cam', (0.0, -2.25, 2.30), (0.0, 0.58, 0.86), width=320, height=240, fov_deg=56.0),
+        CameraIR('front_cam', (spawn_xy[0], -1.35, 1.48), (spawn_xy[0], 0.62, 0.88), width=320, height=240, fov_deg=52.0),
     ]
     return LabSceneIR(
         scene_id=f'{spec.paper_id}_{bench_layout}',
@@ -1259,13 +1270,19 @@ def compile_paper(
     bench_layout: str = 'standard',
     max_ops: int = 8,
 ) -> tuple[PaperTaskSpec, LabSceneIR]:
-    """Compile any curated ScienceGym paper ID into its PaperTaskSpec and backend-agnostic LabSceneIR."""
+    """Compile any curated or multi-agent compiled ScienceGym paper ID into PaperTaskSpec + LabSceneIR."""
+    compiled_json = COMPILED_100_DIR / f'{paper_id}.json'
     if paper_id in FLAGSHIP_PAPER_IDS:
         spec = compile_flagship_task(paper_id)
     elif paper_id == 'cooling':
         spec = _compile_cooling_full_11_branches()
     elif paper_id == 'microplate_workflow':
         spec = _compile_microplate_workflow()
+    elif compiled_json.exists():
+        from sciencegym.pipeline.protocol_schema import compile_protocol_dict_to_task_spec
+
+        rec = json.loads(compiled_json.read_text(encoding='utf-8'))
+        spec = compile_protocol_dict_to_task_spec(rec)
     else:
         spec = _compile_explorer_family(paper_id, max_ops=max_ops)
     scene = build_lab_scene_ir(spec, bench_layout=bench_layout)

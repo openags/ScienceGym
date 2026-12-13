@@ -1,0 +1,1292 @@
+{
+  "declared_unknowns": [
+    "Duration of the 50 deg C preheating step in the PTFE reactor for AgCl seed crystallization",
+    "Stirring speed (rpm) during the 5-min (300 s) mixing of FeCl3 and fiber-based surfactants",
+    "Exact chemical identity, concentration, and volume of fiber-based surfactants and exact volume/concentration of NH3*H2O added to maintain pH 10.5 (1200 uL simulated aliquot)",
+    "Total duration of deionized water washing (at 10 ml/min) and exact ethanol volume, temperature, and soak duration for solvent replacement",
+    "Exact CO2 supercritical drying temperature, duration, and depressurization rate after selenization and after PI encapsulation (only 8 MPa is specified for post-selenization drying)",
+    "Exact concentration and total volume of Na2S/Se selenization solution and specific AgNO3 raw concentrations used for porosity tuning",
+    "Cold press applied pressure, dwell time, and UV laser cutter wavelength, power, pulse frequency, and cutting speed",
+    "Number of series-connected aerogel legs, leg spacing, substrate details, silver paste curing temperature/duration, ZEM-3 temperature step increments, and Keithley 2400/2182 electrical load sweep protocol",
+    "Secondary characterization instruments omitted due to the 5-device/6-operation benchmark cap: TESCAN MIRA-LMH II SEM/EDS, Rigaku MiniFlex-600 XRD, JEOL JEM-2100F TEM, NETZSCH STA 2500 TGA/DSC, Nicolet iS50 FTIR, Micromeritics 3Flex/ASAP 2460 BET, FLIR T460 thermal camera, Shimadzu AGX-V mechanical tester, NETZSCH LFA-457, NETZSCH DSC-404F3, and Archimedes density setup"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipetting_deck",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_ptfe_kettle_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_co2_dryer_uv_laser_bay",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_zem3_keithley_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "acoustics_thermal_cryo",
+  "doi": "10.1126/sciadv.ady7679",
+  "initial_liquids_ul": {
+    "spec_precursor_vial": {
+      "eg_agno3_pvp_precursor": 50000
+    },
+    "spec_reactor_flask": {},
+    "spec_reagent_plate": {
+      "fecl3_surfactant_reagent": 10000,
+      "nh3_h2o_buffer": 5000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting_deck",
+      "methods_evidence": "48 ml of ethylene glycol containing AgNO3 (60 mM) and PVP (MW = 55000, 0.03 mM) was added into a polytetrafluoroethylene reactor and preheated at 50°C to initiate the crystallization of AgCl seeds. (PVP mass control series: 0.1, 0.12, 0.13, 0.16, and 0.19 g to tune Ag NW and Ag2Se NW diameters.)",
+      "op_id": "op_1_precursor_dispense",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the wet-lab preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Prime automated liquid-handling lines before precursor transfer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "agno3_concentration_mM",
+            "value": 60
+          },
+          "description": "Set AgNO3 precursor concentration (60 mM) in 48 ml ethylene glycol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "pvp_mw",
+            "value": 55000
+          },
+          "description": "Record PVP molecular weight (MW = 55000)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "pvp_concentration_mM",
+            "value": 0.03
+          },
+          "description": "Set PVP molar concentration (0.03 mM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "pvp_mass_control_series_g",
+            "value": "0.1, 0.12, 0.13, 0.16, 0.19"
+          },
+          "description": "Log PVP mass diameter-control series (0.1, 0.12, 0.13, 0.16, 0.19 g)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Mount fresh pipette tip for precursor solution transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "eg_agno3_pvp_precursor",
+            "source_id": "spec_precursor_vial",
+            "volume_ul": 48000
+          },
+          "description": "Aspirate 48 ml (48000 uL) ethylene glycol AgNO3/PVP precursor solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reactor_flask",
+            "volume_ul": 48000
+          },
+          "description": "Dispense 48 ml precursor solution into PTFE reactor flask prior to 50 deg C seed preheating",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Eject used pipette tip after precursor dispense",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_precursor_vial",
+        "spec_reactor_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "AgNO3/PVP Ethylene Glycol Precursor Dispensing into PTFE Reactor"
+    },
+    {
+      "category": "thermal_preheat",
+      "control_role": null,
+      "device_id": "dev_ptfe_kettle_reactor",
+      "methods_evidence": "48 ml of ethylene glycol containing AgNO3 (60 mM) and PVP (MW = 55000, 0.03 mM) was added into a polytetrafluoroethylene reactor and preheated at 50°C to initiate the crystallization of AgCl seeds.",
+      "op_id": "op_2_seed_preheat_ptfe",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_precursor_dispense"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for PTFE reactor preheating",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Open fume hood reactor bay door with empty hand",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Pick up PTFE reactor flask containing AgNO3/PVP ethylene glycol precursor",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Mount PTFE reactor flask in heating bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Close reactor bay door before 50 deg C preheating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "preheat_temp_c",
+            "value": 50
+          },
+          "description": "Set PTFE reactor preheat temperature to 50 deg C for AgCl seed crystallization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Start 50 deg C preheating for AgCl seed initiation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "duration_s": 2
+          },
+          "description": "Accelerated sim dwell (2.0 s) representing 50 deg C AgCl seed crystallization preheat",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Stop preheating step prior to FeCl3 addition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Verify 50 deg C preheat completion status",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Open reactor bay door to transfer preheated flask back to pipetting deck",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Unmount preheated PTFE reactor flask",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_reactor_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place preheated PTFE reactor flask back on ws_prep deck",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Close reactor bay door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reactor_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "PTFE Reactor 50°C Preheating for AgCl Seed Crystallization"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipetting_deck",
+      "methods_evidence": "Subsequently, 4.8 ml of iron(III) chloride (FeCl3; 4 mM) and fiber-based surfactants were added to the solution and stirred for 5 min. Crucially, the pH is maintained at 10.5 using NH3·H2O throughout to stabilize NW surfaces and prevent aggregation.",
+      "op_id": "op_3_nucleation_and_nh3_ph_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_seed_preheat_ptfe"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station for FeCl3 and NH3·H2O addition",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Prime liquid handler for nucleation and pH buffer dispensing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "fecl3_concentration_mM",
+            "value": 4
+          },
+          "description": "Set FeCl3 nucleation reagent concentration (4 mM)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "target_ph",
+            "value": 10.5
+          },
+          "description": "Set target reaction pH 10.5 maintained by aqueous NH3·H2O addition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "key": "stir_duration_s",
+            "value": 300
+          },
+          "description": "Set real-world stirring duration to 300 s (5 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Mount fresh pipette tip for FeCl3 and surfactant reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fecl3_surfactant_reagent",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 4800
+          },
+          "description": "Aspirate 4.8 ml (4800 uL) of 4 mM FeCl3 and fiber-based surfactants",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reactor_flask",
+            "volume_ul": 4800
+          },
+          "description": "Dispense 4.8 ml FeCl3/surfactant solution into preheated PTFE reactor flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Change pipette tip before aspirating aqueous NH3·H2O to prevent cross-contamination",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nh3_h2o_buffer",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 1200
+          },
+          "description": "Aspirate 1.2 ml (1200 uL) aqueous NH3·H2O buffer for pH 10.5 stabilization",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_reactor_flask",
+            "volume_ul": 1200
+          },
+          "description": "Dispense aqueous NH3·H2O buffer into PTFE reactor flask to maintain pH 10.5",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Eject used pipette tip after NH3·H2O dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Start 5-min (300 s) stirring cycle after FeCl3 and NH3·H2O addition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting_deck",
+            "duration_s": 3
+          },
+          "description": "Accelerated sim dwell (3.0 s) representing 300 s (5 min) stirring at pH 10.5",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting_deck"
+          },
+          "description": "Stop stirring cycle",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_reactor_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "FeCl3 Nucleation, NH3·H2O pH-10.5 Dosing & 5-Min Stirring"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_ptfe_kettle_reactor",
+      "methods_evidence": "The mixture was then transferred into a reaction kettle and heated at 120°C for 30 min, followed by further heating at 150°C for 2 hours to form a wet gel of highly cross-linked Ag NWs. The Ag NW was immersed in the deionized water with a flowing speed of 10 ml·min−1. After washing with deionized water, the cleaned Ag-NW alcogel was performed solvent replacement by ethanol. ... The selenization was carried out at 298 K for 30 min, with a Na2S-to-Se molar ratio of 3.2:1. ... The Ag2Se@PI aerogel is obtained by adding a certain amount of PI polymer to the reaction solution forming a 5, 10, and 15 wt % PI solutions, named Ag2Se@PI-1, Ag2Se@PI-2, and Ag2Se@PI-3 aerogels, allowing it to rest for 30 min",
+      "op_id": "op_4_hydrothermal_wash_selenize_pi",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_nucleation_and_nh3_ph_control"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station to load reaction kettle",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Open reactor bay door with empty hand",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Pick up PTFE reactor flask with seeded Ag-NW mixture",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Mount reactor flask inside sealed hydrothermal kettle bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Close reactor bay door prior to hydrothermal heating",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "stage1_temp_c",
+            "value": 120
+          },
+          "description": "Set hydrothermal stage 1 temperature to 120 deg C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "stage1_duration_min",
+            "value": 30
+          },
+          "description": "Set hydrothermal stage 1 duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "stage2_temp_c",
+            "value": 150
+          },
+          "description": "Set hydrothermal stage 2 temperature to 150 deg C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "stage2_duration_min",
+            "value": 120
+          },
+          "description": "Set hydrothermal stage 2 duration to 120 min (2 hours)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "di_water_flow_ml_min",
+            "value": 10
+          },
+          "description": "Set deionized water flow washing rate to 10 ml/min prior to ethanol solvent exchange",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "solvent_exchange_medium",
+            "value": "ethanol"
+          },
+          "description": "Set solvent replacement medium to ethanol to form Ag-NW alcogel",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "selenization_temp_k",
+            "value": 298
+          },
+          "description": "Set selenization reaction temperature to 298 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "selenization_duration_min",
+            "value": 30
+          },
+          "description": "Set selenization reaction duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "na2s_to_se_molar_ratio",
+            "value": 3.2
+          },
+          "description": "Set Na2S-to-Se molar ratio to 3.2:1",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "pi_encapsulation_series_wt_pct",
+            "value": "0 (control), 5 (PI-1), 10 (PI-2), 15 (PI-3)"
+          },
+          "description": "Set polyimide encapsulation control and concentration series (0, 5, 10, 15 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "key": "pi_rest_duration_min",
+            "value": 30
+          },
+          "description": "Set PI polymer infusion rest duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Start hydrothermal gelation, DI washing, ethanol exchange, selenization, and PI encapsulation",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "duration_s": 3
+          },
+          "description": "Accelerated sim dwell (3.0 s) representing 150-min hydrothermal + wash + selenization + 30-min PI rest",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Stop synthesis kettle cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Read kettle temperature and synthesis completion log",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Open reactor bay door to unload flask",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor",
+            "object_id": "spec_reactor_flask"
+          },
+          "description": "Unmount reactor flask from bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_reactor_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place reactor flask back on ws_prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_ptfe_kettle_reactor"
+          },
+          "description": "Close reactor bay door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reactor_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Hydrothermal Gelation, Flow Wash, Ethanol Exchange, Selenization & PI Series"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_co2_dryer_uv_laser_bay",
+      "methods_evidence": "Last, the Ag-NW alcogel was dried using CO2 supercritical fluid drying at 35°C and 8 MPa for 1 hour, resulting in the formation of a lightweight Ag-NW aerogel. ... The CO2 drying process was conducted under a pressure of 8 MPa. ... The Ag-NW and Ag2Se-NW aerogels could be obtained by cutting into the desired shapes and sizes using an ultraviolet laser. Different porosity (φ) of Ag2Se aerogel was obtained by increasing the AgNO3 raw content and cold press strategy and calculated by the following formula: φ = (1 – ρ/ρT) × 100% ... The dimension of the aerogel legs is about 1 mm by 3 mm by 15 mm.",
+      "op_id": "op_5_co2_drying_porosity_laser_shaping",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_hydrothermal_wash_selenize_pi"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to supercritical drying and laser fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Open supercritical CO2 dryer and UV laser bay enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Pick up unmodified Ag2Se aerogel control coupon (0 wt% PI)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Mount Ag2Se control coupon inside drying and laser shaping stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Close enclosure prior to supercritical CO2 drying and laser cutting",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "co2_drying_temp_c",
+            "value": 35
+          },
+          "description": "Set supercritical CO2 fluid drying temperature to 35 deg C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "co2_drying_pressure_mpa",
+            "value": 8
+          },
+          "description": "Set supercritical CO2 drying pressure to 8 MPa",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "co2_drying_duration_min",
+            "value": 60
+          },
+          "description": "Set supercritical CO2 drying duration to 60 min (1 hour)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "target_porosity_pct",
+            "value": 95
+          },
+          "description": "Set target cold-pressed porosity (95%, φ = (1 - ρ/ρT) × 100%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "leg_thickness_mm",
+            "value": 1
+          },
+          "description": "Set UV laser-cut leg thickness to 1 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "leg_width_mm",
+            "value": 3
+          },
+          "description": "Set UV laser-cut leg width to 3 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "key": "leg_length_mm",
+            "value": 15
+          },
+          "description": "Set UV laser-cut leg length to 15 mm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Start supercritical CO2 drying, cold pressing, and UV laser cutting for control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "duration_s": 2.5
+          },
+          "description": "Accelerated sim dwell (2.5 s) representing 1-h CO2 drying, cold press, and UV laser cutting",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Stop fabrication cycle for control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Read fabrication and porosity output for Ag2Se control coupon",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Open bay enclosure to unload control coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Unmount shaped Ag2Se control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_control",
+            "station_id": "ws_process"
+          },
+          "description": "Place shaped Ag2Se control coupon onto ws_process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Pick up Ag2Se@PI-1/2/3 encapsulated aerogel coupon (5/10/15 wt% PI)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Mount Ag2Se@PI coupon onto drying and laser shaping stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Close bay enclosure before processing Ag2Se@PI coupon",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Start CO2 drying (35 deg C, 8 MPa, 1 h), cold pressing, and UV laser cutting (1x3x15 mm) for Ag2Se@PI coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "duration_s": 2.5
+          },
+          "description": "Accelerated sim dwell (2.5 s) representing 1-h CO2 drying and UV laser shaping of Ag2Se@PI coupon",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Stop fabrication cycle for Ag2Se@PI coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Read fabrication and porosity output for Ag2Se@PI coupon",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Open bay enclosure to unload Ag2Se@PI coupon",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay",
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Unmount shaped Ag2Se@PI coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_pi_series",
+            "station_id": "ws_process"
+          },
+          "description": "Place shaped Ag2Se@PI coupon onto ws_process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_co2_dryer_uv_laser_bay"
+          },
+          "description": "Close fabrication bay enclosure",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_aerogel_control",
+        "spec_aerogel_pi_series"
+      ],
+      "station_id": "ws_process",
+      "title": "Supercritical CO2 Drying, Cold-Press Porosity Control & UV Laser Leg Shaping"
+    },
+    {
+      "category": "thermoelectric_characterization",
+      "control_role": "baseline",
+      "device_id": "dev_zem3_keithley_prober",
+      "methods_evidence": "The electrical conductivity (σ) and Seebeck coefficient (S) were measured on a commercial ZEM-3 setup (ULVAC-RIKO Inc., Japan) from room temperature to 403 K. ... The TE generator has been fabricated by connecting the Ag2Se aerogel network using copper wire and silver paste in series. The dimension of the aerogel legs is about 1 mm by 3 mm by 15 mm. The output performance of the TE generator at the temperature gradient (ΔT) from 0 to 60 K was measured by a home-made apparatus connected with two electricity meters (2400 and 2182, Keithley).",
+      "op_id": "op_6_thermoelectric_control_and_output_testing",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_zem3_keithley_prober"
+      ],
+      "requires_ops": [
+        "op_5_co2_drying_porosity_laser_shaping"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to thermoelectric measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Calibrate ZEM-3 / Keithley 2400 & 2182 electrical prober before measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for electrical prober calibration completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve unmodified Ag2Se control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Pick up unmodified Ag2Se control coupon (0 wt% PI)",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport unmodified Ag2Se control coupon to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Mount unmodified Ag2Se control coupon on ZEM-3 / Keithley TE test stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "pi_wt_pct",
+            "value": 0
+          },
+          "description": "Record unmodified Ag2Se control (0 wt% PI)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "temp_k",
+            "value": 300
+          },
+          "description": "Set room-temperature measurement point (300 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "delta_t_k",
+            "value": 0
+          },
+          "description": "Record zero-gradient baseline (ΔT = 0 K) before sweeping up to 60 K",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Acquire baseline σ, S, and zero-gradient output on unmodified Ag2Se control",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for control baseline acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Stop baseline acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Read control σ, S, and ΔT = 0 K baseline output data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "object_id": "spec_aerogel_control"
+          },
+          "description": "Unmount unmodified Ag2Se control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control coupon on ws_measure bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station to retrieve Ag2Se@PI-1/2/3 coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Pick up shaped Ag2Se@PI-1/2/3 aerogel coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport Ag2Se@PI coupon to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Mount Ag2Se@PI coupon onto ZEM-3 / Keithley TE test stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "pi_series_wt_pct",
+            "value": "5, 10, 15"
+          },
+          "description": "Record PI encapsulation series (Ag2Se@PI-1 5 wt%, PI-2 10 wt%, PI-3 15 wt%)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "temp_min_k",
+            "value": 300
+          },
+          "description": "Set ZEM-3 sweep minimum temperature (300 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "temp_max_k",
+            "value": 403
+          },
+          "description": "Set ZEM-3 sweep maximum temperature (403 K; benchmarked at 300 K and 383 K)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "key": "delta_t_sweep_k",
+            "value": "0 to 60"
+          },
+          "description": "Set TE generator ΔT sweep from 0 K to 60 K on Keithley 2400 and 2182 meters",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Acquire ZEM-3 electrical conductivity/Seebeck (300-403 K) and TE generator output (ΔT 0-60 K)",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "duration_s": 3
+          },
+          "description": "Accelerated sim dwell (3.0 s) representing ZEM-3 and ΔT 0-60 K sweep acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Stop thermoelectric sweep acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober"
+          },
+          "description": "Read σ, S, zT (0.17 at 300 K, 0.24 at 383 K), and gravimetric output power (76 uW/g at ΔT=60 K)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_zem3_keithley_prober",
+            "object_id": "spec_aerogel_pi_series"
+          },
+          "description": "Unmount Ag2Se@PI coupon from test stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_aerogel_pi_series",
+            "station_id": "ws_measure"
+          },
+          "description": "Place Ag2Se@PI coupon back on ws_measure bench so all ports are unloaded and hands are empty",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_aerogel_control",
+        "spec_aerogel_pi_series"
+      ],
+      "station_id": "ws_measure",
+      "title": "ZEM-3 Thermoelectric Transport & Keithley ΔT Output Testing (Control & PI Series)"
+    }
+  ],
+  "paper_id": "p_pmc12787517_thermoelectric_aerogel",
+  "pmcid": "PMC12787517",
+  "required_controls": [
+    "baseline"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.09,
+      "name": "AgNO3/PVP Ethylene Glycol Precursor Vial (60 mM AgNO3, 0.03 mM PVP; 0.1-0.19 g series)",
+      "specimen_id": "spec_precursor_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.08,
+      "name": "Nucleation & pH-Buffer Reagent Plate (4 mM FeCl3 + Surfactants; NH3·H2O Buffer)",
+      "specimen_id": "spec_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "PTFE Reactor / Sealed Reaction Kettle Vessel",
+      "specimen_id": "spec_reactor_flask"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Unmodified Ag2Se-NW Aerogel Control Coupon (0 wt% PI, ΔT = 0 K Baseline)",
+      "specimen_id": "spec_aerogel_control"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Ag2Se@PI-1/2/3 Encapsulated Aerogel Coupon (5/10/15 wt% PI, 95% Porosity, 1x3x15 mm Legs)",
+      "specimen_id": "spec_aerogel_pi_series"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "High-performance n-type flexible inorganic thermoelectric aerogel for energy harvesting",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "micropipette",
+      "name": "Precision Single-Channel Micropipette",
+      "tool_id": "tool_micropipette"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "tweezers",
+      "name": "Stainless Steel Precision Tweezers",
+      "tool_id": "tool_tweezers"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc12787517_thermoelectric_aerogel",
+      "pmcid": "PMC12787517",
+      "discipline": "acoustics_thermal_cryo",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 123,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 75.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 84.21,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 131,
+          "sim_time_s": 95.82,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 130,
+          "sim_time_s": 79.19,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 2,
+        "fixed_step_count": 92,
+        "mobile_step_count": 30,
+        "fixed_step_ratio": 0.7541
+      }
+    }
+  }
+}

@@ -62,11 +62,13 @@ def run_oracle(
             dspec = env.devices[op.device_id].spec
             if dspec.requires_calibration and not dev_obs['calibrated']:
                 cbtn = next((b for b in dspec.default_buttons if b in {'CAL', 'ALIGN', 'TARE', 'ZERO'}), 'CAL')
-                obs, _, _, _, info = env.step({'skill': 'navigate', 'args': {'station_id': op.station_id}})
-                if not info['step_result']['ok']:
-                    failure = info['error']
-                    break
-                obs, _, _, _, info = env.step({'skill': 'press_button', 'args': {'device_id': op.device_id, 'button': cbtn}})
+                st_owner = env.deployment_plan.get('station_owner', {}).get(op.station_id)
+                if st_owner is None or st_owner == 'mobile_0':
+                    obs, _, _, _, info = env.step({'skill': 'navigate', 'args': {'station_id': op.station_id}, 'robot_id': st_owner})
+                    if not info['step_result']['ok']:
+                        failure = info['error']
+                        break
+                obs, _, _, _, info = env.step({'skill': 'press_button', 'args': {'device_id': op.device_id, 'button': cbtn}, 'robot_id': st_owner})
                 if not info['step_result']['ok']:
                     failure = info['error']
                     break
@@ -77,8 +79,8 @@ def run_oracle(
                 continue
             if sk.skill == 'close' and not obs['devices'][sk.args['device_id']]['lid_open']:
                 continue
-            obs, _, _, truncated, info = env.step({'skill': sk.skill, 'args': dict(sk.args)})
-            if record_frames and sk.skill in {'navigate', 'pick', 'mount', 'unmount', 'open', 'close', 'press_button', 'place'}:
+            obs, _, _, truncated, info = env.step({'skill': sk.skill, 'args': dict(sk.args), 'robot_id': sk.robot_id})
+            if record_frames and sk.skill in {'navigate', 'pick', 'mount', 'unmount', 'open', 'close', 'press_button', 'place', 'aspirate', 'dispense', 'change_tip'}:
                 img = env.backend.render_camera(frame_camera)
                 if img is not None:
                     frames.append(img)

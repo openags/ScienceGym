@@ -11,6 +11,7 @@ class SkillStep:
     skill: str
     args: dict[str, Any] = field(default_factory=dict)
     description: str = ''
+    robot_id: str | None = None
 
 
 @dataclass

@@ -1,0 +1,992 @@
+{
+  "declared_unknowns": [
+    "Raw salt crushing method, duration, and exact wire mesh gauge/aperture size",
+    "Mass/volume ratios of SEBS polymer, solvent (THF or acetone), and NaCl microparticles",
+    "Magnetic stirring speed (rpm) for SEBS dissolution and NaCl dispersion stirring duration after addition",
+    "Blade coating gap height, coating speed, and glass/PTFE plate dimensions",
+    "UV-Vis-NIR spectrophotometer scan speed, step size, and integrating sphere reference material specification",
+    "Pure LLM hydraulic compression pressure, sintering ramp rates, and atmosphere (500 C / 3 h branch omitted from single-line 6-op film workflow)",
+    "FTIR (VERTEX 80 V / A562 gold sphere), Fluke thermography (7.5-14 um), SEM (AURIGA-4506), water contact angle, particle sizing (Mastersizer 3000), coaxial VNA (300 kHz-1 GHz), free-space VNA (1-18 GHz and 18-40 GHz dual lens antennas), and THz-TDS (0.1-1.6 THz) operational setpoints"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_stirrer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_uvvis",
+      "device_type": "uv_vis_spectrometer",
+      "station_id": "ws_characterization"
+    }
+  ],
+  "discipline": "photonics_optics",
+  "doi": "10.1126/sciadv.aeb8872",
+  "initial_liquids_ul": {
+    "spec_llm_film": {},
+    "spec_nacl_vial": {
+      "nacl_microparticle_suspension": 2000
+    },
+    "spec_sebs_vial": {
+      "sebs_polymer_solution": 4000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_stirrer",
+      "methods_evidence": "SEBS polymer (Kraton, G1650MU) (fig. S5) was completely dissolved in a solvent (i.e., tetrahydrofuran or acetone) under magnetic stirring at room temperature for 12 hours.",
+      "op_id": "op_1_dissolve_sebs_polymer",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation with the magnetic stirrer.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_sebs_vial"
+          },
+          "description": "Pick up the sealed SEBS polymer solvent vial.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_sebs_vial"
+          },
+          "description": "Mount the sealed SEBS solvent vial onto the magnetic stirrer.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "key": "stir_duration_h",
+            "value": 12
+          },
+          "description": "Set magnetic stirring duration to 12 hours at room temperature.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Start room-temperature magnetic stirring to dissolve SEBS polymer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for the 12-hour SEBS dissolution stirring stage to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_stirrer"
+          },
+          "description": "Stop the magnetic stirrer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer"
+          },
+          "description": "Read stirrer completion status.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_stirrer",
+            "object_id": "spec_sebs_vial"
+          },
+          "description": "Unmount the dissolved SEBS solution vial from the stirrer.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_sebs_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place the dissolved SEBS solution vial back on the prep workstation.",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_sebs_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dissolve SEBS Polymer in Solvent via 12 h Magnetic Stirring"
+    },
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "The prepared NaCl microparticles were then added to the solution and stirred until fully dispersed. The precursor mixture was blade coated onto a NanoPE film (San Yuan material company, thickness: 25 μm) (fig. S6) fixed on a glass/polytetrafluoroethylene plate.",
+      "op_id": "op_2_add_nacl_and_dispense_precursor",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_dissolve_sebs_polymer"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation with the liquid-handling deck.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime the pipetting station before liquid transfers.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start the automated liquid-handling sequence.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount a clean pipette tip for the NaCl microparticle suspension.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nacl_microparticle_suspension",
+            "source_id": "spec_nacl_vial",
+            "volume_ul": 1000
+          },
+          "description": "Aspirate 1000 uL of screened NaCl microparticle suspension (700 nm - 40 um).",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_sebs_vial",
+            "volume_ul": 1000
+          },
+          "description": "Dispense NaCl microparticles into the dissolved SEBS polymer solution vial.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before aspirating from the SEBS polymer solution vial.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "sebs_polymer_solution",
+            "source_id": "spec_sebs_vial",
+            "volume_ul": 2000
+          },
+          "description": "Aspirate 2000 uL of SEBS polymer solution from the precursor vial.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_llm_film",
+            "volume_ul": 2000
+          },
+          "description": "Dispense SEBS polymer precursor onto the bottom 25 um NanoPE film on the glass/PTFE plate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to the NaCl microparticle component.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nacl_microparticle_suspension",
+            "source_id": "spec_sebs_vial",
+            "volume_ul": 500
+          },
+          "description": "Aspirate 500 uL of dispersed NaCl microparticle phase from the precursor mixture.",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_llm_film",
+            "volume_ul": 500
+          },
+          "description": "Dispense the NaCl microparticle phase onto the NanoPE-mounted glass/PTFE plate.",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject the used pipette tip to leave the deck clean.",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for liquid dispensing sequence completion.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop the pipetting station.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Read dispensed precursor volume telemetry.",
+          "skill": "read_instrument"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nacl_vial",
+        "spec_sebs_vial",
+        "spec_llm_film"
+      ],
+      "station_id": "ws_prep",
+      "title": "Add NaCl Microparticles to SEBS Solution and Dispense onto NanoPE Substrate"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_coater",
+      "methods_evidence": "The precursor mixture was blade coated onto a NanoPE film (San Yuan material company, thickness: 25 μm) (fig. S6) fixed on a glass/polytetrafluoroethylene plate. After coating, another piece of NanoPE film was placed on top for encapsulation. The solidified film form of LLM was obtained after the solvent completely evaporated at room temperature over 12 hours.",
+      "op_id": "op_3_blade_coat_and_cure_llm",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_add_nacl_and_dispense_precursor"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to the preparation workstation to retrieve the precursor-loaded NanoPE plate.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film"
+          },
+          "description": "Pick up the precursor-loaded NanoPE/PTFE plate assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Transport the coated NanoPE plate assembly to the synthesis/deposition workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place the NanoPE plate assembly onto the synthesis bench before opening the coater lid.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open the programmable blade deposition coater lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film"
+          },
+          "description": "Pick up the NanoPE plate assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_llm_film"
+          },
+          "description": "Mount the NanoPE plate assembly onto the blade coater chuck.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close the blade coater lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "nanope_thickness_um",
+            "value": 25
+          },
+          "description": "Set NanoPE encapsulating film thickness parameter to 25 um.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "key": "evaporation_duration_h",
+            "value": 12
+          },
+          "description": "Set room-temperature solvent evaporation curing duration to 12 hours.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_coater"
+          },
+          "description": "Start blade coating and room-temperature solvent evaporation curing.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for blade coating and 12-hour room-temperature solvent evaporation to yield solidified LLM film.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Read blade coater completion telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Open the blade coater lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater",
+            "object_id": "spec_llm_film"
+          },
+          "description": "Unmount the solidified NanoPE-encapsulated LLM film assembly.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place the solidified LLM film assembly onto the synthesis workstation bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_coater"
+          },
+          "description": "Close the blade coater lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_llm_film"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Blade-Coat Precursor and Cure Top-NanoPE Encapsulated LLM Film"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "Reflectance and transmittance spectra in the UV-Vis-NIR (ultraviolet-visible-near-infrared) range (200 to 2500 nm) were measured using a spectrophotometer (Cary 5000 UV-Vis-NIR, Agilent) equipped with an integrating sphere (Internal DRA2500, Agilent).",
+      "op_id": "op_4_uvvis_cal_and_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the optical characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_nm",
+            "value": 200
+          },
+          "description": "Set UV-Vis-NIR lower wavelength bound to 200 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_nm",
+            "value": 2500
+          },
+          "description": "Set UV-Vis-NIR upper wavelength bound to 2500 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Run internal wavelength and detector calibration on the UV-Vis-NIR spectrophotometer.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 1.5
+          },
+          "description": "Wait for UV-Vis-NIR calibration cycle to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR integrating sphere compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Pick up the optical integrating-sphere reflectance reference standard.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Mount the optical reference standard in the DRA2500 integrating sphere port.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid before baseline acquisition.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire the 200-2500 nm baseline reference spectrum.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for UV-Vis-NIR baseline scan to complete.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR baseline calibration telemetry.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_optical_ref"
+          },
+          "description": "Unmount the optical reference standard from the integrating sphere port.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_optical_ref",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the optical reference standard back on the characterization bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_optical_ref"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Calibrate UV-Vis-NIR Spectrophotometer and Acquire Integrating Sphere Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_uvvis",
+      "methods_evidence": "Reflectance and transmittance spectra in the UV-Vis-NIR (ultraviolet-visible-near-infrared) range (200 to 2500 nm) were measured using a spectrophotometer (Cary 5000 UV-Vis-NIR, Agilent) equipped with an integrating sphere (Internal DRA2500, Agilent).",
+      "op_id": "op_5_uvvis_measure_llm_film",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_3_blade_coat_and_cure_llm",
+        "op_4_uvvis_cal_and_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to the synthesis workstation to retrieve the cured LLM film.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film"
+          },
+          "description": "Pick up the solidified NanoPE-encapsulated LLM film assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Transport the LLM film assembly to the characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the LLM film assembly onto the characterization bench before opening the lid.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR integrating sphere compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film"
+          },
+          "description": "Pick up the solidified LLM film assembly.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_llm_film"
+          },
+          "description": "Mount the LLM film assembly at the integrating sphere sample port.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_nm",
+            "value": 200
+          },
+          "description": "Confirm UV-Vis-NIR lower wavelength bound of 200 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_nm",
+            "value": 2500
+          },
+          "description": "Confirm UV-Vis-NIR upper wavelength bound of 2500 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire 200-2500 nm reflectance and transmittance spectrum of the LLM film.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for LLM film UV-Vis-NIR spectral acquisition.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR spectral data for the LLM film.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_llm_film"
+          },
+          "description": "Unmount the LLM film assembly from the spectrophotometer port.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_llm_film",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the LLM film assembly back on the characterization bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_llm_film"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure UV-Vis-NIR Reflectance and Transmittance of Scalable LLM Film"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "dev_uvvis",
+      "methods_evidence": "Pure aluminum foil (commercial radiant barrier control)... Reflectance and transmittance spectra in the UV-Vis-NIR (ultraviolet-visible-near-infrared) range (200 to 2500 nm) were measured using a spectrophotometer (Cary 5000 UV-Vis-NIR, Agilent) equipped with an integrating sphere (Internal DRA2500, Agilent).",
+      "op_id": "op_6_uvvis_measure_al_foil_control",
+      "requires_background_of": [
+        "dev_uvvis"
+      ],
+      "requires_calibration_of": [
+        "dev_uvvis"
+      ],
+      "requires_ops": [
+        "op_4_uvvis_cal_and_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_characterization"
+          },
+          "description": "Navigate to the characterization workstation.",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR integrating sphere compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_foil_control"
+          },
+          "description": "Pick up the pure aluminum foil radiant barrier control specimen.",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_al_foil_control"
+          },
+          "description": "Mount the aluminum foil control at the integrating sphere sample port.",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid.",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_min_nm",
+            "value": 200
+          },
+          "description": "Confirm UV-Vis-NIR lower wavelength bound of 200 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "key": "wavelength_max_nm",
+            "value": 2500
+          },
+          "description": "Confirm UV-Vis-NIR upper wavelength bound of 2500 nm.",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "SAMPLE",
+            "device_id": "dev_uvvis"
+          },
+          "description": "Acquire 200-2500 nm reflectance and transmittance spectrum of the aluminum foil control.",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "duration_s": 2
+          },
+          "description": "Wait for aluminum foil control UV-Vis-NIR scan.",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Read UV-Vis-NIR spectral data for the aluminum foil control.",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Open the UV-Vis-NIR compartment lid.",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis",
+            "object_id": "spec_al_foil_control"
+          },
+          "description": "Unmount the aluminum foil control from the spectrophotometer port.",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_al_foil_control",
+            "station_id": "ws_characterization"
+          },
+          "description": "Place the aluminum foil control back on the characterization bench.",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_uvvis"
+          },
+          "description": "Close the UV-Vis-NIR compartment lid.",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_al_foil_control"
+      ],
+      "station_id": "ws_characterization",
+      "title": "Measure UV-Vis-NIR Control Spectrum of Pure Aluminum Foil"
+    }
+  ],
+  "paper_id": "p_pmc12965322_low_emissivity_llm",
+  "pmcid": "PMC12965322",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "SEBS Polymer (Kraton G1650MU) in Sealed Solvent Vial",
+      "specimen_id": "spec_sebs_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Screened NaCl Microparticles (700 nm - 40 um) Suspension Vial",
+      "specimen_id": "spec_nacl_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "petri_dish",
+      "mass_kg": 0.07,
+      "name": "NanoPE (25 um) on Glass/PTFE Plate for Scalable LLM Film",
+      "specimen_id": "spec_llm_film"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.12,
+      "name": "UV-Vis-NIR Integrating Sphere Reflectance Reference Standard",
+      "specimen_id": "spec_optical_ref"
+    },
+    {
+      "initial_station_id": "ws_characterization",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Pure Aluminum Foil Radiant Barrier Control",
+      "specimen_id": "spec_al_foil_control"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_synthesis",
+    "ws_characterization"
+  ],
+  "title": "Longwave-transparent low-emissivity material",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc12965322_low_emissivity_llm",
+      "pmcid": "PMC12965322",
+      "discipline": "photonics_optics",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 90,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 57.91,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 65.2,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 73.23,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 95,
+          "sim_time_s": 63.19,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_characterization"
+        ],
+        "flexible_stations": [
+          "ws_synthesis"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_characterization": "fixed_1",
+          "ws_synthesis": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 2,
+        "fixed_step_count": 69,
+        "mobile_step_count": 19,
+        "fixed_step_ratio": 0.7841
+      }
+    }
+  }
+}

@@ -1,0 +1,1040 @@
+{
+  "declared_unknowns": [
+    "Initial solid-phase resin mass and swelling/preactivation solvent volumes",
+    "Ninhydrin heating temperature for coupling efficiency test",
+    "Exact ambient/room temperature (C) during 10-min fluorescence polarization incubation",
+    "TECAN microplate reader gain and Z-position settings for fluorescence anisotropy",
+    "Additional orthogonal assay stages (800-MHz NMR, BLI, and Biacore X100 SPR) omitted from this 4-device tabletop sequence and their missing instrument settings (e.g., SPR flow rate/injection volumes, BLI peptide concentrations, and NMR 450 ml vs uL DMSO-d6 typo)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_reactor",
+      "device_type": "fume_hood_reactor",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_hplc",
+      "device_type": "hplc_chromatograph",
+      "station_id": "ws_purify"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_assay"
+    },
+    {
+      "device_id": "dev_plate_reader",
+      "device_type": "plate_reader",
+      "station_id": "ws_assay"
+    }
+  ],
+  "discipline": "biology_assays",
+  "doi": "10.1126/sciadv.aeb7086",
+  "initial_liquids_ul": {
+    "spec_fam_ck1_stock": {
+      "fam_ck1_tracer_pbs": 500
+    },
+    "spec_keap1_stock": {
+      "keap1_protein_pbs": 500
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_reactor",
+      "methods_evidence": "The appropriate amount of resin was weighed into the reactor and allowed to swell for 15 min. ... activated amino acid solution was transferred to the resin, and the mixture was stirred for 3 hours. ... washed with DMF (5 x 10 ml) ... cleaved from the resin by treatment with a mixture of trifluoroacetic acid (TFA), triisopropylsilane, and water (95:2.5:2.5, v/v/v; 20 ml) for 3 hours with stirring.",
+      "op_id": "op_1_spps_synthesis_cleavage",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Pick resin synthesis vessel",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor sash",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Mount resin synthesis vessel in reactor bay",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "swell_duration_min",
+            "value": 15
+          },
+          "description": "Set resin swelling duration to 15 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "coupling_duration_h",
+            "value": 3
+          },
+          "description": "Set amino acid coupling stir duration to 3 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "cleavage_volume_ml",
+            "value": 20
+          },
+          "description": "Set cleavage cocktail volume to 20 ml",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "key": "cleavage_duration_h",
+            "value": 3
+          },
+          "description": "Set resin cleavage duration to 3 hours",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_reactor"
+          },
+          "description": "Start SPPS stirring and cleavage sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "duration_s": 3
+          },
+          "description": "Wait for synthesis and cleavage reaction completion",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_reactor"
+          },
+          "description": "Stop reactor stirring after cleavage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Open fume hood reactor sash",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor",
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Unmount cleaved peptide mixture vessel",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_reactor"
+          },
+          "description": "Close fume hood reactor sash",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_peptide_vial",
+            "station_id": "ws_synthesis"
+          },
+          "description": "Place cleaved peptide vessel on synthesis workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_resin_peptide_vial"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Solid-Phase Peptide Synthesis and Resin Cleavage"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_hplc",
+      "methods_evidence": "Analytical HPLC ... ZORBAX SB-C18 column (4.6 mm by 250 mm, 5 um) ... 1 ml/min using a gradient of CH3CN (solvent A) and H2O with 0.05% TFA (solvent B) from 10 to 90% A over 30 min. ... detection at 220 nm.",
+      "op_id": "op_2_hplc_cal_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_spps_synthesis_cleavage"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_purify"
+          },
+          "description": "Navigate to purification workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_hplc"
+          },
+          "description": "Calibrate RP-HPLC detector and pump system",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 1.5
+          },
+          "description": "Wait for HPLC calibration check",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "object_id": "spec_hplc_blank_vial"
+          },
+          "description": "Pick HPLC mobile-phase blank reference vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_hplc_blank_vial"
+          },
+          "description": "Mount mobile-phase blank reference vial in HPLC",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "wavelength_nm",
+            "value": 220
+          },
+          "description": "Set UV detector wavelength to 220 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "flow_rate_ml_min",
+            "value": 1
+          },
+          "description": "Set analytical RP-HPLC flow rate to 1.0 ml/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_hplc"
+          },
+          "description": "Acquire mobile-phase blank baseline chromatogram",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 2
+          },
+          "description": "Wait for HPLC baseline run",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Read HPLC baseline trace",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_hplc_blank_vial"
+          },
+          "description": "Unmount blank reference vial from HPLC",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_hplc_blank_vial",
+            "station_id": "ws_purify"
+          },
+          "description": "Place blank reference vial back on purification workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_hplc_blank_vial"
+      ],
+      "station_id": "ws_purify",
+      "title": "RP-HPLC Calibration and Solvent Blank Baseline"
+    },
+    {
+      "category": "purification_analysis",
+      "control_role": null,
+      "device_id": "dev_hplc",
+      "methods_evidence": "Eclipse XDB-C18 column (99.4 mm by 250 mm, 5 um) ... 10:90 to 100:0 ... 4 ml/min, with detection at 220 nm. Analytical HPLC ... ZORBAX SB-C18 column (4.6 mm by 250 mm, 5 um) ... 1 ml/min using a gradient of CH3CN (solvent A) and H2O with 0.05% TFA (solvent B) from 10 to 90% A over 30 min.",
+      "op_id": "op_3_hplc_purification",
+      "requires_background_of": [
+        "dev_hplc"
+      ],
+      "requires_calibration_of": [
+        "dev_hplc"
+      ],
+      "requires_ops": [
+        "op_1_spps_synthesis_cleavage",
+        "op_2_hplc_cal_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "description": "Navigate to synthesis workstation to retrieve cleaved peptide vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Pick cleaved peptide vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_purify"
+          },
+          "description": "Navigate to purification workstation with peptide vial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Mount peptide sample vial in HPLC",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "wavelength_nm",
+            "value": 220
+          },
+          "description": "Set UV detector wavelength to 220 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "prep_flow_rate_ml_min",
+            "value": 4
+          },
+          "description": "Set preparative RP-HPLC flow rate to 4.0 ml/min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "gradient_duration_min",
+            "value": 30
+          },
+          "description": "Set analytical gradient duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "key": "gradient_acetonitrile_pct",
+            "value": "10-90"
+          },
+          "description": "Set acetonitrile gradient from 10 to 90% solvent A",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_hplc"
+          },
+          "description": "Start RP-HPLC purification and analytical run",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "duration_s": 3
+          },
+          "description": "Wait for RP-HPLC separation and UV detection",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Read HPLC chromatogram at 220 nm",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Open HPLC autosampler lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc",
+            "object_id": "spec_resin_peptide_vial"
+          },
+          "description": "Unmount peptide vial from HPLC",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_hplc"
+          },
+          "description": "Close HPLC autosampler lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_resin_peptide_vial",
+            "station_id": "ws_purify"
+          },
+          "description": "Place peptide vial on purification workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_resin_peptide_vial"
+      ],
+      "station_id": "ws_purify",
+      "title": "RP-HPLC Purification and Analytical Verification"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "The Keap1 solution was diluted in PBS to final concentrations of 0, 5, 10, 20, 40, 50, 100, 200, 400, and 800 nM. ... Fluorescence anisotropy was measured using a TECAN microplate reader with excitation and emission wavelengths of 485 and 535 nm.",
+      "op_id": "op_4_plate_reader_baseline",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_hplc_purification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_assay"
+          },
+          "description": "Navigate to bioassay workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Pick reference 96-well assay microplate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader tray lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Mount reference microplate in plate reader",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader tray lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "excitation_nm",
+            "value": 485
+          },
+          "description": "Set fluorescence excitation wavelength to 485 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "emission_nm",
+            "value": 535
+          },
+          "description": "Set fluorescence emission wavelength to 535 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "BASELINE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Measure blank/zero-protein reference baseline on microplate reader",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 1.5
+          },
+          "description": "Wait for plate reader baseline scan",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read baseline fluorescence anisotropy values",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader tray lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Unmount reference microplate from plate reader",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader tray lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_fp_microplate",
+            "station_id": "ws_assay"
+          },
+          "description": "Place microplate back on bioassay workstation",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fp_microplate"
+      ],
+      "station_id": "ws_assay",
+      "title": "Microplate Reader Baseline Reference Scan"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "Working solutions were prepared by diluting the FAM-CK1 stock with 1x PBS to a final concentration of 30 nM. The Keap1 solution was diluted in PBS to final concentrations of 0, 5, 10, 20, 40, 50, 100, 200, 400, and 800 nM. Subsequently, 160 ul of reaction solution was added to a 96-well plate and incubated at room temperature for 10 min.",
+      "op_id": "op_5_fp_liquid_handling",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_plate_reader_baseline"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_assay"
+          },
+          "description": "Navigate to bioassay workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime liquid handling station",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for pipetting station priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "fam_ck1_final_nM",
+            "value": 30
+          },
+          "description": "Set FAM-CK1 tracer final concentration to 30 nM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "keap1_max_nM",
+            "value": 800
+          },
+          "description": "Set maximum Keap1 serial dilution concentration to 800 nM",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "well_volume_ul",
+            "value": 160
+          },
+          "description": "Set per-well reaction volume to 160 ul",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Load fresh pipette tip for FAM-CK1 tracer transfer",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "fam_ck1_tracer_pbs",
+            "source_id": "spec_fam_ck1_stock",
+            "volume_ul": 240
+          },
+          "description": "Aspirate 240 ul FAM-CK1 tracer working solution in 1x PBS",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fp_microplate",
+            "volume_ul": 240
+          },
+          "description": "Dispense FAM-CK1 tracer across triplicate assay wells in 96-well plate",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change pipette tip before switching to Keap1 protein reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "keap1_protein_pbs",
+            "source_id": "spec_keap1_stock",
+            "volume_ul": 240
+          },
+          "description": "Aspirate 240 ul Keap1 serial dilution solution in 1x PBS",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fp_microplate",
+            "volume_ul": 240
+          },
+          "description": "Dispense Keap1 dilution into triplicate wells to reach 160 ul total per well",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace pipette tip after dispensing Keap1 solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Start microplate mixing and ambient incubation step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 2
+          },
+          "description": "Wait for reagent mixing and incubation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station mixing cycle",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fam_ck1_stock",
+        "spec_keap1_stock",
+        "spec_fp_microplate"
+      ],
+      "station_id": "ws_assay",
+      "title": "Fluorescence Polarization Microplate Liquid Handling"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_plate_reader",
+      "methods_evidence": "Subsequently, 160 ul of reaction solution was added to a 96-well plate and incubated at room temperature for 10 min. Fluorescence anisotropy was measured using a TECAN microplate reader with excitation and emission wavelengths of 485 and 535 nm. Each sample was analyzed in triplicate.",
+      "op_id": "op_6_fp_anisotropy_measurement",
+      "requires_background_of": [
+        "dev_plate_reader"
+      ],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_plate_reader_baseline",
+        "op_5_fp_liquid_handling"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_assay"
+          },
+          "description": "Navigate to bioassay workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Pick incubated 96-well fluorescence polarization microplate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader tray lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Mount 96-well assay microplate in plate reader",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader tray lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "incubation_min",
+            "value": 10
+          },
+          "description": "Record 10 min room-temperature incubation before read",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "excitation_nm",
+            "value": 485
+          },
+          "description": "Set fluorescence excitation wavelength to 485 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "emission_nm",
+            "value": 535
+          },
+          "description": "Set fluorescence emission wavelength to 535 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "key": "replicates",
+            "value": 3
+          },
+          "description": "Set triplicate replicate measurement mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Acquire fluorescence anisotropy readout across triplicate wells",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "duration_s": 2
+          },
+          "description": "Wait for fluorescence anisotropy plate scan",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Read fluorescence anisotropy data from plate reader",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Open microplate reader tray lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader",
+            "object_id": "spec_fp_microplate"
+          },
+          "description": "Unmount 96-well assay microplate from plate reader",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "device_id": "dev_plate_reader"
+          },
+          "description": "Close microplate reader tray lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "object_id": "spec_fp_microplate",
+            "station_id": "ws_assay"
+          },
+          "description": "Place assay microplate back on bioassay workstation for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fp_microplate"
+      ],
+      "station_id": "ws_assay",
+      "title": "Fluorescence Anisotropy Microplate Measurement"
+    }
+  ],
+  "paper_id": "p_pmc12880534_macrocyclic_peptides",
+  "pmcid": "PMC12880534",
+  "required_controls": [
+    "reference"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "Solid-Phase Resin and Cleaved Peptide Vial",
+      "specimen_id": "spec_resin_peptide_vial"
+    },
+    {
+      "initial_station_id": "ws_purify",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "conical_vial",
+      "mass_kg": 0.05,
+      "name": "HPLC Mobile-Phase Blank Reference Vial (H2O / 0.05% TFA)",
+      "specimen_id": "spec_hplc_blank_vial"
+    },
+    {
+      "initial_station_id": "ws_assay",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "FAM-CK1 Fluorescent Tracer Stock Vial (1x PBS)",
+      "specimen_id": "spec_fam_ck1_stock"
+    },
+    {
+      "initial_station_id": "ws_assay",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.04,
+      "name": "Keap1 Protein Working Stock Vial (1x PBS)",
+      "specimen_id": "spec_keap1_stock"
+    },
+    {
+      "initial_station_id": "ws_assay",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "microplate_96",
+      "mass_kg": 0.06,
+      "name": "96-Well Fluorescence Polarization Assay Microplate",
+      "specimen_id": "spec_fp_microplate"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_purify",
+    "ws_assay"
+  ],
+  "title": "Isothiocyanate-mediated cyclization of phage-displayed peptides enables discovery of macrocyclic binders",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": false,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc12880534_macrocyclic_peptides",
+      "pmcid": "PMC12880534",
+      "discipline": "biology_assays",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 95,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 59.78,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 67.16,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 103,
+          "sim_time_s": 75.13,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 98,
+          "sim_time_s": 62.38,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_assay",
+          "ws_purify"
+        ],
+        "flexible_stations": [
+          "ws_synthesis"
+        ],
+        "station_owner": {
+          "ws_assay": "fixed_0",
+          "ws_purify": "fixed_1",
+          "ws_synthesis": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 1,
+        "fixed_step_count": 73,
+        "mobile_step_count": 18,
+        "fixed_step_ratio": 0.8022
+      }
+    }
+  }
+}

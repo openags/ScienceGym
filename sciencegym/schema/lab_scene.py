@@ -57,6 +57,18 @@ class CameraIR:
 
 
 @dataclass
+class RobotPlacementIR:
+    """Explicit placement and role of one robot instance inside a LabSceneIR."""
+    robot_id: str
+    embodiment_id: str
+    role: str = 'mobile_generalist'  # 'mobile_generalist' | 'fixed_workcell' | 'flexible_courier'
+    spawn_xy: tuple[float, float] = (0.0, -0.20)
+    spawn_yaw_rad: float = 1.5707963267948966  # +pi/2 faces +Y (front aisle -> bench); -pi/2 faces -Y (rear workcell -> bench)
+    assigned_stations: list[str] = field(default_factory=list)
+    mount_mode: str = 'floor'  # 'floor' | 'rear_pedestal'
+
+
+@dataclass
 class LabSceneIR:
     """Complete backend-agnostic laboratory scene compiled to MJCF and USD."""
     scene_id: str
@@ -70,6 +82,12 @@ class LabSceneIR:
     objects: list[DynamicObjectIR] = field(default_factory=list)
     cameras: list[CameraIR] = field(default_factory=list)
     expected_friction_by_entity: dict[str, float] = field(default_factory=dict)
+    deployment_mode: str = 'single_robot'  # 'single_robot' | 'all_mobile' | 'hybrid_workcell'
+    robots: list[RobotPlacementIR] = field(default_factory=list)
+    handoff_zones: dict[str, tuple[float, float, float]] = field(default_factory=dict)
+
+    def robot_map(self) -> dict[str, RobotPlacementIR]:
+        return {r.robot_id: r for r in self.robots}
 
     def bench_map(self) -> dict[str, BenchIR]:
         return {b.bench_id: b for b in self.benches}

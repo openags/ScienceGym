@@ -125,6 +125,7 @@ class ExperimentVerifier:
             'closeout_lids_closed': (not self.spec.contract.require_closeout_lids_closed) or lids_closed,
             'closeout_ports_unloaded': ports_clear,
             'closeout_hands_empty': (not self.spec.contract.require_tools_returned) or (len(held_object_ids) == 0),
+            'zero_robot_env_collisions': int(getattr(physics_audit, 'robot_env_collision_count', 0)) == 0,
             'runtime_physics_audit_passed': bool(physics_audit.passed),
         }
 

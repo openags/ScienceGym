@@ -21,10 +21,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Skip non-physical static text/signboard/banner nodes authored for static audit diagrams
 SKIP_SUBSTRINGS = (
-    'text', 'title', 'banner', 'disabled', 'hold', 'line.', 'label.',
+    'text', 'title', 'banner', 'disabled', 'hold', 'line.', 'label.', 'label_',
     'sign', 'identity', 'limit.', 'record', 'receipt', 'quarantine',
-    'bench.base', 'bench.top', 'bench.title',
+    'bench.base', 'bench.top', 'bench.title', 'bench.foot', 'bench.boundary',
+    'no_beam', 'not_safe', 'no_recipe', 'no_data', 'readout_hold', 'readout_note',
+    'chamber_status', 'caution', 'warning', 'subtitle', 'heading', 'footer',
+    'control.none', 'control.settings', 'display_label', 'profile_mapping',
 )
+SKIP_EXACT = {
+    'cut.closed', 'cut.settings', 'open_loop.cal', 'open_loop.readouts',
+}
 
 COMPONENT_DTYPES: dict[int, tuple[str, int]] = {
     5120: ('<i1', 1),
@@ -153,7 +159,7 @@ def _extract_root_meshes(
     def _walk(idx: int, parent_m: np.ndarray) -> None:
         node = nodes[idx]
         nname = (node.get('name') or '').lower()
-        if idx != root_idx and any(tok in nname for tok in skip_tokens):
+        if idx != root_idx and (nname in SKIP_EXACT or any(tok in nname for tok in skip_tokens)):
             return
         cur_m = parent_m @ _node_local_mat(node)
         if 'mesh' in node:
@@ -222,6 +228,12 @@ def extract_flagship_lab_cad_library(output_dir: Path) -> dict[str, Any]:
     cooling_glb = REPO_ROOT / 'assets' / 'cooling_scene_assets_v2' / 'geometry' / 'cooling_pilot.glb'
     origami_glb = REPO_ROOT / 'assets' / 'lockable_origami_scene_assets_v1' / 'geometry' / 'lockable_origami_lab.glb'
     wetting_glb = REPO_ROOT / 'assets' / 'wetting_scene_assets_v1' / 'geometry' / 'wetting_lab.glb'
+    afm_glb = REPO_ROOT / 'assets' / 'afm_scene_assets_v1' / 'geometry' / 'afm_operations_lab.glb'
+    laser_glb = REPO_ROOT / 'assets' / 'laser_scene_assets_v1' / 'geometry' / 'laser_control_lab.glb'
+    varactor_glb = REPO_ROOT / 'assets' / 'varactor_scene_assets_v1' / 'geometry' / 'varactor_lab.glb'
+    sucrose_glb = REPO_ROOT / 'assets' / 'sucrose_scene_assets_v1' / 'geometry' / 'sucrose_operations_lab.glb'
+    thermal_glb = REPO_ROOT / 'assets' / 'thermalmeta_scene_assets_v1' / 'geometry' / 'thermalmeta_lab.glb'
+    transistor_glb = REPO_ROOT / 'assets' / 'transistor_scene_assets_v1' / 'geometry' / 'transistor_operations_lab.glb'
 
     # Mapping: device_type -> (source_glb, root_node, rot_z_deg, extra_skip_substrings)
     extractions: dict[str, tuple[Path, str, float, tuple[str, ...]]] = {
@@ -236,6 +248,18 @@ def extract_flagship_lab_cad_library(output_dir: Path) -> dict[str, Any]:
         'pipetting_station': (wetting_glb, 'A06', 0.0, ('plaque', 'plate')),
         'fume_hood_reactor': (wetting_glb, 'A01', 0.0, ('plaque', 'plate')),
         'optical_microscope': (wetting_glb, 'A10', 0.0, ('plaque', 'plate')),
+        # Expanded real Blender CAD instrument pack (+11 instruments -> 22 total!)
+        'afm_microscope': (afm_glb, 'afm.characterization_instrument', 0.0, ('plate',)),
+        'electron_microscope': (afm_glb, 'afm.parallel_instrument', 0.0, ('plate',)),
+        'cryostat_stage': (varactor_glb, 'A_CRYOSTAT_SERVICE', 0.0, ('plate', 'status')),
+        'vacuum_oven': (varactor_glb, 'A_CLEANROOM_SERVICE', 0.0, ('plate', 'status')),
+        'optical_bench': (laser_glb, 'A_OPEN_LOOP_STATION', 0.0, ('plate', 'face', 'body')),
+        'sputter_evaporator': (laser_glb, 'A_SAFETY_ENCLOSURE', 0.0, ('plate', 'energy')),
+        'raman_spectrometer': (sucrose_glb, 'A_OPTICAL_ENCLOSURE', 0.0, ('plate', 'footprint')),
+        'plate_reader': (sucrose_glb, 'A_REFERENCE_STATION', 0.0, ('plate', 'wipe')),
+        'analytical_balance': (sucrose_glb, 'A_STANDARDS_BENCH', 0.0, ('plate', 'bench', 'tray', 'cup', 'vial', 'flask', 'bottle', 'beaker', 'cartridge', 'rack')),
+        'potentiostat_cell': (transistor_glb, 'A_PROBE_READOUT', 0.0, ('plate', 'chamber_label')),
+        'hotplate_stirrer': (thermal_glb, 'A06', 0.0, ('plate', 'boundary', 'leg', 'shelf', 'top')),
     }
 
     manifest: dict[str, Any] = {'schema': 'sciencegym.lab_cad_manifest.v1', 'devices': {}}

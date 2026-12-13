@@ -1,0 +1,1316 @@
+{
+  "declared_unknowns": [
+    "Exact dimensions, thickness, and carrier geometry of ITO-patterned glass substrates",
+    "Exact dispensed volumes and concentrations for PEDOT:PSS, NBG perovskite precursor (Gly/Glu/Sc modulators), and EDADI passivation solution",
+    "Standalone N2-filled glovebox chamber and hotplate annealing (150 C air; 100 C N2) are co-parameterized with dev_spin_coater due to the 5-device station limit",
+    "Veeco Savannah S200 ALD-SnO2 deposition (~15 nm at 70 C) is co-parameterized with dev_evaporator (Thermal PVD Evaporator) as no dedicated ALD device exists in the catalog; ALD pulse/purge cycle parameters are unspecified",
+    "Exact cooling durations between annealing and evaporation, J-V voltage scan window, and EQE wavelength scan range/step increment"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cleaner",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-025-68213-2",
+  "initial_liquids_ul": {
+    "spec_dosing_plate": {},
+    "spec_reagent_plate": {
+      "anisole_antisolv": 500,
+      "edadi_passivation": 300,
+      "nbg_precursor_dmf_dmso": 500,
+      "pedot_pss_aq": 500
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_cleaner",
+      "methods_evidence": "ITO-patterned glass substrates were ultrasonically cleaned in acetone and isopropanol for 30 min each and dried under a nitrogen flow.",
+      "op_id": "op_1_ultrasonic_ito_cleaning",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Pick control ITO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Mount control ITO coupon in ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "key": "solvent_sequence",
+            "value": "acetone_then_isopropanol"
+          },
+          "description": "Set sequential acetone and isopropanol bath",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "key": "duration_per_solvent_min",
+            "value": 30
+          },
+          "description": "Set 30 min ultrasonic cleaning per solvent",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "key": "drying_gas",
+            "value": "N2_flow"
+          },
+          "description": "Set nitrogen blow-dry post-rinse",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaner"
+          },
+          "description": "Start ultrasonic cleaning for control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Unmount cleaned control ITO coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaned control coupon on prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Pick target ITO substrate coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Mount target ITO coupon in ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaner"
+          },
+          "description": "Start ultrasonic cleaning for target coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "duration_s": 2
+          },
+          "description": "Wait for ultrasonic cleaning cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Open ultrasonic bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Unmount cleaned target ITO coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Place cleaned target coupon on prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaner"
+          },
+          "description": "Close ultrasonic bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nbg_control_coupon",
+        "spec_nbg_edadi_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ultrasonic ITO Substrate Cleaning (Acetone & Isopropanol)"
+    },
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "PEDOT:PSS, NBG perovskite precursor (Pb-Sn with Gly/Glu/Sc modulators in DMF/DMSO), anisole anti-solvent (200 uL), and EDADI post-treatment solution were prepared for spin-coating.",
+      "op_id": "op_2_precursor_and_passivation_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ultrasonic_ito_cleaning"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "nbg_modulators",
+            "value": "Gly_Glu_Sc_PEAI_SnF2"
+          },
+          "description": "Record multi-Lewis-base modulator formulation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "antisolv_volume_ul",
+            "value": 200
+          },
+          "description": "Set anisole anti-solvent aliquot volume to 200 uL",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station lines",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1
+          },
+          "description": "Wait for line priming",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount tip for PEDOT:PSS aqueous dispersion",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "pedot_pss_aq",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL PEDOT:PSS dispersion",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dosing_plate",
+            "volume_ul": 100
+          },
+          "description": "Dispense 100 uL PEDOT:PSS into dosing plate well A1",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to NBG precursor",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "nbg_precursor_dmf_dmso",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 120
+          },
+          "description": "Aspirate 120 uL NBG perovskite precursor",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dosing_plate",
+            "volume_ul": 120
+          },
+          "description": "Dispense 120 uL NBG precursor into dosing plate well B1",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to anisole anti-solvent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "anisole_antisolv",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 200
+          },
+          "description": "Aspirate 200 uL anisole anti-solvent",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dosing_plate",
+            "volume_ul": 200
+          },
+          "description": "Dispense 200 uL anisole into dosing plate well C1",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to EDADI solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "edadi_passivation",
+            "source_id": "spec_reagent_plate",
+            "volume_ul": 80
+          },
+          "description": "Aspirate 80 uL EDADI passivation solution",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_dosing_plate",
+            "volume_ul": 80
+          },
+          "description": "Dispense 80 uL EDADI solution into dosing plate well D1",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject used tip after reagent dosing",
+          "skill": "change_tip"
+        }
+      ],
+      "specimen_ids": [
+        "spec_reagent_plate",
+        "spec_dosing_plate"
+      ],
+      "station_id": "ws_prep",
+      "title": "NBG Precursor, Anisole, PEDOT:PSS & EDADI Aliquoting"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "PEDOT:PSS was spin-coated on ITO at 4000 r.p.m. for 30 s and annealed at 150 °C for 10 min in air. In N2 glovebox, NBG perovskite was spun at 1000 r.p.m. (10 s, 200 r.p.m./s) and 5000 r.p.m. (80 s, 1000 r.p.m./s) with 200 uL anisole dropped 20 s before end from 3 cm, annealed at 100 °C for 10 min; EDADI was dynamically spun at 4000 r.p.m. for 20 s and annealed at 100 °C for 1 min (omitted on control).",
+      "op_id": "op_3_spin_coating_and_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_precursor_and_passivation_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Pick control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry control coupon to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Pick control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Mount control coupon onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "pedot_htl_rpm_anneal",
+            "value": "4000rpm_30s_150C_10min_air"
+          },
+          "description": "Set PEDOT:PSS HTL spin and air anneal parameters",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "chamber_atmosphere",
+            "value": "N2_glovebox"
+          },
+          "description": "Set inert N2 glovebox atmosphere for perovskite extraction",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "nbg_step1_rpm",
+            "value": 1000
+          },
+          "description": "Set Step 1 spin speed to 1000 rpm for 10 s (200 rpm/s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "nbg_step2_rpm",
+            "value": 5000
+          },
+          "description": "Set Step 2 spin speed to 5000 rpm for 80 s (1000 rpm/s)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "antisolv_anisole_ul",
+            "value": 200
+          },
+          "description": "Set 200 uL anisole anti-solvent drop 20 s before Step 2 end",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "anneal_temp_c",
+            "value": 100
+          },
+          "description": "Set NBG perovskite annealing temperature to 100 C for 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "edadi_passivation",
+            "value": "none_control"
+          },
+          "description": "Omit EDADI passivation for non-EDADI control coupon",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Run spin-coating and annealing on control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control spin-coating and anneal cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Unmount control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to prep station for target coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Pick target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Carry target coupon to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place target coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Pick target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Mount target coupon onto spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "edadi_passivation",
+            "value": "4000rpm_20s_100C_1min"
+          },
+          "description": "Enable dynamic EDADI passivation (4000 rpm, 20 s; 100 C, 1 min)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Run spin-coating, annealing, and EDADI passivation on target coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2.5
+          },
+          "description": "Wait for target spin-coating and passivation cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Unmount target coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place target coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nbg_control_coupon",
+        "spec_nbg_edadi_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "PEDOT:PSS, NBG Perovskite Spin-Coating, Annealing & EDADI Passivation"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "20 nm C60 was deposited by thermal evaporation at 0.2 A/s, followed by ~15 nm ALD-SnO2 at 70 C and 150 nm Cu electrodes by thermal evaporation at 1.0 A/s.",
+      "op_id": "op_4_etl_ald_electrode_deposition",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_spin_coating_and_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Pick control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Mount control coupon in evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "deposition_mode",
+            "value": "thermal_evaporation"
+          },
+          "description": "Set PVD mode to thermal evaporation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "c60_thickness_nm",
+            "value": 20
+          },
+          "description": "Set C60 thickness to 20 nm at 0.2 A/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "ald_sno2_nm_at_70C",
+            "value": 15
+          },
+          "description": "Record 15 nm ALD-SnO2 barrier step at 70 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "cu_thickness_nm",
+            "value": 150
+          },
+          "description": "Set Cu electrode thickness to 150 nm at 1.0 A/s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start C60/ALD-SnO2/Cu deposition on control coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for deposition cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Unmount control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Pick target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Mount target coupon in evaporator holder",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Start C60/ALD-SnO2/Cu deposition on target coupon",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "description": "Wait for deposition cycle to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Open evaporator chamber lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Unmount target coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place target coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "description": "Close evaporator chamber lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nbg_control_coupon",
+        "spec_nbg_edadi_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "C60 ETL, ALD-SnO2 & Cu Electrode Thermal Evaporation"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_prober",
+      "methods_evidence": "Solar simulator (EnliTech, Class AAA) irradiance was verified at 100 mW cm^-2 using an NREL-calibrated KG-0 reference solar cell.",
+      "op_id": "op_5_simulator_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_kg0_ref_cell"
+          },
+          "description": "Pick NREL-calibrated KG-0 reference cell",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_kg0_ref_cell"
+          },
+          "description": "Mount KG-0 reference cell onto prober chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "irradiance_mw_cm2",
+            "value": 100
+          },
+          "description": "Set target AM1.5G irradiance to 100 mW/cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "reference_standard",
+            "value": "NREL_KG0"
+          },
+          "description": "Select NREL KG-0 reference calibration profile",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate solar simulator irradiance",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for irradiance calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read calibrated irradiance readout",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_kg0_ref_cell"
+          },
+          "description": "Unmount KG-0 reference cell",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_kg0_ref_cell",
+            "station_id": "ws_measure"
+          },
+          "description": "Place KG-0 reference cell back on measurement station",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_kg0_ref_cell"
+      ],
+      "station_id": "ws_measure",
+      "title": "Solar Simulator Irradiance Calibration (NREL KG-0 Reference)"
+    },
+    {
+      "category": "characterization",
+      "control_role": "passivation_control",
+      "device_id": "dev_prober",
+      "methods_evidence": "J-V curves were measured using a Keithley 2450 (100 mV/s, 10 mV step, 100 ms delay, 0.049 cm^2 aperture mask) and EQE at 20 Hz chopper frequency, comparing devices without and with EDADI passivation (Supplementary Fig. 40).",
+      "op_id": "op_6_jv_eqe_control_and_target",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op_4_etl_ald_electrode_deposition",
+        "op_5_simulator_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station for control cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Pick unpassivated control cell coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry control cell to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Mount control cell under 0.049 cm^2 aperture mask",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "aperture_area_cm2",
+            "value": 0.049
+          },
+          "description": "Set aperture area to 0.049 cm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "scan_rate_mv_s",
+            "value": 100
+          },
+          "description": "Set J-V scan rate to 100 mV/s (10 mV step, 100 ms delay)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "eqe_chopper_hz",
+            "value": 20
+          },
+          "description": "Set EQE chopper frequency to 20 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire baseline control J-V and EQE data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for control J-V and EQE acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read control cell J-V and EQE outputs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nbg_control_coupon"
+          },
+          "description": "Unmount control cell coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_control_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control cell on measurement rack",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to processing station for EDADI target cell",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Pick EDADI-passivated target cell coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry EDADI target cell to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Mount EDADI target cell under 0.049 cm^2 aperture mask",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire EDADI target cell J-V and EQE data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for target J-V and EQE acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "description": "Read target cell J-V and EQE outputs",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_nbg_edadi_coupon"
+          },
+          "description": "Unmount EDADI target cell coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_nbg_edadi_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place target cell on measurement rack",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_nbg_control_coupon",
+        "spec_nbg_edadi_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "J-V and EQE Control vs. EDADI-Passivated NBG Characterization"
+    }
+  ],
+  "paper_id": "p_pmc12886971_perovskite_tandem",
+  "pmcid": "PMC12886971",
+  "required_controls": [
+    "reference",
+    "passivation_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.12,
+      "name": "96-Well Perovskite & Passivation Reagent Stock Plate",
+      "specimen_id": "spec_reagent_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "microplate_96",
+      "mass_kg": 0.1,
+      "name": "96-Well Spin-Coating Dosing Aliquot Plate",
+      "specimen_id": "spec_dosing_plate"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "ITO/PEDOT:PSS NBG Perovskite Control Coupon (No EDADI)",
+      "specimen_id": "spec_nbg_control_coupon"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "ITO/PEDOT:PSS NBG Perovskite Target Coupon (With EDADI)",
+      "specimen_id": "spec_nbg_edadi_coupon"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.06,
+      "name": "NREL-Calibrated KG-0 Reference Solar Cell",
+      "specimen_id": "spec_kg0_ref_cell"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Homogeneous crystallization via sustained solvent-extraction channels for methylammonium-free all-perovskite tandem solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12886971_perovskite_tandem",
+      "pmcid": "PMC12886971",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 130,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 93.72,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 105.7,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 138,
+          "sim_time_s": 120.88,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 146,
+          "sim_time_s": 104.23,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 100,
+        "mobile_step_count": 38,
+        "fixed_step_ratio": 0.7246
+      }
+    }
+  }
+}

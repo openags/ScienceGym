@@ -1,0 +1,1410 @@
+{
+  "declared_unknowns": [
+    "Exact 2PACz and CTAB concentrations, molar ratios, and dispense volumes not specified in paper excerpt",
+    "Spin-coating rpm, acceleration, and spin duration for SAM deposition omitted in paper excerpt",
+    "SAM thermal annealing temperature and duration omitted in paper excerpt",
+    "Anhydrous ethanol wash volume and ultrasonic rinse duration omitted in paper excerpt",
+    "KPFM/AFM scan area, scan rate, tip bias, and downstream perovskite/device fabrication parameters omitted in truncated excerpt"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_pipettor",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_wash_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_spin_coater",
+      "device_type": "spin_coater",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_annealer",
+      "device_type": "hotplate_stirrer",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "materials_energy",
+  "doi": "10.1038/s41467-025-68207-0",
+  "initial_liquids_ul": {
+    "spec_2pacz_vial": {
+      "2pacz_sam": 500
+    },
+    "spec_ctab_vial": {
+      "ctab_surfactant": 200
+    }
+  },
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "liquid_handling",
+      "control_role": null,
+      "device_id": "dev_pipettor",
+      "methods_evidence": "The CTAB addition alleviates 2PACz agglomeration in solution as evidenced by dynamic light scattering (Supplementary Fig. 2).",
+      "op_id": "op_1_sam_dosing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "key": "aspirate_speed_ul_s",
+            "value": 100
+          },
+          "description": "Set pipetting station aspiration speed",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Prime pipetting station fluidics",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Mount fresh tip for control 2PACz SAM solution",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "2pacz_sam",
+            "source_id": "spec_2pacz_vial",
+            "volume_ul": 100
+          },
+          "description": "Aspirate 100 uL of control 2PACz SAM formulation",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_control",
+            "volume_ul": 100
+          },
+          "description": "Dispense control 2PACz SAM onto control FTO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "reagent": "2pacz_sam",
+            "source_id": "spec_2pacz_vial",
+            "volume_ul": 80
+          },
+          "description": "Aspirate 80 uL of 2PACz SAM for target formulation",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_target",
+            "volume_ul": 80
+          },
+          "description": "Dispense 2PACz SAM aliquot onto target FTO coupon",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Change tip before switching to CTAB surfactant reagent",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "ctab_surfactant",
+            "source_id": "spec_ctab_vial",
+            "volume_ul": 20
+          },
+          "description": "Aspirate 20 uL of CTAB anti-aggregation surfactant",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_fto_target",
+            "volume_ul": 20
+          },
+          "description": "Dispense CTAB surfactant onto target FTO coupon to form 2PACz&CTAB film",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor"
+          },
+          "description": "Eject and replace tip after completing reagent dosing",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Run brief deck agitation to equilibrate SAM solutions on substrates",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipettor",
+            "duration_s": 1.5
+          },
+          "description": "Wait for substrate wetting equilibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipettor"
+          },
+          "description": "Stop pipetting station deck agitation",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_2pacz_vial",
+        "spec_ctab_vial",
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_prep",
+      "title": "Dispense Control 2PACz and Target 2PACz&CTAB SAM Formulations onto FTO Coupons"
+    },
+    {
+      "category": "deposition",
+      "control_role": null,
+      "device_id": "dev_spin_coater",
+      "methods_evidence": "After annealing treatment, 2PACz disperses uniformly on the surface of transparent conductive oxide (TCO) substrate.",
+      "op_id": "op_2_sam_spin_coat",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_sam_dosing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to preparation workstation to collect control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick dosed control FTO coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport control coupon to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_process"
+          },
+          "description": "Stage control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick staged control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control coupon on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_speed_rpm",
+            "value": 3000
+          },
+          "description": "Set SAM spin-coating speed to 3000 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "key": "spin_time_s",
+            "value": 30
+          },
+          "description": "Set SAM spin-coating duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Spin-coat control 2PACz SAM film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for control SAM spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater motor",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount spin-coated control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_process"
+          },
+          "description": "Place control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to preparation workstation to collect target coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick dosed target FTO coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport target coupon to processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_process"
+          },
+          "description": "Stage target coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick staged target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target coupon on spin coater chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Spin-coat target 2PACz&CTAB SAM film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "duration_s": 2
+          },
+          "description": "Wait for target SAM spin-coating cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Stop spin coater motor",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Open spin coater lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount spin-coated target coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_process"
+          },
+          "description": "Place target coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_spin_coater"
+          },
+          "description": "Close spin coater lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_process",
+      "title": "Spin-Coat Control and Target SAM Films on FTO Substrates"
+    },
+    {
+      "category": "thermal_processing",
+      "control_role": null,
+      "device_id": "dev_annealer",
+      "methods_evidence": "After annealing treatment, 2PACz disperses uniformly on the surface of transparent conductive oxide (TCO) substrate.",
+      "op_id": "op_3_sam_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_sam_spin_coat"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Ensure robot is at processing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "key": "temperature_c",
+            "value": 100
+          },
+          "description": "Set SAM annealing hotplate temperature to 100 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "key": "anneal_duration_min",
+            "value": 10
+          },
+          "description": "Set SAM annealing duration to 10 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick spin-coated control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control coupon onto thermal annealing hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_annealer"
+          },
+          "description": "Start thermal annealing for control 2PACz SAM film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "duration_s": 2
+          },
+          "description": "Wait for control SAM annealing cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_annealer"
+          },
+          "description": "Stop hotplate heater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount annealed control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_process"
+          },
+          "description": "Place annealed control coupon on processing bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick spin-coated target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target coupon onto thermal annealing hotplate",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_annealer"
+          },
+          "description": "Start thermal annealing for target 2PACz&CTAB SAM film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "duration_s": 2
+          },
+          "description": "Wait for target SAM annealing cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_annealer"
+          },
+          "description": "Stop hotplate heater",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_annealer",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount annealed target coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_process"
+          },
+          "description": "Place annealed target coupon on processing bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_process",
+      "title": "Thermal Annealing of Control and Target SAM Films"
+    },
+    {
+      "category": "solvent_wash",
+      "control_role": null,
+      "device_id": "dev_wash_bath",
+      "methods_evidence": "To eliminate the interference of non-specific or physically adsorbed molecules on the substrate surface, the EDS mapping of P element in 2PACz and 2PACz&CTAB films washed with anhydrous ethanol solvent was analyzed (Supplementary Fig. 3).",
+      "op_id": "op_4_ethanol_wash",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_sam_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Move to processing workstation to retrieve annealed control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick annealed control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport control coupon to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage control coupon at preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "key": "solvent",
+            "value": "anhydrous_ethanol"
+          },
+          "description": "Configure rinse bath with anhydrous ethanol solvent",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "key": "wash_time_s",
+            "value": 30
+          },
+          "description": "Set anhydrous ethanol rinse duration to 30 s",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Open solvent rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick control coupon for solvent anchoring wash",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control coupon in anhydrous ethanol rinse bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Close solvent rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Start anhydrous ethanol rinse on control 2PACz film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for anhydrous ethanol wash cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Stop solvent rinse bath",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Open solvent rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount washed control coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_prep"
+          },
+          "description": "Place washed control coupon on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Close solvent rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Move to processing workstation to retrieve annealed target coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick annealed target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport target coupon to preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage target coupon at preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Open solvent rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick target coupon for solvent anchoring wash",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target coupon in anhydrous ethanol rinse bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Close solvent rinse bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Start anhydrous ethanol rinse on target 2PACz&CTAB film",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for anhydrous ethanol wash cycle to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Stop solvent rinse bath",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Open solvent rinse bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount washed target coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_prep"
+          },
+          "description": "Place washed target coupon on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_wash_bath"
+          },
+          "description": "Close solvent rinse bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_prep",
+      "title": "Anhydrous Ethanol Wash to Isolate Chemisorbed SAM Anchoring"
+    },
+    {
+      "category": "calibration",
+      "control_role": "reference",
+      "device_id": "dev_afm",
+      "methods_evidence": "Kelvin Probe Force Microscopy (KPFM) further indicates a higher surface potential and an improved uniformity for the target SAM",
+      "op_id": "op_5_afm_ref_calibration",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Move to characterization workstation for independent AFM/KPFM calibration",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "scan_size_um",
+            "value": 5
+          },
+          "description": "Set AFM/KPFM scan window to 5 um x 5 um",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "key": "scan_rate_hz",
+            "value": 1
+          },
+          "description": "Set AFM/KPFM scan rate to 1.0 Hz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align AFM/KPFM probe laser and calibrate stage",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "description": "Wait for AFM probe alignment calibration to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Pick bare FTO reference coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Mount bare FTO reference coupon on AFM/KPFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture bare FTO reference surface potential baseline",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "description": "Wait for bare FTO reference scan to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan after baseline capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read bare FTO reference KPFM baseline data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_ref"
+          },
+          "description": "Unmount bare FTO reference coupon",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_ref",
+            "station_id": "ws_measure"
+          },
+          "description": "Place bare FTO reference coupon back on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_ref"
+      ],
+      "station_id": "ws_measure",
+      "title": "AFM/KPFM Probe Calibration and Bare FTO Reference Baseline"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "dev_afm",
+      "methods_evidence": "Kelvin Probe Force Microscopy (KPFM) further indicates a higher surface potential and an improved uniformity for the target SAM",
+      "op_id": "op_6_kpfm_comparison",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op_4_ethanol_wash",
+        "op_5_afm_ref_calibration"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to preparation workstation to collect washed control coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick washed control FTO/2PACz coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport control coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage control coupon on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control"
+          },
+          "description": "Pick staged control coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Mount control FTO/2PACz coupon on AFM/KPFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture KPFM surface potential and uniformity map on control FTO/2PACz",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for control KPFM scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan after control capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read control FTO/2PACz surface potential data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_control"
+          },
+          "description": "Unmount control coupon from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place control coupon on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to preparation workstation to collect washed target coupon",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick washed target FTO/2PACz&CTAB coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport target coupon to characterization workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_measure"
+          },
+          "description": "Stage target coupon on measurement bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target"
+          },
+          "description": "Pick staged target coupon",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Mount target FTO/2PACz&CTAB coupon on AFM/KPFM stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture KPFM surface potential and uniformity map on target FTO/2PACz&CTAB",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2.5
+          },
+          "description": "Wait for target KPFM scan to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_afm"
+          },
+          "description": "Stop AFM scan after target capture",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Read target FTO/2PACz&CTAB surface potential data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Open AFM enclosure lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_fto_target"
+          },
+          "description": "Unmount target coupon from AFM stage",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_fto_target",
+            "station_id": "ws_measure"
+          },
+          "description": "Place target coupon on measurement bench for clean closeout",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "description": "Close AFM enclosure lid for clean closeout",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_fto_control",
+        "spec_fto_target"
+      ],
+      "station_id": "ws_measure",
+      "title": "Comparative AFM/KPFM Characterization of Control vs Target SAM Films"
+    }
+  ],
+  "paper_id": "p_pmc12887006_ctab_perovskite",
+  "pmcid": "PMC12887006",
+  "required_controls": [
+    "reference",
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "2PACz Control SAM Buffer Vial",
+      "specimen_id": "spec_2pacz_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.03,
+      "name": "CTAB Surfactant Buffer Vial",
+      "specimen_id": "spec_ctab_vial"
+    },
+    {
+      "initial_station_id": "ws_measure",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Bare FTO Reference Substrate Coupon",
+      "specimen_id": "spec_fto_ref"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Control FTO-2PACz Substrate Coupon",
+      "specimen_id": "spec_fto_control"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "Target FTO-2PACz-CTAB Substrate Coupon",
+      "specimen_id": "spec_fto_target"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Anti-aggregation self-assembled monolayers enable high-performance and scalable perovskite solar cells",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12887006_ctab_perovskite",
+      "pmcid": "PMC12887006",
+      "discipline": "materials_energy",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 145,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 153,
+          "sim_time_s": 113.66,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 153,
+          "sim_time_s": 129.8,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 153,
+          "sim_time_s": 156.02,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 169,
+          "sim_time_s": 132.3,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 10,
+        "fixed_step_count": 98,
+        "mobile_step_count": 63,
+        "fixed_step_ratio": 0.6087
+      }
+    }
+  }
+}

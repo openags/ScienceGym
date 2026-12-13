@@ -1,0 +1,1032 @@
+{
+  "declared_unknowns": [
+    "DLP 3D printer hardware model, UV wavelength, light intensity/power, layer thickness, and exposure time per layer (Methods section truncated at 'DLP 4D printing: a cus')",
+    "Exact reagent masses, volumes, and toluene solvent fraction for AE_6 and other formulations (referenced to Supplementary Table S1, not included)",
+    "Vacuum degassing pressure and duration during ink preparation",
+    "Exact thermal treatment (epoxy curing) temperature and duration used to lock the programmed configurations",
+    "Compression loading rate, small-strain amplitude, and heating/cooling rates during programming, actuation, and uniaxial compression testing",
+    "Exact temperatures and cycling count for auxetic and bistable heating-cooling tests"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_vacuum_oven",
+      "device_type": "vacuum_oven",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_dlp_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_mech_tester",
+      "device_type": "tensile_tester",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1038/s41467-026-68370-y",
+  "initial_liquids_ul": {},
+  "journal": "Nature Communications",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "RM257, EDDET, TPO, and toluene were first mixed at their designated ratios in a glass vial and heated at 80 °C for 30 min to fully dissolve the solids. After removal from the oven, the mixture was allowed to cool to room temperature. GMA and D230 were then added in their respective ratios and thoroughly mixed. Any entrapped bubbles were removed by vacuum degassing. The final resin mixture was stored in a dark environment at room temperature for 12 h prior to being transferred into the DLP printer tank for printing. (RM257:EDDET = 1:0.87; GMA:D230 = 1:0.18)",
+      "op_id": "op_1_ink_dissolution_and_degas",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to ink preparation workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open vacuum/thermal oven door for AE_6 resin vial loading",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Pick up glass mixing vial containing AE_6 LCE precursors",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Mount AE_6 resin mixing vial inside vacuum/thermal chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close chamber door before thermal dissolution and degassing",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "formulation_id",
+            "value": "AE_6"
+          },
+          "description": "Select AE_6 LCE ink formulation identifier",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "rm257_eddet_molar_ratio",
+            "value": "1:0.87"
+          },
+          "description": "Record RM257:EDDET precursor molar ratio",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "gma_d230_molar_ratio",
+            "value": "1:0.18"
+          },
+          "description": "Record GMA:D230 secondary crosslinker molar ratio",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "dissolution_temperature_C",
+            "value": 80
+          },
+          "description": "Set primary precursor dissolution temperature to 80 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "dissolution_duration_min",
+            "value": 30
+          },
+          "description": "Set primary precursor dissolution duration to 30 min",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "dark_conditioning_h",
+            "value": 12
+          },
+          "description": "Record 12 h dark room-temperature conditioning duration",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start 80 °C dissolution, vacuum degassing, and conditioning sequence",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for dissolution and vacuum degassing cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop vacuum/thermal oven cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open chamber door after conditioning completes",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Unmount conditioned AE_6 resin mixing vial",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial",
+            "station_id": "ws_prep"
+          },
+          "description": "Place conditioned AE_6 resin vial on preparation bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close chamber door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ae6_resin_vial"
+      ],
+      "station_id": "ws_prep",
+      "title": "AE_6 LCE Ink 80 °C Dissolution, Vacuum Degassing, and 12 h Dark Conditioning"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_dlp_printer",
+      "methods_evidence": "The final resin mixture was stored in a dark environment at room temperature for 12 h prior to being transferred into the DLP printer tank for printing. ... a truss lattice was printed using AE_6 LCE... the auxetic structure was printed using AE_6 LCE... two sine-curved LCE beams were 3D printed using AE_6 and assembled with 3D-printed frames to form a bistable metamaterial unit cell.",
+      "op_id": "op_2_dlp_vat_photopolymerization",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_ink_dissolution_and_degas"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Navigate to preparation workstation to collect conditioned AE_6 resin",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Pick up conditioned AE_6 resin mixing vial",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport AE_6 resin vial to DLP fabrication workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Set AE_6 resin vial on fabrication bench before opening printer lid",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP 3D printer enclosure lid for resin tank transfer",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Pick up AE_6 resin vial for loading into DLP printer resin tank",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Mount/transfer conditioned AE_6 resin into DLP printer tank",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP printer UV enclosure lid before vat photopolymerization",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "formulation_id",
+            "value": "AE_6"
+          },
+          "description": "Set DLP print resin formulation to AE_6",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "process",
+            "value": "dlp_vat_photopolymerization"
+          },
+          "description": "Select DLP vat photopolymerization fabrication process",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "key": "target_geometries",
+            "value": "truss_lattice_auxetic_bistable_cell"
+          },
+          "description": "Configure build for AE_6 truss lattice, auxetic metamaterial, and bistable unit cell geometries",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Start DLP vat photopolymerization 3D printing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "duration_s": 3
+          },
+          "description": "Wait for DLP photopolymerization print job to finish",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Stop DLP printer cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Open DLP printer enclosure lid after printing",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer",
+            "object_id": "spec_ae6_resin_vial"
+          },
+          "description": "Unmount AE_6 resin container from DLP printer bay",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_resin_vial",
+            "station_id": "ws_process"
+          },
+          "description": "Place AE_6 resin vial on fabrication bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_dlp_printer"
+          },
+          "description": "Close DLP printer enclosure lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ae6_resin_vial"
+      ],
+      "station_id": "ws_process",
+      "title": "Transfer AE_6 Resin to DLP Tank and Photopolymerize Metamaterial Structures"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_mech_tester",
+      "methods_evidence": "...a truss lattice was printed using AE_6 LCE and programmed under 50% compressive strain. ... small-strain uniaxial compression tests at each temperature demonstrated that the lattice stiffness could be tuned threefold, from approximately 3 kPa at room temperature to around 9 kPa at 100 °C.",
+      "op_id": "op_3_truss_programming_stiffness",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_mech_tester"
+      ],
+      "requires_ops": [
+        "op_2_dlp_vat_photopolymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Zero mechanical testing frame load cell before mounting truss lattice",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to fabrication workstation to collect printed AE_6 truss lattice",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Pick up DLP-printed AE_6 LCE truss lattice specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport AE_6 truss lattice to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Mount AE_6 truss lattice onto uniaxial compression platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "compressive_strain_pct",
+            "value": 50
+          },
+          "description": "Set mechanical programming deformation to 50% compressive strain",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "rt_stiffness_kPa",
+            "value": 3
+          },
+          "description": "Record baseline room-temperature lattice stiffness (~3 kPa)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "mode",
+            "value": "programming_and_uniaxial_compression"
+          },
+          "description": "Configure compression programming and small-strain uniaxial stiffness test",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Start 50% compressive programming and stiffness measurement",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "duration_s": 2
+          },
+          "description": "Wait for compression programming and stiffness sweep",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Stop mechanical testing actuator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Read uniaxial compressive force-displacement and stiffness (~3 kPa)",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Unmount AE_6 truss lattice from mechanical testing frame",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice",
+            "station_id": "ws_measure"
+          },
+          "description": "Place AE_6 truss lattice on measurement station bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ae6_truss_lattice"
+      ],
+      "station_id": "ws_measure",
+      "title": "Truss Lattice 50% Compressive Programming and Uniaxial Stiffness Test"
+    },
+    {
+      "category": "processing",
+      "control_role": null,
+      "device_id": "dev_vacuum_oven",
+      "methods_evidence": "A subsequent thermal treatment forms covalent linkages to lock the programmed configuration. ... The lattice exhibited nearly 100% shape fixity after unloading at room temperature and fully recovered its original printed configuration upon heating to 100 °C. ... lattice stiffness could be tuned threefold, from approximately 3 kPa at room temperature to around 9 kPa at 100 °C.",
+      "op_id": "op_4_thermal_curing_and_actuation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_3_truss_programming_stiffness"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to mechanical testing workstation to collect programmed truss lattice",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Pick up mechanically programmed AE_6 truss lattice",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Transport programmed truss lattice to thermal oven workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice",
+            "station_id": "ws_prep"
+          },
+          "description": "Place truss lattice on bench before opening thermal oven door",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open thermal chamber door for covalent crosslinking and recovery heating",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Pick up programmed AE_6 truss lattice for oven mounting",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Mount AE_6 truss lattice inside thermal chamber",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close thermal chamber door prior to thermal treatment and actuation",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "process",
+            "value": "covalent_crosslinking_and_thermal_recovery"
+          },
+          "description": "Configure thermal covalent epoxy crosslinking and shape recovery cycle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "recovery_temperature_C",
+            "value": 100
+          },
+          "description": "Set thermal recovery actuation temperature to 100 °C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "key": "rt_cooling_temperature_C",
+            "value": 25
+          },
+          "description": "Set room-temperature unloading/cooling target (25 °C)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Start thermal crosslinking and 100 °C shape recovery actuation cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "duration_s": 2
+          },
+          "description": "Wait for thermal treatment and shape recovery actuation",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Stop thermal chamber cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Open thermal chamber door after recovery actuation",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven",
+            "object_id": "spec_ae6_truss_lattice"
+          },
+          "description": "Unmount thermally actuated AE_6 truss lattice",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_truss_lattice",
+            "station_id": "ws_prep"
+          },
+          "description": "Place AE_6 truss lattice on station bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_vacuum_oven"
+          },
+          "description": "Close thermal chamber door",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ae6_truss_lattice"
+      ],
+      "station_id": "ws_prep",
+      "title": "Thermal Covalent Crosslinking and 100 °C Shape Recovery Actuation"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_mech_tester",
+      "methods_evidence": "...the auxetic structure was printed using AE_6 LCE, as shown in Fig. 3d... programmed with 24% compressive strain. (heating-cooling cycles for reversible shape changes and negative Poisson's ratio characterization, Fig. 3d-f)",
+      "op_id": "op_5_auxetic_programming_poisson",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_mech_tester"
+      ],
+      "requires_ops": [
+        "op_2_dlp_vat_photopolymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Zero load cell before mounting auxetic metamaterial specimen",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to fabrication workstation to collect DLP-printed auxetic metamaterial",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_auxetic_lattice"
+          },
+          "description": "Pick up DLP-printed AE_6 LCE auxetic metamaterial specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport auxetic metamaterial to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_ae6_auxetic_lattice"
+          },
+          "description": "Mount AE_6 auxetic metamaterial onto compression platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "compressive_strain_pct",
+            "value": 24
+          },
+          "description": "Set auxetic metamaterial programming deformation to 24% compressive strain",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "mode",
+            "value": "auxetic_programming_and_poissons_ratio"
+          },
+          "description": "Configure 24% compressive programming and negative Poisson's ratio characterization",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Start 24% compressive programming of auxetic metamaterial",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "duration_s": 2
+          },
+          "description": "Wait for auxetic compression programming and measurement",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Stop mechanical testing actuator",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Read auxetic compressive load-displacement and Poisson's ratio response",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_ae6_auxetic_lattice"
+          },
+          "description": "Unmount AE_6 auxetic metamaterial from testing frame",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ae6_auxetic_lattice",
+            "station_id": "ws_measure"
+          },
+          "description": "Place AE_6 auxetic metamaterial on measurement station bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ae6_auxetic_lattice"
+      ],
+      "station_id": "ws_measure",
+      "title": "Auxetic Metamaterial 24% Compressive Programming and Poisson's Ratio Test"
+    },
+    {
+      "category": "characterization",
+      "control_role": "control",
+      "device_id": "dev_mech_tester",
+      "methods_evidence": "Bistable metamaterial programming displacement comparison: 5 mm compression (recoverable) vs. 7 mm compression (unable to recover printed shape). ... two sine-curved LCE beams were 3D printed using AE_6 and assembled with 3D-printed frames to form a bistable metamaterial unit cell.",
+      "op_id": "op_6_bistable_overcompression_control",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_mech_tester"
+      ],
+      "requires_ops": [
+        "op_2_dlp_vat_photopolymerization"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Navigate to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "ZERO",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Zero load cell prior to bistable 7 mm over-compression control test",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Navigate to fabrication workstation to collect bistable over-compression control specimen",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_bistable_overcomp_control"
+          },
+          "description": "Pick up AE_6 bistable unit cell 7 mm over-compression control specimen",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Transport bistable control specimen to mechanical testing workstation",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_bistable_overcomp_control"
+          },
+          "description": "Mount bistable over-compression control specimen on compression platen",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "programming_displacement_mm",
+            "value": 7
+          },
+          "description": "Set over-compression control displacement to 7 mm (non-recoverable vs 5 mm recoverable)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "key": "mode",
+            "value": "bistable_overcompression_failure_control"
+          },
+          "description": "Configure 7 mm over-compression failure control measurement",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Start 7 mm over-compression control test on bistable unit cell",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "duration_s": 2
+          },
+          "description": "Wait for 7 mm over-compression stroke to complete",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Stop mechanical compression frame",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester"
+          },
+          "description": "Read bistable over-compression force-displacement control curve",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_mech_tester",
+            "object_id": "spec_bistable_overcomp_control"
+          },
+          "description": "Unmount bistable over-compression control specimen at closeout",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_bistable_overcomp_control",
+            "station_id": "ws_measure"
+          },
+          "description": "Place bistable control specimen on bench leaving all ports empty and hands free",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_bistable_overcomp_control"
+      ],
+      "station_id": "ws_measure",
+      "title": "Bistable Unit Cell 7 mm Over-Compression Failure Control Test"
+    }
+  ],
+  "paper_id": "p_pmc12910083_lce_metamaterials",
+  "pmcid": "PMC12910083",
+  "required_controls": [
+    "control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "AE_6 LCE Precursor Glass Mixing Vial (RM257/EDDET/TPO/Toluene + GMA/D230)",
+      "specimen_id": "spec_ae6_resin_vial"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "AE_6 LCE Truss Lattice Specimen (50% Compressive Strain)",
+      "specimen_id": "spec_ae6_truss_lattice"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.05,
+      "name": "AE_6 LCE Auxetic Metamaterial Specimen (24% Compressive Strain)",
+      "specimen_id": "spec_ae6_auxetic_lattice"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.06,
+      "name": "AE_6 Bistable Unit Cell 7 mm Over-Compression Control Specimen",
+      "specimen_id": "spec_bistable_overcomp_control"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "4D printing through vat photopolymerization of two-stage UV-curable liquid crystal elastomers",
+  "tools": [],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12910083_lce_metamaterials",
+      "pmcid": "PMC12910083",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 3,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 97,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 105,
+          "sim_time_s": 68.63,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 105,
+          "sim_time_s": 78.45,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 105,
+          "sim_time_s": 97.29,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 109,
+          "sim_time_s": 77.28,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_measure",
+          "ws_prep"
+        ],
+        "flexible_stations": [
+          "ws_process"
+        ],
+        "station_owner": {
+          "ws_measure": "fixed_0",
+          "ws_prep": "fixed_1",
+          "ws_process": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 71,
+        "mobile_step_count": 31,
+        "fixed_step_ratio": 0.6961
+      }
+    }
+  }
+}

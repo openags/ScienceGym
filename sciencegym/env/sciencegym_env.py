@@ -11,6 +11,7 @@ from sciencegym.devices.catalog import create_device_twin
 from sciencegym.devices.base import DeviceTwin
 from sciencegym.embodiments.catalog import create_embodiment
 from sciencegym.env.verifier import ExperimentVerifier, VerificationReport
+from sciencegym.schema.deployment_allocator import allocate_deployment
 from sciencegym.schema.lab_scene import LabSceneIR
 from sciencegym.schema.paper_compiler import compile_paper
 from sciencegym.schema.task_spec import BranchSpec, PaperTaskSpec
@@ -25,23 +26,40 @@ class ScienceGymEnv:
         *,
         backend: str = 'kinematic',
         embodiment: str = 'wheeled_humanoid',
+        deployment_mode: str = 'single_robot',
         branch_id: str | None = None,
         bench_layout: str = 'standard',
         action_mode: str = 'skill',
         render_rgb: bool = False,
         max_ops: int = 8,
         backend_kwargs: dict[str, Any] | None = None,
+        task_spec_override: tuple[PaperTaskSpec, LabSceneIR] | None = None,
     ):
         self.paper_id = paper_id
         self.backend_name = backend
         self.embodiment_id = embodiment
+        self.deployment_mode = deployment_mode
         self.bench_layout = bench_layout
         self.action_mode = action_mode
         self.render_rgb = render_rgb
 
         self.spec: PaperTaskSpec
         self.scene_ir: LabSceneIR
-        self.spec, self.scene_ir = compile_paper(paper_id, bench_layout=bench_layout, max_ops=max_ops)
+        if task_spec_override is not None:
+            self.spec, self.scene_ir = task_spec_override
+        else:
+            self.spec, self.scene_ir = compile_paper(paper_id, bench_layout=bench_layout, max_ops=max_ops)
+
+        self.deployment_plan: dict[str, Any] = {}
+        if deployment_mode in {'all_mobile', 'hybrid_workcell'}:
+            self.spec, self.scene_ir, self.deployment_plan = allocate_deployment(
+                self.spec,
+                self.scene_ir,
+                deployment_mode=deployment_mode,
+                mobile_embodiment=embodiment,
+                branch_id=branch_id,
+            )
+
         self.branch: BranchSpec = self.spec.get_branch(branch_id)
         self.embodiment = create_embodiment(embodiment)
         self.backend: SimBackend = create_backend(backend, **(backend_kwargs or {}))
@@ -80,42 +98,56 @@ class ScienceGymEnv:
             'branch_id': self.branch.branch_id,
             'backend': self.backend_name,
             'embodiment': self.embodiment_id,
+            'deployment_mode': self.deployment_mode,
+            'deployment_plan': dict(self.deployment_plan),
             'bench_layout': self.bench_layout,
             'runtime_physics_audit': audit.to_dict(),
         }
         return obs, info
 
-    def _station_stand_xy(self, station_id: str) -> tuple[float, float]:
+    def _station_stand_xy(self, station_id: str, *, robot_id: str | None = None) -> tuple[float, float]:
         bmap = self.scene_ir.bench_map()
         if station_id in bmap:
             b = bmap[station_id]
             return self.embodiment.desired_base_xy_for_target(
-                tuple(self.backend.get_robot_state()['base_xy']),
+                tuple(self.backend.get_robot_state(robot_id=robot_id)['base_xy']),
                 b.position_m,
             )
-        # Compact single-bench fallback: stand at spawn_xy
         return self.scene_ir.robot_spawn_xy
 
-    def _station_place_xyz(self, station_id: str, object_id: str) -> tuple[float, float, float]:
+    def _station_place_xyz(self, station_id: str, object_id: str, *, slot: str | None = None) -> tuple[float, float, float]:
         obj = self.scene_ir.object_map()[object_id]
+        if slot == 'handoff' and station_id in self.scene_ir.handoff_zones:
+            hx, hy, hz = self.scene_ir.handoff_zones[station_id]
+            return (float(hx), float(hy), float(hz + obj.size_m[2] * 0.5 + 0.004))
         bmap = self.scene_ir.bench_map()
         b = bmap.get(station_id, self.scene_ir.benches[0])
-        # Return to exact collision-free home staging coordinate if returning to home bench
+        pz = float(b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002)
+
+        # Build deterministic candidate staging slots on this bench (home slot first if on home bench)
+        candidates: list[tuple[float, float]] = []
         if abs(obj.position_m[0] - b.position_m[0]) <= b.size_m[0] * 0.48:
-            return (
-                float(obj.position_m[0]),
-                float(obj.position_m[1]),
-                float(b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002),
-            )
-        # Otherwise use deterministic index-based slot (zero PYTHONHASHSEED collision!)
+            candidates.append((float(obj.position_m[0]), float(obj.position_m[1])))
         all_ids = [o.object_id for o in self.scene_ir.objects]
-        slot = all_ids.index(object_id) if object_id in all_ids else 0
-        px = b.position_m[0] - 0.30 + 0.16 * (slot % 4)
-        px = max(b.position_m[0] - b.size_m[0] * 0.42, min(b.position_m[0] + b.size_m[0] * 0.42, px))
-        py = b.position_m[1] - 0.22 - 0.08 * (slot // 4)
-        py = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] + b.size_m[1] * 0.40, py))
-        pz = b.position_m[2] + b.size_m[2] * 0.5 + obj.size_m[2] * 0.5 + 0.002
-        return (px, py, pz)
+        base_slot = all_ids.index(object_id) if object_id in all_ids else 0
+        for off in range(8):
+            s_idx = (base_slot + off) % 8
+            px = b.position_m[0] - 0.36 + 0.14 * (s_idx % 4)
+            px = max(b.position_m[0] - b.size_m[0] * 0.40, min(b.position_m[0] + b.size_m[0] * 0.40, px))
+            py = b.position_m[1] - 0.27 - 0.04 * (s_idx // 4)
+            py = max(b.position_m[1] - b.size_m[1] * 0.38, min(b.position_m[1] - 0.24, py))
+            candidates.append((float(px), float(py)))
+
+        # Pick first candidate slot not occupied by another resting object (prevents rigid-body stacking bounce!)
+        other_xys = [
+            self.backend.get_object_position(o.object_id)[:2]
+            for o in self.scene_ir.objects
+            if o.object_id != object_id
+        ]
+        for cx, cy in candidates:
+            if all(((cx - ox) ** 2 + (cy - oy) ** 2) ** 0.5 > 0.075 for ox, oy in other_xys):
+                return (cx, cy, pz)
+        return (candidates[0][0], candidates[0][1], pz)
 
     def _device_port_xyz(self, device_id: str, object_id: str) -> tuple[float, float, float]:
         dev = self.scene_ir.device_map()[device_id]
@@ -139,39 +171,53 @@ class ScienceGymEnv:
         self.interruption_log.append(evt)
         return evt
 
-    def _execute_skill(self, skill: str, args: dict[str, Any]) -> dict[str, Any]:
+    def _is_rear_robot(self, robot_id: str | None) -> bool:
+        if robot_id is None:
+            return False
+        rmap = self.scene_ir.robot_map()
+        return robot_id in rmap and rmap[robot_id].mount_mode == 'rear_pedestal'
+
+    def _robot_max_z(self, robot_id: str | None) -> float:
+        if robot_id is not None:
+            rmap = self.scene_ir.robot_map()
+            if robot_id in rmap and rmap[robot_id].embodiment_id == 'fixed_arm':
+                return 1.43
+        return self.embodiment.spec.work_height_max_m - 0.02
+
+    def _execute_skill(self, skill: str, args: dict[str, Any], *, robot_id: str | None = None) -> dict[str, Any]:
         sim_t = self.backend.get_sim_time_s()
+        rid = robot_id or args.get('robot_id')
         if skill == 'navigate':
             st = args['station_id']
-            xy = self._station_stand_xy(st)
-            return self.backend.move_base(xy)
+            xy = self._station_stand_xy(st, robot_id=rid)
+            return self.backend.move_base(xy, robot_id=rid)
 
         if skill == 'pick':
             oid = args['object_id']
-            res = self.backend.attach_object(oid)
+            res = self.backend.attach_object(oid, robot_id=rid)
             if res['ok']:
-                self.verifier.record_lineage({'time_s': sim_t, 'action': 'pick', 'object_id': oid})
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'pick', 'object_id': oid, 'robot_id': res.get('robot_id')})
             return res
 
         if skill == 'place':
             oid = args['object_id']
             st = args.get('station_id', self.spec.stations[0])
-            xyz = self._station_place_xyz(st, oid)
-            res = self.backend.detach_object(oid, xyz)
+            xyz = self._station_place_xyz(st, oid, slot=args.get('slot'))
+            res = self.backend.detach_object(oid, xyz, robot_id=rid)
             if res['ok']:
-                self.verifier.record_lineage({'time_s': sim_t, 'action': 'place', 'object_id': oid, 'station_id': st})
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'place', 'object_id': oid, 'station_id': st, 'slot': args.get('slot'), 'robot_id': res.get('robot_id')})
             return res
 
         if skill == 'open':
             did = args['device_id']
-            res_p = self.backend.set_device_lid(did, 1.0)
+            res_p = self.backend.set_device_lid(did, 1.0, robot_id=rid)
             if not res_p['ok']:
                 return res_p
             return self.devices[did].open_lid()
 
         if skill == 'close':
             did = args['device_id']
-            res_p = self.backend.set_device_lid(did, 0.0)
+            res_p = self.backend.set_device_lid(did, 0.0, robot_id=rid)
             if not res_p['ok']:
                 return res_p
             return self.devices[did].close_lid()
@@ -179,18 +225,16 @@ class ScienceGymEnv:
         if skill == 'mount':
             oid = args['object_id']
             did = args['device_id']
-            # Ensure physical placement onto device port AND device twin state update
             res_d = self.devices[did].mount_specimen(oid)
             if not res_d['ok']:
                 return res_d
             xyz = self._device_port_xyz(did, oid)
-            res_p = self.backend.detach_object(oid, xyz)
+            res_p = self.backend.detach_object(oid, xyz, robot_id=rid)
             if not res_p['ok']:
-                # Rollback logical mount if physical reach/detach failed
                 self.devices[did].state.mounted_specimen_id = None
                 return res_p
-            self.verifier.record_lineage({'time_s': sim_t, 'action': 'mount', 'object_id': oid, 'device_id': did})
-            return {'ok': True, 'mounted': oid, 'device_id': did}
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'mount', 'object_id': oid, 'device_id': did, 'robot_id': res_p.get('robot_id')})
+            return {'ok': True, 'mounted': oid, 'device_id': did, 'robot_id': res_p.get('robot_id')}
 
         if skill == 'unmount':
             oid = args['object_id']
@@ -198,27 +242,38 @@ class ScienceGymEnv:
             res_d = self.devices[did].unmount_specimen(oid)
             if not res_d['ok']:
                 return res_d
-            res_p = self.backend.attach_object(oid)
+            res_p = self.backend.attach_object(oid, robot_id=rid)
             if not res_p['ok']:
                 self.devices[did].state.mounted_specimen_id = oid
                 return res_p
-            self.verifier.record_lineage({'time_s': sim_t, 'action': 'unmount', 'object_id': oid, 'device_id': did})
-            return {'ok': True, 'unmounted': oid, 'device_id': did}
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'unmount', 'object_id': oid, 'device_id': did, 'robot_id': res_p.get('robot_id')})
+            return {'ok': True, 'unmounted': oid, 'device_id': did, 'robot_id': res_p.get('robot_id')}
 
         if skill == 'press_button':
             did = args['device_id']
             btn = args['button']
             dev = self.scene_ir.device_map()[did]
-            # Physically move end-effector to the device console front
-            btn_xyz = (dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.45, dev.position_m[2] + 0.02)
-            res_p = self.backend.move_ee(btn_xyz)
+            # Approach console cleanly OUTSIDE the instrument bezel from the robot's own side (zero clipping!)
+            if self._is_rear_robot(rid):
+                btn_xyz = (
+                    dev.position_m[0],
+                    dev.position_m[1] + dev.size_m[1] * 0.50 + 0.075,
+                    min(self._robot_max_z(rid), dev.position_m[2] + dev.size_m[2] * 0.50 + 0.04),
+                )
+            else:
+                btn_xyz = (
+                    dev.position_m[0],
+                    dev.position_m[1] - dev.size_m[1] * 0.50 - 0.06,
+                    min(self._robot_max_z(rid), dev.position_m[2] + 0.04),
+                )
+            res_p = self.backend.move_ee(btn_xyz, robot_id=rid)
             if not res_p['ok']:
                 return res_p
             mounted = self.devices[did].state.mounted_specimen_id
             is_ref = bool(mounted and mounted in self.specimen_map and self.specimen_map[mounted].is_reference)
             res_d = self.devices[did].press_button(btn, sim_time_s=self.backend.get_sim_time_s(), specimen_is_reference=is_ref)
             if res_d['ok']:
-                self.verifier.record_lineage({'time_s': sim_t, 'action': 'press_button', 'device_id': did, 'button': btn})
+                self.verifier.record_lineage({'time_s': sim_t, 'action': 'press_button', 'device_id': did, 'button': btn, 'robot_id': res_p.get('robot_id')})
             return res_d
 
         if skill == 'set_parameter':
@@ -235,16 +290,15 @@ class ScienceGymEnv:
             return {'ok': True, 'reading': self.devices[did].state.last_reading}
 
         if skill == 'change_tip':
-            # Physically move arm over tip-rack station and load a sterile pipette tip
             did = args.get('device_id')
             if did and did in self.scene_ir.device_map():
                 dev = self.scene_ir.device_map()[did]
-                tip_xyz = (dev.position_m[0] - dev.size_m[0] * 0.25, dev.position_m[1] - 0.05, min(self.embodiment.spec.work_height_max_m - 0.02, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.06))
-                res_p = self.backend.move_ee(tip_xyz)
+                tip_xyz = (dev.position_m[0] - dev.size_m[0] * 0.25, dev.position_m[1] - 0.05, min(self._robot_max_z(rid), dev.position_m[2] + dev.size_m[2] * 0.5 + 0.07))
+                res_p = self.backend.move_ee(tip_xyz, robot_id=rid)
                 if not res_p['ok']:
                     return res_p
             self.pipette_state = {'tip_clean': True, 'tip_reagent': None, 'held_reagent': None, 'held_volume_ul': 0.0}
-            self.verifier.record_lineage({'time_s': sim_t, 'action': 'change_tip'})
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'change_tip', 'robot_id': rid})
             return {'ok': True, 'pipette_state': dict(self.pipette_state)}
 
         if skill == 'aspirate':
@@ -257,10 +311,11 @@ class ScienceGymEnv:
             if avail + 1e-6 < vol:
                 return {'ok': False, 'error': f'Insufficient {reagent!r} in {src_id!r}: requested {vol} uL, available {avail} uL'}
             pos = self.backend.get_object_position(src_id)
-            hover_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.09)
-            dip_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.03)
+            obj_h = self.scene_ir.object_map()[src_id].size_m[2] * 0.5
+            hover_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.09)
+            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.03)
             for z in (hover_z, dip_z, hover_z):
-                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z))
+                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z), robot_id=rid)
                 if not res_p['ok']:
                     return res_p
             self.vessel_liquids.setdefault(src_id, {})[reagent] = round(avail - vol, 3)
@@ -268,7 +323,7 @@ class ScienceGymEnv:
             self.pipette_state['tip_reagent'] = reagent
             self.pipette_state['held_reagent'] = reagent
             self.pipette_state['held_volume_ul'] = round(self.pipette_state['held_volume_ul'] + vol, 3)
-            self.verifier.record_lineage({'time_s': sim_t, 'action': 'aspirate', 'source_id': src_id, 'reagent': reagent, 'volume_ul': vol})
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'aspirate', 'source_id': src_id, 'reagent': reagent, 'volume_ul': vol, 'robot_id': rid})
             return {'ok': True, 'pipette_state': dict(self.pipette_state)}
 
         if skill == 'dispense':
@@ -279,10 +334,11 @@ class ScienceGymEnv:
             if reagent is None or held_v + 1e-6 < vol:
                 return {'ok': False, 'error': f'Cannot dispense {vol} uL: pipette holds {held_v} uL of {reagent!r}'}
             pos = self.backend.get_object_position(dst_id)
-            hover_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.08)
-            dip_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(pos[2]) + 0.025)
+            obj_h = self.scene_ir.object_map()[dst_id].size_m[2] * 0.5
+            hover_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.09)
+            dip_z = min(self._robot_max_z(rid), float(pos[2]) + obj_h + 0.03)
             for z in (hover_z, dip_z, hover_z):
-                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z))
+                res_p = self.backend.move_ee((float(pos[0]), float(pos[1]), z), robot_id=rid)
                 if not res_p['ok']:
                     return res_p
             self.pipette_state['held_volume_ul'] = round(max(0.0, held_v - vol), 3)
@@ -290,7 +346,7 @@ class ScienceGymEnv:
                 self.pipette_state['held_reagent'] = None
             cur_dst = self.vessel_liquids.setdefault(dst_id, {}).get(reagent, 0.0)
             self.vessel_liquids[dst_id][reagent] = round(cur_dst + vol, 3)
-            self.verifier.record_lineage({'time_s': sim_t, 'action': 'dispense', 'target_id': dst_id, 'reagent': reagent, 'volume_ul': vol})
+            self.verifier.record_lineage({'time_s': sim_t, 'action': 'dispense', 'target_id': dst_id, 'reagent': reagent, 'volume_ul': vol, 'robot_id': rid})
             return {'ok': True, 'target_liquids_ul': dict(self.vessel_liquids[dst_id])}
 
         if skill == 'complete_op':
@@ -320,7 +376,7 @@ class ScienceGymEnv:
     def step(self, action: dict[str, Any] | np.ndarray | list[float]) -> tuple[dict[str, Any], float, bool, bool, dict[str, Any]]:
         self.step_count += 1
         if isinstance(action, dict):
-            res = self._execute_skill(action['skill'], action.get('args', {}))
+            res = self._execute_skill(action['skill'], action.get('args', {}), robot_id=action.get('robot_id'))
         else:
             res = self._execute_low_level(np.asarray(action, dtype=float))
 
@@ -381,21 +437,25 @@ def make_env(
     *,
     backend: str = 'kinematic',
     embodiment: str = 'wheeled_humanoid',
+    deployment_mode: str = 'single_robot',
     branch_id: str | None = None,
     bench_layout: str = 'standard',
     action_mode: str = 'skill',
     render_rgb: bool = False,
     max_ops: int = 8,
     backend_kwargs: dict[str, Any] | None = None,
+    task_spec_override: tuple[PaperTaskSpec, LabSceneIR] | None = None,
 ) -> ScienceGymEnv:
     return ScienceGymEnv(
         paper_id=paper_id,
         backend=backend,
         embodiment=embodiment,
+        deployment_mode=deployment_mode,
         branch_id=branch_id,
         bench_layout=bench_layout,
         action_mode=action_mode,
         render_rgb=render_rgb,
         max_ops=max_ops,
         backend_kwargs=backend_kwargs,
+        task_spec_override=task_spec_override,
     )

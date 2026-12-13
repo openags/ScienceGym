@@ -1,0 +1,1169 @@
+{
+  "declared_unknowns": [
+    "Microwave input power (Pin), operating frequency, exposure duration, print speed, extrusion pressure, and nozzle-to-substrate standoff distance during NFP printing/annealing",
+    "Exact volumes and durations for 2-propanol/DI water substrate rinses and UHP nitrogen drying flow rate/duration",
+    "Meta-NFS tip gap (d), microstrip impedance (Z0), electroplating bath parameters, and VNA-verified resonant frequency",
+    "Material identity of the low-loss substrate, Keithley SMU current/voltage settings, and OLS5100 optical scan settings",
+    "Epoxy-CNT centrifugal mixer rpm/duration, silicone fumed silica wt%, graphene 150 C cycle count, TiO2 grinding time, and Aerotech tensile rate/gauge length"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_cleaning_bath",
+      "device_type": "cleaning_bath",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_pipetting",
+      "device_type": "pipetting_station",
+      "station_id": "ws_prep"
+    },
+    {
+      "device_id": "dev_nfp_printer",
+      "device_type": "fabrication_station",
+      "station_id": "ws_process"
+    },
+    {
+      "device_id": "dev_rf_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_measure"
+    }
+  ],
+  "discipline": "mechanical_metamaterials",
+  "doi": "10.1126/sciadv.adz7415",
+  "initial_liquids_ul": {
+    "spec_ag_ink_flask": {
+      "distilled_water": 50000
+    },
+    "spec_agno3_vial": {
+      "silver_nitrate_20g_in_20ml_water": 25000
+    },
+    "spec_paa_dea_vial": {
+      "diethanolamine": 40000,
+      "paa_50kda_25pct": 1000,
+      "paa_5kda_50pct_wv": 2000
+    }
+  },
+  "journal": "Science Advances",
+  "operations": [
+    {
+      "category": "preparation",
+      "control_role": null,
+      "device_id": "dev_cleaning_bath",
+      "methods_evidence": "PMMA, UHMW-PE, and silicone were cleaned with 2-propanol and deionized water before drying with ultrahigh purity nitrogen. Rosa canina leaf was rinsed using deionized water and dried using ultrahigh purity nitrogen. Bovine femur bone was staged.",
+      "op_id": "op_1_substrate_prep_cleaning",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Pick substrate carrier",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Mount substrates in rinse bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "polymer_wash_sequence",
+            "value": "2-propanol_then_DI_water_then_UHP_N2_dry"
+          },
+          "description": "Set sequential polymer wash and UHP N2 dry",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "bio_substrate_prep",
+            "value": "Rosa_canina_DI_rinse_UHP_N2_dry_and_bovine_femur_bone_staged"
+          },
+          "description": "Set leaf DI rinse/N2 dry and bone staging",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start substrate rinse cycle",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for rinse and N2 dry",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Stop bath",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Unmount cleaned substrates",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon",
+            "station_id": "ws_prep"
+          },
+          "description": "Stage cleaned substrates",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_uhmwpe_bone_leaf_coupon"
+      ],
+      "station_id": "ws_prep",
+      "title": "Clean PMMA, UHMW-PE, Silicone, Rosa canina Leaf, and Stage Bone Substrates"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_pipetting",
+      "methods_evidence": "1.5 ml of 50% (w/v) 5-kDa PAA, 0.84 ml of 25% 50-kDa PAA, and 50 ml distilled water were combined in a 250-ml Erlenmeyer flask; after adding 40 g diethanolamine, stirred 2 h at 300 rpm; 20 g AgNO3 in 20 ml distilled water added and stirred covered 24 h.",
+      "op_id": "op_2_ag_ink_synthesis",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "button": "PRIME",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Prime pipettor",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "stir_speed_rpm",
+            "value": 300
+          },
+          "description": "Set stir bar 300 rpm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Mount fresh tip",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "paa_5kda_50pct_wv",
+            "source_id": "spec_paa_dea_vial",
+            "volume_ul": 1500
+          },
+          "description": "Aspirate 1.5 ml 50% 5-kDa PAA",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ag_ink_flask",
+            "volume_ul": 1500
+          },
+          "description": "Dispense into 50 ml water flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change tip before 50-kDa PAA",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "paa_50kda_25pct",
+            "source_id": "spec_paa_dea_vial",
+            "volume_ul": 840
+          },
+          "description": "Aspirate 0.84 ml 25% 50-kDa PAA",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ag_ink_flask",
+            "volume_ul": 840
+          },
+          "description": "Dispense into synthesis flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change tip before diethanolamine",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "reagent": "diethanolamine",
+            "source_id": "spec_paa_dea_vial",
+            "volume_ul": 36400
+          },
+          "description": "Aspirate 40 g diethanolamine",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ag_ink_flask",
+            "volume_ul": 36400
+          },
+          "description": "Dispense diethanolamine into flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Change tip before AgNO3",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "pre_agno3_stir_hours",
+            "value": 2
+          },
+          "description": "Stir 2 h before AgNO3 addition",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "reagent": "silver_nitrate_20g_in_20ml_water",
+            "source_id": "spec_agno3_vial",
+            "volume_ul": 20000
+          },
+          "description": "Aspirate 20 g AgNO3 in 20 ml water",
+          "skill": "aspirate"
+        },
+        {
+          "args": {
+            "target_id": "spec_ag_ink_flask",
+            "volume_ul": 20000
+          },
+          "description": "Dispense AgNO3 into synthesis flask",
+          "skill": "dispense"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting"
+          },
+          "description": "Eject used tip",
+          "skill": "change_tip"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "key": "covered_stir_hours",
+            "value": 24
+          },
+          "description": "Stir covered 24 h for AgNP formation",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Start reaction stirring",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_pipetting",
+            "duration_s": 2
+          },
+          "description": "Wait for synthesis stirring",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_pipetting"
+          },
+          "description": "Stop stirring",
+          "skill": "press_button"
+        }
+      ],
+      "specimen_ids": [
+        "spec_paa_dea_vial",
+        "spec_agno3_vial",
+        "spec_ag_ink_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Synthesize Silver Nanoparticles from PAA, Diethanolamine, and AgNO3"
+    },
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_cleaning_bath",
+      "methods_evidence": "Ripened in 60 C ultrasonic bath 2 h; precipitated with 300 ml ethanol at 30 ml/min, settled 15 min, centrifuged 13,000g 20 min; mixed with 5 wt% humectant (30 wt% ethylene glycol) at 2000 rpm 1 min; degassed in 3-ml syringe at 4000g 10 min.",
+      "op_id": "op_3_ink_ripening_and_conditioning",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_2_ag_ink_synthesis"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_ink_flask"
+          },
+          "description": "Pick synthesis flask",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_ag_ink_flask"
+          },
+          "description": "Mount flask in 60 C ultrasonic bath",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close bath lid",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "temperature_c",
+            "value": 60
+          },
+          "description": "Set ripening bath to 60 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "ripening_duration_min",
+            "value": 120
+          },
+          "description": "Set 2 h ultrasonic ripening",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "key": "precip_centrifuge_humectant",
+            "value": "300ml_ethanol_30ml_min_15min_settle_13000g_20min_5wt%_30pctEG_2000rpm_4000g_10min_degas"
+          },
+          "description": "Set ethanol precipitation, centrifuge, and humectant protocol",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Start 60 C ripening",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "duration_s": 2
+          },
+          "description": "Wait for ripening cycle",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Stop bath",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Open bath lid",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath",
+            "object_id": "spec_ag_ink_flask"
+          },
+          "description": "Unmount ripened flask",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_ag_ink_flask",
+            "station_id": "ws_prep"
+          },
+          "description": "Place flask on prep bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_cleaning_bath"
+          },
+          "description": "Close bath lid",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_ag_ink_flask"
+      ],
+      "station_id": "ws_prep",
+      "title": "Ripen, Precipitate, Centrifuge, and Condition AgNP Ink"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_nfp_printer",
+      "methods_evidence": "Linear traces printed/annealed on low-loss substrate; NFP with Meta-NFS printed wireless strain sensors on UHMW-PE (f0=1.17 GHz, Q=3.2, 30.9 MHz/% strain) and bovine femur bone (f0=5.28 GHz, Q=27.9, 616.6 MHz/% strain), and graphene humidity sensor on Rosa canina leaf (f0=3.35 GHz at 50% RH, Q=11.7).",
+      "op_id": "op_4_nfp_printing_and_annealing",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_1_substrate_prep_cleaning",
+        "op_3_ink_ripening_and_conditioning"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Move to NFP station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Open printer enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Pick low-loss baseline substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Mount low-loss substrate on NFP stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Close printer enclosure",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "key": "nozzle_id_um",
+            "value": 108
+          },
+          "description": "Select 108 um steel nozzle",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "key": "pattern_type",
+            "value": "baseline_linear_trace_and_adhesion_control"
+          },
+          "description": "Print baseline linear trace control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Start NFP baseline print and anneal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "duration_s": 2
+          },
+          "description": "Wait for baseline print and anneal",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Stop NFP printer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Open printer enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Unmount baseline substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_lowloss_ref_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place baseline substrate on bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Close printer enclosure",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_prep"
+          },
+          "description": "Move to prep station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Pick cleaned substrate carrier",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Transport substrates to NFP station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Stage substrates at NFP station",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Open printer enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Pick substrate carrier",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Mount substrate carrier on NFP stage",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Close printer enclosure",
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "key": "nozzle_id_um",
+            "value": 30
+          },
+          "description": "Select 10-30 um pulled glass pipette",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "key": "sensor_patterns",
+            "value": "UHMWPE_1.17GHz_strain_bone_5.28GHz_SRR_leaf_graphene_3.35GHz_humidity"
+          },
+          "description": "Configure UHMW-PE, femur bone, and leaf sensor patterns",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Start NFP printing and selective microwave annealing",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "duration_s": 2.5
+          },
+          "description": "Wait for selective in situ annealing",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Stop NFP printer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Open printer enclosure",
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Unmount printed sensor substrates",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon",
+            "station_id": "ws_process"
+          },
+          "description": "Place sensor substrates on process bench",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_nfp_printer"
+          },
+          "description": "Close printer enclosure",
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_lowloss_ref_coupon",
+        "spec_uhmwpe_bone_leaf_coupon"
+      ],
+      "station_id": "ws_process",
+      "title": "Near-Field Microwave 3D Print and Anneal Baseline Trace and Multi-Substrate Sensors"
+    },
+    {
+      "category": "calibration",
+      "control_role": "calibration",
+      "device_id": "dev_rf_prober",
+      "methods_evidence": "Meta-NFS operating frequency verified with Keysight VNA; four-point probe measurements using Keithley SMU with liquid GaIn on probing tips; baseline trace cross-section via OLS5100; 50% RH baseline reference (f0=3.35 GHz, Q=11.7).",
+      "op_id": "op_5_vna_cal_and_baseline_controls",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op_4_nfp_printing_and_annealing"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Move to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "key": "freq_start_ghz",
+            "value": 1
+          },
+          "description": "Set VNA/RF start frequency 1.0 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "key": "freq_stop_ghz",
+            "value": 6
+          },
+          "description": "Set VNA/RF stop frequency 6.0 GHz",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Calibrate VNA and verify Meta-NFS operating frequency",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "duration_s": 1.5
+          },
+          "description": "Wait for VNA calibration",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Move to process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Pick low-loss baseline substrate",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry baseline substrate to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Mount baseline substrate on probe chuck",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "key": "baseline_controls",
+            "value": "4pt_probe_GaIn_resistivity_cross_section_unstrained_and_50pct_RH_ref"
+          },
+          "description": "Configure baseline resistivity, unstrained, and 50% RH controls",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Acquire baseline control measurements",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for baseline acquisition",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Read baseline resistivity and reference S11 data",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Stop acquisition",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "object_id": "spec_lowloss_ref_coupon"
+          },
+          "description": "Unmount baseline substrate",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_lowloss_ref_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place baseline substrate on bench",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_lowloss_ref_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "Verify Meta-NFS via VNA Calibration and Measure Baseline Controls"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_rf_prober",
+      "methods_evidence": "S11 measured with planar single-loop inductor (0.3-2 mm standoff) and 50-ohm N-SMA cable on Keysight N9912A FieldFox (1-6 GHz) for UHMW-PE (1.17 GHz), bone (5.28 GHz), and leaf (3.35 GHz, 50-80% RH); tensile strain evaluated on 4-axis gantry with 100-g load cell.",
+      "op_id": "op_6_wireless_s11_and_strain_characterization",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_rf_prober"
+      ],
+      "requires_ops": [
+        "op_4_nfp_printing_and_annealing",
+        "op_5_vna_cal_and_baseline_controls"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_process"
+          },
+          "description": "Move to process station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Pick printed sensor substrates",
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_measure"
+          },
+          "description": "Carry sensor substrates to measurement station",
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Mount sensor substrates on RF probe station",
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "key": "loop_standoff_mm",
+            "value": 1
+          },
+          "description": "Set single-loop inductor standoff 1.0 mm (0.3-2 mm)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "key": "sensor_measurements",
+            "value": "S11_1to6GHz_UHMWPE_1.17GHz_bone_5.28GHz_leaf_3.35GHz_50to80pctRH_100g_tensile"
+          },
+          "description": "Set FieldFox S11 sweep across strain and 50-80% RH targets",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Acquire wireless S11 spectra across all sensors",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "duration_s": 2
+          },
+          "description": "Wait for RF S11 sweep",
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Read S11 resonant frequencies and Q-factors",
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "button": "STOP",
+            "device_id": "dev_rf_prober"
+          },
+          "description": "Stop RF analyzer",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_rf_prober",
+            "object_id": "spec_uhmwpe_bone_leaf_coupon"
+          },
+          "description": "Unmount sensor substrates",
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_uhmwpe_bone_leaf_coupon",
+            "station_id": "ws_measure"
+          },
+          "description": "Place sensor substrates on bench for clean closeout",
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_uhmwpe_bone_leaf_coupon"
+      ],
+      "station_id": "ws_measure",
+      "title": "Characterize Wireless S11 Resonance Across UHMW-PE, Bone Strain, and Leaf Humidity Sensors"
+    }
+  ],
+  "paper_id": "p_pmc12880538_metamaterial_nfp",
+  "pmcid": "PMC12880538",
+  "required_controls": [
+    "calibration"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.08,
+      "name": "PAA (1.5 ml 50% 5-kDa, 0.84 ml 25% 50-kDa) & 40 g Diethanolamine Vial",
+      "specimen_id": "spec_paa_dea_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "conical_vial",
+      "mass_kg": 0.06,
+      "name": "Silver Nitrate Solution Vial (20 g AgNO3 in 20 ml Distilled Water)",
+      "specimen_id": "spec_agno3_vial"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "flask",
+      "mass_kg": 0.18,
+      "name": "250-ml Erlenmeyer AgNP Synthesis Flask (50 ml Distilled Water)",
+      "specimen_id": "spec_ag_ink_flask"
+    },
+    {
+      "initial_station_id": "ws_process",
+      "is_control": true,
+      "is_reference": true,
+      "kind": "coupon_plate",
+      "mass_kg": 0.04,
+      "name": "Low-Loss Baseline Linear Trace & Reference Calibration Substrate",
+      "specimen_id": "spec_lowloss_ref_coupon"
+    },
+    {
+      "initial_station_id": "ws_prep",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "coupon_plate",
+      "mass_kg": 0.08,
+      "name": "UHMW-PE, Bovine Femur Bone, PMMA, Silicone & Rosa canina Leaf Substrate Carrier",
+      "specimen_id": "spec_uhmwpe_bone_leaf_coupon"
+    }
+  ],
+  "stations": [
+    "ws_prep",
+    "ws_process",
+    "ws_measure"
+  ],
+  "title": "Three-dimensional printing of nanomaterials-based electronics with a metamaterial-inspired near-field electromagnetic structure",
+  "tools": [
+    {
+      "home_station_id": "ws_prep",
+      "kind": "tweezers",
+      "name": "Substrate Handling Tweezers",
+      "tool_id": "tool_tweezers"
+    },
+    {
+      "home_station_id": "ws_process",
+      "kind": "syringe",
+      "name": "Meta-NFS Printhead (3-ml Syringe, 10-30 um Glass & 108-um Steel Nozzles)",
+      "tool_id": "tool_metanfs_nozzle"
+    },
+    {
+      "home_station_id": "ws_measure",
+      "kind": "micropipette",
+      "name": "Liquid GaIn Four-Point Probe & 50-ohm Single-Loop Inductor",
+      "tool_id": "tool_gain_probe_tip"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 2,
+    "verification_metrics": {
+      "paper_id": "p_pmc12880538_metamaterial_nfp",
+      "pmcid": "PMC12880538",
+      "discipline": "mechanical_metamaterials",
+      "stations": 3,
+      "devices": 4,
+      "specimens": 5,
+      "operations": 6,
+      "raw_skill_steps": 109,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 74.97,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 84.72,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 117,
+          "sim_time_s": 98.96,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 120,
+          "sim_time_s": 81.51,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_prep",
+          "ws_process"
+        ],
+        "flexible_stations": [
+          "ws_measure"
+        ],
+        "station_owner": {
+          "ws_prep": "fixed_0",
+          "ws_process": "fixed_1",
+          "ws_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 4,
+        "fixed_step_count": 81,
+        "mobile_step_count": 31,
+        "fixed_step_ratio": 0.7232
+      }
+    }
+  }
+}

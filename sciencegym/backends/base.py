@@ -23,6 +23,9 @@ class RuntimePhysicsAudit:
     timestep_s: float
     checked_entities: int
     friction_mismatches: list[dict[str, Any]] = field(default_factory=list)
+    robot_env_collision_count: int = 0
+    max_robot_penetration_m: float = 0.0
+    collision_events: list[dict[str, Any]] = field(default_factory=list)
     passed: bool = True
     notes: str = ''
 
@@ -44,23 +47,23 @@ class SimBackend(ABC):
         ...
 
     @abstractmethod
-    def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None) -> dict[str, Any]:
+    def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None, *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod
-    def move_ee(self, target_xyz: tuple[float, float, float]) -> dict[str, Any]:
+    def move_ee(self, target_xyz: tuple[float, float, float], *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod
-    def attach_object(self, object_id: str) -> dict[str, Any]:
+    def attach_object(self, object_id: str, *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod
-    def detach_object(self, object_id: str, place_xyz: tuple[float, float, float]) -> dict[str, Any]:
+    def detach_object(self, object_id: str, place_xyz: tuple[float, float, float], *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod
-    def set_device_lid(self, device_id: str, open_fraction: float) -> dict[str, Any]:
+    def set_device_lid(self, device_id: str, open_fraction: float, *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod
@@ -72,7 +75,7 @@ class SimBackend(ABC):
         ...
 
     @abstractmethod
-    def get_robot_state(self) -> dict[str, Any]:
+    def get_robot_state(self, *, robot_id: str | None = None) -> dict[str, Any]:
         ...
 
     @abstractmethod

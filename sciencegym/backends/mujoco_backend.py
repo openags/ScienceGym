@@ -1,13 +1,14 @@
-"""MuJoCo 3.x physics backend compiling LabSceneIR + BaseEmbodiment to articulated MJCF.
+"""MuJoCo 3.x physics backend compiling LabSceneIR + single or multi-robot deployments to MJCF.
 
-Phase 1 Upgrade:
-  - Real multi-joint articulated kinematic chains for ALL 4 heterogeneous robot morphologies
-    (fixed_arm, mobile_manipulator, wheeled_humanoid, legged_humanoid)
-  - Real Damped-Least-Squares Jacobian IK (mujoco.mj_jacSite) driving shoulder/elbow/wrist
-    joints + actuated parallel/Dex3 grippers + alternating leg gait during humanoid walking
-  - Real bimanual two-arm grasping (separate assisted <weld> bindings to arm_r_ee & arm_l_ee!)
-  - Multi-part recognizable 3D laboratory equipment assemblies + modern lab room lighting
-  - Standard timestep dt = 4 ms (250 Hz) + live runtime friction audit (anti-RoboDojo Issue #83)
+Capabilities:
+  - Single-robot (`all_mobile` / `single_robot`) AND Multi-Robot Hybrid Workcells (`hybrid_workcell`:
+    1..N rear-mounted fixed Franka Panda workcell arms + 1 flexible mobile/humanoid courier robot)
+  - Official high-detail Menagerie CAD robots + 22 extracted Blender `.glb` CAD lab instruments
+  - Real Damped-Least-Squares Jacobian IK with nullspace elbow-up posture regularization
+  - Clearance-aware 3-stage collision-free Cartesian arm transit (lift -> overhead transit -> descend)
+    plus pre-navigation arm retract and object-aware fingertip grasp standoff
+  - Live robot-vs-environment collision detection (`contype="2" conaffinity="4"` vs benches/devices
+    `contype="4" conaffinity="3"`) integrated into `audit_runtime_physics()` (anti-clipping + anti-Issue-#83)
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from sciencegym.assets.glb_extractor import find_lab_meshes_root
 from sciencegym.assets.labware_catalog import classify_labware_shape
 from sciencegym.backends.base import RuntimePhysicsAudit, SimBackend
 from sciencegym.embodiments.base import BaseEmbodiment
+from sciencegym.embodiments.catalog import create_embodiment
 from sciencegym.schema.lab_scene import DeviceIR, DynamicObjectIR, LabSceneIR
 
 _LAB_CAD_MANIFEST_CACHE: tuple[Path, dict[str, Any]] | None = None
@@ -45,7 +47,6 @@ def _object_visual_parts_xml(obj: DynamicObjectIR) -> list[str]:
     hx, hy, hz = obj.size_m[0] * 0.5, obj.size_m[1] * 0.5, obj.size_m[2] * 0.5
     lines: list[str] = []
     if shape == 'microplate_96':
-        # Recessed 4x6 visual well-array decal on top of microplate
         for ix in range(4):
             for iy in range(3):
                 wx = (-0.60 + 0.40 * ix) * hx
@@ -97,7 +98,6 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
     dt = dev.device_type
     lines: list[str] = []
 
-    # Recessed dark optical/sample port marker on top surface
     px, py, _ = dev.port_local_offset_m
     lines.append(
         f'      <geom name="{dev.device_id}_port" type="cylinder" pos="{px:.4f} {py:.4f} {hz + 0.002:.4f}" '
@@ -105,7 +105,6 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
     )
 
     if dt == 'ftir_spectrometer':
-        # Front angled console panel + color-coded FTIR buttons (BG / SAMPLE / ENTER / STOP)
         lines.append(
             f'      <geom name="{dev.device_id}_console" type="box" pos="0 {-hy - 0.010:.4f} {-hz * 0.15:.4f}" '
             f'size="{hx * 0.82:.4f} 0.012 {hz * 0.45:.4f}" rgba="0.16 0.19 0.24 1" contype="0" conaffinity="0"/>'
@@ -127,7 +126,6 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'size="{hx * 0.25:.4f} 0.008 {hz * 0.30:.4f}" rgba="0.22 0.24 0.28 1" contype="0" conaffinity="0"/>'
         )
     elif dt == 'optical_microscope':
-        # Vertical C-arm pillar + optical turret + binocular eyepieces
         lines.extend([
             f'      <geom name="{dev.device_id}_pillar" type="box" pos="0 {hy * 0.55:.4f} {hz + 0.09:.4f}" '
             f'size="0.045 0.045 0.09" rgba="0.86 0.88 0.90 1" contype="0" conaffinity="0"/>',
@@ -135,13 +133,8 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'size="0.042 {hy * 0.48:.4f} 0.028" rgba="0.84 0.86 0.88 1" contype="0" conaffinity="0"/>',
             f'      <geom name="{dev.device_id}_turret" type="cylinder" pos="0 {-hy * 0.10:.4f} {hz + 0.11:.4f}" '
             f'size="0.036 0.025" rgba="0.18 0.20 0.24 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_eyepiece_l" type="cylinder" pos="-0.025 {-hy * 0.32:.4f} {hz + 0.19:.4f}" '
-            f'quat="0.92 0.38 0 0" size="0.014 0.04" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_eyepiece_r" type="cylinder" pos="0.025 {-hy * 0.32:.4f} {hz + 0.19:.4f}" '
-            f'quat="0.92 0.38 0 0" size="0.014 0.04" rgba="0.16 0.18 0.22 1" contype="0" conaffinity="0"/>',
         ])
     elif dt == 'pipetting_station':
-        # Overhead gantry arch + blue tip rack + microplate nest
         lines.extend([
             f'      <geom name="{dev.device_id}_post_l" type="box" pos="{-hx * 0.88:.4f} 0 {hz + 0.08:.4f}" '
             f'size="0.018 0.024 0.08" rgba="0.34 0.38 0.44 1" contype="0" conaffinity="0"/>',
@@ -153,7 +146,6 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'size="0.055 0.040 0.016" rgba="0.22 0.56 0.84 1" contype="0" conaffinity="0"/>',
         ])
     elif dt == 'tensile_tester':
-        # Twin vertical Instron-style load columns + crosshead beam
         lines.extend([
             f'      <geom name="{dev.device_id}_col_l" type="cylinder" pos="{-hx * 0.72:.4f} 0 {hz + 0.10:.4f}" '
             f'size="0.022 0.10" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>',
@@ -163,7 +155,6 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'size="{hx * 0.85:.4f} 0.045 0.028" rgba="0.20 0.34 0.54 1" contype="0" conaffinity="0"/>',
         ])
     elif dt in {'incubator', 'vacuum_oven'}:
-        # Front glass window frame + glowing status LED bar
         lines.extend([
             f'      <geom name="{dev.device_id}_glass" type="box" pos="0 {-hy - 0.006:.4f} {-hz * 0.06:.4f}" '
             f'size="{hx * 0.70:.4f} 0.006 {hz * 0.58:.4f}" rgba="0.58 0.74 0.82 0.55" contype="0" conaffinity="0"/>',
@@ -190,73 +181,14 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
             f'      <geom name="{dev.device_id}_pan" type="cylinder" pos="0 0 {hz + 0.008:.4f}" '
             f'size="0.042 0.004" rgba="0.78 0.80 0.84 1" contype="0" conaffinity="0"/>',
         ])
-    elif dt == 'outdoor_test_rig':
-        lines.extend([
-            f'      <geom name="{dev.device_id}_baffle_l" type="box" pos="{-hx * 0.72:.4f} 0 {hz + 0.05:.4f}" '
-            f'size="0.012 {hy * 0.75:.4f} 0.05" rgba="0.88 0.88 0.90 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_baffle_r" type="box" pos="{hx * 0.72:.4f} 0 {hz + 0.05:.4f}" '
-            f'size="0.012 {hy * 0.75:.4f} 0.05" rgba="0.88 0.88 0.90 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_mast" type="cylinder" pos="{hx * 0.82:.4f} {hy * 0.65:.4f} {hz + 0.14:.4f}" '
-            f'size="0.012 0.14" rgba="0.50 0.54 0.58 1" contype="0" conaffinity="0"/>',
-        ])
-    elif dt in {'electron_microscope', 'afm_microscope', 'nmr_spectrometer'}:
-        # Tall vertical electron / magnet / AFM column + control console
-        lines.extend([
-            f'      <geom name="{dev.device_id}_col" type="cylinder" pos="0 {hy * 0.10:.4f} {hz + 0.13:.4f}" '
-            f'size="{min(hx, hy) * 0.34:.4f} 0.13" rgba="0.72 0.76 0.82 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_ring" type="cylinder" pos="0 {hy * 0.10:.4f} {hz + 0.24:.4f}" '
-            f'size="{min(hx, hy) * 0.40:.4f} 0.018" rgba="0.18 0.38 0.62 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_scr" type="box" pos="0 {-hy - 0.008:.4f} {hz * 0.15:.4f}" '
-            f'size="{hx * 0.62:.4f} 0.008 {hz * 0.32:.4f}" rgba="0.10 0.22 0.36 1" contype="0" conaffinity="0"/>',
-        ])
-    elif dt in {'xrd_diffractometer', 'raman_spectrometer', 'plate_reader'}:
-        # Safety viewport + goniometer / optical turret accent
-        lines.extend([
-            f'      <geom name="{dev.device_id}_view" type="box" pos="0 {-hy - 0.007:.4f} {hz * 0.08:.4f}" '
-            f'size="{hx * 0.68:.4f} 0.007 {hz * 0.46:.4f}" rgba="0.22 0.30 0.38 0.78" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_status" type="box" pos="{hx * 0.55:.4f} {-hy - 0.011:.4f} {hz * 0.72:.4f}" '
-            f'size="0.032 0.005 0.012" rgba="0.92 0.64 0.16 1" contype="0" conaffinity="0"/>',
-        ])
-    elif dt in {'tube_furnace', 'sputter_evaporator', 'cryostat_stage'}:
-        # Cylindrical reactor / bell-jar / cryostat dome
-        lines.extend([
-            f'      <geom name="{dev.device_id}_cyl" type="cylinder" pos="0 0 {hz + 0.075:.4f}" '
-            f'quat="0.7071 0 0.7071 0" size="{min(hy, hz) * 0.52:.4f} {hx * 0.72:.4f}" rgba="0.62 0.66 0.72 0.85" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_pid" type="box" pos="0 {-hy - 0.009:.4f} {-hz * 0.20:.4f}" '
-            f'size="{hx * 0.55:.4f} 0.009 {hz * 0.28:.4f}" rgba="0.14 0.18 0.22 1" contype="0" conaffinity="0"/>',
-        ])
-    elif dt in {'glovebox', 'fume_hood_reactor'}:
-        # Transparent acrylic chamber front + dual circular glove ports (glovebox) or sash bar
-        lines.extend([
-            f'      <geom name="{dev.device_id}_sash" type="box" pos="0 {-hy - 0.006:.4f} {hz * 0.12:.4f}" '
-            f'size="{hx * 0.84:.4f} 0.006 {hz * 0.62:.4f}" rgba="0.72 0.86 0.94 0.42" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_port_l" type="cylinder" pos="{-hx * 0.36:.4f} {-hy - 0.012:.4f} {-hz * 0.08:.4f}" '
-            f'quat="0.7071 0.7071 0 0" size="0.048 0.008" rgba="0.18 0.22 0.26 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_port_r" type="cylinder" pos="{hx * 0.36:.4f} {-hy - 0.012:.4f} {-hz * 0.08:.4f}" '
-            f'quat="0.7071 0.7071 0 0" size="0.048 0.008" rgba="0.18 0.22 0.26 1" contype="0" conaffinity="0"/>',
-        ])
     elif dt in {'pcr_thermocycler', 'centrifuge', 'spin_coater'}:
-        # Angled control display + rotary status dial
         lines.extend([
             f'      <geom name="{dev.device_id}_lcd" type="box" pos="0 {-hy - 0.008:.4f} {-hz * 0.08:.4f}" '
             f'size="{hx * 0.62:.4f} 0.008 {hz * 0.38:.4f}" rgba="0.12 0.30 0.48 1" contype="0" conaffinity="0"/>',
             f'      <geom name="{dev.device_id}_btn" type="box" pos="{hx * 0.42:.4f} {-hy - 0.013:.4f} {-hz * 0.10:.4f}" '
             f'size="0.018 0.005 0.014" rgba="0.22 0.78 0.42 1" contype="0" conaffinity="0"/>',
         ])
-    elif dt in {'potentiostat_cell', 'hplc_chromatograph', 'microfluidic_pump'}:
-        # Stacked analytical module seams + reagent bottles / electrode leads
-        lines.extend([
-            f'      <geom name="{dev.device_id}_mod1" type="box" pos="0 {-hy - 0.007:.4f} {hz * 0.35:.4f}" '
-            f'size="{hx * 0.84:.4f} 0.007 {hz * 0.22:.4f}" rgba="0.18 0.24 0.32 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_mod2" type="box" pos="0 {-hy - 0.007:.4f} {-hz * 0.25:.4f}" '
-            f'size="{hx * 0.84:.4f} 0.007 {hz * 0.22:.4f}" rgba="0.24 0.34 0.44 1" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_bottle_l" type="cylinder" pos="{-hx * 0.45:.4f} {hy * 0.35:.4f} {hz + 0.045:.4f}" '
-            f'size="0.026 0.045" rgba="0.72 0.86 0.94 0.75" contype="0" conaffinity="0"/>',
-            f'      <geom name="{dev.device_id}_bottle_r" type="cylinder" pos="{hx * 0.45:.4f} {hy * 0.35:.4f} {hz + 0.045:.4f}" '
-            f'size="0.026 0.045" rgba="0.86 0.74 0.42 0.80" contype="0" conaffinity="0"/>',
-        ])
     else:
-        # Clean instrument front panel bezel for remaining modular instruments
         lines.append(
             f'      <geom name="{dev.device_id}_bezel" type="box" pos="0 {-hy - 0.007:.4f} 0" '
             f'size="{hx * 0.76:.4f} 0.007 {hz * 0.50:.4f}" rgba="0.18 0.22 0.27 1" contype="0" conaffinity="0"/>'
@@ -264,11 +196,103 @@ def _device_visual_parts_xml(dev: DeviceIR) -> list[str]:
     return lines
 
 
+def _compute_object_weld_relpose(arm_meta: dict[str, Any], obj: DynamicObjectIR) -> str:
+    """Compute zero-clipping fingertip grasp standoff `relpose` per robot wrist frame and object geometry."""
+    mode = arm_meta.get('grasp_mode')
+    sx, sy, sz = obj.size_m
+    if not mode:
+        return str(arm_meta.get('weld_relpose', '0 0.045 -0.025 1 0 0 0'))
+    kind = mode[0]
+    if kind == 'z+':
+        # Downward-facing parallel gripper (Franka Panda, UR5e + Robotiq): object hangs cleanly below fingertips
+        z_off = float(mode[1]) + sz * 0.5 + 0.008
+        return f'0 0 {z_off:.4f} 1 0 0 0'
+    if kind == 'x+z-':
+        # Forward-facing humanoid Dex3-1 hand (Unitree G1): hold cleanly at fingertip pad clear of palm
+        x_off = float(mode[1]) + max(sx, sy) * 0.32 + 0.014
+        y_off = float(mode[2])
+        z_off = -sz * 0.5 - 0.008
+        return f'{x_off:.4f} {y_off:.4f} {z_off:.4f} 1 0 0 0'
+    if kind == 'z-':
+        y_off = float(mode[1])
+        z_off = float(mode[2]) - sz * 0.5 - 0.008
+        return f'0 {y_off:.4f} {z_off:.4f} 1 0 0 0'
+    return str(arm_meta.get('weld_relpose', '0 0.045 -0.025 1 0 0 0'))
+
+
+def _dedupe_asset_lines(raw_lines: list[str]) -> list[str]:
+    """Deduplicate shared `<mesh>` and `<material>` XML declarations across multiple robots."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for line in raw_lines:
+        key = line.strip()
+        if key not in seen:
+            seen.add(key)
+            out.append(line)
+    return out
+
+
 def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> tuple[str, dict[str, Any]]:
-    """Compile a backend-agnostic LabSceneIR + articulated BaseEmbodiment into MuJoCo MJCF."""
+    """Compile LabSceneIR + single or multi-robot deployment into MuJoCo MJCF with collision bitmasks."""
     dt = scene_ir.physics_timestep_s
-    robot_meta = embodiment.build_articulated_mjcf(scene_ir.robot_spawn_xy)
     room_x, room_y, room_z = scene_ir.room_size_m
+
+    # Build 1 (legacy single robot) or N (multi-robot hybrid_workcell) articulated robot descriptors
+    robots_meta: dict[str, dict[str, Any]] = {}
+    primary_robot_id = 'robot_0'
+    all_asset_lines: list[str] = []
+    all_rail_lines: list[str] = []
+    all_body_lines: list[str] = []
+    all_act_lines: list[str] = []
+    all_col_geoms: list[str] = []
+
+    if scene_ir.robots:
+        # Pick mobile/generalist robot as primary camera carrier when present
+        prim_idx = next(
+            (i for i, rp in enumerate(scene_ir.robots) if rp.role != 'fixed_workcell'),
+            0,
+        )
+        primary_robot_id = scene_ir.robots[prim_idx].robot_id
+        for idx, rp in enumerate(scene_ir.robots):
+            r_emb = embodiment if (len(scene_ir.robots) == 1 and rp.embodiment_id == embodiment.spec.embodiment_id) else create_embodiment(rp.embodiment_id)
+            r_emb.bind_spawn(rp.spawn_xy)
+            rm = r_emb.build_articulated_mjcf(
+                rp.spawn_xy,
+                robot_id=rp.robot_id,
+                spawn_yaw_rad=rp.spawn_yaw_rad,
+                primary=(idx == prim_idx),
+            )
+            rm['robot_id'] = rp.robot_id
+            rm['embodiment_id'] = rp.embodiment_id
+            rm['role'] = rp.role
+            rm['spawn_xy'] = tuple(rp.spawn_xy)
+            rm['spawn_yaw_rad'] = float(rp.spawn_yaw_rad)
+            rm['mount_mode'] = rp.mount_mode
+            robots_meta[rp.robot_id] = rm
+            all_asset_lines.extend(rm.get('asset_xml', []))
+            all_rail_lines.extend(rm.get('rail_xml', []))
+            all_body_lines.extend(rm.get('body_xml', []))
+            all_act_lines.extend(rm.get('actuator_xml', []))
+            all_col_geoms.extend(rm.get('col_geoms', []))
+    else:
+        rm = embodiment.build_articulated_mjcf(
+            scene_ir.robot_spawn_xy,
+            robot_id=None,
+            spawn_yaw_rad=scene_ir.robot_spawn_yaw_rad,
+            primary=True,
+        )
+        rm['robot_id'] = primary_robot_id
+        rm['embodiment_id'] = embodiment.spec.embodiment_id
+        rm['role'] = 'mobile_generalist' if embodiment.spec.can_navigate else 'fixed_workcell'
+        rm['spawn_xy'] = tuple(scene_ir.robot_spawn_xy)
+        rm['spawn_yaw_rad'] = float(scene_ir.robot_spawn_yaw_rad)
+        rm['mount_mode'] = 'floor'
+        robots_meta[primary_robot_id] = rm
+        all_asset_lines.extend(rm.get('asset_xml', []))
+        all_rail_lines.extend(rm.get('rail_xml', []))
+        all_body_lines.extend(rm.get('body_xml', []))
+        all_act_lines.extend(rm.get('actuator_xml', []))
+        all_col_geoms.extend(rm.get('col_geoms', []))
 
     lines = [
         f'<mujoco model="{scene_ir.scene_id}_{embodiment.spec.embodiment_id}">',
@@ -288,9 +312,9 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         '    <material name="bench_frame_mat" rgba="0.22 0.28 0.33 1" specular="0.45" shininess="0.50"/>',
         '    <material name="lab_slate_mat" rgba="0.18 0.30 0.36 1" specular="0.35" shininess="0.40"/>',
     ]
-    lines.extend(robot_meta.get('asset_xml', []))
+    lines.extend(_dedupe_asset_lines(all_asset_lines))
 
-    # Register real extracted Blender CAD meshes & PBR materials for any devices present in scene
+    # Register real extracted Blender CAD meshes & PBR materials for devices present in scene
     lab_cad = _get_lab_cad_manifest()
     cad_device_entries: dict[str, list[tuple[str, str]]] = {}
     if lab_cad is not None:
@@ -326,13 +350,14 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         '    <light pos="0 -2.4 3.6" dir="0 0.38 -1" diffuse="0.58 0.60 0.62" specular="0.18 0.18 0.20" castshadow="true"/>',
         '    <light pos="2.8 0.6 3.2" dir="-0.45 -0.10 -1" diffuse="0.42 0.44 0.48" specular="0.15 0.15 0.18" castshadow="false"/>',
         '    <light pos="-2.8 0.6 3.2" dir="0.45 -0.10 -1" diffuse="0.38 0.40 0.44" specular="0.15 0.15 0.18" castshadow="false"/>',
+        # Floor collides only with dynamic objects (contype=1, conaffinity=1 -> zero spurious robot base contacts)
         f'    <geom name="floor" type="plane" size="{room_x:.2f} {room_y:.2f} 0.1" '
-        f'material="floor_mat" friction="{scene_ir.floor_friction:.4f} 0.005 0.0001"/>',
-        # Clean architectural studio lab wall + recessed slate accent band
-        f'    <geom name="lab_back_wall" type="box" pos="0 {1.50:.2f} {room_z * 0.5:.2f}" '
-        f'size="{room_x * 0.68:.2f} 0.05 {room_z * 0.5:.2f}" rgba="0.94 0.95 0.97 1" contype="0" conaffinity="0"/>',
-        f'    <geom name="lab_trim_stripe" type="box" pos="0 {1.44:.2f} 1.08" '
-        f'size="{room_x * 0.68:.2f} 0.012 0.032" material="lab_slate_mat" contype="0" conaffinity="0"/>',
+        f'material="floor_mat" friction="{scene_ir.floor_friction:.4f} 0.005 0.0001" contype="1" conaffinity="1"/>',
+        # Studio lab back wall pushed cleanly behind rear-mounted hybrid workcell arms (y = 1.88)
+        f'    <geom name="lab_back_wall" type="box" pos="0 1.88 {room_z * 0.5:.2f}" '
+        f'size="{room_x * 0.72:.2f} 0.05 {room_z * 0.5:.2f}" rgba="0.94 0.95 0.97 1" contype="0" conaffinity="0"/>',
+        f'    <geom name="lab_trim_stripe" type="box" pos="0 1.82 1.08" '
+        f'size="{room_x * 0.72:.2f} 0.012 0.032" material="lab_slate_mat" contype="0" conaffinity="0"/>',
     ])
 
     # Cameras
@@ -352,18 +377,20 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
             f'    <camera name="{cam.camera_id}" pos="{px:.3f} {py:.3f} {pz:.3f}" xyaxes="{xy}" fovy="{cam.fov_deg:.1f}"/>'
         )
 
-    # Laboratory benches (realistic tabletop slab + 4 steel legs!)
+    obstacle_geoms: list[str] = []
+
+    # Laboratory benches (contype=4, conaffinity=3 -> supports dynamic objects AND detects robot clipping!)
     for b in scene_ir.benches:
         bx, by, bz = b.position_m
         hx, hy, hz = b.size_m[0] * 0.5, b.size_m[1] * 0.5, b.size_m[2] * 0.5
         top_z = bz + hz
         slab_hz = 0.03
-        # Primary collision slab (retaining exact bench_id & friction for runtime physics audit)
+        obstacle_geoms.append(b.bench_id)
         lines.append(
             f'    <geom name="{b.bench_id}" type="box" pos="{bx:.4f} {by:.4f} {top_z - slab_hz:.4f}" '
-            f'size="{hx:.4f} {hy:.4f} {slab_hz:.4f}" rgba="0.86 0.88 0.90 1" friction="{b.friction:.4f} 0.005 0.0001"/>'
+            f'size="{hx:.4f} {hy:.4f} {slab_hz:.4f}" rgba="0.86 0.88 0.90 1" '
+            f'friction="{b.friction:.4f} 0.005 0.0001" contype="4" conaffinity="3"/>'
         )
-        # Visual steel legs + under-shelf
         leg_h = (top_z - 2 * slab_hz) * 0.5
         for lx_s in (-1, 1):
             for ly_s in (-1, 1):
@@ -377,18 +404,29 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
             f'size="{hx - 0.05:.4f} {hy - 0.05:.4f} 0.015" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0"/>'
         )
 
-    # Devices + multi-part silhouettes + articulated hinge lids
-    actuators: list[str] = list(robot_meta['actuator_xml'])
+    # Visual Handoff Bay Pads (for hybrid_workcell fixed-arm <-> mobile courier sample transfer!)
+    for st_id, (hx_p, hy_p, hz_p) in scene_ir.handoff_zones.items():
+        lines.append(
+            f'    <geom name="handoff_pad_{st_id}" type="box" pos="{hx_p:.4f} {hy_p:.4f} {hz_p + 0.002:.4f}" '
+            f'size="0.095 0.075 0.002" rgba="0.14 0.76 0.68 0.95" contype="0" conaffinity="0"/>'
+        )
+        lines.append(
+            f'    <geom name="handoff_rim_{st_id}" type="box" pos="{hx_p:.4f} {hy_p:.4f} {hz_p + 0.001:.4f}" '
+            f'size="0.108 0.088 0.001" rgba="0.94 0.68 0.16 0.95" contype="0" conaffinity="0"/>'
+        )
+
+    # Devices + CAD meshes + articulated hinge lids (contype=4, conaffinity=3)
+    actuators: list[str] = list(all_act_lines)
     for dev in scene_ir.devices:
         dx, dy, dz = dev.position_m
         hx, hy, hz = dev.size_m[0] * 0.5, dev.size_m[1] * 0.5, dev.size_m[2] * 0.5
         rgba = ' '.join(f'{c:.3f}' for c in dev.color_rgba)
+        obstacle_geoms.append(dev.device_id)
         lines.append(f'    <body name="dev_{dev.device_id}" pos="{dx:.4f} {dy:.4f} {dz:.4f}">')
         if dev.device_id in cad_device_entries:
-            # Invisible exact-friction collision envelope (guarantees 100% physics audit + smooth contact)
             lines.append(
                 f'      <geom name="{dev.device_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
-                f'rgba="0 0 0 0" friction="{dev.friction:.4f} 0.005 0.0001"/>'
+                f'rgba="0 0 0 0" friction="{dev.friction:.4f} 0.005 0.0001" contype="4" conaffinity="3"/>'
             )
             for mname, matname in cad_device_entries[dev.device_id]:
                 lines.append(
@@ -397,34 +435,41 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         else:
             lines.append(
                 f'      <geom name="{dev.device_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
-                f'rgba="{rgba}" friction="{dev.friction:.4f} 0.005 0.0001"/>'
+                f'rgba="{rgba}" friction="{dev.friction:.4f} 0.005 0.0001" contype="4" conaffinity="3"/>'
             )
             lines.extend(_device_visual_parts_xml(dev))
         if dev.has_lid:
             jname = f'lid_{dev.device_id}'
-            # Place hinged cover cleanly onto instrument body; for detailed CAD optical benches use sleek compact port cover
+            is_open_cad_lid = (
+                dev.device_id in cad_device_entries
+                and dev.device_type in {
+                    'fume_hood_reactor', 'plate_reader', 'analytical_balance',
+                    'sputter_evaporator', 'vacuum_oven', 'cryostat_stage',
+                    'raman_spectrometer', 'afm_microscope', 'electron_microscope',
+                }
+            )
             lid_z = hz + 0.008 if dev.device_id not in cad_device_entries else (hz * 0.45)
             lid_hx = hx * 0.96 if dev.device_id not in cad_device_entries else (hx * 0.44)
             lid_hy = hy * 0.96 if dev.device_id not in cad_device_entries else (hy * 0.42)
+            lid_rgba = '0 0 0 0' if is_open_cad_lid else '0.18 0.28 0.36 0.65'
             lines.append(f'      <body name="lid_body_{dev.device_id}" pos="0 {lid_hy:.4f} {lid_z:.4f}">')
             lines.append(
                 f'        <joint name="{jname}" type="hinge" axis="-1 0 0" range="0 {dev.lid_open_angle_rad:.3f}" damping="1.5" armature="0.08"/>'
             )
             lines.append(
                 f'        <geom name="lid_geom_{dev.device_id}" type="box" pos="0 {-lid_hy:.4f} 0.006" '
-                f'size="{lid_hx:.4f} {lid_hy:.4f} 0.006" rgba="0.18 0.28 0.36 0.65" mass="0.12" contype="0" conaffinity="0"/>'
+                f'size="{lid_hx:.4f} {lid_hy:.4f} 0.006" rgba="{lid_rgba}" mass="0.12" contype="0" conaffinity="0"/>'
             )
             lines.append('      </body>')
             actuators.append(f'    <position name="act_{jname}" joint="{jname}" kp="28" kv="4" ctrlrange="0 {dev.lid_open_angle_rad:.3f}"/>')
         lines.append('    </body>')
 
-    # Linear gantry rail (if fixed_arm_rail) + Real Articulated Robot!
-    lines.extend(robot_meta['rail_xml'])
-    lines.extend(robot_meta['body_xml'])
+    # Rails + ALL Articulated Robots!
+    lines.extend(all_rail_lines)
+    lines.extend(all_body_lines)
 
-    # Dynamic free-body specimens & tools + disabled assisted-grasp welds to EACH available arm!
+    # Dynamic free-body specimens & tools (contype=1, conaffinity=5 -> rests on floor & benches/devices, zero wrist bounce!)
     equalities: list[str] = []
-    arm_names = list(robot_meta['arms'].keys())
     for obj in scene_ir.objects:
         ox, oy, oz = obj.position_m
         hx, hy, hz = obj.size_m[0] * 0.5, obj.size_m[1] * 0.5, obj.size_m[2] * 0.5
@@ -433,17 +478,19 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         lines.append(f'      <freejoint name="fj_{obj.object_id}"/>')
         lines.append(
             f'      <geom name="{obj.object_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
-            f'mass="{obj.mass_kg:.4f}" rgba="{rgba}" friction="{obj.friction:.4f} 0.005 0.0001"/>'
+            f'mass="{obj.mass_kg:.4f}" rgba="{rgba}" friction="{obj.friction:.4f} 0.005 0.0001" contype="1" conaffinity="5"/>'
         )
         lines.extend(_object_visual_parts_xml(obj))
         lines.append('    </body>')
-        for aname in arm_names:
-            ee_body = robot_meta['arms'][aname]['ee_body']
-            relpose = robot_meta['arms'][aname].get('weld_relpose', '0 0.045 -0.025 1 0 0 0')
-            equalities.append(
-                f'    <weld name="grasp_{aname}_{obj.object_id}" body1="{ee_body}" body2="obj_{obj.object_id}" '
-                f'active="false" relpose="{relpose}" solref="0.04 1" solimp="0.90 0.95 0.002"/>'
-            )
+        for rid, rm in robots_meta.items():
+            for aname, arm_m in rm['arms'].items():
+                ee_body = arm_m['ee_body']
+                relpose = _compute_object_weld_relpose(arm_m, obj)
+                eq_name = f'grasp_{aname}_{obj.object_id}' if len(robots_meta) == 1 and not scene_ir.robots else f'grasp_{rid}_{aname}_{obj.object_id}'
+                equalities.append(
+                    f'    <weld name="{eq_name}" body1="{ee_body}" body2="obj_{obj.object_id}" '
+                    f'active="false" relpose="{relpose}" solref="0.04 1" solimp="0.90 0.95 0.002"/>'
+                )
 
     lines.append('  </worldbody>')
     if equalities:
@@ -455,7 +502,19 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         lines.extend(actuators)
         lines.append('  </actuator>')
     lines.append('</mujoco>')
-    return '\n'.join(lines) + '\n', robot_meta
+
+    # Backwards-compatible metadata dict (keeps top-level 'arms' for primary robot + adds 'robots' for multi-robot!)
+    prim_rm = robots_meta[primary_robot_id]
+    combined_meta = {
+        'primary_robot_id': primary_robot_id,
+        'robots': robots_meta,
+        'arms': prim_rm['arms'],
+        'gait_joints': prim_rm['gait_joints'],
+        'col_geoms': all_col_geoms,
+        'obstacle_geoms': obstacle_geoms,
+        'legacy_single': (len(robots_meta) == 1 and not scene_ir.robots),
+    }
+    return '\n'.join(lines) + '\n', combined_meta
 
 
 class MuJoCoBackend(SimBackend):
@@ -472,18 +531,46 @@ class MuJoCoBackend(SimBackend):
         self.d: Any = None
         self._d_ik: Any = None
         self._renderer: Any = None
-        self.held_by_arm: dict[str, str | None] = {}
-        self._base_mocap_id: int = -1
+        self._primary_robot_id: str = 'robot_0'
+        self._robots: dict[str, dict[str, Any]] = {}
         self._lid_act_map: dict[str, int] = {}
         self._lid_jnt_map: dict[str, int] = {}
-        self._grasp_eq_map: dict[tuple[str, str], int] = {}
         self._obj_body_map: dict[str, int] = {}
-        self._arm_info: dict[str, dict[str, Any]] = {}
-        self._gait_act_ids: list[int] = []
+        self._robot_col_geom_ids: set[int] = set()
+        self._obstacle_geom_ids: set[int] = set()
+        self._geom_names_by_id: dict[int, str] = {}
+        self._collision_events: list[dict[str, Any]] = []
+        self._max_penetration_m: float = 0.0
+        self._collision_threshold_m: float = 0.015  # flag genuine >1.5 cm solid clipping, ignore benign surface graze
+
+    def _resolve_rid(self, robot_id: str | None) -> str:
+        if robot_id is None:
+            return self._primary_robot_id
+        if robot_id in self._robots:
+            return robot_id
+        return self._primary_robot_id
 
     @property
     def held_object_ids(self) -> list[str]:
-        return [oid for oid in self.held_by_arm.values() if oid is not None]
+        out: list[str] = []
+        for r in self._robots.values():
+            for oid in r['held_by_arm'].values():
+                if oid is not None:
+                    out.append(oid)
+        return out
+
+    # Legacy alias properties used by vla_wrapper.py for single-robot control
+    @property
+    def _arm_info(self) -> dict[str, dict[str, Any]]:
+        return self._robots[self._primary_robot_id]['arms']
+
+    @property
+    def _base_mocap_id(self) -> int:
+        return int(self._robots[self._primary_robot_id]['mocap_id'])
+
+    @property
+    def held_by_arm(self) -> dict[str, str | None]:
+        return self._robots[self._primary_robot_id]['held_by_arm']
 
     def load_scene(self, scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> None:
         import mujoco
@@ -495,24 +582,48 @@ class MuJoCoBackend(SimBackend):
         self.m = mujoco.MjModel.from_xml_string(self.mjcf_xml)
         self.d = mujoco.MjData(self.m)
         self._d_ik = mujoco.MjData(self.m)
-        self._base_mocap_id = int(self.m.body('robot_base').mocapid[0])
+        self._primary_robot_id = self._robot_meta['primary_robot_id']
+        legacy_single = bool(self._robot_meta.get('legacy_single', True))
 
-        self._arm_info = {}
-        for aname, meta in self._robot_meta['arms'].items():
-            jids = [int(self.m.joint(j).id) for j in meta['joints']]
-            self._arm_info[aname] = {
-                'site_id': int(self.m.site(meta['ee_site']).id),
-                'joint_ids': jids,
-                'qpos_adrs': [int(self.m.jnt_qposadr[j]) for j in jids],
-                'dof_adrs': [int(self.m.jnt_dofadr[j]) for j in jids],
-                'act_ids': [int(self.m.actuator(f'act_{j}').id) for j in meta['joints']],
-                'grip_act_ids': [int(self.m.actuator(f'act_{g}').id) for g in meta['grip']],
-                'ranges': np.array([self.m.jnt_range[j] for j in jids], dtype=float),
-                'neutral_q': list(meta.get('neutral_q', [0.0, 0.35, -0.75, -0.35, 0.0])),
-                'grip_open': float(meta.get('grip_open', -0.016)),
-                'grip_closed': float(meta.get('grip_closed', 0.012)),
+        self._robots = {}
+        for rid, rmeta in self._robot_meta['robots'].items():
+            r_emb = embodiment if (rid == self._primary_robot_id and rmeta['embodiment_id'] == embodiment.spec.embodiment_id) else create_embodiment(rmeta['embodiment_id'])
+            r_emb.bind_spawn(rmeta['spawn_xy'])
+            arms_info: dict[str, dict[str, Any]] = {}
+            for aname, am in rmeta['arms'].items():
+                jids = [int(self.m.joint(j).id) for j in am['joints']]
+                arms_info[aname] = {
+                    'site_id': int(self.m.site(am['ee_site']).id),
+                    'joint_ids': jids,
+                    'qpos_adrs': [int(self.m.jnt_qposadr[j]) for j in jids],
+                    'dof_adrs': [int(self.m.jnt_dofadr[j]) for j in jids],
+                    'act_ids': [int(self.m.actuator(f'act_{j}').id) for j in am['joints']],
+                    'grip_act_ids': [int(self.m.actuator(f'act_{g}').id) for g in am['grip']],
+                    'ranges': np.array([self.m.jnt_range[j] for j in jids], dtype=float),
+                    'neutral_q': list(am.get('neutral_q', [0.0, 0.35, -0.75, -0.35, 0.0])),
+                    'grip_open': float(am.get('grip_open', -0.016)),
+                    'grip_closed': float(am.get('grip_closed', 0.012)),
+                }
+            grasp_eq: dict[tuple[str, str], int] = {}
+            for aname in arms_info:
+                for o in scene_ir.objects:
+                    eq_name = f'grasp_{aname}_{o.object_id}' if legacy_single else f'grasp_{rid}_{aname}_{o.object_id}'
+                    grasp_eq[(aname, o.object_id)] = int(self.m.equality(eq_name).id)
+
+            self._robots[rid] = {
+                'robot_id': rid,
+                'embodiment': r_emb,
+                'role': rmeta.get('role', 'mobile_generalist'),
+                'mount_mode': rmeta.get('mount_mode', 'floor'),
+                'spawn_xy': tuple(rmeta['spawn_xy']),
+                'spawn_yaw_rad': float(rmeta['spawn_yaw_rad']),
+                'mocap_id': int(self.m.body(rmeta['base_body']).mocapid[0]),
+                'arms': arms_info,
+                'held_by_arm': {aname: None for aname in arms_info},
+                'gait_act_ids': [int(self.m.actuator(f'act_{g}').id) for g in rmeta['gait_joints']],
+                'grasp_eq_map': grasp_eq,
+                'nav_distance_m': 0.0,
             }
-        self._gait_act_ids = [int(self.m.actuator(f'act_{g}').id) for g in self._robot_meta['gait_joints']]
 
         self._lid_act_map = {}
         self._lid_jnt_map = {}
@@ -521,51 +632,141 @@ class MuJoCoBackend(SimBackend):
                 self._lid_act_map[dev.device_id] = int(self.m.actuator(f'act_lid_{dev.device_id}').id)
                 self._lid_jnt_map[dev.device_id] = int(self.m.joint(f'lid_{dev.device_id}').id)
 
-        self._grasp_eq_map = {}
-        for aname in self._arm_info:
-            for o in scene_ir.objects:
-                self._grasp_eq_map[(aname, o.object_id)] = int(self.m.equality(f'grasp_{aname}_{o.object_id}').id)
         self._obj_body_map = {o.object_id: int(self.m.body(f'obj_{o.object_id}').id) for o in scene_ir.objects}
+
+        self._robot_col_geom_ids = set()
+        self._obstacle_geom_ids = set()
+        self._geom_names_by_id = {}
+        for gname in self._robot_meta.get('col_geoms', []):
+            gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, gname)
+            if gid >= 0:
+                self._robot_col_geom_ids.add(int(gid))
+                self._geom_names_by_id[int(gid)] = gname
+        for gname in self._robot_meta.get('obstacle_geoms', []):
+            gid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, gname)
+            if gid >= 0:
+                self._obstacle_geom_ids.add(int(gid))
+                self._geom_names_by_id[int(gid)] = gname
+
         self.reset()
 
-    def _set_arm_neutral_pose(self) -> None:
-        # Neutral laboratory ready posture per robot morphology (supports 5/6/7-DoF real CAD arms)
-        for aname, info in self._arm_info.items():
+    def _sim_step(self, *, check_collisions: bool = True) -> None:
+        import mujoco
+
+        mujoco.mj_step(self.m, self.d)
+        if not check_collisions or not self._robot_col_geom_ids:
+            return
+        for idx in range(int(self.d.ncon)):
+            c = self.d.contact[idx]
+            g1, g2 = int(c.geom1), int(c.geom2)
+            pen = -float(c.dist)
+            if pen <= self._collision_threshold_m:
+                continue
+            hit = (
+                (g1 in self._robot_col_geom_ids and g2 in self._obstacle_geom_ids)
+                or (g2 in self._robot_col_geom_ids and g1 in self._obstacle_geom_ids)
+            )
+            if hit:
+                if pen > self._max_penetration_m:
+                    self._max_penetration_m = pen
+                if len(self._collision_events) < 32:
+                    r_g = self._geom_names_by_id.get(g1 if g1 in self._robot_col_geom_ids else g2, str(g1))
+                    o_g = self._geom_names_by_id.get(g2 if g1 in self._robot_col_geom_ids else g1, str(g2))
+                    # Deduplicate back-to-back steps on the exact same pair
+                    if not self._collision_events or (
+                        self._collision_events[-1]['robot_geom'] != r_g
+                        or self._collision_events[-1]['obstacle_geom'] != o_g
+                        or (float(self.d.time) - self._collision_events[-1]['time_s']) > 0.25
+                    ):
+                        self._collision_events.append({
+                            'time_s': round(float(self.d.time), 4),
+                            'robot_geom': r_g,
+                            'obstacle_geom': o_g,
+                            'penetration_m': round(pen, 4),
+                        })
+
+    def _set_robot_neutral_pose(self, rid: str, *, instant: bool = True) -> None:
+        r = self._robots[rid]
+        for aname, info in r['arms'].items():
             neutral = info['neutral_q']
             for idx, (qa, aid) in enumerate(zip(info['qpos_adrs'], info['act_ids'])):
                 val = float(neutral[idx]) if idx < len(neutral) else 0.0
-                self.d.qpos[qa] = val
+                if instant:
+                    self.d.qpos[qa] = val
                 self.d.ctrl[aid] = val
-            for gaid in info['grip_act_ids']:
-                self.d.ctrl[gaid] = info['grip_open']
+            if r['held_by_arm'][aname] is None:
+                for gaid in info['grip_act_ids']:
+                    self.d.ctrl[gaid] = info['grip_open']
+
+    def _retract_arms_for_transit(self, rid: str) -> None:
+        """Smoothly tuck arm(s) to high neutral posture before base navigation so arms never clip instruments."""
+        r = self._robots[rid]
+        starts: dict[str, np.ndarray] = {}
+        goals: dict[str, np.ndarray] = {}
+        for aname, info in r['arms'].items():
+            starts[aname] = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
+            n_q = info['neutral_q']
+            goals[aname] = np.array([float(n_q[i]) if i < len(n_q) else 0.0 for i in range(len(info['act_ids']))], dtype=float)
+        if all(float(np.linalg.norm(goals[a] - starts[a])) < 0.08 for a in r['arms']):
+            return
+        n_steps = 22
+        for i in range(1, n_steps + 1):
+            u = i / n_steps
+            for aname, info in r['arms'].items():
+                q_cmd = starts[aname] + u * (goals[aname] - starts[aname])
+                for aid, val in zip(info['act_ids'], q_cmd):
+                    self.d.ctrl[aid] = float(val)
+            self._sim_step()
+        for _ in range(8):
+            self._sim_step()
 
     def reset(self) -> None:
         import mujoco
 
         assert self.scene_ir is not None and self.m is not None
         mujoco.mj_resetData(self.m, self.d)
-        self.held_by_arm = {aname: None for aname in self._arm_info}
         self.d.eq_active[:] = 0
-        sx, sy = self.scene_ir.robot_spawn_xy
-        self.d.mocap_pos[self._base_mocap_id] = [sx, sy, 0.0]
-        self._set_arm_neutral_pose()
+        self._collision_events = []
+        self._max_penetration_m = 0.0
+        for rid, r in self._robots.items():
+            r['held_by_arm'] = {aname: None for aname in r['arms']}
+            r['nav_distance_m'] = 0.0
+            sx, sy = r['spawn_xy']
+            self.d.mocap_pos[r['mocap_id']] = [sx, sy, 0.0]
+            delta = r['spawn_yaw_rad'] - (math.pi * 0.5)
+            self.d.mocap_quat[r['mocap_id']] = [math.cos(delta * 0.5), 0.0, 0.0, math.sin(delta * 0.5)]
+            self._set_robot_neutral_pose(rid, instant=True)
         mujoco.mj_forward(self.m, self.d)
         for _ in range(15):
-            mujoco.mj_step(self.m, self.d)
+            self._sim_step(check_collisions=False)
 
-    def _solve_arm_ik(self, arm_name: str, target_xyz: np.ndarray, *, max_iter: int = 56) -> np.ndarray:
-        """Damped-least-squares Jacobian IK on an isolated MjData copy (never mutates live plant)."""
+    def _solve_arm_ik(
+        self,
+        arm_name: str,
+        target_xyz: np.ndarray,
+        *,
+        robot_id: str | None = None,
+        max_iter: int = 64,
+        seed_q: np.ndarray | None = None,
+    ) -> np.ndarray:
+        """Damped-least-squares Jacobian IK with nullspace elbow-up posture bias on an isolated MjData copy."""
         import mujoco
 
-        info = self._arm_info[arm_name]
+        rid = self._resolve_rid(robot_id)
+        info = self._robots[rid]['arms'][arm_name]
         self._d_ik.qpos[:] = self.d.qpos
         self._d_ik.mocap_pos[:] = self.d.mocap_pos
         self._d_ik.mocap_quat[:] = self.d.mocap_quat
         qa = info['qpos_adrs']
         da = info['dof_adrs']
+        if seed_q is not None:
+            self._d_ik.qpos[qa] = seed_q
         low = info['ranges'][:, 0] + 0.02
         high = info['ranges'][:, 1] - 0.02
+        n_q = np.array([float(info['neutral_q'][i]) if i < len(info['neutral_q']) else 0.0 for i in range(len(qa))], dtype=float)
         jacp = np.zeros((3, self.m.nv))
+        eye3 = np.eye(3)
+        eye_n = np.eye(len(qa))
 
         for _ in range(max_iter):
             mujoco.mj_fwdPosition(self.m, self._d_ik)
@@ -575,156 +776,251 @@ class MuJoCoBackend(SimBackend):
                 break
             mujoco.mj_jacSite(self.m, self._d_ik, jacp, None, info['site_id'])
             J = jacp[:, da]
-            lam = 0.04
-            dq = J.T @ np.linalg.solve(J @ J.T + (lam ** 2) * np.eye(3), err)
-            q_next = np.clip(self._d_ik.qpos[qa] + np.clip(dq, -0.35, 0.35), low, high)
-            self._d_ik.qpos[qa] = q_next
+            lam = 0.045
+            J_pinv = J.T @ np.linalg.solve(J @ J.T + (lam ** 2) * eye3, eye3)
+            dq_task = J_pinv @ err
+            # Nullspace posture regularization keeps redundant elbows high above benches & instruments!
+            q_cur = self._d_ik.qpos[qa]
+            dq_null = 0.08 * ((eye_n - J_pinv @ J) @ (n_q - q_cur))
+            dq = np.clip(dq_task + dq_null, -0.32, 0.32)
+            self._d_ik.qpos[qa] = np.clip(q_cur + dq, low, high)
         return self._d_ik.qpos[qa].copy()
 
-    def _drive_arm_to_xyz(self, arm_name: str, target_xyz: tuple[float, float, float], duration_s: float) -> None:
-        import mujoco
+    def _segment_clearance_z(self, rid: str, p0: np.ndarray, p1: np.ndarray) -> float:
+        """Compute safe overhead transit Z clearing all benches and devices along the XY path."""
+        assert self.scene_ir is not None
+        emb = self._robots[rid]['embodiment']
+        z_max = emb.spec.work_height_max_m - 0.025
+        # Always stay at least 14 cm above tabletops during horizontal sweeps
+        top_obs = 0.78
+        x0, y0 = float(p0[0]), float(p0[1])
+        x1, y1 = float(p1[0]), float(p1[1])
+        seg_xmin, seg_xmax = min(x0, x1) - 0.12, max(x0, x1) + 0.12
+        seg_ymin, seg_ymax = min(y0, y1) - 0.12, max(y0, y1) + 0.12
+        for dev in self.scene_ir.devices:
+            dx, dy, dz = dev.position_m
+            hx, hy, hz = dev.size_m[0] * 0.5, dev.size_m[1] * 0.5, dev.size_m[2] * 0.5
+            if (dx + hx >= seg_xmin and dx - hx <= seg_xmax) and (dy + hy >= seg_ymin and dy - hy <= seg_ymax):
+                top_obs = max(top_obs, dz + hz)
+        return float(min(z_max, max(float(p0[2]), float(p1[2]), top_obs + 0.15)))
 
-        info = self._arm_info[arm_name]
+    def _drive_arm_segment(
+        self,
+        rid: str,
+        arm_name: str,
+        target_xyz: tuple[float, float, float],
+        duration_s: float,
+    ) -> None:
+        info = self._robots[rid]['arms'][arm_name]
         q_start = np.array([self.d.ctrl[aid] for aid in info['act_ids']], dtype=float)
-        q_goal = self._solve_arm_ik(arm_name, np.asarray(target_xyz, dtype=float))
-        n_steps = max(16, min(65, int(round(duration_s / self.m.opt.timestep))))
+        q_goal = self._solve_arm_ik(arm_name, np.asarray(target_xyz, dtype=float), robot_id=rid)
+        n_steps = max(14, min(52, int(round(duration_s / self.m.opt.timestep))))
         for i in range(1, n_steps + 1):
             u = i / n_steps
             q_cmd = q_start + u * (q_goal - q_start)
             for aid, val in zip(info['act_ids'], q_cmd):
                 self.d.ctrl[aid] = float(val)
-            mujoco.mj_step(self.m, self.d)
-        # Settle so critically-damped actuators converge cleanly onto IK target
-        for _ in range(18):
-            mujoco.mj_step(self.m, self.d)
+            self._sim_step()
+        for _ in range(14):
+            self._sim_step()
 
-    def _choose_arm_for_attach(self) -> str | None:
+    def _drive_arm_to_xyz(
+        self,
+        arm_name: str,
+        target_xyz: tuple[float, float, float],
+        duration_s: float,
+        *,
+        robot_id: str | None = None,
+        collision_free: bool = True,
+    ) -> None:
+        rid = self._resolve_rid(robot_id)
+        info = self._robots[rid]['arms'][arm_name]
+        cur_ee = self.d.site_xpos[info['site_id']].copy()
+        dst = np.asarray(target_xyz, dtype=float)
+        horiz = float(np.linalg.norm(dst[:2] - cur_ee[:2]))
+
+        if not collision_free or horiz < 0.085:
+            self._drive_arm_segment(rid, arm_name, target_xyz, duration_s)
+            return
+
+        z_safe = self._segment_clearance_z(rid, cur_ee, dst)
+        waypoints: list[tuple[float, float, float]] = []
+        if float(cur_ee[2]) < z_safe - 0.03:
+            waypoints.append((float(cur_ee[0]), float(cur_ee[1]), z_safe))
+        if horiz > 0.34:
+            mx = 0.5 * (float(cur_ee[0]) + float(dst[0]))
+            my = 0.5 * (float(cur_ee[1]) + float(dst[1]))
+            waypoints.append((mx, my, z_safe))
+        if float(dst[2]) < z_safe - 0.03:
+            waypoints.append((float(dst[0]), float(dst[1]), z_safe))
+        waypoints.append((float(dst[0]), float(dst[1]), float(dst[2])))
+
+        seg_dur = max(0.08, duration_s / max(1, len(waypoints)))
+        for wp in waypoints:
+            self._drive_arm_segment(rid, arm_name, wp, seg_dur)
+
+    def _choose_arm_for_attach(self, rid: str) -> str | None:
+        held = self._robots[rid]['held_by_arm']
         for preferred in ('right', 'left'):
-            if preferred in self.held_by_arm and self.held_by_arm[preferred] is None:
+            if preferred in held and held[preferred] is None:
                 return preferred
         return None
 
-    def _arm_holding(self, object_id: str) -> str | None:
-        for aname, oid in self.held_by_arm.items():
+    def _arm_holding(self, rid: str, object_id: str) -> str | None:
+        for aname, oid in self._robots[rid]['held_by_arm'].items():
             if oid == object_id:
                 return aname
         return None
 
-    def _set_gripper(self, arm_name: str, closed: bool) -> None:
-        info = self._arm_info[arm_name]
+    def _set_gripper(self, rid: str, arm_name: str, closed: bool) -> None:
+        info = self._robots[rid]['arms'][arm_name]
         val = info['grip_closed'] if closed else info['grip_open']
         for gaid in info['grip_act_ids']:
             self.d.ctrl[gaid] = val
 
-    def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None) -> dict[str, Any]:
-        import mujoco
-
-        assert self.embodiment is not None
-        ok, msg = self.embodiment.can_move_base_to(target_xy)
+    def move_base(
+        self,
+        target_xy: tuple[float, float],
+        target_yaw: float | None = None,
+        *,
+        robot_id: str | None = None,
+    ) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        ok, msg = emb.can_move_base_to(target_xy)
         if not ok:
             return {'ok': False, 'error': msg}
-        cur_base = self.d.mocap_pos[self._base_mocap_id].copy()
+        cur_base = self.d.mocap_pos[r['mocap_id']].copy()
         dst_base = np.array([target_xy[0], target_xy[1], 0.0], dtype=float)
         delta = dst_base - cur_base
         dist = float(np.linalg.norm(delta[:2]))
-        dur = self.embodiment.navigation_duration_s((float(cur_base[0]), float(cur_base[1])), target_xy)
+        if dist > 0.08:
+            self._retract_arms_for_transit(rid)
+        dur = emb.navigation_duration_s((float(cur_base[0]), float(cur_base[1])), target_xy)
         n_steps = max(4, min(90, int(round(dur / self.m.opt.timestep))))
+        gait_ids = r['gait_act_ids']
         for i in range(1, n_steps + 1):
             u = i / n_steps
-            self.d.mocap_pos[self._base_mocap_id] = cur_base + u * delta
-            # Natural alternating hip/knee swing during legged humanoid walking!
-            if self._gait_act_ids and dist > 0.05:
+            self.d.mocap_pos[r['mocap_id']] = cur_base + u * delta
+            if gait_ids and dist > 0.05:
                 phase = 2.0 * math.pi * (dist / 0.45) * u
                 amp = 0.28 * math.sin(math.pi * u)
-                self.d.ctrl[self._gait_act_ids[0]] = amp * math.sin(phase)
-                self.d.ctrl[self._gait_act_ids[1]] = max(0.0, amp * math.sin(phase))
-                self.d.ctrl[self._gait_act_ids[2]] = -amp * math.sin(phase)
-                self.d.ctrl[self._gait_act_ids[3]] = max(0.0, -amp * math.sin(phase))
-            mujoco.mj_step(self.m, self.d)
-        for gid in self._gait_act_ids:
+                self.d.ctrl[gait_ids[0]] = amp * math.sin(phase)
+                self.d.ctrl[gait_ids[1]] = max(0.0, amp * math.sin(phase))
+                self.d.ctrl[gait_ids[2]] = -amp * math.sin(phase)
+                self.d.ctrl[gait_ids[3]] = max(0.0, -amp * math.sin(phase))
+            self._sim_step()
+        for gid in gait_ids:
             self.d.ctrl[gid] = 0.0
         for _ in range(4):
-            mujoco.mj_step(self.m, self.d)
-        return {'ok': True, 'duration_s': dur, 'base_xy': self.d.mocap_pos[self._base_mocap_id][:2].tolist()}
+            self._sim_step()
+        r['nav_distance_m'] += dist
+        return {'ok': True, 'duration_s': dur, 'robot_id': rid, 'base_xy': self.d.mocap_pos[r['mocap_id']][:2].tolist()}
 
-    def move_ee(self, target_xyz: tuple[float, float, float], *, arm_name: str | None = None) -> dict[str, Any]:
-        assert self.embodiment is not None
-        base_xy = (float(self.d.mocap_pos[self._base_mocap_id][0]), float(self.d.mocap_pos[self._base_mocap_id][1]))
-        ok, msg = self.embodiment.can_reach(base_xy, target_xyz)
+    def move_ee(
+        self,
+        target_xyz: tuple[float, float, float],
+        *,
+        arm_name: str | None = None,
+        robot_id: str | None = None,
+    ) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        base_xy = (float(self.d.mocap_pos[r['mocap_id']][0]), float(self.d.mocap_pos[r['mocap_id']][1]))
+        ok, msg = emb.can_reach(base_xy, target_xyz)
         if not ok:
             return {'ok': False, 'error': msg}
-        aname = arm_name or ('right' if 'right' in self._arm_info else next(iter(self._arm_info)))
-        cur_ee = self.d.site_xpos[self._arm_info[aname]['site_id']].copy()
+        aname = arm_name or ('right' if 'right' in r['arms'] else next(iter(r['arms'])))
+        cur_ee = self.d.site_xpos[r['arms'][aname]['site_id']].copy()
         dist = float(np.linalg.norm(np.asarray(target_xyz, dtype=float) - cur_ee))
-        dur = max(0.08, dist / max(0.25, self.embodiment.spec.manip_speed_mps))
-        self._drive_arm_to_xyz(aname, target_xyz, dur)
-        return {'ok': True, 'duration_s': dur, 'ee_xyz': self.d.site_xpos[self._arm_info[aname]['site_id']].tolist()}
+        dur = max(0.08, dist / max(0.25, emb.spec.manip_speed_mps))
+        self._drive_arm_to_xyz(aname, target_xyz, dur, robot_id=rid, collision_free=True)
+        return {'ok': True, 'duration_s': dur, 'robot_id': rid, 'ee_xyz': self.d.site_xpos[r['arms'][aname]['site_id']].tolist()}
 
-    def attach_object(self, object_id: str) -> dict[str, Any]:
+    def attach_object(self, object_id: str, *, robot_id: str | None = None) -> dict[str, Any]:
         import mujoco
 
-        assert self.scene_ir is not None and self.embodiment is not None
+        assert self.scene_ir is not None
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
         if object_id not in self._obj_body_map:
             return {'ok': False, 'error': f'Unknown object_id={object_id!r}'}
-        if self._arm_holding(object_id) is not None:
-            return {'ok': True, 'held': self.held_object_ids}
-        aname = self._choose_arm_for_attach()
+        if self._arm_holding(rid, object_id) is not None:
+            return {'ok': True, 'held': self.held_object_ids, 'robot_id': rid}
+        aname = self._choose_arm_for_attach(rid)
         if aname is None:
             return {
                 'ok': False,
-                'error': f'{self.embodiment.spec.embodiment_id!r} has {self.embodiment.spec.num_arms} arm(s) '
-                         f'and is already holding {self.held_object_ids}',
+                'error': f'{emb.spec.embodiment_id!r} ({rid}) has {emb.spec.num_arms} arm(s) '
+                         f'and is already holding {list(r["held_by_arm"].values())}',
             }
         obj_spec = self.scene_ir.object_map()[object_id]
-        ok_m, msg_m = self.embodiment.can_lift(obj_spec.mass_kg)
+        ok_m, msg_m = emb.can_lift(obj_spec.mass_kg)
         if not ok_m:
             return {'ok': False, 'error': msg_m}
         pos = self.d.xpos[self._obj_body_map[object_id]].copy()
-        self._set_gripper(aname, closed=False)
-        res = self.move_ee((float(pos[0]), float(pos[1]), float(pos[2]) + 0.03), arm_name=aname)
+        self._set_gripper(rid, aname, closed=False)
+        grasp_z = min(emb.spec.work_height_max_m - 0.02, float(pos[2]) + obj_spec.size_m[2] * 0.5 + 0.025)
+        res = self.move_ee((float(pos[0]), float(pos[1]), grasp_z), arm_name=aname, robot_id=rid)
         if not res['ok']:
             return res
-        self._set_gripper(aname, closed=True)
-        # Align object cleanly at gripper site with zero velocity before enabling weld (zero snap impulse!)
-        ee_site_pos = self.d.site_xpos[self._arm_info[aname]['site_id']].copy()
+        self._set_gripper(rid, aname, closed=True)
+        ee_site_pos = self.d.site_xpos[r['arms'][aname]['site_id']].copy()
         fj = self.m.joint(f'fj_{object_id}')
         qa = int(fj.qposadr[0])
         va = int(fj.dofadr[0])
-        self.d.qpos[qa:qa + 3] = ee_site_pos + np.array([0.0, 0.0, -0.005])
+        self.d.qpos[qa:qa + 3] = ee_site_pos + np.array([0.0, 0.0, -(obj_spec.size_m[2] * 0.5 + 0.008)])
         self.d.qpos[qa + 3:qa + 7] = [1.0, 0.0, 0.0, 0.0]
         self.d.qvel[va:va + 6] = 0.0
-        eq_id = self._grasp_eq_map[(aname, object_id)]
+        eq_id = r['grasp_eq_map'][(aname, object_id)]
         self.d.eq_active[eq_id] = 1
         mujoco.mj_forward(self.m, self.d)
-        self.held_by_arm[aname] = object_id
+        r['held_by_arm'][aname] = object_id
         for _ in range(10):
-            mujoco.mj_step(self.m, self.d)
-        # Lift clear above bench surface within vertical envelope
-        lift_z = min(self.embodiment.spec.work_height_max_m - 0.03, float(pos[2]) + 0.16)
-        self._drive_arm_to_xyz(aname, (float(pos[0]), float(pos[1]), lift_z), 0.16)
-        return {'ok': True, 'held': self.held_object_ids, 'arm': aname}
+            self._sim_step()
+        lift_z = min(emb.spec.work_height_max_m - 0.03, float(pos[2]) + 0.18)
+        self._drive_arm_to_xyz(aname, (float(pos[0]), float(pos[1]), lift_z), 0.16, robot_id=rid, collision_free=False)
+        return {'ok': True, 'held': self.held_object_ids, 'arm': aname, 'robot_id': rid}
 
-    def detach_object(self, object_id: str, place_xyz: tuple[float, float, float]) -> dict[str, Any]:
+    def detach_object(
+        self,
+        object_id: str,
+        place_xyz: tuple[float, float, float],
+        *,
+        robot_id: str | None = None,
+    ) -> dict[str, Any]:
         import mujoco
 
-        assert self.embodiment is not None
-        aname = self._arm_holding(object_id)
+        rid = self._resolve_rid(robot_id)
+        # If robot_id wasn't specified, locate whichever robot is actually holding the object
+        aname = self._arm_holding(rid, object_id)
+        if aname is None and robot_id is None:
+            for cand_rid in self._robots:
+                cand_arm = self._arm_holding(cand_rid, object_id)
+                if cand_arm is not None:
+                    rid = cand_rid
+                    aname = cand_arm
+                    break
         if aname is None:
-            return {'ok': False, 'error': f'Object {object_id!r} is not currently held'}
-        z_max = self.embodiment.spec.work_height_max_m - 0.008
-        z_hi = min(z_max, float(place_xyz[2]) + 0.09)
-        z_lo = min(z_max, float(place_xyz[2]) + 0.03)
-        res_hi = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_hi), arm_name=aname)
+            return {'ok': False, 'error': f'Object {object_id!r} is not currently held by {rid!r}'}
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        obj_spec = self.scene_ir.object_map()[object_id] if self.scene_ir else None
+        half_z = (obj_spec.size_m[2] * 0.5) if obj_spec else 0.015
+        z_max = emb.spec.work_height_max_m - 0.02
+        z_hi = min(z_max, float(place_xyz[2]) + half_z + 0.11)
+        z_lo = min(z_max, float(place_xyz[2]) + half_z + 0.025)
+        res_hi = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_hi), arm_name=aname, robot_id=rid)
         if not res_hi['ok']:
             return res_hi
-        res_lo = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), z_lo), arm_name=aname)
-        if not res_lo['ok']:
-            return res_lo
-        eq_id = self._grasp_eq_map[(aname, object_id)]
+        self._drive_arm_to_xyz(aname, (float(place_xyz[0]), float(place_xyz[1]), z_lo), 0.12, robot_id=rid, collision_free=False)
+        eq_id = r['grasp_eq_map'][(aname, object_id)]
         self.d.eq_active[eq_id] = 0
-        self.held_by_arm[aname] = None
-        self._set_gripper(aname, closed=False)
-        # Seat object cleanly at target surface before brief physics settle
+        r['held_by_arm'][aname] = None
+        self._set_gripper(rid, aname, closed=False)
         fj = self.m.joint(f'fj_{object_id}')
         qa = int(fj.qposadr[0])
         va = int(fj.dofadr[0])
@@ -733,19 +1029,33 @@ class MuJoCoBackend(SimBackend):
         self.d.qvel[va:va + 6] = 0.0
         mujoco.mj_forward(self.m, self.d)
         for _ in range(18):
-            mujoco.mj_step(self.m, self.d)
-        retract_z = min(self.embodiment.spec.work_height_max_m - 0.02, float(place_xyz[2]) + 0.12)
-        self._drive_arm_to_xyz(aname, (float(place_xyz[0]), float(place_xyz[1]), retract_z), 0.14)
-        return {'ok': True, 'placed_xyz': list(self.get_object_position(object_id)), 'arm': aname}
+            self._sim_step()
+        retract_z = min(z_max, max(float(place_xyz[2]) + half_z + 0.15, 1.38))
+        self._drive_arm_to_xyz(aname, (float(place_xyz[0]), float(place_xyz[1]), retract_z), 0.14, robot_id=rid, collision_free=False)
+        # In multi-robot hybrid workcells, smoothly clear the arm back to high neutral posture
+        # so handoff bays stay completely uncluttered for the partner robot without grazing tall devices!
+        if len(self._robots) > 1:
+            self._retract_arms_for_transit(rid)
+        return {'ok': True, 'placed_xyz': list(self.get_object_position(object_id)), 'arm': aname, 'robot_id': rid}
 
-    def set_device_lid(self, device_id: str, open_fraction: float) -> dict[str, Any]:
-        import mujoco
-
+    def set_device_lid(
+        self,
+        device_id: str,
+        open_fraction: float,
+        *,
+        robot_id: str | None = None,
+    ) -> dict[str, Any]:
         assert self.scene_ir is not None
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
         dev = self.scene_ir.device_map()[device_id]
-        target = (dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.35, dev.position_m[2] + dev.size_m[2] * 0.52)
-        aname = self._choose_arm_for_attach() or 'right'
-        res = self.move_ee(target, arm_name=aname)
+        # Approach lid handle cleanly from ABOVE the housing on the robot's own side (zero clipping!)
+        side_sign = 1.0 if r['mount_mode'] == 'rear_pedestal' else -1.0
+        ty = dev.position_m[1] + side_sign * (dev.size_m[1] * 0.42)
+        tz = min(emb.spec.work_height_max_m - 0.025, dev.position_m[2] + dev.size_m[2] * 0.5 + 0.06)
+        aname = self._choose_arm_for_attach(rid) or 'right'
+        res = self.move_ee((dev.position_m[0], ty, tz), arm_name=aname, robot_id=rid)
         if not res['ok']:
             return res
         if device_id in self._lid_act_map:
@@ -753,34 +1063,48 @@ class MuJoCoBackend(SimBackend):
             frac = max(0.0, min(1.0, float(open_fraction)))
             self.d.ctrl[aid] = frac * dev.lid_open_angle_rad
             for _ in range(36):
-                mujoco.mj_step(self.m, self.d)
-        return {'ok': True, 'lid_angle_rad': self.get_device_lid_angle(device_id)}
+                self._sim_step()
+        return {'ok': True, 'lid_angle_rad': self.get_device_lid_angle(device_id), 'robot_id': rid}
 
     def step_physics(self, duration_s: float) -> None:
-        import mujoco
-
         n_steps = max(1, min(100, int(round(duration_s / self.m.opt.timestep))))
         for _ in range(n_steps):
-            mujoco.mj_step(self.m, self.d)
+            self._sim_step()
 
     def get_sim_time_s(self) -> float:
         return float(self.d.time)
 
-    def get_robot_state(self) -> dict[str, Any]:
-        primary_arm = 'right' if 'right' in self._arm_info else next(iter(self._arm_info))
-        ee_pos = self.d.site_xpos[self._arm_info[primary_arm]['site_id']].tolist()
+    def get_robot_state(self, *, robot_id: str | None = None) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        primary_arm = 'right' if 'right' in r['arms'] else next(iter(r['arms']))
+        ee_pos = self.d.site_xpos[r['arms'][primary_arm]['site_id']].tolist()
         arm_qpos = {
             aname: [float(self.d.qpos[qa]) for qa in info['qpos_adrs']]
-            for aname, info in self._arm_info.items()
+            for aname, info in r['arms'].items()
+        }
+        all_robots_summary = {
+            k: {
+                'embodiment_id': rv['embodiment'].spec.embodiment_id,
+                'role': rv['role'],
+                'mount_mode': rv['mount_mode'],
+                'base_xy': self.d.mocap_pos[rv['mocap_id']][:2].tolist(),
+                'held_object_ids': [o for o in rv['held_by_arm'].values() if o is not None],
+                'nav_distance_m': round(float(rv['nav_distance_m']), 3),
+            }
+            for k, rv in self._robots.items()
         }
         return {
-            'base_xy': self.d.mocap_pos[self._base_mocap_id][:2].tolist(),
-            'base_yaw_rad': float(self.scene_ir.robot_spawn_yaw_rad) if self.scene_ir else 0.0,
+            'robot_id': rid,
+            'base_xy': self.d.mocap_pos[r['mocap_id']][:2].tolist(),
+            'base_yaw_rad': float(r['spawn_yaw_rad']),
             'ee_xyz': ee_pos,
             'arm_joint_positions': arm_qpos,
             'held_object_ids': self.held_object_ids,
-            'held_by_arm': dict(self.held_by_arm),
-            'embodiment_id': self.embodiment.spec.embodiment_id if self.embodiment else '',
+            'held_by_arm': dict(r['held_by_arm']),
+            'embodiment_id': r['embodiment'].spec.embodiment_id,
+            'robots': all_robots_summary,
+            'robot_env_collision_count': len(self._collision_events),
         }
 
     def get_object_position(self, object_id: str) -> tuple[float, float, float]:
@@ -814,14 +1138,26 @@ class MuJoCoBackend(SimBackend):
             actual = float(self.m.geom_friction[gid, 0])
             if abs(actual - exp_f) > 1e-6:
                 mismatches.append({'entity': ent, 'expected': exp_f, 'actual': actual})
+        n_col = len(self._collision_events)
+        passed = (
+            len(mismatches) == 0
+            and abs(float(self.m.opt.timestep) - self.scene_ir.physics_timestep_s) < 1e-9
+            and n_col == 0
+        )
         return RuntimePhysicsAudit(
             backend_name=self.name,
             engine_version=f'mujoco-{mujoco.__version__}',
             timestep_s=float(self.m.opt.timestep),
             checked_entities=len(self.scene_ir.expected_friction_by_entity),
             friction_mismatches=mismatches,
-            passed=(len(mismatches) == 0 and abs(float(self.m.opt.timestep) - self.scene_ir.physics_timestep_s) < 1e-9),
-            notes='Direct runtime audit of MjModel.geom_friction, articulated joints, and MjModel.opt.timestep',
+            robot_env_collision_count=n_col,
+            max_robot_penetration_m=round(float(self._max_penetration_m), 4),
+            collision_events=list(self._collision_events),
+            passed=passed,
+            notes=(
+                'Direct runtime audit of MjModel.geom_friction, articulated joints, MjModel.opt.timestep, '
+                f'and zero-clipping robot-vs-env collision gate ({n_col} events, max_pen={self._max_penetration_m:.4f} m)'
+            ),
         )
 
     def close(self) -> None:

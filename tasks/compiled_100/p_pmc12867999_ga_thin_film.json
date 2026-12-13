@@ -1,0 +1,1317 @@
+{
+  "declared_unknowns": [
+    "Exact substrate types, dimensions, and cleaning procedures prior to GaOx exfoliation/spin-coating",
+    "GaOx exfoliation and spin-coating parameters (spin speed in rpm, spin duration, solution concentration/volume, baking conditions)",
+    "Vapor deposition chamber details (reactor model, vacuum/pressure, carrier gas flow rates, precursor temperatures, and deposition durations for GaSb, GaSe, GaAs, and GaAsSb)",
+    "XPS Ar+ ion etching beam energy, ion current, and exact etching time intervals (XPS, SEM, TEM/EDS, optical microscopy, and 532 nm Raman are outside the 5-device catalog subset)",
+    "PVD / e-beam evaporation base pressure, deposition rate, and copper grid mesh dimensions (modeled via sputter_evaporator PVD tool)",
+    "Specific diode laser wavelengths across the UV-to-NIR range, pulse modulation frequencies, and synaptic electrical pulse widths",
+    "Acquisition settings for SEM, AFM, XRD, TEM/EDS, and Raman (accelerating voltages, scan ranges/rates, laser power, integration times)"
+  ],
+  "devices": [
+    {
+      "device_id": "dev_tube_furnace",
+      "device_type": "tube_furnace",
+      "station_id": "ws_synthesis"
+    },
+    {
+      "device_id": "dev_xrd",
+      "device_type": "xrd_diffractometer",
+      "station_id": "ws_struct_char"
+    },
+    {
+      "device_id": "dev_afm",
+      "device_type": "afm_microscope",
+      "station_id": "ws_struct_char"
+    },
+    {
+      "device_id": "dev_evaporator",
+      "device_type": "sputter_evaporator",
+      "station_id": "ws_fab_measure"
+    },
+    {
+      "device_id": "dev_prober",
+      "device_type": "electrical_prober",
+      "station_id": "ws_fab_measure"
+    }
+  ],
+  "discipline": "electronics_devices",
+  "doi": "10.1038/s41377-025-02096-2",
+  "initial_liquids_ul": {},
+  "journal": "Light, Science & Applications",
+  "operations": [
+    {
+      "category": "synthesis",
+      "control_role": null,
+      "device_id": "dev_tube_furnace",
+      "methods_evidence": "GaSb growth temperatures tested: 300 °C, 400 °C, 500 °C (optimal), 600 °C; at 500 °C the film shows substantial Ga-Sb bonds, whereas at 600 °C only Ga-O is observed.",
+      "op_id": "op1_vapor_deposition_gasb_series",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "precursor",
+            "value": "Sb"
+          },
+          "description": "Select Sb vapor precursor",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "growth_temperature_c",
+            "value": 500
+          },
+          "description": "Set optimal 500 C GaSb growth temperature",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Start 500 C GaSb growth",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 3
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_synthesis"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_temp_ctrl_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_gasb_temp_ctrl_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "precursor",
+            "value": "Sb"
+          },
+          "description": "Select Sb precursor for temperature comparison",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "growth_temperature_c",
+            "value": 300
+          },
+          "description": "Test 300 C growth temperature control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Run 300 C control step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "growth_temperature_c",
+            "value": 400
+          },
+          "description": "Test 400 C growth temperature control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Run 400 C control step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "growth_temperature_c",
+            "value": 600
+          },
+          "description": "Test 600 C growth temperature control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Run 600 C control step",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_gasb_temp_ctrl_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_temp_ctrl_wafer",
+            "station_id": "ws_synthesis"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gasb_500c_wafer",
+        "spec_gasb_temp_ctrl_wafer"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Grow GaSb at 500 C and run 300/400/600 C temperature series"
+    },
+    {
+      "category": "synthesis",
+      "control_role": "negative_control",
+      "device_id": "dev_tube_furnace",
+      "methods_evidence": "Spin-coated GaOx film (negative control lacking free metal Ga, on which GaSb film cannot grow at any temperature).",
+      "op_id": "op2_spincoat_negative_control_growth",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op1_vapor_deposition_gasb_series"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "precursor",
+            "value": "Sb"
+          },
+          "description": "Select Sb precursor for negative control",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "key": "growth_temperature_c",
+            "value": 500
+          },
+          "description": "Test spin-coated GaOx at 500 C",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_tube_furnace"
+          },
+          "description": "Run negative control deposition at 500 C",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace",
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control",
+            "station_id": "ws_synthesis"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_tube_furnace"
+          },
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_spincoat_gaox_control"
+      ],
+      "station_id": "ws_synthesis",
+      "title": "Test spin-coated GaOx negative control under 500 C vapor deposition"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_xrd",
+      "methods_evidence": "The crystal phase and phase purity of the as-prepared films are verified by XRD (D8 Advance, Bruker).",
+      "op_id": "op3_xrd_phase_verification",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_xrd"
+      ],
+      "requires_ops": [
+        "op1_vapor_deposition_gasb_series",
+        "op2_spincoat_negative_control_growth"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_xrd"
+          },
+          "description": "Align XRD goniometer with reference standard",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire GaSb XRD crystal phase pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "station_id": "ws_synthesis"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_xrd"
+          },
+          "description": "Acquire spin-coated control XRD pattern",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd",
+            "object_id": "spec_spincoat_gaox_control"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_spincoat_gaox_control",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_xrd"
+          },
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_calibration_standard",
+        "spec_gasb_500c_wafer",
+        "spec_spincoat_gaox_control"
+      ],
+      "station_id": "ws_struct_char",
+      "title": "Align XRD and verify crystal phase purity of GaSb and control wafers"
+    },
+    {
+      "category": "characterization",
+      "control_role": null,
+      "device_id": "dev_afm",
+      "methods_evidence": "The morphologies and heights of the as-prepared films are characterized by AFM (Dimension Icon). Film thicknesses (GaSe/GaAs/GaAsSb): 204/92/173 nm; RMS roughnesses: 19.1/10.8/9.21 nm.",
+      "op_id": "op4_afm_morphology_thickness",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_afm"
+      ],
+      "requires_ops": [
+        "op3_xrd_phase_verification"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "ALIGN",
+            "device_id": "dev_afm"
+          },
+          "description": "Align AFM cantilever on calibration standard",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "button": "CAPTURE",
+            "device_id": "dev_afm"
+          },
+          "description": "Capture AFM surface morphology and height profile",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "duration_s": 2
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_struct_char"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_afm"
+          },
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_calibration_standard",
+        "spec_gasb_500c_wafer"
+      ],
+      "station_id": "ws_struct_char",
+      "title": "Align AFM and measure thin-film morphology and height"
+    },
+    {
+      "category": "fabrication",
+      "control_role": null,
+      "device_id": "dev_evaporator",
+      "methods_evidence": "A copper grid is placed on the top of the as-prepared films as a shadow mask for resist-free metal evaporation. A 50 nm thick Ni film is deposited as contact metal via e-beam evaporation.",
+      "op_id": "op5_shadow_mask_ni_evaporation",
+      "requires_background_of": [],
+      "requires_calibration_of": [],
+      "requires_ops": [
+        "op4_afm_morphology_thickness"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "tool_cu_shadow_mask"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "object_id": "tool_cu_shadow_mask",
+            "station_id": "ws_fab_measure"
+          },
+          "description": "Align copper grid shadow mask on wafer",
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "skill": "close"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "contact_metal",
+            "value": "Ni"
+          },
+          "description": "Select Ni contact metal target",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "thickness_nm",
+            "value": 50
+          },
+          "description": "Set Ni contact thickness to 50 nm",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "key": "shadow_mask",
+            "value": "copper_grid"
+          },
+          "description": "Set copper grid shadow mask mode",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "START",
+            "device_id": "dev_evaporator"
+          },
+          "description": "Deposit 50 nm Ni contact metal",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "duration_s": 2.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "skill": "open"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "device_id": "dev_evaporator"
+          },
+          "skill": "close"
+        }
+      ],
+      "specimen_ids": [
+        "spec_gasb_500c_wafer"
+      ],
+      "station_id": "ws_fab_measure",
+      "title": "Place copper grid shadow mask and deposit 50 nm Ni electrodes"
+    },
+    {
+      "category": "measurement",
+      "control_role": null,
+      "device_id": "dev_prober",
+      "methods_evidence": "Electrical and photodetection performance is characterized by a standard electrical probe station and semiconductor analyzer (Agilent B1500A) and SourceMeter (Keithley 2602B). Bias: 1 V; VGS pulses: 5 to 20 V; PPF interval Δt: 50 ms; laser intensity: 0.57 mW·mm^-2 calibrated by power meter.",
+      "op_id": "op6_electrical_photodetection_test",
+      "requires_background_of": [],
+      "requires_calibration_of": [
+        "dev_prober"
+      ],
+      "requires_ops": [
+        "op5_shadow_mask_ni_evaporation"
+      ],
+      "skills": [
+        {
+          "args": {
+            "station_id": "ws_struct_char"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "navigate"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_intensity_mw_mm2",
+            "value": 0.57
+          },
+          "description": "Set calibration laser intensity to 0.57 mW/mm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "CAL",
+            "device_id": "dev_prober"
+          },
+          "description": "Calibrate electrical prober and optical power meter",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 1.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_calibration_standard"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_calibration_standard",
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "place"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "pick"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "mount"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "drain_bias_v",
+            "value": 1
+          },
+          "description": "Set measurement bias to 1 V",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "vgs_pulse_max_v",
+            "value": 20
+          },
+          "description": "Set VGS pulse amplitude up to 20 V (5-20 V)",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "ppf_interval_ms",
+            "value": 50
+          },
+          "description": "Set PPF pulse interval to 50 ms",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "key": "laser_intensity_mw_mm2",
+            "value": 0.57
+          },
+          "description": "Set diode laser intensity to 0.57 mW/mm^2",
+          "skill": "set_parameter"
+        },
+        {
+          "args": {
+            "button": "ACQUIRE",
+            "device_id": "dev_prober"
+          },
+          "description": "Acquire transistor, PPF, and photoresponse data",
+          "skill": "press_button"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "duration_s": 2.5
+          },
+          "skill": "wait_process"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober"
+          },
+          "skill": "read_instrument"
+        },
+        {
+          "args": {
+            "device_id": "dev_prober",
+            "object_id": "spec_gasb_500c_wafer"
+          },
+          "skill": "unmount"
+        },
+        {
+          "args": {
+            "object_id": "spec_gasb_500c_wafer",
+            "station_id": "ws_fab_measure"
+          },
+          "skill": "place"
+        }
+      ],
+      "specimen_ids": [
+        "spec_calibration_standard",
+        "spec_gasb_500c_wafer"
+      ],
+      "station_id": "ws_fab_measure",
+      "title": "Calibrate laser power and measure electrical, PPF, and photodetection response"
+    }
+  ],
+  "paper_id": "p_pmc12867999_ga_thin_film",
+  "pmcid": "PMC12867999",
+  "required_controls": [
+    "negative_control"
+  ],
+  "specimens": [
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": false,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "As-exfoliated GaOx interfacial film wafer (500 C GaSb)",
+      "specimen_id": "spec_gasb_500c_wafer"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "As-exfoliated GaOx wafer for 300/400/600 C temperature series",
+      "specimen_id": "spec_gasb_temp_ctrl_wafer"
+    },
+    {
+      "initial_station_id": "ws_synthesis",
+      "is_control": true,
+      "is_reference": false,
+      "kind": "wafer_disc",
+      "mass_kg": 0.05,
+      "name": "Spin-coated GaOx negative control wafer (no free metal Ga)",
+      "specimen_id": "spec_spincoat_gaox_control"
+    },
+    {
+      "initial_station_id": "ws_struct_char",
+      "is_control": false,
+      "is_reference": true,
+      "kind": "gold_reference",
+      "mass_kg": 0.03,
+      "name": "Reference calibration standard coupon",
+      "specimen_id": "spec_calibration_standard"
+    }
+  ],
+  "stations": [
+    "ws_synthesis",
+    "ws_struct_char",
+    "ws_fab_measure"
+  ],
+  "title": "Induced fit growth of Ga-based semiconductor thin films for brain-inspired electronics and optoelectronics",
+  "tools": [
+    {
+      "home_station_id": "ws_fab_measure",
+      "kind": "shadow_mask",
+      "name": "Copper grid shadow mask",
+      "tool_id": "tool_cu_shadow_mask"
+    }
+  ],
+  "year": 2026,
+  "provenance": {
+    "framework": "ScienceGym-Antigravity-5Agent-v1",
+    "model_tier": "flash",
+    "round_1_passed": true,
+    "repair_rounds": 0,
+    "critic_refined": true,
+    "critic_approved": false,
+    "critic_fidelity_score": 2,
+    "critic_anti_template_score": 3,
+    "verification_metrics": {
+      "paper_id": "p_pmc12867999_ga_thin_film",
+      "pmcid": "PMC12867999",
+      "discipline": "electronics_devices",
+      "stations": 3,
+      "devices": 5,
+      "specimens": 4,
+      "operations": 6,
+      "raw_skill_steps": 149,
+      "modes": {
+        "all_mobile_wheeled_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 120.51,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_mobile_manipulator": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 135.61,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "all_mobile_legged_humanoid": {
+          "passed": true,
+          "steps": 161,
+          "sim_time_s": 152.13,
+          "collisions": 0,
+          "failure_reason": null
+        },
+        "hybrid_workcell": {
+          "passed": true,
+          "steps": 165,
+          "sim_time_s": 130.5,
+          "collisions": 0,
+          "failure_reason": null
+        }
+      },
+      "hybrid_plan": {
+        "deployment_mode": "hybrid_workcell",
+        "mobile_embodiment": "wheeled_humanoid",
+        "fixed_stations": [
+          "ws_struct_char",
+          "ws_synthesis"
+        ],
+        "flexible_stations": [
+          "ws_fab_measure"
+        ],
+        "station_owner": {
+          "ws_struct_char": "fixed_0",
+          "ws_synthesis": "fixed_1",
+          "ws_fab_measure": "mobile_0"
+        },
+        "robot_count": 3,
+        "fixed_arm_count": 2,
+        "handoff_count": 6,
+        "fixed_step_count": 109,
+        "mobile_step_count": 46,
+        "fixed_step_ratio": 0.7032
+      }
+    }
+  }
+}

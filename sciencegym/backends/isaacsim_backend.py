@@ -1,12 +1,13 @@
-"""Isaac Sim / OpenUSD physics backend compiling LabSceneIR + BaseEmbodiment to USD.
+"""Isaac Sim / OpenUSD physics backend compiling LabSceneIR + single/multi-robot deployments to USD.
 
-Supports two seamless modes:
+Supports:
   1. Live Isaac Sim 4.5 / 5.1 PhysX 5 execution (when run inside Isaac Sim's python.sh),
      binding UsdPhysics.MaterialAPI BEFORE world.reset() to explicitly prevent silent
      default-friction fallback (RoboDojo Issue #83), plus heterogeneous parallel stage
      composition across multiple distinct paper environments.
-  2. Portable OpenUSD ASCII (.usda) exporter & verifier (runs anywhere with zero GPU
-     dependency) so every LabSceneIR compiles to valid inspectable USD scenes.
+  2. Multi-robot dual deployment modes (`all_mobile` & `hybrid_workcell` with fixed Franka arms,
+     mobile/humanoid couriers, and explicit handoff bay prims).
+  3. Portable OpenUSD ASCII (.usda) exporter & verifier (runs anywhere with zero GPU dependency).
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import numpy as np
 
 from sciencegym.backends.base import RuntimePhysicsAudit, SimBackend
 from sciencegym.embodiments.base import BaseEmbodiment
+from sciencegym.embodiments.catalog import create_embodiment
 from sciencegym.schema.lab_scene import LabSceneIR
 
 
@@ -31,9 +33,8 @@ def compile_scene_to_usda(
     root_prefix: str = '/World',
     origin_offset_xy: tuple[float, float] = (0.0, 0.0),
 ) -> str:
-    """Compile LabSceneIR + BaseEmbodiment to valid OpenUSD ASCII (.usda) with pre-bound PhysicsMaterials."""
+    """Compile LabSceneIR + single or multi-robot deployment to valid OpenUSD ASCII (.usda)."""
     ox0, oy0 = origin_offset_xy
-    sx, sy = scene_ir.robot_spawn_xy
     lines = [
         '#usda 1.0',
         '(',
@@ -43,6 +44,7 @@ def compile_scene_to_usda(
         ')',
         '',
         'def Xform "World" {',
+        f'    custom string sciencegym:deployment_mode = "{scene_ir.deployment_mode}"',
         '    def PhysicsScene "physicsScene" {',
         '        vector3f physics:gravityDirection = (0, 0, -1)',
         '        float physics:gravityMagnitude = 9.81',
@@ -50,7 +52,6 @@ def compile_scene_to_usda(
         '    def Scope "PhysicsMaterials" {',
     ]
 
-    # Pre-declare every entity PhysicsMaterial so bindings exist BEFORE PhysX parsing!
     for ent, fric in sorted(scene_ir.expected_friction_by_entity.items()):
         mp = f'Mat_{_safe_prim(ent)}'
         lines.extend([
@@ -62,9 +63,8 @@ def compile_scene_to_usda(
         ])
     lines.append('    }')
 
-    # Floor collider with pre-bound PhysicsMaterial
     lines.extend([
-        f'    def Cube "floor" (prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]) {{',
+        '    def Cube "floor" (prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]) {',
         '        double size = 1',
         f'        double3 xformOp:translate = ({ox0:.4f}, {oy0:.4f}, -0.05)',
         f'        double3 xformOp:scale = ({scene_ir.room_size_m[0]:.3f}, {scene_ir.room_size_m[1]:.3f}, 0.1)',
@@ -73,7 +73,6 @@ def compile_scene_to_usda(
         '    }',
     ])
 
-    # Benches
     for b in scene_ir.benches:
         bp = _safe_prim(b.bench_id)
         bx, by, bz = b.position_m
@@ -87,7 +86,18 @@ def compile_scene_to_usda(
             '    }',
         ])
 
-    # Devices (+ revolute lid metadata)
+    for st_id, (hx_p, hy_p, hz_p) in scene_ir.handoff_zones.items():
+        hp = _safe_prim(f'HandoffBay_{st_id}')
+        lines.extend([
+            f'    def Cube "{hp}" {{',
+            '        double size = 1',
+            f'        double3 xformOp:translate = ({hx_p + ox0:.4f}, {hy_p + oy0:.4f}, {hz_p + 0.002:.4f})',
+            '        double3 xformOp:scale = (0.19, 0.15, 0.004)',
+            '        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]',
+            f'        custom string sciencegym:handoff_station = "{st_id}"',
+            '    }',
+        ])
+
     for dev in scene_ir.devices:
         dp = _safe_prim(dev.device_id)
         dx, dy, dz = dev.position_m
@@ -103,7 +113,6 @@ def compile_scene_to_usda(
             '    }',
         ])
 
-    # Dynamic rigid-body specimens & tools
     for obj in scene_ir.objects:
         op = _safe_prim(obj.object_id)
         px, py, pz = obj.position_m
@@ -119,18 +128,34 @@ def compile_scene_to_usda(
             '    }',
         ])
 
-    # Heterogeneous robot root prim
-    lines.extend([
-        f'    def Xform "Robot_{_safe_prim(embodiment.spec.embodiment_id)}" {{',
-        f'        double3 xformOp:translate = ({sx + ox0:.4f}, {sy + oy0:.4f}, 0.0)',
-        '        uniform token[] xformOpOrder = ["xformOp:translate"]',
-        f'        custom string sciencegym:morphology = "{embodiment.spec.morphology}"',
-        f'        custom bool sciencegym:can_navigate = {"true" if embodiment.spec.can_navigate else "false"}',
-        f'        custom double sciencegym:reach_radius_m = {embodiment.spec.reach_radius_m:.3f}',
-        '    }',
-        '}',
-        '',
-    ])
+    if scene_ir.robots:
+        for rp in scene_ir.robots:
+            remb = create_embodiment(rp.embodiment_id)
+            rx, ry = rp.spawn_xy
+            lines.extend([
+                f'    def Xform "Robot_{_safe_prim(rp.robot_id)}_{_safe_prim(rp.embodiment_id)}" {{',
+                f'        double3 xformOp:translate = ({rx + ox0:.4f}, {ry + oy0:.4f}, 0.0)',
+                '        uniform token[] xformOpOrder = ["xformOp:translate"]',
+                f'        custom string sciencegym:robot_id = "{rp.robot_id}"',
+                f'        custom string sciencegym:role = "{rp.role}"',
+                f'        custom string sciencegym:morphology = "{remb.spec.morphology}"',
+                f'        custom bool sciencegym:can_navigate = {"true" if remb.spec.can_navigate else "false"}',
+                f'        custom double sciencegym:reach_radius_m = {remb.spec.reach_radius_m:.3f}',
+                '    }',
+            ])
+    else:
+        sx, sy = scene_ir.robot_spawn_xy
+        lines.extend([
+            f'    def Xform "Robot_{_safe_prim(embodiment.spec.embodiment_id)}" {{',
+            f'        double3 xformOp:translate = ({sx + ox0:.4f}, {sy + oy0:.4f}, 0.0)',
+            '        uniform token[] xformOpOrder = ["xformOp:translate"]',
+            f'        custom string sciencegym:morphology = "{embodiment.spec.morphology}"',
+            f'        custom bool sciencegym:can_navigate = {"true" if embodiment.spec.can_navigate else "false"}',
+            f'        custom double sciencegym:reach_radius_m = {embodiment.spec.reach_radius_m:.3f}',
+            '    }',
+        ])
+
+    lines.extend(['}', ''])
     return '\n'.join(lines)
 
 
@@ -166,7 +191,9 @@ def build_heterogeneous_parallel_usda(
             f'        double3 xformOp:translate = ({ox:.2f}, {oy:.2f}, 0.0)',
             '        uniform token[] xformOpOrder = ["xformOp:translate"]',
             f'        custom string sciencegym:scene_id = "{scene_ir.scene_id}"',
+            f'        custom string sciencegym:deployment_mode = "{scene_ir.deployment_mode}"',
             f'        custom string sciencegym:embodiment_id = "{emb.spec.embodiment_id}"',
+            f'        custom int sciencegym:robot_count = {max(1, len(scene_ir.robots))}',
             f'        custom int sciencegym:device_count = {len(scene_ir.devices)}',
             f'        custom int sciencegym:object_count = {len(scene_ir.objects)}',
             '    }',
@@ -176,7 +203,7 @@ def build_heterogeneous_parallel_usda(
 
 
 class IsaacSimBackend(SimBackend):
-    """Isaac Sim 4.5 / 5.1 PhysX backend with pre-init USD material binding & anti-Issue-#83 audit."""
+    """Isaac Sim 4.5 / 5.1 PhysX backend with pre-init USD material binding & multi-robot support."""
 
     name = 'isaacsim'
 
@@ -191,22 +218,30 @@ class IsaacSimBackend(SimBackend):
         self._stage: Any = None
         self._prim_paths: dict[str, str] = {}
         self.sim_time_s: float = 0.0
-        self.base_xy: np.ndarray = np.zeros(2)
-        self.base_yaw: float = 0.0
-        self.ee_xyz: np.ndarray = np.array([0.0, 0.0, 1.0])
-        self.held_object_ids: list[str] = []
+        self._primary_robot_id: str = 'robot_0'
+        self._robots: dict[str, dict[str, Any]] = {}
         self.object_positions: dict[str, np.ndarray] = {}
         self.lid_angles: dict[str, float] = {}
 
+    def _resolve_rid(self, robot_id: str | None) -> str:
+        if robot_id is not None and robot_id in self._robots:
+            return robot_id
+        return self._primary_robot_id
+
+    @property
+    def held_object_ids(self) -> list[str]:
+        out: list[str] = []
+        for r in self._robots.values():
+            out.extend(r['held_object_ids'])
+        return out
+
     def _try_build_live_usd_stage(self) -> bool:
-        """Attempt live Isaac Sim / pxr OpenUSD stage construction with pre-init PhysicsMaterial binding."""
         try:
             from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade
         except Exception:
             return False
 
         assert self.scene_ir is not None and self.embodiment is not None
-        # Check whether live omni.isaac.core World is active (when launched under SimulationApp)
         try:
             import omni.usd
             from omni.isaac.core import World
@@ -216,7 +251,6 @@ class IsaacSimBackend(SimBackend):
             self._stage = stage
             self._live_isaac = True
         except Exception:
-            # Standalone pxr stage (still validates full OpenUSD + UsdPhysics bindings!)
             stage = Usd.Stage.CreateInMemory()
             self._stage = stage
             self._live_isaac = False
@@ -228,8 +262,6 @@ class IsaacSimBackend(SimBackend):
         scene.CreateGravityDirectionAttr().Set(Gf.Vec3f(0.0, 0.0, -1.0))
         scene.CreateGravityMagnitudeAttr().Set(9.81)
 
-        # CRITICAL ANTI-ROBODOJO-ISSUE-#83 STEP:
-        # Create and bind ALL UsdPhysics.MaterialAPI materials BEFORE World.reset() / PhysX registration!
         mat_paths: dict[str, Sdf.Path] = {}
         UsdGeom.Scope.Define(stage, '/World/PhysicsMaterials')
         for ent, fric in self.scene_ir.expected_friction_by_entity.items():
@@ -286,12 +318,39 @@ class IsaacSimBackend(SimBackend):
         self.reset()
 
     def reset(self) -> None:
-        assert self.scene_ir is not None
+        assert self.scene_ir is not None and self.embodiment is not None
         self.sim_time_s = 0.0
-        self.base_xy = np.array(self.scene_ir.robot_spawn_xy, dtype=float)
-        self.base_yaw = float(self.scene_ir.robot_spawn_yaw_rad)
-        self.ee_xyz = np.array([self.base_xy[0], self.base_xy[1] + 0.25, 1.05], dtype=float)
-        self.held_object_ids = []
+        self._robots = {}
+        if self.scene_ir.robots:
+            prim_idx = next((i for i, rp in enumerate(self.scene_ir.robots) if rp.role != 'fixed_workcell'), 0)
+            self._primary_robot_id = self.scene_ir.robots[prim_idx].robot_id
+            for rp in self.scene_ir.robots:
+                remb = create_embodiment(rp.embodiment_id)
+                remb.bind_spawn(rp.spawn_xy)
+                bxy = np.array(rp.spawn_xy, dtype=float)
+                self._robots[rp.robot_id] = {
+                    'embodiment': remb,
+                    'role': rp.role,
+                    'mount_mode': rp.mount_mode,
+                    'base_xy': bxy,
+                    'base_yaw': float(rp.spawn_yaw_rad),
+                    'ee_xyz': np.array([bxy[0], bxy[1] + (0.25 if rp.mount_mode != 'rear_pedestal' else -0.25), 1.05], dtype=float),
+                    'held_object_ids': [],
+                    'nav_distance_m': 0.0,
+                }
+        else:
+            self._primary_robot_id = 'robot_0'
+            bxy = np.array(self.scene_ir.robot_spawn_xy, dtype=float)
+            self._robots['robot_0'] = {
+                'embodiment': self.embodiment,
+                'role': 'mobile_generalist' if self.embodiment.spec.can_navigate else 'fixed_workcell',
+                'mount_mode': 'floor',
+                'base_xy': bxy,
+                'base_yaw': float(self.scene_ir.robot_spawn_yaw_rad),
+                'ee_xyz': np.array([bxy[0], bxy[1] + 0.25, 1.05], dtype=float),
+                'held_object_ids': [],
+                'nav_distance_m': 0.0,
+            }
         self.object_positions = {
             o.object_id: np.array(o.position_m, dtype=float) for o in self.scene_ir.objects
         }
@@ -312,79 +371,97 @@ class IsaacSimBackend(SimBackend):
         except Exception:
             pass
 
-    def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None) -> dict[str, Any]:
-        assert self.embodiment is not None
-        ok, msg = self.embodiment.can_move_base_to(target_xy)
+    def move_base(self, target_xy: tuple[float, float], target_yaw: float | None = None, *, robot_id: str | None = None) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        ok, msg = emb.can_move_base_to(target_xy)
         if not ok:
             return {'ok': False, 'error': msg}
         dst = np.array(target_xy, dtype=float)
-        dur = self.embodiment.navigation_duration_s((float(self.base_xy[0]), float(self.base_xy[1])), target_xy)
-        delta = dst - self.base_xy
-        self.base_xy = dst
-        self.ee_xyz[:2] += delta
-        for oid in self.held_object_ids:
+        dur = emb.navigation_duration_s((float(r['base_xy'][0]), float(r['base_xy'][1])), target_xy)
+        delta = dst - r['base_xy']
+        r['nav_distance_m'] += float(np.linalg.norm(delta))
+        r['base_xy'] = dst
+        r['ee_xyz'][:2] += delta
+        for oid in r['held_object_ids']:
             self.object_positions[oid][:2] += delta
             self._sync_live_object_pose(oid, self.object_positions[oid])
         if target_yaw is not None:
-            self.base_yaw = float(target_yaw)
+            r['base_yaw'] = float(target_yaw)
         self.step_physics(dur)
-        return {'ok': True, 'duration_s': dur, 'base_xy': self.base_xy.tolist()}
+        return {'ok': True, 'duration_s': dur, 'robot_id': rid, 'base_xy': r['base_xy'].tolist()}
 
-    def move_ee(self, target_xyz: tuple[float, float, float]) -> dict[str, Any]:
-        assert self.embodiment is not None
-        ok, msg = self.embodiment.can_reach((float(self.base_xy[0]), float(self.base_xy[1])), target_xyz)
+    def move_ee(self, target_xyz: tuple[float, float, float], *, robot_id: str | None = None) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        ok, msg = emb.can_reach((float(r['base_xy'][0]), float(r['base_xy'][1])), target_xyz)
         if not ok:
             return {'ok': False, 'error': msg}
         dst = np.array(target_xyz, dtype=float)
-        dist = float(np.linalg.norm(dst - self.ee_xyz))
-        dur = dist / max(0.2, self.embodiment.spec.manip_speed_mps)
-        self.ee_xyz = dst
-        for idx, oid in enumerate(self.held_object_ids):
+        dist = float(np.linalg.norm(dst - r['ee_xyz']))
+        dur = dist / max(0.2, emb.spec.manip_speed_mps)
+        r['ee_xyz'] = dst
+        for idx, oid in enumerate(r['held_object_ids']):
             self.object_positions[oid] = dst + np.array([0.05 * idx, 0.0, -0.04])
             self._sync_live_object_pose(oid, self.object_positions[oid])
         self.step_physics(dur)
-        return {'ok': True, 'duration_s': dur, 'ee_xyz': self.ee_xyz.tolist()}
+        return {'ok': True, 'duration_s': dur, 'robot_id': rid, 'ee_xyz': r['ee_xyz'].tolist()}
 
-    def attach_object(self, object_id: str) -> dict[str, Any]:
-        assert self.scene_ir is not None and self.embodiment is not None
+    def attach_object(self, object_id: str, *, robot_id: str | None = None) -> dict[str, Any]:
+        assert self.scene_ir is not None
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
         if object_id not in self.object_positions:
             return {'ok': False, 'error': f'Unknown object_id={object_id!r}'}
-        if len(self.held_object_ids) >= self.embodiment.spec.num_arms and object_id not in self.held_object_ids:
-            return {'ok': False, 'error': f'All {self.embodiment.spec.num_arms} arm(s) occupied'}
-        ok_m, msg_m = self.embodiment.can_lift(self.scene_ir.object_map()[object_id].mass_kg)
+        if len(r['held_object_ids']) >= emb.spec.num_arms and object_id not in r['held_object_ids']:
+            return {'ok': False, 'error': f'All {emb.spec.num_arms} arm(s) occupied on {rid}'}
+        ok_m, msg_m = emb.can_lift(self.scene_ir.object_map()[object_id].mass_kg)
         if not ok_m:
             return {'ok': False, 'error': msg_m}
         pos = self.object_positions[object_id]
-        res = self.move_ee((float(pos[0]), float(pos[1]), float(pos[2]) + 0.045))
+        res = self.move_ee((float(pos[0]), float(pos[1]), float(pos[2]) + 0.045), robot_id=rid)
         if not res['ok']:
             return res
-        if object_id not in self.held_object_ids:
-            self.held_object_ids.append(object_id)
+        if object_id not in r['held_object_ids']:
+            r['held_object_ids'].append(object_id)
         self.step_physics(0.2)
-        return {'ok': True, 'held': list(self.held_object_ids)}
+        return {'ok': True, 'held': self.held_object_ids, 'robot_id': rid}
 
-    def detach_object(self, object_id: str, place_xyz: tuple[float, float, float]) -> dict[str, Any]:
-        if object_id not in self.held_object_ids:
-            return {'ok': False, 'error': f'Object {object_id!r} is not currently held'}
-        res = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), float(place_xyz[2]) + 0.045))
+    def detach_object(self, object_id: str, place_xyz: tuple[float, float, float], *, robot_id: str | None = None) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        if object_id not in self._robots[rid]['held_object_ids'] and robot_id is None:
+            for cand_rid, cr in self._robots.items():
+                if object_id in cr['held_object_ids']:
+                    rid = cand_rid
+                    break
+        r = self._robots[rid]
+        if object_id not in r['held_object_ids']:
+            return {'ok': False, 'error': f'Object {object_id!r} is not currently held by {rid!r}'}
+        res = self.move_ee((float(place_xyz[0]), float(place_xyz[1]), float(place_xyz[2]) + 0.045), robot_id=rid)
         if not res['ok']:
             return res
-        self.held_object_ids.remove(object_id)
+        r['held_object_ids'].remove(object_id)
         self.object_positions[object_id] = np.array(place_xyz, dtype=float)
         self._sync_live_object_pose(object_id, self.object_positions[object_id])
         self.step_physics(0.2)
-        return {'ok': True, 'placed_xyz': list(place_xyz)}
+        return {'ok': True, 'placed_xyz': list(place_xyz), 'robot_id': rid}
 
-    def set_device_lid(self, device_id: str, open_fraction: float) -> dict[str, Any]:
+    def set_device_lid(self, device_id: str, open_fraction: float, *, robot_id: str | None = None) -> dict[str, Any]:
         assert self.scene_ir is not None
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
         dev = self.scene_ir.device_map()[device_id]
-        target = (dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.35, dev.position_m[2] + dev.size_m[2] * 0.55)
-        res = self.move_ee(target)
+        side_sign = 1.0 if r['mount_mode'] == 'rear_pedestal' else -1.0
+        target = (dev.position_m[0], dev.position_m[1] + side_sign * dev.size_m[1] * 0.42, dev.position_m[2] + dev.size_m[2] * 0.55)
+        res = self.move_ee(target, robot_id=rid)
         if not res['ok']:
             return res
         self.lid_angles[device_id] = max(0.0, min(1.0, float(open_fraction))) * dev.lid_open_angle_rad
         self.step_physics(0.3)
-        return {'ok': True, 'lid_angle_rad': self.lid_angles[device_id]}
+        return {'ok': True, 'lid_angle_rad': self.lid_angles[device_id], 'robot_id': rid}
 
     def step_physics(self, duration_s: float) -> None:
         self.sim_time_s += max(0.0, float(duration_s))
@@ -396,14 +473,28 @@ class IsaacSimBackend(SimBackend):
     def get_sim_time_s(self) -> float:
         return self.sim_time_s
 
-    def get_robot_state(self) -> dict[str, Any]:
+    def get_robot_state(self, *, robot_id: str | None = None) -> dict[str, Any]:
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
         return {
-            'base_xy': self.base_xy.tolist(),
-            'base_yaw_rad': self.base_yaw,
-            'ee_xyz': self.ee_xyz.tolist(),
-            'held_object_ids': list(self.held_object_ids),
-            'embodiment_id': self.embodiment.spec.embodiment_id if self.embodiment else '',
+            'robot_id': rid,
+            'base_xy': r['base_xy'].tolist(),
+            'base_yaw_rad': r['base_yaw'],
+            'ee_xyz': r['ee_xyz'].tolist(),
+            'held_object_ids': self.held_object_ids,
+            'embodiment_id': r['embodiment'].spec.embodiment_id,
             'live_isaac_physx': self._live_isaac,
+            'robots': {
+                k: {
+                    'embodiment_id': rv['embodiment'].spec.embodiment_id,
+                    'role': rv['role'],
+                    'mount_mode': rv['mount_mode'],
+                    'base_xy': rv['base_xy'].tolist(),
+                    'held_object_ids': list(rv['held_object_ids']),
+                    'nav_distance_m': round(float(rv['nav_distance_m']), 3),
+                }
+                for k, rv in self._robots.items()
+            },
         }
 
     def get_object_position(self, object_id: str) -> tuple[float, float, float]:
@@ -417,7 +508,6 @@ class IsaacSimBackend(SimBackend):
         return np.full((120, 160, 3), 230, dtype=np.uint8)
 
     def audit_runtime_physics(self) -> RuntimePhysicsAudit:
-        """Directly verify bound UsdPhysics.MaterialAPI friction on live USD stage (anti-Issue-#83)."""
         assert self.scene_ir is not None
         mismatches = []
         if self._stage is not None:
@@ -441,7 +531,6 @@ class IsaacSimBackend(SimBackend):
             version = 'isaacsim-physx-live' if self._live_isaac else 'openusd-pxr'
             notes = 'Live USD MaterialBindingAPI(physics) pre-registration verification passed (RoboDojo Issue #83 guarded)'
         else:
-            # Verify exported USDA string contains exact pre-bound friction values for every entity
             for ent, exp_f in self.scene_ir.expected_friction_by_entity.items():
                 token = f'float physics:staticFriction = {exp_f:.4f}'
                 bind_tok = f'rel material:binding:physics = </World/PhysicsMaterials/Mat_{_safe_prim(ent)}>'
