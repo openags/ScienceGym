@@ -98,6 +98,24 @@ def run_oracle(
             failure = f'{op_id}/complete_op: {info["error"]}'
             break
 
+    # Autonomous public-observation closeout check: close any instrument lid left open (e.g., mid-run perturbation)
+    if failure is None:
+        dmap = env.scene_ir.device_map()
+        st_owners = env.deployment_plan.get('station_owner', {})
+        for did, dev_obs in list(obs['devices'].items()):
+            if dev_obs.get('lid_open') and did in dmap:
+                st_id = dmap[did].bench_id
+                owner = st_owners.get(st_id)
+                if owner is None or owner == 'mobile_0':
+                    obs, _, _, _, info = env.step({'skill': 'navigate', 'args': {'station_id': st_id}, 'robot_id': owner})
+                    if not info['step_result']['ok']:
+                        failure = f'closeout/navigate: {info["error"]}'
+                        break
+                obs, _, _, _, info = env.step({'skill': 'close', 'args': {'device_id': did}, 'robot_id': owner})
+                if not info['step_result']['ok']:
+                    failure = f'closeout/close: {info["error"]}'
+                    break
+
     report: VerificationReport = env.verify()
     passed = bool(report.passed and failure is None)
     if failure is None and not report.passed:

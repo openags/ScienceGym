@@ -1171,6 +1171,34 @@ class MuJoCoBackend(SimBackend):
         self._drive_arm_to_xyz(aname, target_xyz, dur, robot_id=rid, collision_free=True)
         return {'ok': True, 'duration_s': dur, 'robot_id': rid, 'ee_xyz': self.d.site_xpos[r['arms'][aname]['site_id']].tolist()}
 
+    def step_ee_delta(
+        self,
+        target_xyz: tuple[float, float, float],
+        *,
+        arm_name: str | None = None,
+        robot_id: str | None = None,
+        n_sim_steps: int = 6,
+    ) -> dict[str, Any]:
+        """Fast 40 Hz continuous VLA delta-EE step (1 DLS IK solve + 6 real MuJoCo physics steps)."""
+        rid = self._resolve_rid(robot_id)
+        r = self._robots[rid]
+        emb: BaseEmbodiment = r['embodiment']
+        base_xy = (float(self.d.mocap_pos[r['mocap_id']][0]), float(self.d.mocap_pos[r['mocap_id']][1]))
+        ok, msg = emb.can_reach(base_xy, target_xyz)
+        if not ok:
+            return {'ok': False, 'error': msg}
+        aname = arm_name or ('right' if 'right' in r['arms'] else next(iter(r['arms'])))
+        info = r['arms'][aname]
+        q_goal = self._solve_arm_ik(aname, np.asarray(target_xyz, dtype=float), robot_id=rid, max_iter=24)
+        q_start = np.array([self.d.qpos[q] for q in info['qpos_adrs']], dtype=float)
+        for i in range(1, max(2, n_sim_steps) + 1):
+            u = i / max(2, n_sim_steps)
+            q_cmd = q_start + u * (q_goal - q_start)
+            for aid, val in zip(info['act_ids'], q_cmd):
+                self.d.ctrl[aid] = float(val)
+            self._sim_step()
+        return {'ok': True, 'robot_id': rid, 'ee_xyz': self.d.site_xpos[info['site_id']].tolist()}
+
     def attach_object(self, object_id: str, *, robot_id: str | None = None) -> dict[str, Any]:
         import mujoco
 

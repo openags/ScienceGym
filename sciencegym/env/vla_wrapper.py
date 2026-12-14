@@ -88,14 +88,22 @@ class ScienceGymVLAWrapper:
         exterior_camera: str = 'robot_agentview_cam',
         wrist_camera: str = 'arm_r_wrist_cam',
         libero_frame_align: bool = True,
+        robot_id: str | None = None,
     ):
         self.env = env
         self.task = task
         self.image_size = image_size
         self.action_scale_m = action_scale_m
         self.pre_navigate_to_station = pre_navigate_to_station
-        self.exterior_camera = exterior_camera
-        self.wrist_camera = wrist_camera
+        self.robot_id = robot_id
+        self.is_rear_robot = self.env._is_rear_robot(robot_id) if hasattr(self.env, '_is_rear_robot') else False
+        # Resolve per-robot cameras cleanly in multi-robot hybrid_workcell scenes
+        if robot_id and hasattr(self.env.backend, '_primary_robot_id') and robot_id != self.env.backend._primary_robot_id:
+            self.exterior_camera = f'{robot_id}_{exterior_camera}' if not exterior_camera.startswith(f'{robot_id}_') else exterior_camera
+            self.wrist_camera = f'{robot_id}_{wrist_camera}' if not wrist_camera.startswith(f'{robot_id}_') else wrist_camera
+        else:
+            self.exterior_camera = exterior_camera
+            self.wrist_camera = wrist_camera
         self.libero_frame_align = libero_frame_align
 
         self.step_idx: int = 0
@@ -118,10 +126,12 @@ class ScienceGymVLAWrapper:
                 return np.array(self.env.backend.get_object_position(self.task.target_object_id), dtype=float)
         if self.task.task_kind == 'open_lid' and self.task.target_device_id:
             dev = self.env.scene_ir.device_map()[self.task.target_device_id]
-            return np.array([dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.35, dev.position_m[2] + dev.size_m[2] * 0.52])
+            sy = 0.35 if self.is_rear_robot else -0.35
+            return np.array([dev.position_m[0], dev.position_m[1] + dev.size_m[1] * sy, dev.position_m[2] + dev.size_m[2] * 0.52])
         if self.task.task_kind == 'press_button' and self.task.target_device_id:
             dev = self.env.scene_ir.device_map()[self.task.target_device_id]
-            return np.array([dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.45, dev.position_m[2] + 0.02])
+            sy = 0.45 if self.is_rear_robot else -0.45
+            return np.array([dev.position_m[0], dev.position_m[1] + dev.size_m[1] * sy, dev.position_m[2] + 0.02])
         if self.task.target_device_id:
             return np.array(self.env.scene_ir.device_map()[self.task.target_device_id].position_m, dtype=float)
         return np.array([0.0, 0.5, 0.9], dtype=float)
@@ -137,13 +147,14 @@ class ScienceGymVLAWrapper:
         self.action_norms = []
 
         # In hierarchical VLA mode, mobile/wheeled/legged robots first navigate to the target station
-        if self.pre_navigate_to_station and self.task.station_id:
+        if self.pre_navigate_to_station and self.task.station_id and not self.is_rear_robot:
             if self.env.embodiment.spec.can_navigate or self.env.embodiment.spec.rail_span_x_m > 0.0:
-                self.env.step({'skill': 'navigate', 'args': {'station_id': self.task.station_id}})
+                self.env.step({'skill': 'navigate', 'args': {'station_id': self.task.station_id}, 'robot_id': self.robot_id})
         # Position EE at clean LIBERO-like ready hover above active workbench center
-        st0 = self.env.backend.get_robot_state()
+        st0 = self.env.backend.get_robot_state(robot_id=self.robot_id)
         bxy = st0['base_xy']
-        self.env.backend.move_ee((float(bxy[0]), float(bxy[1]) + 0.44, 1.04))
+        fwd = -0.42 if self.is_rear_robot else 0.44
+        self.env.backend.move_ee((float(bxy[0]), float(bxy[1]) + fwd, 1.08 if self.is_rear_robot else 1.04), robot_id=self.robot_id)
         if self.task.target_object_id:
             self.initial_obj_pos = np.array(self.env.backend.get_object_position(self.task.target_object_id), dtype=float)
         else:
@@ -152,16 +163,16 @@ class ScienceGymVLAWrapper:
 
     def get_vla_observation(self) -> dict[str, Any]:
         """Return exact openpi / pi05_libero observation dictionary."""
-        st = self.env.backend.get_robot_state()
+        st = self.env.backend.get_robot_state(robot_id=self.robot_id)
         base_xy = np.array(st['base_xy'], dtype=float)
         ee_xyz = np.array(st['ee_xyz'], dtype=float)
         grip_val = 0.005 if st['held_object_ids'] else 0.038
+        fwd_sign = -1.0 if self.is_rear_robot else 1.0
         if self.libero_frame_align:
-            # Exact 90-deg Z alignment to LIBERO robosuite world frame (matching pi05_libero norm_stats):
-            # LIBERO +X = forward toward bench (SG +Y), LIBERO +Y = robot left (SG -X), LIBERO +Z = height above floor
+            # Exact alignment to LIBERO robosuite world frame (+X = forward toward bench, +Y = robot left, +Z = up)
             ee_lib = np.array([
-                (ee_xyz[1] - (base_xy[1] + 0.50)),
-                -(ee_xyz[0] - base_xy[0]),
+                fwd_sign * (ee_xyz[1] - (base_xy[1] + fwd_sign * 0.50)),
+                -fwd_sign * (ee_xyz[0] - base_xy[0]),
                 ee_xyz[2],
             ], dtype=np.float32)
             # Nominal downward-facing gripper axis-angle matching pi05_libero norm_stats mean
@@ -230,34 +241,42 @@ class ScienceGymVLAWrapper:
         act = np.asarray(action_7d, dtype=float).reshape(-1)
         assert act.size >= 7, f'Expected >=7 action dims, got {act.size}'
         raw_delta = np.clip(act[:3], -1.0, 1.0) * self.action_scale_m
+        fwd_sign = -1.0 if self.is_rear_robot else 1.0
         if self.libero_frame_align:
-            # Map LIBERO delta [dx_fwd, dy_left, dz_up] -> ScienceGym world [dx_sg=-dy_left, dy_sg=+dx_fwd, dz_sg=+dz_up]
-            delta_xyz = np.array([-raw_delta[1], raw_delta[0], raw_delta[2]], dtype=float)
+            delta_xyz = np.array([-fwd_sign * raw_delta[1], fwd_sign * raw_delta[0], raw_delta[2]], dtype=float)
         else:
             delta_xyz = raw_delta
         grip_cmd = float(act[6])
         self.action_norms.append(float(np.linalg.norm(act[:3])))
 
-        st = self.env.backend.get_robot_state()
+        st = self.env.backend.get_robot_state(robot_id=self.robot_id)
         ee_cur = np.array(st['ee_xyz'], dtype=float)
         base_xy = np.array(st['base_xy'], dtype=float)
-        # Clamp commanded EE target within the embodiment's physical workspace bounds
+        # Resolve active robot's embodiment bounds
+        active_emb = self.env.embodiment
+        if self.robot_id and hasattr(self.env.backend, '_robots') and self.robot_id in self.env.backend._robots:
+            active_emb = self.env.backend._robots[self.robot_id]['embodiment']
         cand_xyz = ee_cur + delta_xyz
-        cand_xyz[2] = float(np.clip(cand_xyz[2], self.env.embodiment.spec.work_height_min_m + 0.01, self.env.embodiment.spec.work_height_max_m - 0.01))
+        cand_xyz[2] = float(np.clip(cand_xyz[2], active_emb.spec.work_height_min_m + 0.01, active_emb.spec.work_height_max_m - 0.01))
         horiz = math.hypot(cand_xyz[0] - base_xy[0], cand_xyz[1] - base_xy[1])
-        max_r = self.env.embodiment.spec.reach_radius_m - 0.02
+        max_r = active_emb.spec.reach_radius_m - 0.02
         if horiz > max_r and horiz > 1e-6:
             scale = max_r / horiz
             cand_xyz[0] = base_xy[0] + (cand_xyz[0] - base_xy[0]) * scale
             cand_xyz[1] = base_xy[1] + (cand_xyz[1] - base_xy[1]) * scale
 
-        if hasattr(self.env.backend, '_set_gripper') and hasattr(self.env.backend, '_arm_info'):
-            primary_arm = 'right' if 'right' in self.env.backend._arm_info else next(iter(self.env.backend._arm_info))
-            self.env.backend._set_gripper(primary_arm, closed=(grip_cmd > 0.15))
-        self.env.backend.move_ee((float(cand_xyz[0]), float(cand_xyz[1]), float(cand_xyz[2])))
+        if hasattr(self.env.backend, '_set_gripper') and hasattr(self.env.backend, '_robots'):
+            rid = self.env.backend._resolve_rid(self.robot_id)
+            arms = self.env.backend._robots[rid]['arms']
+            primary_arm = 'right' if 'right' in arms else next(iter(arms))
+            self.env.backend._set_gripper(rid, primary_arm, closed=(grip_cmd > 0.15))
+        if hasattr(self.env.backend, 'step_ee_delta'):
+            self.env.backend.step_ee_delta((float(cand_xyz[0]), float(cand_xyz[1]), float(cand_xyz[2])), robot_id=self.robot_id)
+        else:
+            self.env.backend.move_ee((float(cand_xyz[0]), float(cand_xyz[1]), float(cand_xyz[2])), robot_id=self.robot_id)
 
         # Physical proximity-triggered interactions driven by the VLA's live EE + gripper command!
-        st_after = self.env.backend.get_robot_state()
+        st_after = self.env.backend.get_robot_state(robot_id=self.robot_id)
         ee_after = np.array(st_after['ee_xyz'], dtype=float)
         held = st_after['held_object_ids']
 
@@ -265,14 +284,14 @@ class ScienceGymVLAWrapper:
         if grip_cmd > 0.15 and self.task.target_object_id and self.task.target_object_id not in held:
             obj_p = np.array(self.env.backend.get_object_position(self.task.target_object_id), dtype=float)
             if float(np.linalg.norm(ee_after - obj_p)) < 0.12:
-                res_g = self.env.backend.attach_object(self.task.target_object_id)
+                res_g = self.env.backend.attach_object(self.task.target_object_id, robot_id=self.robot_id)
                 if res_g.get('ok'):
                     self.grasp_acquired = True
 
         # 2. Release when gripper commands open while holding specimen
         elif grip_cmd < -0.15 and self.task.target_object_id and self.task.target_object_id in held:
             place_xyz = (float(ee_after[0]), float(ee_after[1]), max(0.79, float(ee_after[2]) - 0.03))
-            self.env.backend.detach_object(self.task.target_object_id, place_xyz)
+            self.env.backend.detach_object(self.task.target_object_id, place_xyz, robot_id=self.robot_id)
             if self.task.target_device_id:
                 port_p = np.array(self.env._device_port_xyz(self.task.target_device_id, self.task.target_object_id), dtype=float)
                 if float(np.linalg.norm(np.array(place_xyz[:2]) - port_p[:2])) < 0.10:
@@ -282,16 +301,18 @@ class ScienceGymVLAWrapper:
         # 3. Lid actuation when EE approaches instrument lid handle
         if self.task.target_device_id and self.env.devices[self.task.target_device_id].spec.has_lid:
             dev = self.env.scene_ir.device_map()[self.task.target_device_id]
-            handle = np.array([dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.35, dev.position_m[2] + dev.size_m[2] * 0.52])
+            sy = 0.35 if self.is_rear_robot else -0.35
+            handle = np.array([dev.position_m[0], dev.position_m[1] + dev.size_m[1] * sy, dev.position_m[2] + dev.size_m[2] * 0.52])
             if float(np.linalg.norm(ee_after - handle)) < 0.11 and not self.env.devices[self.task.target_device_id].state.lid_open:
-                self.env.backend.set_device_lid(self.task.target_device_id, 1.0)
+                self.env.backend.set_device_lid(self.task.target_device_id, 1.0, robot_id=self.robot_id)
                 self.env.devices[self.task.target_device_id].open_lid()
                 self.lid_actuated = True
 
-        # 4. Console button press when EE touches front console keypad
+        # 4. Console button press when EE touches console keypad
         if self.task.target_device_id and self.task.target_button:
             dev = self.env.scene_ir.device_map()[self.task.target_device_id]
-            btn_pos = np.array([dev.position_m[0], dev.position_m[1] - dev.size_m[1] * 0.45, dev.position_m[2] + 0.02])
+            sy = 0.45 if self.is_rear_robot else -0.45
+            btn_pos = np.array([dev.position_m[0], dev.position_m[1] + dev.size_m[1] * sy, dev.position_m[2] + 0.02])
             if float(np.linalg.norm(ee_after - btn_pos)) < 0.10 and not self.button_pressed:
                 res_b = self.env.devices[self.task.target_device_id].press_button(
                     self.task.target_button, sim_time_s=self.env.backend.get_sim_time_s(), specimen_is_reference=True
@@ -306,7 +327,7 @@ class ScienceGymVLAWrapper:
         return obs, done, {'success': success, 'step': self.step_idx}
 
     def summarize(self, *, policy_name: str, mode: str, infer_ms_list: list[float]) -> VLAEpisodeMetrics:
-        st = self.env.backend.get_robot_state()
+        st = self.env.backend.get_robot_state(robot_id=self.robot_id)
         ee_xyz = np.array(st['ee_xyz'], dtype=float)
         final_dist = float(np.linalg.norm(ee_xyz - self._target_xyz()))
         obj_disp = 0.0
