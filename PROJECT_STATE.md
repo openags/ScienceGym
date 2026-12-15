@@ -1,6 +1,6 @@
 # ScienceGym 项目实时总控看板（PROJECT_STATE）
 
-> **单一事实源**（就地更新，不建历史副本） | 最后更新：2026-12-14  
+> **单一事实源**（就地更新，不建历史副本） | 最后更新：2026-12-15  
 > 本地总控目录：`F:\ScienceGym_hub\` | 本地主代码库：`F:\ScienceGym\` | 4090 工作区：`10.5.174.93:/home/amax/data/media/xyl_ps/scigym`
 
 ---
@@ -10,7 +10,12 @@
 - **战略定位（2026-12-14 升级定型：Method + Benchmark 双核贡献）**：
   1. **核心方法（Method）**：构建 **Antigravity 原生 5-Agent `Paper-to-Robot-Experiment` 闭环自动编译框架**（`sciencegym/pipeline/`），直接精读真实顶刊 OA 论文完整 `Methods` 全文，经“协议提取 → 实验室装配与技能编译 → 双模式物理/契约零穿模校验与闭环自修复 → 科学保真度与反模板评审”，首批高质量产出 **100 篇精品长时程论文任务**（跑顺后可扩展至 **1,000 篇**）；
   2. **核心基准（Benchmark）**：每篇论文提供**双实验室部署范式**——**`all_mobile`**（全流程由可移动/人形机器人执行）与 **`hybrid_workcell`**（结构化高密度工位部署后置固定 `Franka Emika Panda` 机械臂，跨工位搬运与柔性工位由移动/人形机器人通过物理交接台 `Handoff Bay` 协同完成）；支持 **双物理引擎（MuJoCo 3.16 + Isaac Sim 4.5 OpenUSD）**、**4 类真机 CAD 异构机器人** 与 **零穿模硬门控（`robot_env_collision_count == 0`）**。
-- **最新里程碑（2026-12-14 — Milestone 22：ScienceGym-100 统一多模型基准评测框架上线 + 2,068 局全物理 MuJoCo 3.16 主排行榜正式封榜！）**：
+- **最新里程碑（2026-12-15 — Milestone 23：ScienceGym 完整 13 页顶会级论文手稿 + 6 张矢量出版主图 + 6 张自动同步 LaTeX 表格编译与逐页视觉 QA 零警告通关！）**：
+  - **Milestone 23（完整 LaTeX 手稿 + 矢量出版图表全自动生成管线，归档于 `F:\ScienceGym_hub\milestones\23_paper_manuscript\` 与 `F:\ScienceGym_hub\paper\`）**：
+    - **可复现论文资产生成脚本**（`F:\ScienceGym\scripts\generate_paper_assets.py`）：单命令直读已归档原始 JSON/JSONL（`compiled_100/*.json`、`21_benchmark_100_papers/*.json`、`22_benchmark_leaderboard/raw_jsonl/*.jsonl`），确定性生成全部 6 张高分矢量主图（PDF + 300 DPI PNG）与 5 张正文 `booktabs` LaTeX 表格 + 自动宏 `macros.tex`（零手抄数字漂移）；
+    - **6 张出版级矢量主图**（`F:\ScienceGym_hub\paper\figures\`）：`fig1_overview_and_gallery`（5-Agent 闭环编译器架构 + 4 张真实零碰撞 MuJoCo 3.16 CAD 渲染）、`fig2_corpus_and_dualmode`（10 学科语料 + 5-Agent/Critic 消融 + 双模式物理权衡）、`fig3_main_leaderboard_scaling`（4 梯队能力阶梯 + 跨控制层双模式性能反转）、`fig4_failure_and_ablations`（6 类失败归因堆叠 + 严格配对 Thinking/RGB 消融 + 双扰动自愈）、`fig5_discipline_heatmap`（10 学科 × 11 模型能力热图）、`fig6_vla_hierarchical_gap`（纯 VLA → 分层 `Qwen4+π0.5` → 技能 VLM 五阶段桥接与对数时延 Pareto 前沿）；
+    - **13 页双栏投稿级手稿与逐页视觉 QA**（`F:\ScienceGym_hub\paper\build\ScienceGym_paper.pdf`，旧版 v0.3 安全备份至 `paper_v0.3_backup\`）：涵盖 Introduction、Related Work、5-Agent Compiler、Dual-Engine Simulation & Corpus、Unified Evaluation Protocol、Results & 6 Core Findings、Discussion/Limitations、Conclusion、16 篇参考文献与完整 Appendix（15-Skill API 表 6、不可逆安全故障与 6 类归因、复现与算力清单）；TeX Live 2025 `pdflatex + bibtex` 编译 **0 错误、0 警告、0 溢行（0 Overfull Hboxes）**，13/13 页 PNG 逐页肉眼 QA 零重叠、零裁切、零孤行。
+- **前序里程碑（2026-12-14 — Milestone 22：ScienceGym-100 统一多模型基准评测框架上线 + 2,068 局全物理 MuJoCo 3.16 主排行榜正式封榜！）**：
   - **Milestone 22（全栈多范式评测框架 `sciencegym/eval/` + 2,068 局双服务器 4090/5090 实测总榜，归档于 `F:\ScienceGym_hub\milestones\22_benchmark_leaderboard\` 与 `docs/SCIENCEGYM_100_LEADERBOARD.md`）**：
     - **统一评测架构与零作弊约束**：新增 `sciencegym/eval/`（`failure_taxonomy.py` 6 类自动归因、`task_splits.py` 确定性分层切分、`skill_agents.py` 零作弊 OpenAI 协议 LLM/VLM ReAct 与扰动注入器、`vla_eval.py` 40 Hz 连续 7-DoF RGB-D VLA 与分层 VLM+VLA 评测器、`leaderboard.py` 论文级聚合器）及 `scripts/eval_benchmark.py` / `scripts/serve_openvla.py` / `scripts/serve_qwen_openai.py` / `scripts/test_eval_benchmark.py`（3/3 单测全绿）；所有模型严格仅见论文公开 Methods 与实时状态，绝不泄露 `op.skills`；
     - **跨机零外网流量部署**：3 款 Qwen 开源模型（`Qwen3-VL-4B-Instruct` 8.89 GB、`Qwen3.5-9B` 19.33 GB、`unsloth/Qwen4-35B-A3B-GGUF` `UD-Q4_K_M` + `mmproj-BF16` 36.09 GB，共 64.3 GB）全部本地下载并经 SHA-256 校验后走内网 SFTP 传抵 5090 `/root/autodl-tmp/sciencegym_rt/`（0 字节 AutoDL 外网流量）；前两款在 5090 CPU 无损转 BF16 GGUF+mmproj，三款统一由原生编译 Blackwell `sm_120a` CUDA 12.8 `llama-server`（FlashAttention + Continuous Batching，单路最高 `182 tok/s`）托管于 GPU 1（GPU 0 保活进程全程零干扰），4090 端复用本地缓存 `pi05_libero` 与 `openvla-7b-finetuned-libero-spatial`（0 新增下载，完结后 `_scratch_runs/` 清理回 `4.0K`）；
