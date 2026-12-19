@@ -1,4 +1,4 @@
-![ScienceGym — Experiment builders translate papers into simulated robot tasks. Research agents evaluate policies and report task defects to the builders.](docs/sciencegym-overview.png)
+![ScienceGym — Toward Autonomous Generalist Scientists](docs/sciencegym.svg)
 
 <p align="center">
   <a href="docs/ScienceGym_paper.pdf"><strong>Paper</strong></a>
@@ -13,6 +13,8 @@
 **ScienceGym turns scientific papers into robotic experiments through two groups of agents.** [Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct the laboratory, compile the procedure and [verify the task](sciencegym/pipeline/verifier_gate.py). Research agents test policies, [trace failures](sciencegym/eval/failure_taxonomy.py) and return defects to the builders. [Held-out tasks](sciencegym/eval/task_splits.py) stay fixed during policy development.
 
 Our goal is to translate **1,000 papers** into long-horizon experiments and advance autonomous generalist scientists across **all experimental disciplines**.
+
+![ScienceGym — Experiment builders translate papers into simulated robot tasks. Research agents evaluate policies and report task defects to the builders.](docs/sciencegym-overview.png)
 
 ## Humanoid experiments · Infrared spectroscopy
 
@@ -51,7 +53,7 @@ Open [localhost:8000](http://localhost:8000/) in your browser.
 
 ## Acknowledgements
 
-ScienceGym continues our work on robotic laboratory simulation in [Hooke](https://github.com/RobotEurekaLab/Hooke). We thank the [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo) team for sharing their approach to reproducible robot policy evaluation across simulation and real-world experiments.
+[Hooke](https://github.com/RobotEurekaLab/Hooke) · [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo) · [Scaling Laws in Scientific Discovery with AI and Robot Scientists](https://arxiv.org/abs/2503.22444)
 
 ---
 
