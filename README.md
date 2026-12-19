@@ -1,4 +1,4 @@
-![ScienceGym — Toward Autonomous Generalist Scientists](docs/sciencegym.svg)
+![ScienceGym — Experiment builders translate papers into simulated robot tasks. Research agents evaluate policies and report task defects to the builders.](docs/sciencegym-overview.png)
 
 <p align="center">
   <a href="docs/ScienceGym_paper.pdf"><strong>Paper</strong></a>
@@ -10,34 +10,32 @@
   <a href="tasks/directional_cooling_demo_v1/measurement_contract.json">Experiment Protocol</a>
 </p>
 
-**ScienceGym is a multi-agent framework for turning scientific papers into robotic experiments.** Its central idea is to automate the design of the experiments themselves, from reconstructing a laboratory to deciding what evidence would count as success.
+**ScienceGym turns scientific papers into robotic experiments through two groups of agents.** [Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct the laboratory, compile the procedure and [verify the task](sciencegym/pipeline/verifier_gate.py). Research agents test policies, [trace failures](sciencegym/eval/failure_taxonomy.py) and return defects to the builders. [Held-out tasks](sciencegym/eval/task_splits.py) stay fixed during policy development.
 
-We aim to convert **1,000 papers** into long-horizon experiments. Our long-term goal is an autonomous generalist scientist capable of working across **all experimental disciplines**.
+Our goal is to translate **1,000 papers** into long-horizon experiments and advance autonomous generalist scientists across **all experimental disciplines**.
+
+## Humanoid experiments · Infrared spectroscopy
+
+![Simultaneous wide and close views of a Unitree G1 reaching for the spectrometer in MuJoCo](docs/ftir-g1.png)
+
+*MuJoCo simulation · Unitree G1 (29 DoF) with two Dex3 hands. The two cameras show the same instant.*
+
+A spectrometer can return a plausible reading even when the wrong face of a sample is exposed. In our [directional cooling study](simulation/g1_cooling_demo/), inspired by [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9), the robot must orient the sample, record a gold reference and exchange the two at the measurement port. Individual segments have passed independent replay. Continuous execution of the [12-stage protocol](tasks/directional_cooling_demo_v1/measurement_contract.json) through unloading remains in development.
 
 ## Instrument reconstructions
 
-| [![Agilent 5900 with the access door open](docs/instruments/agilent-5900.png)](docs/instruments/agilent-5900.png) | [![Bruker ESR5000 with the sample port exposed](docs/instruments/bruker-esr5000.png)](docs/instruments/bruker-esr5000.png) |
-| :---: | :---: |
-| **Agilent 5900** · ICP-OES | **Bruker ESR5000** · EPR |
-| [Inspect the autosampler ↗](docs/instruments/agilent-autosampler.png) | [Inspect the sample port ↗](docs/instruments/bruker-sample-port.png) |
+![Thirty instrument models for spectroscopy, microscopy, chromatography, materials processing and sample handling](docs/instrument-gallery.png)
 
-*Work-in-progress CAD renders. The rack slots and tube opening define where a robot can insert a sample.*
+<details>
+<summary><strong>Explore 20 more instruments</strong> · Thermal analysis, surface treatment and laboratory equipment</summary>
 
-## Two groups of agents, one research loop
+![Twenty additional laboratory models, from vacuum ovens to thermal cyclers](docs/instrument-gallery-extended.png)
 
-**Experiment builders** read a paper, trace each sample through the procedure, and identify the instruments, controls and measurements the work requires. They [compile a simulated laboratory and a robot task](sciencegym/pipeline/antigravity_paper2robot_workflow.py) together with the criteria for success. A critic checks the reconstruction against the source. Failed [verification checks](sciencegym/pipeline/verifier_gate.py) guide the next revision.
+</details>
 
-**Research agents** test robot policies in those laboratories. They use [execution failures](sciencegym/eval/failure_taxonomy.py) to distinguish a policy error from a flaw in the experiment. They refine the policy when a strategy fails and send reconstruction errors back to the builders. [Held-out tasks](sciencegym/eval/task_splits.py) stay fixed during policy development.
+**Inspect the interfaces** · [Agilent 5900](docs/instruments/agilent-5900.png) / [Autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000](docs/instruments/bruker-esr5000.png) / [Sample port](docs/instruments/bruker-sample-port.png)
 
-## One experiment · Directional radiative cooling
-
-![Unitree G1 at the FTIR station, with a synchronized close-up of the Dex3 hand](docs/ftir-g1.png)
-
-*MuJoCo simulation · Unitree G1 at the FTIR station, with a synchronized view of the Dex3 hand.*
-
-A spectrometer can return a plausible reading even when the wrong face of a specimen is exposed. How should an agent detect that mistake?
-
-Our [FTIR study](simulation/g1_cooling_demo/) draws on [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9). An experimental protocol must specify which face to measure, when to acquire a gold reference and what evidence confirms the exchange. A simulated **Unitree G1 with 29 DoF and two Dex3 hands** must then perform the [12-stage procedure](tasks/directional_cooling_demo_v1/measurement_contract.json). Individual segments have passed independent replay. Continuous execution through unloading remains in development.
+*These CAD renders show the modeled equipment. Robot interaction tests are ongoing.*
 
 ## Trace an experiment
 
