@@ -37,7 +37,7 @@ Keep the planning/completeness gate open for missing action chains, states witho
 
 ## Mandatory humanoid execution review
 
-Apply the [current embodiment requirements](../PROJECT_VISION.md#humanoid-execution-target)
+Apply the [current embodiment requirements](../../README.md#humanoid-experiments)
 before crediting any new episode toward the final humanoid sample. Historical
 Panda tests retain their original scope and confer no humanoid execution credit.
 

@@ -18,7 +18,7 @@ provenance and keep its actual implementation/validation status visible.
 ## Required execution embodiment
 
 New executable bindings target the [Unitree humanoid and dexterous-hand
-configuration](../PROJECT_VISION.md#humanoid-execution-target). Task goals and
+configuration](../../README.md#humanoid-experiments). Task goals and
 source evidence remain independent of robot-specific trajectories. Preserve
 historical Panda bindings and receipts as versioned component evidence;
 changing the robot requires new execution qualification.

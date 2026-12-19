@@ -4,7 +4,7 @@ Help turn full papers into inspectable robot task families, or build the assets 
 
 ## Start with one bounded contribution
 
-1. Read the [project vision](docs/PROJECT_VISION.md), repository README and one relevant task's TASK_DESIGN.md. Paper converters must follow the [conversion workflow](docs/contributing/PAPER_TO_ROBOT_WORKFLOW.md), including causal planning, physical decomposition, the saved package role map and visibility/adapter processing. For a safe mechanical example, use [directional cooling](tasks/directional_cooling_operations_v2/TASK_DESIGN.md).
+1. Read the repository [README](README.md) and one relevant task's TASK_DESIGN.md. Paper converters must follow the [conversion workflow](docs/contributing/PAPER_TO_ROBOT_WORKFLOW.md), including causal planning, physical decomposition, the saved package role map and visibility/adapter processing. For a safe mechanical example, use [directional cooling](tasks/directional_cooling_operations_v2/TASK_DESIGN.md).
    Equipment contributors must also read the [equipment reconstruction standard](docs/contributing/EQUIPMENT_MODELING_STANDARD.md), search the actual product's resources before modeling, and plan the required reference comparisons and robot interactions.
 2. Search open and closed issues, pull requests and `tasks/` for the DOI, title and device name. A preprint, journal version and correction usually belong to one source family, not three independent tasks.
 3. Open or join an issue. State the DOI or asset ID, exact deliverable, affected branches, access status, likely gaps and what another contributor can do in parallel. Use the paper or asset issue template. Claim ownership by agreement in that issue; an assignment or comment does not grant repository permissions.

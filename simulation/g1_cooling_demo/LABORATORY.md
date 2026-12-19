@@ -8,7 +8,7 @@ The current actor runs inside bubblewrap with separate filesystem, process and n
 
 The robot starts at laboratory XY `[3.7, 2.02]`, facing +Y. The white tray starts at `[3.7, 2.53, 0.9005]` on the existing white assembly worktop. These explicit initial staging changes leave the source review scene unchanged and are not credited as robot actions. The work frame maps to the laboratory through the rigid transform in `laboratory_import.json`. No robot base, tray or tool poses are overwritten after initialization. No substitute bench or infinite ground plane remains in the plant.
 
-Serve the repository root on port 8769 and open [the runtime recording page](../../viewer/cooling_lab_runtime_v1/index.html). The clean main video renders recorded physical states in the full room; the expandable depth recording uses the original sensor stream. The 9-minute 39-second [conceptual presentation](../../viewer/cooling_concept_v1/watch.html) remains a separate artifact.
+See the [G1 experiment view](../../docs/ftir-g1.png) for representative simulation cameras.
 
 ## Reproduce
 

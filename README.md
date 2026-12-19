@@ -34,4 +34,4 @@ How can a robot measure the correct face of a cooling material? In a MuJoCo reco
 
 ---
 
-[Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Project archive](https://github.com/openags/ScienceGym/blob/18dceb4f4794306bda425d79b2fd31447f4fd163/README.md)
+[Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
