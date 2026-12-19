@@ -38,7 +38,7 @@ PY
 python simulation/g1_cooling_demo/isolation.py --restore-inputs simulation/g1_cooling_demo/runs/laboratory_isolated_tool_01
 ```
 
-`model_inputs.json` pins the compiled models, source GLBs, generated meshes and textures, including the isolated actor's model. Its ignored mesh/texture copies are restored by the second command above; recorded model and code bytes are preserved. `trace.npz`, depth chunks, proprioception, actor events and source snapshots preserve the original run. Independent evaluation replays motor commands continuously without pose corrections, checks final support against the original worktop, and checks tool containment at every recorded 100 Hz state. All attempts, including the initial compile failure on a zero-thickness sign, are retained in `laboratory_attempts.json`. These nominal examples are not a preregistered reliability campaign.
+`model_inputs.json` pins the compiled models, source GLBs, generated meshes and textures, including the isolated actor's model. Its ignored mesh/texture copies are restored by the second command above; recorded model and code bytes are preserved. `trace.npz`, depth chunks, proprioception, actor events and source snapshots preserve the original run. Independent evaluation replays motor commands continuously without pose corrections, checks final support against the original worktop, and checks tool containment at every recorded 100 Hz state. These nominal examples are not a preregistered reliability campaign.
 
 The renderer records presentation-only lighting, colour-transfer and texture-origin adjustments separately. It does not alter geometry, sensor evidence, contacts or physical state. Mesh import and contact semantics follow the [MuJoCo mesh reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html#asset-mesh).
 
@@ -50,7 +50,7 @@ The velocity policy and reference code are pinned from [Unitree's official G1 29
 
 The walking plant uses the upstream training configuration's 0.01 kg m² body-joint rotor inertias and training gains, preserving the existing rigid-body inertias, hands and scene geometry. `actuator_adaptation.json` records this difference from the earlier tray plant. The stop transition uses a declared level-foot/IMU gate and the fixed-foot proprioceptive estimator, then the existing torque-based balance controller. Foot-wrench limits rotate with each sole; the pelvis target preserves the observed heading. A 90-degree rotation check gives a maximum motor-torque difference of 1.78e-11 N m. General localization, foot-slip detection and recovery remain open.
 
-All seven development versions remain in `walking_attempts.json`: initial support loss, insufficient movement, route deviation and wall contact, continued travel after stopping, unstable parking, failed controller handoff, and the passing final trial. Trial 02 retains a correction for four unintentionally altered little-finger rotor inertias; the current runner selects the 29 body joints by exact name. These changing versions must not be pooled into a reliability success rate.
+Runs from different controller versions cannot be pooled into a reliability estimate.
 
 ```sh
 python simulation/g1_cooling_demo/run_walking.py --out /tmp/g1-walking-new --speed .4 --hold-heading --stop-at 6 --duration 12 --park
