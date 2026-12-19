@@ -1,7 +1,7 @@
-![ScienceGym — Toward an autonomous generalist scientist](docs/sciencegym.svg)
+![ScienceGym — Toward Autonomous Generalist Scientists](docs/sciencegym.svg)
 
 <p align="center">
-  <a href="docs/ScienceGym_paper.pdf" title="Read the paper"><img src="docs/paper.svg" width="30" height="30" align="middle" alt="Paper (PDF)"></a>
+  <a href="docs/ScienceGym_paper.pdf"><strong>Paper</strong></a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="viewer/task_explorer_v1/README.md">Task Explorer</a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
@@ -14,6 +14,14 @@
 
 We aim to convert **1,000 papers** into long-horizon experiments. Our long-term goal is an autonomous generalist scientist capable of working across **all experimental disciplines**.
 
+<table>
+<tr>
+<td align="center" width="33%"><a href="assets/afm_scene_assets_v1/README.md"><img src="assets/afm_scene_assets_v1/evidence/overview.png" alt="Atomic force microscopy station"><br><strong>Atomic force microscopy</strong></a></td>
+<td align="center" width="33%"><a href="assets/laser_scene_assets_v1/README.md"><img src="assets/laser_scene_assets_v1/evidence/overview.png" alt="Laser stabilization station"><br><strong>Laser stabilization</strong></a></td>
+<td align="center" width="33%"><a href="assets/transistor_scene_assets_v1/README.md"><img src="assets/transistor_scene_assets_v1/evidence/overview.png" alt="Transistor characterization station"><br><strong>Transistor characterization</strong></a></td>
+</tr>
+</table>
+
 ## Two groups of agents, one research loop
 
 **Experiment builders** read a paper, trace each sample through the procedure, and identify the instruments, controls and measurements the work requires. They [compile a simulated laboratory and a robot task](sciencegym/pipeline/antigravity_paper2robot_workflow.py) together with the criteria for success. A critic checks the reconstruction against the source. Failed [verification checks](sciencegym/pipeline/verifier_gate.py) guide the next revision.
@@ -22,9 +30,13 @@ We aim to convert **1,000 papers** into long-horizon experiments. Our long-term 
 
 ## One experiment · Directional radiative cooling
 
+![Unitree G1 at the FTIR station, with a synchronized close-up of the Dex3 hand](docs/ftir-g1.png)
+
+*MuJoCo simulation · Unitree G1 at the FTIR station, with a synchronized view of the Dex3 hand.*
+
 A spectrometer can return a plausible reading even when the wrong face of a specimen is exposed. How should an agent detect that mistake?
 
-Our [FTIR study](simulation/g1_cooling_demo/) draws on [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9). The agents must specify which face to measure, when to acquire a gold reference and what evidence confirms the exchange. A simulated **Unitree G1 with 29 DoF and two Dex3 hands** must then perform the [12-stage procedure](tasks/directional_cooling_demo_v1/measurement_contract.json). Individual segments have passed independent replay. Continuous execution through unloading remains in development.
+Our [FTIR study](simulation/g1_cooling_demo/) draws on [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9). An experimental protocol must specify which face to measure, when to acquire a gold reference and what evidence confirms the exchange. A simulated **Unitree G1 with 29 DoF and two Dex3 hands** must then perform the [12-stage procedure](tasks/directional_cooling_demo_v1/measurement_contract.json). Individual segments have passed independent replay. Continuous execution through unloading remains in development.
 
 ## Trace an experiment
 
