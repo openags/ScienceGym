@@ -10,48 +10,25 @@
   <a href="tasks/directional_cooling_demo_v1/measurement_contract.json">Experiment Protocol</a>
 </p>
 
-**ScienceGym turns published methods into experiments a robot can perform.** Our aim is to bring **1,000 papers** across experimental disciplines into a shared laboratory for autonomous generalist scientists.
+**ScienceGym turns scientific papers into robotic experiments.** Our goal is to translate **1,000 papers** across experimental disciplines into a shared laboratory where autonomous generalist scientists can learn to act, measure and reason.
 
-![Experiment builders compile a radiative cooling paper into a task graph. Research agents run the G1 policy and report defects.](docs/sciencegym-overview.png)
+## From paper to experiment
 
-[Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct the lab and [define what counts as success](sciencegym/pipeline/verifier_gate.py). Research agents [trace failures](sciencegym/eval/failure_taxonomy.py) to the policy or the task, keeping [held-out tasks](sciencegym/eval/task_splits.py) fixed.
+![Concept illustration of two agent groups translating papers into task graphs, simulated laboratories and robot policies, with failure analysis feeding back into task design](docs/sciencegym-overview.png)
 
-## Humanoid experiments · Infrared spectroscopy
+Two groups of agents build and refine the experiments together. [Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct instruments, translate methods into task graphs and [define the evidence for success](sciencegym/pipeline/verifier_gate.py). Research agents run robot policies and [trace failures](sciencegym/eval/failure_taxonomy.py) to a decision, a missing step or a flaw in the simulated lab.
 
-![Simultaneous wide and close views of a Unitree G1 reaching for the spectrometer in MuJoCo](docs/ftir-g1.png)
+## Humanoid experiments
 
-*MuJoCo simulation · Unitree G1 (29 DoF) with two Dex3 hands. The two cameras show the same instant.*
+![Unitree G1 with two Dex3 hands at the FTIR spectrometer in MuJoCo, shown from two synchronized cameras](docs/ftir-g1.png)
 
-A spectrometer can return a plausible reading even when the wrong face of a sample is exposed. In our [directional cooling study](simulation/g1_cooling_demo/), inspired by [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9), the robot must orient the sample, record a gold reference and exchange the two at the measurement port. Individual segments have passed independent replay. Continuous execution of the [12-stage protocol](tasks/directional_cooling_demo_v1/measurement_contract.json) through unloading remains in development.
+In a [directional cooling experiment](https://doi.org/10.1038/s41467-018-07293-9), turning a sample over changes what the spectrometer measures. The [FTIR protocol](tasks/directional_cooling_demo_v1/measurement_contract.json) challenges a **Unitree G1 with dual Dex3 hands** to orient the sample, acquire a gold reference and exchange it for the sample in MuJoCo.
 
 ## Instrument reconstructions
 
-![Four instrument models with views of the controls and cover](docs/instrument-panels.png)
+![Seven by seven atlas of 49 ScienceGym CAD models for experimental science](docs/instrument-gallery.png)
 
-We checked these four CAD models against manufacturer photos and manuals. Their closed dimensions match the published specifications. Control positions are estimated from images. Physical actuation remains unverified.
-
-<details>
-<summary><strong>Explore 48 earlier CAD studies</strong> · Scale and control layouts under review</summary>
-
-![Spectroscopy, microscopy, chromatography and materials processing models](docs/instrument-gallery.png)
-
-![Sample handling, thermal analysis and laboratory equipment models](docs/instrument-gallery-extended.png)
-
-**Inspect the interfaces** · [Agilent 5900](docs/instruments/agilent-5900.png) / [Autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000](docs/instruments/bruker-esr5000.png) / [Sample port](docs/instruments/bruker-sample-port.png)
-
-</details>
-
-## Trace an experiment
-
-Follow a sample through the [Task Explorer](viewer/task_explorer_v1/), inspect a control branch, or trace an operation back to its source.
-
-```sh
-git clone https://github.com/openags/ScienceGym.git
-cd ScienceGym
-python -m http.server 8000 --bind 127.0.0.1 --directory viewer/task_explorer_v1
-```
-
-Open [localhost:8000](http://localhost:8000/) in your browser.
+[Control panels](docs/instrument-panels.png) &nbsp; · &nbsp; [Agilent 5900 autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000 sample port](docs/instruments/bruker-sample-port.png)
 
 ## Acknowledgements
 
