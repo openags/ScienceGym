@@ -51,6 +51,10 @@ python -m http.server 8000 --bind 127.0.0.1 --directory viewer/task_explorer_v1
 
 Open [localhost:8000](http://localhost:8000/) in your browser.
 
+## Acknowledgements
+
+ScienceGym continues our work on robotic laboratory simulation in [Hooke](https://github.com/RobotEurekaLab/Hooke). We thank the [RoboDojo](https://github.com/RoboDojo-Benchmark/RoboDojo) team for sharing their approach to reproducible robot policy evaluation across simulation and real-world experiments.
+
 ---
 
 [Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Project archive](https://github.com/openags/ScienceGym/blob/18dceb4f4794306bda425d79b2fd31447f4fd163/README.md)
