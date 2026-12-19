@@ -5,7 +5,7 @@
   &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="viewer/task_explorer_v1/README.md">Task Explorer</a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
-  <a href="assets/cooling_scene_assets_v2/README.md">Instrument Gallery</a>
+  <a href="#instrument-reconstructions">Instrument Gallery</a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="tasks/directional_cooling_demo_v1/measurement_contract.json">Experiment Protocol</a>
 </p>
@@ -14,13 +14,14 @@
 
 We aim to convert **1,000 papers** into long-horizon experiments. Our long-term goal is an autonomous generalist scientist capable of working across **all experimental disciplines**.
 
-<table>
-<tr>
-<td align="center" width="33%"><a href="assets/afm_scene_assets_v1/README.md"><img src="assets/afm_scene_assets_v1/evidence/overview.png" alt="Atomic force microscopy station"><br><strong>Atomic force microscopy</strong></a></td>
-<td align="center" width="33%"><a href="assets/laser_scene_assets_v1/README.md"><img src="assets/laser_scene_assets_v1/evidence/overview.png" alt="Laser stabilization station"><br><strong>Laser stabilization</strong></a></td>
-<td align="center" width="33%"><a href="assets/transistor_scene_assets_v1/README.md"><img src="assets/transistor_scene_assets_v1/evidence/overview.png" alt="Transistor characterization station"><br><strong>Transistor characterization</strong></a></td>
-</tr>
-</table>
+## Instrument reconstructions
+
+| [![Agilent 5900 with the access door open](docs/instruments/agilent-5900.png)](docs/instruments/agilent-5900.png) | [![Bruker ESR5000 with the sample port exposed](docs/instruments/bruker-esr5000.png)](docs/instruments/bruker-esr5000.png) |
+| :---: | :---: |
+| **Agilent 5900** · ICP-OES | **Bruker ESR5000** · EPR |
+| [Inspect the autosampler ↗](docs/instruments/agilent-autosampler.png) | [Inspect the sample port ↗](docs/instruments/bruker-sample-port.png) |
+
+*Work-in-progress CAD renders. The rack slots and tube opening define where a robot can insert a sample.*
 
 ## Two groups of agents, one research loop
 
