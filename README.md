@@ -10,11 +10,11 @@
   <a href="tasks/directional_cooling_demo_v1/measurement_contract.json">Experiment Protocol</a>
 </p>
 
-**ScienceGym turns scientific papers into robotic experiments through two groups of agents.** [Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct the laboratory, compile the procedure and [verify the task](sciencegym/pipeline/verifier_gate.py). Research agents test policies, [trace failures](sciencegym/eval/failure_taxonomy.py) and return defects to the builders. [Held-out tasks](sciencegym/eval/task_splits.py) stay fixed during policy development.
+**ScienceGym turns published methods into experiments a robot can perform.** Our aim is to bring **1,000 papers** across experimental disciplines into a shared laboratory for autonomous generalist scientists.
 
-Our goal is to translate **1,000 papers** into long-horizon experiments and advance autonomous generalist scientists across **all experimental disciplines**.
+![Experiment builders compile a radiative cooling paper into a task graph. Research agents run the G1 policy and report defects.](docs/sciencegym-overview.png)
 
-![ScienceGym — Experiment builders translate papers into simulated robot tasks. Research agents evaluate policies and report task defects to the builders.](docs/sciencegym-overview.png)
+[Experiment builders](sciencegym/pipeline/antigravity_paper2robot_workflow.py) reconstruct the lab and [define what counts as success](sciencegym/pipeline/verifier_gate.py). Research agents [trace failures](sciencegym/eval/failure_taxonomy.py) to the policy or the task, keeping [held-out tasks](sciencegym/eval/task_splits.py) fixed.
 
 ## Humanoid experiments · Infrared spectroscopy
 
@@ -26,18 +26,20 @@ A spectrometer can return a plausible reading even when the wrong face of a samp
 
 ## Instrument reconstructions
 
-![Thirty instrument models for spectroscopy, microscopy, chromatography, materials processing and sample handling](docs/instrument-gallery.png)
+![Four instrument models with views of the controls and cover](docs/instrument-panels.png)
+
+We checked these four CAD models against manufacturer photos and manuals. Their closed dimensions match the published specifications. Control positions are estimated from images. Physical actuation remains unverified.
 
 <details>
-<summary><strong>Explore 20 more instruments</strong> · Thermal analysis, surface treatment and laboratory equipment</summary>
+<summary><strong>Explore 48 earlier CAD studies</strong> · Scale and control layouts under review</summary>
 
-![Twenty additional laboratory models, from vacuum ovens to thermal cyclers](docs/instrument-gallery-extended.png)
+![Spectroscopy, microscopy, chromatography and materials processing models](docs/instrument-gallery.png)
 
-</details>
+![Sample handling, thermal analysis and laboratory equipment models](docs/instrument-gallery-extended.png)
 
 **Inspect the interfaces** · [Agilent 5900](docs/instruments/agilent-5900.png) / [Autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000](docs/instruments/bruker-esr5000.png) / [Sample port](docs/instruments/bruker-sample-port.png)
 
-*These CAD renders show the modeled equipment. Robot interaction tests are ongoing.*
+</details>
 
 ## Trace an experiment
 
