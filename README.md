@@ -10,25 +10,25 @@
   <a href="tasks/directional_cooling_demo_v1/measurement_contract.json">Experiment Protocol</a>
 </p>
 
-**ScienceGym is building a benchmark for autonomous scientific research.** Our goal is to translate **1,000 published papers** into long-horizon robotic experiments and ultimately extend the benchmark across **all experimental disciplines**.
+**ScienceGym is a multi-agent framework for turning scientific papers into robotic experiments.** Its central idea is to automate the design of the experiments themselves, from reconstructing a laboratory to deciding what evidence would count as success.
 
-A spectrometer can return a plausible reading even when the wrong face of a specimen is exposed. Could a robot catch that mistake, decide which measurements to repeat, and apply the same judgment in an unfamiliar laboratory? **Our central research question is how experimental judgment transfers across disciplines.**
+We aim to convert **1,000 papers** into long-horizon experiments. Our long-term goal is an autonomous generalist scientist capable of working across **all experimental disciplines**.
 
-## How experiments and agents co-evolve
+## Two groups of agents, one research loop
 
-**From papers to laboratories.** One group of agents reconstructs the experiment from the paper and its supplementary material. It traces each sample through the procedure, identifies the required controls, and models the surfaces a robot must manipulate using instrument manuals.
+**Experiment builders** read a paper, trace each sample through the procedure, and identify the instruments, controls and measurements the work requires. They [compile a simulated laboratory and a robot task](sciencegym/pipeline/antigravity_paper2robot_workflow.py) together with the criteria for success. A critic checks the reconstruction against the source. Failed [verification checks](sciencegym/pipeline/verifier_gate.py) guide the next revision.
 
-**From experiments to better policies.** A second group evaluates robot policies on unseen protocols. When a measurement fails, the trajectory can reveal a missing control, an inaccurate instrument model, or a limitation of the policy. The two groups use these findings to refine future tasks and test new strategies.
+**Research agents** test robot policies in those laboratories. They use [execution failures](sciencegym/eval/failure_taxonomy.py) to distinguish a policy error from a flaw in the experiment. They refine the policy when a strategy fails and send reconstruction errors back to the builders. [Held-out tasks](sciencegym/eval/task_splits.py) stay fixed during policy development.
 
-## In the lab · Directional radiative cooling
+## One experiment · Directional radiative cooling
 
-In [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9), a surface’s optical properties help explain how it stays cool under sunlight. Our [FTIR study](simulation/g1_cooling_demo/) isolates one measurement from that work. A simulated **Unitree G1 with 29 DoF and two Dex3 hands** must turn a delicate specimen, measure a gold reference, exchange the samples, and restore the instrument.
+A spectrometer can return a plausible reading even when the wrong face of a specimen is exposed. How should an agent detect that mistake?
 
-The [protocol](tasks/directional_cooling_demo_v1/measurement_contract.json) spans **12 stages and 34 actions**. Individual segments have passed independent replay. Physical unloading and repeatable end-to-end execution remain open.
+Our [FTIR study](simulation/g1_cooling_demo/) draws on [Bhatia et al. (2018)](https://doi.org/10.1038/s41467-018-07293-9). The agents must specify which face to measure, when to acquire a gold reference and what evidence confirms the exchange. A simulated **Unitree G1 with 29 DoF and two Dex3 hands** must then perform the [12-stage procedure](tasks/directional_cooling_demo_v1/measurement_contract.json). Individual segments have passed independent replay. Continuous execution through unloading remains in development.
 
-## Explore the collection
+## Trace an experiment
 
-The [Task Explorer](viewer/task_explorer_v1/) maps **44 task families** to **994 routes** and **3,262 operation definitions**. Follow a sample across instruments, inspect a control branch, or trace an operation to its source.
+Follow a sample through the [Task Explorer](viewer/task_explorer_v1/), inspect a control branch, or trace an operation back to its source.
 
 ```sh
 git clone https://github.com/openags/ScienceGym.git
