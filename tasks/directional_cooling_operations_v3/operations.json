@@ -3573,7 +3573,7 @@
       "kind": "analysis",
       "operator_actions": [
         "Process accepted reference-linked spectra using the declared optical model",
-        "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean",
+        "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8\u201313 \u00b5m window mean",
         "Report missing channels or unjustified absorption assumptions as incomplete quantities"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -3628,7 +3628,7 @@
         {
           "id": "OPT_SUMMARY.02",
           "capability": "analysis",
-          "action": "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean",
+          "action": "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8\u201313 \u00b5m window mean",
           "completion_observation": "Each witness-angle result links both reference-qualified polarizations. Record the chosen wavelength weighting separately because the source does not specify it",
           "basis": "reconstruction_inference",
           "inference_id": "INF_OPT_SUMMARY"
@@ -3794,7 +3794,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release",
-        "Inspect and connect the HOBO U30 weather-station sensors and power",
+        "Check the retained U30. For initial wiring, release both latches, open the door, route Smart Sensor leads through the primary bottom entry, seat them in compatible RJ-12 sockets, verify power and weatherproof routing, then close and latch. Inspect an installed station without rewiring",
         "Mount and level the EKO STR-32G and connect MS-56 and MS-402 on its sensor supports",
         "Check tracker location/time configuration and initiate its automatic sun tracking",
         "Place USB-TC in its reflective protective enclosure and route leads through retained exits",
@@ -3865,20 +3865,20 @@
         {
           "id": "ENV_SETUP.02",
           "capability": "manipulation",
-          "action": "Inspect and connect the HOBO U30 weather-station sensors and power",
-          "completion_observation": "GHI, humidity and weather temperature channels have known identities",
+          "action": "Check the retained U30. For initial wiring, release both latches, open the door, route Smart Sensor leads through the primary bottom entry, seat them in compatible RJ-12 sockets, verify power and weatherproof routing, then close and latch. Inspect an installed station without rewiring",
+          "completion_observation": "GHI, weather air temperature, dew point and relative humidity have identified channels separate from the P-L probe",
           "basis": "reconstruction_inference",
           "inference_id": "INF_ENV_SETUP",
           "interaction": {
             "interface_id": "weather_mount",
             "target_role": "HOBO U30 and identified weather sensors",
-            "contact_region": "sensor mounting brackets and keyed logger connectors",
-            "tool_role": "clamp driver and connector gripper",
-            "support_transition": "sensors/logger fixed on retained outdoor support",
-            "preserve": "GHI, air temperature and humidity channels retain distinct identities",
-            "recovery": "Resecure mounts and correct channel identity before restarting logging",
+            "contact_region": "door, two latch tabs, primary cable slot and keyed RJ-12 sockets",
+            "tool_role": "latch and connector gripper",
+            "support_transition": "logger stays supported during access and between sessions",
+            "preserve": "Use compatible Smart Sensors only. Keep the four-wire P-L probe on its own unresolved readout path",
+            "recovery": "Keep the enclosure supported and verify routing, seals and channel identities before restarting",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "GHI, humidity and weather temperature channels have known identities"
+            "completion_evidence": "GHI, weather air temperature, dew point and relative humidity have identified channels separate from the P-L probe"
           }
         },
         {
@@ -4029,7 +4029,7 @@
           "id": "SYNC.02",
           "capability": "manipulation",
           "action": "Configure each acquisition stream's supplied cadence and channel map",
-          "completion_observation": "HOBO's reported 300-second cadence is not imposed on temperature or PID streams",
+          "completion_observation": "Only the four HOBO weather records use the source-reported 300-second cadence. P-L and PID timing require separate inputs",
           "basis": "reconstruction_inference",
           "inference_id": "INF_SYNC",
           "interaction": {
@@ -4041,7 +4041,7 @@
             "preserve": "Bind command to instrument and sample identity; acknowledgment alone is not an observation",
             "recovery": "Stop the affected acquisition, preserve partial data and inspect configuration",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "HOBO's reported 300-second cadence is not imposed on temperature or PID streams"
+            "completion_evidence": "Only the four HOBO weather records use the source-reported 300-second cadence. P-L and PID timing require separate inputs"
           }
         },
         {

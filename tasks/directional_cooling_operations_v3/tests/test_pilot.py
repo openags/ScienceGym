@@ -36,6 +36,20 @@ class PilotTests(unittest.TestCase):
         planner.verify_plan(self.plan)
         setup['ambient']=planner.ambient_action('inspect')
         self.rejects()
+    def test_weather_channels_are_independent_and_unordered(self):
+        logs=[e for e in self.plan['occurrences'] if e['operation_id']=='ENV_LOG']
+        for event in logs:
+            event['weather']['channels'].reverse()
+        planner.verify_plan(self.plan)
+        logs[-1]['ambient']['readout']='HOBO_U30_NRC__rj12_1'
+        self.rejects()
+        logs[-1]['ambient']['readout']=None
+        logs[-1]['weather']['channels'].remove('dew_point')
+        self.rejects()
+    def test_weather_interval_applies_to_every_session(self):
+        weather=self.event('ENV_LOG')['weather']
+        weather['cadence_s']=5
+        self.rejects()
     def test_bath_reference_cannot_substitute_for_outdoor_probe(self):
         self.event('ENV_LOG')['ambient']['probe']='REF_RTD'
         self.rejects()

@@ -130,6 +130,15 @@ def validate():
           and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
           and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
           'air probe identity or mechanical support differs from the selected fixture')
+    logger=next(i['logger'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='weather_mount')
+    wx=ray_receipt['weather_logger_check']
+    check(wx['root']==logger['root'] and [wx['root']]==probes['WEATHER']['scene_roots']
+          and logger['basis']=='inferred_selection' and logger['source_id'] in probes['WEATHER']['researched_source_ids']
+          and logger['cadence_s']==300 and air['readout'] is None and air['cadence_s'] is None,
+          'weather station selection or ambient readout conflated')
+    check(wx['primary_open'] and wx['secondary_open'] and len(wx['ports'])==logger['smart_sensor_jacks']==5
+          and {p['port'] for p in wx['ports']}=={wx['root']+'__rj12_'+str(n) for n in range(1,6)}
+          and all(p['keyed_open'] and p['depth_m']>0 for p in wx['ports']), 'blocked U30 sensor entries')
     probe=ray_receipt['ambient_probe_check']
     check([probe[k] for k in ('root','shield','fixture')]==probes['AMB_RTD']['scene_roots']
           and probe['open_core'] and probe['vent_count']>0 and probe['supported']

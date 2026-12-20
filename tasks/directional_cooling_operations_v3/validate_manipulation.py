@@ -16,6 +16,11 @@ RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
 LID_PARTS = ('baseline_lid','aperture_plate','lid_stand')
+WEATHER_ROOT = 'HOBO_U30_NRC'
+WEATHER_PORTS = tuple(f'rj12_{i}' for i in range(1,6))
+WEATHER_PARTS = ('back','door','primary_entry','secondary_entry',*WEATHER_PORTS,
+                 *(piece+'_'+side for side in ('upper','lower')
+                   for piece in ('latch','catch','tab','keeper','eye','moving_eye')))
 AIR_PARTS = {
     'AMBIENT_RTD': ('sheath','vented_tip','tip_end','thread_envelope','hex_shoulder','tail_grip'),
     'AMBIENT_SHIELD': ('mast','shield_clamp','lower_plate','roof',
@@ -65,6 +70,7 @@ def checked_scene_parts():
     required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
     required.update(air_part_ids())
+    required.update(WEATHER_ROOT+'__'+name for name in WEATHER_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
     missing = required - ids
@@ -109,6 +115,13 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    weather=byid['weather_mount']
+    check({p for v in weather['asset_variants'] for p in v['part_ids']}==
+          {WEATHER_ROOT+'__'+name for name in WEATHER_PARTS} and
+          'weather_mount' in byop['ENV_SETUP']['interface_ids'], 'missing U30 door, latches or Smart Sensor interfaces')
+    logger=weather['logger']
+    check(logger['root']==WEATHER_ROOT and logger['entry']==WEATHER_ROOT+'__primary_entry'
+          and logger['sensor_to_port_map'] is None, 'unverified U30 wiring assignment')
     air=byid['ambient_mount']
     check({p for v in air['asset_variants'] for p in v['part_ids']}==air_part_ids()
           and 'ambient_mount' in byop['ENV_SETUP']['interface_ids'], 'missing ambient installation hardware')

@@ -1174,13 +1174,13 @@ Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8; E_SOLAR: Methods: Solar
   Support: held tail -> fork under hex shoulder -> held tail on retrieval.
   Preserve: Exposed element remains shaded with airflow; support and height are observed.
   Recovery: Retain probe, correct fork seating and recheck vent clearance.
-- **ENV_SETUP.02 · manipulation** — Inspect and connect the HOBO U30 weather-station sensors and power
+- **ENV_SETUP.02 · manipulation** — Check the retained U30. For initial wiring, release both latches, open the door, route Smart Sensor leads through the primary bottom entry, seat them in compatible RJ-12 sockets, verify power and weatherproof routing, then close and latch. Inspect an installed station without rewiring
   Basis: `reconstruction_inference` · `INF_ENV_SETUP`.
-  Completion observation: GHI, humidity and weather temperature channels have known identities
-  Contact: sensor mounting brackets and keyed logger connectors. Tool: clamp driver and connector gripper.
-  Support: sensors/logger fixed on retained outdoor support.
-  Preserve: GHI, air temperature and humidity channels retain distinct identities.
-  Recovery: Resecure mounts and correct channel identity before restarting logging.
+  Completion observation: GHI, weather air temperature, dew point and relative humidity have identified channels separate from the P-L probe
+  Contact: door, two latch tabs, primary cable slot and keyed RJ-12 sockets. Tool: latch and connector gripper.
+  Support: logger stays supported during access and between sessions.
+  Preserve: Use compatible Smart Sensors only. Keep the four-wire P-L probe on its own unresolved readout path.
+  Recovery: Keep the enclosure supported and verify routing, seals and channel identities before restarting.
 - **ENV_SETUP.03 · manipulation** — Mount and level the EKO STR-32G and connect MS-56 and MS-402 on its sensor supports
   Basis: `reconstruction_inference` · `INF_ENV_SETUP`.
   Completion observation: Both solar sensors have sun-normal orientation and unobstructed views
@@ -1215,7 +1215,7 @@ Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8; E_SOLAR: Methods: Solar
 - `ambient_mount`: The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.
 - `daq_box`: Reflective enclosure, cable exits, mounting and strain relief are absent.
 - `solar_mount`: MS-56/MS-402 sensor bodies, mounts and qualified tracker joints are absent.
-- `weather_mount`: HOBO variant, sensor mounts and logger connectors are absent.
+- `weather_mount`: Five-port NRC is a reconstruction choice. Sensor models, mounts, channel assignments, plugs, power and weatherproofing remain unverified. Cable entries are shown without sealing inserts.
 
 ## SYNC
 
@@ -1230,7 +1230,7 @@ Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8.
   Completion observation: Clock offsets and conversions are documented
 - **SYNC.02 · manipulation** — Configure each acquisition stream's supplied cadence and channel map
   Basis: `reconstruction_inference` · `INF_SYNC`.
-  Completion observation: HOBO's reported 300-second cadence is not imposed on temperature or PID streams
+  Completion observation: Only the four HOBO weather records use the source-reported 300-second cadence. P-L and PID timing require separate inputs
   Contact: explicit start, stop, settings and record-selection interface. Tool: button/keyboard tool or authorized device interface.
   Support: physical samples and instruments remain retained at their stations.
   Preserve: Bind command to instrument and sample identity; acknowledgment alone is not an observation.

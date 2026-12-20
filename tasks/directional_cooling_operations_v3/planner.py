@@ -20,10 +20,17 @@ ANGULAR_WITNESSES=('W_white','W_black')
 SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
 AIR_GRIP='AMBIENT_RTD__tail_grip'
 AIR_FORK='AMBIENT_FIXTURE__support_fork'
+WEATHER_CHANNELS=('GHI','weather_air_temperature','dew_point','relative_humidity')
+
+
+def weather_log():
+    return dict(logger='WEATHER',cadence_s=300,channels=list(WEATHER_CHANNELS))
 
 
 def ambient_action(action):
     record=dict(probe='AMB_RTD',action=action)
+    if action=='log':
+        record.update(channel='shielded_air_temperature',readout=None,cadence_s=None)
     if action in ('install','remove'):
         record['supports']=[AIR_GRIP,AIR_FORK] if action=='install' else [AIR_FORK,AIR_GRIP]
     return record
@@ -225,14 +232,14 @@ def compile_reference(order):
          angular_groups=[dict(witness_id=wid,angle_deg=angle)
                          for wid in ANGULAR_WITNESSES for angle in ANGLES_DEG])
     leaf='ENVIRONMENT';session='environment_setup'
-    emit('ENV_SETUP',ambient=ambient_action('install'));emit('SYNC')
-    emit('ENV_LOG',ambient=ambient_action('log'),stream='weather_solar_ambient',weather_cadence_s=300,other_cadences='required_inputs')
+    emit('ENV_SETUP',ambient=ambient_action('install'),weather='connect_or_inspect');emit('SYNC')
+    emit('ENV_LOG',ambient=ambient_action('log'),weather=weather_log(),other_cadences='required_inputs')
 
     def outdoor_start(ids,night=False,fixed=False):
         emit('SITE_SETUP',ids)
-        emit('ENV_SETUP',ids,ambient=ambient_action('inspect'))
+        emit('ENV_SETUP',ids,ambient=ambient_action('inspect'),weather='inspect')
         emit('SYNC',ids)
-        emit('ENV_LOG',ids,ambient=ambient_action('log'))
+        emit('ENV_LOG',ids,ambient=ambient_action('log'),weather=weather_log())
         if fixed:emit('BAND_CHECK',ids)
         emit('LID_BASELINE',ids,duration_s=300,within_session_interval=session,
              timing_basis=lid_basis(leaf),lid_transfers=[lid_transfer(i,False) for i in ids])
@@ -290,6 +297,7 @@ def verify_plan(plan):
     lid_supports=lid_stands.copy()
     air_support=AIR_GRIP
     ambient_active=False
+    weather_ready=False
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
     expected={
@@ -306,6 +314,14 @@ def verify_plan(plan):
         require(event.get('required_step_ids')==required_steps(ops[oid],event['payload_ids']), 'omitted, duplicated or reordered step obligations')
         require(event.get('required_iteration_contracts')==ops[oid].get('iteration_contracts',[]), 'missing or changed manual iteration scope')
         require(event.get('attempts')==[],'plan includes fabricated attempts')
+        if oid=='ENV_SETUP':
+            require(event.get('weather') in ('connect_or_inspect','inspect'), 'missing weather station setup')
+            weather_ready=True
+        if oid=='ENV_LOG':
+            wx=event.get('weather',{})
+            require(weather_ready and isinstance(wx,dict) and wx.get('logger')=='WEATHER'
+                    and wx.get('cadence_s')==300 and sorted(wx.get('channels',[]))==sorted(WEATHER_CHANNELS),
+                    'missing independent five-minute weather record')
         # The air probe belongs to a separate stream. Ordinary sample shutdown
         # and removal leave this stream and its support untouched.
         if oid in ('ENV_SETUP','ENV_LOG') or 'ambient' in event:
@@ -324,6 +340,7 @@ def verify_plan(plan):
             else:
                 require(air_support==AIR_FORK and 'supports' not in air,'air probe not retained on its fork')
                 if oid=='ENV_LOG' and action=='log':
+                    require(air==ambient_action('log'),'P-L channel requires its own unresolved readout and timing')
                     ambient_active=True
                 elif oid=='STOP_SAFE' and action=='stop' and ambient_active:
                     ambient_active=False

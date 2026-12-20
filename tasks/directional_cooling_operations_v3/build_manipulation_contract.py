@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS
 import json
 import sys
 from pathlib import Path
@@ -34,6 +34,7 @@ SELECT = {
     'bath_ui': [(['THERMO_A25_AC150_HYPOTHESIS'], ['controller_key', 'controller_key.001', 'controller_key.002', 'controller_key.003', 'controller_key.004'])],
     'angle_controls': [(['HARRICK_PWG_U1R'], POLARIZER_PARTS)],
     'metal_lids': [(['COOLER_WHITE','COOLER_BLACK'], ['baseline_lid','aperture_plate','lid_stand'])],
+    'weather_mount': [([WEATHER_ROOT], WEATHER_PARTS)],
     'ambient_mount': [([root], parts) for root,parts in AIR_PARTS.items()],
     'rtd_meter': [(['KEITHLEY_2000'], RTD_PARTS)],
     'daq_terminals': [(['MCC_USB_TC'], ['pin_%02d'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_wire_entry'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_screw'%n for pair in TC_CHANNEL_PINS for n in pair])],
@@ -75,7 +76,7 @@ MISSING = {
     'angle_controls': 'Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.',
     'acquisition_ui': 'Per-instrument software/button interface and input tool are not implemented.',
     'ambient_mount': 'The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.',
-    'weather_mount': 'HOBO variant, sensor mounts and logger connectors are absent.',
+    'weather_mount': 'Five-port NRC is a reconstruction choice. Sensor models, mounts, channel assignments, plugs, power and weatherproofing remain unverified. Cable entries are shown without sealing inserts.',
     'solar_mount': 'MS-56/MS-402 sensor bodies, mounts and qualified tracker joints are absent.',
     'daq_box': 'Reflective enclosure, cable exits, mounting and strain relief are absent.',
     'metal_lids': 'Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.',
@@ -106,7 +107,13 @@ def build():
         equipment_id='AMB_RTD', sensing_height_m=1.524, height_basis='SI Note 4 p. 15, approximately five feet',
         diameter_m=.00635, probe_length_m=.1524, source_ids=['OMEGA_PL','OMEGA_PL_ORDER'],
         support='AMBIENT_FIXTURE__support_fork', grip='AMBIENT_RTD__tail_grip',
-        mounting_basis='inferred_selection', thread_engaged=False)
+        mounting_basis='inferred_selection', thread_engaged=False, readout=None, cadence_s=None)
+    byid['weather_mount']['logger']=dict(
+        equipment_id='WEATHER', paper_model='HOBO U30', source_id='U30_NRC_MANUAL',
+        root=WEATHER_ROOT, basis='inferred_selection', smart_sensor_jacks=5,
+        entry=WEATHER_ROOT+'__primary_entry', port_order='left to right in the reconstruction only',
+        sensor_to_port_map=None, cadence_s=300, cadence_basis='SI Note 7 p. 20',
+        use='Retain the installed station across sample exchanges. Inspect without rewiring if already connected.')
     byid['metal_lids']['device_roots']={'white':'COOLER_WHITE','black':'COOLER_BLACK'}
     byid['angle_controls']['polarizer'] = dict(
         step_id='ANGLE_MOUNT.07', basis='inferred_selection', source_id='PWG_U1R_SHEET',

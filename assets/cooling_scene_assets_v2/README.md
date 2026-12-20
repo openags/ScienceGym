@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 875 named parts across 16 assemblies.
+The current Blender build contains 945 named parts across 17 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -20,7 +20,7 @@ beside the repository. To change the parent folder, set
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
-`geometry/baseline_lids.xml` and `geometry/ambient_probe.xml`.
+`geometry/baseline_lids.xml`, `geometry/ambient_probe.xml` and `geometry/hobo_u30.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -30,6 +30,28 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![HOBO U30-NRC reconstruction with a hinged door and two latches](../../docs/instruments/cooling-hobo-u30.png)
+
+Supplementary Note 7 names the HOBO U30 series. The five-port U30-NRC is
+a reconstruction choice. The [Onset manual](https://www.hobodataloggers.com/content/files/resources-documents/11866-M-U30-NRC-Manual.pdf)
+on pages 1–3, 5 and 9 gives the 180.6 × 118.1 × 188.7 mm envelope, hinged
+door, two right-hand latches, bottom cable entries and RJ-12 sockets.
+The inspection view shows the cable channels removed for routing.
+Latch geometry, spring resistance and keyed opening dimensions are estimates.
+The [open-door view](../../docs/instruments/cooling-hobo-ports.png) shows the
+five sockets and bottom cable paths.
+
+```sh
+python assets/cooling_scene_assets_v2/hobo_u30.py --exercise-cover
+```
+
+The contact fixture pulls on the secured door, releases both catches,
+opens and closes the door, then repeats the pull after relatching.
+`evidence/hobo_cover.json` records the responses. The open rendering is
+an inspection pose. Geometry checks cover five socket recesses and two
+cable paths. Plug retention, sensor identities, power, sealing and data
+acquisition remain unverified.
 
 ![Ambient air probe inside a ventilated radiation shield](../../docs/instruments/cooling-ambient-mount.png)
 

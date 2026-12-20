@@ -808,21 +808,65 @@
         "support": "AMBIENT_FIXTURE__support_fork",
         "grip": "AMBIENT_RTD__tail_grip",
         "mounting_basis": "inferred_selection",
-        "thread_engaged": false
+        "thread_engaged": false,
+        "readout": null,
+        "cadence_s": null
       }
     },
     {
       "id": "weather_mount",
       "target_role": "HOBO U30 and identified weather sensors",
-      "contact_region": "sensor mounting brackets and keyed logger connectors",
-      "tool_role": "clamp driver and connector gripper",
-      "support_transition": "sensors/logger fixed on retained outdoor support",
-      "preserve": "GHI, air temperature and humidity channels retain distinct identities",
-      "recovery": "Resecure mounts and correct channel identity before restarting logging",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "HOBO variant, sensor mounts and logger connectors are absent.",
-      "execution_qualified": false
+      "contact_region": "door, two latch tabs, primary cable slot and keyed RJ-12 sockets",
+      "tool_role": "latch and connector gripper",
+      "support_transition": "logger stays supported during access and between sessions",
+      "preserve": "Use compatible Smart Sensors only. Keep the four-wire P-L probe on its own unresolved readout path",
+      "recovery": "Keep the enclosure supported and verify routing, seals and channel identities before restarting",
+      "asset_variants": [
+        {
+          "root_id": "HOBO_U30_NRC",
+          "part_ids": [
+            "HOBO_U30_NRC__back",
+            "HOBO_U30_NRC__door",
+            "HOBO_U30_NRC__primary_entry",
+            "HOBO_U30_NRC__secondary_entry",
+            "HOBO_U30_NRC__rj12_1",
+            "HOBO_U30_NRC__rj12_2",
+            "HOBO_U30_NRC__rj12_3",
+            "HOBO_U30_NRC__rj12_4",
+            "HOBO_U30_NRC__rj12_5",
+            "HOBO_U30_NRC__latch_upper",
+            "HOBO_U30_NRC__catch_upper",
+            "HOBO_U30_NRC__tab_upper",
+            "HOBO_U30_NRC__keeper_upper",
+            "HOBO_U30_NRC__eye_upper",
+            "HOBO_U30_NRC__moving_eye_upper",
+            "HOBO_U30_NRC__latch_lower",
+            "HOBO_U30_NRC__catch_lower",
+            "HOBO_U30_NRC__tab_lower",
+            "HOBO_U30_NRC__keeper_lower",
+            "HOBO_U30_NRC__eye_lower",
+            "HOBO_U30_NRC__moving_eye_lower"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Five-port NRC is a reconstruction choice. Sensor models, mounts, channel assignments, plugs, power and weatherproofing remain unverified. Cable entries are shown without sealing inserts.",
+      "execution_qualified": false,
+      "logger": {
+        "equipment_id": "WEATHER",
+        "paper_model": "HOBO U30",
+        "source_id": "U30_NRC_MANUAL",
+        "root": "HOBO_U30_NRC",
+        "basis": "inferred_selection",
+        "smart_sensor_jacks": 5,
+        "entry": "HOBO_U30_NRC__primary_entry",
+        "port_order": "left to right in the reconstruction only",
+        "sensor_to_port_map": null,
+        "cadence_s": 300,
+        "cadence_basis": "SI Note 7 p. 20",
+        "use": "Retain the installed station across sample exchanges. Inspect without rewiring if already connected."
+      }
     },
     {
       "id": "solar_mount",

@@ -211,7 +211,7 @@ DETAIL = {
     ],
     "ENV_SETUP": [
         ("M", "Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release", "The supported P-L probe has an unobstructed vented tip inside the shield about five feet above ground"),
-        ("M", "Inspect and connect the HOBO U30 weather-station sensors and power", "GHI, humidity and weather temperature channels have known identities"),
+        ("M", "Check the retained U30. For initial wiring, release both latches, open the door, route Smart Sensor leads through the primary bottom entry, seat them in compatible RJ-12 sockets, verify power and weatherproof routing, then close and latch. Inspect an installed station without rewiring", "GHI, weather air temperature, dew point and relative humidity have identified channels separate from the P-L probe"),
         ("M", "Mount and level the EKO STR-32G and connect MS-56 and MS-402 on its sensor supports", "Both solar sensors have sun-normal orientation and unobstructed views"),
         ("M", "Check tracker location/time configuration and initiate its automatic sun tracking", "Tracker pointing feedback is distinct from manual cooler-reflector positioning"),
         ("M", "Place USB-TC in its reflective protective enclosure and route leads through retained exits", "Cold-junction and sensor configuration match the calibration basis"),
@@ -219,7 +219,7 @@ DETAIL = {
     ],
     "SYNC": [
         ("P", "Read all instrument clocks and bind local time, UTC and site coordinates", "Clock offsets and conversions are documented"),
-        ("M", "Configure each acquisition stream's supplied cadence and channel map", "HOBO's reported 300-second cadence is not imposed on temperature or PID streams"),
+        ("M", "Configure each acquisition stream's supplied cadence and channel map", "Only the four HOBO weather records use the source-reported 300-second cadence. P-L and PID timing require separate inputs"),
         ("P", "Check a contemporaneous sample from every required stream", "Missing channels and excessive clock offsets are detected before interpreting paired observations"),
     ],
     "ENV_LOG": [

@@ -41,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_weather_socket_cannot_supply_missing_probe_wiring(self):
+        logger=next(i for i in self.interfaces['interfaces'] if i['id']=='weather_mount')['logger']
+        logger['sensor_to_port_map']={'AMB_RTD':'HOBO_U30_NRC__rj12_1'}
+        self.rejects()
     def test_mechanical_dial_is_not_a_polarization_calibration(self):
         ring=next(i for i in self.interfaces['interfaces'] if i['id']=='angle_controls')['polarizer']
         ring['incidence_plane_calibration']={'s':0,'p':90}

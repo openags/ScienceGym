@@ -52,9 +52,11 @@ USB-TC channel/polarity/transition requirements, and seven source-related therma
 map locations. It corrects angular-reference ordering and supplies block drilling,
 bath filling, reference/sample exchanges and supported underside access.
 
-`interaction_contracts.json` lists 33 interfaces: 24 have partial named geometry
-and 9 have no geometry. Neither category is interaction-qualified. See the
-per-interface gaps and `review.json` rather than treating step counts as acceptance.
+Of the 33 interfaces in `interaction_contracts.json`, 25 have partial named
+geometry and 8 still lack geometry. Interaction qualification remains open.
+The five-port U30-NRC is a reconstruction choice. The U30 logs four weather
+channels every five minutes. The shielded P-L air probe has a separate stream
+whose readout and sampling interval remain unknown.
 The previous published review is retained in `review_history/2026-10-15/`.
 Step IDs are scoped to the reconstruction revision and content hashes; earlier
 observations must never be attached to a replaced step definition.

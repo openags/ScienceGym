@@ -31,7 +31,7 @@ EQUIPMENT=[
  ('SOLAR_TRACKER','EKO STR-32G','Main Methods: solar measurement','ENVIRONMENT','manual_reconstruction_mount_inferred',['EKO_STR_32G']),
  ('DNI','EKO MS-56 pyrheliometer','Main Methods: solar measurement','ENVIRONMENT','unbuilt',[]),
  ('GTI','EKO MS-402 pyranometer','Main Methods: solar measurement','ENVIRONMENT','unbuilt',[]),
- ('WEATHER','Onset HOBO U30','SI Note 7','ENVIRONMENT','variant_unresolved',[]),
+ ('WEATHER','Onset HOBO U30','SI Note 7','ENVIRONMENT','partial_five_port_NRC_reconstruction',['HOBO_U30_NRC']),
  ('WATERJET','Water-jet cutter; manufacturer not specified','Main Methods: solar-reflector tracking','BUILD_PAIR','qualified_machine_input_required',[]),
 ]
 URL={
@@ -70,7 +70,7 @@ def main():
         ]})
     provenance=get('provenance');provenance['review_date']='2026-10-17'
     provenance['source_ids'].update(URL)
-    provenance['evidence']['E_ENV']['facts']='SI Note 4 places the shielded ambient RTD sensing element approximately five feet above ground. This is not the mast height. The DAQ has a protective enclosure and weather sampling is every five minutes.'
+    provenance['evidence']['E_ENV']['facts']='SI Note 4 places the shielded ambient RTD sensing element approximately five feet above ground. This is not the mast height. The DAQ has a protective enclosure. SI Note 7 p. 20 reports HOBO U30 GHI, air temperature, dew point and relative humidity every five minutes. The P-L readout and its cadence are unspecified.'
     provenance['evidence']['E_STAG']['facts']='White and black devices were measured simultaneously during a four-hour solar-noon window. Aluminum lids covered the apertures for the first five minutes and were then removed.'
     provenance['evidence']['E_FIXED']['facts']='Fixed 60 mm band and two approximately 50 micrometre LDPE layers. SI Note 6 reuses the Figure 3 procedure for the paired stagnation measurement on another day.'
     provenance['evidence']['E_OPT']['facts']='Direct-hemispherical reflectance of reflector, polyethylene cover and absorbers using Cary 5000 with Internal DRA-2500 and Nicolet 6700 with PIKE Mid-IR IntegratIR'
@@ -110,6 +110,10 @@ def main():
     ]
     source += [
         {'id': 'OMEGA_PL', 'url': 'https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/rtds/P-Ultra_RTD.pdf', 'retrieved_file_name': 'plrtd.pdf', 'sha256': '9042fb11cabbca5050f82e028564bd3db2b11d852df26091ac31b141ebc8b3e5', 'pages': 4, 'access': 'retrieved', 'review': 'P-L air sensor, catalog C-85 (PDF p. 3). Vented sheath, Pt100 four-wire construction and ordering options. This is distinct from the P-M immersion reference.', 'review_date': '2026-12-20', 'redistributed': False},
+        {'id': 'U30_NRC_MANUAL', 'url': 'https://www.hobodataloggers.com/content/files/resources-documents/11866-M-U30-NRC-Manual.pdf',
+         'retrieved_file_name':'U30_NRC.pdf','sha256':'d70337d3d6d5a781671081ff8e863762afdbdeb52a6147badea8d49dc69f7ff1',
+         'pages':12,'access':'retrieved','review_date':'2026-12-20','redistributed':False,
+         'review':'Onset 11866-M pp. 1-5, 9. Hinged door, two latches, five built-in Smart Sensor RJ-12 sockets, primary cable slot and sealing channels. NRC is a mechanical selection. The paper specifies only the U30 series.'},
         {'id': 'OMEGA_PL_ORDER', 'url': 'https://sea.omega.com/ph/pptst/p-ultra_rtd.html?ttID=g_lossPFA', 'access': 'web_tool_text', 'sha256': None, 'review': 'P-L-A-1/4-6-1/4-T-6. Class A, 1/4 inch diameter, six inch length, 1/4 NPT and six feet of PFA-insulated lead.', 'review_date': '2026-12-20', 'redistributed': False},
     ]
     put('source_inventory',{'schema_version':SCHEMA,'sources':source,'main_text_and_SI_complete':True,
@@ -120,7 +124,7 @@ def main():
         'denominators':{'major_physical_branch_definitions':11,'reviewed_figure_obligations':13,'additional_method_or_note_obligations':3,'operation_definitions':len(ops),'reference_substeps':sum(len(o['reference_steps']) for o in ops),'physically_executed_branches':0},
         'whole_paper_scientific_replication':False,'coverage_rule':'All physical families and nonphysical source obligations are mapped. This is design coverage, not execution or complete quantitative reproducibility.'})
     equipment=[{'id':i,'identity':n,'paper_locator':loc,'used_by_branch':b,'geometry_status':s,'scene_roots':r,'exact_serial_and_configuration_known':False,'physics_validated':False} for i,n,loc,b,s,r in EQUIPMENT]
-    source_map={'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
+    source_map={'WEATHER':['U30_NRC_MANUAL'],'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
     for e in equipment:e['researched_source_ids']=source_map.get(e['id'],[])
     put('resources',{'schema_version':SCHEMA,'equipment':equipment,'material_cards':'material_cards.json',
         'tools':[{'id':i,'purpose':p,'identity_basis':'selected_reconstruction','execution_requires_qualified_selection':True} for i,p in [('caliper','dimensions and layer inspection'),('film_jig','support fragile film edges and establish gap'),('supported_carrier','transport without touching optical surfaces'),('cutting_fixture','retain copper, PE, foam and acrylic blanks'),('fastener_driver','frame and accessory fasteners'),('wire_stripper_and_driver','retain, terminate and inspect sensor wiring'),('coating_station','support, mask, coat and cure disks'),('storage_supports','retain distinct accepted and rejected samples')]],
