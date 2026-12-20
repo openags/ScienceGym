@@ -12,7 +12,7 @@ By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repos
 
 ## Load contact-driven instruments in MuJoCo
 
-Nine builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Eleven builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -25,6 +25,8 @@ Nine builders export a passive MuJoCo model alongside `articulation.json`. The s
 | Branson CPX2800H | Loose cover and suspended insert with two grips and a sample support in a dry tank |
 | Agilent Cary 5000 with internal DRA-2500 | Chamber cover, spring clamp, 16 mm reflectance port and sample ledge |
 | Memmert UF55 | Independent rotary handle, right-hinged door and load-bearing shelf; unlocked configuration |
+| Ossila L2002A3 | Pull-out sample drawer with a 150 mm tray; loading coordinate at full opening |
+| MTI MSK-AFA-III | Hinged top cover, fixed sample platen, guide pusher and removable blade; dry configuration |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 

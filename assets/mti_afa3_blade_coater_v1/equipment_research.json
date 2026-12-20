@@ -33,8 +33,22 @@
       "evidence": "Closed reference dimensions and display controls."
     }
   ],
+  "operation_model": {
+    "configuration": "Open top-heater hood, fixed 365 x 200 mm chuck, guided transverse bar and separate removable 100 mm applicator. The example foil in the gallery is omitted from the operation model.",
+    "basis": "The top-heat photograph shows the table, guide slots, crossbar, catch tray and twin micrometer heads. A passive carriage pushes the applicator to the left by contact. There is no rigid connection on retraction.",
+    "estimated_parameters": {
+      "travel_limit_mm": 320,
+      "nominal_edge_height_above_chuck_mm": 0.45,
+      "hood_open_deg": 105,
+      "mass_kg": {"hood": 5, "carriage": 0.45, "applicator": 0.65},
+      "carriage_damping_Ns_per_m": 5,
+      "carriage_friction_N": 0.4,
+      "surface_friction": 0.3
+    },
+    "limitations": "The 320 mm rated coating length is used as an estimated travel limit. Travel at both endpoints, pivots, inertia, gas spring response and micrometer adjustment are uncalibrated. The dynamic hood omits the telescopic strut. The dry chuck supports a specimen by contact only. No vacuum hold-down, motor, heating, liquid or film thickness model."
+  },
   "assumptions": [
-    "Right hinge angle 105 degrees, blade gap, holes, panel legends, handle and gas spring lengths estimated. Display values are illustrative.",
-    "Vertical loading depends on applicator position. No drive, pressure, vacuum, heat or film-quality simulation."
+    "Hole pattern, panel legends, handle and gas spring lengths estimated. Display values are illustrative.",
+    "Vertical loading depends on applicator position. The fixed gap is a reconstruction setting."
   ]
 }

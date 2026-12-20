@@ -9,16 +9,25 @@
       228
     ],
     "cleaning_diameter_mm": 153,
-    "max_sample_height_mm": 12
+    "max_sample_height_mm": 12,
+    "tray_diameter_mm": 150
   },
   "sources": [
     {
       "url": "https://downloads.ossila.com/catalogs/ossila-equipment-catalog-q3-2025.pdf",
       "evidence": "Equipment Catalog Q3 2025 p.32, L2002A3."
+    },
+    {
+      "url": "https://www.ossila.com/pages/uv-ozone-cleaner-user-manual",
+      "evidence": "L2002A3 user manual, table 5.1 and section 8. Tray diameter 150 mm. Manual tray door and sample loading. The catalog lists a separate 153 mm cleaning area."
     }
   ],
   "limitations": [
     "Drawer stroke, grip, keycaps and top slope estimated from photograph. Height limit is a published operating constraint, not an interlock simulation."
   ],
-  "schema": "sciencegym.equipment_research.v1"
+  "schema": "sciencegym.equipment_research.v1",
+  "operation_model": {
+    "configuration": "Empty pull-out sample drawer. Display coupon in GLB only. Tray top at [0,-16,-91] mm closed, [0,-211,-91] mm open, relative to instrument center. The planner uses the open loading position.",
+    "estimates": "195 mm extension leaves 15 mm bed overlap with the case. Assumed 2 mm raised tray, 0.72 kg moving mass with estimated inertia, damping 2 N s/m and slide friction loss 0.7 N. No UV, ozone, safety switch or latch simulation."
+  }
 }

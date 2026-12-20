@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -147,7 +148,7 @@ ROOT_OBJ["device_type"] = "blade_coater"
 
 
 groups={}
-for name in ["housing","hood","table","blade","sample","strut","rod"]:
+for name in ["housing","hood","table","blade","carriage","sample","strut","rod"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -476,14 +477,14 @@ for y in [-.021,.043]:
         cyl("graduation",.0061,.00023,(.17,y,.063+i*.0015),dark,24,0,group=b)
     contacts[b].append(make_cbox("micrometer",.163,.177,y-.007,y+.007,.057,.091))
 for y in [-.109,.13]:
-    shell(b,"guide",(.192,y-.005,-.004),(.204,y+.005,.036),steel,.001)
-shell(b,"pusher",(.184,-.113,.026),(.198,.135,.039),steel,.001)
+    shell("carriage","guide",(.192,y-.005,-.004),(.204,y+.005,.036),steel,.001)
+shell("carriage","pusher",(.184,-.113,.026),(.198,.135,.039),steel,.001)
 # Right-hand hood hinge. Open underside leaves clearance for both micrometers.
 shell(h,"roof",(-.275,-.143,.115),(.275,.165,.138),paint,.003)
 for y in [-.13,.152]:
     shell(h,"wall",(-.275,y-.013,-.003),(.275,y+.013,.116),paint,.002)
-for x in [-.251,.25]:
-    shell(h,"end_wall",(x-.024,-.117,-.003),(x+.024,.139,.115),paint,.002)
+for x0,x1 in [(-.275,-.231),(.226,.274)]:
+    shell(h,"end_wall",(x0,-.117,-.003),(x1,.139,.115),paint,.002)
 for y in [-.113,.134]:
     box("seal",(.39,.005,.002),(.003,y,-.002),black,.001,group=h)
 for y in [-.091,.115]:
@@ -497,7 +498,7 @@ for i in range(9):
 for y in [-.053,.075]:
     cyl("handle_post",.006,.019,(-.245,y,.147),steel,group=h)
 cyl("handle",.005,.139,(-.245,.011,.155),steel,32,.0005,F,group=h)
-contacts[h].append(make_cbox("handle",-.526,-.058,.154,-.514,.08,.164))
+contacts[h].append(make_cbox("handle",-.525,-.515,-.0585,.0805,.154,.164))
 # Telescopic strut ends follow the cabinet and hood mounts in both poses.
 link=Vector(HINGES["rod"])-Vector(HINGES["strut"])
 angle=math.atan2(link.x,link.z)
@@ -621,6 +622,67 @@ for name,objs in parts.items():
     submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
 
 
+def export_operation_model():
+    """Dry loading configuration. The carriage pushes a separate loose tool."""
+    def vec(v):
+        return " ".join(f"{x:.10g}" for x in v)
+
+    def site(body, name, pos):
+        ET.SubElement(body, "site", name=name, pos=vec(pos), size=".0015", rgba="0 0 0 0")
+
+    model = ET.Element("mujoco", model="MTI_MSK_AFA_III")
+    ET.SubElement(model, "compiler", angle="radian")
+    ET.SubElement(model, "option", timestep=".0002", integrator="implicitfast")
+    assets = ET.SubElement(model, "asset")
+    world = ET.SubElement(model, "worldbody")
+    base = ET.SubElement(world, "body", name="housing")
+    site(base, "chuck_surface", (.0145,.011,.018))
+    # Start past vertical at the open stop. Gas spring internals are omitted.
+    alpha = math.radians(105)
+    hood = ET.SubElement(base, "body", name="hood", pos=vec(HINGES["hood"]),
+                         quat=vec((math.cos(alpha/2),0,math.sin(alpha/2),0)))
+    ET.SubElement(hood, "joint", name="hood_angle", type="hinge", axis="0 1 0",
+                  ref=str(alpha), range=vec((0,alpha)), damping="2", frictionloss=".6",
+                  solreflimit=".002 1")
+    ET.SubElement(hood, "inertial", pos="-.275 .011 .092", mass="5", diaginertia=".046 .135 .16")
+    site(hood, "hood_grip", (-.52,.011,.159))
+    carriage = ET.SubElement(base, "body", name="carriage")
+    ET.SubElement(carriage, "joint", name="travel", type="slide", axis="-1 0 0",
+                  range="0 .320", damping="5", frictionloss=".4", solreflimit=".002 1")
+    ET.SubElement(carriage, "inertial", pos=".193 .011 .028", mass=".45", diaginertia=".003 .00008 .003")
+    site(carriage, "push_bar", (.198,.011,.0325))
+    # Only the carriage follows the rails. The applicator can be lifted off
+    # the bed and must separate when the bar retracts.
+    origin = Vector((.152,.011,.043))
+    tool = ET.SubElement(world, "body", name="applicator", pos=vec(origin))
+    ET.SubElement(tool, "freejoint", name="applicator_free")
+    ET.SubElement(tool, "inertial", pos="0 0 0", mass=".65", diaginertia=".0011 .00052 .00135")
+    site(tool, "blade_edge", Vector((.1715,.011,.01845))-origin)
+    site(tool, "applicator_grip", Vector((.171,.011,.0535))-origin)
+    for key, body in (("housing",base),("table",base),("hood",hood),
+                      ("carriage",carriage),("blade",tool)):
+        offset = origin if key == "blade" else Vector((0,0,0))
+        for part in submeshes[key]:
+            path = Path(part["obj"])
+            ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+            ET.SubElement(body, "geom", type="mesh", mesh=path.stem, pos=vec(-offset),
+                          rgba=vec(part["rgba"]), contype="0", conaffinity="0", mass="0", group="2")
+        for i, cb in enumerate(contacts[key]):
+            ET.SubElement(body, "geom", type="box", name=f'{key}_{cb["name"]}_{i}',
+                          pos=vec(Vector(cb["pos"])-offset), size=vec(cb["half_size"]),
+                          group="3", mass="0", friction=".3 .002 .0001",
+                          solref=".0015 1", solimp=".99 .999 .0001", rgba="0 0 0 0")
+    sensors = ET.SubElement(model, "sensor")
+    ET.SubElement(sensors, "jointpos", name="hood_rad", joint="hood_angle")
+    ET.SubElement(sensors, "jointpos", name="travel_m", joint="travel")
+    path = HUB_EXPORT_DIR / "blade_coater.xml"
+    ET.indent(model)
+    ET.ElementTree(model).write(path, encoding="utf-8")
+    return dict(mjcf=path.name, lid_joint="hood_angle", handle_site="hood_grip",
+                carriage_joint="travel", carriage_site="push_bar", applicator_joint="applicator_free",
+                grip_site="applicator_grip", edge_site="blade_edge", support_site="chuck_surface",
+                state="Open hood, stationary dry chuck, removable applicator. No substrate or suction.")
+
 
 contract={
     "schema":"sciencegym.afa.geometry_study.v1","device_type":"blade_coater",
@@ -633,7 +695,12 @@ contract={
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
     "hinge":{"origin_m":HINGES[h],"axis":[0,1,0],"open_rad":math.radians(105)},
     "link_anchors_m":HINGES,"chuck_size_m":[.365,.2],"blade_width_m":.1,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "sample_port_local_m":[.0145,.011,.018],
+    "static_submeshes":submeshes[g]+submeshes[t],
+    "door_mechanism":dict(kind="hinge",origin_local_m=HINGES[h],joint_axis=[0,1,0],
+                          joint_range=[0,math.radians(105)],entry_side="top",
+                          handle_closed_local_m=[-.245,.011,.155],submeshes=submeshes[h]),
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

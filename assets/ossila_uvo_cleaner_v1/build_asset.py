@@ -1,8 +1,9 @@
-"""Ossila L2002A3. Closed shell and static sample access geometry in metres."""
+"""Ossila L2002A3. External housing and manual sample drawer in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -21,6 +22,7 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=0
+STROKE=.195  # estimated, retains 15 mm of bed inside the case
 HINGES={"drawer":[0,0,0],"sample":[0,0,0]}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -484,7 +486,9 @@ for i in (-1,1):
     B("rail",(82*i,-16,23),(4,209,5),silver,h)
     B("pull return",(62*i,-137,30),(12,24,13),black,h,4)
 B("handle",(0,-149,30),(133,12,13),black,h,5)
-C("coupon",(0,-16,22),76.5,2,ivory,t)
+# Manual Table 5.1 gives a 150 mm tray, distinct from the catalog cleaning area.
+C("tray",(0,-16,22),75,2,silver,h)
+C("coupon",(0,-16,24),50,2,ivory,t)  # display sample only
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -603,17 +607,64 @@ for name,objs in parts.items():
 
 
 
+def export_loading_model(spec):
+    """Empty manual drawer, with the instrument frame at its envelope center."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco",model="ossila_l2002a3_loading")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    base=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="cleaner",pos="0 0 -.114")
+    drawer=ET.SubElement(base,"body",name="drawer")
+    ET.SubElement(drawer,"joint",name="drawer_slide",type="slide",axis="0 -1 0",
+                  range=vec((0,STROKE)),damping="2",frictionloss=".7",solreflimit=".001 1")
+    ET.SubElement(drawer,"inertial",mass=".72",pos="0 -.040 .023",diaginertia=".0038 .0019 .0055")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="drawer_position_m",joint="drawer_slide")
+
+    def contact(body,name,pos,size,kind="box"):
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),size=vec(size),group="3",
+                      rgba="0 0 0 0",solref=".001 1",solimp=".999 .9999 .00001")
+
+    for key,body in ((g,base),(h,drawer)):
+        for part in spec["submeshes_by_group"][key]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",contype="0",conaffinity="0",mass="0")
+        for i,item in enumerate(spec["collision_boxes_by_group_local"][key]):
+            name=item["name"].replace(" ","_")
+            contact(body,f"{name}_{i}",item["pos"],item["half_size"])
+    contact(drawer,"tray",(0,-.016,.022),(.075,.001),"cylinder")
+    for name,pos in (("pull",(0,-.143,.030)),("push",(0,-.155,.030)),("tray_top",(0,-.016,.023))):
+        ET.SubElement(drawer,"site",name=name,pos=vec(pos),size=".001",group="4")
+
+    path=HUB_EXPORT_DIR/"uv_ozone_cleaner.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    # The planner needs the loading point at full extension. The moving
+    # site gives its actual position for every intermediate drawer pose.
+    return dict(mjcf=path.name,lid_joint="drawer_slide",handle_sites=["pull","push"],
+                support_site="tray_top",sample_port_local_m=[0,-.016-STROKE,-.091],
+                sample_port_state="fully open",tray_diameter_m=.150)
+
+
 contract={
     "schema":"sciencegym.ossila_uvo_cleaner.geometry_study.v1","device_type":"uv_ozone_cleaner",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.21,0.31,0.228],
     "dimension_scope":"Ossila catalog Q3 2025. Includes drawer pull by assumption.",
     "dimension_status":"official_envelope_only",
-    "motions":{"drawer":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,-0.215,0]},"sample":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,-0.215,0]}},
+    "motions":{"drawer":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,-STROKE,0]},"sample":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,-STROKE,0]}},
     "working_area_diameter_m":.153,"max_sample_height_m":.012,
     "manual_source":"assets/ossila_uvo_cleaner_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "registration_status":"isolated_manual_loading_model",
+    "bottom_z_local_m":-.114,
+    "door_mechanism":{"kind":"slide","entry_side":"front","joint_axis":[0,-1,0],
+                      "origin_local_m":[0,0,-.114],"joint_range":[0,STROKE],
+                      "handle_closed_local_m":[0,-.149,-.084],"submeshes":submeshes[h]}}
+contract["operation_model"]=export_loading_model(contract)
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
