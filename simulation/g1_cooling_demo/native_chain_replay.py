@@ -349,19 +349,7 @@ class TaskOutcome:
         self.optical = m.geom('pike_reference_optical_face').id
         self.valve = m.actuator('vacuum_pen_suction').id
         self.force = np.empty(6)
-        self.intended = set()
-        def allow(geoms,bodies):
-            for g in geoms:
-                for b in bodies:
-                    self.intended.add((m.geom(g).id,m.body(b).id))
-        for kind in ('opening','closing'):
-            allow(bg[kind+'_intended_parts'],bg[kind+'_finger_bodies'])
-        allow(['pike_reference_holder'],bg['reference_finger_bodies'])
-        allow(['vacuum_pen_button_cap'],['left_hand_index_1_link'])
-        allow(['vacuum_pen_barrel'],[m.body(m.geom_bodyid[m.geom(f'dex3_right_geom_{i}').id]).name
-                                     for i in (9,13,17)])
-        self.key = {m.body('nicolet_key_'+str(i)).id for i in range(4)}
-        self.index = m.body('right_hand_index_1_link').id
+        self._bind_contact_roles(bg)
         self.support = SupportPlacementAudit(m, self.guard.tool|{self.lip},
             contract['retained_specimen_contract']['observed_flip'],back_down=True)
         # Translate the declared staging face to the actual second glass pair.
@@ -439,11 +427,31 @@ class TaskOutcome:
             self.sleep_key = key
         return self.sleep_contacts
 
+    def _bind_contact_roles(self,bg):
+        """Mirror only the named Dex3 distal pads on this observer's private guard."""
+        m = self.m
+        tips = {digit:{m.body(f'{side}_hand_{digit}_link').id for side in ('left','right')}
+                for digit in ('index_1','middle_1','thumb_2')}
+        equivalents = {b:pair for pair in tips.values() for b in pair}
+        def paired(ids):
+            return {pad for b in ids for pad in equivalents.get(b,(b,))}
+        self.guard.allowed = paired(self.guard.allowed)
+        self.intended = set()
+        def allow(geoms,pads):
+            self.intended.update((m.geom(g).id,b) for g in geoms for b in pads)
+        for kind in ('opening','closing'):
+            allow(bg[kind+'_intended_parts'],paired(m.body(n).id for n in bg[kind+'_finger_bodies']))
+        allow(['pike_reference_holder'],paired(m.body(n).id for n in bg['reference_finger_bodies']))
+        allow(['vacuum_pen_button_cap'],tips['index_1'])
+        allow(['vacuum_pen_barrel'],equivalents)
+        self.key = {m.body(f'nicolet_key_{i}').id for i in range(4)}
+        self.indices = tips['index_1']
+
     def _depth(self,g,h):
         m = self.m
         a,b = m.geom_bodyid[g],m.geom_bodyid[h]
         if ((g,b) in self.intended or (h,a) in self.intended
-                or (a in self.key and b==self.index) or (b in self.key and a==self.index)):
+                or (a in self.key and b in self.indices) or (b in self.key and a in self.indices)):
             return .00025
         if self.pen in (self.root[g],self.root[h]) or self.gold in (a,b):
             return .00002
@@ -576,7 +584,7 @@ class TaskOutcome:
 class PhysicalChain:
     """Read the original recipes, then observe one independently integrated plant."""
     def __init__(self, root, reference, meta, m, d, motors):
-        import xml.etree.ElementTree as ET
+        from vacuum_pen_interface import reference_robot_limits
         from sample_contact_checks import CachedToolContactGuard
         from tool_replay_contacts import ToolReplayContacts
         from retained_flip_outcome import RetainedFlipMonitor
@@ -617,10 +625,7 @@ class PhysicalChain:
                 or m.neq or m.nplugin or not np.array_equal(motors, ftir_motor_ids(m))
                 or not np.array_equal(d.qpos, c['initial_qpos']) or not np.array_equal(d.qvel, c['initial_qvel'])):
             raise ValueError('Chain inputs do not describe this initial plant')
-        urdf = Path('analysis/g1_dex3_comparison_01/g1_29dof_with_hand_rev_1_0.urdf')
-        if sha(urdf) != c['native_motor_velocity_guard']['source_sha256']:
-            raise ValueError('Robot source limits changed')
-        tree = ET.parse(urdf)
+        tree = reference_robot_limits(c)
         joints = m.actuator_trnid[motors, 0]
         limits = [tree.find(f"joint[@name='{m.joint(int(j)).name}']/limit") for j in joints]
         self.speed = np.array([float(x.get('velocity')) for x in limits])

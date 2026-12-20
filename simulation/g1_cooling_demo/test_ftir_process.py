@@ -236,6 +236,64 @@ class ProcessTest(unittest.TestCase):
                 self.assertEqual(result['incomplete'],defect=='gap')
 
 
+class ContactRoleTest(unittest.TestCase):
+    def test_bilateral_pad_contacts(self):
+        import mujoco as mj
+        import numpy as np
+        from native_chain_replay import TaskOutcome
+        from tool_contact_guard import ToolContactGuard
+
+        # Separate each surface along X and each fingertip along Y. Translate
+        # the free robot to make one real 100 um compression at a time.
+        digits = ('index_1','middle_1','thumb_2','index_0')
+        fingers = [f'{side}_hand_{digit}_link' for side in ('right','left') for digit in digits]
+        hands = ''.join(f'<body name="{n}" pos="0 {i*.05} 0"><geom size=".005"/></body>'
+                        for i,n in enumerate(fingers))
+        targets = {'vacuum_pen':['vacuum_pen_button_cap','vacuum_pen_barrel','lip'],
+                   'pike_reference':['pike_reference_holder','pike_reference_optical_face'],
+                   'optical_witness_white':['optical_paint_coat','optical_copper_witness'],
+                   'cover':['open_pad','close_pad','flank'],'tweezer':['heel'],'carrier_tray':['tray'],
+                   **{f'nicolet_key_{i}':[f'key_{i}'] for i in range(4)}}
+        surfaces = [name for names in targets.values() for name in names]
+        fixtures = ''
+        for body,names in targets.items():
+            fixtures += f'<body name="{body}">'
+            for n in names:
+                fixtures += f'<geom name="{n}" size=".005" pos="{surfaces.index(n)*.05} 0 0"/>'
+            fixtures += '</body>'
+        m = mj.MjModel.from_xml_string(f'<mujoco><worldbody><body name="pelvis"><freejoint/>'
+                                       f'{hands}</body>{fixtures}</worldbody></mujoco>')
+        d = mj.MjData(m)
+        obs = TaskOutcome.__new__(TaskOutcome)
+        obs.m,obs.root = m,m.body_rootid[m.geom_bodyid]
+        obs.pen,obs.gold = m.body('vacuum_pen').id,m.body('pike_reference').id
+        obs.guard = ToolContactGuard(m,dict(allowed_tool_contact_bodies=fingers[:3],
+            retained_specimen_contract={'present':True},physical_acceptance=dict(
+                maximum_hand_tool_penetration_m=.00025,maximum_passive_support_penetration_m=.00025,
+                maximum_sole_penetration_m=.001,maximum_other_penetration_m=.00002)),{'parts':[]})
+        obs._bind_contact_roles(dict(opening_intended_parts=['open_pad'],opening_finger_bodies=fingers[:2],
+            closing_intended_parts=['close_pad'],closing_finger_bodies=fingers[:1],
+            reference_finger_bodies=fingers[:3]))
+        for i,finger in enumerate(fingers):
+            for j,surface in enumerate(surfaces):
+                with self.subTest(finger=finger,surface=surface):
+                    d.qpos[:3] = [j*.05,-i*.05,.0099]
+                    mj.mj_forward(m,d)
+                    self.assertEqual(d.ncon,1)
+                    contact = d.contact[0]
+                    self.assertAlmostEqual(-contact.dist,.0001)
+                    force = np.empty(6)
+                    mj.mj_contactForce(m,d,0,force)
+                    self.assertGreater(force[0],0.)
+                    allowed = {'index_1':{'key_0','key_1','key_2','key_3','vacuum_pen_button_cap',
+                                          'open_pad','close_pad'},'middle_1':{'open_pad'}}
+                    digit = digits[i%4]
+                    ok = surface in allowed.get(digit,()) or (digit!='index_0' and
+                         surface in ('vacuum_pen_barrel','pike_reference_holder','heel'))
+                    for pair in (contact.geom,contact.geom[::-1]):
+                        self.assertEqual(obs._depth(*pair),.00025 if ok else .00002)
+
+
 class PolicyRecordingTest(unittest.TestCase):
     @staticmethod
     def model_xml():
