@@ -934,7 +934,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Read the fabricated-part and coated-emitter identities at the assembly station",
-        "Place the acrylic base, rails, foam layers, support tube, ring and shield in assembly order",
+        "Stage the base, rails, foam, ring and shield. Check clean finished edges and apply aluminized Mylar to the curved PE tube and insulation walls. Read the build label, lower the tube over its free locator and release onto the rack base",
         "Select the white or black build instance and its drawing revision"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -963,10 +963,15 @@
       "execution_mode": "reconstructed_design_not_controller",
       "actor": "mobile_human_like_robot_operator",
       "manipulated_objects": [
-        "identified device components"
+        "identified device components",
+        "cut PE tube",
+        "foam layers",
+        "aluminized Mylar"
       ],
       "tools_or_interfaces": [
-        "indexed assembly mat"
+        "indexed assembly mat",
+        "foil attachment tool",
+        "labeled PE staging rack"
       ],
       "source_station_id": "WS_ASSEMBLY",
       "target_station_id": "WS_ASSEMBLY",
@@ -987,8 +992,8 @@
         {
           "id": "LAYOUT.02",
           "capability": "manipulation",
-          "action": "Place the acrylic base, rails, foam layers, support tube, ring and shield in assembly order",
-          "completion_observation": "Parts occupy distinct supported locations and retain their identities",
+          "action": "Stage the base, rails, foam, ring and shield. Check clean finished edges and apply aluminized Mylar to the curved PE tube and insulation walls. Read the build label, lower the tube over its free locator and release onto the rack base",
+          "completion_observation": "The labeled tube is supported on its lower rim with its wrap intact and other parts remain separate",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LAYOUT",
           "interaction": {
@@ -1000,7 +1005,7 @@
             "preserve": "Do not compress foam using an unqualified clamp load",
             "recovery": "Support loose components, undo the affected connection and inspect seating",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Parts occupy distinct supported locations and retain their identities"
+            "completion_evidence": "The labeled tube is supported on its lower rim with its wrap intact and other parts remain separate"
           }
         },
         {
@@ -1153,7 +1158,7 @@
       "operator_actions": [
         "Confirm the selected disk's coating, backside lead routing and clean support surface",
         "Grasp the disk at its qualified edge and seat it on the insulation stack",
-        "Lower the PE support tube around the stack without contacting the emitter edge or leads",
+        "Support the identified PE tube, lift clear of its locator and lower it around the stack without contacting the emitter edge or leads",
         "Inspect radial clearance and the future cover support plane"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -1225,7 +1230,7 @@
         {
           "id": "EMITTER.03",
           "capability": "manipulation",
-          "action": "Lower the PE support tube around the stack without contacting the emitter edge or leads",
+          "action": "Support the identified PE tube, lift clear of its locator and lower it around the stack without contacting the emitter edge or leads",
           "completion_observation": "Tube and emitter are concentric within the declared tolerance",
           "basis": "reconstruction_inference",
           "inference_id": "INF_EMITTER",
@@ -1419,7 +1424,7 @@
       "location_id": "WS_ASSEMBLY",
       "kind": "hands_on",
       "operator_actions": [
-        "Wrap the prescribed lateral support and base surfaces with aluminized Mylar",
+        "Cover the exposed acrylic base with aluminized Mylar and inspect the existing tube and insulation wraps without adding another layer",
         "Keep the cover ring retained by its jig while lowering the lower film onto the PE tube rim; inspect the selected membrane-supported load path before releasing the jig",
         "Lower the polished aluminum cylinder over the assembly without trapping sensor leads",
         "Fit the aperture plate and align its 50 mm opening with the emitter"
@@ -1469,7 +1474,7 @@
         {
           "id": "SHIELD.01",
           "capability": "manipulation",
-          "action": "Wrap the prescribed lateral support and base surfaces with aluminized Mylar",
+          "action": "Cover the exposed acrylic base with aluminized Mylar and inspect the existing tube and insulation wraps without adding another layer",
           "completion_observation": "Reflective coverage avoids the emitter and cover aperture",
           "basis": "reconstruction_inference",
           "inference_id": "INF_SHIELD",
@@ -2304,7 +2309,7 @@
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
-        "Lift the PE tube to its stand, then support and lift the emitter by its edge with the probe route clear",
+        "Seat the PE tube over its labeled locator on the rack base before releasing it. Support and lift the emitter by its edge with the probe route clear",
         "Seat the emitter in the reversible edge-support jig and expose its backside",
         "Clean the selected backside contact patch with the declared compatible preparation tool",
         "Dispense the selected silver paste onto the contact patch using the metered applicator",
@@ -2313,7 +2318,7 @@
         "Secure lead strain relief and route the lead through the declared exit",
         "Turn the retained emitter face-up and reseat it on the insulation support",
         "Check the identified channel and renewed assembly condition",
-        "Restore the PE support tube around the emitter and inspect the lead exit",
+        "Grip the same tube without damaging its wrap, clear its locator, restore it around the emitter and inspect the lead exit",
         "Lower the jig-retained cover onto the support rim and inspect its declared support/load path",
         "Seat the shield and aperture plate while guiding all leads through retained exits",
         "Reinstall and fasten the identified track/disk or band on its support mounts",
@@ -2447,7 +2452,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Lift the PE tube to its stand, then support and lift the emitter by its edge with the probe route clear",
+          "action": "Seat the PE tube over its labeled locator on the rack base before releasing it. Support and lift the emitter by its edge with the probe route clear",
           "completion_observation": "Emitter is accessible for the reversible jig; foam and tube remain supported",
           "basis": "reconstruction_inference",
           "id": "TC_ATTACH.06",
@@ -2596,7 +2601,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Restore the PE support tube around the emitter and inspect the lead exit",
+          "action": "Grip the same tube without damaging its wrap, clear its locator, restore it around the emitter and inspect the lead exit",
           "completion_observation": "Tube is concentric and the newly attached probe lead is not pinched",
           "basis": "reconstruction_inference",
           "id": "TC_ATTACH.15",
@@ -4487,14 +4492,14 @@
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
-        "Lift the PE tube clear, support the emitter by its edge and seat it backside-up in the reversible jig",
+        "Transfer the PE tube to its labeled locator and confirm rim support before release. Support the emitter by its edge and seat it backside-up in the reversible jig",
         "Check actual heater outline, thickness, lead exit and sensor clearance against the disk and insulation",
         "Only after fit qualification, prepare the underside and verify the selected attachment layer",
         "Use a qualified film grip, align the radial leads and seat the intact heater against the supported contact surface",
         "Maintain attachment retention until the supplied setting criterion is satisfied",
         "Identify the two heater nodes and connect distinct force and sense leads at each node",
         "Strain-relieve the leads and connect them to the selected source meter's FORCE/SENSE terminals with output off",
-        "Turn the jig-retained emitter face-up, seat it on the inspected insulation and restore the PE tube",
+        "Turn the jig-retained emitter face-up, seat it on the inspected insulation and lift the same tube clear of its locator for reassembly",
         "Lower the jig-retained cover onto the support rim and inspect its declared support/load path",
         "Seat the shield and aperture plate while guiding all leads through retained exits",
         "Reinstall and fasten the identified track/disk or band on its support mounts",
@@ -4627,7 +4632,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Lift the PE tube clear, support the emitter by its edge and seat it backside-up in the reversible jig",
+          "action": "Transfer the PE tube to its labeled locator and confirm rim support before release. Support the emitter by its edge and seat it backside-up in the reversible jig",
           "completion_observation": "Foam, tube and emitter remain supported separately; thermocouple lead remains slack",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.06",
@@ -4738,7 +4743,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Turn the jig-retained emitter face-up, seat it on the inspected insulation and restore the PE tube",
+          "action": "Turn the jig-retained emitter face-up, seat it on the inspected insulation and lift the same tube clear of its locator for reassembly",
           "completion_observation": "Heater thickness/lead routing do not produce an unreviewed seating or thermal-path change",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.13",
@@ -6788,7 +6793,7 @@
           "id": "RESET.01",
           "capability": "manipulation",
           "action": "Return tools, unused materials and detachable accessories to identified supports",
-          "completion_observation": "Inventory accounts for remaining stock and all returned equipment",
+          "completion_observation": "Inventory reconciles stock, returned equipment and both PE tube handovers. No tube is left on the assembly rack or removed from an archived device",
           "basis": "reconstruction_inference",
           "inference_id": "INF_RESET",
           "interaction": {
@@ -6800,7 +6805,7 @@
             "preserve": "Do not return rejected material to accepted inventory",
             "recovery": "Retain uncertain item separately and reconcile identity/disposition",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Inventory accounts for remaining stock and all returned equipment"
+            "completion_evidence": "Inventory reconciles stock, returned equipment and both PE tube handovers. No tube is left on the assembly rack or removed from an archived device"
           }
         },
         {
@@ -8236,7 +8241,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Remove the PE tube and transfer the emitter to its backside-access jig without loading the probe wire",
+          "action": "Seat the PE tube in its free labeled position on the rack base before releasing it. Transfer the emitter to its backside-access jig without loading the probe wire",
           "completion_observation": "Active face is protected and disk remains supported",
           "basis": "reconstruction_inference",
           "id": "HEATER_REMOVE.06",
@@ -8312,7 +8317,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Reseat the emitter on inspected insulation and restore its PE support tube",
+          "action": "Reseat the emitter on inspected insulation and retrieve its own support tube from the rack for reassembly",
           "completion_observation": "Probe identity is unchanged or explicitly recalibrated; the heater is absent from the new assembly revision",
           "basis": "reconstruction_inference",
           "id": "HEATER_REMOVE.10",
@@ -8406,11 +8411,11 @@
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
-        "Remove the PE tube and transfer the emitter to its backside-access jig without loading the probe wire",
+        "Seat the PE tube in its free labeled position on the rack base before releasing it. Transfer the emitter to its backside-access jig without loading the probe wire",
         "With outputs verified off, support and disconnect force/sense connectors and retain each lead pair",
         "Use the selected release tool to separate the heater while retaining it and the emitter independently",
         "Remove the attachment residue with the qualified compatible method and collect the residue",
-        "Reseat the emitter on inspected insulation and restore its PE support tube",
+        "Reseat the emitter on inspected insulation and retrieve its own support tube from the rack for reassembly",
         "Lower the jig-retained cover onto the support rim and inspect its declared support/load path",
         "Seat the shield and aperture plate while guiding all leads through retained exits",
         "Reinstall and fasten the identified track/disk or band on its support mounts",

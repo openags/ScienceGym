@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 955 named parts across 19 assemblies.
+The current Blender build contains 962 named parts across 20 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -20,8 +20,8 @@ beside the repository. To change the parent folder, set
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
-`geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`
-and `geometry/khr_heaters.xml`.
+`geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
+`geometry/khr_heaters.xml` and `geometry/pe_storage.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -31,6 +31,24 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![A PE support tube on the labeled staging rack beside a vacant locating post](../../docs/instruments/cooling-pe-storage.png)
+
+The temporary stand keeps the white and black assemblies' PE support
+tubes separate during underside work. Supplementary Note 2 gives the
+76 mm bore and 102 mm outside diameter. The 57 mm tube height, 30 µm
+Mylar wrap and 15 mm locating posts are reconstruction choices.
+The main assembly has both tubes installed. The inspection rendering
+shows one tube parked so that the other locating post remains visible.
+
+```sh
+python assets/cooling_scene_assets_v2/pe_storage.py --exercise-slots
+```
+
+The separate fixture starts with both tubes on the stand. Opposed pads
+grip the wrapped exterior, lift clear of each post and reseat the tubes.
+`evidence/pe_storage.json` records post clearance, support loads and release.
+The rigid contact model cannot assess Mylar wear or delamination.
 
 ![Two unmounted KHR heaters with exposed handling edges and radial leads](../../docs/instruments/cooling-heater-edges.png)
 

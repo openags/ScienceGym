@@ -23,6 +23,23 @@ AIR_FORK='AMBIENT_FIXTURE__support_fork'
 WEATHER_CHANNELS=('GHI','weather_air_temperature','dew_point','relative_humidity')
 
 
+# A slot is selected by build identity, independent of hand or approach path.
+PE_STEPS = {
+    'LAYOUT': (('02','stage'),),
+    'EMITTER': (('03','retrieve'),),
+    'TC_ATTACH': (('06','stage'),('15','retrieve')),
+    'HEATER_ATTACH': (('06','stage'),('13','retrieve')),
+    'HEATER_REMOVE': (('06','stage'),('10','retrieve')),
+    'RESET': (('01','reconcile'),),
+}
+
+
+def pe_slot(color):
+    tube='COOLER_'+color.upper()+'__PE_support'
+    return dict(tube=tube,wrap=tube+'_mylar',base='PE_STORAGE__base',
+                locator='PE_STORAGE__locator_'+color,label='PE_STORAGE__label_'+color)
+
+
 def weather_log():
     return dict(logger='WEATHER',cadence_s=300,channels=list(WEATHER_CHANNELS))
 
@@ -181,6 +198,8 @@ def compile_reference(order):
                'required_step_ids':required_steps(op,payload),**params}
         event['required_iteration_contracts']=copy.deepcopy(op.get('iteration_contracts',[]))
         if oid=='MOVE':event['required_step_ids']=[s['id'] for s in ops['MOVE']['reference_steps']]
+        if oid in PE_STEPS and oid!='RESET':
+            event['pe_slot']=pe_slot(payload[0])
         transition(states,event);events.append(event)
         return event
     emit('PLAN');emit('STOCK',['white','black']);emit('TRACK_DESIGN')
@@ -298,6 +317,7 @@ def verify_plan(plan):
     air_support=AIR_GRIP
     ambient_active=False
     weather_ready=False
+    tube_state={'white':'fabricated','black':'fabricated'}
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
     expected={
@@ -314,6 +334,19 @@ def verify_plan(plan):
         require(event.get('required_step_ids')==required_steps(ops[oid],event['payload_ids']), 'omitted, duplicated or reordered step obligations')
         require(event.get('required_iteration_contracts')==ops[oid].get('iteration_contracts',[]), 'missing or changed manual iteration scope')
         require(event.get('attempts')==[],'plan includes fabricated attempts')
+        if oid in PE_STEPS and oid!='RESET':
+            payload=event['payload_ids']
+            require(len(payload)==1 and payload[0] in tube_state,'identify one PE tube')
+            color=payload[0]
+            require(event.get('pe_slot')==pe_slot(color),'wrong tube, wrap or staging locator')
+            for _,action in PE_STEPS[oid]:
+                prior='fabricated' if oid=='LAYOUT' else ('installed' if action=='stage' else 'staged')
+                require(tube_state[color]==prior,'PE tube not at the required support')
+                tube_state[color]='staged' if action=='stage' else 'installed'
+        else:
+            require('pe_slot' not in event,'unexpected use of the cut tube rack')
+        if oid=='RESET':
+            require(all(v=='installed' for v in tube_state.values()),'staged PE tube unaccounted for')
         if oid=='ENV_SETUP':
             require(event.get('weather') in ('connect_or_inspect','inspect'), 'missing weather station setup')
             weather_ready=True

@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from interaction_geometry import BUILD
 from hobo_u30 import LOGGER, open_for_render
 from khr_heaters import HEATERS
+from pe_storage import RACK, tube_id
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -22,6 +23,7 @@ VIEWS=[
  ('hobo_u30',[LOGGER],(2.79,.85,.58),(2.48,1.54,.394),.32),
  ('hobo_ports',[LOGGER],(2.535,.98,.062),(2.432,1.49,.39),.39),
  ('heater_edges',list(HEATERS),(1.65,.50,.34),(1.777,.68,.008),.234),
+ ('pe_storage',[RACK],(.71,-.10,.51),(.53,.38,.032),.405),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
  ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),
@@ -79,6 +81,18 @@ def render(selected=()):
             if o.parent:o.hide_render=o.parent.name not in roots
         camera.location=pos;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
         temporary=thermal_section(scene) if name=='thermal_map' else []
+        if name=='pe_storage':
+            # One occupied and one empty slot to expose the seating geometry.
+            pin=scene.objects[RACK+'__locator_white']
+            base=scene.objects[RACK+'__base']
+            for part in (tube_id('white'),tube_id('white')+'_mylar'):
+                tube=scene.objects[part].copy()
+                scene.collection.objects.link(tube)
+                tube.parent=pin.parent
+                tube.location=(pin.location.x,pin.location.y,
+                               base.location.z+(base.dimensions.z+tube.dimensions.z)/2)
+                tube.hide_render=False
+                temporary.append(tube)
         if name in ('hobo_u30','hobo_ports'):
             light=bpy.data.lights.new('U30_fill','AREA')
             light.energy=8

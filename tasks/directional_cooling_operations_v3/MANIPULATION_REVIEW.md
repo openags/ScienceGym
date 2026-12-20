@@ -298,9 +298,9 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 - **LAYOUT.01 · perception** — Read the fabricated-part and coated-emitter identities at the assembly station
   Basis: `reconstruction_inference` · `INF_LAYOUT`.
   Completion observation: Required parts and their inspections are present
-- **LAYOUT.02 · manipulation** — Place the acrylic base, rails, foam layers, support tube, ring and shield in assembly order
+- **LAYOUT.02 · manipulation** — Stage the base, rails, foam, ring and shield. Check clean finished edges and apply aluminized Mylar to the curved PE tube and insulation walls. Read the build label, lower the tube over its free locator and release onto the rack base
   Basis: `reconstruction_inference` · `INF_LAYOUT`.
-  Completion observation: Parts occupy distinct supported locations and retain their identities
+  Completion observation: The labeled tube is supported on its lower rim with its wrap intact and other parts remain separate
   Contact: base underside, frame fasteners and foam rim. Tool: gripper and selected fastener driver.
   Support: bench fixture -> fastened base -> supported insulation stack.
   Preserve: Do not compress foam using an unqualified clamp load.
@@ -368,7 +368,7 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
   Support: carrier/jig -> insulation seat; jig retained during underside access.
   Preserve: No optical-face grip, wire pinch or unsupported inversion.
   Recovery: Reseat in the jig and inspect coating, probe and support.
-- **EMITTER.03 · manipulation** — Lower the PE support tube around the stack without contacting the emitter edge or leads
+- **EMITTER.03 · manipulation** — Support the identified PE tube, lift clear of its locator and lower it around the stack without contacting the emitter edge or leads
   Basis: `reconstruction_inference` · `INF_EMITTER`.
   Completion observation: Tube and emitter are concentric within the declared tolerance
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -438,7 +438,7 @@ Station: `WS_ASSEMBLY`. Prerequisites: EMITTER, FILM.
 
 Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
-- **SHIELD.01 · manipulation** — Wrap the prescribed lateral support and base surfaces with aluminized Mylar
+- **SHIELD.01 · manipulation** — Cover the exposed acrylic base with aluminized Mylar and inspect the existing tube and insulation wraps without adding another layer
   Basis: `reconstruction_inference` · `INF_SHIELD`.
   Completion observation: Reflective coverage avoids the emitter and cover aperture
   Contact: outer cylinder wall, plate rim and foil margins. Tool: gripper and foil trimming/attachment tools.
@@ -727,7 +727,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
   Support: both film edges retained until ring attachment and support are accepted.
   Preserve: Do not clamp the optical aperture or assume the ring rests on the smaller tube.
   Recovery: Retain jig, quarantine torn film and rebuild with two separately identified sheets.
-- **TC_ATTACH.06 · manipulation** — Lift the PE tube to its stand, then support and lift the emitter by its edge with the probe route clear
+- **TC_ATTACH.06 · manipulation** — Seat the PE tube over its labeled locator on the rack base before releasing it. Support and lift the emitter by its edge with the probe route clear
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
   Completion observation: Emitter is accessible for the reversible jig; foam and tube remain supported
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -782,7 +782,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 - **TC_ATTACH.14 · perception** — Check the identified channel and renewed assembly condition
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
   Completion observation: Calibration identity is preserved only if probe and electrical configuration remain compatible
-- **TC_ATTACH.15 · manipulation** — Restore the PE support tube around the emitter and inspect the lead exit
+- **TC_ATTACH.15 · manipulation** — Grip the same tube without damaging its wrap, clear its locator, restore it around the emitter and inspect the lead exit
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
   Completion observation: Tube is concentric and the newly attached probe lead is not pinched
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -1398,7 +1398,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
   Support: both film edges retained until ring attachment and support are accepted.
   Preserve: Do not clamp the optical aperture or assume the ring rests on the smaller tube.
   Recovery: Retain jig, quarantine torn film and rebuild with two separately identified sheets.
-- **HEATER_ATTACH.06 · manipulation** — Lift the PE tube clear, support the emitter by its edge and seat it backside-up in the reversible jig
+- **HEATER_ATTACH.06 · manipulation** — Transfer the PE tube to its labeled locator and confirm rim support before release. Support the emitter by its edge and seat it backside-up in the reversible jig
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
   Completion observation: Foam, tube and emitter remain supported separately; thermocouple lead remains slack
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -1439,7 +1439,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
   Support: outputs off; heater and leads independently supported.
   Preserve: Sense at heater nodes, not supply; keep white/black loops distinct.
   Recovery: Verify output off, identify and correct the affected node then repeat continuity checks.
-- **HEATER_ATTACH.13 · manipulation** — Turn the jig-retained emitter face-up, seat it on the inspected insulation and restore the PE tube
+- **HEATER_ATTACH.13 · manipulation** — Turn the jig-retained emitter face-up, seat it on the inspected insulation and lift the same tube clear of its locator for reassembly
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
   Completion observation: Heater thickness/lead routing do not produce an unreviewed seating or thermal-path change
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -2016,7 +2016,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `storage`: Storage supports, material containers and tool racks are absent.
+- `storage`: The cut PE tube rack covers temporary staging only. Material containers, general storage and tool racks remain unmodeled.
 
 ## RESET
 
@@ -2028,7 +2028,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 - **RESET.01 · manipulation** — Return tools, unused materials and detachable accessories to identified supports
   Basis: `reconstruction_inference` · `INF_RESET`.
-  Completion observation: Inventory accounts for remaining stock and all returned equipment
+  Completion observation: Inventory reconciles stock, returned equipment and both PE tube handovers. No tube is left on the assembly rack or removed from an archived device
   Contact: container handles, specimen supports and compartment latches. Tool: gripper and material-specific handling tool.
   Support: retained carrier -> identified storage or waste support.
   Preserve: Do not return rejected material to accepted inventory.
@@ -2046,7 +2046,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `storage`: Storage supports, material containers and tool racks are absent.
+- `storage`: The cut PE tube rack covers temporary staging only. Material containers, general storage and tool racks remain unmodeled.
 
 ## REPORT
 
@@ -2467,7 +2467,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
   Support: both film edges retained until ring attachment and support are accepted.
   Preserve: Do not clamp the optical aperture or assume the ring rests on the smaller tube.
   Recovery: Retain jig, quarantine torn film and rebuild with two separately identified sheets.
-- **HEATER_REMOVE.06 · manipulation** — Remove the PE tube and transfer the emitter to its backside-access jig without loading the probe wire
+- **HEATER_REMOVE.06 · manipulation** — Seat the PE tube in its free labeled position on the rack base before releasing it. Transfer the emitter to its backside-access jig without loading the probe wire
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Active face is protected and disk remains supported
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.
@@ -2495,7 +2495,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
   Support: emitter remains in reversible jig throughout attachment/removal.
   Preserve: Require full-face contact without trapped air or cutting. Preserve the rear probe.
   Recovery: Retain emitter, stop removal on damage and qualify repair or allocate replacement.
-- **HEATER_REMOVE.10 · manipulation** — Reseat the emitter on inspected insulation and restore its PE support tube
+- **HEATER_REMOVE.10 · manipulation** — Reseat the emitter on inspected insulation and retrieve its own support tube from the rack for reassembly
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Probe identity is unchanged or explicitly recalibrated; the heater is absent from the new assembly revision
   Contact: disk edge/backside and tube outside wall. Tool: edge gripper and reversible emitter support jig.

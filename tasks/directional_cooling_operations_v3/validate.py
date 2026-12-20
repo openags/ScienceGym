@@ -130,6 +130,16 @@ def validate():
           and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
           and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
           'air probe identity or mechanical support differs from the selected fixture')
+    slots=planner.read('interaction_contracts')['pe_staging']['slots']
+    rack=ray_receipt['pe_storage_checks']
+    check(len(rack)==2 and {r['tube'] for r in rack}=={s['tube'] for s in slots.values()},'missing PE tube')
+    for slot in slots.values():
+        r=next(row for row in rack if row['tube']==slot['tube'])
+        check(all(r[key]==slot[key] for key in ('locator','label','base')) and r['supported_geometry']
+              and abs(r['inner_diameter_m']-.076)<1e-5 and abs(r['outer_diameter_m']-.102)<1e-5
+              and abs(r['height_m']-.057)<1e-5 and r['wrapped_diameter_m']>r['outer_diameter_m']
+              and r['radial_clearance_m']>0 and 0<r['locator_height_m']<r['height_m'],
+              'wrong or obstructed PE tube staging slot')
     mount=next(i['attachment'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='heater')
     heaters=ray_receipt['heater_checks']
     pairs={p['root']:p['emitter'] for p in mount['pairs'].values()}

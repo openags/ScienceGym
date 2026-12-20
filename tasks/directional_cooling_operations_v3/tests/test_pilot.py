@@ -36,6 +36,16 @@ class PilotTests(unittest.TestCase):
         planner.verify_plan(self.plan)
         setup['ambient']=planner.ambient_action('inspect')
         self.rejects()
+    def test_pe_staging_follows_the_tube_across_reassembly(self):
+        setup=self.event('LAYOUT')
+        self.assertEqual(self.event('EMITTER')['pe_slot'],setup['pe_slot'])
+        self.assertNotIn('pe_slot',self.event('RESET'))
+        self.assertNotIn('pe_slot',self.event('STOCK'))
+        swapped=self.event('TC_ATTACH')
+        other=next(e for e in self.plan['occurrences'] if e['operation_id']=='TC_ATTACH'
+                   and e['payload_ids']!=swapped['payload_ids'])
+        swapped['pe_slot']['locator']=other['pe_slot']['locator']
+        self.rejects()
     def test_weather_channels_are_independent_and_unordered(self):
         logs=[e for e in self.plan['occurrences'] if e['operation_id']=='ENV_LOG']
         for event in logs:

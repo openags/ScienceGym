@@ -268,26 +268,26 @@ def close_stack():
 def assembly_replacements():
     return {
         "TC_ATTACH": open_stack() + [
-            m("emitter", "Lift the PE tube to its stand, then support and lift the emitter by its edge with the probe route clear", "Emitter is accessible for the reversible jig; foam and tube remain supported"),
+            m("emitter", "Seat the PE tube over its labeled locator on the rack base before releasing it. Support and lift the emitter by its edge with the probe route clear", "Emitter is accessible for the reversible jig; foam and tube remain supported"),
         ] + replacements()["TC_ATTACH"] + [
-            m("emitter", "Restore the PE support tube around the emitter and inspect the lead exit", "Tube is concentric and the newly attached probe lead is not pinched"),
+            m("emitter", "Grip the same tube without damaging its wrap, clear its locator, restore it around the emitter and inspect the lead exit", "Tube is concentric and the newly attached probe lead is not pinched"),
         ] + close_stack(),
         "HEATER_ATTACH": open_stack() + [
-            m("emitter", "Lift the PE tube clear, support the emitter by its edge and seat it backside-up in the reversible jig", "Foam, tube and emitter remain supported separately; thermocouple lead remains slack"),
+            m("emitter", "Transfer the PE tube to its labeled locator and confirm rim support before release. Support the emitter by its edge and seat it backside-up in the reversible jig", "Foam, tube and emitter remain supported separately; thermocouple lead remains slack"),
             p("Check actual heater outline, thickness, lead exit and sensor clearance against the disk and insulation", "Stop before attachment unless the entire heater is supported. The 50.8 mm outline overhangs the 50 mm disk by 0.4 mm radially"),
             m("heater", "Only after fit qualification, prepare the underside and verify the selected attachment layer", "The rear thermocouple and leads do not interrupt full-face contact"),
             m("heater", "Use a qualified film grip, align the radial leads and seat the intact heater against the supported contact surface", "The full face contacts the heat sink without air pockets and the probe remains clear"),
             x("Maintain attachment retention until the supplied setting criterion is satisfied", "Bond/contact is inspected; no unreported adhesive or cure duration is assumed"),
             m("heater_wiring", "Identify the two heater nodes and connect distinct force and sense leads at each node", "Four conductors terminate at the heater nodes with polarity and loop identity recorded"),
             m("heater_wiring", "Strain-relieve the leads and connect them to the selected source meter's FORCE/SENSE terminals with output off", "White/black loops and voltage sense endpoints are independently checked"),
-            m("emitter", "Turn the jig-retained emitter face-up, seat it on the inspected insulation and restore the PE tube", "Heater thickness/lead routing do not produce an unreviewed seating or thermal-path change"),
+            m("emitter", "Turn the jig-retained emitter face-up, seat it on the inspected insulation and lift the same tube clear of its locator for reassembly", "Heater thickness/lead routing do not produce an unreviewed seating or thermal-path change"),
         ] + close_stack(),
         "HEATER_REMOVE": open_stack() + [
-            m("emitter", "Remove the PE tube and transfer the emitter to its backside-access jig without loading the probe wire", "Active face is protected and disk remains supported"),
+            m("emitter", "Seat the PE tube in its free labeled position on the rack base before releasing it. Transfer the emitter to its backside-access jig without loading the probe wire", "Active face is protected and disk remains supported"),
             m("heater_wiring", "With outputs verified off, support and disconnect force/sense connectors and retain each lead pair", "No heater lead remains tethered to an instrument or carries load"),
             m("heater", "Use the selected release tool to separate the heater while retaining it and the emitter independently", "Heater is returned to its support; probe contact and copper disk are inspected for damage"),
             m("heater", "Remove the attachment residue with the qualified compatible method and collect the residue", "Backside contact surface is inspected; a damaged emitter is assigned repair or replacement"),
-            m("emitter", "Reseat the emitter on inspected insulation and restore its PE support tube", "Probe identity is unchanged or explicitly recalibrated; the heater is absent from the new assembly revision"),
+            m("emitter", "Reseat the emitter on inspected insulation and retrieve its own support tube from the rack for reassembly", "Probe identity is unchanged or explicitly recalibrated; the heater is absent from the new assembly revision"),
         ] + close_stack(),
         "MAP_ATTACH": open_stack() + [
             p("Match six probe IDs to the six SI-Figure5 locations and selected coordinate drawing", "Two insulation locations are internal/at a layer boundary; four are PE/shield/aperture contacts, with inferred coordinates"),

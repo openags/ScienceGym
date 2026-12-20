@@ -2,6 +2,7 @@
 
 This checks authored contracts, not sensor observations or robot success.
 """
+import planner
 import hashlib
 import json
 import math
@@ -73,6 +74,8 @@ def checked_scene_parts():
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
     required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
     required.update(air_part_ids())
+    for color in ('white','black'):
+        required.update(planner.pe_slot(color).values())
     required.update(WEATHER_ROOT+'__'+name for name in WEATHER_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
@@ -118,6 +121,10 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    staging=interface_doc['pe_staging']
+    check(staging['slots']=={c:planner.pe_slot(c) for c in ('white','black')}
+          and all(pid in partbyid for slot in staging['slots'].values() for pid in slot.values()),
+          'missing labeled PE support or wrong tube')
     heater=byid['heater']
     check({p for v in heater['asset_variants'] for p in v['part_ids']}==
           {root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS},
@@ -188,6 +195,12 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
                 check('interaction' not in s, 'nonmanual context credited as manipulation')
         check(ids==set(o['manipulation_interface_ids'])==set(byop[o['id']]['interface_ids']), 'stale operation/interface mapping')
         expected={p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']}
+        staging_steps={o['id']+'.'+step:action for step,action in planner.PE_STEPS.get(o['id'],())}
+        check(byop[o['id']].get('pe_staging',{})==staging_steps
+              and set(staging_steps)<={s['id'] for s in o['reference_steps']},
+              'wrong PE staging steps')
+        if staging_steps and o['id']!='RESET':
+            expected.update(p for slot in staging['slots'].values() for p in slot.values())
         check(set(byop[o['id']]['part_selection'])==expected, 'stale or ambiguous geometry selection')
         check(set(byop[o['id']]['part_selection'])<=set(partbyid), 'part suffix cannot substitute for exact identity')
     terminals=terminal_doc['terminals'];pins={v['pin']:v for v in terminals}

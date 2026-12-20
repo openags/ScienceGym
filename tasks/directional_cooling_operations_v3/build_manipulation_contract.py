@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
+from planner import PE_STEPS, pe_slot
 
 HERE = Path(__file__).resolve().parent
 ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
@@ -84,7 +85,7 @@ MISSING = {
     'heater': 'Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.',
     'heater_wiring': 'Four-wire nodes/terminations and second independently controlled instrument instance require binding.',
     'smu_ui': 'Exact 2425 panel/actuation and per-channel controller interfaces are not qualified.',
-    'storage': 'Storage supports, material containers and tool racks are absent.',
+    'storage': 'The cut PE tube rack covers temporary staging only. Material containers, general storage and tool racks remain unmodeled.',
 }
 
 
@@ -132,7 +133,13 @@ def build():
         basis='inferred_selection', source_id='DMM_MANUAL', locator='Figures 2-1 and 2-6',
         reference='calibration_card.reference_id', mode='front_four_wire_resistance',
         ends=[['input_hi','sense_hi'],['input_lo','sense_lo']])
-    write('interaction_contracts', dict(schema_version='sciencegym.cooling.manipulation.v1',
+    staging=dict(slots={color:pe_slot(color) for color in ('white','black')},
+        source='SI Note 2 p. 13 gives 76 mm bore, 102 mm outside diameter and aluminized Mylar on the curved PE surface.',
+        basis='The fixed two-place rack, 57 mm PE height and wrap thickness are reconstruction choices.',
+        transfer='At WS_ASSEMBLY select the matching vacant locator, guide it inside the bore and verify lower rim support on the base before release. Lift clear before lateral travel.',
+        recovery='Keep the tube supported if the label, clearance, wrap or seating is uncertain. Reconcile at RESET from the handover records.',
+        execution_qualified=False)
+    write('interaction_contracts', dict(pe_staging=staging, schema_version='sciencegym.cooling.manipulation.v1',
         visibility='trusted_author_evaluator', selection_semantics='Role templates must bind actual instance IDs. Reference actions are not observed outcomes.',
         interfaces=interfaces, parameter_card='manipulation_card', step_contract='operations.schema.json#/$defs/interaction'))
     bindings=[]
@@ -143,6 +150,10 @@ def build():
             binding_status='partial_review_links' if ids else 'nonmanual_context',
             unmodeled_interface_ids=[i for i in ids if not byid[i]['asset_variants']],
             robot_controller_implemented=False, collision_and_reachability_validated=False))
+        if o['id'] in PE_STEPS:
+            bindings[-1]['pe_staging']={o['id']+'.'+step:action for step,action in PE_STEPS[o['id']]}
+            if o['id']!='RESET':
+                bindings[-1]['part_selection']=sorted(set(selected).union(*(v.values() for v in staging['slots'].values())))
         if o['id']=='UNMOUNT':
             bindings[-1]['conditional_interface']=dict(step_id='UNMOUNT.02',interface_id='ambient_mount',
                 when='ambient.action == remove',part_selection=sorted(

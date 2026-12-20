@@ -88,7 +88,7 @@ DETAIL = {
     ],
     "LAYOUT": [
         ("P", "Read the fabricated-part and coated-emitter identities at the assembly station", "Required parts and their inspections are present"),
-        ("M", "Place the acrylic base, rails, foam layers, support tube, ring and shield in assembly order", "Parts occupy distinct supported locations and retain their identities"),
+        ("M", "Stage the base, rails, foam, ring and shield. Check clean finished edges and apply aluminized Mylar to the curved PE tube and insulation walls. Read the build label, lower the tube over its free locator and release onto the rack base", "The labeled tube is supported on its lower rim with its wrap intact and other parts remain separate"),
         ("D", "Select the white or black build instance and its drawing revision", "The selected emitter cannot silently change color during assembly"),
     ],
     "BASE": [
@@ -100,7 +100,7 @@ DETAIL = {
     "EMITTER": [
         ("P", "Confirm the selected disk's coating, backside lead routing and clean support surface", "The active face is identified and cables will not be pinched"),
         ("M", "Grasp the disk at its qualified edge and seat it on the insulation stack", "The disk remains supported with its optical face upward"),
-        ("M", "Lower the PE support tube around the stack without contacting the emitter edge or leads", "Tube and emitter are concentric within the declared tolerance"),
+        ("M", "Support the identified PE tube, lift clear of its locator and lower it around the stack without contacting the emitter edge or leads", "Tube and emitter are concentric within the declared tolerance"),
         ("P", "Inspect radial clearance and the future cover support plane", "The cover will remain separated from the emitter"),
     ],
     "FILM": [
@@ -112,7 +112,7 @@ DETAIL = {
         ("P", "Inspect wrinkles, holes, attachment and interlayer separation before releasing the jig", "Both films and the 6.4 mm spacer relationship are independently inspected"),
     ],
     "SHIELD": [
-        ("M", "Wrap the prescribed lateral support and base surfaces with aluminized Mylar", "Reflective coverage avoids the emitter and cover aperture"),
+        ("M", "Cover the exposed acrylic base with aluminized Mylar and inspect the existing tube and insulation wraps without adding another layer", "Reflective coverage avoids the emitter and cover aperture"),
         ("M", "Keep the cover ring retained by its jig while lowering the lower film onto the PE tube rim; inspect the selected membrane-supported load path before releasing the jig", "The 107 mm ring bore is not falsely treated as resting directly on the 102 mm tube; release requires observed stable film/attachment support, acceptable sag and emitter clearance under qualified criteria"),
         ("M", "Lower the polished aluminum cylinder over the assembly without trapping sensor leads", "The cylinder is supported and the lead exit remains accessible"),
         ("M", "Fit the aperture plate and align its 50 mm opening with the emitter", "The opening has a clear optical path and does not contact the cover films"),
@@ -346,7 +346,7 @@ DETAIL = {
         ("A", "Save raw files, processing parents, configuration records and attempt histories", "Checksums identify actual stored files rather than hypothetical outputs"),
     ],
     "RESET": [
-        ("M", "Return tools, unused materials and detachable accessories to identified supports", "Inventory accounts for remaining stock and all returned equipment"),
+        ("M", "Return tools, unused materials and detachable accessories to identified supports", "Inventory reconciles stock, returned equipment and both PE tube handovers. No tube is left on the assembly rack or removed from an archived device"),
         ("M", "Separate offcuts, damaged films and coating residues according to their actual material procedures", "Rejected items cannot silently re-enter accepted sample inventory"),
         ("P", "Inspect and restore fixtures, optical ports, work surfaces and instrument covers", "Stations are left in explicit reusable or isolated states"),
     ],
@@ -504,6 +504,9 @@ def main():
             'PID_STEP':'Independent bounded control loops regulate the two heaters while readback is logged',
         }.get(ident,'Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited')
         if ident=='FAB_RUN':op['title']='Start and monitor the loaded water-jet cut'
+        if ident=='LAYOUT':
+            op['manipulated_objects']+=['cut PE tube','foam layers','aluminized Mylar']
+            op['tools_or_interfaces']+=['foil attachment tool','labeled PE staging rack']
         if ident=='COAT_LOAD':op['title']='Prepare and mask supported emitter disks for coating'
         if ident=='COAT_RUN':
             op.update(title='Apply three coats and observe cure',
