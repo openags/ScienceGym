@@ -41,6 +41,16 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_move_has_no_unconditional_cooler_dock(self):
+        move=next(b for b in self.bindings['bindings'] if b['operation_id']=='MOVE')
+        self.assertEqual(move['cooler_tray']['steps'],['MOVE.02','MOVE.04'])
+        move['part_selection'].append('CARRIER_DOCK__seat_left')
+        self.rejects()
+    def test_dock_without_second_hook_is_incomplete(self):
+        carrier=next(i for i in self.interfaces['interfaces'] if i['id']=='carrier')
+        dock=next(v for v in carrier['asset_variants'] if v['root_id']=='CARRIER_DOCK')
+        dock['part_ids'].remove('CARRIER_DOCK__hook_right')
+        self.rejects()
     def test_actuation_cannot_replace_deposition_evidence(self):
         paint=next(i for i in self.interfaces['interfaces'] if i['id']=='coating')['paint']
         paint['press_proves_deposition']=True

@@ -16,6 +16,19 @@ class PilotTests(unittest.TestCase):
         result=planner.verify_plan(self.plan)
         self.assertEqual(result['physical_successes'],0)
         self.assertEqual(self.plan['counts']['operation_definitions_used'],64)
+    def test_tray_is_not_a_stock_or_witness_holder(self):
+        moves=[e for e in self.plan['occurrences'] if e['operation_id']=='MOVE']
+        self.assertEqual({e['transfer_support'] for e in moves if e['payload_ids']==['white']},
+                         {'stock_holder','cooler_tray'})
+        witness=next(e for e in moves if e['payload_ids']==['W_white'])
+        self.assertEqual(witness['transfer_support'],'optical_holder')
+        witness['transfer_support']='cooler_tray'
+        self.rejects()
+    def test_both_coolers_need_support_at_unmount(self):
+        event=self.event('UNMOUNT')
+        self.assertEqual(event['support_roles'],dict(white='cooler_tray',black='cooler_tray'))
+        del event['support_roles']['black']
+        self.rejects()
     def test_missing_coat_rejected(self):
         self.event('COAT_RUN')['coat_iterations'].pop();self.rejects()
     def test_ambient_support_survives_ordinary_sample_removal(self):

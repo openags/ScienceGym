@@ -11,6 +11,7 @@ from khr_heaters import HEATERS
 from pe_storage import RACK, tube_id
 from coating_station import CANS,STATION,BLANK_Y,SEAT,SUPPORT_TOP,can_id
 from calibration_bath import BATH,TABLES
+from carrier import TRAY,DOCK,DECK,HALF_PITCH,rail_parts
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -18,6 +19,8 @@ VIEWS=[
  ('fixed_band',['COOLER_FIXED_BAND'],(2.2,-.7,.6),(1.65,0,.16),.53),
  ('commercial_devices',['KEITHLEY_2000','MCC_USB_TC',BATH,TABLES],(1.12,-1.3,1.70),(.51,.90,.365),1.62),
  ('calibration',[BATH],(.72,.56,.70),(.53,.94,.396),.389),
+ ('carrier',[TRAY,DOCK],(-.39,.24,.545),(-.69,.85,.025),.635),
+ ('rail_section',[TRAY],(-.55,.42,.081),(-.525,.692,.04),.061),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('keithley_2000',['KEITHLEY_2000',TABLES],(1.04,.10,.88),(.92,.672,.535),.295),
  ('polarizer',['HARRICK_PWG_U1R'],(1.15,1.41,.113),(1.20,1.696,.042),.126),
@@ -91,7 +94,51 @@ def render(selected=()):
                 if o.parent and o.parent.name==BATH:
                     part=o.name.split('__',1)[-1]
                     o.hide_render=not part.startswith(('basket_','immersion_','calibration_copper_block','bath_floor'))
-        if name in ('coating','commercial_devices'):
+        if name=='carrier':
+            for obj in list(scene.objects):
+                if obj.name.startswith('COOLER_WHITE__rail_'):
+                    piece=obj.copy()
+                    scene.collection.objects.link(piece)
+                    piece.parent=scene.objects[TRAY]
+                    piece.location.z+=DECK-.002
+                    piece.hide_render=False
+                    temporary.append(piece)
+        if name=='rail_section':
+            # Cut copies at the near right keeper, retaining the uncut assembly in the master.
+            bpy.context.view_layer.update()
+            for obj in list(scene.objects):
+                if not obj.parent or obj.parent.name!=TRAY:
+                    continue
+                obj.hide_render=True
+                if not obj.name.endswith(('wing_right_front','keeper_right_front','corner_right_front')):
+                    continue
+                section=obj.copy()
+                section.data=obj.data.copy()
+                section.modifiers.clear()
+                bm=bmesh.new()
+                bm.from_mesh(section.data)
+                result=bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                        plane_co=(0,-.158-obj.location.y,0),plane_no=(0,1,0),clear_inner=True)
+                edges=[e for e in result['geom_cut'] if isinstance(e,bmesh.types.BMEdge) and e.is_valid]
+                bmesh.ops.holes_fill(bm,edges=edges)
+                bm.normal_update()
+                bm.to_mesh(section.data)
+                bm.free()
+                scene.collection.objects.link(section)
+                section.hide_render=False
+                temporary.append(section)
+            # The authored extrusion's core and flanges overlap. Draw the
+            # identical, non-overlapping contact section to avoid false holes.
+            metal=scene.objects['COOLER_WHITE__rail_0.1625_flange_1_1'].data.materials[0]
+            for _,(w,length,h),(x,_,z) in rail_parts():
+                bpy.ops.mesh.primitive_cube_add(size=1)
+                part=bpy.context.object
+                part.parent=scene.objects[TRAY]
+                part.dimensions=(w,length/2+.158,h)
+                part.location=(HALF_PITCH+x,(length/2-.158)/2,DECK+.010+z)
+                part.data.materials.append(metal)
+                temporary.append(part)
+        if name in ('coating','commercial_devices','carrier'):
             floor=scene.objects['presentation_floor']
             closed=[(floor,floor.matrix_basis.copy())]
             floor.location.z=-floor.dimensions.z/2
@@ -134,7 +181,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name in ('hobo_ports','coating','commercial_devices'):
+        if name in ('hobo_ports','coating','commercial_devices','carrier'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:

@@ -34,6 +34,20 @@ PE_STEPS = {
 }
 
 
+# A shared MOVE definition also covers raw stock and optical witnesses.
+def carrier_roles(states,payload):
+    roles={}
+    for pid in payload:
+        require(pid in states,'unknown carrier payload')
+        if pid.startswith('W_'):
+            roles[pid]='optical_holder'
+        elif states[pid]['configuration']=='raw':
+            roles[pid]='stock_holder'
+        else:
+            roles[pid]='cooler_tray'
+    return roles
+
+
 PAINT_CANDIDATES={'white':'K05150202','black':'K05160202'}
 COAT_PHASES=('COAT_LOAD','COAT_RUN','COAT_UNLOAD')
 
@@ -208,13 +222,14 @@ def compile_reference(order):
                 origin=states[pid]['location']
                 if origin!=station:
                     emit('MOVE',[pid],'WS_TRANSFER',origin=origin,destination=station,
-                         transfer_support='identified_retained_carrier',condition='support and isolation observed before release')
+                         transfer_support=carrier_roles(states,[pid])[pid],condition='support and isolation observed before release')
         event={'id':'OCC-%04d'%(len(events)+1),'operation_id':oid,'branch_id':leaf,
                'session_id':session,'payload_ids':payload,'station_id':station,
                'record_kind':'planned_obligation_not_observation','attempts':[],
                'required_step_ids':required_steps(op,payload),**params}
         event['required_iteration_contracts']=copy.deepcopy(op.get('iteration_contracts',[]))
-        if oid=='MOVE':event['required_step_ids']=[s['id'] for s in ops['MOVE']['reference_steps']]
+        if oid=='UNMOUNT':
+            event['support_roles']=carrier_roles(states,payload)
         if oid in COAT_PHASES:
             event['coating']=coating_job(payload[0])
             if oid=='COAT_RUN':
@@ -469,6 +484,11 @@ def verify_plan(plan):
         payload=tuple(event.get('payload_ids',[]))
         if oid=='MOVE':
             require(not any(p in payload for p,_ in mounted.values()),'moving a mounted witness')
+            require(len(payload)==1 and event.get('transfer_support')==carrier_roles(states,payload)[payload[0]],
+                    'transfer support does not match preparation state or specimen')
+        if oid=='UNMOUNT':
+            require(payload and event.get('support_roles')==carrier_roles(states,payload),
+                    'unmount requires the correct support for each payload')
         if oid in ('OPT_MOUNT','ANGLE_MOUNT','OPT_REFERENCE','ANGLE_REFERENCE','OPT_SCAN','ANGLE_SCAN'):
             angular=oid.startswith('ANGLE_')
             branch='OPT_ANGULAR' if angular else 'OPT_HEMISPHERICAL'

@@ -34,7 +34,7 @@ def x(action, observation):
 # Region, retained support, exclusions, tool and recovery are specific to the
 # object/interface. Instance identity and metric operating limits bind at use.
 INTERFACES = {
-    "carrier": ("payload and retained carrier", "carrier structural handles and dock latch", "parallel gripper and dock latch tool", "source support -> closed carrier -> destination support", "Do not lift by film, optical face, track or sensor lead", "Reseat on last observed support before retrying the latch or grasp"),
+    "carrier": ("payload and retained carrier", "payload-specific carrier supports and retention surfaces", "matched handling tool, with paired forks and latch pushers for complete coolers", "source support -> closed carrier -> destination support", "Do not lift by film, optical face, track or sensor lead", "Reseat on last observed support before retrying the latch or grasp"),
     "stock": ("stock, storage compartment and labeled tray", "compartment handle and stock edges", "gripper, sheet support or film frame", "stock rack -> retained tray", "Separate accepted, unused and rejected stock", "Return identified stock to a supported slot and reconcile count"),
     "cutting": ("stock blank, cutter and cutting fixture", "blank clamp lands and tool work origin", "clamp driver, selected cutter and edge-finishing tool", "blank retained in fixture -> cut part retained -> labeled carrier", "Keep clamps clear of cut and retain the offcut independently", "Stop the tool, inspect restraint, replace damaged stock under a new identity"),
     "machine_ui": ("installed machine controller", "job selection, start and stop controls", "button tool or authorized device interface", "stock remains clamped throughout machine motion", "Controller acknowledgment is not proof of completed cutting", "Request stop and verify stopped state before access"),
@@ -249,7 +249,7 @@ def refine(ops):
 def open_stack():
     return [
         p("Read output-off state, assembly identity and installed component membership", "Actual isolation and support permit access; no component is assumed absent"),
-        m("carrier", "Seat and latch the whole assembly on the bench support", "Base is retained before any stack connection is released"),
+        m("carrier", "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool", "Base is retained before any stack connection is released"),
         m("reflector", "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand", "Reflector assembly is retained clear of the vertical stack-access path"),
         m("shield", "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear", "Plate and shield have separate supported locations and the film stack is undisturbed"),
         m("film", "Engage the cover-ring jig before lifting the complete two-film cover onto its support", "Both films remain attached; the lower membrane is not peeled or loaded by a dangling ring"),

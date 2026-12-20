@@ -203,9 +203,9 @@
       "kind": "hands_on",
       "operator_actions": [
         "Inspect the payload identity, source support, destination dock and any attached leads",
-        "Grasp the carrier's structural handles, close retainers and lift clear of source supports",
+        "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
         "Retract the manipulator and transport the supported carrier along the supplied route",
-        "Seat and secure the carrier at the destination before releasing the grasp",
+        "Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder",
         "Recheck identity, orientation, intactness and station occupancy"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -256,15 +256,15 @@
         {
           "id": "MOVE.02",
           "capability": "manipulation",
-          "action": "Grasp the carrier's structural handles, close retainers and lift clear of source supports",
+          "action": "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
           "completion_observation": "The same payload is retained without gripping films, tracks or sensor wires",
           "basis": "reconstruction_inference",
           "inference_id": "INF_MOVE",
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -283,15 +283,15 @@
         {
           "id": "MOVE.04",
           "capability": "manipulation",
-          "action": "Seat and secure the carrier at the destination before releasing the grasp",
+          "action": "Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder",
           "completion_observation": "Support transfers to the destination; the gripper is clear",
           "basis": "reconstruction_inference",
           "inference_id": "INF_MOVE",
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -2306,7 +2306,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
@@ -2377,7 +2377,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "TC_ATTACH.02",
@@ -2385,8 +2385,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -4489,7 +4489,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
@@ -4557,7 +4557,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.02",
@@ -4565,8 +4565,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -5389,7 +5389,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
@@ -5455,7 +5455,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "FIXED_SWAP.02",
@@ -5463,8 +5463,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -5779,7 +5779,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
@@ -5849,7 +5849,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "MAP_ATTACH.02",
@@ -5857,8 +5857,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -6557,7 +6557,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Disconnect accessible isolated leads at the identified terminals and coil them",
-        "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
+        "Support each payload before releasing station restraints. For a cooler, keep both rails captured and the dock locked until the transfer tool takes the load. Witnesses stay in their own holders. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
         "Inspect the unloaded object and the vacated fixture"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -6618,15 +6618,15 @@
         {
           "id": "UNMOUNT.02",
           "capability": "manipulation",
-          "action": "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
+          "action": "Support each payload before releasing station restraints. For a cooler, keep both rails captured and the dock locked until the transfer tool takes the load. Witnesses stay in their own holders. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
           "completion_observation": "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper",
           "basis": "reconstruction_inference",
           "inference_id": "INF_UNMOUNT",
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -8166,7 +8166,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "HEATER_REMOVE.02",
@@ -8174,8 +8174,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -8408,7 +8408,7 @@
       "station_transfer_policy": "Insert a bound MOVE occurrence for every payload/station change; record origin, destination, payload, retained support and observations",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
@@ -8822,7 +8822,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat and latch the whole assembly on the bench support",
+          "action": "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
           "completion_observation": "Base is retained before any stack connection is released",
           "basis": "reconstruction_inference",
           "id": "RESTORE_TRACKED.02",
@@ -8830,8 +8830,8 @@
           "interaction": {
             "interface_id": "carrier",
             "target_role": "payload and retained carrier",
-            "contact_region": "carrier structural handles and dock latch",
-            "tool_role": "parallel gripper and dock latch tool",
+            "contact_region": "payload-specific carrier supports and retention surfaces",
+            "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
             "support_transition": "source support -> closed carrier -> destination support",
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
@@ -8996,7 +8996,7 @@
       "station_transfer_policy": "Insert a bound MOVE occurrence for every payload/station change; record origin, destination, payload, retained support and observations",
       "operator_actions": [
         "Read output-off state, assembly identity and installed component membership",
-        "Seat and latch the whole assembly on the bench support",
+        "Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool",
         "Support the installed track/disk or band, release its mounting fasteners and seat it on its labeled stand",
         "Lift the aperture plate by its rim and return it to its stand; then lift the shield while guiding leads clear",
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",

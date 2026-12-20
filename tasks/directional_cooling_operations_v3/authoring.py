@@ -42,9 +42,9 @@ DETAIL = {
     ],
     "MOVE": [
         ("P", "Inspect the payload identity, source support, destination dock and any attached leads", "Payload is supported; live tethers and obstructions are resolved"),
-        ("M", "Grasp the carrier's structural handles, close retainers and lift clear of source supports", "The same payload is retained without gripping films, tracks or sensor wires"),
+        ("M", "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear", "The same payload is retained without gripping films, tracks or sensor wires"),
         ("T", "Retract the manipulator and transport the supported carrier along the supplied route", "Robot and payload reach the destination without an unexplained location change"),
-        ("M", "Seat and secure the carrier at the destination before releasing the grasp", "Support transfers to the destination; the gripper is clear"),
+        ("M", "Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder", "Support transfers to the destination; the gripper is clear"),
         ("P", "Recheck identity, orientation, intactness and station occupancy", "A destination observation belongs to this actual transfer occurrence"),
     ],
     "FAB_LOAD": [
@@ -337,7 +337,7 @@ DETAIL = {
     ],
     "UNMOUNT": [
         ("M", "Disconnect accessible isolated leads at the identified terminals and coil them", "Lead identities and endpoints are preserved; no live tether is pulled"),
-        ("M", "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear", "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper"),
+        ("M", "Support each payload before releasing station restraints. For a cooler, keep both rails captured and the dock locked until the transfer tool takes the load. Witnesses stay in their own holders. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear", "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper"),
         ("P", "Inspect the unloaded object and the vacated fixture", "Damage, missing components and station occupancy are recorded"),
     ],
     "ARCHIVE": [

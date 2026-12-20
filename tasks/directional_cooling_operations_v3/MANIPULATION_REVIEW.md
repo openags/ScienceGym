@@ -83,20 +83,20 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 - **MOVE.01 · perception** — Inspect the payload identity, source support, destination dock and any attached leads
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: Payload is supported; live tethers and obstructions are resolved
-- **MOVE.02 · manipulation** — Grasp the carrier's structural handles, close retainers and lift clear of source supports
+- **MOVE.02 · manipulation** — Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: The same payload is retained without gripping films, tracks or sensor wires
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
 - **MOVE.03 · motion** — Retract the manipulator and transport the supported carrier along the supplied route
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: Robot and payload reach the destination without an unexplained location change
-- **MOVE.04 · manipulation** — Seat and secure the carrier at the destination before releasing the grasp
+- **MOVE.04 · manipulation** — Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: Support transfers to the destination; the gripper is clear
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -106,7 +106,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 
 ## FAB LOAD
 
@@ -699,10 +699,10 @@ Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 - **TC_ATTACH.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **TC_ATTACH.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **TC_ATTACH.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -816,7 +816,7 @@ Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `probe_attachment`: Contact markers are inferred locations, not attachment/thermal qualification; insulation recesses and lead channels are not cut into the mesh.
@@ -1370,10 +1370,10 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 - **HEATER_ATTACH.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **HEATER_ATTACH.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **HEATER_ATTACH.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -1473,7 +1473,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -1627,10 +1627,10 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7.
 - **FIXED_SWAP.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_FIXED_SWAP`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **FIXED_SWAP.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **FIXED_SWAP.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_FIXED_SWAP`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -1713,7 +1713,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
@@ -1748,10 +1748,10 @@ Evidence: E_MAP: Note 5, pp16-17; Figure 5, p6.
 - **MAP_ATTACH.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_MAP_ATTACH`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **MAP_ATTACH.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **MAP_ATTACH.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_MAP_ATTACH`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -1847,7 +1847,7 @@ Evidence: E_MAP: Note 5, pp16-17; Figure 5, p6.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
@@ -1976,10 +1976,10 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
   Support: outputs off; heater and leads independently supported.
   Preserve: Sense at heater nodes, not supply; keep white/black loops distinct.
   Recovery: Verify output off, identify and correct the affected node then repeat continuity checks.
-- **UNMOUNT.02 · manipulation** — Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear
+- **UNMOUNT.02 · manipulation** — Support each payload before releasing station restraints. For a cooler, keep both rails captured and the dock locked until the transfer tool takes the load. Witnesses stay in their own holders. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear
   Basis: `reconstruction_inference` · `INF_UNMOUNT`.
   Completion observation: Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -1989,7 +1989,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `heater_wiring`: Four-wire nodes/terminations and second independently controlled instrument instance require binding.
 
 ## ARCHIVE
@@ -2439,10 +2439,10 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 - **HEATER_REMOVE.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **HEATER_REMOVE.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **HEATER_REMOVE.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -2529,7 +2529,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -2649,10 +2649,10 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure
 - **RESTORE_TRACKED.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_RESTORE_TRACKED`.
   Completion observation: Actual isolation and support permit access; no component is assumed absent
-- **RESTORE_TRACKED.02 · manipulation** — Seat and latch the whole assembly on the bench support
+- **RESTORE_TRACKED.02 · manipulation** — Seat the correct cooler on the bench dock. Check both rails under all four keepers, three seat contacts and both hooks closed before releasing the transport tool
   Basis: `reconstruction_inference` · `INF_RESTORE_TRACKED`.
   Completion observation: Base is retained before any stack connection is released
-  Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
+  Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.
   Recovery: Reseat on last observed support before retrying the latch or grasp.
@@ -2714,7 +2714,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
 - `shield`: Lead clearance and fasteners are not metrology qualified.

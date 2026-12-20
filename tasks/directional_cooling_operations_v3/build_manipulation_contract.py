@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS, CARRIER_PARTS, COOLER_RAILS, tray_part_ids
 import json
 import sys
 from pathlib import Path
@@ -24,6 +24,7 @@ def write(name, value, base=HERE):
 # A geometry selection is a review link, not an executable grasp binding.
 COOLERS = ['COOLER_WHITE', 'COOLER_BLACK', 'COOLER_FIXED_BAND', 'COOLER_THERMAL_MAP']
 SELECT = {
+    'carrier': [([root],parts) for root,parts in CARRIER_PARTS.items()],
     'coating': COATING_PARTS,
     'base': [(COOLERS, ['acrylic_base', 'foam_1', 'foam_2'])],
     'emitter': [(COOLERS, ['emitter_copper', 'PE_support'])],
@@ -54,7 +55,7 @@ SELECT = {
 }
 
 MISSING = {
-    'carrier': 'Carrier handles, retention latches and station docks have no modeled fixture.',
+    'carrier': 'Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.',
     'stock': 'Stock rack, trays, unfinished blanks and replacement inventory need geometry.',
     'cutting': 'Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.',
     'machine_ui': 'Water-jet model and actual control interface are unselected.',
@@ -106,6 +107,15 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    for variant in byid['carrier']['asset_variants']:
+        variant['instance_selection']='Use the tray together with the current station dock for cooler_tray only. Allocate a separate retained tray for each concurrent cooler.'
+    byid['carrier'].update(rail_pairs=COOLER_RAILS, full_load_qualified=False,
+        unresolved_roles=['stock_holder','optical_holder'],
+        basis='Reconstructed fixture. The 0.536112 kg aluminum rail pair represents only the two base sections.',
+        frame='Tray bottom center in metres, +x right, +y rearward, +z up.',
+        handle_undersides_m=[[0,-.175,.017],[0,.175,.017]],
+        latch_release='With both handles supported, push left toward -x and right toward +x until both hooks clear. Keep rail keepers installed.',
+        handoff='Confirm identity, three occupied seats and both dock hooks engaged before unloading the lift tool. Leave the dock at its station.')
     byid['cal_block']['immersion_probe']=dict(
         equipment_id='REF_RTD', model='P-M-A-1/4-3-1/2-PS-12', element='4-wire Pt100 Class A',
         diameter_m=.00635, selected_sheath_m=.0762, historical_sheath_m=None,
@@ -161,10 +171,19 @@ def build():
     for o in ops:
         ids=o['manipulation_interface_ids']
         selected=sorted({p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']})
+        if o['id'] in ('MOVE','UNMOUNT'):
+            selected=sorted(set(selected)-tray_part_ids())
         bindings.append(dict(operation_id=o['id'], interface_ids=ids, part_selection=selected,
             binding_status='partial_review_links' if ids else 'nonmanual_context',
             unmodeled_interface_ids=[i for i in ids if not byid[i]['asset_variants']],
             robot_controller_implemented=False, collision_and_reachability_validated=False))
+        if 'carrier' in ids:
+            bindings[-1]['cooler_tray']=dict(
+                steps=[s['id'] for s in o['reference_steps'] if s.get('interaction',{}).get('interface_id')=='carrier'])
+            if o['id'] in ('MOVE','UNMOUNT'):
+                bindings[-1]['cooler_tray'].update(
+                    selector='transfer_support' if o['id']=='MOVE' else 'support_roles[payload_id]',
+                    required_role='cooler_tray',part_selection=sorted(tray_part_ids()))
         if o['id'] in PE_STEPS:
             bindings[-1]['pe_staging']={o['id']+'.'+step:action for step,action in PE_STEPS[o['id']]}
             if o['id']!='RESET':

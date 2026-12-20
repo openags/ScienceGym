@@ -29,15 +29,82 @@
     {
       "id": "carrier",
       "target_role": "payload and retained carrier",
-      "contact_region": "carrier structural handles and dock latch",
-      "tool_role": "parallel gripper and dock latch tool",
+      "contact_region": "payload-specific carrier supports and retention surfaces",
+      "tool_role": "matched handling tool, with paired forks and latch pushers for complete coolers",
       "support_transition": "source support -> closed carrier -> destination support",
       "preserve": "Do not lift by film, optical face, track or sensor lead",
       "recovery": "Reseat on last observed support before retrying the latch or grasp",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Carrier handles, retention latches and station docks have no modeled fixture.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "RETAINED_CARRIER",
+          "part_ids": [
+            "RETAINED_CARRIER__deck",
+            "RETAINED_CARRIER__handle_front",
+            "RETAINED_CARRIER__handle_back",
+            "RETAINED_CARRIER__corner_left_front",
+            "RETAINED_CARRIER__corner_left_back",
+            "RETAINED_CARRIER__corner_right_front",
+            "RETAINED_CARRIER__corner_right_back",
+            "RETAINED_CARRIER__end_left_front",
+            "RETAINED_CARRIER__end_left_back",
+            "RETAINED_CARRIER__end_right_front",
+            "RETAINED_CARRIER__end_right_back",
+            "RETAINED_CARRIER__keeper_left_front",
+            "RETAINED_CARRIER__keeper_left_back",
+            "RETAINED_CARRIER__keeper_right_front",
+            "RETAINED_CARRIER__keeper_right_back"
+          ],
+          "instance_selection": "Use the tray together with the current station dock for cooler_tray only. Allocate a separate retained tray for each concurrent cooler."
+        },
+        {
+          "root_id": "CARRIER_DOCK",
+          "part_ids": [
+            "CARRIER_DOCK__base",
+            "CARRIER_DOCK__seat_left",
+            "CARRIER_DOCK__seat_right",
+            "CARRIER_DOCK__seat_rear",
+            "CARRIER_DOCK__latch_left",
+            "CARRIER_DOCK__latch_right",
+            "CARRIER_DOCK__hook_left",
+            "CARRIER_DOCK__hook_right"
+          ],
+          "instance_selection": "Use the tray together with the current station dock for cooler_tray only. Allocate a separate retained tray for each concurrent cooler."
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.",
+      "execution_qualified": false,
+      "rail_pairs": {
+        "white": [
+          "COOLER_WHITE__rail_-0.1625_core",
+          "COOLER_WHITE__rail_0.1625_core"
+        ],
+        "black": [
+          "COOLER_BLACK__rail_-0.1625_core",
+          "COOLER_BLACK__rail_0.1625_core"
+        ]
+      },
+      "full_load_qualified": false,
+      "unresolved_roles": [
+        "stock_holder",
+        "optical_holder"
+      ],
+      "basis": "Reconstructed fixture. The 0.536112 kg aluminum rail pair represents only the two base sections.",
+      "frame": "Tray bottom center in metres, +x right, +y rearward, +z up.",
+      "handle_undersides_m": [
+        [
+          0,
+          -0.175,
+          0.017
+        ],
+        [
+          0,
+          0.175,
+          0.017
+        ]
+      ],
+      "latch_release": "With both handles supported, push left toward -x and right toward +x until both hooks clear. Keep rail keepers installed.",
+      "handoff": "Confirm identity, three occupied seats and both dock hooks engaged before unloading the lift tool. Leave the dock at its station."
     },
     {
       "id": "stock",

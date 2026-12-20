@@ -162,6 +162,17 @@ def validate():
     check(polarizer['root']=='HARRICK_PWG_U1R' and polarizer['aperture_axis_open']
           and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
           and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
+    carrier=ray_receipt['carrier_check']
+    dock=selected['scene_card']['docks']
+    check(carrier['root']=='RETAINED_CARRIER' and carrier['dock']=='CARRIER_DOCK'
+          and carrier['supported_geometry'] and carrier['hook_overlap_m']>0
+          and math.dist(carrier['outer_m'],dock['carrier_outer_m'])<1e-6
+          and abs(carrier['rail_pair_mass_kg']-.536112)<1e-6
+          and set(carrier['seat_ids'])=={'CARRIER_DOCK__seat_'+s for s in ('left','right','rear')}
+          and set(carrier['latch_ids'])=={'CARRIER_DOCK__latch_'+s for s in ('left','right')}
+          and set(carrier['grip_ids'])=={'RETAINED_CARRIER__handle_'+s for s in ('front','back')}
+          and set(carrier['keeper_ids'])=={f'RETAINED_CARRIER__keeper_{s}_{e}' for s in ('left','right') for e in ('front','back')},
+          'carrier supports, latches, handles or rail fixture differ from the selected design')
     air=next(i['air_probe'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='ambient_mount')
     probes={e['id']:e for e in planner.read('resources')['equipment']}
     check(air['equipment_id']=='AMB_RTD' and probes['AMB_RTD']['identity']=='Omega P-L-A-1/4-6-1/4-T-6'

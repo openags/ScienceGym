@@ -29,6 +29,20 @@ def coating_part_ids():
     return {root+'__'+p for roots,names in COATING_PARTS for root in roots for p in names}
 
 
+CARRIER_PARTS = {
+    'RETAINED_CARRIER': ('deck','handle_front','handle_back',
+                         *(f'{p}_{side}_{end}' for p in ('corner','end','keeper')
+                           for side in ('left','right') for end in ('front','back'))),
+    'CARRIER_DOCK': ('base','seat_left','seat_right','seat_rear','latch_left','latch_right','hook_left','hook_right'),
+}
+COOLER_RAILS = {color:[f'COOLER_{color.upper()}__rail_{x}_core' for x in (-.1625,.1625)]
+                for color in ('white','black')}
+
+
+def tray_part_ids():
+    return {root+'__'+part for root,names in CARRIER_PARTS.items() for part in names}
+
+
 BATH_ROOT = 'THERMO_A25_AC150_HYPOTHESIS'
 BATH_PARTS = ('calibration_copper_block','basket_support_left','basket_support_right',
               'basket_stop_front','basket_stop_back','basket_stop_left','basket_stop_right')
@@ -92,6 +106,8 @@ def checked_scene_parts():
     required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
     required.update(BATH_ROOT+'__'+s for s in BATH_PARTS+PROBE_PARTS)
     required.update('CALIBRATION_TABLES__'+s for s in TABLE_TOPS)
+    required.update(tray_part_ids())
+    required.update(p for pair in COOLER_RAILS.values() for p in pair)
     required.update(air_part_ids())
     required.update(coating_part_ids())
     for color in ('white','black'):
@@ -141,6 +157,10 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    tray=byid['carrier']
+    check({p for v in tray['asset_variants'] for p in v['part_ids']}==tray_part_ids()
+          and tray['rail_pairs']==COOLER_RAILS and tray['full_load_qualified'] is False,
+          'cooler tray requires its matching rail, keeper, support and latch geometry')
     probe=byid['cal_block']['immersion_probe']
     check(probe['equipment_id']=='REF_RTD' and probe['diameter_m']==.00635
           and probe['selected_sheath_m']==.0762 and probe['historical_sheath_m'] is None
@@ -230,6 +250,15 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
                 check('interaction' not in s, 'nonmanual context credited as manipulation')
         check(ids==set(o['manipulation_interface_ids'])==set(byop[o['id']]['interface_ids']), 'stale operation/interface mapping')
         expected={p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']}
+        if 'carrier' in ids:
+            binding=byop[o['id']]['cooler_tray']
+            steps=[s['id'] for s in o['reference_steps'] if s.get('interaction',{}).get('interface_id')=='carrier']
+            check(binding['steps']==steps,'incorrect carrier handoff steps')
+            if o['id'] in ('MOVE','UNMOUNT'):
+                selector='transfer_support' if o['id']=='MOVE' else 'support_roles[payload_id]'
+                check(binding['selector']==selector and binding['required_role']=='cooler_tray'
+                      and set(binding['part_selection'])==tray_part_ids(),'incorrect conditional carrier binding')
+                expected.difference_update(tray_part_ids())
         staging_steps={o['id']+'.'+step:action for step,action in planner.PE_STEPS.get(o['id'],())}
         check(byop[o['id']].get('pe_staging',{})==staging_steps
               and set(staging_steps)<={s['id'] for s in o['reference_steps']},

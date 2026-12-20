@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 1035 named parts across 24 assemblies.
+The current Blender build contains 1076 named parts across 26 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -21,8 +21,8 @@ The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
-`geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`
-and `geometry/calibration_bath.xml`.
+`geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`,
+`geometry/calibration_bath.xml` and `geometry/carrier.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -32,6 +32,27 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Reconstructed carrier and dock with two aluminium rail test specimens](../../docs/instruments/cooling-carrier.png)
+
+The reconstructed cooler carrier follows the v3 dock envelope of
+380 × 380 × 25 mm. Four preset corner stops locate the base rails.
+Keeper tabs enter their side slots. A fork engages the two transverse
+handles from below. Two spring catches secure the carrier on three seats.
+The FTIR tool tray is separate.
+
+![Section through a rail test specimen and its preset retaining tab](../../docs/instruments/cooling-carrier-section.png)
+
+```sh
+python assets/cooling_scene_assets_v2/carrier.py --exercise-carrier
+```
+
+The two rail specimens measure 340 mm long with 292 mm² of aluminium
+per cross section. At an assumed 2,700 kg/m³ the pair weighs 0.536 kg and
+the carrier 3.114 kg. The test applies a 10% overload to the closed catches,
+then unlocks, lifts and reseats the carrier in the same dock.
+`evidence/carrier.json` records support loads, latch overlap and rail motion.
+It does not test adjustment, a complete cooler or travel between stations.
 
 ![Calibration bath with raised Keithley and USB-TC instrument stands](../../docs/instruments/cooling-calibration-workstation.png)
 
