@@ -1,0 +1,127 @@
+"""Open a built instrument in MuJoCo, or export its MJCF with external mesh paths."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def build_scene(device_type: str, with_g1: bool) -> str:
+    from sciencegym.assets.articulated_contract import load_articulated_instrument, operation_mjcf
+
+    art = load_articulated_instrument(device_type)
+    width, depth, height = size = tuple(art['real_dimensions_m'])
+    # Allow room for removable carriers in front of the enclosure. Phenom's
+    # carrier starts at y=-405 mm and the pull tab extends to -475 mm.
+    front = max(.53, depth / 2 + .15)
+    rear = depth / 2 + .1
+    bench_width = max(.8, width + .3)
+    bench_y = (rear - front) / 2
+    top = .78 if with_g1 else .06
+    pos = (0., 0., top - art.get('bottom_z_local_m', -height / 2))
+    if with_g1:
+        from sciencegym.backends.mujoco_backend import compile_scene_to_mjcf
+        from sciencegym.embodiments.catalog import create_embodiment
+        from sciencegym.embodiments.real_robots import find_menagerie_root
+        from sciencegym.schema.lab_scene import BenchIR, DeviceIR, LabSceneIR
+
+        if find_menagerie_root() is None:
+            raise SystemExit('Set SCIENCEGYM_ROBOT_ASSETS to the local MuJoCo Menagerie directory.')
+        bench = BenchIR('bench', (0., bench_y, top / 2), (bench_width, front + rear, top))
+        device = DeviceIR('instrument', device_type, 'bench', pos, size, (.8, .8, .8, 1.),
+                          has_lid=bool(art['operation_model'].get('lid_joint')),
+                          port_local_offset_m=art.get('sample_port_local_m'), real_dimensions_m=size)
+        scene = LabSceneIR('instrument_view', benches=[bench], devices=[device],
+                           robot_spawn_xy=(0., -front - .46))
+        xml, meta = compile_scene_to_mjcf(scene, create_embodiment('legged_humanoid'))
+        if meta['robots'][meta['primary_robot_id']].get('cad_model') != 'unitree_g1_29dof_dex3':
+            raise SystemExit('The configured robot pack did not provide G1 29DoF with dual Dex3.')
+        model = ET.fromstring(xml)
+        focus = (0., -front / 2, top)
+        extent = max(1.8, width, height + top)
+    else:
+        model, _ = operation_mjcf(art, 'instrument', pos)
+        world = model.find('worldbody')
+        ET.SubElement(world, 'geom', type='box', name='bench', contype='4', conaffinity='7',
+                      pos=f'0 {bench_y} {top / 2}', rgba='.75 .78 .81 1',
+                      size=f'{bench_width / 2} {(front + rear) / 2} {top / 2}')
+        ET.SubElement(world, 'light', pos='0 -1 2', dir='0 .5 -1')
+        focus = pos
+        extent = max(.75, width, depth, height)
+
+    visual = model.find('visual')
+    if visual is None:
+        visual = ET.SubElement(model, 'visual')
+    camera = visual.find('global')
+    if camera is None:
+        camera = ET.SubElement(visual, 'global')
+    camera.set('azimuth', '126' if with_g1 else '110')
+    camera.set('elevation', '-22')
+    ET.SubElement(model, 'statistic', center=' '.join(map(str, focus)), extent=str(extent))
+    ET.indent(model)
+    return ET.tostring(model, encoding='unicode')
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('device_type', nargs='?', help='Instrument type from --list')
+    parser.add_argument('--list', action='store_true', help='List built operation models')
+    parser.add_argument('--build-root', type=Path, default=Path(os.environ.get(
+        'SCIENCEGYM_ASSET_BUILD_ROOT', ROOT.parent / 'ScienceGym_hub/asset_builds')))
+    parser.add_argument('--with-g1', action='store_true', help='Include the local G1 with dual Dex3')
+    parser.add_argument('--export', type=Path, metavar='PATH',
+                        help='Compile and save XML referencing local meshes without opening a window')
+    args = parser.parse_args()
+    root = args.build_root.resolve()
+    built = {}
+    for path in sorted(root.glob('*/lab_meshes_extracted/*/articulation.json')):
+        manifest = json.loads(path.read_text(encoding='utf-8'))
+        if manifest.get('operation_model'):
+            built[path.parent.name] = path.parents[2].name
+    if not built:
+        parser.error(f'No operation models under {root}. Build them with scripts/build_instrument_assets.py.')
+    if args.list:
+        for kind in sorted(built):
+            print(f'{kind:<28} {built[kind]}')
+        return
+    if args.device_type not in built:
+        parser.error('Choose a built device_type from --list.')
+
+    import mujoco
+
+    os.environ['SCIENCEGYM_ASSET_BUILD_ROOT'] = str(root)
+    os.environ.pop('SCIENCEGYM_LAB_ASSETS', None)
+    xml = build_scene(args.device_type, args.with_g1)
+    model = mujoco.MjModel.from_xml_string(xml)
+    if args.export:
+        path = args.export.resolve()
+        if path.is_relative_to(ROOT) or path.suffix.lower() != '.xml':
+            parser.error('Export to an .xml file outside the source repository.')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(xml + '\n', encoding='utf-8')
+        print(path)
+        return
+    # Native Simulate saves snapshots and model dumps in its working directory.
+    work = root / built[args.device_type] / 'viewer'
+    if work.resolve().is_relative_to(ROOT):
+        parser.error('Use an external --build-root for viewer output.')
+    work.mkdir(exist_ok=True)
+    os.chdir(work)
+    import mujoco.viewer
+
+    print(f'Viewer working directory: {work}')
+    print('Double-click a movable part, then Ctrl + right-drag to pull. Space pauses or resumes.')
+    print('Instrument joints:', ', '.join(model.joint(i).name for i in range(model.njnt)
+          if model.joint(i).name.startswith('instrument__')) or 'none')
+    mujoco.viewer.launch(model)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,6 +1,6 @@
 # Contributing to ScienceGym
 
-Help turn full papers into inspectable robot task families, or build the assets and interfaces those tasks require. The current release supports static design and display review. It has no supported whole-paper execution command. Physical simulation is paused; task and asset work can proceed independently.
+Help turn scientific papers into source-linked robot tasks and build the instruments those tasks require. The release includes static task families and MuJoCo manipulation models for a Unitree G1 with two Dex3 hands. The [instrument guide](docs/instrument-reconstructions.md) explains how to rebuild assets and load them into a robot scene; each task or model states its implemented scope.
 
 ## Start with one bounded contribution
 

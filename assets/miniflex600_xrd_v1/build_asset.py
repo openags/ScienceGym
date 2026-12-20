@@ -1,10 +1,11 @@
-"""Rigaku MiniFlex600 (sixth generation, external chiller) visual study.
-Dimensions reference the model drawing, not a radiation safety or operation model.
+"""Rigaku MiniFlex600 (sixth generation, external chiller) passive loading model.
+Single glass holder. No radiation or interlock behavior.
 """
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -427,7 +428,7 @@ cyl("mushroom_head",.019,.015,(.151,-.212,-.117),red,rot=F,verts=44,bevel=.003)
 box("label_paper",(.021,.0008,.041),(-.182,-.200,-.124),white,.0003)
 box("label_warning",(.020,.0008,.021),(-.182,-.2005,-.116),yellow,.0003)
 label("warning","!",(-.182,-.201,-.116),.018,black)
-# Appearance only. The UNT photograph shows a central single holder, cradle and lower drip tray.
+# The UNT photograph shows a central single holder, cradle and lower drip tray.
 cyl("backplate",.128,.022,(0,.094,.097),black,rot=F,verts=64)
 cyl("carrier_rear",.091,.016,(0,.075,.097),al,rot=F,verts=64)
 cyl("carrier",.064,.053,(0,.041,.097),silver,rot=F,verts=64)
@@ -441,8 +442,8 @@ for i in (-1,1):
     for off in (-.021,.021):
         cyl("front_fastener",.003,.003,(i*.155+off,-.042,.141),steel,rot=F)
 for sign in (-1,1):
-    box("clip_face",(.006,.022,.012),(.0265*sign,-.057,.097),steel,.001)
-    cyl("clip_screw",.0025,.004,(.0265*sign,-.056,.104),black,verts=20)
+    box("clip_face",(.006,.022,.012),(.0215*sign,-.057,.097),steel,.001)
+    cyl("clip_screw",.0025,.004,(.0215*sign,-.056,.104),black,verts=20)
     cyl("wheel_pin",.003,.005,(.041*sign,-.041,.118),steel,rot=F)
     box("guide_arm",(.013,.041,.015),(.076*sign,-.033,.133),al)
     cyl("fastener",.004,.002,(.076*sign,-.038,.141),steel)
@@ -613,11 +614,14 @@ collision_boxes=[
     make_cbox("back",-.199,.199,.11,.197,-.063,.249),
     make_cbox("stage",-.0355,.0355,-.1065,-.0315,.083,.091),
     make_cbox("rear_guard",-.052,.052,-.039,.11,.045,.149),
+    make_cbox("upper_bracket",-.024,.024,-.0505,-.0315,.136,.174),
+    make_cbox("upper_clamp",-.0075,.0075,-.0615,-.0325,.1095,.1465),
+    make_cbox("front_panel",-.199,.199,-.1995,-.198,-.1425,-.0655),
     make_cbox("collector",-.071,.071,-.152,-.024,-.052,-.029),
 ]
 for sign in (-1,1):
     x=.032*sign
-    collision_boxes.append(make_cbox("clip_"+str(sign),*sorted((sign*.0235,sign*.0295)),-.068,-.046,.091,.106))
+    collision_boxes.append(make_cbox("clip_"+str(sign),*sorted((sign*.0185,sign*.0245)),-.068,-.046,.091,.106))
     collision_boxes.append(make_cbox("rail_"+str(sign),x-.002,x+.002,-.099,-.039,.091,.096))
     collision_boxes.append(make_cbox("external_guard_"+str(sign),*sorted((.064*sign,.196*sign)),-.048,.082,.060,.170))
     collision_boxes.append(make_cbox("side_"+str(sign),*sorted((.280*sign,.310*sign)),-.1035,.0155,-.049,.185))
@@ -625,6 +629,67 @@ for i,length in enumerate(TARGET_SIZE):
     extrema=[s_min[i], s_max[i], d_min[i]+HINGE_ORIGIN[i],d_max[i]+HINGE_ORIGIN[i]]
     if abs(max(extrema)-min(extrema)-length)>2e-6:
         raise ValueError(f"Assembly bounds mismatch: {extrema}")
+def export_operation_model():
+    """Unlocked right hinge, parked goniometer and loose 35 x 50 mm glass holder."""
+    add=ET.SubElement
+    def vec(v):
+        return " ".join(f"{x:.12g}" for x in v)
+
+    root=ET.Element("mujoco",model="MiniFlex600_6G")
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    case=add(world,"body",name="case")
+    door=add(world,"body",name="door",pos=vec(HINGE_ORIGIN))
+    add(door,"joint",name="door_angle",type="hinge",axis=vec(HINGE_AXIS),
+        range=vec((0,HINGE_OPEN_RAD)),damping=".55",frictionloss=".32")
+    add(door,"inertial",mass="5.5",pos="-.196 .012 0",diaginertia=".044 .071 .114")
+    for body,items in ((case,static_subs),(door,door_subs)):
+        for item in items:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                mass="0",contype="0",conaffinity="0")
+    contact=dict(mass="0",rgba="0 0 0 0",solref=".002 1",friction=".50 .003 .0001")
+    for item in collision_boxes:
+        add(case,"geom",name=item["name"],type="box",pos=vec(item["pos"]),
+            size=vec(item["half_size"]),**contact)
+    add(door,"geom",name="leaf",type="box",pos="-.196 .012 0",size=".196 .012 .154",**contact)
+    grip=HANDLE_CLOSED-HINGE_ORIGIN
+    add(door,"geom",name="handle",type="cylinder",pos=vec(grip),size=".005 .055",**contact)
+    for i,z in enumerate((-.004,.096)):
+        add(door,"geom",name=f"post_{i}",type="cylinder",size=".005 .0125",
+            pos=vec(Vector((-.178,-.2105,z))-HINGE_ORIGIN),euler=vec(F),**contact)
+    # Inert fascia surfaces. No functional lock, controls or command signals.
+    for name,pos in BUTTONS.items():
+        add(case,"geom",name="fixed_"+name,type="cylinder",size=".011 .003",
+            pos=vec(pos+Vector((0,.003,0))),euler=vec(F),**contact)
+    add(case,"geom",name="mushroom",type="cylinder",size=".019 .0075",
+        pos=".151 -.212 -.117",euler=vec(F),**contact)
+
+    # The host bench extends in front of the device. The holder's body
+    # frame is at the centre of its flat underside, matching the stage site.
+    holder=add(world,"body",name="glass_holder",pos=vec((0,-.32,Z_BOTTOM)))
+    add(holder,"freejoint",name="holder_free")
+    glass=dict(type="box",rgba=".68 .84 .9 .61",density="2500",solref=".002 1",friction=".5 .003 .0001")
+    add(holder,"geom",name="bottom",pos="0 0 .00055",size=".0175 .025 .00055",**glass)
+    for s in (-1,1):
+        add(holder,"geom",name=f"lip_x_{s}",pos=vec((s*.01375,0,.00135)),size=".00375 .025 .00025",**glass)
+        add(holder,"geom",name=f"lip_y_{s}",pos=vec((0,s*.0175,.00135)),size=".010 .0075 .00025",**glass)
+    for body,name,pos in [(door,"pull",grip),(case,"stage_top",SAMPLE_PORT),
+                          (holder,"underside",(0,0,0)),(holder,"well_floor",(0,0,.0011))]:
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+    add(add(root,"sensor"),"jointpos",name="door_position",joint="door_angle")
+    path=HUB_EXPORT_DIR/"xrd_diffractometer.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="door_angle",lid_site="pull",support_site="stage_top",
+                holder_joint="holder_free",holder_site="underside",well_site="well_floor",
+                initial_state="unlocked_closed_single_stage_glass_on_host_bench",
+                scope="Manual loading only. No ASC-8, motor operation, interlocks or X-rays.")
+
+
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "xrd_diffractometer",
@@ -650,7 +715,7 @@ articulation = {
     "sample_port_local_m": norm_pt(SAMPLE_PORT),
     "buttons_local_m": {k:norm_pt(v) for k,v in BUTTONS.items()},
     "control_outward_normal":[0,-1,0],
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "operation_model":export_operation_model(),
     "limitations":"Estimated button centers, right hinge, opening angle and stage. No radiation, interlock or safety claims.",
     "collision_boxes_local":collision_boxes,
 }

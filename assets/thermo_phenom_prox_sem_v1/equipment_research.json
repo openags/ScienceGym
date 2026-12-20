@@ -5,7 +5,7 @@
   "commercial_model": "Thermo Scientific Phenom ProX G6 Desktop SEM",
   "manufacturer": "Thermo Fisher Scientific",
   "configuration": "G6 imaging module only, excluding external computer, display, pump and power supply.",
-  "verification_status": "Nominal closed envelope and OBJ sight lines checked. No dynamic certification.",
+  "verification_status": "Manufacturer envelope and photo-based passive loading geometry. Dynamic parameters estimated.",
   "official_specifications": {
     "imaging_module_dimensions_mm": {
       "width_x": 286,
@@ -48,10 +48,18 @@
     ],
     "estimated_carrier_support_m": [
       0,
-      -0.182,
+      -0.166,
       -0.145
     ],
-    "loading": "Front insertion of removable cup carrier, not a bare sample. Visual carrier GLB separate from imaging module."
+    "loading": "Insert the removable cup carrier through the front opening along +Y. Rail tops support the sled. The rear stop limits travel. The pull tab clears the shutter at the estimated seated position.",
+    "estimated_dimensions_mm": {
+      "sled_width_depth": [60, 70],
+      "pull_width_depth": [43, 45],
+      "cup_lower_diameter": 38,
+      "support_rail_width": 10
+    },
+    "estimated_mass_kg": {"carrier": 0.16, "shutter": 0.24},
+    "initial_condition": "Unlocked shutter closed. The host scene must support the carrier at the same bench height as the imaging module, 405 mm forward of module center."
   },
   "sources": [
     {
@@ -77,6 +85,6 @@
   ],
   "limitations": [
     "Exact G6 service drawing and user manual unavailable. Shape, aperture, slide stroke, rail depths, handle and carrier dimensions estimated from imagery.",
-    "Motion limits, force, interlock, evacuation, travel clearances and holder seating require empirical verification. No moving sample stage, detector simulation or software link."
+    "Friction, inertia, damping, forces and clearances require physical calibration. The stub bore is visual only. No latch, powered exchange, vacuum, beam, detector simulation or software link."
   ]
 }

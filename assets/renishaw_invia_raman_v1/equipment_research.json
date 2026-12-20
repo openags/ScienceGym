@@ -1,6 +1,6 @@
 {
   "schema": "sciencegym.equipment_research.v1",
-  "research_date": "2026-12-19",
+  "research_date": "2026-12-20",
   "commercial_model": "Renishaw inVia Qontor reference study (compact, enclosed)",
   "manufacturer": "Renishaw",
   "device_type": "raman_spectrometer",
@@ -23,8 +23,12 @@
     },
     {
       "url": "https://scitech.wwu.edu/files/2024-06/Raman_SOP.v2.pdf",
-      "notes": "WWU Qontor January 2024 SOP pp.2-4 and 7: door release, focus, PC control. Site-specific rather than factory documentation.",
+      "notes": "WWU Qontor January 2024 SOP pp.2-4 and 7: press the door release, open enclosure, load polished metal slide onto stage. Focus and PC controls are site-specific.",
       "sha256": "8ea6f12591bf6db89690f943fa69cc34606fba8a17330044cbb539f8c660c502"
+    },
+    {
+      "url":"https://scitech.wwu.edu/raman-spectroscopy",
+      "notes":"WWU site photograph identifies the sample-stage enclosure as a sliding door. The Renishaw open-bay photograph shows the grip at left."
     }
   ],
   "envelope_mm": {
@@ -39,7 +43,7 @@
   },
   "configuration": "Compact Qontor with optional microscope enclosure, approximate stage, upright eyepieces and side module.",
   "physical_controls": {
-    "door_release": "Confirmed on the WWU system. Position estimated. No press target exported.",
+    "door_release": "Confirmed on the WWU system. Estimated axial push travel 1 mm along +Y, spring return. Only the switch cap moves.",
     "focus": "Coarse and fine wheel cues. Static only.",
     "software": "WiRE software handles measurement, alignment and calibration. No general physical operation keys exported."
   },
@@ -54,12 +58,12 @@
       -0.2009,
       -0.118
     ],
-    "guard": "Assumed 96 degree rotation, no measured travel or confirmed mechanism. Segment the curved door and rear shell for collision before deployment.",
+    "guard": "Assumed 96 degree circular slide about a vertical axis, opening left as viewed from the front. The passive guide follows the external shell profile with three tapered bands. Mass, damping, friction and end stops are estimates.",
     "interlock": "Not implemented or safety validated.",
-    "static_collision": "Approximate body and stage clearance only. No internal optics represented as independent collision objects."
+    "static_collision": "Stationary deck, focus wheels, external objective barrels and enclosure surfaces. The estimated distance from the stage to the lowest tip is 8.5 mm."
   },
   "limitations": [
-    "No access, handle load, sample transfer or instrument response tested.",
+    "The guard is mechanically unlocked. Key travel does not enable the guard or a laser. No powered motion or measurement is simulated.",
     "Real module depths, ports, rear surface, objective clearance, focus wheel, guard profile and release button placement require measurements.",
     "Physical layout inferred from illustration, not a verified replica."
   ]

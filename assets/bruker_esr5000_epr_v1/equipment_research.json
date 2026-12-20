@@ -1,49 +1,48 @@
 {
+  "schema": "sciencegym.equipment_research.v1",
   "asset_id": "bruker_esr5000_epr_v1",
   "device_type": "epr_spectrometer",
-  "commercial_model": "Bruker BioSpin Magnettech ESR5000 Benchtop X-band CW EPR/ESR Spectrometer",
-  "manufacturer": "Bruker BioSpin GmbH (Magnettech product line, Berlin; formerly Freiberg Instruments MiniScope MS5000)",
-  "instrument_class": "Compact permanent-magnet benchtop continuous-wave X-band electron paramagnetic resonance spectrometer",
+  "commercial_model": "Bruker Magnettech ESR5000 with E8000140 front holder for standards",
+  "manufacturer": "Bruker BioSpin",
   "official_specifications": {
-    "outer_dimensions_mm": {"width_x": 397, "depth_y": 262, "height_z": 192, "note": "Bruker / distributor datasheets list 39.7 x 26.2 x 19.2 cm (one distributor sheet lists 391 x 262 x 192 mm). Modeled with the 397 mm value as W (X), 262 mm as D (Y), 192 mm as H (Z)."},
+    "spectrometer_only_mm": [
+      397,
+      262,
+      192
+    ],
     "mass_kg": 45,
-    "microwave_frequency": "X-band, approx. 9.4 - 9.5 GHz (integrated frequency counter)",
-    "magnetic_field_range_mT": "0 - 650 mT standard (extended option -10 ... 650 mT); permanent magnet + sweep coils",
-    "field_modulation": "10 kHz and 100 kHz",
-    "microwave_power": "1 uW - 100 mW",
-    "sensitivity": ">= 5e10 spins/mT (5e9 spins/G); weak-pitch S/N >= 600:1",
-    "sample_tubes": "Standard EPR quartz tubes / capillaries (3 - 6 mm OD range cited for autosampler; 4 mm OD quartz tube is the default X-band tube), flat cells and tissue cells for lossy aqueous samples",
-    "accessories": "Autosampler (23-26 positions), goniometer, temperature controller, UV irradiation, flat-cell holders - all interfacing through the vertical top sample-access port",
-    "control": "PC-controlled via Bruker ESRStudio software over USB/Ethernet; front status indicator LEDs",
-    "power": "100-240 V AC, 50/60 Hz mains inlet with switch on rear panel"
+    "front_accessory": "E8000140",
+    "standard_od_mm": 3,
+    "stop_face_to_tube_bottom_mm": 142.75
   },
-  "sample_access_mechanism": {
-    "real_mechanism": "Top-loading vertical sample entry: quartz EPR tube is inserted from the top of the housing through a collet / tube guide that positions the sample at the reproducible height inside the microwave resonator located in the permanent-magnet gap.",
-    "modeled_mechanism": "door_mechanism kind=hinge: flip-up dust/light cover recessed flush into the top deck over the sample-entry collet, rear-edge hinge about -X axis, 0 ... 100 deg. MODELING NOTE: the hinged cover is the ScienceGym articulation abstraction requested for this instrument class; the real unit's entry port is a collet/tube-guide port (no hinged lid is documented in the public brochure).",
-    "sample_port_location_1to1_m": [0.0, 0.012, 0.0889],
-    "sample_port_note": "Port placed on the magnet-gap axis, centred in X, slightly behind the depth centre; port top = PTFE/chrome collet top surface.",
-    "collet_geometry_mm": {"chrome_collet_ring_od": 26.0, "chrome_collet_ring_id": 10.0, "ptfe_tube_guide_id": 4.4, "for_tube_od": 4.0}
-  },
-  "controls_and_indicators": {
-    "real": "Instrument is operated from ESRStudio on a PC; the housing carries status indicator LEDs (power / microwave / field-ready). No physical keypad is documented in the public brochure.",
-    "modeled_sim_console": "Front anthracite fascia with a legible status display (ESRStudio-style readout: frequency, field, g-value, live nitroxide spectrum) and 4 proud -Y console keys TUNE / SCAN / SAVE / STOP at 45 mm pitch (1:1) as the ScienceGym robot-interaction abstraction of the ESRStudio Tune / Start-scan / Save / Stop commands; 3 status LEDs POWER / MW / FIELD.",
-    "rear_io_modeled": ["IEC C14 100-240 V~ mains inlet with rocker switch", "USB-B (PC link)", "RJ45 Ethernet", "BNC trigger", "axial cooling fan grille", "rating label plate"],
-    "cooling": "Side louvred cooling vents on left and right panels + rear fan grille"
-  },
-  "materials_appearance": "White/light-grey powder-coated housing, anthracite front fascia and side vent panels, Bruker blue accent stripe, chrome collet hardware.",
   "sources": [
-    {"title": "Bruker - Magnettech ESR5000 product page / brochure", "url": "https://www.bruker.com/en/products-and-solutions/mr/epr-instruments/magnettech-esr5000.html", "used_for": "dimensions 39.7 x 26.2 x 19.2 cm, mass 45 kg, field range, modulation, top-loading sample access, accessories"},
-    {"title": "News-Medical - Magnettech ESR5000 Benchtop EPR Spectrometer (Bruker supplier page)", "url": "https://www.news-medical.net/", "used_for": "W x D x H 39.7 x 26.2 x 19.2 cm, 45 kg, tube/capillary handling"},
-    {"title": "Rotunda Scientific Technologies - Bruker ESR5000 datasheet", "url": "https://rotundascitech.com/", "used_for": "397 x 262 x 192 mm, 0-650 mT, 1 uW-100 mW, S/N >= 600:1"},
-    {"title": "Widetron (Taiwan distributor) - Magnettech ESR5000 / MS5000 brochure", "url": "https://www.widetron.com.tw/", "used_for": "45 kg permanent magnet, sensitivity 5e10 spins/mT, autosampler 3-6 mm tubes, vertical top access"},
-    {"title": "ELIM Global - Freiberg MiniScope MS5000 datasheet", "url": "https://www.elim-global.com/", "used_for": "391/397 x 262 x 192 mm cross-check, top-loading"},
-    {"title": "Texas A&M / university EPR facility ESR5000 user notes", "url": "https://www.tamu.edu/", "used_for": "collet / sample holder positioning, ESRStudio operation"}
+    {
+      "url": "https://products.rotundascitech.com/ESR5000_Accessory_Manual_V006.pdf",
+      "evidence": "Bruker accessories manual 10000064425_E179044_006, section 4.11, pp.77-78, Figs.4.108-111. E8000140 replaces the front cowl. The metal and plastic parts are installed before inserting the standard. The fixed stop is 142.75 mm from the sample end. Top insertion uses a different height mark."
+    },
+    {
+      "url": "https://products.rotundascitech.com/ESR5000_Accessory_Manual_V006.pdf#page=87",
+      "evidence": "Sections 4.16-4.17 describe the compatible 3 mm Mn/Cr standards and typical quartz tube E8000300 (165 mm, 3 mm OD). Figs.4.135 and 4.162 show the regular top holder."
+    },
+    {
+      "url": "https://www.bruker.com/content/dam/bruker/int/en/resources/bbio/magnetic-resonance/poster/enc-2023/ESR5000%20for%20DNP.pdf",
+      "evidence": "Bruker ENC 2023 poster. Overall dimensions and weight. Width and depth assigned using the product view."
+    },
+    {
+      "url": "https://www.rotundascitech.com/cdn/shop/products/BrukerESR5000.png?v=1631553926",
+      "evidence": "Distributor product photograph of the unmodified spectrometer. White case, silver top, corner vents and central front cowl before fitting E8000140."
+    }
   ],
-  "source_retrieval_note": "Specifications retrieved 2026-12-18 via web search summaries (redirect links); exact sub-page URLs not resolvable from the sandbox, domain-level citations recorded.",
-  "normalization": {
-    "real_dimensions_m": [0.397, 0.262, 0.192],
-    "target_size_m": [0.36, 0.24, 0.1728],
-    "normalization_scale": 0.9,
-    "normalized_size_m": [0.3573, 0.2358, 0.1728]
-  }
+  "sample_access_mechanism": {
+    "configuration": "E8000140 is already installed and stays fixed. Only the reference tube with its stopper and cap is a free body. Axial removal towards -Y, insertion along +Y. Standard top opening remains visible and unused.",
+    "estimated_front_bore_mm": 3.4,
+    "estimated_guide_length_mm": 64,
+    "estimated_top_bore_mm": 4.4,
+    "assumed_tube_length_mm": 165,
+    "assumed_loaded_mass_g": 2.5
+  },
+  "limitations": [
+    "Tube length uses the catalogue 3 mm format as a proxy. Guide, stopper, cap, housing profiles, installed position, inertia and contact coefficients are estimates. Tube collision represents the external envelope only.",
+    "The manual does not document a hinged dust lid. No panel buttons, holder exchange, tightening, simultaneous two-port loading, automated insertion, magnetic field or EPR signal simulation."
+  ]
 }

@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -499,7 +500,8 @@ for i in range(3):
     cyl("indicator",.0024,.002,(-.23,-.171,-.025-i*.015),cyan if i==0 else black,rot=front_rot)
 # The WWU SOP confirms a release control, its position is an estimate.
 cyl("release_rim",.010,.005,(-.226,-.173,.012),grey,rot=front_rot)
-cyl("door_release",.007,.007,(-.226,-.177,.012),rubber,rot=front_rot)
+release_center=Vector((-.226,-.177,.012))
+release_cap=cyl("door_release",.007,.007,release_center,rubber,rot=front_rot)
 box("bridge",(.286,.265,.123),(-.333,-.048,.1145),orange,.009,4)
 cyl("head",.104,.124,(X,Y,.114),orange,verts=80,bevel=.017)
 cyl("head_base",.107,.006,(X,Y,.049),grey,verts=80)
@@ -630,8 +632,9 @@ def _export_group_objs(
 
 
 static_subs, s_min, s_max = _export_group_objs(
-    STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
+    [obj for obj in STATIC_PARTS if obj!=release_cap], "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
 )
+release_subs,_,_=_export_group_objs([release_cap],"release",release_center,1.,HUB_EXPORT_DIR)
 # CRITICAL: door_m*.obj vertices authored strictly in lid_body local frame relative to HINGE_ORIGIN!
 door_subs, d_min, d_max = _export_group_objs(
     DOOR_PARTS, "door", HINGE_ORIGIN, NORM_SCALE, HUB_EXPORT_DIR
@@ -671,9 +674,105 @@ collision_boxes = [
     make_cbox("carrier",X-.105,X+.105,-.158,.112,-.245,-.111),
     make_cbox("motorized_xyz_stage_deck",X-.121,X+.121,-.1905,-.0135,-.111,-.086),
     make_cbox("pillar",-.244,-.192,-.166,-.071,-.245,.068),
-    make_cbox("hood",X-.214,X+.214,-.226,.202,-.027,.046),
-    make_cbox("objective_clearance",X-.014,X+.014,-.116,-.088,-.0775,-.027),
+    make_cbox("bridge",-.476,-.190,-.1805,.0845,.053,.176),
+    make_cbox("viewer",-.523,-.375,-.0965,.0265,.175,.227),
 ]
+
+
+def export_loading_model():
+    """Expose an unlocked curved sliding guard and the stationary XYZ deck."""
+    def vec(values):
+        return " ".join(f"{v:.11g}" for v in values)
+
+    model=ET.Element("mujoco",model="inVia_Qontor_enclosed")
+    ET.SubElement(model,"compiler",angle="radian")
+    ET.SubElement(model,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(model,"asset")
+    world=ET.SubElement(model,"worldbody")
+    body=ET.SubElement(world,"body",name="qontor")
+    guard=ET.SubElement(body,"body",name="sliding_enclosure",pos=vec(HINGE_ORIGIN))
+    # A revolute coordinate models sliding around the circular guide. There
+    # is no outward swing, moving objective or hand-operated XYZ stage.
+    ET.SubElement(guard,"joint",name="guard_angle",axis=vec(HINGE_AXIS),type="hinge",
+                  range=vec((0,HINGE_OPEN_RAD)),limited="true",damping=".05",frictionloss=".08",
+                  solreflimit=".001 1",solreffriction=".001 1")
+    button=ET.SubElement(body,"body",name="release_key",pos=vec(release_center))
+    ET.SubElement(button,"joint",name="release",type="slide",axis="0 1 0",
+                  range="0 .001",limited="true",stiffness="800",damping="3",solreflimit=".001 1")
+    for parent,parts in ((body,static_subs),(guard,door_subs),(button,release_subs)):
+        for part in parts:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(parent,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",mass="0",contype="0",conaffinity="0")
+
+    style=dict(group="3",rgba="0 0 0 0",solref=".0007 1",solimp=".999 .9999 .00001")
+    def surface(parent,name,kind,center,size,**attrs):
+        ET.SubElement(parent,"geom",name=name,type=kind,pos=vec(center),size=vec(size),**attrs,**style)
+
+    def site(parent,name,center):
+        ET.SubElement(parent,"site",name=name,size=".001",pos=vec(center),group="4",rgba="0 0 0 0")
+
+    for b in collision_boxes:
+        surface(body,b["name"],"box",b["pos"],b["half_size"])
+    surface(body,"upper_cowl","cylinder",(X,Y,.0095),(.244,.0365))
+    surface(body,"head","cylinder",(X,Y,.114),(.104,.062))
+    surface(body,"nosepiece","cylinder",(X,-.061,-.006),(.074,.0185))
+    for n in range(5):
+        a=math.tau*n/5
+        x,y=X+.041*math.sin(a),-.061-.041*math.cos(a)
+        surface(body,f"objective_{n}","cylinder",(x,y,-.0475),(.014,.023))
+        surface(body,f"tip_{n}","cylinder",(x,y,-.074),(.009,.0035))
+    for i in (-1,1):
+        surface(body,f"focus_{i}","cylinder",(X+i*.078,-.09,-.17),(.032,.0155),euler=vec(side_rot))
+        for j,y in enumerate((-.16,-.043)):
+            surface(body,f"screw_{i}_{j}","cylinder",(X+i*.09,y,-.086),(.004,.0005))
+    surface(button,"release_cap","cylinder",(0,0,0),(.007,.0035),mass=".004",euler=vec(front_rot))
+    site(button,"DOOR_RELEASE",(0,-.0035,0))
+    site(body,"sample_stage",SAMPLE_PORT)
+    site(body,"front_entry",(X,-.293,-.082))
+    site(body,"objective_tip",(X,-.102,-.0775))
+
+    def arc(parent,name,profile,start,end,count,thickness):
+        """Tangent panels follow the guide taper without spanning the aperture."""
+        step=math.radians(end-start)/count
+        origin=Vector((X,Y,0)) if parent is body else Vector((0,0,0))
+        for j,((lo,r0),(hi,r1)) in enumerate(zip(profile,profile[1:])):
+            tilt=math.atan2(r1-r0,hi-lo)
+            half=math.hypot(hi-lo,r1-r0)/2
+            r=(r0+r1)/2
+            for i in range(count):
+                angle=math.radians(start)+(i+.5)*step
+                pos=origin+Vector((r*math.sin(angle),-r*math.cos(angle),(lo+hi)/2))
+                ct,st=math.cos(tilt/2),math.sin(tilt/2)
+                ca,sa=math.cos(angle/2),math.sin(angle/2)
+                surface(parent,f"{name}_{j}_{i}","box",pos,
+                        (max(r0,r1)*math.tan(step/2),thickness/2,half),
+                        quat=vec((ca*ct,ca*st,sa*st,sa*ct)),density="820")
+
+    arc(body,"wrap",[(-.245,.2685),(-.119,.2615),(-.045,.2515),(-.027,.2395)],56,304,31,.009)
+    # Clip the centerline so the inclined panel's upper corner ends at the
+    # visual lip (-29 mm) and clears the fixed cowl above it.
+    arc(guard,"guard",[(-.244,.253),(-.119,.247),(-.043,.235),(-.03135,.22668)],-56,56,14,.008)
+    for i in range(8):
+        ends=[grip(t/8)-HINGE_ORIGIN for t in (i,i+1)]
+        ET.SubElement(guard,"geom",name=f"grip_{i}",type="capsule",size=".009",
+                      fromto=vec((*ends[0],*ends[1])),density="600",**style)
+    site(guard,"handle",HANDLE_CLOSED-HINGE_ORIGIN)
+    sensors=ET.SubElement(model,"sensor")
+    for name,joint in (("opening_rad","guard_angle"),("release_m","release")):
+        ET.SubElement(sensors,"jointpos",name=name,joint=joint)
+    ET.indent(model)
+    path=HUB_EXPORT_DIR/"raman_spectrometer.xml"
+    ET.ElementTree(model).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="guard_angle",passive=True,
+                handle_sites=["handle"],support_site="sample_stage",entry_site="front_entry",
+                sample_port_local_m=list(SAMPLE_PORT),estimated_objective_clearance_m=.0085,
+                controls={"DOOR_RELEASE":dict(press_joint="release",cap_site="DOOR_RELEASE",
+                                              estimated_stroke_m=.001)},
+                scope="Manual circular sliding enclosure in unlocked state. Key travel only, no interlock or powered stage.")
+
+
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "raman_spectrometer",
@@ -699,11 +798,12 @@ articulation = {
     "sample_port_local_m": norm_pt(SAMPLE_PORT),
     "buttons_local_m": {},
     "estimated_release_center_m": [-.226, -.1805, .012],
-    "registration_status": "visual_estimate_only_do_not_deploy",
+    "registration_status": "isolated_manual_loading_model",
+    "operation_model":export_loading_model(),
     "software_only": ["calibration", "alignment", "acquisition", "stop_acquisition"],
     "unverified_controls": ["door_release", "focus", "power"],
     "envelope_basis": "Depth from compact option. Width and height inferred from BR010 p.23 common scale.",
-    "limitations": "Curved guard needs segmented contact geometry. Single door AABB invalid. Travel and interlock unverified.",
+    "limitations": "Guard travel, button position, clearances and mechanical parameters estimated from images.",
     "collision_boxes_local": collision_boxes,
 }
 

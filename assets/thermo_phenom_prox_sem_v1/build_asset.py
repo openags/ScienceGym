@@ -1,9 +1,10 @@
-"""Build the Phenom ProX G6 enclosure as an isolated, metre-scale visual reference in Blender."""
+"""Build the Phenom ProX G6 enclosure, sliding shutter and removable carrier."""
 from __future__ import annotations
 
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -276,6 +277,8 @@ SIDE = (0,math.pi/2,0)
 FACE = (math.pi/2,0,0)
 TRAVEL = .186
 DOOR_ZERO = (0,0,0)
+SEATED = (0,-.166,-.145)
+PULL = (0,-.0475,.003)
 door = make_empty("vertical_shutter", DOOR_ZERO, parent=ROOT_OBJ)
 door['estimated_travel_m'] = TRAVEL
 
@@ -357,7 +360,7 @@ for z in (-.187,-.161):
     box("usb_rim",(.008,.002,.016),(.134,-.108,z),STEEL,.0006)
     box("usb_recess",(.005,.001,.013),(.134,-.109,z),BLACK,.0004)
 # Holder enters along +Y. The stops and shelf are estimates from the loading photo.
-box("bay_back",(.082,.009,.184),(0,-.124,-.138),DARK)
+box("bay_back",(.082,.012,.184),(0,-.126,-.138),DARK)
 box("bay_ceiling",(.082,.112,.010),(0,-.177,-.052),SILVER)
 box("bay_sill",(.082,.110,.014),(0,-.176,-.226),SILVER)
 for sign in (-1,1):
@@ -502,26 +505,88 @@ def barrier(name, center, dims):
 
 
 barrier('main_case',(0,.0815,.003),(.285,.403,.470))
-barrier('upper_case',(0,-.186,.101),(.262,.132,.292))
+# Leave the vertical pocket behind the nameplate open for the sliding shutter.
+barrier('upper_backing',(0,-.1675,.101),(.262,.095,.292))
+barrier('nameplate',(0,-.256,.102),(.084,.004,.282))
+barrier('top_return',(0,-.177,.2365),(.083,.154,.022))
 barrier('slot_ceiling',(0,-.177,-.052),(.082,.112,.010))
 barrier('slot_floor',(0,-.176,-.226),(.082,.110,.014))
 barrier('holder_stop',(0,-.126,-.138),(.082,.012,.184))
 for sign in (-1,1):
+    barrier(f'upper_cheek_{sign}',(sign*.0865,-.236,.101),(.089,.042,.292))
+    barrier(f'lower_cheek_{sign}',(sign*.0835,-.2405,-.1405),(.085,.017,.189))
     barrier(f'jamb_{sign}',(sign*.0795,-.176,-.138),(.093,.112,.165))
     barrier(f'rail_{sign}',(sign*.028,-.182,-.148),(.010,.096,.006))
+    barrier(f'cup_guide_{sign}',(sign*.031,-.173,-.183),(.004,.085,.064))
 doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='electron_microscope',
            commercial_model='Thermo Scientific Phenom ProX G6 Desktop SEM',
            manual_source='assets/thermo_phenom_prox_sem_v1/equipment_research.json',
            real_dimensions_m=DIMS,target_size_m=DIMS,normalized_size_m=DIMS,normalization_scale=1.0,
            closed_mesh_extents_m=size,front_axis=[0,-1,0],up_axis=[0,0,1],bottom_z_local_m=-.2475,
            static_submeshes=static,collision_boxes_local=boxes,buttons_local_m={},
-           control_surface='external_workstation',sample_port_local_m=[0,-.182,-.145],
+           control_surface='external_workstation',sample_port_local_m=SEATED,
            sample_entry_axis=[0,1,0],sample_interface='removable carrier between support rails, not bare specimen',
-           verification='visual reconstruction, estimated holder slot and slide only',
+           verification='passive loading approximation, estimated mechanics',
            door_mechanism=dict(kind='slide',joint_axis=[0,0,1],joint_range=[0,TRAVEL],entry_side='front',
                                origin_local_m=DOOR_ZERO,handle_closed_local_m=[0,-.268,-.236],
                                submeshes=moving))
-(MUJOCO_DIR/'articulation.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
+
+
+def export_operation_model(holder_meshes):
+    """The unlocked shutter is the only module-side joint. No sample exchange drive."""
+    root=ET.Element("mujoco",model="Phenom_ProX_G6")
+    add=ET.SubElement
+    def vec(v):
+        return " ".join(f"{x:.12g}" for x in v)
+
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    case=add(world,"body",name="module")
+    shutter=add(world,"body",name="shutter")
+    add(shutter,"joint",type="slide",axis="0 0 1",range=vec((0,TRAVEL)),
+        name="shutter_slide",damping="3",frictionloss=".65")
+    add(shutter,"inertial",mass=".24",pos="0 -.244 -.15",diaginertia=".0009 .001 .00014")
+    # Holder rests on the host bench before insertion. No invisible tray or weld.
+    holder=add(world,"body",name="carrier",pos=vec((0,-.405,doc["bottom_z_local_m"]+.044)))
+    add(holder,"freejoint",name="carrier_free")
+    add(holder,"inertial",mass=".16",pos="0 -.005 -.002",diaginertia=".00014 .00010 .00011")
+    for body,items in ((case,static),(shutter,moving),(holder,holder_meshes)):
+        for item in items:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                mass="0",contype="0",conaffinity="0")
+    response=dict(mass="0",rgba="0 0 0 0",friction=".5 .003 .0001",solref=".002 1")
+    for item in boxes:
+        add(case,"geom",name=item["name"],type="box",pos=vec(item["pos"]),
+            size=vec(item["half_size"]),**response)
+    for body,name,pos,dims in [
+        (shutter,"panel",(0,-.242,-.139),(.080,.007,.194)),
+        (shutter,"support",(0,-.250,-.232),(.077,.015,.009)),
+        (shutter,"lip",(0,-.268,-.2335),(.078,.030,.005)),
+        (holder,"sled",(0,-.001,.003),(.060,.070,.006)),
+        (holder,"pull",PULL,(.043,.045,.006)),
+        (holder,"grip",(0,-.054,.006),(.037,.031,.002))]:
+        add(body,"geom",name=name,type="box",pos=vec(pos),size=vec(v/2 for v in dims),**response)
+    for name,z,radius,height in [
+        ("cup_lower",-.022,.019,.044),("flange",-.0045,.022,.009),
+        ("seat",.007,.029,.004),("cup",.017,.025,.018),("cap",.029,.021,.006)]:
+        add(holder,"geom",name=name,type="cylinder",pos=vec((0,0,z)),size=vec((radius,height/2)),**response)
+    for body,name,pos in [(case,"dock",SEATED),(shutter,"finger_lip",(0,-.268,-.236)),
+                           (holder,"carrier_grip",(0,-.054,.007)),(holder,"sled_base",(0,0,0))]:
+        add(body,"site",name=name,pos=vec(pos),size=".002",rgba="0 0 0 0")
+    add(add(root,"sensor"),"jointpos",name="shutter_height",joint="shutter_slide")
+    path=MUJOCO_DIR/"electron_microscope.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="shutter_slide",lid_site="finger_lip",
+                carrier_joint="carrier_free",carrier_site="carrier_grip",support_site="dock",
+                carrier_datum="sled_base",initial_state="closed_unlocked_carrier_on_host_bench",
+                scope="Manual carrier insertion only. Geometry and dynamic parameters estimated.")
+
+
 bpy.ops.export_scene.gltf(filepath=str(GEOM_DIR/'thermo_phenom_prox_sem.glb'), export_format='GLB',
                           export_extras=True, export_apply=True)
 box("studio_floor",(22,22,.04),(0,0,-.2675),make_material('floor',(.82,.83,.85)),parent=None)
@@ -576,15 +641,14 @@ for label, travel, position, target in [
     aim_camera(position,target)
     scene.render.filepath = str(EVIDENCE_DIR/f"thermo_phenom_prox_sem_{label}.png")
     bpy.ops.render.render(write_still=True)
-# Separate carrier mock-up. Its dimensions are provisional and it is not
-# part of the instrument mesh, collision contract, or closed envelope.
+# Separate carrier. Its dimensions do not contribute to the closed envelope.
 carrier = make_empty("holder_visual_estimate")
 ALLOY = make_material("holder_alloy",(.78,.72,.63),metallic=.66,roughness=.31)
 add_cyl("cup_lower",.019,.044,(0,0,-.022),ALLOY,carrier,segs=48)
 add_cyl("cup_flange",.022,.009,(0,0,-.0045),DARK,carrier,segs=48)
 box("sled",(.060,.070,.006),(0,-.001,.003),DARK,.002,carrier)
-box("pull",(.043,.050,.006),(0,-.052,.003),FRONT,.002,carrier)
-box("grip",(.037,.031,.002),(0,-.058,.006),DARK,.001,carrier)
+box("pull",(.043,.045,.006),PULL,FRONT,.002,carrier)
+box("grip",(.037,.031,.002),(0,-.054,.006),DARK,.001,carrier)
 add_cyl("seat",.029,.004,(0,0,.007),BLACK,carrier,segs=64)
 add_cyl("knurled_cup",.025,.018,(0,0,.017),ALLOY,carrier,segs=48,radius2=.022)
 for i in range(24):
@@ -594,6 +658,10 @@ for i in range(24):
 add_cyl("cap",.021,.006,(0,0,.029),STEEL,carrier,segs=48)
 add_cyl("stub_recess",.015,.0005,(0,0,.032),DARK,carrier,segs=48)
 add_cyl("pin_bore",.002,.0005,(0,0,.0324),BLACK,carrier)
+bpy.context.view_layer.update()
+carrier_meshes,_,_=export_subtree_to_mujoco_objs(carrier,"carrier",1.)
+doc["operation_model"]=export_operation_model(carrier_meshes)
+(MUJOCO_DIR/'articulation.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
 bpy.ops.object.select_all(action='DESELECT')
 for obj in [carrier, *carrier.children]:
     obj.select_set(True)

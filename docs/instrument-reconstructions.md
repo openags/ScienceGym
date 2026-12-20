@@ -8,7 +8,7 @@ Run one builder from the repository root with Blender 5.3 on your command path.
 blender --background --factory-startup --python-exit-code 1 --python assets/ika_rct_hotplate_v1/build_asset.py
 ```
 
-By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 and Bruker ESR5000 builders place their mesh contracts directly under `lab_meshes_extracted/` in the build root.
+By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 builder places its mesh contracts directly under `lab_meshes_extracted/` in the build root.
 
 The batch command uses the published builder list below:
 
@@ -19,9 +19,29 @@ python scripts/build_instrument_assets.py --all
 
 Pass instrument directory names instead of `--all` to select individual builds. Use `--blender PATH` if Blender is not on the command path, and `--output-root PATH` to choose external storage. Build logs and temporary caches stay under that output root. `--dry-run` prints the selected commands without running Blender.
 
+## Inspect an instrument
+
+Open a built manipulation model with MuJoCo's interactive viewer:
+
+```sh
+python scripts/view_instrument.py --list
+python scripts/view_instrument.py analytical_balance
+```
+
+Use `--build-root PATH` to select another external asset directory. Double-click a movable part, then hold Ctrl and drag to apply a perturbation; Space pauses or resumes and F1 opens help. The [MuJoCo viewer controls](https://mujoco.readthedocs.io/en/stable/programming/samples.html#simulate) also expose contact forces and joint positions. Viewer snapshots and model dumps stay in the asset's external `viewer/` directory.
+
+For a scene containing G1, set `SCIENCEGYM_ROBOT_ASSETS` to the local Menagerie checkout and add `--with-g1`. This loads the robot geometry and actuators; it does not run a task policy. Export a scene without opening a window using:
+
+```sh
+python scripts/view_instrument.py dls_zetasizer --with-g1 \
+  --export ../ScienceGym_hub/asset_builds/viewer/g1_zetasizer.xml
+```
+
+Exported XML references the original mesh files by absolute path. Keep the instrument build and robot assets available at those paths.
+
 ## Load contact-driven instruments in MuJoCo
 
-Twenty-three builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Twenty-seven builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -48,6 +68,10 @@ Twenty-three builders export MuJoCo manipulation models alongside `articulation.
 | J.A. Woollam M-2000XI | Sample chuck with a front finger recess and vacuum-switch contact face; fixed 65° configuration, vacuum off |
 | Bruker DektakXT | Hinged enclosure with a horizontal handle and sample chuck in the forward unloading position; measurement head raised |
 | DataPhysics OCA 35 | Open 100 × 100 mm sample table and six needle obstacles; motorized stages parked, optional vacuum table absent |
+| Renishaw inVia Qontor | Curved enclosure guard, release-button contact and sample stage beneath the objective; mechanically unlocked, motorized stages fixed |
+| Thermo Scientific Phenom ProX G6 | Vertical shutter, removable cup-shaped carrier and two support rails; manual loading configuration |
+| Rigaku MiniFlex600, sixth generation | Hinged door, removable recessed glass holder and single-sample dock; unlocked, no ASC-8 changer |
+| Bruker Magnettech ESR5000 with E8000140 | Optional front standard-tube holder with an end stop and removable 3 mm tube; standard top entry retained |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -92,6 +116,8 @@ The open Quorum chamber accepted a 10 g specimen; the table supported 0.0981 N a
 The Form 4 platform slides off its mounting arm with the latch released. A force-limited fixture pulled it out 230.29 mm, returned it and released it; the arm then carried 8.04 N. The model includes a separate empty resin tank and accessible grips. Cover retention, latch operation, robot grasping and printing are not established by this test.
 
 External fixtures loaded the Woollam, DektakXT and OCA 35 sample tables. After release, their support loads were 0.448 N, 0.0981 N and 0.04415 N, respectively. The Woollam lower finger withdrew through the front recess. The DektakXT cover opened to 83.19° under a 10.93 N peak handle force and remained held by the fixture. These models provide loading contacts; powered scanning, vacuum retention and optical or stylus measurements are not implemented.
+
+The inVia fixture opened the guard and placed a slide under the objective; the stage carried 0.07449 N after finger withdrawal. The Phenom carrier and MiniFlex glass holder were inserted, released and enclosed, with final support loads of 1.5696 N and 0.063765 N. The ESR5000 test used the E8000140 front accessory: its removable tube cleared the holder by 17.25 mm and was returned to a 0.02438 N support load. These fixture tests do not implement safety interlocks, powered sample exchange or instrument acquisition. Phenom G6 rail dimensions rely on photographs; no G6 mechanical manual was available.
 
 ## Select matching labware in a task
 

@@ -30,6 +30,18 @@
       "url": "https://cos.unt.edu/physics/resources/student-research-lab/operation_manual_rigaku_miniflex600.pdf",
       "notes": "University of North Texas local operating manual pp. 1 and 3. Single stage photo and the documented lock / power controls. Not an installation or safety specification.",
       "sha256": "c7064ded4421863c19e6b19ae51950f72814e3670f379669956d8add54768e95"
+    },
+    {
+      "url": "https://test3.webans.jp/wp-content/uploads/2023/08/MiniFlex_QuickGuide_Eng.pdf#page=1",
+      "notes": "Rigaku MiniFlex600/600-C Quick Guide, step 5. Glass sample holder and standard sample stage."
+    },
+    {
+      "url": "https://storage.mtender.gov.md/get/f34fea9e-4315-4fb6-9618-c6445ecc3ee2-1648822987369#page=12",
+      "notes": "MiniFlex specification in procurement archive, standard 35 x 50 mm glass holder, square 20 mm recess, 0.2 or 0.5 mm deep."
+    },
+    {
+      "url": "https://machinedquartz.com/product/mqx053-specimen-holders-for-x-ray-diffraction-xrd-rectangular-size-50x35mm-thick-1-6mm-square-sample-reception-size-20x20mm-depth-0-5mm-rigaku-optical-glass/",
+      "notes": "Third-party MQX053 compatible glass holder, used to estimate the 1.6 mm overall thickness."
     }
   ],
   "official_specifications": {
@@ -54,7 +66,10 @@
       -0.069,
       0.091
     ],
-    "stage_location_estimated": true
+    "stage_location_estimated": true,
+    "glass_holder_wdh_mm": [35, 50, 1.6],
+    "recess_wdh_mm": [20, 20, 0.5],
+    "placement": "Holder rests on the host bench 320 mm forward of instrument center. Entry is from the front with the 50 mm side along +Y. The stage is parked and the door starts closed and unlocked."
   },
   "controls": {
     "estimated_cap_centres_m": {
@@ -84,7 +99,8 @@
   "assumptions": [
     "Door pivot and 95 degree travel inferred, no direct confirmation.",
     "Stage rails, clips, deck, service ports, underside and rear layout estimated.",
-    "Static path test uses an illustrative coupon, no robot transfer validated.",
+    "1 mm lateral clearance per side at the guides. Fixed guide faces do not model a spring clamp. ASC-8 and other optional stages absent.",
+    "Door mass 5.5 kg, hinge damping 0.55 N m s/rad, breakaway torque 0.32 N m, glass density 2500 kg/m3 and friction are estimates.",
     "No X-rays, shielding, safety interlocks, emergency controls or device response simulated or certified."
   ]
 }
