@@ -1,8 +1,9 @@
-"""Harrick Plasma PDC-32G-2 (230 V). Closed shell and static sample access geometry in metres."""
+"""Harrick Plasma PDC-32G-2 (230 V). Ambient loading model in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -611,8 +612,82 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Unpowered loading only. The optional glass plate rests freely in the bore."""
+    def vec(values):
+        return " ".join(f"{v:.12g}" for v in values)
+
+    root=ET.Element("mujoco",model="harrick_pdc32g2_loading")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="housing")
+    door=ET.SubElement(base,"body",name="door",pos=vec(HINGES[h]))
+    ET.SubElement(door,"joint",name="door_angle",type="hinge",axis="0 0 -1",
+                  range=vec((0,math.radians(100))),damping=".012",frictionloss=".016",
+                  solreflimit=".001 1")
+    ET.SubElement(door,"inertial",pos=".071 -.012 0",mass=".47",diaginertia=".00056 .00085 .00059")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="door_angle_rad",joint="door_angle")
+    plate=contacts[t][0]
+    tray=ET.SubElement(world,"body",name="PDC_32T_P",pos=vec(plate["pos"]))
+    ET.SubElement(tray,"freejoint",name="tray_free")
+    for key,parent in ((g,base),(h,door),(t,tray)):
+        for part in submeshes[key]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(parent,"geom",type="mesh",mesh=path.stem,group="2",rgba=vec(part["rgba"]),
+                          pos=vec(-v for v in plate["pos"]) if key==t else "0 0 0",
+                          contype="0",conaffinity="0",mass="0")
+
+    def surface(parent,name,pos,size,kind="box",**params):
+        ET.SubElement(parent,"geom",name=name,type=kind,pos=vec(pos),size=vec(size),
+                      group="3",rgba="0 0 0 0",solref=".001 1",solimp=".999 .9999 .00001",**params)
+
+    for key,parent in ((g,base),(h,door)):
+        for i,item in enumerate(contacts[key]):
+            if item["name"]=="plate":
+                surface(parent,"door_disc",item["pos"],(.054,.006),"cylinder",
+                        zaxis="0 1 0",friction=".65 .0002 .00002")
+            else:
+                name=f"{key}_{i}_{item['name'].replace(' ','_')}"
+                surface(parent,name,item["pos"],item["half_size"])
+    # Joint limits govern the permanently mated flange and casing. The disc
+    # still contacts the free tray, specimens and any external gripper.
+    ET.SubElement(ET.SubElement(root,"contact"),"exclude",body1="housing",body2="door")
+    surface(door,"window_bezel",(.073,-.0075,-.021),(.022,.0015),"cylinder",zaxis="0 1 0")
+    surface(door,"valve_branch",(.073,-.019,-.001),(.006,.013),"cylinder",zaxis="0 1 0")
+
+    # Tangential facets leave a hollow bore. Only the accessible tube wall,
+    # seat and rear stop collide, never the decorative glass mesh hull.
+    segments=52
+    for i in range(segments):
+        angle=2*math.pi*i/segments
+        for name,y,length,inner,outer in (("tube",-.02245,.1651,.036,.0381),
+                                         ("seat",-.1015,.007,.0381,.055)):
+            radius=(inner+outer)/2
+            surface(base,f"{name}_{i}",(X+radius*math.cos(angle),y,Z+radius*math.sin(angle)),
+                    ((outer-inner)/2,length/2,outer*math.tan(math.pi/segments)),
+                    euler=vec((0,-angle,0)),friction=".35 .0001 .00001")
+    surface(base,"rear_stop",(X,.0621,Z),(.0381,.002),"cylinder",zaxis="0 1 0")
+    surface(tray,"glass_support",(0,0,0),plate["half_size"],density="2230",friction=".35 .0001 .00001")
+    # The opposed rim points avoid the valve train. No handle was added.
+    for parent,name,point in ((door,"rim_top",(.073,0,.054)),(door,"rim_bottom",(.073,0,-.054)),
+                              (door,"close_face",(.111,-.006,.021)),(base,"mouth",(X,-.105,Z)),
+                              (tray,"tray_top",(0,0,.00075)),(tray,"tray_edge",(0,-.08255,0))):
+        ET.SubElement(parent,"site",name=name,pos=vec(point),size=".001",group="4")
+    path=HUB_EXPORT_DIR/"plasma_cleaner.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,state="ambient pressure, power off, optional Pyrex tray installed",
+                joints=["door_angle","tray_free"],rim_sites=["rim_top","rim_bottom"],
+                door_close_site="close_face",opening_site="mouth",shelf_site="tray_top",
+                tray_body="PDC_32T_P",tray_edge_site="tray_edge",loading_axis=[0,1,0],
+                mechanical_parameters="Estimates only. No RF, vacuum, gas flow or valve control.")
+
+
 contract={
-    "schema":"sciencegym.harrick_pdc32g_plasma.geometry_study.v1","device_type":"plasma_cleaner",
+    "schema":"sciencegym.harrick_pdc32g_plasma.loading.v1","device_type":"plasma_cleaner",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.254,.2032,.2159],
     "dimension_scope":"Manual p.40 interpreted as case and feet only. Valve projection estimated separately.",
@@ -622,7 +697,8 @@ contract={
     "hinge":{"origin_m":HINGES[h],"axis":[0,0,-1],"open_rad":math.radians(100)},
     "manual_source":"assets/harrick_pdc32g_plasma_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation_model(),
+    "registration_status":"isolated_loading_candidate_do_not_deploy"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

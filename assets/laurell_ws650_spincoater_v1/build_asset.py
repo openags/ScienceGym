@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -442,7 +443,7 @@ contacts[g].append(make_cbox("rear",X-.053,X+.053,.118,.27518,-.129,.03))
 shell(g,"hinge_base",(X-.064,.102,.027),(X+.064,.149,.056),pp,.003)
 for side in [-1,1]:
     x=X+side*.055
-    shell(g,"pivot_support",(x-.012,.122,.038),(x+.012,.148,.103),pp,.002)
+    shell(g,"pivot_support",(x-.012,.128,.038),(x+.012,.148,.103),pp,.002)
     cyl("axle",.005,.027,(x,.133,.091533),steel,28,.0003,A,group=g)
 shell(h,"hinge_link",(X-.041,.114,.063),(X+.041,.144,.104),pp)
 shell(g,"latch_base",(X-.026,-.145,-.035),(X+.026,-.122,.055),pp,.001)
@@ -620,6 +621,67 @@ for name,objs in parts.items():
 
 
 
+def export_loading_model(spec):
+    """Stationary, unlatched sample loading with a freely supported wafer."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco",model="laurell_ws650_loading")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name=g)
+    pivot=Vector(spec["hinge"]["origin_m"])
+    lid=ET.SubElement(base,"body",name=h,pos=vec(pivot),gravcomp="1")
+    ET.SubElement(lid,"joint",name="lid_angle",type="hinge",axis=vec(spec["hinge"]["axis"]),
+                  range=vec((0,spec["hinge"]["open_rad"])),damping=".08",frictionloss=".04",solreflimit=".001 1")
+    ET.SubElement(lid,"inertial",mass="1.1",pos="0 -.133 .018",diaginertia=".009 .009 .015")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="lid_angle_rad",joint="lid_angle")
+    center=Vector(spec["cylinder_contacts_m"][t][0][:3])
+    wafer=ET.SubElement(world,"body",name=t,pos=vec(center))
+    ET.SubElement(wafer,"freejoint",name="wafer_free")
+
+    def contact(body,name,pos,kind,**attrs):
+        ET.SubElement(body,"geom",name=name,pos=vec(pos),type=kind,group="3",rgba="0 0 0 0",
+                      solref=".001 1",solimp=".999 .9999 .00001",**attrs)
+
+    names={g:("bowl_base","exposed_post","chuck"),h:("lid_window",),t:("sample_disk",)}
+    for key,body in ((g,base),(h,lid),(t,wafer)):
+        shift=center if key==t else Vector((0,0,0))
+        for part in spec["submeshes_by_group"][key]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,pos=vec(-shift),rgba=vec(part["rgba"]),
+                          group="2",contype="0",conaffinity="0",mass="0")
+        for i,item in enumerate(spec["collision_boxes_by_group_local"][key]):
+            contact(body,item["name"]+f"_{i}",item["pos"],"box",size=vec(item["half_size"]))
+        for name,cylinder in zip(names[key],spec["cylinder_contacts_m"][key],strict=True):
+            x,y,z,r,height=cylinder
+            contact(body,name,Vector((x,y,z))-shift,"cylinder",size=vec((r,height/2)),density="2330")
+
+        # Reuse one convex sector per ring so that the mouth and lid stay hollow.
+        for x,y,z,inner,outer,height in spec["annulus_contacts_m"].get(key,[]):
+            mesh=key+"_sector"
+            angle=math.tau/32
+            points=[(r*math.cos(a),r*math.sin(a),dz) for r in (inner,outer)
+                    for a in (0,angle) for dz in (-height/2,height/2)]
+            ET.SubElement(assets,"mesh",name=mesh,vertex=vec(v for pt in points for v in pt))
+            for i in range(32):
+                contact(body,mesh+f"_{i}",(x,y,z),"mesh",mesh=mesh,euler=vec((0,0,i*angle)))
+
+    for body,name,pos in ((base,"chuck_top",spec["chuck_center_m"]),(wafer,"wafer_center",(0,0,0)),
+                          (lid,"lift_edge",Vector((X,-.147,.056))-pivot),
+                          (lid,"press_handle",Vector((X,-.139,.079))-pivot)):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".001",group="4")
+    path=HUB_EXPORT_DIR/"spin_coater.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="lid_angle",lid_sites=["lift_edge","press_handle"],
+                sample_joint="wafer_free",sample_center="wafer_center",support_site="chuck_top",
+                state="unlatched, stationary, free wafer resting on chuck without suction")
+
+
 contract={
     "schema":"sciencegym.ws650.geometry_study.v1","device_type":"spin_coater",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -638,6 +700,7 @@ contract={
     "controls_m":controls,"panel_normal":list(N),
     "chuck_center_m":[X,0,.03268],"test_wafer_diameter_m":.15,
     "registration_status":"geometry_study_only_do_not_deploy"}
+contract["operation_model"]=export_loading_model(contract)
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
