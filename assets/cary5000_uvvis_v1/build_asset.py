@@ -662,7 +662,8 @@ def export_dra_model():
     ET.SubElement(root,"compiler",angle="radian")
     ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
     assets=ET.SubElement(root,"asset")
-    base=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="cary")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="cary")
     lid=ET.SubElement(base,"body",name="sample_lid",pos=vec(SLIDE_ORIGIN))
     ET.SubElement(lid,"joint",name="lid_slide",type="slide",axis=vec(SLIDE_AXIS),
                   range=vec((0,TRAVEL_M)),damping="2",frictionloss=".6",solreflimit=".001 1")
@@ -718,9 +719,26 @@ def export_dra_model():
                   euler=vec((math.pi/2,0,0)),rgba=metal,contype="0",conaffinity="0",mass="0",group="2")
     # A spring clip applies pressure toward +Y. Its lever geometry, spring
     # and travel are estimates, independent of the spectrometer lid.
-    clip=ET.SubElement(base,"body",name="sample_clip",pos=".232 -.220 .012")
+    # S5 pp. 8, 10, 12. Model the flat reference as a packed PTFE disk.
+    # The accessory guide gives no separate backing thickness or tare mass.
+    radius=1.75*.0254/2
+    depth=.006
+    disk_center=(port[0],port[1]-depth/2,-.008+radius)
+    disk=ET.SubElement(world,"body",name="flat_reference",pos=vec(disk_center))
+    ET.SubElement(disk,"freejoint",name="reference_pose")
+    contact(disk,"reference_disk",(0,0,0),(radius,depth/2),kind="cylinder",
+            color=".97 .97 .95 1",euler=vec((-math.pi/2,0,0)),density="1000")
+    site(disk,"reference_face",(0,depth/2,0))
+    site(disk,"rim_left",(-radius,0,0))
+    site(disk,"rim_right",(radius,0,0))
+
+    # At rest the pad's nearest corner (-40,15.9) mm touches the disk
+    # back. Match the hinge reference to this pose so q=0 still means empty.
+    gap=port[1]-depth-(-.220)
+    angle0=math.acos(gap/math.hypot(.040,.0159))-math.atan2(.040,.0159)
+    clip=ET.SubElement(base,"body",name="sample_clip",pos=".232 -.220 .012",euler=vec((0,0,angle0)))
     ET.SubElement(clip,"joint",name="clip_angle",axis="0 0 1",type="hinge",range="0 .55",
-                  stiffness=".10",springref="-.15",damping=".012",solreflimit=".001 1",solimplimit=".999 .9999 .00001")
+                  ref=vec((angle0,)),stiffness=".10",springref="-.15",damping=".012",solreflimit=".001 1",solimplimit=".999 .9999 .00001")
     contact(clip,"clip_arm",(-.017,0,0),(.039,.003,.004),color=metal)
     contact(clip,"backing_pad",(-.052,.009,0),(.012,.0069,.010),color=dark)
     contact(clip,"thumb_tab",(.018,-.003,0),(.005,.003,.009),color=dark)
@@ -733,6 +751,9 @@ def export_dra_model():
                 lid_joint="lid_slide",lid_sites=["open_lip","close_lip"],
                 clip_joint="clip_angle",clip_site="press_clip",support_site="ledge_top",
                 aperture_site="reflectance_port",aperture_diameter_m=.016,sample_port_local_m=list(port),
+                reference=dict(type="flat PTFE",joint="reference_pose",diameter_m=2*radius,
+                               fill_depth_m=depth,face_site="reference_face",rim_sites=["rim_left","rim_right"],
+                               initial_state="held at reflectance port by spring clip on ledge"),
                 specimen_facing_axis=[0,1,0],legacy_static_configuration="dual cuvette")
 
 

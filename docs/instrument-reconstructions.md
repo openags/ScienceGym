@@ -67,7 +67,7 @@ All 49 builders export MuJoCo manipulation models alongside `articulation.json`.
 | Laurell WS-650 | Passive lid and sample chuck; front-loading access without suction |
 | Harrick PDC-32G-2 | Graspable hinged door and removable Pyrex sample tray |
 | Branson CPX2800H | Loose cover and suspended insert with two grips and a sample support in a dry tank |
-| Agilent Cary 5000 with internal DRA-2500 | Chamber cover, spring clamp, 16 mm reflectance port and sample ledge |
+| Agilent Cary 5000 with internal DRA-2500 | Chamber cover, spring clamp, 16 mm reflectance port and sample ledge, with a removable 44.45 mm flat PTFE reference disk; estimated backing and contact mechanics |
 | Memmert UF55 | Independent rotary handle, right-hinged door and load-bearing shelf; unlocked configuration |
 | Ossila L2002A3 | Pull-out sample drawer with a 150 mm tray; loading coordinate at full opening |
 | MTI MSK-AFA-III | Hinged top cover, fixed sample platen, guide pusher and removable blade; dry configuration |
