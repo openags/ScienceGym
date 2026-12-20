@@ -815,16 +815,39 @@
     },
     {
       "id": "metal_lids",
-      "target_role": "two removable aluminum baseline lids",
-      "contact_region": "each metal lid's rim or qualified handle",
-      "tool_role": "gripper and separate lid stands",
+      "target_role": "one removable aluminum baseline lid per allocated device",
+      "contact_region": "exposed aluminum rim, aperture plate and assigned stand",
+      "tool_role": "rim gripper and a separate stand for each lid",
       "support_transition": "lid stand -> aperture support -> lid stand",
       "preserve": "Remove metal lids while leaving both convection films in place",
       "recovery": "Reseat or store lid on supported surface and record intervention time",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Baseline lids, grasp regions and storage stands are absent.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "COOLER_WHITE",
+          "part_ids": [
+            "COOLER_WHITE__baseline_lid",
+            "COOLER_WHITE__aperture_plate",
+            "COOLER_WHITE__lid_stand"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "COOLER_BLACK",
+          "part_ids": [
+            "COOLER_BLACK__baseline_lid",
+            "COOLER_BLACK__aperture_plate",
+            "COOLER_BLACK__lid_stand"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.",
+      "execution_qualified": false,
+      "device_roots": {
+        "white": "COOLER_WHITE",
+        "black": "COOLER_BLACK"
+      }
     },
     {
       "id": "heater",

@@ -19,6 +19,28 @@ ANGLES_DEG=(12,30,40,50,60,70,80)
 ANGULAR_WITNESSES=('W_white','W_black')
 SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
 
+
+def required_steps(op,payload):
+    # Second lid removal only applies to a two-device session.
+    return [s['id'] for s in op['reference_steps']
+            if s['id']!='LID_REMOVE.03' or len(payload)==2]
+
+
+def lid_transfer(device,remove):
+    root='COOLER_'+device.upper()+'__'
+    stand=root+'lid_stand'
+    # Device identity survives assembly revisions. A named aperture is a
+    # required support role, not proof of fit on a rebuilt cooler.
+    aperture=device+':aperture'
+    return dict(device=device,lid=root+'baseline_lid',from_support=aperture if remove else stand,
+                to_support=stand if remove else aperture)
+
+
+def lid_basis(branch):
+    if branch=='TRACKED_STAGNATION':return 'E_STAG'
+    if branch=='FIXED_LDPE':return 'E_FIXED_inherits_E_STAG'
+    return 'test_fixture_inference_requires_qualified_branch_timing'
+
 class PlanError(ValueError):pass
 
 def require(condition,message):
@@ -140,7 +162,7 @@ def compile_reference(order):
         event={'id':'OCC-%04d'%(len(events)+1),'operation_id':oid,'branch_id':leaf,
                'session_id':session,'payload_ids':payload,'station_id':station,
                'record_kind':'planned_obligation_not_observation','attempts':[],
-               'required_step_ids':[s['id'] for s in op['reference_steps']],**params}
+               'required_step_ids':required_steps(op,payload),**params}
         event['required_iteration_contracts']=copy.deepcopy(op.get('iteration_contracts',[]))
         if oid=='MOVE':event['required_step_ids']=[s['id'] for s in ops['MOVE']['reference_steps']]
         transition(states,event);events.append(event)
@@ -200,8 +222,8 @@ def compile_reference(order):
         for oid in ('SITE_SETUP','ENV_SETUP','SYNC','ENV_LOG'):emit(oid,ids)
         if fixed:emit('BAND_CHECK',ids)
         emit('LID_BASELINE',ids,duration_s=300,within_session_interval=session,
-             timing_basis='E_STAG' if leaf=='TRACKED_STAGNATION' else 'test_fixture_inference_requires_qualified_branch_timing')
-        emit('LID_REMOVE',ids)
+             timing_basis=lid_basis(leaf),lid_transfers=[lid_transfer(i,False) for i in ids])
+        emit('LID_REMOVE',ids,lid_transfers=[lid_transfer(i,True) for i in ids])
         if not night and not fixed:
             emit('TRACK_ADJUST',ids,scope='within_acquisition',iterations=order['tracking_occurrences_per_day_session'],
                  timing='fixture count only; event-driven times require qualified solar schedule')
@@ -245,6 +267,10 @@ def verify_plan(plan):
     states=initial_states();ids=set();branches=set();seen=set()
     ops={o['id']:o for o in read('operations')['operations']}
     mounted={};references={};summaries=set()
+    covered=set();opened=set();lid_session=None
+    lid_roots=next(i['device_roots'] for i in read('interaction_contracts')['interfaces'] if i['id']=='metal_lids')
+    lid_stands={r+'__baseline_lid':r+'__lid_stand' for r in lid_roots.values()}
+    lid_supports=lid_stands.copy()
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
     expected={
@@ -258,9 +284,46 @@ def verify_plan(plan):
         require(event['id'] not in ids,'duplicate occurrence');ids.add(event['id'])
         oid=event['operation_id'];branches.add(event['branch_id']);seen.add(oid)
         require(oid in ops,'unknown operation')
-        require(event.get('required_step_ids')==[s['id'] for s in ops[oid]['reference_steps']], 'omitted, duplicated or reordered step obligations')
+        require(event.get('required_step_ids')==required_steps(ops[oid],event['payload_ids']), 'omitted, duplicated or reordered step obligations')
         require(event.get('required_iteration_contracts')==ops[oid].get('iteration_contracts',[]), 'missing or changed manual iteration scope')
         require(event.get('attempts')==[],'plan includes fabricated attempts')
+        if oid in ('LID_BASELINE','LID_REMOVE','STAG_LOG','MAP_LOG','POWER_BASELINE'):
+            session=(event['branch_id'],event['session_id'])
+            devices={'white'} if session[0].startswith('MAP_') else {'white','black'}
+            payloads=event['payload_ids']
+            require(len(payloads)==len(devices) and set(payloads)==devices and event['station_id']=='WS_OUTDOOR',
+                    'wrong covered device allocation')
+            if oid in ('LID_BASELINE','LID_REMOVE'):
+                moves=event.get('lid_transfers',[])
+                require(len(moves)==len(devices) and {m.get('device') for m in moves}==devices,
+                        'each active device needs its own lid')
+                for move in moves:
+                    device=move['device']
+                    lid=lid_roots[device]+'__baseline_lid'
+                    destination=lid_stands[lid] if oid=='LID_REMOVE' else device+':aperture'
+                    require(move.get('lid')==lid and move.get('from_support')==lid_supports[lid]
+                            and move.get('to_support')==destination and lid_supports[lid]!=destination,
+                            'wrong lid, origin or destination support')
+                    lid_supports[lid]=destination
+                if oid=='LID_BASELINE':
+                    require(not covered and session[1] and event.get('within_session_interval')==session[1],
+                            'baseline must start from supported lids in this session')
+                    require(event.get('timing_basis')==lid_basis(session[0]),'incorrect lid timing provenance')
+                    duration=event.get('duration_s')
+                    require(type(duration) in (float,int) and math.isfinite(duration) and duration>0,
+                            'missing covered duration')
+                    if session[0] in ('TRACKED_STAGNATION','FIXED_LDPE'):
+                        require(duration==300,'stagnation requires the first five minutes covered')
+                    covered=devices
+                    lid_session=session
+                else:
+                    require(lid_session==session and covered==devices,'removing a lid not on this device in this session')
+                    covered=set()
+                    opened.add(session)
+            else:
+                require(not covered and session in opened,'missing covered interval or lids not returned')
+        if covered and oid in ('MOVE','UNMOUNT','STOP_SAFE'):
+            require(covered.isdisjoint(event['payload_ids']),'covered device moved or session ended before lid removal')
         if oid=='WITNESS_PREP':
             for wid in event['witness_ids']:
                 require(wid not in states,'witness identity reused')
@@ -319,6 +382,7 @@ def verify_plan(plan):
     require(branches=={b['id'] for b in read('branches')['branches']},'missing selected physical branch')
     require(seen=={o['id'] for o in read('operations')['operations']},'operation omitted from walkthrough')
     require(not mounted,'optical station still occupied')
+    require(not covered and lid_supports==lid_stands,'lid left off its stand')
     require(summaries==set(acquired),'missing optical summary')
     maps=[e['branch_id'] for e in plan['occurrences'] if e['operation_id']=='MAP_LOG']
     require(sorted(maps)==sorted(['MAP_CLEAR_DAY','MAP_CLEAR_NIGHT','MAP_HAZY_NOON']),'missing or duplicated map condition')

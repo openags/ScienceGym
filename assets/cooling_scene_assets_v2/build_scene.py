@@ -16,6 +16,7 @@ sys.path.insert(0, str(SOURCE))
 from interaction_geometry import BUILD, SENSOR_LAYOUT, PIN_SIGNALS
 from keithley2000 import build_meter
 from manual_polarizer import build_polarizer
+from baseline_lids import PAIR, add_cover, export_lids
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -217,6 +218,8 @@ def cooling(name, xyz, black=False, exploded=False, fixed=False, thermal=False):
     sz=z+.0064+5*dz
     ring('radiation_shield',.07,.076,.057,(0,0,sz+.0285),AL,'removable_shield')
     ring('aperture_plate',.025,.076,.001,(0,0,sz+.0575),AL,'removable_aperture')
+    if name in PAIR:
+        add_cover(globals())
     rz=z+.0505+.15
     # Example curve, with a visible design-hypothesis status. Actual path comes from site/date inputs.
     pts=[(-.155+i*.31/40,.03+.025*(1-((-1+i/20)**2)),rz) for i in range(41)]
@@ -388,6 +391,7 @@ def bath(xyz):
 
 cooling('COOLER_WHITE',(-.23,0,0))
 cooling('COOLER_BLACK',(.23,0,0),True)
+export_lids()
 cooling('COOLER_EXPLODED',(1.15,0,0),exploded=True)
 cooling('COOLER_FIXED_BAND',(1.65,0,0),fixed=True)
 cooling('COOLER_THERMAL_MAP',(2.15,0,0),thermal=True)

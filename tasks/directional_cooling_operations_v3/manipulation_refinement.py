@@ -62,7 +62,7 @@ INTERFACES = {
     "weather_mount": ("HOBO U30 and identified weather sensors", "sensor mounting brackets and keyed logger connectors", "clamp driver and connector gripper", "sensors/logger fixed on retained outdoor support", "GHI, air temperature and humidity channels retain distinct identities", "Resecure mounts and correct channel identity before restarting logging"),
     "solar_mount": ("STR-32G, MS-56 and MS-402", "tracker mounting plate, sensor brackets and level adjusters", "gripper, level and fastener driver", "tracker on fixed support; sensors retained on their mounts", "Distinguish sun-normal GTI from horizontal weather GHI", "Stop tracker motion before adjusting an obstructed sensor mount"),
     "daq_box": ("USB-TC, reflective enclosure and cables", "enclosure lid, DAQ mounting lands and cable exits", "gripper and enclosure fastener driver", "DAQ on retained enclosure mount; cables strain relieved", "Maintain calibrated CJC environment; reflective wrap must not short terminals", "Retain DAQ, reopen the enclosure and restore isolated routing"),
-    "metal_lids": ("two removable aluminum baseline lids", "each metal lid's rim or qualified handle", "gripper and separate lid stands", "lid stand -> aperture support -> lid stand", "Remove metal lids while leaving both convection films in place", "Reseat or store lid on supported surface and record intervention time"),
+    "metal_lids": ("one removable aluminum baseline lid per allocated device", "exposed aluminum rim, aperture plate and assigned stand", "rim gripper and a separate stand for each lid", "lid stand -> aperture support -> lid stand", "Remove metal lids while leaving both convection films in place", "Reseat or store lid on supported surface and record intervention time"),
     "heater": ("heater, emitter underside and attachment layer", "heater nonactive edge, backside contact patch and retained lead tails", "emitter jig, thin-part gripper and qualified attachment/release tool", "emitter remains in reversible jig throughout attachment/removal", "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact", "Retain emitter, stop removal on damage and qualify repair or allocate replacement"),
     "heater_wiring": ("heater force/sense leads and source meter", "heater electrical nodes and source-meter FORCE/SENSE terminals", "connector gripper and terminal tool", "outputs off; heater and leads independently supported", "Sense at heater nodes, not supply; keep white/black loops distinct", "Verify output off, identify and correct the affected node then repeat continuity checks"),
     "smu_ui": ("two independent Keithley2425 channels and control console", "output control and selected feedback/target interface", "button tool or authorized device interface", "wired assemblies remain supported; no energized transport", "Each command and readback bind one heater and its calibrated sensor", "Command both outputs off and keep access blocked until actual state is known"),
@@ -205,6 +205,12 @@ def refine(ops):
     changes.update(assembly_replacements())
     for op in ops:
         ident = op["id"]
+        if ident in ('LID_BASELINE','LID_REMOVE'):
+            op['tools_or_interfaces']=['rim gripper and assigned lid stands']
+            if ident=='LID_BASELINE':
+                op['tools_or_interfaces'].append('logger and output-off indicators')
+            else:
+                op['reference_steps'][2]['condition']='Two devices participate in this session'
         if ident=='CAL_MOUNT':
             op['evidence_ids']=list(dict.fromkeys(op['evidence_ids']+['E_DAQ_MANUAL','E_BATH_FILL','E_TC_WIRE']))
         if ident in changes:

@@ -71,7 +71,7 @@ def validate():
     p=planner.read('reference_plan');result=planner.verify_plan(p)
     for e in p['occurrences']:
         check(e['operation_id'] in byid,'unknown planned operation')
-        check(set(e['required_step_ids'])=={s['id'] for s in byid[e['operation_id']]['reference_steps']},'missing occurrence step obligations')
+        check(e['required_step_ids']==planner.required_steps(byid[e['operation_id']],e['payload_ids']),'missing occurrence step obligations')
     parts=checked_scene_parts();partids={p['id'] for p in parts}
     manipulation=validate_contract(ops,planner.read('interaction_contracts'),planner.read('asset_bindings'),
         planner.read('daq_terminal_contract'),planner.read('sensor_installation'),parts,planner.read('manipulation_coverage'))
@@ -124,6 +124,15 @@ def validate():
     check(polarizer['root']=='HARRICK_PWG_U1R' and polarizer['aperture_axis_open']
           and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
           and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
+    lids=ray_receipt['metal_lid_checks']
+    check(len(lids)==2 and {r['root'] for r in lids}=={'COOLER_WHITE','COOLER_BLACK'},'missing paired lids')
+    for r in lids:
+        root=r['root']+'__'
+        check(r['lid']==root+'baseline_lid' and r['support']==root+'aperture_plate'
+              and r['stand']==root+'lid_stand' and r['supported'] and abs(r['stand_gap_m'])<1e-5
+              and abs(r['diameter_m']-.08)<1e-5 and abs(r['thickness_m']-.004)<1e-5
+              and abs(r['aperture_m']-.05)<1e-5 and r['overlap_m']>0,
+              'invalid lid or support for '+r['root'])
     jacks=ray_receipt['rtd_terminal_checks']
     check(len(jacks)==4 and {j['terminal'] for j in jacks}==set(RTD_PORTS) and
           all(j['bore_axis_open'] and 0<j['bore_depth_m']<math.inf for j in jacks),

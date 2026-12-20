@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from interaction_geometry import BUILD
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
+ ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
  ('exploded_stack',['COOLER_EXPLODED'],(1.78,-.78,.65),(1.15,0,.19),.60),
  ('fixed_band',['COOLER_FIXED_BAND'],(2.2,-.7,.6),(1.65,0,.16),.53),
  ('commercial_devices',['KEITHLEY_2425','MCC_USB_TC','THERMO_A25_AC150_HYPOTHESIS'],(.95,-.30,.91),(.13,.93,.32),1.28),

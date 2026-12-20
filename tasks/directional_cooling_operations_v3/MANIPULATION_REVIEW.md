@@ -1251,28 +1251,28 @@ Station: `WS_OUTDOOR`. Prerequisites: SITE_SETUP, SYNC.
 
 Evidence: E_STAG: Experimental results, Figure 3 caption.
 
-- **LID_BASELINE.01 · manipulation** — Place an identified aluminum lid over each aperture while retaining both PE films
+- **LID_BASELINE.01 · manipulation** — Move one identified aluminum lid per active device from its stand to the aperture plate, keeping both PE films installed
   Basis: `reconstruction_inference` · `INF_LID_BASELINE`.
-  Completion observation: Both apertures are covered independently and films remain installed
-  Contact: each metal lid's rim or qualified handle. Tool: gripper and separate lid stands.
+  Completion observation: Every allocated aperture supports its assigned lid independently of the two PE films
+  Contact: exposed aluminum rim, aperture plate and assigned stand. Tool: rim gripper and a separate stand for each lid.
   Support: lid stand -> aperture support -> lid stand.
   Preserve: Remove metal lids while leaving both convection films in place.
   Recovery: Reseat or store lid on supported surface and record intervention time.
-- **LID_BASELINE.02 · manipulation** — Start the paired temperature acquisition and record the baseline start time
+- **LID_BASELINE.02 · manipulation** — Start temperature acquisition for the allocated devices and record the covered start time
   Basis: `reconstruction_inference` · `INF_LID_BASELINE`.
-  Completion observation: Both device channels and environmental records are acquiring
+  Completion observation: All allocated device channels and environmental records are acquiring
   Contact: explicit start, stop, settings and record-selection interface. Tool: button/keyboard tool or authorized device interface.
   Support: physical samples and instruments remain retained at their stations.
   Preserve: Bind command to instrument and sample identity; acknowledgment alone is not an observation.
   Recovery: Stop the affected acquisition, preserve partial data and inspect configuration.
-- **LID_BASELINE.03 · device_process_or_wait** — Retain covered baseline observations for the source's five-minute interval
+- **LID_BASELINE.03 · device_process_or_wait** — Record the initial covered interval within the session, using five minutes for the two stagnation protocols
   Basis: `reconstruction_inference` · `INF_LID_BASELINE`.
   Completion observation: Baseline duration and covered states are linked by actual timestamps
 
 **Unresolved interaction geometry:**
 
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
-- `metal_lids`: Baseline lids, grasp regions and storage stands are absent.
+- `metal_lids`: Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.
 
 ## LID REMOVE
 
@@ -1285,17 +1285,18 @@ Evidence: E_STAG: Experimental results, Figure 3 caption.
 - **LID_REMOVE.01 · perception** — Confirm baseline elapsed time and each lid's accessible grasp region
   Basis: `reconstruction_inference` · `INF_LID_REMOVE`.
   Completion observation: The active object is the removable metal lid, not a convection film
-- **LID_REMOVE.02 · manipulation** — Lift the first lid and place it on its assigned support
+- **LID_REMOVE.02 · manipulation** — Grip the rim of one assigned aluminum lid, lift it clear and release it onto its own stand
   Basis: `reconstruction_inference` · `INF_LID_REMOVE`.
-  Completion observation: First aperture is open and its opening timestamp is recorded
-  Contact: each metal lid's rim or qualified handle. Tool: gripper and separate lid stands.
+  Completion observation: The aperture is open, the stand supports its lid and the opening time is recorded
+  Contact: exposed aluminum rim, aperture plate and assigned stand. Tool: rim gripper and a separate stand for each lid.
   Support: lid stand -> aperture support -> lid stand.
   Preserve: Remove metal lids while leaving both convection films in place.
   Recovery: Reseat or store lid on supported surface and record intervention time.
-- **LID_REMOVE.03 · manipulation** — Lift the second lid and place it on its separate support
+- **LID_REMOVE.03 · manipulation** — In a paired run, lift the other lid by its rim and release it onto its own stand
   Basis: `reconstruction_inference` · `INF_LID_REMOVE`.
-  Completion observation: Second aperture is open with a separate timestamp; both PE covers remain intact
-  Contact: each metal lid's rim or qualified handle. Tool: gripper and separate lid stands.
+  Completion observation: The other aperture is open with its own timestamp and the second stand bears the lid. All PE films remain installed
+  Applies when: Two devices participate in this session. Otherwise record an evidenced nonapplicable disposition.
+  Contact: exposed aluminum rim, aperture plate and assigned stand. Tool: rim gripper and a separate stand for each lid.
   Support: lid stand -> aperture support -> lid stand.
   Preserve: Remove metal lids while leaving both convection films in place.
   Recovery: Reseat or store lid on supported surface and record intervention time.
@@ -1305,7 +1306,7 @@ Evidence: E_STAG: Experimental results, Figure 3 caption.
 
 **Unresolved interaction geometry:**
 
-- `metal_lids`: Baseline lids, grasp regions and storage stands are absent.
+- `metal_lids`: Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.
 
 ## TRACK ADJUST
 

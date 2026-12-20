@@ -228,14 +228,14 @@ DETAIL = {
         ("P", "Observe cloud, wind and instrument interruptions throughout the session", "Ineligible intervals retain their timestamps and reasons"),
     ],
     "LID_BASELINE": [
-        ("M", "Place an identified aluminum lid over each aperture while retaining both PE films", "Both apertures are covered independently and films remain installed"),
-        ("M", "Start the paired temperature acquisition and record the baseline start time", "Both device channels and environmental records are acquiring"),
-        ("X", "Retain covered baseline observations for the source's five-minute interval", "Baseline duration and covered states are linked by actual timestamps"),
+        ("M", "Move one identified aluminum lid per active device from its stand to the aperture plate, keeping both PE films installed", "Every allocated aperture supports its assigned lid independently of the two PE films"),
+        ("M", "Start temperature acquisition for the allocated devices and record the covered start time", "All allocated device channels and environmental records are acquiring"),
+        ("X", "Record the initial covered interval within the session, using five minutes for the two stagnation protocols", "Baseline duration and covered states are linked by actual timestamps"),
     ],
     "LID_REMOVE": [
         ("P", "Confirm baseline elapsed time and each lid's accessible grasp region", "The active object is the removable metal lid, not a convection film"),
-        ("M", "Lift the first lid and place it on its assigned support", "First aperture is open and its opening timestamp is recorded"),
-        ("M", "Lift the second lid and place it on its separate support", "Second aperture is open with a separate timestamp; both PE covers remain intact"),
+        ("M", "Grip the rim of one assigned aluminum lid, lift it clear and release it onto its own stand", "The aperture is open, the stand supports its lid and the opening time is recorded"),
+        ("M", "In a paired run, lift the other lid by its rim and release it onto its own stand", "The other aperture is open with its own timestamp and the second stand bears the lid. All PE films remain installed"),
         ("T", "Retract from the optical region and record any transient operator shadow", "Acquisition continues with intervention intervals preserved"),
     ],
     "TRACK_ADJUST": [

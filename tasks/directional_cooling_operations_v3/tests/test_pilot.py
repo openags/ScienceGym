@@ -18,6 +18,38 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.plan['counts']['operation_definitions_used'],64)
     def test_missing_coat_rejected(self):
         self.event('COAT_RUN')['coat_iterations'].pop();self.rejects()
+    def test_black_lid_may_be_removed_first_and_mapping_needs_one_lid(self):
+        self.event('LID_REMOVE')['lid_transfers'].reverse()
+        removals=[e for e in self.plan['occurrences'] if e['operation_id']=='LID_REMOVE' and e['branch_id'].startswith('MAP_')]
+        self.assertEqual(len(removals),3)
+        for event in removals:
+            self.assertNotIn('LID_REMOVE.03',event['required_step_ids'])
+            self.assertEqual([m['device'] for m in event['lid_transfers']],['white'])
+        planner.verify_plan(self.plan)
+    def test_baseline_requires_covered_interval_and_distinct_lids(self):
+        event=self.event('LID_BASELINE')
+        event['duration_s']=299
+        self.rejects()
+        event['duration_s']=300
+        moves=event['lid_transfers']
+        moves[1]['lid']=moves[0]['lid']
+        self.rejects()
+    def test_lid_return_requires_matching_support_and_session(self):
+        event=self.event('LID_REMOVE')
+        event['lid_transfers'][1]['to_support']='COOLER_WHITE__lid_stand'
+        self.rejects()
+        event['lid_transfers'][1]['to_support']='COOLER_BLACK__lid_stand'
+        event['session_id']='power'
+        self.rejects()
+    def test_other_sessions_cannot_supply_missing_uncovering(self):
+        self.plan['occurrences'].remove(self.event('LID_REMOVE'))
+        self.rejects()
+    def test_fixed_baseline_inherits_figure_three_but_map_timing_is_inferred(self):
+        starts={e['branch_id']:e for e in self.plan['occurrences'] if e['operation_id']=='LID_BASELINE'}
+        starts['MAP_CLEAR_DAY']['duration_s']=180
+        planner.verify_plan(self.plan)
+        starts['FIXED_LDPE']['duration_s']=180
+        self.rejects()
     def test_unprepared_optical_witness_rejected(self):
         self.plan['occurrences']=[e for e in self.plan['occurrences'] if not(e['operation_id']=='COAT_UNLOAD' and e['payload_ids']==['W_white'])];self.rejects()
     def test_missing_witness_parent_lot(self):

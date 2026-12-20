@@ -87,8 +87,9 @@ The paper supplies three paint coats, seven displayed incidence angles with s/p
 measurements, five-minute power plateaus, last-two-minute averaging, five-minute
 weather sampling and three one-hour map conditions. Other acquisition cadences
 must not inherit the weather cadence accidentally. The five-minute lid baseline
-is source-supported for tracked stagnation; applying that timing to other branches
-is explicitly a test-fixture inference. Total acquisition windows include any
+comes from Figure 3 for the white and black devices. SI Note 6 reuses the
+procedure for fixed-band stagnation. The power and thermal-map fixtures infer
+this initial interval. Each thermal map uses only the white device and one lid. Total acquisition windows include any
 baseline interval; the one-hour mapping window is not silently extended by five
 minutes. The plan is an obligation expansion, not a wall-clock controller schedule.
 

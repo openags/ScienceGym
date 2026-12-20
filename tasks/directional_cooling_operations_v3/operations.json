@@ -4067,9 +4067,9 @@
       "location_id": "WS_OUTDOOR",
       "kind": "device_process",
       "operator_actions": [
-        "Place an identified aluminum lid over each aperture while retaining both PE films",
-        "Start the paired temperature acquisition and record the baseline start time",
-        "Retain covered baseline observations for the source's five-minute interval"
+        "Move one identified aluminum lid per active device from its stand to the aperture plate, keeping both PE films installed",
+        "Start temperature acquisition for the allocated devices and record the covered start time",
+        "Record the initial covered interval within the session, using five minutes for the two stagnation protocols"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
       "preconditions": [
@@ -4101,7 +4101,8 @@
         "route-allocated aperture lids and logger"
       ],
       "tools_or_interfaces": [
-        "lid handles, logger and output-off indicators"
+        "rim gripper and assigned lid stands",
+        "logger and output-off indicators"
       ],
       "source_station_id": "WS_OUTDOOR",
       "target_station_id": "WS_OUTDOOR",
@@ -4114,27 +4115,27 @@
         {
           "id": "LID_BASELINE.01",
           "capability": "manipulation",
-          "action": "Place an identified aluminum lid over each aperture while retaining both PE films",
-          "completion_observation": "Both apertures are covered independently and films remain installed",
+          "action": "Move one identified aluminum lid per active device from its stand to the aperture plate, keeping both PE films installed",
+          "completion_observation": "Every allocated aperture supports its assigned lid independently of the two PE films",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LID_BASELINE",
           "interaction": {
             "interface_id": "metal_lids",
-            "target_role": "two removable aluminum baseline lids",
-            "contact_region": "each metal lid's rim or qualified handle",
-            "tool_role": "gripper and separate lid stands",
+            "target_role": "one removable aluminum baseline lid per allocated device",
+            "contact_region": "exposed aluminum rim, aperture plate and assigned stand",
+            "tool_role": "rim gripper and a separate stand for each lid",
             "support_transition": "lid stand -> aperture support -> lid stand",
             "preserve": "Remove metal lids while leaving both convection films in place",
             "recovery": "Reseat or store lid on supported surface and record intervention time",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Both apertures are covered independently and films remain installed"
+            "completion_evidence": "Every allocated aperture supports its assigned lid independently of the two PE films"
           }
         },
         {
           "id": "LID_BASELINE.02",
           "capability": "manipulation",
-          "action": "Start the paired temperature acquisition and record the baseline start time",
-          "completion_observation": "Both device channels and environmental records are acquiring",
+          "action": "Start temperature acquisition for the allocated devices and record the covered start time",
+          "completion_observation": "All allocated device channels and environmental records are acquiring",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LID_BASELINE",
           "interaction": {
@@ -4146,13 +4147,13 @@
             "preserve": "Bind command to instrument and sample identity; acknowledgment alone is not an observation",
             "recovery": "Stop the affected acquisition, preserve partial data and inspect configuration",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Both device channels and environmental records are acquiring"
+            "completion_evidence": "All allocated device channels and environmental records are acquiring"
           }
         },
         {
           "id": "LID_BASELINE.03",
           "capability": "device_process_or_wait",
-          "action": "Retain covered baseline observations for the source's five-minute interval",
+          "action": "Record the initial covered interval within the session, using five minutes for the two stagnation protocols",
           "completion_observation": "Baseline duration and covered states are linked by actual timestamps",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LID_BASELINE"
@@ -4174,8 +4175,8 @@
       "kind": "hands_on",
       "operator_actions": [
         "Confirm baseline elapsed time and each lid's accessible grasp region",
-        "Lift the first lid and place it on its assigned support",
-        "Lift the second lid and place it on its separate support",
+        "Grip the rim of one assigned aluminum lid, lift it clear and release it onto its own stand",
+        "In a paired run, lift the other lid by its rim and release it onto its own stand",
         "Retract from the optical region and record any transient operator shadow"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -4205,7 +4206,7 @@
         "aluminum aperture lids"
       ],
       "tools_or_interfaces": [
-        "lid handles and storage holders"
+        "rim gripper and assigned lid stands"
       ],
       "source_station_id": "WS_OUTDOOR",
       "target_station_id": "WS_OUTDOOR",
@@ -4226,39 +4227,40 @@
         {
           "id": "LID_REMOVE.02",
           "capability": "manipulation",
-          "action": "Lift the first lid and place it on its assigned support",
-          "completion_observation": "First aperture is open and its opening timestamp is recorded",
+          "action": "Grip the rim of one assigned aluminum lid, lift it clear and release it onto its own stand",
+          "completion_observation": "The aperture is open, the stand supports its lid and the opening time is recorded",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LID_REMOVE",
           "interaction": {
             "interface_id": "metal_lids",
-            "target_role": "two removable aluminum baseline lids",
-            "contact_region": "each metal lid's rim or qualified handle",
-            "tool_role": "gripper and separate lid stands",
+            "target_role": "one removable aluminum baseline lid per allocated device",
+            "contact_region": "exposed aluminum rim, aperture plate and assigned stand",
+            "tool_role": "rim gripper and a separate stand for each lid",
             "support_transition": "lid stand -> aperture support -> lid stand",
             "preserve": "Remove metal lids while leaving both convection films in place",
             "recovery": "Reseat or store lid on supported surface and record intervention time",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "First aperture is open and its opening timestamp is recorded"
+            "completion_evidence": "The aperture is open, the stand supports its lid and the opening time is recorded"
           }
         },
         {
           "id": "LID_REMOVE.03",
           "capability": "manipulation",
-          "action": "Lift the second lid and place it on its separate support",
-          "completion_observation": "Second aperture is open with a separate timestamp; both PE covers remain intact",
+          "action": "In a paired run, lift the other lid by its rim and release it onto its own stand",
+          "completion_observation": "The other aperture is open with its own timestamp and the second stand bears the lid. All PE films remain installed",
           "basis": "reconstruction_inference",
           "inference_id": "INF_LID_REMOVE",
+          "condition": "Two devices participate in this session",
           "interaction": {
             "interface_id": "metal_lids",
-            "target_role": "two removable aluminum baseline lids",
-            "contact_region": "each metal lid's rim or qualified handle",
-            "tool_role": "gripper and separate lid stands",
+            "target_role": "one removable aluminum baseline lid per allocated device",
+            "contact_region": "exposed aluminum rim, aperture plate and assigned stand",
+            "tool_role": "rim gripper and a separate stand for each lid",
             "support_transition": "lid stand -> aperture support -> lid stand",
             "preserve": "Remove metal lids while leaving both convection films in place",
             "recovery": "Reseat or store lid on supported surface and record intervention time",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Second aperture is open with a separate timestamp; both PE covers remain intact"
+            "completion_evidence": "The other aperture is open with its own timestamp and the second stand bears the lid. All PE films remain installed"
           }
         },
         {

@@ -70,6 +70,8 @@ def main():
         ]})
     provenance=get('provenance');provenance['review_date']='2026-10-17'
     provenance['source_ids'].update(URL)
+    provenance['evidence']['E_STAG']['facts']='White and black devices were measured simultaneously during a four-hour solar-noon window. Aluminum lids covered the apertures for the first five minutes and were then removed.'
+    provenance['evidence']['E_FIXED']['facts']='Fixed 60 mm band and two approximately 50 micrometre LDPE layers. SI Note 6 reuses the Figure 3 procedure for the paired stagnation measurement on another day.'
     provenance['evidence']['E_OPT']['facts']='Direct-hemispherical reflectance of reflector, polyethylene cover and absorbers using Cary 5000 with Internal DRA-2500 and Nicolet 6700 with PIKE Mid-IR IntegratIR'
     provenance['evidence']['E_ANGLE'].update(locator='Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3',facts='FTIR reflectance with variable-angle and 12-degree accessories. Angular emissivity averages s and p for solar-white and solar-black emitters. Figure 2c,d show the 8–13 µm window mean by incidence angle. Displayed angles are 12, 30, 40, 50, 60, 70 and 80 degrees.')
     provenance['evidence']['E_DAQ_MANUAL']={'source_id':'USB_TC_MANUAL','locator':'p7 and p17','facts':'K thermocouples require configuration away from Type J default; 30 minute warm-up; actual channel terminal map','basis':'manufacturer_manual_text'}

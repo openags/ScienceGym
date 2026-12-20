@@ -15,6 +15,7 @@ RTD_PORTS = ('input_hi','sense_hi','input_lo','sense_lo')
 RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
+LID_PARTS = ('baseline_lid','aperture_plate','lid_stand')
 
 
 def asset_directory():
@@ -52,6 +53,7 @@ def checked_scene_parts():
     required = {p for i in interfaces for v in i['asset_variants'] for p in v['part_ids']}
     required.update('KEITHLEY_2000__'+part for part in RTD_PARTS)
     required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
+    required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
     missing = required - ids
@@ -96,6 +98,11 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    lids=byid['metal_lids']
+    check(lids['device_roots']=={'white':'COOLER_WHITE','black':'COOLER_BLACK'},'mismatched baseline device')
+    for root in lids['device_roots'].values():
+        check(any(v['root_id']==root and set(v['part_ids'])=={root+'__'+part for part in LID_PARTS}
+                  for v in lids['asset_variants']), 'missing lid, aperture or storage support')
     controls=byid['angle_controls']
     ring=controls['polarizer']
     step=next(s for op in ops if op['id']=='ANGLE_MOUNT' for s in op['reference_steps'] if s['id']=='ANGLE_MOUNT.07')

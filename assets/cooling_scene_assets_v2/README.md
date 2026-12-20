@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 848 named parts across 13 assemblies.
+The current Blender build contains 852 named parts across 13 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -19,7 +19,8 @@ beside the repository. To change the parent folder, set
 `SCIENCEGYM_ASSET_BUILD_ROOT` before building and validating the v3 task.
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
-MuJoCo models `geometry/keithley2000_rtd.xml` and `geometry/harrick_pwg_u1r.xml`.
+MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`
+and `geometry/baseline_lids.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -29,6 +30,27 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Paired cooling apparatus with removable aluminium lids parked on independent stands](../../docs/instruments/cooling-baseline-lids.png)
+
+[Bhatia et al., Figure 3](https://www.nature.com/articles/s41467-018-07293-9#Fig3)
+describes aluminium covers removed five minutes after acquisition starts.
+The inspection view shows them parked. In the mechanical model both rest
+on the aperture plates, above the two PE films. An 80 mm disc overlaps the
+50 mm opening by 15 mm per side. The [4 mm aluminium stock](https://www.metals4u.co.uk/materials/aluminium/aluminium-sheet/9069-p)
+gives an estimated mass of 54.29 g at 2700 kg/m³. Dimensions, independent
+stands and edge grips are reconstruction choices. Set
+`SCIENCEGYM_LID_DIAMETER_MM` and `SCIENCEGYM_LID_THICKNESS_MM` consistently
+for alternative builds. The task binds the default dimensions.
+
+```sh
+python assets/cooling_scene_assets_v2/baseline_lids.py --exercise-removal
+```
+
+Two force-limited fixtures carry the free lids to separate stands.
+`evidence/lid_removal.json` records support loads, peak penetration,
+unintended contacts and release drift. This 2.7 s component test omits
+the five-minute baseline, robot policy and thermal response.
 
 ![Harrick PWG-U1R with an exposed rotation ring and fixed index](../../docs/instruments/cooling-pwg-u1r.png)
 

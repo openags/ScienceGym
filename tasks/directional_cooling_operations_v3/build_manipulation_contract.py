@@ -33,6 +33,7 @@ SELECT = {
     'cal_block': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block', 'immersion_RTD'])],
     'bath_ui': [(['THERMO_A25_AC150_HYPOTHESIS'], ['controller_key', 'controller_key.001', 'controller_key.002', 'controller_key.003', 'controller_key.004'])],
     'angle_controls': [(['HARRICK_PWG_U1R'], POLARIZER_PARTS)],
+    'metal_lids': [(['COOLER_WHITE','COOLER_BLACK'], ['baseline_lid','aperture_plate','lid_stand'])],
     'rtd_meter': [(['KEITHLEY_2000'], RTD_PARTS)],
     'daq_terminals': [(['MCC_USB_TC'], ['pin_%02d'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_wire_entry'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_screw'%n for pair in TC_CHANNEL_PINS for n in pair])],
     'probe_attachment': [(['COOLER_THERMAL_MAP'], ['probe_contact_'+s[0] for s in SENSOR_LAYOUT])],
@@ -76,7 +77,7 @@ MISSING = {
     'weather_mount': 'HOBO variant, sensor mounts and logger connectors are absent.',
     'solar_mount': 'MS-56/MS-402 sensor bodies, mounts and qualified tracker joints are absent.',
     'daq_box': 'Reflective enclosure, cable exits, mounting and strain relief are absent.',
-    'metal_lids': 'Baseline lids, grasp regions and storage stands are absent.',
+    'metal_lids': 'Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.',
     'heater': 'Heater attachment and 50.8/50 mm fit conflict are unresolved; no fitted heater mesh.',
     'heater_wiring': 'Four-wire nodes/terminations and second independently controlled instrument instance require binding.',
     'smu_ui': 'Exact 2425 panel/actuation and per-channel controller interfaces are not qualified.',
@@ -100,6 +101,7 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    byid['metal_lids']['device_roots']={'white':'COOLER_WHITE','black':'COOLER_BLACK'}
     byid['angle_controls']['polarizer'] = dict(
         step_id='ANGLE_MOUNT.07', basis='inferred_selection', source_id='PWG_U1R_SHEET',
         range_cm_1=[285,5000], clear_aperture_mm=22, mechanical_range_deg=[0,360],
@@ -214,10 +216,13 @@ def update_revision_metadata():
             card['required_fields']=list(dict.fromkeys(card['required_fields']+[
                 'copper_block_hole_drawing','bath_fluid_and_fill_range','probe_to_channel_map',
                 'probe_to_hole_map','fine_wire_transition_and_qualification','complete_connection_path_id']))
+    inputs['source_temporal_constants']['scope_notes']['stagnation_lid_initial_s']='Figure 3 tracked stagnation, inherited by fixed-band stagnation in SI Note 6. Timing for power and single-white mapping is inferred.'
     write('episode_input_contract',inputs)
     resources=read('resources')
     resources['manipulation_interfaces']='interaction_contracts.json'
     resources['additional_reconstructed_materials']=[
+        dict(id='baseline_lids',purpose='Cover each allocated aperture independently and return each lid to its own stand',
+             source_basis='E_STAG and E_FIXED. The 80 mm diameter, 4 mm thickness and stands are inferred.'),
         dict(id='calibration_block_stock',purpose='Fabricate probe holes explicitly through CAL_BLOCK_PREP',source_basis='E_CAL; dimensions and tooling inferred'),
         dict(id='fine_wire_transition',purpose='Join 36 AWG K probes to qualified DAQ-compatible conductors with strain relief',source_basis='E_TC_WIRE and E_DAQ_MANUAL; selected hardware remains a reconstruction input'),
         dict(id='bath_water_and_fill_vessel',purpose='Fill stationary bath with block displacement accounted for',source_basis='E_CAL and E_BATH_FILL'),

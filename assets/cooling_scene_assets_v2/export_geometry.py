@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from interaction_geometry import BUILD, PIN_SIGNALS
 from keithley2000 import ROOT_ID, PAIRS, FACE, DEPTH
 from manual_polarizer import POLARIZER, check_polarizer
+from baseline_lids import check_lids
 from compact_glb import compact
 
 
@@ -60,15 +61,17 @@ def check_interfaces(native):
                 and abs(length-DEPTH)<1e-5)
         rtd.append(dict(terminal=name,bore_axis_open=opened,bore_depth_m=length))
     polarizer=check_polarizer(hit, scene.objects[POLARIZER])
-    passed=polarizer['aperture_axis_open'] and shell_open and all(p['bore_axis_open'] for p in rtd) and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>.0004
-                              for c in checks)
+    lids=check_lids(scene.objects, graph)
+    passed=(all(row['supported'] for row in lids) and polarizer['aperture_axis_open'] and shell_open
+            and all(p['bore_axis_open'] for p in rtd)
+            and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>.0004 for c in checks))
     result=dict(native_sha256=hashlib.sha256(native.read_bytes()).hexdigest(),
                 usb_shell_open=shell_open,terminal_checks=checks,rtd_terminal_checks=rtd,
-                polarizer_check=polarizer,passed=passed,
+                polarizer_check=polarizer,metal_lid_checks=lids,passed=passed,
                 scope='Static axis and lip rays in estimated geometry. No tool fit or electrical qualification.')
     (BUILD/'geometry/interaction_checks.json').write_text(json.dumps(result,indent=2)+'\n')
     if not passed:
-        raise ValueError('USB or terminal cavity check failed. See geometry/interaction_checks.json.')
+        raise ValueError('Interface geometry failed. See geometry/interaction_checks.json.')
 
 
 def export():
