@@ -475,6 +475,7 @@ class ScienceGymEnv:
                     'button': str(btn).strip().upper(),
                     'mounted_specimen_id': mounted,
                     'receipt_kind': (res_d.get('receipt') or {}).get('kind'),
+                    'receipt_time_s': (res_d.get('receipt') or {}).get('time_s'),
                     'interaction_channel': interaction_channel,
                     'button_contact_verified': bool(button_contact_info.get('ok', False)),
                     'robot_id': res_p.get('robot_id'),
@@ -523,26 +524,35 @@ class ScienceGymEnv:
 
         if skill == 'read_instrument':
             did = args['device_id']
-            reading = self.devices[did].state.last_reading
+            state = self.devices[did].state
+            receipt = state.receipts[-1] if state.receipts else {}
+            status = receipt.get('kind') in ('calibration', 'background')
+            # Calibration/background produce receipts, not spectra. A prior
+            # sample must not masquerade as the result of the latest action.
+            reading = None if status else state.last_reading
             self.verifier.record_lineage({
                 'time_s': sim_t,
                 'action': 'read_instrument',
                 'device_id': did,
-                'mounted_specimen_id': self.devices[did].state.mounted_specimen_id,
+                'mounted_specimen_id': state.mounted_specimen_id,
                 'has_reading': reading is not None,
+                'receipt_kind': receipt.get('kind'),
+                'receipt_valid': receipt.get('valid') is True,
+                'receipt_time_s': receipt.get('time_s'),
                 'interaction_channel': 'software_api_readout',
                 'robot_id': rid,
             })
             if reading is not None:
                 self.verifier.record_reading(
                     device_id=did,
-                    specimen_id=self.devices[did].state.mounted_specimen_id,
+                    specimen_id=reading.get('specimen_id'),
                     reading=reading,
-                    calibrated=self.devices[did].state.calibrated,
-                    background_valid=self.devices[did].state.background_valid,
+                    calibrated=receipt.get('calibrated') is True,
+                    background_valid=receipt.get('background_valid') is True,
                     time_s=sim_t,
                 )
-            return {'ok': True, 'reading': reading, 'interaction_channel': 'software_api_readout'}
+            return {'ok': True, 'reading': reading, 'receipt': dict(receipt) if receipt else None,
+                    'interaction_channel': 'software_api_readout'}
 
         if skill == 'change_tip':
             did = args.get('device_id')
