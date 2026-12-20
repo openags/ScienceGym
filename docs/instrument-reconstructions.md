@@ -54,6 +54,23 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ![G1 with dual Dex3 beside the floor-mounted UNIlab model, rendered in MuJoCo](instruments/glovebox-g1.png)
 
+### Inspect a sample port or door
+
+Set an instrument hinge in radians or a slide in metres with `--joint NAME=VALUE`. Repeat the option for different joints. The viewer prints instrument joint names at startup. The `instrument__` prefix is optional. Free bodies such as the Cary reference disk stay at their initial poses.
+
+```sh
+python scripts/view_instrument.py uv_vis_spectrometer --joint lid_slide=0.344 \
+  --lookat 0.18 -0.207 0.264 --distance 0.23 --azimuth 96 --elevation -61 \
+  --render ../ScienceGym_hub/asset_builds/viewer/cary_reference.png
+python scripts/view_instrument.py vacuum_oven --joint door_angle=1.5708 --joint lever_angle=1.2 \
+  --lookat 0.09 -0.25 0.40 --distance 1.25 --azimuth 66 --elevation -14 \
+  --render ../ScienceGym_hub/asset_builds/viewer/binder_open.png
+```
+
+`--lookat X Y Z` sets the target in world metres. `--distance` is positive in metres. Both angles use degrees, with elevation from −90 to 90. These examples use the standalone bench height. Adding G1 changes the instrument's world position.
+
+Omit `--render` to orbit and zoom around a static pose. On macOS use `mjpython` for this window. Joint and camera options disable physics integration for inspection and cannot be used with `--export`. A posed view does not verify clearance, grasping or motion. Omit all pose and camera options for the regular simulation controls.
+
 ## Load contact-driven instruments in MuJoCo
 
 All 49 builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.

@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import sys
+import time
 import xml.etree.ElementTree as ET
 
 
@@ -77,6 +79,49 @@ def build_scene(device_type: str, with_g1: bool) -> str:
     return ET.tostring(model, encoding='unicode')
 
 
+def finite(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("expected a finite number")
+    return number
+
+
+def set_pose(model, data, assignments: list[str]) -> None:
+    import mujoco
+
+    seen = set()
+    for assignment in assignments:
+        key, _, text = assignment.partition('=')
+        name = 'instrument__' + key.removeprefix('instrument__')
+        try:
+            value = finite(text)
+        except ValueError:
+            raise ValueError(f'Expected --joint NAME=VALUE with a finite value, got {assignment!r}') from None
+        if name in seen:
+            raise ValueError(f'Duplicate setting for {name}')
+        seen.add(name)
+        joint_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+        if joint_id < 0:
+            available = [model.joint(i).name.removeprefix('instrument__') for i in range(model.njnt)
+                         if model.joint(i).name.startswith('instrument__')]
+            raise ValueError(f'Unknown instrument joint {key!r}. Available: {", ".join(available)}')
+        if model.jnt_type[joint_id] not in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE):
+            raise ValueError(f'{name} is not a hinge or slide joint')
+        lo, hi = model.jnt_range[joint_id]
+        if model.jnt_limited[joint_id] and not lo <= value <= hi:
+            raise ValueError(f'{name} must be in [{lo}, {hi}]')
+        data.qpos[model.jnt_qposadr[joint_id]] = value
+
+
+def set_camera(camera, args) -> None:
+    if args.lookat is not None:
+        camera.lookat[:] = args.lookat
+    for key in ('distance', 'azimuth', 'elevation'):
+        value = getattr(args, key)
+        if value is not None:
+            setattr(camera, key, value)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('device_type', nargs='?', help='Instrument type from --list')
@@ -84,12 +129,26 @@ def main() -> None:
     parser.add_argument('--build-root', type=Path, default=Path(os.environ.get(
         'SCIENCEGYM_ASSET_BUILD_ROOT', ROOT.parent / 'ScienceGym_hub/asset_builds')))
     parser.add_argument('--with-g1', action='store_true', help='Include the local G1 with dual Dex3')
+    parser.add_argument('--joint', metavar='NAME=VALUE', action='append', default=[],
+                        help='Set an instrument hinge (rad) or slide (m). Repeat for multiple joints.')
+    parser.add_argument('--lookat', type=finite, nargs=3, metavar=('X', 'Y', 'Z'), help='World target in metres')
+    parser.add_argument('--distance', type=finite, help='Camera distance in metres')
+    parser.add_argument('--azimuth', type=finite, help='Camera azimuth in degrees')
+    parser.add_argument('--elevation', type=finite, help='Camera elevation in degrees (-90 to 90)')
     output = parser.add_mutually_exclusive_group()
     output.add_argument('--export', type=Path, metavar='PATH',
                         help='Compile and save XML referencing local meshes without opening a window')
     output.add_argument('--render', type=Path, metavar='PATH',
                         help='Render the initial scene to a PNG without opening the viewer')
     args = parser.parse_args()
+    inspect = bool(args.joint) or any(v is not None for v in (
+        args.lookat, args.distance, args.azimuth, args.elevation))
+    if inspect and (args.export or args.list):
+        parser.error('Joint and camera settings require --render or interactive inspection.')
+    if args.distance is not None and args.distance <= 0:
+        parser.error('--distance must be positive')
+    if args.elevation is not None and not -90 <= args.elevation <= 90:
+        parser.error('--elevation must be within [-90, 90] degrees')
     root = args.build_root.resolve()
     built = {}
     for path in sorted(root.glob('*/lab_meshes_extracted/*/articulation.json')):
@@ -111,6 +170,13 @@ def main() -> None:
     os.environ.pop('SCIENCEGYM_LAB_ASSETS', None)
     xml = build_scene(args.device_type, args.with_g1)
     model = mujoco.MjModel.from_xml_string(xml)
+    if inspect or args.render:
+        data = mujoco.MjData(model)
+        try:
+            set_pose(model, data, args.joint)
+        except ValueError as error:
+            parser.error(str(error))
+        mujoco.mj_forward(model, data)
     if args.export or args.render:
         path = (args.export or args.render).resolve()
         suffix = '.xml' if args.export else '.png'
@@ -122,10 +188,9 @@ def main() -> None:
         else:
             from PIL import Image
 
-            data = mujoco.MjData(model)
-            mujoco.mj_forward(model, data)
             camera = mujoco.MjvCamera()
             mujoco.mjv_defaultFreeCamera(model, camera)
+            set_camera(camera, args)
             model.vis.global_.offwidth, model.vis.global_.offheight = 900, 600
             with mujoco.Renderer(model, height=600, width=900) as renderer:
                 renderer.update_scene(data, camera=camera)
@@ -141,9 +206,18 @@ def main() -> None:
     import mujoco.viewer
 
     print(f'Viewer working directory: {work}')
-    print('Double-click a movable part, then Ctrl + right-drag to pull. Space pauses or resumes.')
     print('Instrument joints:', ', '.join(model.joint(i).name for i in range(model.njnt)
           if model.joint(i).name.startswith('instrument__')) or 'none')
+    if inspect:
+        print('Static inspection. Orbit, pan or zoom. Physics integration is off.')
+        with mujoco.viewer.launch_passive(model, data) as viewer:
+            with viewer.lock():
+                set_camera(viewer.cam, args)
+            while viewer.is_running():
+                viewer.sync()
+                time.sleep(1 / 60)
+        return
+    print('Double-click a movable part, then Ctrl + right-drag to pull. Space pauses or resumes.')
     mujoco.viewer.launch(model)
 
 
