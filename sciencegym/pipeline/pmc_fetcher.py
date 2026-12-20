@@ -21,6 +21,74 @@ METHODS_TITLE_HINTS = (
 )
 
 
+CNS_JOURNAL_CANONICAL: dict[str, str] = {
+    # Main CNS
+    'nature': 'Nature',
+    'science': 'Science',
+    'cell': 'Cell',
+    # Nature flagship discipline sub-journals
+    'nature materials': 'Nature Materials', 'nat mater': 'Nature Materials',
+    'nature chemistry': 'Nature Chemistry', 'nat chem': 'Nature Chemistry',
+    'nature energy': 'Nature Energy', 'nat energy': 'Nature Energy',
+    'nature nanotechnology': 'Nature Nanotechnology', 'nat nanotechnol': 'Nature Nanotechnology',
+    'nature methods': 'Nature Methods', 'nat methods': 'Nature Methods',
+    'nature photonics': 'Nature Photonics', 'nat photonics': 'Nature Photonics',
+    'nature physics': 'Nature Physics', 'nat phys': 'Nature Physics',
+    'nature electronics': 'Nature Electronics', 'nat electron': 'Nature Electronics',
+    'nature catalysis': 'Nature Catalysis', 'nat catal': 'Nature Catalysis',
+    'nature biomedical engineering': 'Nature Biomedical Engineering', 'nat biomed eng': 'Nature Biomedical Engineering',
+    'nature biotechnology': 'Nature Biotechnology', 'nat biotechnol': 'Nature Biotechnology',
+    'nature protocols': 'Nature Protocols', 'nat protoc': 'Nature Protocols',
+    'nature synthesis': 'Nature Synthesis', 'nat synth': 'Nature Synthesis',
+    'nature chemical biology': 'Nature Chemical Biology', 'nat chem biol': 'Nature Chemical Biology',
+    'nature chemical engineering': 'Nature Chemical Engineering', 'nat chem eng': 'Nature Chemical Engineering',
+    'nature microbiology': 'Nature Microbiology', 'nat microbiol': 'Nature Microbiology',
+    'nature cell biology': 'Nature Cell Biology', 'nat cell biol': 'Nature Cell Biology',
+    'nature medicine': 'Nature Medicine', 'nat med': 'Nature Medicine',
+    'nature neuroscience': 'Nature Neuroscience', 'nat neurosci': 'Nature Neuroscience',
+    'nature immunology': 'Nature Immunology', 'nat immunol': 'Nature Immunology',
+    'nature genetics': 'Nature Genetics', 'nat genet': 'Nature Genetics',
+    'nature sustainability': 'Nature Sustainability', 'nat sustain': 'Nature Sustainability',
+    'nature metabolism': 'Nature Metabolism', 'nat metab': 'Nature Metabolism',
+    'nature structural & molecular biology': 'Nature Structural & Molecular Biology',
+    'nat struct mol biol': 'Nature Structural & Molecular Biology',
+    'nature machine intelligence': 'Nature Machine Intelligence', 'nat mach intell': 'Nature Machine Intelligence',
+    'nature plants': 'Nature Plants', 'nat plants': 'Nature Plants',
+    'nature food': 'Nature Food', 'nat food': 'Nature Food',
+    'nature water': 'Nature Water', 'nat water': 'Nature Water',
+    # Science flagship discipline sub-journals
+    'science robotics': 'Science Robotics', 'sci robot': 'Science Robotics',
+    'science translational medicine': 'Science Translational Medicine', 'sci transl med': 'Science Translational Medicine',
+    'science immunology': 'Science Immunology', 'sci immunol': 'Science Immunology',
+    'science signaling': 'Science Signaling', 'sci signal': 'Science Signaling',
+    # Cell flagship discipline sub-journals
+    'molecular cell': 'Molecular Cell', 'mol cell': 'Molecular Cell',
+    'developmental cell': 'Developmental Cell', 'dev cell': 'Developmental Cell',
+    'cell metabolism': 'Cell Metabolism', 'cell metab': 'Cell Metabolism',
+    'cell systems': 'Cell Systems', 'cell syst': 'Cell Systems',
+    'cell chemical biology': 'Cell Chemical Biology', 'cell chem biol': 'Cell Chemical Biology',
+    'cell stem cell': 'Cell Stem Cell',
+    'cell host & microbe': 'Cell Host & Microbe', 'cell host microbe': 'Cell Host & Microbe',
+    'immunity': 'Immunity',
+    'neuron': 'Neuron',
+    'cancer cell': 'Cancer Cell',
+    'chem': 'Chem',
+    'joule': 'Joule',
+    'matter': 'Matter',
+    'device': 'Device',
+    # NS comprehensive flagship sub-journals
+    'nature communications': 'Nature Communications', 'nat commun': 'Nature Communications',
+    'science advances': 'Science Advances', 'sci adv': 'Science Advances',
+}
+
+def canonicalize_cns_journal(journal: str) -> str | None:
+    """Return canonical CNS journal title if allowed, else None (hard-bans Communications * & non-CNS)."""
+    j = str(journal or '').strip().lower().rstrip('.')
+    if not j or j.startswith('commun'):
+        return None
+    return CNS_JOURNAL_CANONICAL.get(j)
+
+
 def _build_opener() -> urllib.request.OpenerDirector:
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('HTTP_PROXY')
     if not proxy:
