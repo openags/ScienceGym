@@ -6,7 +6,7 @@
   "manufacturer": "IKA-Werke GmbH & Co. KG (Staufen, Germany)",
   "part_number_reference": "IKA RCT basic (IKAMAG Safety Control, Order No. 0003810000)",
   "category": "Digital Magnetic Hotplate Stirrer with Integrated Safety Temperature Control",
-  "verification_status": "legacy_panel_reference_checked_geometry_estimated_no_dynamic_validation",
+  "verification_status": "legacy_panel_reference_checked_passive_controls_estimated",
   "official_specifications": {
     "outer_dimensions_mm": {
       "width_x": 160.0,
@@ -55,7 +55,14 @@
         "HEAT_PUSH",
         "STIR_PUSH"
       ],
-      "controls_not_simulated": "Rotation, axial stroke, feedback, thermal response and side controls",
+      "operation_model": {
+        "file": "lab_meshes_extracted/hotplate_stirrer/hotplate_stirrer.xml",
+        "interface": "Press inward along the tilted cap normal and turn about the outward axis. Joint position sensors report stroke in metres and rotation in radians.",
+        "C": ["heat_push", "heat_turn"],
+        "D": ["stir_push", "stir_turn"],
+        "assumptions": "Passive unbounded rotation. Estimated 0.4 mm stroke, 10 g moving mass, 1800 N/m spring, 6.5 N s/m damping and 1.5 mN m rotary friction. Manufacturer does not specify these values in the cited references."
+      },
+      "controls_not_simulated": "Electrical switching, display feedback, heating, stirring and side controls",
       "side": "A mains switch and B safety limit. J on fascia indicates external sensor.",
       "geometry_basis": "Knob spacing, cap shape and depth approximated from product photo. No metrology or verified force profile."
     },
@@ -89,7 +96,7 @@
       "envelope_ceiling_z": 0.0425
     },
     "sample_port_contract": "Plate center in metres [0, 0.0335, 0.0425]",
-    "collision_envelope_note": "Three housing boxes only. Press targets follow knob cap centers. No clickable key surfaces or functional rotary joints have been validated."
+    "collision_envelope_note": "The standalone MJCF uses the housing, inclined panel, circular plate and two moving barrel and cap pairs for contact. The legacy static import retains three envelope boxes and fixed cap centers."
   },
   "sources": [
     {

@@ -10,6 +10,17 @@ blender --background --factory-startup --python-exit-code 1 --python assets/ika_
 
 By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 and Bruker ESR5000 builders place their mesh contracts directly under `lab_meshes_extracted/` in the build root.
 
+Four builders also export MuJoCo operation models under their `lab_meshes_extracted/` directories. External contact drives the moving parts and supports placed objects. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+
+| Operation model | Mechanical interfaces |
+| --- | --- |
+| IKA RCT basic | Two independently rotating, pressable knobs with spring return |
+| Eppendorf 5425 R | Passive safety lid and opposed tube holders; rotor lid removed |
+| METTLER TOLEDO XPR205 | Three sliding chamber windows and a load-bearing SmartGrid pan |
+| BINDER VD 23 | Hinged door, rotary handle and load-bearing shelf; unlocked configuration |
+
+These interfaces have contact-driven component checks. Complete robot operation, powered processes, locks and metrology require further implementation.
+
 | Instrument | Blender script | Sources and dimensions |
 | --- | --- | --- |
 | IKA RCT basic Safety Control | [Builder](../assets/ika_rct_hotplate_v1/build_asset.py) | [Equipment research](../assets/ika_rct_hotplate_v1/equipment_research.json) |

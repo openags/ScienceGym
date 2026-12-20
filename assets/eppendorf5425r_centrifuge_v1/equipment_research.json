@@ -34,7 +34,7 @@
   },
   "rotor_and_sample_interface": {
     "rotor_model": "Eppendorf FA-24x2 (Fixed-Angle Aluminum Rotor, Aerosol-Tight QuickLock)",
-    "rotor_material": "Anodized aluminum with red-anodized QuickLock 1/4-turn central locking knob",
+    "rotor_material": "Anodized aluminum. Removable QuickLock lid and its knob absent for loading.",
     "rotor_capacity": "24 x 1.5 mL / 2.0 mL microcentrifuge tubes (0.2/0.5 mL via adapters)",
     "rotor_fixed_angle_deg": 45.0,
     "rotor_max_radius_mm": 84.0,
@@ -51,7 +51,9 @@
       0.0,
       -0.106,
       0.054
-    ]
+    ],
+    "loading_geometry": "Manual pp. 26–28 and 52. 24 seats for 11 mm OD tubes, 84 mm nominal maximum radius. Estimated 62 mm opening radius, 11.6 mm guides and flat stops at 31.1 mm axial depth. Four planar walls approximate each round bore.",
+    "loading_dynamics": "Estimated unlatched, ideally counterbalanced lid (0.72 kg, damping 0.07 N m s/rad, friction loss 0.035 N m). Guide sliding friction 0.25 assumed. No latch, keypad actuation, drive or sealing modeled."
   },
   "articulation": {
     "movable_assembly": "Hinged white lid with a monitoring window and a smooth front edge. Liner, hinge and interlock geometry approximated.",
@@ -79,7 +81,7 @@
       -0.145,
       0.106
     ],
-    "clear_vertical_loading_when_open": true,
+    "clear_vertical_loading_when_open": false,
     "contact_type": "Smooth brow contact target. No projecting handle visible in the foil product photograph.",
     "modeled_open_height_mm": 477.74,
     "open_height_status": "At 1.45 rad the mesh reaches 477.74 mm, 32.26 mm below the inherited 510 mm nominal figure. Hinge and open envelope remain unverified."
@@ -109,7 +111,7 @@
     "Dark blue legends and circular foil controls with a turquoise open key",
     "Dark cool-charcoal lower refrigeration plinth with 4 circular vibration-damping elastomer feet (flush at Z = -0.130 m in 1:1 frame)",
     "Smooth white safety lid with a monitoring window",
-    "Recessed stainless-steel OptiBowl refrigerated rotor chamber housing the 24-place FA-24x2 anodized aluminum rotor with 24 real 45-deg angled microtube bores and signature red-anodized QuickLock center locking knob",
+    "Recessed stainless-steel OptiBowl refrigerated rotor chamber housing the 24-place FA-24x2 anodized aluminum rotor with 24 real 45-deg angled microtube bores for loading without the rotor lid",
     "Left and right rear compressor cooling intake louver grilles, and rear service panel (exhaust fan grille, IEC C14 socket, main power rocker switch, USB service port)"
   ],
   "mujoco_normalization": {
@@ -150,8 +152,9 @@
     },
     {
       "id": "EPPENDORF_FA24X2_ROTOR_SPEC",
-      "title": "Eppendorf Rotor FA-24x2 Technical Datasheet (eppendorf.com / fishersci.com)",
-      "notes": "Verified 24 x 1.5/2.0 mL fixed-angle anodized aluminum rotor, 45 deg bore angle, 84 mm max radius, 797.5 g weight, aerosol-tight QuickLock lid/red cap interface, 15,060 rpm / 21,300 x g."
+      "title": "Centrifuge 5425 R operating manual, pp. 26–28, 52",
+      "notes": "Opposite tube pairs. FA-24x2 may be used without the rotor lid. The red knob belongs to the removable lid.",
+      "url": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf#page=27"
     },
     {
       "id": "EPPENDORF_5425R_FOIL_PHOTO",

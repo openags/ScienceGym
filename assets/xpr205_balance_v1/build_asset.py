@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -347,6 +348,12 @@ ROOT_OBJ["commercial_model"] = "Mettler Toledo XPR205"
 ROOT_OBJ["device_type"] = "analytical_balance"
 
 STATIC_ROOT = make_empty("static_assembly", parent=ROOT_OBJ)
+SIDE_TRAVEL = .137
+SIDE_ROOTS = {key: make_empty(key + "_assembly", parent=ROOT_OBJ) for key in ("left", "right")}
+for side_root in SIDE_ROOTS.values():
+    side_root["joint_kind"] = "slide"
+    side_root["joint_axis"] = [0.0, 1.0, 0.0]
+    side_root["joint_range_1to1_m"] = [0.0, SIDE_TRAVEL]
 DOOR_ROOT = make_empty("door_assembly", parent=ROOT_OBJ)
 DOOR_ROOT["joint_kind"] = "slide"
 DOOR_ROOT["joint_axis"] = [0.0, 1.0, 0.0]
@@ -575,12 +582,12 @@ def build_base_and_rear_tower(parent: bpy.types.Object) -> None:
     add_box("front_right_shoulder_trim", (0.036, 0.009, 0.0020), (+0.063, -0.1065, -0.0978), MAT_ANODIZED_ALU, parent, bevel=0.0004)
 
     # XPR family photo: compact rear housing below the chamber roof.
-    add_box('rear_casing',(.180,.161,.155),(0,.1395,-.024),MAT_PEARL_WHITE,parent,.005)
-    add_box('rear_cap',(.182,.164,.006),(0,.140,.054),MAT_SILVER_BASE,parent,.002)
+    add_box('rear_casing',(.156,.161,.155),(0,.1395,-.024),MAT_PEARL_WHITE,parent,.005)
+    add_box('rear_cap',(.158,.164,.006),(0,.140,.054),MAT_SILVER_BASE,parent,.002)
     for i in range(6):
         add_box(f'rear_fin_{i}',(.178,.003,.144),(0,.222+i*.0038,-.023),MAT_DARK_SLATE,parent,.0006)
     add_box('rear_core',(.166,.021,.142),(0,.231,-.023),MAT_RUBBER,parent,.002)
-    add_label('side_brand','METTLER TOLEDO',(.0903,.207,-.019),.009,MAT_DARK_SLATE,parent,rot=(0,math.pi/2,0))
+    add_label('side_brand','METTLER TOLEDO',(.0783,.207,-.019),.009,MAT_DARK_SLATE,parent,rot=(0,math.pi/2,0))
     add_box('partition',(.159,.019,.235),(0,.0565,.019),MAT_PEARL_WHITE,parent,.0015)
     add_box('upper_partition',(.150,.003,.103),(0,.046,.083),MAT_SILVER_BASE,parent,.001)
     add_box('model_plate',(.074,.001,.019),(0,.046,-.017),MAT_SILVER_BASE,parent,.0003)
@@ -625,11 +632,15 @@ def build_chamber_and_draft_shield(parent: bpy.types.Object) -> None:
     # Glass-to-glass front corners with short metal top clips.
     add_box("front_glass",(.166,.003,.235),(0,-.0915,.019),MAT_DRAFT_GLASS,parent,0)
     for side in (-1,1):
-        add_box("side_glass",(.003,.137,.235),(side*.0815,-.0215,.019),MAT_DRAFT_GLASS,parent,0)
+        key = "left" if side < 0 else "right"
+        slide = SIDE_ROOTS[key]
+        # Travel between the two guide rails, outboard of the narrower rear casing.
+        add_box(key + "_glass",(.003,.1368,.2238),(side*.0815,-.0215,.0195),MAT_DRAFT_GLASS,slide,0)
+        add_box(key + "_handle",(.012,.008,.082),(side*.089,.037,.020),MAT_ANODIZED_ALU,slide,.001)
         add_box("guide_rail",(.009,.159,.006),(side*.084,-.014,-.0955),MAT_ANODIZED_ALU,parent)
         add_box("top_guide",(.009,.159,.008),(side*.084,-.014,.136),MAT_ANODIZED_ALU,parent)
         add_box("corner_clip",(.022,.008,.012),(side*.077,-.0965,.134),MAT_SILVER_BASE,parent)
-        add_box("rear_jamb",(.012,.019,.232),(side*.076,.0565,.0175),MAT_PEARL_WHITE,parent)
+        add_box("rear_jamb",(.009,.019,.232),(side*.075,.0565,.0175),MAT_PEARL_WHITE,parent)
 
 
 def build_smartview_terminal(parent: bpy.types.Object) -> None:
@@ -849,6 +860,9 @@ bpy.context.view_layer.update()
 static_submeshes, static_min, static_max = export_subtree_to_mujoco_objs(STATIC_ROOT, "static", NORM_SCALE)
 door_submeshes, door_min, door_max = export_subtree_to_mujoco_objs(DOOR_ROOT, "door", NORM_SCALE)
 
+side_submeshes = {key: export_subtree_to_mujoco_objs(obj, key, NORM_SCALE)[0]
+                  for key, obj in SIDE_ROOTS.items()}
+
 overall_min = Vector((min(static_min.x, door_min.x), min(static_min.y, door_min.y), min(static_min.z, door_min.z)))
 overall_max = Vector((max(static_max.x, door_max.x), max(static_max.y, door_max.y), max(static_max.z, door_max.z)))
 
@@ -876,22 +890,22 @@ COLLISION_BOXES_1TO1 = [
     {
         "name": "rear_monobloc_tower",
         "pos": (0.0000, +0.152, -0.045),
-        "half_size": (0.091, 0.0905, 0.102),
+        "half_size": (0.079, 0.0905, 0.102),
     },
     {
         "name": "draft_shield_left_wall",
-        "pos": (-0.0815, -0.0215, +0.019),
-        "half_size": (0.0015, 0.0685, 0.1175),
+        "pos": (-0.0815, -0.0215, +0.0195),
+        "half_size": (0.0015, 0.0684, 0.1119),
     },
     {
         "name": "draft_shield_right_wall",
-        "pos": (+0.0815, -0.0215, +0.019),
-        "half_size": (0.0015, 0.0685, 0.1175),
+        "pos": (+0.0815, -0.0215, +0.0195),
+        "half_size": (0.0015, 0.0684, 0.1119),
     },
     {
         "name": "draft_shield_front_wall",
         "pos": (0.0000, -0.0915, +0.019),
-        "half_size": (0.0830, 0.0015, 0.1175),
+        "half_size": (0.0830, 0.0015, 0.1174),
     },
     {
         "name": "smartgrid_pan_seat",
@@ -900,7 +914,7 @@ COLLISION_BOXES_1TO1 = [
     },
 ]
 
-COLLISION_BOXES_1TO1.append(dict(name='rear_partition',pos=(0,.0565,.019),half_size=(.0795,.0095,.1175)))
+COLLISION_BOXES_1TO1.append(dict(name='rear_partition',pos=(0,.0565,.019),half_size=(.0795,.0095,.1174)))
 collision_boxes_local = [
     {
         "name": b["name"],
@@ -917,7 +931,69 @@ for key, point in BUTTONS_1TO1.items():
     if any(all(abs(p-c) <= h for p,c,h in zip(point,box["pos"],box["half_size"]))
            for box in collision_boxes_local):
         raise ValueError(f"Buried terminal key {key}")
+def export_manual_loading():
+    """Three manual draft-shield slides and the external SmartGrid bearing surfaces."""
+    def vec(values):
+        return " ".join(f"{v:.9g}" for v in values)
+
+    root = ET.Element("mujoco", model="xpr205_manual_loading")
+    ET.SubElement(root, "option", timestep=".0002", integrator="implicitfast")
+    assets = ET.SubElement(root, "asset")
+    base = ET.SubElement(ET.SubElement(root, "worldbody"), "body", name="balance")
+    sensors = ET.SubElement(root, "sensor")
+
+    def visual(body, parts):
+        for part in parts:
+            path = Path(part["obj"])
+            ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+            ET.SubElement(body, "geom", type="mesh", mesh=path.stem, rgba=vec(part["rgba"]),
+                          group="2", contype="0", conaffinity="0", mass="0")
+
+    def box(body, name, pos, half, **attrs):
+        ET.SubElement(body, "geom", name=name, type="box", pos=vec(pos), size=vec(half),
+                      group="3", rgba="0 0 0 0", solref=".001 1", solimp=".999 .9999 .00001", **attrs)
+
+    visual(base, static_submeshes)
+    for item in collision_boxes_local:
+        if item["name"] not in {"draft_shield_left_wall", "draft_shield_right_wall", "smartgrid_pan_seat"}:
+            box(base, item["name"], item["pos"], item["half_size"])
+
+    # Mirror the visible outer frame and individual bars, leaving the gaps open.
+    for obj in STATIC_ROOT.children:
+        if obj.name.startswith(("smartgrid_frame_", "pan_rail_", "guide_rail", "top_guide",
+                                "suspension", "hanger_bridge", "drip_tray_plate")):
+            box(base, obj.name, obj.location, obj.dimensions * .5)
+    ET.SubElement(base, "geom", name="pan_hub", type="cylinder", pos=vec((0, PAN_CENTER_Y, PAN_TOP_Z-.0005)),
+                  size=".01 .0005", group="3", rgba="0 0 0 0", solref=".001 1", solimp=".999 .9999 .00001")
+    ET.SubElement(base, "site", name="pan_top", pos=vec(SAMPLE_PORT_1TO1), size=".001", group="4")
+
+    slides = {}
+    for name, assembly, parts, travel in [
+        ("top", DOOR_ROOT, door_submeshes, DOOR_TRAVEL_1TO1),
+        *((key, obj, side_submeshes[key], SIDE_TRAVEL) for key, obj in SIDE_ROOTS.items()),
+    ]:
+        joint = name + "_slide"
+        body = ET.SubElement(base, "body", name=name + "_door")
+        ET.SubElement(body, "joint", name=joint, type="slide", axis="0 1 0", range=vec((0, travel)),
+                      limited="true", damping="1.5", frictionloss=".35", solreflimit=".001 1")
+        ET.SubElement(sensors, "jointpos", name=joint + "_m", joint=joint)
+        visual(body, parts)
+        for obj in assembly.children:
+            box(body, obj.name, obj.location, obj.dimensions * .5, density="2500")
+        handle = bpy.data.objects["top_lip" if name == "top" else name + "_handle"]
+        ET.SubElement(body, "site", name=name + "_grip", pos=vec(handle.location), size=".001", group="4")
+        slides[name] = dict(joint=joint, travel_m=travel, grip_site=name + "_grip",
+                            handle_closed_m=scale_pt(handle.location), handle_size_m=scale_pt(handle.dimensions))
+
+    ET.indent(root)
+    path = MUJOCO_DIR / "analytical_balance.xml"
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    return {"mjcf": path.name, "slides": slides, "opening_axis": [0, 1, 0],
+            "pan_site": "pan_top", "mode": "manual doors, fixed support, no metrology"}
+
+
 articulation_doc = {
+    "operation_model": export_manual_loading(),
     "closed_mesh_extents_m": closed_size,
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "analytical_balance",
@@ -936,7 +1012,8 @@ articulation_doc = {
     "bottom_z_local_m": Z_BOTTOM,
     "control_outward_normal": list(TERM_ROT_MAT @ Vector((0,0,1))),
     "control_surface": "flat_touch_strip",
-    "static_submeshes": static_submeshes,
+    # Legacy single-slide consumers see both side windows closed.
+    "static_submeshes": static_submeshes + side_submeshes["left"] + side_submeshes["right"],
     "door_mechanism": {
         "kind": "slide",
         "entry_side": "top",
@@ -1063,6 +1140,8 @@ bpy.ops.render.render(write_still=True)
 # Slightly more elevated angle (+Z = 0.56) so BOTH the wide-open vertical chamber opening down to the
 # SmartGrid pan AND the slid-back glass resting neatly over the rear MonoBloc deck read unmistakably!
 DOOR_ROOT.location = Vector((0.0, DOOR_TRAVEL_1TO1, 0.0))
+for slide in SIDE_ROOTS.values():
+    slide.location.y = SIDE_TRAVEL
 aim_camera((0.54, -0.87, 0.96), (0.00, -0.005, -0.008))
 bpy.context.view_layer.update()
 
@@ -1072,6 +1151,8 @@ bpy.ops.render.render(write_still=True)
 print(f"[RENDER] OPEN saved: {open_png}")
 
 # Restore closed state in memory
+for slide in SIDE_ROOTS.values():
+    slide.location.y = 0
 DOOR_ROOT.location = Vector((0.0, 0.0, 0.0))
 
 total_static_tris = sum(s["tris"] for s in static_submeshes)

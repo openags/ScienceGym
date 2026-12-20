@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -726,7 +727,7 @@ for i in range(6):
     door_box("upper_vent",(.057,.0005,.008),(-.169+i*.067,-.1798,.310),dark,.0002)
 # Upper boss, tapering black lever and exposed grip space.
 make_cylinder("latch_boss",.017,.038,(-.231,-.264,-.029),dark,rot=front,group="door")
-door_prism("lever",[(-.243,-.168),(-.219,-.168),(-.214,-.020),(-.248,-.020)],
+lever_obj = door_prism("lever",[(-.243,-.168),(-.219,-.168),(-.214,-.020),(-.248,-.020)],
            -.298,-.279,dark,.006)
 # Triangular panel and molded lip rotate with the door.
 lip=make_material("bevel_red",(.82,.10,.110),roughness=.48)
@@ -872,9 +873,16 @@ def _export_group_objs(
 static_subs, s_min, s_max = _export_group_objs(
     STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
 )
-door_subs, d_min, d_max = _export_group_objs(
-    DOOR_PARTS, "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
+frame_subs, f_min, f_max = _export_group_objs(
+    [obj for obj in DOOR_PARTS if obj != lever_obj], "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
 )
+lever_subs, l_min, l_max = _export_group_objs(
+    [lever_obj], "lever", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
+)
+# Legacy single-hinge consumers still see the complete door including its handle.
+door_subs = frame_subs + lever_subs
+d_min = Vector(tuple(map(min, f_min, l_min)))
+d_max = Vector(tuple(map(max, f_max, l_max)))
 
 print(f"[BOUNDS] Static normalized min={tuple(round(x, 5) for x in s_min)}, max={tuple(round(x, 5) for x in s_max)}")
 print(f"[BOUNDS] Door hinge-local min={tuple(round(x, 5) for x in d_min)}, max={tuple(round(x, 5) for x in d_max)}")
@@ -886,7 +894,80 @@ assert max(abs(combined[i]-TARGET_SIZE[i]) for i in range(3)) < 1e-5, combined
 # drawing measures to the rear wall, excluding the projecting fittings.
 assert abs(.245-(HINGE_ORIGIN_1TO1.y+d_min.x)-.957)<1e-5
 assert HINGE_ORIGIN_1TO1.x-d_max.y > .1425
+def export_loading_model():
+    """Ambient, unlatched mechanical loading state. The lever has no interlock."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root = ET.Element("mujoco", model="binder_vd23_loading")
+    ET.SubElement(root, "compiler", angle="radian")
+    ET.SubElement(root, "option", timestep=".0002", integrator="implicitfast")
+    assets = ET.SubElement(root, "asset")
+    base = ET.SubElement(ET.SubElement(root, "worldbody"), "body", name="oven")
+    sensors = ET.SubElement(root, "sensor")
+    door = ET.SubElement(base, "body", name="door", pos=vec(HINGE_ORIGIN_1TO1))
+    lever = ET.SubElement(door, "body", name="lever")
+    pivot = Vector((-.231, -.2885, -.029)) - HINGE_ORIGIN_1TO1
+    grip = HANDLE_CLOSED_1TO1 - HINGE_ORIGIN_1TO1
+    for body, joint, origin, axis, limit, damping, friction in (
+        (door, "door_angle", (0, 0, 0), HINGE_AXIS, HINGE_OPEN_RAD, "1.2", ".45"),
+        (lever, "lever_angle", pivot, (0, -1, 0), math.pi/2, ".035", ".09"),
+    ):
+        ET.SubElement(body, "joint", name=joint, type="hinge", pos=vec(origin), axis=vec(axis),
+                      range=vec((0, limit)), damping=damping, frictionloss=friction, solreflimit=".001 1")
+        ET.SubElement(sensors, "jointpos", name=joint + "_rad", joint=joint)
+    ET.SubElement(door, "inertial", mass="9", pos="-.241 -.008 .10", diaginertia=".37 .58 .215")
+    ET.SubElement(lever, "inertial", mass=".16", pos=vec(grip), diaginertia=".00030 .00031 .000016")
+    for parent, parts in ((base, static_subs), (door, frame_subs), (lever, lever_subs)):
+        for part in parts:
+            path = Path(part["obj"])
+            ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+            ET.SubElement(parent, "geom", type="mesh", mesh=path.stem, rgba=vec(part["rgba"]),
+                          group="2", contype="0", conaffinity="0", mass="0")
+
+    def contact(parent, name, pos, half=None, kind="box", **attrs):
+        if half:
+            attrs["size"] = vec(half)
+        ET.SubElement(parent, "geom", name=name, pos=vec(pos), type=kind, group="3", rgba="0 0 0 0",
+                      solref=".001 1", solimp=".999 .9999 .00001", **attrs)
+
+    for item in collision_boxes:
+        contact(base, item["name"], item["pos"], item["half_size"])
+    # Preserve the recessed 265 mm viewing pane and the clear gap behind the grip.
+    for name, center, half in (
+        ("door_head", (0, -.2125, .201), (.2615, .0325, .159)),
+        ("door_sill", (0, -.2125, -.2805), (.2615, .0325, .0575)),
+        ("left_stile", (-.197, -.2125, -.0905), (.0645, .0325, .1325)),
+        ("right_stile", (.197, -.2125, -.0905), (.0645, .0325, .1325)),
+        ("glass", (0, -.229, -.0905), (.1325, .005, .1325)),
+    ):
+        contact(door, name, Vector(center) - HINGE_ORIGIN_1TO1, half)
+    contact(door, "lever_boss", Vector((-.231, -.264, -.029)) - HINGE_ORIGIN_1TO1,
+            (.017, .019), "cylinder", euler=vec((math.pi/2, 0, 0)))
+    contact(lever, "lever_grip", pivot + Vector((0, 0, -.065)), (.014, .0095, .074))
+
+    # One convex shell for the exposed triangular controller face.
+    points = [(x, y, z) for y in (-.284, -.245) for x,z in ((-.260,.039),(.059,.358),(-.260,.358))]
+    ET.SubElement(assets, "mesh", name="pod", vertex=vec(v for pt in points for v in pt))
+    contact(door, "panel_face", -HINGE_ORIGIN_1TO1, kind="mesh", mesh="pod")
+    for parent, name, pos in ((base, "shelf_top", SAMPLE_PORT_1TO1), (lever, "grip", grip),
+                              (lever, "pull", grip + Vector((0,.0095,0))),
+                              (lever, "push", grip - Vector((0,.0095,0))),
+                              (door, "close_stile", Vector((-.231, -.245, -.206)) - HINGE_ORIGIN_1TO1)):
+        ET.SubElement(parent, "site", name=name, pos=vec(pos), size=".002", group="4")
+
+    ET.indent(root)
+    path = HUB_EXPORT_DIR / "vacuum_oven.xml"
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    return {"mjcf": path.name, "state": "unlatched, ambient pressure",
+            "joints": ["door_angle", "lever_angle"], "handle_sites": ["grip", "pull", "push"],
+            "lever_travel_estimate_rad": math.pi / 2, "shelf_site": "shelf_top",
+            "door_close_site": "close_stile",
+            "shelf_size_m": [.242, .252, .010]}
+
+
 articulation = {
+    "operation_model": export_loading_model(),
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "vacuum_oven",
     "commercial_model": "Binder VD 23",

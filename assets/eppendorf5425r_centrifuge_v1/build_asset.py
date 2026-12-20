@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -213,7 +214,6 @@ BRUSHED_STAINLESS = make_material("brushed_stainless_steel", (0.78, 0.81, 0.84),
 POLISHED_STEEL = make_material("polished_stainless_spindle", (0.88, 0.90, 0.93), metallic=0.98, roughness=0.12)
 ROTOR_ANODIZED = make_material("fa24x2_anodized_aluminum", (0.32, 0.36, 0.42), metallic=0.88, roughness=0.25, bump_strength=0.025, bump_scale=380.0)
 ROTOR_BORE_INTERIOR = make_material("fa24x2_bore_cavity", (0.035, 0.042, 0.052), metallic=0.45, roughness=0.55)
-QUICKLOCK_RED = make_material("quicklock_anodized_red", (0.78, 0.08, 0.10), metallic=0.68, roughness=0.22, coat=0.26)
 WHITE_TEXT = make_material("crisp_white_legend", (0.94, 0.96, 0.98), metallic=0.02, roughness=0.28)
 
 # Backlit Blue LCD & Status LEDs
@@ -828,6 +828,18 @@ make_revolved(
     role="drive_spindle",
 )
 
+BORE_R = RESEARCH["rotor_and_sample_interface"]["tube_bore_diameter_mm"] / 2000
+BORE_TILT = math.radians(RESEARCH["rotor_and_sample_interface"]["rotor_fixed_angle_deg"])
+BORE_DEPTH = (.084 - ROTOR_BORE_RING_R) / math.sin(BORE_TILT)
+
+
+def slot_frame(k):
+    angle = 2 * math.pi * k / NUM_TUBE_BORES
+    origin = Vector((ROTOR_X + ROTOR_BORE_RING_R * math.sin(angle),
+                     ROTOR_Y - ROTOR_BORE_RING_R * math.cos(angle), ROTOR_TOP_Z))
+    return origin, Matrix.Rotation(angle, 3, "Z") @ Matrix.Rotation(-BORE_TILT, 3, "X")
+
+
 # 3B. 24-Place FA-24x2 Fixed-Angle Anodized Aluminum Rotor with 24 REAL 45-deg Microtube Bores!
 def build_fa24x2_rotor() -> bpy.types.Object:
     # Machined anodized aluminum rotor body (r = 87 mm, z in [+0.005, +0.054])
@@ -841,7 +853,7 @@ def build_fa24x2_rotor() -> bpy.types.Object:
         (0.0765, +0.0490),
         (0.0680, ROTOR_TOP_Z),
         (0.0410, ROTOR_TOP_Z),
-        # Recessed central QuickLock hub pocket
+        # Recessed central hub pocket
         (0.0385, +0.0450),
         (0.0155, +0.0450),
     ]
@@ -856,36 +868,12 @@ def build_fa24x2_rotor() -> bpy.types.Object:
     # Add dark anodized bore cavity material as slot 1 so boolean transfers it cleanly to bore walls!
     rotor.data.materials.append(ROTOR_BORE_INTERIOR)
 
-    # Combine all 24 tilted 45-deg microtube bore cutters into a single clean cutter mesh!
     bm_cut = bmesh.new()
-    bore_r = 0.0055    # 11.0 mm bore ID for 1.5 / 2.0 mL Eppendorf microtubes
-    bore_len = 0.038   # 38 mm bore length extending through top surface cleanly
-    tilt_rad = math.radians(45.0)
-
+    bore_r, bore_len = BORE_R, BORE_DEPTH + .009
     for k in range(NUM_TUBE_BORES):
-        # k=0 placed at -90 deg (front -Y) -> exact front-accessible robotic loading slot!
-        theta = -math.pi / 2.0 + 2.0 * math.pi * k / NUM_TUBE_BORES
-        ux, uy = math.cos(theta), math.sin(theta)
-        # Bore axis points OUTWARD and DOWNWARD at 45 deg: dir = (ux*sin45, uy*sin45, -cos45)
-        # Top opening sits at (ROTOR_X + R*ux, ROTOR_Y + R*uy, ROTOR_TOP_Z)
-        top_pt = Vector((
-            ROTOR_X + ROTOR_BORE_RING_R * ux,
-            ROTOR_Y + ROTOR_BORE_RING_R * uy,
-            ROTOR_TOP_Z + 0.001,
-        ))
-        axis_down = Vector((ux * math.sin(tilt_rad), uy * math.sin(tilt_rad), -math.cos(tilt_rad)))
-        # Center cylinder along the bore axis (extending 6 mm above top opening to cut cleanly)
-        cyl_center = top_pt + axis_down * (bore_len * 0.5 - 0.006)
-        # Build rotation matrix aligning local +Z with -axis_down (upward along bore)
-        z_dir = (-axis_down).normalized()
-        x_dir = Vector((-uy, ux, 0.0)).normalized()
-        y_dir = z_dir.cross(x_dir).normalized()
-        rot_m = Matrix((
-            (x_dir.x, y_dir.x, z_dir.x, cyl_center.x),
-            (x_dir.y, y_dir.y, z_dir.y, cyl_center.y),
-            (x_dir.z, y_dir.z, z_dir.z, cyl_center.z),
-            (0.0, 0.0, 0.0, 1.0),
-        ))
+        origin, rot = slot_frame(k)
+        rot_m = rot.to_4x4()
+        rot_m.translation = origin + rot @ Vector((0, 0, .009 - bore_len/2))
         ret = bmesh.ops.create_cone(
             bm_cut,
             cap_ends=True,
@@ -928,83 +916,10 @@ def build_fa24x2_rotor() -> bpy.types.Object:
 
 build_fa24x2_rotor()
 
-# Machined silver chamfer highlight ring around the rotor's upper shoulder & inner QuickLock well
-make_revolved(
-    "fa24x2_outer_silver_ring",
-    [(0.0745, +0.0492), (0.0772, +0.0492), (0.0772, +0.0504), (0.0745, +0.0504)],
-    pos=(ROTOR_X, ROTOR_Y, 0.0),
-    mat=BRUSHED_STAINLESS,
-    segments=72,
-    role="fa24x2_rotor",
-)
-make_revolved(
-    "fa24x2_inner_silver_ring",
-    [(0.0402, +0.0534), (0.0432, +0.0534), (0.0432, +0.0546), (0.0402, +0.0546)],
-    pos=(ROTOR_X, ROTOR_Y, 0.0),
-    mat=BRUSHED_STAINLESS,
-    segments=64,
-    role="fa24x2_rotor",
-)
+# Operating manual pp. 27–28: the detachable QuickLock lid is absent for loading.
+make_cylinder("rotor_retaining_nut", radius=.0156, height=.015, pos=(ROTOR_X, ROTOR_Y, .048),
+              mat=POLISHED_STEEL, verts=12, bevel=.0005, role="rotor_fastener")
 
-# Highlighted stainless guide collar ring around the front-most sample port bore (k=0) so slot #1 stands out!
-_p0_tilt = math.radians(45.0)
-make_revolved(
-    "fa24x2_slot01_marker_ring",
-    [(0.0056, -0.0005), (0.0069, -0.0005), (0.0069, +0.0007), (0.0056, +0.0007)],
-    pos=(ROTOR_X, ROTOR_Y - ROTOR_BORE_RING_R, ROTOR_TOP_Z + 0.0003),
-    mat=POLISHED_STEEL,
-    segments=32,
-    role="sample_port_marker",
-)
-
-# 3C. Signature Red-Anodized Eppendorf QuickLock Central Rotor Locking Knob / Cap
-quicklock_base_prof = [
-    (0.0080, +0.0450),
-    (0.0320, +0.0450),
-    (0.0335, +0.0472),
-    (0.0335, +0.0545),
-    (0.0285, +0.0575),
-    (0.0245, +0.0575),
-    (0.0245, +0.0685),
-    (0.0215, +0.0715),
-    (0.0115, +0.0715),
-    (0.0105, +0.0685),
-    (0.0080, +0.0685),
-]
-make_revolved(
-    "fa24x2_quicklock_red_knob",
-    quicklock_base_prof,
-    pos=(ROTOR_X, ROTOR_Y, 0.0),
-    mat=QUICKLOCK_RED,
-    segments=64,
-    role="quicklock_knob",
-)
-# 3 ergonomic QuickLock radial finger lobes (120 deg apart) on the red anodized cap
-for li in range(3):
-    ang = math.radians(30.0 + li * 120.0)
-    lx = ROTOR_X + 0.0185 * math.cos(ang)
-    ly = ROTOR_Y + 0.0185 * math.sin(ang)
-    make_box(
-        f"quicklock_grip_lobe_{li}",
-        size=(0.017, 0.0095, 0.0135),
-        pos=(lx, ly, +0.0642),
-        mat=QUICKLOCK_RED,
-        bevel=0.0022,
-        segments=3,
-        rot=(0.0, 0.0, ang),
-        role="quicklock_knob",
-    )
-# Central polished stainless QuickLock release button & crisp silver lock ring
-make_cylinder(
-    "quicklock_center_cap",
-    radius=0.0102,
-    height=0.0032,
-    pos=(ROTOR_X, ROTOR_Y, +0.0706),
-    mat=POLISHED_STEEL,
-    verts=36,
-    bevel=0.0006,
-    role="quicklock_knob",
-)
 # Crisp top laser-etched model marking on front rotor face ("FA-24x2", clear of all 24 bores!)
 make_text_mesh(
     "rotor_label_fa24x2",
@@ -1428,15 +1343,15 @@ def make_cbox(name: str, x0: float, x1: float, y0: float, y1: float, z0: float, 
 #   - Rear full-height compressor bay behind rotor chamber (y in [+0.068, +0.238])
 #   - Left & right upper insulated chamber rim walls (|x| in [0.100, 0.143])
 #   - Front sloped control console & front rim wall (y in [-0.2394, -0.154])
-#   - Central FA-24x2 rotor tube seating block (stops at z = +0.048, leaving upper chamber wide open!)
+#   - Lower rotor support below the angled sample seats.
 collision_boxes = [
     make_cbox("lower_compressor_motor_chassis", -0.143, +0.143, -0.2394, +0.238, Z_BOTTOM, PANEL_Z0),
     make_cbox("chassis_under_bowl", -0.143, +0.143, -0.154, +0.238, PANEL_Z0, Z_BOWL_FLOOR),
-    make_cbox("rear_compressor_housing", -0.143, +0.143, +0.068, +0.238, Z_BOWL_FLOOR, +0.114),
+    make_cbox("rear_compressor_housing", -0.143, +0.143, +0.098, +0.238, Z_BOWL_FLOOR, +0.114),
     make_cbox("rotor_rim_wall_left", -0.143, -0.100, -0.154, +0.068, Z_BOWL_FLOOR, Z_DECK),
     make_cbox("rotor_rim_wall_right", +0.100, +0.143, -0.154, +0.068, Z_BOWL_FLOOR, Z_DECK),
     make_cbox("front_console_lip", -0.143, +0.143, PANEL_Y1, -0.154, PANEL_Z1, +0.072),
-    make_cbox("rotor_fa24x2_tube_seat", -0.085, +0.085, -0.129, +0.041, Z_BOWL_FLOOR, +0.048),
+    make_cbox("rotor_base", -0.085, +0.085, -0.129, +0.041, Z_BOWL_FLOOR, +0.024),
 ]
 
 # The legacy upright front box buried the entire sloped keypad. Keep each
@@ -1460,7 +1375,76 @@ closed_bounds_m = [
 if max(abs(a - b) for a, b in zip(closed_bounds_m, TARGET_SIZE)) > 0.0001:
     raise ValueError(f"Closed model exceeds 0.1 mm envelope tolerance: {closed_bounds_m}")
 
+def export_loading_model():
+    """Use the split OBJ frames directly. The safety lid is unlocked for loading."""
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    xml = ET.Element("mujoco", model="eppendorf_5425r_loading")
+    ET.SubElement(xml, "compiler", angle="radian")
+    ET.SubElement(xml, "option", timestep="0.0002", integrator="implicitfast")
+    assets = ET.SubElement(xml, "asset")
+    base = ET.SubElement(ET.SubElement(xml, "worldbody"), "body", name="centrifuge")
+    lid = ET.SubElement(base, "body", name="safety_lid", pos=vec(HINGE_ORIGIN_1TO1), gravcomp="1")
+    ET.SubElement(lid, "inertial", mass=".72", pos="0 -.119 -.011", diaginertia=".015 .006 .020")
+    ET.SubElement(lid, "joint", name="lid_angle", type="hinge", axis=vec(HINGE_AXIS),
+                  range=vec((0, HINGE_OPEN_RAD)), damping=".07", frictionloss=".035", solreflimit=".001 1")
+    ET.SubElement(ET.SubElement(xml, "sensor"), "jointpos", name="lid_angle_rad", joint="lid_angle")
+    for parent, parts in ((base, static_subs), (lid, door_subs)):
+        for part in parts:
+            path = Path(part["obj"])
+            ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+            ET.SubElement(parent, "geom", type="mesh", mesh=path.stem, rgba=vec(part["rgba"]),
+                          contype="0", conaffinity="0", mass="0", group="2")
+
+    def contact(parent, name, pos, size, kind="box", **attrs):
+        ET.SubElement(parent, "geom", name=name, type=kind, pos=vec(pos), size=vec(size),
+                      group="3", rgba="0 0 0 0", solref=".001 1", solimp=".999 .9999 .00001", **attrs)
+
+    for box in collision_boxes:
+        contact(base, box["name"], box["pos"], box["half_size"])
+    for name, pos, size in (
+        ("lid_shell", (0, -.030, .105), (.142, .097, .021)),
+        ("lid_lip", (0, -.143, .090), (.142, .015, .006)),
+    ):
+        contact(lid, name, Vector(pos) - HINGE_ORIGIN_1TO1, size)
+    tilt = math.atan2(.024, .034)
+    contact(lid, "lid_brow", LID_CONTACT - HINGE_ORIGIN_1TO1 - Vector((0, -math.sin(tilt), math.cos(tilt))) * .002,
+            (.142, .0208, .002), euler=vec((tilt, 0, 0)))
+    for name, pt in (("lift_edge", Vector((0, -.151, .084))), ("close_brow", LID_CONTACT)):
+        ET.SubElement(lid, "site", name=name, pos=vec(pt - HINGE_ORIGIN_1TO1), size=".001", group="4")
+
+    # A shared frame for the visual cut, opening and four planar guide faces.
+    # The outer (-Y) wall starts lower along the axis to clear the rotor top.
+    contact(base, "rotor_center", (ROTOR_X, ROTOR_Y, .039), (.049, .015), "cylinder")
+    r, t = BORE_R, .00075
+    for k in range(NUM_TUBE_BORES):
+        origin, rotation = slot_frame(k)
+        tag = f"slot_{k + 1:02d}"
+        seat = ET.SubElement(base, "body", name=tag, pos=vec(origin), quat=vec(rotation.to_quaternion()))
+        ET.SubElement(seat, "site", name=tag, size=".001", group="4")
+        for face, x, y, hx, hy, start in (
+            ("left", -r-t, 0, t, r, r), ("right", r+t, 0, t, r, r),
+            ("outer", 0, -r-t, r+2*t, t, r+2*t), ("inner", 0, r+t, r+2*t, t, -r),
+        ):
+            contact(seat, tag + "_" + face, (x, y, -(BORE_DEPTH + start)/2),
+                    (hx, hy, (BORE_DEPTH - start)/2), friction=".25 .001 .0001", priority="1")
+        contact(seat, tag + "_stop", (0, 0, -BORE_DEPTH-t), (r, r, t))
+
+    ET.indent(xml)
+    path = HUB_EXPORT_DIR / "centrifuge.xml"
+    ET.ElementTree(xml).write(path, encoding="utf-8", xml_declaration=True)
+    return {
+        "mjcf": path.name, "state": "unlatched, stationary FA-24x2 without rotor lid",
+        "lid_joint": "lid_angle", "lid_sites": ["lift_edge", "close_brow"],
+        "slot_sites": [f"slot_{k + 1:02d}" for k in range(NUM_TUBE_BORES)],
+        "slot_frame": "Mouth at site origin. Insert along local -Z. Opposite slot offset 12.",
+        "tube_od_m": .011, "guide_width_m": 2*BORE_R, "seat_depth_m": BORE_DEPTH,
+    }
+
+
 articulation = {
+    "operation_model": export_loading_model(),
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "centrifuge",
     "commercial_model": "Eppendorf Centrifuge 5425 R",
@@ -1574,7 +1558,7 @@ bpy.ops.render.render(write_still=True)
 print(f"[RENDER] CLOSED saved: {closed_png}")
 
 # Render 2: OPEN pose (+1.45 rad around axis [-1, 0, 0] == Euler X = -1.45 rad!)
-# Elevated 3/4 angle showcasing ALL 24 angled microtube bores on the FA-24x2 rotor, red QuickLock cap,
+# Elevated 3/4 angle showcasing ALL 24 angled microtube bores on the FA-24x2 rotor, retaining nut,
 # brushed stainless OptiBowl interior, 83-deg open lid with stainless underside liner & gasket, and backlit LCD!
 DOOR_PIVOT.rotation_euler = (-HINGE_OPEN_RAD, 0.0, 0.0)
 bpy.context.view_layer.update()

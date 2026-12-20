@@ -6,7 +6,7 @@
   "category": "Analytical / Semi-Micro Balance (0.01 mg / 220 g)",
   "research_date": "2026-12-19",
   "material_number": "30355411",
-  "verification_status": "reference-based reconstruction; offline geometry checks only",
+  "verification_status": "Reference-based reconstruction with estimated manual slide and pan contacts",
   "official_specifications": {
     "metrology": {
       "max_capacity_g": 220,
@@ -45,15 +45,17 @@
       -0.02,
       -0.0805
     ],
-    "pan_collision": "Solid support approximation to open suspended pan. No bore, loading tube or sample insertion.",
-    "draft_shield": "Manual slide approximation for top glass only. Side glazing fixed in this export. Motorized doors not simulated.",
+    "pan_collision": "MJCF uses the 78 x 73 mm frame, 11 bars and center hub. The legacy single-door contract uses a solid proxy.",
+    "draft_shield": "Three passive manual slides along +Y. Top travel 142 mm, left and right 137 mm estimated. Rear casing width and guide clearances estimated for unobstructed travel.",
     "top_door_slide_m": 0.142,
     "top_door_handle_closed_m": [
       0,
       0.0265,
       0.14275
     ],
-    "terminal_pitch_deg": 32
+    "terminal_pitch_deg": 32,
+    "side_door_slide_m": 0.137,
+    "contact_estimates": "Handle geometry and position estimated. Moving density 2500 kg/m3, damping 1.5 N s/m and slide friction loss 0.35 N assumed."
   },
   "control_panel_and_ui": {
     "variant": "XPR terminal with touch-sensitive lower strip",
@@ -79,6 +81,10 @@
       "description": "Mettler Toledo Analytical Balances and Comparators reference manual section 3.4. Terminal lower strip functions."
     },
     {
+      "url": "https://manualzz.com/doc/64034308/mettler-toledo-xpr-series--xpr204--xpr205du-reference-manual",
+      "description": "Mettler Toledo XPR Analytical Balances and Comparators reference manual, section 3.3, hosted by Manualzz. Side doors and top door have manual handles on slides."
+    },
+    {
       "url": "https://www.mt.com/dam/P5/labtec/02_Analytical_Balances/10_Excellence_Line/RM_XPR_Analytical_and_Comparators_EN.pdf#page=34",
       "description": "Section 4.6: door operation and soft Add result control."
     },
@@ -98,6 +104,6 @@
   "limitations": [
     "Enclosure and pan nominal dimensions checked. Lens distortion and physical scale of photo details are unknown.",
     "Door travel, glass thickness, guide rails, support hardware, grid pitch, pan height, screen layout, icon positions and terminal angle are estimates.",
-    "No physical actuation, interlock, sensor response, precision weighing, or robot execution tests."
+    "No door motor, metrology, force transducer or robot execution modeled."
   ]
 }

@@ -14,8 +14,8 @@ Coordinate convention:
   - Metric export at unit scale, bench z=-0.0425 m and plate z=+0.0425 m.
   - Open-top architecture (`door_mechanism`: null, `has_lid`: False):
     - `sample_port_local_m` dead-center on top of the 135 mm circular heating plate, 100% unobstructed;
-    - C / D rotary-push knob cap centers are static approach targets only.
-    - Clean collision boxes covering body & heating plate up to exactly 1.0 mm below `sample_port_local_m.z`.
+    - Standalone MJCF adds passive rotary and axial joints for C and D.
+    - The static import retains its original box proxies and resting cap centers.
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ import json
 import math
 import os
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import bmesh
 import bpy
@@ -1256,17 +1257,21 @@ def export_subtree_to_mujoco_objs(
     subtree_root: bpy.types.Object,
     prefix: str,
     scale_factor: float,
+    *,
+    knob_local: bool = False,
 ) -> tuple[list[dict], Vector, Vector]:
     """Evaluate all renderable objects under subtree_root in local root space,
     scale uniformly by scale_factor, group by material name, and write clean
     triangulated Z-up Wavefront OBJ files into MUJOCO_DIR."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    inv_root = ROOT_OBJ.matrix_world.inverted()
+    inv_root = (subtree_root if knob_local else ROOT_OBJ).matrix_world.inverted()
     mat_buckets: dict[str, dict] = {}
 
     for obj in collect_subtree_objects(subtree_root):
         if obj.type not in ("MESH", "CURVE", "FONT"):
             continue
+        if knob_local and obj.active_material != MAT_IKA_BLUE_CAP:
+            continue  # The mounting collar is stationary.
         eval_obj = obj.evaluated_get(depsgraph)
         try:
             mesh = eval_obj.to_mesh()
@@ -1368,6 +1373,8 @@ def export_subtree_to_mujoco_objs(
 
 
 static_submeshes, overall_min, overall_max = export_subtree_to_mujoco_objs(STATIC_ROOT, "static", NORM_SCALE)
+knob_meshes, _, _ = export_subtree_to_mujoco_objs(
+    scene.objects["rotary_HEAT_PUSH"], "rotary", NORM_SCALE, knob_local=True)
 
 # Check both extrema, including the side trim and rear socket pins.
 actual_span = overall_max - overall_min
@@ -1434,6 +1441,73 @@ assert abs((sp_norm[2] - plate_cb_top) - 0.0010) < 0.00015, (
     f"Collision box top {plate_cb_top:.6f} not 1 mm below sample_port.z {sp_norm[2]:.6f}!"
 )
 
+def export_operation_model():
+    """Use the same collar and cap frames as the Blender assembly."""
+    xml = ET.Element("mujoco", model="ika_rct_basic")
+    ET.SubElement(xml, "compiler", angle="radian")
+    ET.SubElement(xml, "option", timestep="0.0002", integrator="implicitfast")
+    assets = ET.SubElement(xml, "asset")
+    body = ET.SubElement(ET.SubElement(xml, "worldbody"), "body", name="hotplate_stirrer")
+    sensors = ET.SubElement(xml, "sensor")
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    def visual(parent, part):
+        file = Path(part["obj"])
+        if assets.find(f"mesh[@name='{file.stem}']") is None:
+            ET.SubElement(assets, "mesh", name=file.stem, file=file.name, inertia="shell")
+        ET.SubElement(parent, "geom", type="mesh", mesh=file.stem, rgba=vec(part["rgba"]),
+                      contype="0", conaffinity="0", mass="0", group="2")
+
+    def surface(parent, name, kind, pos, size, **attrs):
+        ET.SubElement(parent, "geom", name=name, type=kind, pos=vec(pos), size=vec(size),
+                      rgba="0 0 0 0", group="3", **attrs)
+
+    # The original static OBJ bucket contains both knobs. Replace it with
+    # two instances of the local barrel and cap, leaving all printing fixed.
+    for part in static_submeshes:
+        if part["material"] != MAT_IKA_BLUE_CAP.name:
+            visual(body, part)
+    surface(body, "housing", "box", (0, .046, (Z_BOTTOM+h_to_z(DECK_TOP_H))/2),
+            (.0795, .089, DECK_TOP_H/2))
+    surface(body, "console", "box", (0, -.089, FRONT_BASE_Z_CENTER),
+            (.077, .046, FRONT_BASE_Z_HALF))
+    tilt = vec((FASCIA_TILT_RAD, 0, 0))
+    surface(body, "panel", "box", FASCIA_CENTER_1TO1 + FASCIA_ROT_MAT @ Vector((0, 0, -.004)),
+            (.076, .047, .006), euler=tilt)
+    plate_half = (REAL_H-DECK_TOP_H)/2
+    surface(body, "plate", "cylinder", (0, PLATE_CENTER_Y, Z_PLATE_TOP-plate_half),
+            (PLATE_RADIUS, plate_half))
+    ET.SubElement(body, "site", name="sample_port", pos=vec(SAMPLE_PORT_1TO1), size=".001", rgba="0 0 0 0")
+
+    controls = {}
+    for name, u in KNOB_U.items():
+        pivot = FASCIA_CENTER_1TO1 + FASCIA_ROT_MAT @ Vector((u, KNOB_V, .0021))
+        knob = ET.SubElement(body, "body", name="rotary_"+name, pos=vec(pivot), euler=tilt)
+        # Stroke fits inside the 0.6 mm modeled clearance behind the knurl.
+        # Mechanical parameters are estimates, unrelated to process setpoints.
+        press, turn = name.lower(), name.split("_")[0].lower()+"_turn"
+        ET.SubElement(knob, "joint", name=press, type="slide", axis="0 0 -1",
+                      limited="true", range="0 .0004", stiffness="1800", damping="6.5",
+                      solreflimit=".001 1")
+        ET.SubElement(knob, "joint", name=turn, type="hinge", axis="0 0 1",
+                      limited="false", damping=".0003", frictionloss=".0015")
+        for part in knob_meshes:
+            visual(knob, part)
+        contact = dict(solref=".001 1", solimp=".999 .9999 .00001")
+        surface(knob, press+"_grip", "cylinder", (0, 0, .0064), (.0143, .0052), mass=".008", **contact)
+        surface(knob, press+"_cap", "cylinder", (0, 0, .0128), (.0136, .0012), mass=".002", **contact)
+        ET.SubElement(knob, "site", name=name, pos="0 0 .014", size=".001", rgba="0 0 0 0")
+        for joint in (press, turn):
+            ET.SubElement(sensors, "jointpos", name=joint+"_position", joint=joint)
+        controls[name] = dict(press_joint=press, turn_joint=turn, cap_site=name, estimated_stroke_m=.0004)
+    ET.indent(xml)
+    path = MUJOCO_DIR / "hotplate_stirrer.xml"
+    ET.ElementTree(xml).write(path, encoding="utf-8")
+    return dict(mjcf=path.name, controls=controls, passive=True)
+
+
 articulation_doc = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "hotplate_stirrer",
@@ -1458,7 +1532,8 @@ articulation_doc = {
     "panel_reference": "0003810000",
     "control_modes": {"HEAT_PUSH": "C heater toggle", "STIR_PUSH": "D motor toggle"},
     "control_outward_normal": list(FASCIA_ROT_MAT @ Vector((0, 0, 1))),
-    "control_limitations": "Estimated static cap centers. No rotary setting, stroke or device response validated.",
+    "operation_model": export_operation_model(),
+    "control_limitations": "Estimated joint mechanics. No heating, stirring, display updates or side switch actuation.",
     "collision_boxes_local": collision_boxes_local,
 }
 
