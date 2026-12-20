@@ -29,6 +29,19 @@ def namespace_prefix(code, model_dir):
                '--proc','/proc','--dev','/dev','--tmpfs','/tmp']
     for prefix in sorted({sys.base_prefix, sys.prefix}):
         command += ['--ro-bind', prefix, prefix]
+    # Some hosts update the NVIDIA kernel module but keep an older system
+    # EGL stack. Use only the matching vendor libraries in the read-only venv.
+    # NVIDIA's headless device enumeration checks this single sysfs file.
+    initstate = Path('/sys/module/nvidia/initstate')
+    if initstate.is_file():
+        command += ['--ro-bind', str(initstate), str(initstate)]
+    driver = Path('/sys/module/nvidia/version')
+    if driver.is_file():
+        egl = Path(sys.prefix) / 'lib' / ('egl-' + driver.read_text().strip())
+        vendor = egl / '10_nvidia.json'
+        if vendor.is_file():
+            command += ['--setenv', 'LD_LIBRARY_PATH', str(egl),
+                        '--setenv', '__EGL_VENDOR_LIBRARY_FILENAMES', str(vendor)]
     for path in sorted(Path('/dev').glob('nvidia*')):
         command += ['--dev-bind', str(path), str(path)]
     if Path('/dev/dri').exists():

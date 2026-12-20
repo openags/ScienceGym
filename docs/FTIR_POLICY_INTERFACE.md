@@ -14,7 +14,23 @@ Use a fresh writable episode directory `ROOT` for each attempt. Provide the same
 | `ROOT/placement/stage78/contract.json` | Instrument configuration, contact surfaces and setup hash. Override with `--instrument-contract FILE`. |
 | `prepared_setup_review.json` beside the instrument contract | Prepared instrument state matching that hash. Override with `--setup FILE`. |
 
-## Host loop
+## Run an external policy
+
+On Linux, use the existing prepared `actor_bundle/model` directory and its `../../actor_isolation.json` receipt. Its source model must match the task contract's public equipment map. The policy sees this public robot model, its own directory and sensor packets. It cannot read the private episode inputs.
+
+```sh
+python run_ftir_policy.py "$ROOT" "$POLICY_DIR" "$PUBLIC_MODEL_DIR" \
+  --budget-s "$BUDGET_S" --response-timeout-s 10 \
+  2>"$ROOT/policy_stderr.log"
+```
+
+Place the policy entry point at `POLICY_DIR/main.py`. Read one JSON line from standard input and reply with `{"torque": [43 numbers], "done": false}` on standard output. Send diagnostics to standard error. The host executes the command before honoring `done`; stopping never declares task success. Motor commands outside the declared ranges are rejected before integration.
+
+Every packet contains `time_s`, joint position/velocity, IMU quaternion/gyro and `head_rgb`/`head_depth`. All arrays use `{dtype, shape, data}`, where `data` is base64 of contiguous array bytes. Decode with `np.frombuffer(base64.b64decode(a["data"]), dtype=a["dtype"]).reshape(a["shape"])`. Joint and IMU observations arrive each millisecond; 640×480 RGB-D arrives every 200 ms, with `null` camera fields between exposures. First-packet `metadata` declares joint and motor ordering, control ranges and sensor periods. No object poses, contact forces or reference stages are transmitted.
+
+`policy_record.json` reports recording status only. Run the scoring command below after recording. Use the same simulation budget, response timeout, prepared public model and sensor schedule for each compared policy.
+
+## Embed the host loop
 
 The host sets `budget_s` in whole milliseconds before recording. Use the same value for replay. If the task contract already defines `episode_budget_s`, both calls can use that default. The reference controller's initial segment limit `duration_limit_s` applies only to that segment.
 
@@ -60,4 +76,4 @@ python native_chain_replay.py "$ROOT/native_chain.zip" "$ROOT/result.json" \
 - `task_outcome` also requires safe handling, release onto stable supports, coating up, closure and withdrawal. Missing evidence cannot earn a pass.
 - `reference_demo.evaluated` stays false for independent policies. The separate `--reference-dir` path requires demonstration-specific code and inputs outside this release.
 
-Run `python -B -m unittest test_ftir_process` for 23 interface and process tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. It provides no full FTIR completion credit.
+Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for 32 process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.

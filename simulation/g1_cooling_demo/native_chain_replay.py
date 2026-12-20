@@ -126,6 +126,10 @@ class NativeChain:
             self.device = NativeVacuumPen(m,contact_interface=True)
         if self.steps+80>self.meta['episode_budget_steps']:
             raise TimeoutError('FTIR episode budget exhausted')
+        limited = m.actuator_ctrllimited[self.motors] != 0
+        low, high = m.actuator_ctrlrange[self.motors].T
+        if np.any(limited & ((command < low) | (command > high))):
+            raise ValueError('Policy command exceeds the G1/Dex3 motor control range')
         d.ctrl[self.motors] = command
         for substep in range(80):
             self.device.update(d)

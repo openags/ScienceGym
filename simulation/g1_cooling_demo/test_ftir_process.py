@@ -249,7 +249,11 @@ class PolicyRecordingTest(unittest.TestCase):
         # Only the 43:1 interface is exercised. No reference, FTIR or task receipt.
         links = ''.join(f'<body pos="{i} 0 0"><joint name="j{i}"/><geom type="sphere" size=".01"/></body>'
                         for i in range(43))
-        motors = ''.join(f'<motor joint="j{i}"/>' for i in range(43))
+        # The cup occupies slot zero. Only the first and last robot motors
+        # have limits, so a direct ctrl[:43] lookup would use the wrong rows.
+        motors = ('<motor joint="j0" ctrllimited="true" ctrlrange="-.00002 .00001"/>'
+                  + ''.join(f'<motor joint="j{i}"/>' for i in range(1,42))
+                  + '<motor joint="j42" ctrllimited="true" ctrlrange="-.00001 .00002"/>')
         lips = ''.join(f'<geom name="lip{i}" type="sphere" pos="{i*.002} 0 0" size=".0005"/>'
                       for i in range(8))
         xml = f"""<mujoco>
@@ -281,8 +285,21 @@ class PolicyRecordingTest(unittest.TestCase):
             recorder = NativeChain(root,m,d,0,before)
             with self.assertRaises(ValueError):
                 recorder.policy_step(np.ones(44))
-            recorder.policy_step(np.full(43,.00001))
-            recorder.policy_step(np.zeros(43))
+            for sign in (-1,1):
+                command = np.full(43,.00001)
+                command[[0,-1]] = [-.00002,.00002] if sign<0 else [.00001,-.00001]
+                snapshot = state(m,d).copy()
+                steps = recorder.steps
+                for i in (0,-1):
+                    bad = command.copy()
+                    bad[i] = np.nextafter(bad[i], np.copysign(np.inf,bad[i]))
+                    with self.assertRaisesRegex(ValueError,'motor control range'):
+                        recorder.policy_step(bad)
+                    self.assertEqual(recorder.steps,steps)
+                    np.testing.assert_array_equal(state(m,d),snapshot)
+                recorder.policy_step(command)
+                np.testing.assert_array_equal(d.ctrl[1:],command)
+                self.assertEqual(d.ctrl[0],0.)
             with self.assertRaises(TimeoutError):
                 recorder.policy_step(np.zeros(43))
             recorder.finish()
