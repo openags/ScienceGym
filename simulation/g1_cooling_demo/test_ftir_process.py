@@ -270,6 +270,83 @@ class ProcessTest(unittest.TestCase):
 
 
 class ContactRoleTest(unittest.TestCase):
+    def _unload_fixture(self):
+        import mujoco as mj
+        import numpy as np
+        from native_chain_replay import TaskOutcome
+        from support_placement_audit import SupportPlacementAudit
+
+        vertices=' '.join(str(x) for a in np.arange(64)*np.pi/32 for z in (-.0005,.0005)
+                          for x in (.0125*np.cos(a),.0125*np.sin(a),z))
+        slides=''.join(f'<body name="{s}" pos="0 {y} .0005"><freejoint/>'
+                      f'<geom type="box" name="unload_{s}" size=".0375 .0125 .0005" mass=".005"/></body>'
+                      for s,y in zip('ab',(-.02425,.02425)))
+        m=mj.MjModel.from_xml_string(f'''<mujoco>
+            <option timestep=".0002"><flag sleep="enable"/></option>
+            <default><geom solref=".002 1" solimp=".99 .99 .0001"/></default>
+            <asset><mesh name="coupon" vertex="{vertices}"/></asset>
+            <worldbody>
+                <geom name="table" type="box" pos="0 0 -.01" size=".1 .1 .01"/>
+                <geom name="hand" type="box" pos=".3 0 -.01" size=".1 .1 .01"/>
+                {slides}
+                <geom name="staging_a_materials_glass_slide_contact" size=".01" pos="0 1 0"/>
+                <geom name="staging_b_materials_glass_slide_contact" size=".01" pos="0 2 0"/>
+                <body name="optical_witness_white" pos="-.025 0 .0015" quat="0 1 0 0">
+                    <freejoint name="optical_witness_white_free"/>
+                    <geom name="optical_copper_witness" type="mesh" mesh="coupon" mass=".004"/>
+                </body>
+            </worldbody></mujoco>''')
+        d=mj.MjData(m)
+        obs=TaskOutcome.__new__(TaskOutcome)
+        obs.m,obs.white,obs.copper=m,m.body('optical_witness_white').id,m.geom('optical_copper_witness').id
+        obs.bench=('table',)
+        obs.cap_bench=m.geom('table').id
+        obs.alignment_cos=np.cos(.03)
+        obs.force=np.zeros(6)
+        audit=obs.support=SupportPlacementAudit(m,(),dict(support_normal_work=[0,0,1],
+            target_copper_paint_side_face_center_m=[-.025,0,.001],preplacement_clearance_m=0.),back_down=True)
+        audit.supports={m.geom(f'unload_{s}').id for s in 'ab'}
+        audit.support_names={g:m.geom(g).name for g in audit.supports}
+        obs._bind_unload_bridge()
+        return m,d,obs,audit
+
+    def test_sleeping_unload_reuses_the_actual_support_probe(self):
+        import mujoco as mj
+        import numpy as np
+        m,d,obs,audit=self._unload_fixture()
+        d.qpos[14]=0.
+        mj.mj_step(m,d,nstep=2000)
+        self.assertGreaterEqual(d.tree_asleep[m.body_treeid[obs.white]],0)
+        self.assertEqual(d.ncon,0)
+        asleep=d.tree_asleep.copy()
+        state=d.qpos.copy()
+        audit.update(d,d.time)
+        self.assertEqual(audit.sleep_recomputations,1)
+        self.assertTrue(obs._unloaded(d),audit.latest)
+        np.testing.assert_array_equal(asleep,d.tree_asleep)
+        np.testing.assert_array_equal(state,d.qpos)
+
+    def test_unloaded_uses_both_actual_glass_faces_not_a_target_point(self):
+        import mujoco as mj
+        m,d,obs,audit=self._unload_fixture()
+        for i,case in enumerate(('edge','middle','one','overhang','off_gap','hand','floating','moving')):
+            with self.subTest(case=case):
+                mj.mj_resetData(m,d)
+                d.qpos[[2,9]]-=2e-7
+                d.qpos[16]-=4e-7
+                d.qpos[14]=dict(edge=-.025,overhang=.026).get(case,0.)
+                if case=='one':d.qpos[15]=.0009
+                if case=='off_gap':d.qpos[1],d.qpos[8]=-.012,.013
+                if case=='hand':d.qpos[[0,7,14]]+=.3
+                if case=='floating':d.qpos[16]+=.002
+                if case=='moving':d.qvel[12]=.006
+                mj.mj_forward(m,d)
+                audit.update(d,i*m.opt.timestep)
+                if case in ('middle','overhang','hand'):
+                    self.assertFalse(audit.latest['checks']['face_at_declared_support'])
+                    self.assertTrue(audit.latest['checks']['two_glass_supports_loaded'])
+                self.assertEqual(obs._unloaded(d),case in ('edge','middle'),audit.latest)
+
     def test_return_to_bored_pen_rest(self):
         import mujoco as mj
         import numpy as np

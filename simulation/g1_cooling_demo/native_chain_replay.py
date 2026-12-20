@@ -362,6 +362,7 @@ class TaskOutcome:
         self.support.supports = {m.geom(f'unload_{s}_materials_glass_slide_contact').id for s in 'ab'}
         self.glass |= self.support.supports
         self.support.support_names = {g:m.geom(g).name for g in self.support.supports}
+        self._bind_unload_bridge()
         self.probe = self.sleep_key = None
         # Gold-to-cap reactions are counted only from the gold side. The cap's
         # own support is the fixed worktop, so a moving gold piece cannot
@@ -494,6 +495,65 @@ class TaskOutcome:
         if self.pen in (self.root[g],self.root[h]) or self.gold in (a,b):
             return .00002
         return self.guard.bound((g,h))
+
+    def _bind_unload_bridge(self):
+        m = self.m
+        self.bridge = tuple(sorted(self.support.supports))
+        if len(self.bridge)!=2 or any(m.geom_type[g]!=mujoco.mjtGeom.mjGEOM_BOX for g in self.bridge):
+            raise ValueError('Expected two rectangular unload slides')
+        self.slide_axes = [int(np.argmax(m.geom_size[g,:2])) for g in self.bridge]
+        mid = m.geom_dataid[self.copper]
+        start = m.mesh_vertadr[mid]
+        self.copper_vertices = m.mesh_vert[start:start+m.mesh_vertnum[mid]].astype(float)
+
+    def _unloaded(self,d):
+        # Keep all native placement checks except the controller's chosen XY point.
+        row = self.support.latest
+        if (not row or not self.bench or not row['face_angle_rad']<.03 or
+                not all(v for k,v in row['checks'].items() if k!='face_at_declared_support')):
+            return False
+        # SupportPlacementAudit just solved sleeping contacts in its private
+        # MjData. Read that same frame, without waking the plant or solving twice.
+        tree = self.m.body_treeid[self.white]
+        if tree>=0 and d.tree_asleep[tree]>=0:
+            d = self.support.probe
+        center = d.geom_xpos[self.copper]
+        face = d.xpos[self.white]+d.xmat[self.white].reshape(3,3)@self.support.face
+        copper = d.geom_xmat[self.copper].reshape(3,3)
+        for i,(g,long) in enumerate(zip(self.bridge,self.slide_axes)):
+            R = d.geom_xmat[g].reshape(3,3)
+            half = self.m.geom_size[g]
+            offset = center-d.geom_xpos[g]
+            inward = R[:,1-long]
+            if inward @ (d.geom_xpos[self.bridge[1-i]]-d.geom_xpos[g])<0:
+                inward = -inward
+            # The disk center must span the gap. Both glass edges must reach
+            # beneath the disk, and neither end of the slide may be overhung.
+            if (inward@(d.xipos[self.white]-d.geom_xpos[g])<half[1-long]
+                    or R[:,2]@self.support.normal<=self.alignment_cos
+                    or abs((face-d.geom_xpos[g])@R[:,2]-half[2])>=.001):
+                return False
+            projection = self.copper_vertices @ (copper.T @ R[:,long])+offset@R[:,long]
+            if np.max(np.abs(projection))>half[long]+1e-8:  # float32 mesh roundoff
+                return False
+            if np.min(self.copper_vertices @ (copper.T @ inward))+offset@inward>=half[1-long]:
+                return False
+            reaction = 0.
+            top_contact = False
+            for ci in np.flatnonzero(np.any(d.contact.geom==g,axis=1) & (d.contact.dist<=0)):
+                c = d.contact[int(ci)]
+                first = c.geom[0]==g
+                other = c.geom[int(first)]
+                if other==self.copper:
+                    top_contact |= (1 if first else -1)*(c.frame[:3]@R[:,2])>self.alignment_cos
+                    continue
+                if other!=self.cap_bench:
+                    return False
+                mujoco.mj_contactForce(self.m,d,int(ci),self.force)
+                reaction += (-1 if first else 1)*float(c.frame.reshape(3,3)[:,2]@self.force[:3])
+            if not top_contact or reaction<=.001:
+                return False
+        return True
 
     def _bind_cap(self,d):
         m = self.m
@@ -681,7 +741,6 @@ class TaskOutcome:
         supported = {k:v>.001 for k,v in load.items()}
         if self.sample is not None:
             self.support.update(d,d.time)
-        white = self.support.latest
         def released(k):
             return k not in touched and k not in foreign
         cap_ok = released('cap') and supported['cap'] and self._cap_seated(d,load['cap'],cap_load)
@@ -692,7 +751,7 @@ class TaskOutcome:
             pen=self._pen_parked(d,min(collar_load,load['pen']),released('pen'),suction,status['button_pressed']),
             tweezers=released('tweezers') and load['tweezers']>.05 and
                 np.linalg.norm(d.joint('tweezer_free').qvel[:3])<.005,
-            face_up=bool(white and all(white['checks'].values()) and released('face_up') and empty))
+            face_up=bool(released('face_up') and empty and self._unloaded(d)))
         closed = abs(d.joint('nicolet_cover_hinge').qpos[0])<.01 and abs(d.joint('nicolet_door_slide').qpos[0])<.001
         if not closed and self.measurement.procedure.console.operator_status()['busy']:
             # An opening shorter than the 5ms instrument sample still interrupts

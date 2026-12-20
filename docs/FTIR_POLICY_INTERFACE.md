@@ -130,6 +130,8 @@ The pen is parked when its front collar carries its weight on the stand and its 
 
 Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for the process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.
 
+The released coating-up witness must bridge both designated unload slides on the FTIR worktop for the final 0.5 s. Its center of mass spans the gap and its copper footprint stays within both slide lengths. The landing point along the slides is free. Both slides must support the specimen through their top faces and remain supported by the worktop. Existing coating, contact-depth, load, orientation and velocity limits still apply.
+
 ## Render a native replay
 
 Add `--video-dir NEW_EXTERNAL_DIRECTORY` to the replay command to encode a 24 fps video with synchronized overview, side and hand views. Install Pillow and provide `ffmpeg` on PATH or install `imageio-ffmpeg`. Rendering uses a separate display state and does not supply observations to the policy.
