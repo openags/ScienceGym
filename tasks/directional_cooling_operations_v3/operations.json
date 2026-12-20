@@ -3265,7 +3265,7 @@
         "Seat and secure the Harrick12 or SpectraTech variable-angle accessory appropriate to this incidence angle",
         "Seat and retain the identified white or black specimen at the declared optical plane",
         "Release the angle lock if adjustable, set the bound incidence angle and resecure the lock",
-        "Install or rotate the selected polarizer to the bound s or p orientation and retain its mount",
+        "Secure a compatible polarizer and rotate its ring using the calibrated mapping to s or p",
         "Record accessory, angle and polarization as one configuration revision"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -3406,7 +3406,7 @@
         {
           "capability": "manipulation",
           "action": "Release the angle lock if adjustable, set the bound incidence angle and resecure the lock",
-          "completion_observation": "Angle is read before the reference; the fixed 12-degree accessory is checked rather than adjusted",
+          "completion_observation": "Verify the actual incidence angle before the reference. The nominal ERA-12G name does not establish 12 degrees",
           "basis": "reconstruction_inference",
           "id": "ANGLE_MOUNT.06",
           "inference_id": "INF_ANGLE_MOUNT",
@@ -3419,13 +3419,13 @@
             "preserve": "Configure angle/polarization before reference; any later change invalidates it",
             "recovery": "Return to supported configuration, re-read settings and acquire a fresh reference",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Angle is read before the reference; the fixed 12-degree accessory is checked rather than adjusted"
+            "completion_evidence": "Verify the actual incidence angle before the reference. The nominal ERA-12G name does not establish 12 degrees"
           }
         },
         {
           "capability": "manipulation",
-          "action": "Install or rotate the selected polarizer to the bound s or p orientation and retain its mount",
-          "completion_observation": "Polarization relative to the incidence plane is checked before the reference",
+          "action": "Secure a compatible polarizer and rotate its ring using the calibrated mapping to s or p",
+          "completion_observation": "Check polarization against the incidence plane before the reference. A mechanical dial reading alone is insufficient",
           "basis": "reconstruction_inference",
           "id": "ANGLE_MOUNT.07",
           "inference_id": "INF_ANGLE_MOUNT",
@@ -3438,7 +3438,7 @@
             "preserve": "Configure angle/polarization before reference; any later change invalidates it",
             "recovery": "Return to supported configuration, re-read settings and acquire a fresh reference",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Polarization relative to the incidence plane is checked before the reference"
+            "completion_evidence": "Check polarization against the incidence plane before the reference. A mechanical dial reading alone is insufficient"
           }
         },
         {

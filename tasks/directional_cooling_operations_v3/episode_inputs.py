@@ -1,5 +1,6 @@
 """Load explicit simulation selections without turning them into evidence."""
 from pathlib import Path
+from planner import ANGLES_DEG
 import copy
 import hashlib
 import json
@@ -17,7 +18,7 @@ def validate(profile):
     require(profile.get('hardware_qualified') is False,'Selected simulation inputs are not hardware qualification')
     require(profile.get('whole_paper_physics_validated') is False,'Input cards cannot certify execution')
     require(profile.get('inferred_values_are_source_facts') is False,'Inferences must remain distinct from source facts')
-    contract=json.loads((HERE/'episode_input_contract.json').read_text())
+    contract=json.loads((HERE/'episode_input_contract.json').read_bytes())
     required={c['id']:set(c['required_fields']) for c in contract['cards']}
     cards=profile.get('cards',{});require(set(cards)==set(required),'Missing or unknown input card')
     def finite(value,path):
@@ -42,6 +43,14 @@ def validate(profile):
     require(set(channel)=={'TC_W','TC_B',*['TC_MAP_'+str(i) for i in range(1,7)]},'Missing probe channel')
     require(set(channel.values())==set(range(8)),'Duplicate or invalid DAQ channel')
     require(values['acquisition_card']['channel_map']==channel,'Acquisition and calibration channel identities differ')
+    optical=values['optical_card']
+    require(optical['spectral_windows']['FTIR_um']==[2.5,25],
+            'The selected FTIR scan covers 2.5 to 25 um, distinct from the 8 to 13 um summary')
+    angles=optical['angles']
+    require(isinstance(angles,list) and all(type(a) in (int,float) for a in angles)
+            and set(angles)==set(ANGLES_DEG),'The complete optical card needs all reported incidence angles')
+    require(optical['polarizations'] in (['s','p'],['p','s']),
+            'Specify s and p relative to the plane of incidence, not mechanical dial settings')
     geometry=values['fabrication_card']['actual_dimensions']
     require(geometry['RTD_bore_mm']>6.35,'Commercial RTD cannot fit the selected bore')
     require(abs(geometry['heater_diameter_mm']-50.8)<1e-8,'Commercial heater was silently resized')
@@ -56,12 +65,12 @@ def validate(profile):
     return values
 
 def load(path=None,include_solar=True):
-    path=Path(path or HERE/'selected_reconstruction.json');profile=json.loads(path.read_text());values=validate(profile)
+    path=Path(path or HERE/'selected_reconstruction.json');profile=json.loads(path.read_bytes());values=validate(profile)
     packet=dict(record_kind='selected_simulation_inputs_not_observations',profile_id=profile['id'],
         profile_sha256=hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),selected_parameter_cards=values,
         provenance=copy.deepcopy(profile['cards']),physical_success_receipts=[],hardware_qualified=False)
     if include_solar:
-        solar_path=HERE/'selected_solar_path.json';solar=json.loads(solar_path.read_text())
+        solar_path=HERE/'selected_solar_path.json';solar=json.loads(solar_path.read_bytes())
         require(solar['inputs_sha256']['selected_reconstruction.json']==packet['profile_sha256'],'Solar path uses stale selected inputs')
         require(solar['geometry_checks']['passed'],'Selected track fails geometric shadow checks')
         require(solar['physical_tracking_validated'] is False,'Planning artifact cannot claim physical tracking')

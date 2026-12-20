@@ -14,7 +14,7 @@ def check(ok,message):
     if not ok:raise ValueError(message)
 
 def validate():
-    episode_inputs.load()
+    selected=episode_inputs.load()['selected_parameter_cards']
     scene=asset_directory()
     package=planner.read('package');roles=package['artifact_roles']
     required={'narrative','source_inventory','coverage','resources','initial_state','operations','dependencies','branches_and_loops','reconstruction_inferences','lineage','controls_and_repeats','recovery','episode_inputs','asset_bindings','actor_projection','evaluator','unknown_inputs','verification'}
@@ -111,9 +111,19 @@ def validate():
     exported_meshes={x.get('name') for x in g['nodes'] if 'mesh' in x}
     check(partids<=exported_meshes,'export dropped authored geometry (including wires/labels): '+str(sorted(partids-exported_meshes)[:5]))
     bypart={p['id']:p for p in parts}
-    ray_receipt=json.loads((scene/'geometry/interaction_checks.json').read_text())
+    ray_receipt=json.loads((scene/'geometry/interaction_checks.json').read_bytes())
     check(ray_receipt['native_sha256']==hashlib.sha256((scene/'geometry/cooling_pilot.blend').read_bytes()).hexdigest(),'geometry ray check belongs to another scene')
     check(ray_receipt['passed'] and ray_receipt['usb_shell_open'],'failed authored cavity checks')
+    ring=next(i for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='angle_controls')['polarizer']
+    short_um,long_um=selected['optical_card']['spectral_windows']['FTIR_um']
+    low,high=ring['range_cm_1']
+    check(low<=1e4/long_um and high>=1e4/short_um and
+          any(s['id']==ring['source_id'] and s.get('sha256') for s in planner.read('source_inventory')['sources']),
+          'polarizer requires a source and coverage of the selected FTIR window')
+    polarizer=ray_receipt['polarizer_check']
+    check(polarizer['root']=='HARRICK_PWG_U1R' and polarizer['aperture_axis_open']
+          and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
+          and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
     jacks=ray_receipt['rtd_terminal_checks']
     check(len(jacks)==4 and {j['terminal'] for j in jacks}==set(RTD_PORTS) and
           all(j['bore_axis_open'] and 0<j['bore_depth_m']<math.inf for j in jacks),

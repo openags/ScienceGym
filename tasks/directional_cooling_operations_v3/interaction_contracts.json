@@ -696,10 +696,37 @@
       "support_transition": "specimen retained throughout angle/polarization adjustment",
       "preserve": "Configure angle/polarization before reference; any later change invalidates it",
       "recovery": "Return to supported configuration, re-read settings and acquire a fresh reference",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Harrick/SpectraTech variants and polarizer mounting/controls are unmodeled.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "HARRICK_PWG_U1R",
+          "part_ids": [
+            "HARRICK_PWG_U1R__slide_plate",
+            "HARRICK_PWG_U1R__rotation_ring",
+            "HARRICK_PWG_U1R__scale",
+            "HARRICK_PWG_U1R__index"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.",
+      "execution_qualified": false,
+      "polarizer": {
+        "step_id": "ANGLE_MOUNT.07",
+        "basis": "inferred_selection",
+        "source_id": "PWG_U1R_SHEET",
+        "range_cm_1": [
+          285,
+          5000
+        ],
+        "clear_aperture_mm": 22,
+        "mechanical_range_deg": [
+          0,
+          360
+        ],
+        "incidence_plane_calibration": null,
+        "installed_clearance_verified": false
+      }
     },
     {
       "id": "acquisition_ui",

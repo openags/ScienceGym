@@ -1046,14 +1046,14 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **ANGLE_MOUNT.06 · manipulation** — Release the angle lock if adjustable, set the bound incidence angle and resecure the lock
   Basis: `reconstruction_inference` · `INF_ANGLE_MOUNT`.
-  Completion observation: Angle is read before the reference; the fixed 12-degree accessory is checked rather than adjusted
+  Completion observation: Verify the actual incidence angle before the reference. The nominal ERA-12G name does not establish 12 degrees
   Contact: angle lock/scale and polarizer mount/scale. Tool: adjustment tool and optics-mount gripper.
   Support: specimen retained throughout angle/polarization adjustment.
   Preserve: Configure angle/polarization before reference; any later change invalidates it.
   Recovery: Return to supported configuration, re-read settings and acquire a fresh reference.
-- **ANGLE_MOUNT.07 · manipulation** — Install or rotate the selected polarizer to the bound s or p orientation and retain its mount
+- **ANGLE_MOUNT.07 · manipulation** — Secure a compatible polarizer and rotate its ring using the calibrated mapping to s or p
   Basis: `reconstruction_inference` · `INF_ANGLE_MOUNT`.
-  Completion observation: Polarization relative to the incidence plane is checked before the reference
+  Completion observation: Check polarization against the incidence plane before the reference. A mechanical dial reading alone is insufficient
   Contact: angle lock/scale and polarizer mount/scale. Tool: adjustment tool and optics-mount gripper.
   Support: specimen retained throughout angle/polarization adjustment.
   Preserve: Configure angle/polarization before reference; any later change invalidates it.
@@ -1065,7 +1065,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 **Unresolved interaction geometry:**
 
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
-- `angle_controls`: Harrick/SpectraTech variants and polarizer mounting/controls are unmodeled.
+- `angle_controls`: Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_accessory`: Exact holders/locators and all angular accessories remain unqualified or absent.
 - `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.

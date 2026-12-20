@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 819 named parts across 12 assemblies.
+The current Blender build contains 848 named parts across 13 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -19,7 +19,7 @@ beside the repository. To change the parent folder, set
 `SCIENCEGYM_ASSET_BUILD_ROOT` before building and validating the v3 task.
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
-MuJoCo model `geometry/keithley2000_rtd.xml`.
+MuJoCo models `geometry/keithley2000_rtd.xml` and `geometry/harrick_pwg_u1r.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -29,6 +29,27 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Harrick PWG-U1R with an exposed rotation ring and fixed index](../../docs/instruments/cooling-pwg-u1r.png)
+
+The [Harrick PWG-U1R](https://harricksci.com/wire-grid-polarizer/) is a
+standalone reconstruction option. Its [data sheet](https://harricksci.com/content/Data_Sheet_Wire_Grid_Polarizer.pdf)
+specifies a 22 mm aperture, 360° holder and 5000–285 cm⁻¹ range. Plate
+dimensions, ring geometry, graduations and mechanical resistance are
+estimates. The optical element is visual only. The paper's polarizer
+identity and joint fit with the Nicolet 6700 and angular accessories
+remain unverified.
+
+```sh
+python assets/cooling_scene_assets_v2/manual_polarizer.py --exercise-ring
+```
+
+Two force-limited contacts rotate the ring on a stationary slide and
+release it. `evidence/polarizer_turn.json` records rotation, contact forces,
+penetration and free drift. The sensor `mechanical_angle_rad` measures +Y
+rotation. A clockwise quarter-turn moves the zero mark to the right and
+puts 270° under the fixed pointer. Assigning s or p requires an independent
+optical reference to the incidence plane.
 
 ![Keithley 2000 with separate SENSE and INPUT ports and four removable plugs](../../docs/instruments/cooling-keithley-2000.png)
 

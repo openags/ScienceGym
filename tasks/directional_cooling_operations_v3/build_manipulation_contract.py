@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS
 import json
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ from interaction_geometry import TC_CHANNEL_PINS, PIN_SIGNALS, SENSOR_LAYOUT
 
 
 def read(name, base=HERE):
-    return json.loads((base / (name + '.json')).read_text())
+    return json.loads((base / (name + '.json')).read_bytes())
 
 
 def write(name, value, base=HERE):
@@ -32,6 +32,7 @@ SELECT = {
     'bath_fill': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block'])],
     'cal_block': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block', 'immersion_RTD'])],
     'bath_ui': [(['THERMO_A25_AC150_HYPOTHESIS'], ['controller_key', 'controller_key.001', 'controller_key.002', 'controller_key.003', 'controller_key.004'])],
+    'angle_controls': [(['HARRICK_PWG_U1R'], POLARIZER_PARTS)],
     'rtd_meter': [(['KEITHLEY_2000'], RTD_PARTS)],
     'daq_terminals': [(['MCC_USB_TC'], ['pin_%02d'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_wire_entry'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_screw'%n for pair in TC_CHANNEL_PINS for n in pair])],
     'probe_attachment': [(['COOLER_THERMAL_MAP'], ['probe_contact_'+s[0] for s in SENSOR_LAYOUT])],
@@ -69,7 +70,7 @@ MISSING = {
     'ftir_connections': 'Selected DTGS detector interface and purge arrangement need actual-model checks.',
     'optical_reference': 'Angular reference/holder and DRA reference layout require verification.',
     'optical_sample': 'Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.',
-    'angle_controls': 'Harrick/SpectraTech variants and polarizer mounting/controls are unmodeled.',
+    'angle_controls': 'Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.',
     'acquisition_ui': 'Per-instrument software/button interface and input tool are not implemented.',
     'ambient_mount': 'Ambient RTD, ventilated shield and mast/fixture are absent.',
     'weather_mount': 'HOBO variant, sensor mounts and logger connectors are absent.',
@@ -99,6 +100,10 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    byid['angle_controls']['polarizer'] = dict(
+        step_id='ANGLE_MOUNT.07', basis='inferred_selection', source_id='PWG_U1R_SHEET',
+        range_cm_1=[285,5000], clear_aperture_mm=22, mechanical_range_deg=[0,360],
+        incidence_plane_calibration=None, installed_clearance_verified=False)
     byid['rtd_meter']['four_wire'] = dict(
         basis='inferred_selection', source_id='DMM_MANUAL', locator='Figures 2-1 and 2-6',
         reference='calibration_card.reference_id', mode='front_four_wire_resistance',
@@ -186,7 +191,7 @@ def build():
             lines += ['- `'+i+'`: '+MISSING[i] for i in o['manipulation_interface_ids']]
         for loop in o.get('iteration_contracts',[]):
             lines += ['', 'Iteration `'+loop['id']+'`: '+loop['items']+'. Body: '+', '.join(loop['body_step_ids'])+'. '+loop['rule']+'.']
-    (HERE/'MANIPULATION_REVIEW.md').write_text('\n'.join(lines)+'\n')
+    (HERE/'MANIPULATION_REVIEW.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     update_revision_metadata()
     return dict(interfaces=len(interfaces),manual_steps=sum('interaction' in s for o in ops for s in o['reference_steps']),
         interfaces_with_partial_geometry=sum(bool(i['asset_variants']) for i in interfaces),

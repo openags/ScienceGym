@@ -8,7 +8,7 @@ from validate_manipulation import asset_directory, checked_scene_parts
 HERE=Path(__file__).resolve().parent
 OLD=HERE.parent/'directional_cooling_operations_v2'
 SCHEMA='sciencegym.directional_cooling.v3'
-def get(n,base=HERE): return json.loads((base/(n+'.json')).read_text())
+def get(n,base=HERE): return json.loads((base/(n+'.json')).read_bytes())
 def put(n,d,base=HERE):
     base.mkdir(parents=True,exist_ok=True)
     (base/(n+'.json')).write_text(json.dumps(d,indent=2,ensure_ascii=True)+'\n')
@@ -26,6 +26,7 @@ EQUIPMENT=[
  ('UVVIS','Agilent Cary 5000 with DRA-2500','Main Methods: optical properties','OPT_HEMISPHERICAL','manual_photo_reconstruction_with_inferred_accessory_details',['AGILENT_CARY_5000']),
  ('FTIR','Thermo Nicolet 6700 with PIKE Mid-IR IntegratIR','Main Methods: optical properties','OPT_HEMISPHERICAL','photo_reconstruction_with_inferred_envelope_and_DTGS_variant',['THERMO_NICOLET_6700']),
  ('ANGLE_12','Harrick Scientific 12 degree specular reflection accessory','SI Note 3','OPT_ANGULAR','exact_accessory_variant_unresolved',[]),
+ ('POLARIZER', 'Harrick PWG-U1R', 'Reconstruction candidate for SI Note 3', 'OPT_ANGULAR', 'standalone_rotating_slide_plate', ['HARRICK_PWG_U1R']),
  ('ANGLE_VAR','Spectra-Tech variable-angle accessory','SI Note 3','OPT_ANGULAR','exact_accessory_variant_unresolved',[]),
  ('SOLAR_TRACKER','EKO STR-32G','Main Methods: solar measurement','ENVIRONMENT','manual_reconstruction_mount_inferred',['EKO_STR_32G']),
  ('DNI','EKO MS-56 pyrheliometer','Main Methods: solar measurement','ENVIRONMENT','unbuilt',[]),
@@ -99,6 +100,11 @@ def main():
         {'id':'HEATER_CATALOG','url':URL['HEATER_CATALOG'],'access':'web_tool_text','sha256':None,'review':'KHR-2 diameter 2 inches; exact historical watt-density/part ordering needs confirmation','redistributed':False},
         {'id':'SMU_CAD','url':URL['SMU_CAD'],'sha256':'0265ca4b56b7170296f9855139bc74dccb33c50260351f2bb22f7bf356e02119','access':'retrieved_zip_directory_inspected','review':'Contains 2400/2410 STEP files, not 2425; rejected as exact-model CAD','redistributed':False},
     ]
+    source += [
+        {'id': 'PWG_U1R_SHEET', 'url': 'https://cdn11.bigcommerce.com/s-eur4mqjvvd/content/Data_Sheet_Wire_Grid_Polarizer.pdf', 'retrieved_file_name': 'pwg_u1r.pdf', 'sha256': '084c29dfbc30d3addf3709dced8f5bbb454c79f4a5c3d192a413db8249b05c91', 'pages': 2, 'access': 'retrieved', 'review': 'Page 1. PWG-U1R is a 0 to 360 degree polarizer on a slide plate. A 22 mm clear aperture and 285 to 5000 cm^-1 range do not establish installation or s/p calibration.', 'review_date': '2026-12-20', 'redistributed': False},
+        {'id': 'ERA_SHEET', 'url': 'https://cdn11.bigcommerce.com/s-eur4mqjvvd/content/Data_Sheet_ERA_Specular_Reflection_Accessories.pdf', 'retrieved_file_name': 'harrick_era.pdf', 'sha256': '3f00ee951c9e019d45169c7c1f7a7ae5bfbf8140ad585d3ec739734d27f1dc54', 'pages': 1, 'access': 'retrieved', 'review': 'Page 1. ERA-12G lists 12.5 degrees. Neither this part nor its optional polarizer mount certifies the reported 12 degree configuration.', 'review_date': '2026-12-20', 'redistributed': False},
+        {'id': 'ERA_PRODUCT', 'url': 'https://harricksci.com/specular-reflection-accessory-12/', 'access': 'web_tool_text', 'sha256': None, 'review': 'ERA-12G title gives 12 degrees while the features list starts at 12.5 degrees.', 'review_date': '2026-12-20', 'redistributed': False},
+    ]
     put('source_inventory',{'schema_version':SCHEMA,'sources':source,'main_text_and_SI_complete':True,
         'other_materials':{'peer_review':'Listed by publisher; no additional experimental procedure used','experimental_video':'No video listed in inspected article supplement list','raw_data':'Article says available on request; not requested or obtained','source_code':'No executable historical robot program supplied'},
         'limits':'A review statement describes only the sections actually inspected. Vendor sources are not all fully read. No source PDF is bundled.'})
@@ -107,7 +113,7 @@ def main():
         'denominators':{'major_physical_branch_definitions':11,'reviewed_figure_obligations':13,'additional_method_or_note_obligations':3,'operation_definitions':len(ops),'reference_substeps':sum(len(o['reference_steps']) for o in ops),'physically_executed_branches':0},
         'whole_paper_scientific_replication':False,'coverage_rule':'All physical families and nonphysical source obligations are mapped. This is design coverage, not execution or complete quantitative reproducibility.'})
     equipment=[{'id':i,'identity':n,'paper_locator':loc,'used_by_branch':b,'geometry_status':s,'scene_roots':r,'exact_serial_and_configuration_known':False,'physics_validated':False} for i,n,loc,b,s,r in EQUIPMENT]
-    source_map={'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
+    source_map={'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
     for e in equipment:e['researched_source_ids']=source_map.get(e['id'],[])
     put('resources',{'schema_version':SCHEMA,'equipment':equipment,'material_cards':'material_cards.json',
         'tools':[{'id':i,'purpose':p,'identity_basis':'selected_reconstruction','execution_requires_qualified_selection':True} for i,p in [('caliper','dimensions and layer inspection'),('film_jig','support fragile film edges and establish gap'),('supported_carrier','transport without touching optical surfaces'),('cutting_fixture','retain copper, PE, foam and acrylic blanks'),('fastener_driver','frame and accessory fasteners'),('wire_stripper_and_driver','retain, terminate and inspect sensor wiring'),('coating_station','support, mask, coat and cure disks'),('storage_supports','retain distinct accepted and rejected samples')]],

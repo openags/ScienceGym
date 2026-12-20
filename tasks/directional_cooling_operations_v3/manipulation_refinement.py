@@ -167,8 +167,8 @@ def replacements():
             m("optical_accessory", "When the accessory differs, support it, release its connections and retainers, and return it to its stand", "Removed accessory has a supported location; matching accessory remains seated", "installed accessory differs from required accessory"),
             m("optical_accessory", "Seat and secure the Harrick12 or SpectraTech variable-angle accessory appropriate to this incidence angle", "Actual locating interface and accessory identity match the required route"),
             m("optical_sample", "Seat and retain the identified white or black specimen at the declared optical plane", "Specimen face, holder seating and incidence datum are observed"),
-            m("angle_controls", "Release the angle lock if adjustable, set the bound incidence angle and resecure the lock", "Angle is read before the reference; the fixed 12-degree accessory is checked rather than adjusted"),
-            m("angle_controls", "Install or rotate the selected polarizer to the bound s or p orientation and retain its mount", "Polarization relative to the incidence plane is checked before the reference"),
+            m("angle_controls", "Release the angle lock if adjustable, set the bound incidence angle and resecure the lock", "Verify the actual incidence angle before the reference. The nominal ERA-12G name does not establish 12 degrees"),
+            m("angle_controls", "Secure a compatible polarizer and rotate its ring using the calibrated mapping to s or p", "Check polarization against the incidence plane before the reference. A mechanical dial reading alone is insufficient"),
             p("Record accessory, angle and polarization as one configuration revision", "Any later adjustment requires a new reference"),
         ],
         "ANGLE_REFERENCE": [

@@ -14,6 +14,7 @@ ASSET_PACKAGE = Path('../../assets/cooling_scene_assets_v2')
 RTD_PORTS = ('input_hi','sense_hi','input_lo','sense_lo')
 RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
+POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
 
 
 def asset_directory():
@@ -50,6 +51,7 @@ def checked_scene_parts():
     interfaces = json.loads((HERE / 'interaction_contracts.json').read_bytes())['interfaces']
     required = {p for i in interfaces for v in i['asset_variants'] for p in v['part_ids']}
     required.update('KEITHLEY_2000__'+part for part in RTD_PARTS)
+    required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
     missing = required - ids
@@ -94,6 +96,16 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    controls=byid['angle_controls']
+    ring=controls['polarizer']
+    step=next(s for op in ops if op['id']=='ANGLE_MOUNT' for s in op['reference_steps'] if s['id']=='ANGLE_MOUNT.07')
+    check(step['interaction']['interface_id']=='angle_controls' and ring['step_id']==step['id']
+          and ring['source_id']=='PWG_U1R_SHEET' and ring['basis']=='inferred_selection'
+          and ring['incidence_plane_calibration'] is None and ring['installed_clearance_verified'] is False,
+          'standalone polarizer does not establish incidence, s/p alignment or installed clearance')
+    required={'HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS}
+    check(any(v['root_id']=='HARRICK_PWG_U1R' and set(v['part_ids'])==required
+              for v in controls['asset_variants']), 'incomplete polarizer binding')
     meter=byid['rtd_meter']
     wiring=meter['four_wire']
     check(wiring['basis']=='inferred_selection' and wiring['source_id']=='DMM_MANUAL'

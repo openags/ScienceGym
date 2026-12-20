@@ -31,7 +31,7 @@ class ManipulationTests(unittest.TestCase):
         self.bindings=planner.read('asset_bindings')
         self.terminals=planner.read('daq_terminal_contract')
         self.sensors=planner.read('sensor_installation')
-        self.parts=json.loads((asset_directory()/'parts.json').read_text())['parts']
+        self.parts=json.loads((asset_directory()/'parts.json').read_bytes())['parts']
         self.coverage=planner.read('manipulation_coverage')
     def validate(self):
         return validate_contract(self.ops,self.interfaces,self.bindings,self.terminals,self.sensors,self.parts,self.coverage)
@@ -41,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_mechanical_dial_is_not_a_polarization_calibration(self):
+        ring=next(i for i in self.interfaces['interfaces'] if i['id']=='angle_controls')['polarizer']
+        ring['incidence_plane_calibration']={'s':0,'p':90}
+        self.rejects()
     def test_unassigned_terminal_cannot_borrow_adjacent_entry(self):
         first, second = self.terminals['terminals'][:2]
         first['wire_entry_part_id'] = second['wire_entry_part_id']

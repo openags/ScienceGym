@@ -13,6 +13,19 @@ class SelectedInputs(unittest.TestCase):
         self.assertEqual(len(values),14)
         self.assertEqual(values['allocation_card']['specimen_ids'],['white','black'])
         self.assertFalse(self.profile['whole_paper_physics_validated'])
+    def test_full_optical_card_is_order_independent(self):
+        optics=self.profile['cards']['optical_card']
+        for key in ('angles','polarizations'):
+            optics[key]['value'].reverse()
+        self.assertEqual(episode_inputs.validate(self.profile)['optical_card']['polarizations'],['p','s'])
+    def test_partial_band_nominal_accessory_and_dial_are_not_complete_measurements(self):
+        for key,value in [('spectral_windows',{'UVVIS_nm':[300,2500],'FTIR_um':[2.5,20]}),
+                          ('angles',[12.5,30,40,50,60,70,80]),('angles',[12,30]),
+                          ('polarizations',[0,90]),('polarizations',['s'])]:
+            profile=copy.deepcopy(self.profile)
+            profile['cards']['optical_card'][key]['value']=value
+            with self.subTest(field=key,value=value),self.assertRaises(episode_inputs.InputError):
+                episode_inputs.validate(profile)
     def test_missing_value_and_false_provenance_rejected(self):
         for mutation in ['missing','provenance','qualification']:
             p=copy.deepcopy(self.profile);row=p['cards']['scene_card']['robot_limits']

@@ -15,6 +15,7 @@ SOURCE = Path(__file__).resolve().parent
 sys.path.insert(0, str(SOURCE))
 from interaction_geometry import BUILD, SENSOR_LAYOUT, PIN_SIGNALS
 from keithley2000 import build_meter
+from manual_polarizer import build_polarizer
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -392,6 +393,7 @@ cooling('COOLER_FIXED_BAND',(1.65,0,0),fixed=True)
 cooling('COOLER_THERMAL_MAP',(2.15,0,0),thermal=True)
 keithley('KEITHLEY_2425',(-.24,.85,0))
 build_meter(globals(),(.92,.85,0))
+build_polarizer(globals(),(1.20,1.70,0))
 usb_tc((.08,.74,0))
 bath((.53,1.03,0))
 exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())
