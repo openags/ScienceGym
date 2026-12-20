@@ -21,6 +21,19 @@ class ContractTests(unittest.TestCase):
  def test_closeout_all_routes_and_outcomes(self):
   for fid in c.FIXTURE_IDS:
    f=c.fixture(fid);self.assertEqual([e['operation_id'] for e in f['events'][-4:]],['R15_O01','R15_O02','R15_O03','R15_O04'])
+ def test_rheometry_sweeps_and_independent_table(self):
+  f=c.fixture('R06:METADATA_OK')
+  records={r['operation_id']:r for r in f['registry'].values()}
+  sweeps=records['R06_O03']['payload']['constituent_lineages']
+  self.assertEqual(sweeps,records['R06_O04']['payload']['constituent_lineages'])
+  self.assertEqual({s['material_id'] for s in sweeps},{'CY_9:10','PDMS_50:1'})
+  for key in ('sample_id','batch_id','sweep_id'):
+   self.assertEqual(len({s[key] for s in sweeps}),2)
+  self.assertTrue(all(s['droplet_id']==s['spot_id']=='not_applicable:rheometry' for s in sweeps))
+  self.assertFalse(records['R06_O05']['payload']['constituent_lineages'])
+  events=f['events']
+  events.insert(0,events.pop(4))
+  self.assertTrue(c.evaluate(events,f['registry'],f['fixture_id'])['contract_passed'])
  def test_unknown_fixture(self):self.rejects(c.fixture,'R99:METADATA_OK')
  def test_event_extra_payload(self):
   f=c.fixture('R09:METADATA_OK');f['events'][0]['success']=True;self.rejects(c.evaluate,f['events'],f['registry'],f['fixture_id'])

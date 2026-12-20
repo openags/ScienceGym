@@ -32,7 +32,10 @@ def verify(root=ROOT):
  ck('conflicts map to real operations',all(x['operation_ids'] and set(x['operation_ids'])<=set(op) and x['scope_tags'] for x in c))
  ck('conflict backlinks exact',all(set(x['conflict_ids'])=={k['id'] for k in c if x['id'] in k['operation_ids']} for x in o))
  ck('qualification backlinks exact',all(set(x['unknown_ids'])=={k['id'] for k in u if x['id'] in k['operation_ids']} for x in o))
- ck('operation materials scoped to route',all(x['material_ids'] and set(x['material_ids'])<=set(routes[x['route_id']]['material_ids']) for x in o))
+ ck('operation materials scoped to route',all(x['material_ids'] and set(x['material_ids'])<=set(routes[x['route_id']]['material_ids']) for x in o if x['id']!='R06_O05'))
+ table=op['R06_O05']
+ ck('literature comparison independent of local specimens',table['required_record_type']=='literature_modality_context' and table['source_evidence_ids']==['E15'] and table['material_ids']==[] and table['constituent_lineage_required'] is False and not table['predecessor_operation_ids'] and not table['requires_route_outputs_from'])
+ ck('rheology included in campaign archive','R06' in routes['R15']['depends_on']==load('dependencies.json')['routes']['R15'])
  ck('detection limit material isolated',op['R11_O06']['material_ids']==['PDMS_30:1'] and op['R11_O05']['material_ids']==['CY_5:6','CY_9:10'])
  ck('mandatory control guards',all({'G_AUTHORITY','G_LINEAGE','G_QUALIFICATION','G_SOURCE_SCOPE','G_SCALE','G_NO_CONTROL'}<=set(x['guard_ids']) for x in o))
  ck('unknowns map to real operations',all(x['safe_closeout_exception'] is True and set(x['operation_ids'])<=set(op) for x in u))

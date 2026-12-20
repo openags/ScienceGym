@@ -36,9 +36,17 @@ class ContractTests(unittest.TestCase):
   x=self.r['R04'];x['context']['branch_id']='B03';self.ctx['branch_id']='B03'
   with self.assertRaises(c.GuardError):c.contact(x,self.ctx)
  def test_qualified_treatment_complete(self):
-  x=self.r['R04'];x.update(method='qualified_service_treatment',material_identity='approved-material',sds_review_id='sds',application_service_id='service',cleanup_policy_id='cleanup',closed_qualified_service=True);self.assertTrue(c.contact(x,self.ctx))
+  x=self.r['R04'];x.update(method='qualified_service_treatment',material_identity='approved-material',sds_review_id='sds',application_service_id='service',cleanup_policy_id='cleanup',closed_qualified_service=True)
+  for sites in (None,[],['beam_bottom_support'],['beam_foot'],['beam_foot','beam_foot']):
+   with self.subTest(sites=sites),self.assertRaises(c.GuardError):
+    c.contact(dict(x,treated_interfaces=sites),self.ctx)
+  both=['beam_foot','beam_bottom_support']
+  for sites in (both,both[::-1]):
+   self.assertTrue(c.contact(dict(x,treated_interfaces=sites),self.ctx))
+  with self.assertRaises(c.GuardError):
+   c.contact(dict(x,method='no_treatment_approved',treated_interfaces=both),self.ctx)
  def test_qualified_treatment_missing_identity(self):
-  x=self.r['R04'];x.update(method='qualified_service_treatment',material_identity=None,sds_review_id='sds',application_service_id='service',cleanup_policy_id='cleanup',closed_qualified_service=True)
+  x=self.r['R04'];x.update(method='qualified_service_treatment',treated_interfaces=['beam_bottom_support','beam_foot'],material_identity=None,sds_review_id='sds',application_service_id='service',cleanup_policy_id='cleanup',closed_qualified_service=True)
   with self.assertRaises(c.GuardError):c.contact(x,self.ctx)
  def test_aborted_loading_only_retained(self):
   x=self.r['R09'];x['frames']=x['frames'][:1];x['expected_frame_ids']=['f0'];x['machine_event_ids']=['m0'];x.update(aborted=True,failure_id='failure',partial_data_retained=True);self.assertTrue(c.acquisition(x,self.ctx))

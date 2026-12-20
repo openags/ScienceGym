@@ -1431,14 +1431,13 @@
       "status": "AUTHORED_SYMBOLIC_CONTRACT",
       "route_id": "R06",
       "source_evidence_ids": [
-        "E05",
-        "E15"
+        "E05"
       ],
       "step_origin": "independently_authored_robot_task_design",
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "rheometer_specimen_geometry_age",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
+      "required_context": "Record all applicable lineage_contract.context_keys. Mark inapplicable fields with a reason. Register a separate rheometry specimen for each of PDMS 50:1 and CY 9:10. Link each to its own formulation batch, geometry and age record. Do not infer reuse of a coated slide or a step-strain specimen.",
       "predecessor_operation_ids": [],
       "requires_route_outputs_from": [
         "R03"
@@ -1483,14 +1482,13 @@
       "status": "AUTHORED_SYMBOLIC_CONTRACT",
       "route_id": "R06",
       "source_evidence_ids": [
-        "E05",
-        "E15"
+        "E05"
       ],
       "step_origin": "independently_authored_robot_task_design",
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "rheometer_calibration_and_schedule",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
+      "required_context": "Record all applicable lineage_contract.context_keys. Mark inapplicable fields with a reason. Mount each specimen separately in the qualified rheometer. Record the actual strain amplitude against the reported 1% reference, temperature and approved angular-frequency schedule. Plot limits do not supply the schedule.",
       "predecessor_operation_ids": [
         "R06_O01"
       ],
@@ -1535,14 +1533,13 @@
       "status": "AUTHORED_SYMBOLIC_CONTRACT",
       "route_id": "R06",
       "source_evidence_ids": [
-        "E05",
-        "E15"
+        "E05"
       ],
       "step_origin": "independently_authored_robot_task_design",
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "raw_rheology_and_limits",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
+      "required_context": "Record all applicable lineage_contract.context_keys. Mark inapplicable fields with a reason. Keep one acquisition ledger per specimen and sweep. At each angular frequency record the matched storage and loss moduli, viscosity, measurement units and instrument limits. Preserve missing or unresolved points.",
       "predecessor_operation_ids": [
         "R06_O02"
       ],
@@ -1586,14 +1583,13 @@
       "status": "AUTHORED_SYMBOLIC_CONTRACT",
       "route_id": "R06",
       "source_evidence_ids": [
-        "E05",
-        "E15"
+        "E05"
       ],
       "step_origin": "independently_authored_robot_task_design",
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "observed_or_unobserved_crossover",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
+      "required_context": "Use the matched storage and loss moduli from a single R06_O03 sweep and specimen. For a viscous-to-elastic transition, SI Note 2 (pp. 12–13) requires G′(ω) = G″(ω) and dG′/dω < dG″/dω at that frequency. Preserve the slope method, uncertainty, measured interval and any plateau. Distinguish a resolved transition from no observed crossing and insufficient evidence. Neither of the latter two yields a relaxation time. Keep R05 step-strain fits separate.",
       "predecessor_operation_ids": [
         "R06_O03"
       ],
@@ -1636,17 +1632,14 @@
       "status": "AUTHORED_SYMBOLIC_CONTRACT",
       "route_id": "R06",
       "source_evidence_ids": [
-        "E05",
         "E15"
       ],
       "step_origin": "independently_authored_robot_task_design",
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "literature_modality_context",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
-      "predecessor_operation_ids": [
-        "R06_O04"
-      ],
+      "required_context": "SI Table 1 source and literature comparison only. No local specimen, rheometer sweep or droplet is a parent of this record.",
+      "predecessor_operation_ids": [],
       "requires_route_outputs_from": [],
       "conflict_ids": [],
       "unknown_ids": [
@@ -1675,11 +1668,8 @@
         "G_NO_CONTROL",
         "G_CALIBRATION"
       ],
-      "material_ids": [
-        "PDMS_50:1",
-        "CY_9:10"
-      ],
-      "constituent_lineage_required": true
+      "material_ids": [],
+      "constituent_lineage_required": false
     },
     {
       "id": "R07_O01",
@@ -3873,7 +3863,7 @@
       "source_is_robot_protocol": false,
       "evidence_role": "independent_scoped_record",
       "required_record_type": "immutable_raw_failure_annotation_manifest",
-      "required_context": "all lineage_contract.context_keys applicable to this scoped instance; absent data must be explicit not_applicable with reason",
+      "required_context": "Record all applicable lineage_contract.context_keys. Mark inapplicable fields with a reason. Archive raw data, exclusions, annotations, source versions and derived-result hashes. For whole-paper coverage include each R06 sweep and its crossover assessment, keeping the literature comparison separate. A held or missing sweep remains explicit and never blocks custody or safe closeout.",
       "predecessor_operation_ids": [
         "R15_O02"
       ],

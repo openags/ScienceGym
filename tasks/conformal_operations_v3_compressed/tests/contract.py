@@ -62,6 +62,13 @@ def contact(p,c):
  if method=='qualified_service_treatment':
   for k in ['material_identity','sds_review_id','application_service_id','cleanup_policy_id']:ident(p.get(k))
   need(p.get('closed_qualified_service') is True,'closed treatment service required')
+  if c['branch_id']=='B02':
+   # F05 identifies both interfaces, without specifying an application order.
+   contacts=p.get('treated_interfaces')
+   need(type(contacts) is list and 'beam_bottom_support' in contacts and 'beam_foot' in contacts,
+        'foot treatment requires the bottom support and foot interfaces')
+ else:
+  need(p.get('treated_interfaces',[])==[],'no-treatment record cannot claim a treated interface')
  if c['branch_id']=='B03':need(p.get('bridge_treatment_policy_id') is not None and text(p['bridge_treatment_policy_id']),'bridge cannot inherit foot treatment policy')
  need(p.get('unknown_powder_handling') is False,'unidentified powder blocked');return True
 

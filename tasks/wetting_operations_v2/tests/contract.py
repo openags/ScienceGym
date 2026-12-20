@@ -140,13 +140,32 @@ def retry_lineage(before,after):
  require(before['previous_failure_id']==after['previous_failure_id'],'prior failure must remain linked');return {'prior_failure_retained':True,'physical_retry_executed':False}
 def fixture(fid):
  require(type(fid) is str and fid in FIXTURE_IDS,'evaluator-selected known fixture required');route,out=fid.split(':');ctx={k:fid+':'+k for k in CONTEXT};ctx['route_id']=route;ctx['material_id']=BRANCHES[route]['family_scope'][0] if len(BRANCHES[route]['family_scope'])==1 else 'MULTI';ctx['sample_id']=fid+':campaign_bundle_not_specimen';ctx['scope_tags']=sorted({s for c in CONFLICTS.values() if route in c['route_ids'] for s in c['scope_tags']})
+ if route=='R06':
+  ctx['spot_id']=ctx['droplet_id']='not_applicable:rheometry'
  events=[];registry={};last=None
  def add(op,role=None,payload=None):
   nonlocal last
   n=len(events)+1;eid=fid+':E'+str(n);rid=fid+':REC'+str(n);data={'synthetic_only':True,'physical_qualified':False,'physical_execution':False,'source_outcome_used':False,'status':out,'record_type':OPS[op]['required_record_type']}
   if payload:data.update(payload)
-  data['constituent_lineages']=[{'material_id':m,'sample_id':fid+':'+m+':sample','spot_id':fid+':'+m+':spot','droplet_id':fid+':'+m+':droplet','preparation_ancestry':route_ancestors(op[:3],m.split('_')[0]),'synthetic_only':True,'independent_specimen_count':None} for m in OPS[op]['material_ids']]
-  record={'evidence_id':rid,'operation_id':op,'context':deepcopy(ctx),'role':role or OPS[op]['evidence_role'],'depends_on':[last] if last else [],'payload':data};registry[rid]=record;events.append({'event_id':eid,'operation_id':op,'evidence_id':rid});last=rid
+  materials=BRANCHES[route]['material_ids'] if route=='R06' and op.startswith('R15') else OPS[op]['material_ids']
+  data['constituent_lineages']=[]
+  for m in materials:
+   prefix=fid+':'+m
+   item={'material_id':m,'sample_id':prefix+':sample','preparation_ancestry':route_ancestors(op[:3],m.split('_')[0]),'synthetic_only':True,'independent_specimen_count':None}
+   if route=='R06':
+    item.update(batch_id=prefix+':batch',spot_id=ctx['spot_id'],droplet_id=ctx['droplet_id'])
+    if op in ('R06_O03','R06_O04'):item['sweep_id']=prefix+':sweep'
+   else:item.update(spot_id=prefix+':spot',droplet_id=prefix+':droplet')
+   data['constituent_lineages'].append(item)
+  parents=[last] if last else []
+  if op=='R06_O05':
+   parents=[]
+   data['upstream_ancestry']=[]
+  if route=='R06' and op=='R15_O01':
+   parents=[k for k,v in registry.items() if v['operation_id']!='R06_O05'][-1:]
+  if route=='R06' and op=='R15_O03':
+   parents.extend(k for k,v in registry.items() if v['operation_id']=='R06_O05')
+  record={'evidence_id':rid,'operation_id':op,'context':deepcopy(ctx),'role':role or OPS[op]['evidence_role'],'depends_on':parents,'payload':data};registry[rid]=record;events.append({'event_id':eid,'operation_id':op,'evidence_id':rid});last=rid
  if route!='R15':
   operations=BRANCHES[route]['route_operation_ids']
   count=1 if out=='QUALIFICATION_HOLD' else max(1,len(operations)//2) if out=='DATA_HOLD' else len(operations)
