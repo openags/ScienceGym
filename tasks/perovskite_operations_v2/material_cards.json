@@ -420,7 +420,20 @@
       },
       "unknown_ids": [
         "U06"
-      ]
+      ],
+      "S14a": {
+        "MA_salt": "MAI",
+        "legend_labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "label_unit": null,
+        "scope": "Displayed trace labels only. SI Fig. S14a does not explicitly map every label to a stock volume or unit. S14b is the separate LiCl/MACl series."
+      }
     },
     "NMR_OPERANDO": {
       "evidence_ids": [
@@ -457,7 +470,12 @@
         ],
         "duration_h": 24,
         "interval_min": 15,
-        "reported_points": 96
+        "reported_points": 96,
+        "nucleus": "1H",
+        "sequence": "pseudo-2D",
+        "flip_deg": 90,
+        "pulse_us": 25,
+        "endpoint_convention": "U15 unresolved"
       },
       "scans": {
         "1H": 1,
@@ -482,7 +500,16 @@
       "unknown_ids": [
         "Q08",
         "U15"
-      ]
+      ],
+      "lock": "d6-DMSO deuterium",
+      "reference_H_ppm": 2.5,
+      "reference_C_ppm": 39.51,
+      "indirect_Xi_MHz": {
+        "11B": 32.083974,
+        "207Pb": 20.920599
+      },
+      "volume_scope": "2 ml describes precursor preparation. The amount loaded into each sapphire tube remains unspecified.",
+      "tube_fill_ml": null
     },
     "NMR_GENERAL": {
       "evidence_ids": [
@@ -520,13 +547,22 @@
         "direct_points": 2048,
         "acquisition_s": 0.21,
         "mixing_s": 0.3,
-        "recycle_delay_s": 2
+        "recycle_delay_s": 2,
+        "phase_sensitive": true,
+        "purge_before_D1": true
       },
       "software_reported": [
         "MestreNova 14.2.1",
         "TopSpin 4.2.0"
       ],
-      "software_execution": false
+      "software_execution": false,
+      "room_temperature_probe_mm": 5,
+      "reference_C_ppm": 39.52,
+      "indirect_Xi_MHz": {
+        "11B": 32.083974,
+        "31P": 40.480747
+      },
+      "reference_scope": "Room-temperature Methods, p10. Use the NMR_OPERANDO references for variable-temperature and time-dependent samples. The two reported carbon values belong to different setups."
     },
     "HBA": {
       "evidence_ids": [
@@ -555,7 +591,14 @@
       "nucleus": "31P",
       "scans": 16,
       "temperature": "room",
-      "interpretation": "relative chemical-shift comparison only"
+      "interpretation": "relative chemical-shift comparison only",
+      "external_reference": {
+        "PPA_stock_ml": 0.15,
+        "DMSO_ml": 0.4,
+        "ionic_liquid": null
+      },
+      "PPA_stock_solvent": "d6-DMSO",
+      "comparison": "Measure the external PPA tube separately. Report each mixture shift relative to PPA using linked 31P records. The 31P zero reference and this comparison tube have different roles."
     },
     "NMR_CONTROLS": {
       "evidence_ids": [

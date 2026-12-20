@@ -3932,7 +3932,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -3962,7 +3964,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -3985,7 +3989,7 @@
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Bind actual variant and solvent identity; target and control require distinct parent lots.",
+        "Bind the selected branch, parent lot, solvent and additive identity. For S1 and S2 read ionic_liquid_mol_percent_by_identity. In these two screens keep MACl at 20 mol% for all groups. The control receives no ionic liquid. Each treated group uses only its named salt at 0.6 mol%. Never add it on top of a preselected target mixture. Other series use their own dose cards.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -3995,7 +3999,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4025,7 +4031,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4055,7 +4063,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4086,7 +4096,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4116,7 +4128,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4147,7 +4161,9 @@
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
       ],
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "unknown_ids": [
         "U06"
@@ -4477,7 +4493,7 @@
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Bind actual variant and solvent identity; target and control require distinct parent lots.",
+        "Bind the deuterated operando parent formulation, group and separate lot. Preserve Q08 on the target. Neither the spin recipe nor the model stock resolves the reported concentration discrepancy.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -4944,12 +4960,12 @@
       "kind": "hands_on",
       "location_id": "chemical_service",
       "preconditions": [
-        "deuterated operando or model solution cartridge",
+        "deuterated operando precursor cartridge",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Verify the stage-specific condition card and prior receipt.",
+        "Match the deuterated parent and group to the assigned operando preparation.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -5034,7 +5050,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "Preserve the mock dissolution receipt with the parent lot and reserve the aliquot for tube loading.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -13980,7 +13996,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14013,7 +14030,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14037,7 +14055,7 @@
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Select condition-specific solutes/solvent; apply only relevant card. Unreported preparation remains unresolved, not auto-filled.",
+        "Select the assigned model condition. Substitute MAI for MACl for the iodide comparison. Keep MACl out of the self-dilution series and use its own 0.5 ml volume. Keep S14b LiCl/MACl separate from the MAI panel. For alternative controls use only the corresponding NMR_CONTROLS row. Preserve unresolved concentrations.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -14049,7 +14067,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14082,7 +14101,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14115,7 +14135,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14149,7 +14170,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14182,7 +14204,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14216,7 +14239,8 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "unknown_ids": [
         "Q11",
@@ -14292,12 +14316,12 @@
       "kind": "hands_on",
       "location_id": "preparation",
       "preconditions": [
-        "model or operando solution with assigned aliquot",
+        "model-solution cartridge or dissolved sealed NMR solution",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Load sealed solution token and tube; service records parent aliquot, final-volume card and tube type. No transfer of real liquids.",
+        "Read the parent cartridge, aliquot ID, tube ID and assigned assay. Use 10 mm sapphire for operando temperature or time series and 5 mm for model interactions. Preserve assay-specific unknowns for other tubes. Do not treat preparation volume as tube fill.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -14382,7 +14406,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "Save the sealed tube receipt with the actual parent aliquot and volume status. For self-dilution pair each stock aliquot with the corresponding concentration by index. Use the 0.6 ml total only for the interaction recipe and its stated substitutions.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -14481,7 +14505,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14512,7 +14539,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14528,12 +14558,12 @@
       "kind": "hands_on",
       "location_id": "NMR_station",
       "preconditions": [
-        "labelled sealed model tube",
+        "sealed labelled NMR tube",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Select 1H, 13C, 11B, 31P or 207Pb from condition; register reference, tune/read ready, acquire, save nucleus/reference and spectrum. No magnetic-system manipulation by robot.",
+        "Bind the sealed tube to its assigned nucleus, reference and assay. Use the room-temperature setup for model interactions and HBA. HBA uses 31P and its own comparison card. For S27 require separate 207Pb and 11B assignments as applicable, retaining unresolved sample mappings.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -14546,7 +14576,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14577,7 +14610,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14608,7 +14644,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14627,7 +14666,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "Record the mock ready receipt and save the selected-nucleus spectrum, reference and tube ID. For S15 link each 16-scan room-temperature 31P spectrum to the separate PPA reference record before computing relative shifts. Keep a missing reference explicit.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -14640,7 +14679,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14671,7 +14713,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14703,7 +14748,10 @@
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "unknown_ids": [],
       "provenance": {
@@ -14778,12 +14826,12 @@
       "kind": "hands_on",
       "location_id": "NMR_station",
       "preconditions": [
-        "operando sapphire tube",
+        "sealed labelled NMR tube",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "For each temperature, register condition, wait for 600 s equilibrium proxy, acquire assigned nuclei, append thermal history. 207Pb subwindows retain retuning events.",
+        "Check the 10 mm sapphire tube, nonspinning setting, operando reference and ordered temperature card. Reserve one tube per formulation across steps.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -14871,7 +14919,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "At each registered temperature wait for the 600 s mock equilibration receipt, then collect and save the assigned spectra. Record retuning for each 207Pb subwindow. Append the thermal history to the same tube.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -15026,12 +15074,12 @@
       "kind": "hands_on",
       "location_id": "NMR_station",
       "preconditions": [
-        "operando sapphire tube at assigned condition",
+        "sealed labelled NMR tube",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Equilibrate, acquire each of 96 registered time points; preserve 15 min cadence convention and baseline/final 207Pb acquisitions. Time compression must be declared.",
+        "Verify the assigned 10 mm sapphire tube and the formulation-temperature pair. Bind an explicit clock card for 96 points, retaining the unresolved endpoint convention U15.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -15134,7 +15182,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "After the 600 s equilibration receipt, retain a baseline 207Pb record, the 96 timestamped 1H points at 15 min spacing and the 24 h 207Pb record. Keep missing intervals visible and preserve Q05 on S12. Do not count a 207Pb endpoint as another proton time point.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -15294,12 +15342,12 @@
       "kind": "hands_on",
       "location_id": "NMR_station",
       "preconditions": [
-        "assigned solution tube",
+        "same tube with selected-nucleus spectrum",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Choose the assigned sequence and record axes, nucleus, scans and sample ID. Source does not supply every assignment run/sample mapping; keep it unresolved.",
+        "Check the same tube ID and its preceding spectrum. Bind the assigned COSY, HSQC or HMBC sequence and preserve unresolved sample assignments.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -15387,7 +15435,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "Record axes, nuclei, scan and point counts per issued sequence. Link each raw 2D record to the same tube and its 1D spectrum.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -15534,12 +15582,12 @@
       "kind": "hands_on",
       "location_id": "NMR_station",
       "preconditions": [
-        "assigned model or target tube",
+        "sealed labelled NMR tube",
         "inputs seated"
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Register comparison condition, reference, mixing time and sequence card; acquire full spectrum, retain zoom as a view of same record, not a new replicate.",
+        "Check the solution family, tube identity, phase-sensitive sequence, mixing time and reference. Keep the MACl model series with 1 mol% additive separate from the target PPS.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -15630,7 +15678,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "Save one full 2D grid for each mock acquisition. Link S16a to S16c and S16b to S16d as zooms of their own parent records. Keep each S17 counterion distinct. Never count a zoom as another acquisition.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -15783,7 +15831,7 @@
       ],
       "actions": [
         "Read all object IDs and condition card; verify state and substrate/formulation compatibility",
-        "Register separate oven-dried tube proxy and dissolution/sonication receipt; add PPA token after the ionic-liquid solution token. Reference tube has no ionic liquid.",
+        "Check the selected HBA group and separate 5 mm tube ID. The PPA reference requires no ionic-liquid token.",
         "Record unresolved-source flags; no replacement numeric parameters may be silently invented"
       ],
       "postconditions": [
@@ -15871,7 +15919,7 @@
         "job running"
       ],
       "actions": [
-        "Await mock completion; acquire all stage-specific loop/checkpoint events described in the service card, retain their timestamps and quality flags",
+        "For each mixture, verify the mock transfer to an oven-dried tube and dissolution by sonication before the PPA addition event. For the external reference, record only the PPA stock and DMSO tokens. Preserve each sealed tube ID.",
         "Save raw mock observation, consumed-token/output receipt and irreversible history; paper values are never automatic output"
       ],
       "postconditions": [
@@ -15934,7 +15982,7 @@
         "Record residual material and spent tokens; verify station empty and ready for reset"
       ],
       "postconditions": [
-        "HBA comparison tube"
+        "sealed labelled NMR tube"
       ],
       "recovery": [
         "Stop the affected action, preserve object state and invalid attempt, use the registered recovery policy; no unearned reset or silent substitution."
@@ -22935,13 +22983,15 @@
       "input_state": "separate formulation tokens",
       "output_state": "spin precursor cartridge",
       "evidence_ids": [
-        "CELL"
+        "CELL",
+        "S1",
+        "S2"
       ],
       "condition_card_ids": [
         "SPIN_PPS"
       ],
       "irreversible": true,
-      "task_specific_actions": "Bind actual variant and solvent identity; target and control require distinct parent lots.",
+      "task_specific_actions": "Bind the selected branch, parent lot, solvent and additive identity. For S1 and S2 read ionic_liquid_mol_percent_by_identity. In these two screens keep MACl at 20 mol% for all groups. The control receives no ionic liquid. Each treated group uses only its named salt at 0.6 mol%. Never add it on top of a preselected target mixture. Other series use their own dose cards.",
       "unknown_ids": [
         "U06"
       ],
@@ -22979,7 +23029,7 @@
         "NMR_OPERANDO"
       ],
       "irreversible": true,
-      "task_specific_actions": "Bind actual variant and solvent identity; target and control require distinct parent lots.",
+      "task_specific_actions": "Bind the deuterated operando parent formulation, group and separate lot. Preserve Q08 on the target. Neither the spin recipe nor the model stock resolves the reported concentration discrepancy.",
       "unknown_ids": [
         "Q08"
       ],
@@ -23006,7 +23056,7 @@
       "id": "SONICATE_NMR",
       "title": "Dissolve NMR solution proxy",
       "station": "chemical_service",
-      "input_state": "deuterated operando or model solution cartridge",
+      "input_state": "deuterated operando precursor cartridge",
       "output_state": "dissolved sealed NMR solution",
       "evidence_ids": [
         "NMR"
@@ -23015,7 +23065,7 @@
         "NMR_OPERANDO"
       ],
       "irreversible": true,
-      "task_specific_actions": "",
+      "task_specific_actions": "Match the deuterated parent and group to the assigned operando preparation. After mock start: Preserve the mock dissolution receipt with the parent lot and reserve the aliquot for tube loading.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels."
     },
@@ -23760,14 +23810,15 @@
       "evidence_ids": [
         "NMR",
         "N1",
-        "S27"
+        "S27",
+        "S14"
       ],
       "condition_card_ids": [
         "NMR_MODEL",
         "NMR_CONTROLS"
       ],
       "irreversible": true,
-      "task_specific_actions": "Select condition-specific solutes/solvent; apply only relevant card. Unreported preparation remains unresolved, not auto-filled.",
+      "task_specific_actions": "Select the assigned model condition. Substitute MAI for MACl for the iodide comparison. Keep MACl out of the self-dilution series and use its own 0.5 ml volume. Keep S14b LiCl/MACl separate from the MAI panel. For alternative controls use only the corresponding NMR_CONTROLS row. Preserve unresolved concentrations.",
       "unknown_ids": [
         "Q11",
         "U13"
@@ -23778,17 +23829,18 @@
       "id": "NMR_ALIQUOT",
       "title": "Load NMR tube proxy",
       "station": "preparation",
-      "input_state": "model or operando solution with assigned aliquot",
+      "input_state": "model-solution cartridge or dissolved sealed NMR solution",
       "output_state": "sealed labelled NMR tube",
       "evidence_ids": [
         "NMR"
       ],
       "condition_card_ids": [
         "NMR_MODEL",
-        "NMR_OPERANDO"
+        "NMR_OPERANDO",
+        "NMR_CONTROLS"
       ],
       "irreversible": true,
-      "task_specific_actions": "Load sealed solution token and tube; service records parent aliquot, final-volume card and tube type. No transfer of real liquids.",
+      "task_specific_actions": "Read the parent cartridge, aliquot ID, tube ID and assigned assay. Use 10 mm sapphire for operando temperature or time series and 5 mm for model interactions. Preserve assay-specific unknowns for other tubes. Do not treat preparation volume as tube fill. After mock start: Save the sealed tube receipt with the actual parent aliquot and volume status. For self-dilution pair each stock aliquot with the corresponding concentration by index. Use the 0.6 ml total only for the interaction recipe and its stated substitutions.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels."
     },
@@ -23796,20 +23848,26 @@
       "id": "NMR_1D",
       "title": "Acquire one-dimensional model NMR",
       "station": "NMR_station",
-      "input_state": "labelled sealed model tube",
+      "input_state": "sealed labelled NMR tube",
       "output_state": "same tube with selected-nucleus spectrum",
       "evidence_ids": [
         "NMR",
         "F3",
         "S14",
-        "S27"
+        "S27",
+        "S15",
+        "N1",
+        "T2"
       ],
       "condition_card_ids": [
         "NMR_GENERAL",
-        "NMR_MODEL"
+        "NMR_MODEL",
+        "NMR_OPERANDO",
+        "HBA",
+        "NMR_CONTROLS"
       ],
       "irreversible": false,
-      "task_specific_actions": "Select 1H, 13C, 11B, 31P or 207Pb from condition; register reference, tune/read ready, acquire, save nucleus/reference and spectrum. No magnetic-system manipulation by robot.",
+      "task_specific_actions": "Bind the sealed tube to its assigned nucleus, reference and assay. Use the room-temperature setup for model interactions and HBA. HBA uses 31P and its own comparison card. For S27 require separate 207Pb and 11B assignments as applicable, retaining unresolved sample mappings. After mock start: Record the mock ready receipt and save the selected-nucleus spectrum, reference and tube ID. For S15 link each 16-scan room-temperature 31P spectrum to the separate PPA reference record before computing relative shifts. Keep a missing reference explicit.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels."
     },
@@ -23817,7 +23875,7 @@
       "id": "NMR_VT",
       "title": "Acquire variable-temperature NMR series",
       "station": "NMR_station",
-      "input_state": "operando sapphire tube",
+      "input_state": "sealed labelled NMR tube",
       "output_state": "temperature-exposed tube and spectra",
       "evidence_ids": [
         "NMR",
@@ -23827,7 +23885,7 @@
         "NMR_OPERANDO"
       ],
       "irreversible": true,
-      "task_specific_actions": "For each temperature, register condition, wait for 600 s equilibrium proxy, acquire assigned nuclei, append thermal history. 207Pb subwindows retain retuning events.",
+      "task_specific_actions": "Check the 10 mm sapphire tube, nonspinning setting, operando reference and ordered temperature card. Reserve one tube per formulation across steps. After mock start: At each registered temperature wait for the 600 s mock equilibration receipt, then collect and save the assigned spectra. Record retuning for each 207Pb subwindow. Append the thermal history to the same tube.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels.",
       "acquisition_or_manipulation_loop": {
@@ -23862,7 +23920,7 @@
       "id": "NMR_TIME",
       "title": "Acquire time-dependent NMR series",
       "station": "NMR_station",
-      "input_state": "operando sapphire tube at assigned condition",
+      "input_state": "sealed labelled NMR tube",
       "output_state": "aged tube with timestamped spectra",
       "evidence_ids": [
         "NMR",
@@ -23874,7 +23932,7 @@
         "NMR_OPERANDO"
       ],
       "irreversible": true,
-      "task_specific_actions": "Equilibrate, acquire each of 96 registered time points; preserve 15 min cadence convention and baseline/final 207Pb acquisitions. Time compression must be declared.",
+      "task_specific_actions": "Verify the assigned 10 mm sapphire tube and the formulation-temperature pair. Bind an explicit clock card for 96 points, retaining the unresolved endpoint convention U15. After mock start: After the 600 s equilibration receipt, retain a baseline 207Pb record, the 96 timestamped 1H points at 15 min spacing and the 24 h 207Pb record. Keep missing intervals visible and preserve Q05 on S12. Do not count a 207Pb endpoint as another proton time point.",
       "unknown_ids": [
         "Q05",
         "U15"
@@ -23892,7 +23950,7 @@
       "id": "NMR_2D",
       "title": "Acquire assignment-support two-dimensional NMR",
       "station": "NMR_station",
-      "input_state": "assigned solution tube",
+      "input_state": "same tube with selected-nucleus spectrum",
       "output_state": "tube with COSY/HSQC/HMBC data",
       "evidence_ids": [
         "NMR",
@@ -23902,7 +23960,7 @@
         "NMR_GENERAL"
       ],
       "irreversible": false,
-      "task_specific_actions": "Choose the assigned sequence and record axes, nucleus, scans and sample ID. Source does not supply every assignment run/sample mapping; keep it unresolved.",
+      "task_specific_actions": "Check the same tube ID and its preceding spectrum. Bind the assigned COSY, HSQC or HMBC sequence and preserve unresolved sample assignments. After mock start: Record axes, nuclei, scan and point counts per issued sequence. Link each raw 2D record to the same tube and its 1D spectrum.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels."
     },
@@ -23910,7 +23968,7 @@
       "id": "EXSY",
       "title": "Acquire exchange NMR",
       "station": "NMR_station",
-      "input_state": "assigned model or target tube",
+      "input_state": "sealed labelled NMR tube",
       "output_state": "tube with EXSY spectrum",
       "evidence_ids": [
         "NMR",
@@ -23921,7 +23979,7 @@
         "NMR_GENERAL"
       ],
       "irreversible": false,
-      "task_specific_actions": "Register comparison condition, reference, mixing time and sequence card; acquire full spectrum, retain zoom as a view of same record, not a new replicate.",
+      "task_specific_actions": "Check the solution family, tube identity, phase-sensitive sequence, mixing time and reference. Keep the MACl model series with 1 mol% additive separate from the target PPS. After mock start: Save one full 2D grid for each mock acquisition. Link S16a to S16c and S16b to S16d as zooms of their own parent records. Keep each S17 counterion distinct. Never count a zoom as another acquisition.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels.",
       "acquisition_or_manipulation_loop": {
@@ -23934,7 +23992,7 @@
       "title": "Prepare hydrogen-bond comparison proxy",
       "station": "chemical_service",
       "input_state": "ionic-liquid/PPA or external-reference tokens",
-      "output_state": "HBA comparison tube",
+      "output_state": "sealed labelled NMR tube",
       "evidence_ids": [
         "NMR",
         "S15"
@@ -23943,7 +24001,7 @@
         "HBA"
       ],
       "irreversible": true,
-      "task_specific_actions": "Register separate oven-dried tube proxy and dissolution/sonication receipt; add PPA token after the ionic-liquid solution token. Reference tube has no ionic liquid.",
+      "task_specific_actions": "Check the selected HBA group and separate 5 mm tube ID. The PPA reference requires no ionic-liquid token. After mock start: For each mixture, verify the mock transfer to an oven-dried tube and dissolution by sonication before the PPA addition event. For the external reference, record only the PPA stock and DMSO tokens. Preserve each sealed tube ID.",
       "unknown_ids": [],
       "completion_rule": "Matching job completion and public safe-release receipt required; object state changes only through the service, never by editing labels."
     },

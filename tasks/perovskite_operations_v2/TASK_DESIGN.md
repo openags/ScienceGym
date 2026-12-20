@@ -120,7 +120,7 @@ Evidence: [CELL: Small-area device fabrication; PDF 8](https://www.nature.com/ar
 
 Source families: B03, B07.
 
-Condition package: {"MACl_mol_percent": 20, "ionic_liquid_mol_percent": 0.6, "ionic_liquids": ["none (control)", "[Im]Cl", "[Dmim]Cl", "[C1SCNmim]Cl", "[Bmim]Cl", "[Cmmim]Cl", "[Bcmim]Cl"]}.
+Condition package: {"MACl_mol_percent": 20, "ionic_liquids": ["none (control)", "[Im]Cl", "[Dmim]Cl", "[C1SCNmim]Cl", "[Bmim]Cl", "[Cmmim]Cl", "[Bcmim]Cl"], "ionic_liquid_mol_percent_by_identity": {"none (control)": 0, "[Im]Cl": 0.6, "[Dmim]Cl": 0.6, "[C1SCNmim]Cl": 0.6, "[Bmim]Cl": 0.6, "[Cmmim]Cl": 0.6, "[Bcmim]Cl": 0.6}}.
 
 Reference route: Allocate sealed material portions → Ultrasonic cleaning proxy: acetone → Ultrasonic cleaning proxy: isopropanol → Ultrasonic cleaning proxy: deionized water → Prepare and store Ti stock proxy → Form compact Ti layer proxy → Rinse Ti plate proxy → Anneal Ti layer proxy → Prepare and store Sn stock proxy → Modify Ti layer with Sn proxy → Rinse modified plate proxy → Anneal modified compact layer proxy → Prepare PMMA:PCBM solution proxy → Spin PMMA:PCBM interface proxy → Anneal PMMA:PCBM interface → Prepare spin precursor proxy → Stir spin precursor proxy → Spin perovskite wet-film proxy → Rapid vacuum drying proxy → First perovskite anneal proxy → Second perovskite anneal proxy → Prepare PEAI solution proxy → Spin PEAI layer proxy → Prepare doped Spiro-OMeTAD solution proxy → Spin hole-transport layer proxy → Deposit MoO3 layer proxy → Deposit ITO layer proxy → Deposit Au layer proxy → Mount and calibrate photovoltaic station → Acquire forward electrical scan → Acquire reverse electrical scan → Stop and unload photovoltaic fixture.
 
@@ -136,7 +136,7 @@ Evidence: [CELL: Small-area device fabrication; PDF 8](https://www.nature.com/ar
 
 Source families: B03, B07.
 
-Condition package: {"MACl_mol_percent": 20, "ionic_liquid_mol_percent": 0.6, "ionic_liquids": ["none (control)", "[Bcmim]BF4", "[Bcmim]PF6", "[Bcmim]I", "[Bcmim]SCN"]}.
+Condition package: {"MACl_mol_percent": 20, "ionic_liquids": ["none (control)", "[Bcmim]BF4", "[Bcmim]PF6", "[Bcmim]I", "[Bcmim]SCN"], "ionic_liquid_mol_percent_by_identity": {"none (control)": 0, "[Bcmim]BF4": 0.6, "[Bcmim]PF6": 0.6, "[Bcmim]I": 0.6, "[Bcmim]SCN": 0.6}}.
 
 Reference route: Allocate sealed material portions → Ultrasonic cleaning proxy: acetone → Ultrasonic cleaning proxy: isopropanol → Ultrasonic cleaning proxy: deionized water → Prepare and store Ti stock proxy → Form compact Ti layer proxy → Rinse Ti plate proxy → Anneal Ti layer proxy → Prepare and store Sn stock proxy → Modify Ti layer with Sn proxy → Rinse modified plate proxy → Anneal modified compact layer proxy → Prepare PMMA:PCBM solution proxy → Spin PMMA:PCBM interface proxy → Anneal PMMA:PCBM interface → Prepare spin precursor proxy → Stir spin precursor proxy → Spin perovskite wet-film proxy → Rapid vacuum drying proxy → First perovskite anneal proxy → Second perovskite anneal proxy → Prepare PEAI solution proxy → Spin PEAI layer proxy → Prepare doped Spiro-OMeTAD solution proxy → Spin hole-transport layer proxy → Deposit MoO3 layer proxy → Deposit ITO layer proxy → Deposit Au layer proxy → Mount and calibrate photovoltaic station → Acquire forward electrical scan → Acquire reverse electrical scan → Stop and unload photovoltaic fixture.
 
@@ -246,6 +246,8 @@ Evidence: [SPIN_MODULE: Spin-coated eight-subcell module fabrication; PDF 8, 9](
 
 ### 6.13. Measure precursor variable-temperature stability (NMR_TEMPERATURE)
 
+For variable-temperature and time-course measurements, use the 10 mm sapphire tube and the operando reference (13C at 39.51 ppm). The room-temperature 5 mm setup uses 39.52 ppm. The reported 2 ml is the prepared solution volume. Tube fill remains unspecified. Bind conditions before the guard closes and record spectra after the mock job starts.
+
 Source families: B09.
 
 Condition package: {"groups": ["control", "target"], "temperature_C": [25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100]}.
@@ -313,7 +315,7 @@ Evidence: [NMR: NMR spectroscopy, model interactions, HBA, operando VT/time-depe
 
 Source families: B10, B11.
 
-Condition package: {"MA_salt": "MAI", "ionic_liquids": ["[Dmim]Cl", "[Bcmim]Cl"], "ratio_domain": "0–100% reported; exact SI S14 grid retained as unresolved unless explicitly issued"}.
+Condition package: {"MA_salt": "MAI", "ionic_liquids": ["[Dmim]Cl", "[Bcmim]Cl"], "ratio_domain": "Methods give 0–100% for the parent interaction series. The complete MAI ratio grid is unresolved.", "S14a_trace_labels": [0, 1, 2, 3, 4, 5]}.
 
 Reference route: Allocate sealed material portions → Prepare model-solution comparison proxy → Load NMR tube proxy → Acquire one-dimensional model NMR.
 
@@ -365,7 +367,7 @@ Reference route: Allocate sealed material portions → Prepare hydrogen-bond com
 
 Control/repetition: Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.
 
-Source/authored boundary: PPA shifts support a relative comparison only.
+Record the two mixtures and the external PPA comparison tube separately at room temperature (16 scans, 31P). The chemical-shift zero reference is distinct from the separately acquired PPA record. These shifts support a relative comparison only.
 
 Evidence: [NMR: NMR spectroscopy, model interactions, HBA, operando VT/time-dependent and EXSY measurements; PDF 10, 11](https://www.nature.com/articles/s41586-024-07228-z.pdf); [S15: Supplementary Figure S15; PDF 22](https://media.springernature.com/original/springer-static/esm/art:10.1038%2Fs41586-024-07228-z/MediaObjects/41586_2024_7228_MOESM1_ESM.pdf)
 
