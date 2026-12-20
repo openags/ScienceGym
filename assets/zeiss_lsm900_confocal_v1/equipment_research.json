@@ -4,7 +4,7 @@
   "device_type": "confocal_microscope",
   "commercial_model": "ZEISS LSM 900 on Axio Observer 7 with optional Airyscan 2",
   "manufacturer": "Carl Zeiss Microscopy GmbH",
-  "configuration": "Inverted stand with optional XY stage, binocular tube, right TFT and camera, left scanner. Airyscan 2 is a separate rack component. Workstation, rack chassis, laser, power unit, fiber and vibraplate excluded.",
+  "configuration": "Inverted stand with the mechanical stage 130x85 R/L (432016-9902-000), drive at right, and slide mounting frame K (451341-0000-000). Binocular tube, right TFT and camera, left scanner. Airyscan 2 is a separate rack component. Workstation, rack chassis, laser, power unit, fiber and vibraplate excluded.",
   "verification_status": "Nominal component dimensions only. Pose, assembled footprint, local features and access angle estimated. No physical or optical certification.",
   "official_specifications": {
     "source": "LSM 900 Product Information p.29, length / width / height in mm",
@@ -32,15 +32,21 @@
       650
     ],
     "orientation": "The scanner length lies along X. The stand length lies along Y. Relative placement estimated from the cover and system diagram.",
-    "stage": "Open insert with two short slide supports and one visible inverted objective below. Aperture, objective barrel, turret fit and accessory population illustrative.",
+    "stage": "The documented 160 x 110 mm stage opening accepts a seated K frame. The 159.6 x 109.6 mm insert, 54 x 50 mm clear aperture, parked retainer positions, red dot locations and objective clearance are estimates. Stage centered and objective lowered.",
     "carrier": "Transmitted illumination carrier hinged about -X. Rearward tilt documented. Pivot, 55 degree angle and handhold estimated. The generic door_mechanism export slot represents this carrier.",
     "controls": "Bilateral focus knobs, right ring of five programmable keys, TL/RL, standby, intensity wheel, condenser adjusters and optional TFT. Assignment labels schematic. No physical acquisition shortcut bank.",
     "software": "On-screen Load Position acts on the objective nosepiece. TFT image and ZEN workstation actions are not simulated.",
     "unverified": [
-      "Stage and objective travel, specimen fit and collision sweep",
+      "Stage and objective travel, retainer operation, tolerances and full collision sweep",
       "Control locations, actuation forces, tilt stops and interlocks",
       "Optical, detector and software performance"
     ]
+  },
+  "manual_loading": {
+    "starting_state": "Stage installed, red dots aligned and K frame seated. The manual describes diagonal pressure against the springs and reverse removal for the frame. Spring insertion and slide clamping are outside this model.",
+    "access": "Tilt the transmitted-light carrier rearward using the housing, support the tilt, then lift or replace the loose 76 x 26 mm slide across the frame. Tilting for clearance is a task choice. The manual requires it for stage installation and does not prescribe it for every slide exchange.",
+    "estimates": "Slide thickness 1 mm, mass 4.94 g. Carrier mass 0.65 kg, inertia, hinge friction and damping, housing contact patch, and slide friction are simulation estimates.",
+    "scope": "Only the carrier hinge and loose slide move. Retainers are shown parked in the visual mesh. The model has no clamp force, detent, scan motion, optical action or image acquisition."
   },
   "sources": [
     {
@@ -49,7 +55,11 @@
     },
     {
       "url": "https://asset-downloads.zeiss.com/catalogs/download/mic/85933b01-9d7e-4616-a07d-c502f5224d50/EN_IM_Axio_Observer_3-5-7_V02.pdf",
-      "evidence": "Axio Observer 3/5/7 instruction manual, Rev.2, pp.22-24,43,105,110,140-141. Stand controls, condenser carrier tilt, nosepiece and TFT."
+      "evidence": "Axio Observer 3/5/7 instruction manual, Rev.2, pp.22-24,43,45-47,105,110,140-141. Figs. 21 and 23 give the mechanical stage and opening. Sections 8.4 and 8.5 distinguish stage installation from K frame insertion. Page 43 describes returning the carrier."
+    },
+    {
+      "url": "https://asset-downloads.zeiss.com/catalogs/download/mic/3a8e2b42-6dc6-45f5-9dbe-ae81a7f245b8/EN_product-info_Axio-Observer_Bio.pdf#page=21",
+      "evidence": "Axio Observer Bio, System Overview p.21. Mechanical stage 432016-9902-000 and mounting frame K for 76 x 26 mm specimen slides 451341-0000-000. The diagram shows the two retainers without a clamping procedure."
     }
   ]
 }

@@ -1,9 +1,10 @@
-"""Build the LSM 900 on Axio Observer 7 enclosure as an isolated, metre-scale visual reference in Blender."""
+"""Build the LSM 900 / Observer 7 and a passive slide-loading model in metres."""
 from __future__ import annotations
 
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -408,17 +409,26 @@ for u,v,word in [(-.039,.016,"Home"),(-.039,-.012,"Settings"),(-.039,-.032,"Disp
                  (.039,.016,"Load"),(.039,-.012,"On"),(.039,-.032,"Focus")]:
     print_on(word,(.336+u,-.202-.0101*math.cos(a)-v*math.sin(a),
                    -.095-.0101*math.sin(a)+v*math.cos(a)),.004,W,rot=(math.pi/2+a,0,0))
-# XY stage with removable slide frame. Travel and frame dimensions are
-# provisional. The transparent opening is real empty space in the mesh.
+# Mechanical stage 130x85 R/L, fixed at centre. The K frame is already
+# seated. Its outer fit, sight opening and parked retainers are estimates.
+stage_parts=[]
+def deck(name,dims,pos,mat):
+    stage_parts.append((name,pos,dims))
+    box(name,dims,pos,mat,.0005)
+
+red=make_material('register_dot',(.84,.08,.09))
 for s in (-1,1):
-    box("stage_rail",(.341,.045,.022),(X,Y+s*.079,Z-.013),B)
-    box("stage_runner",(.355,.007,.007),(X,Y+s*.095,Z-.001),N)
-    box("stage_wing",(.109,.114,.021),(X+s*.116,Y,Z-.012),B)
-    box("insert_side",(.021,.113,.005),(X+s*.051,Y,Z-.0025),G)
-    box("insert_end",(.081,.042,.005),(X,Y+s*.0355,Z-.0025),G)
-    box("slide_ledge",(.012,.029,.004),(X+s*.034,Y,Z-.004),N)
-    for x in (-.052,.052):
-        cyl("insert_fastener",.002,.001,(X+x,Y+s*.041,Z),N)
+    deck(f"stage_rail_{s}",(.341,.046,.022),(X,Y+s*.078,Z-.011),B)
+    deck(f"stage_runner_{s}",(.355,.007,.007),(X,Y+s*.095,Z+.0035),N)
+    deck(f"stage_wing_{s}",(.09,.110,.022),(X+s*.125,Y,Z-.011),B)
+    deck(f"frame_K_side_{s}",(.0528,.1096,.005),(X+s*.0534,Y,Z-.0025),G)
+    deck(f"frame_K_end_{s}",(.054,.0298,.005),(X,Y+s*.0399,Z-.0025),G)
+    # Figured tabs stay parked outside the slide path. No clamp state.
+    box("parked_retainer",(.006,.032,.001),(X+s*.047,Y-.006,Z+.0005),N,
+        .0004,rot=(0,0,-s*.35))
+    cyl("retainer_base",.003,.0018,(X+s*.0415,Y-.021,Z+.0009),N)
+for x in (.075,.085):
+    cyl("frame_index",.0018,.0003,(X+x,Y+.050,Z+.00015),red)
 box("stage_drive",(.022,.094,.034),(.021,Y+.012,Z-.006),G)
 cyl("manual_XY_spindle",.009,.158,(X+.154,Y+.064,Z-.095),S)
 for z in (-.203,-.226):
@@ -591,11 +601,70 @@ barrier("lower_stand",(X,0,-.24),(.141,.595,.154))
 barrier("observation_head",(X,-.214,-.087),(.148,.15,.137))
 barrier("scanner",(-.2,.020,-.18),(.4,.255,.24))
 barrier("left_port",(.071,.020,-.223),(.153,.100,.089))
-barrier("objective",(X,Y,-.08),(.035,.035,.070))
-for s in (-1,1):
-    barrier(f"stage_rail_{s}",(X,Y+s*.058,Z-.013),(.341,.087,.022))
-    barrier(f"stage_side_{s}",(X+s*.106,Y,Z-.013),(.131,.029,.022))
-    barrier(f"slide_support_{s}",(X+s*.034,Y,Z-.004),(.012,.029,.004))
+barrier("pillar_below_bearing",(X,.219,-.105),(.154,.072,.190))
+for part in stage_parts:
+    barrier(*part)
+
+
+def loading_model():
+    def vec(v):
+        return ' '.join(f'{x:.10g}' for x in v)
+    def site(parent,name,p):
+        ET.SubElement(parent,'site',name=name,pos=vec(p),size='.001',rgba='0 0 0 0',group='4')
+    def surface(parent,name,kind,p,sz,**attrs):
+        ET.SubElement(parent,'geom',type=kind,name=name,pos=vec(p),size=vec(sz),
+                      group='3',rgba='0 0 0 0',solref='.0007 1',solimp='.999 .9999 .00001',**attrs)
+
+    model=ET.Element('mujoco',model='ZEISS_Observer_7_LSM_900')
+    ET.SubElement(model,'compiler',angle='radian')
+    ET.SubElement(model,'option',timestep='.0001',integrator='implicitfast')
+    assets=ET.SubElement(model,'asset')
+    world=ET.SubElement(model,'worldbody')
+    body=ET.SubElement(world,'body',name='observer')
+    arm=ET.SubElement(body,'body',name='transmitted_light_carrier',pos=vec(DOOR_ZERO))
+    ET.SubElement(arm,'joint',name='carrier_tilt',type='hinge',axis='-1 0 0',limited='true',
+                  range=vec((0,TRAVEL)),damping='.32',frictionloss='.08',solreflimit='.001 1')
+    ET.SubElement(arm,'inertial',mass='.65',pos='0 -.14 .175',diaginertia='.009 .006 .005')
+    for parent,parts in ((body,static),(arm,moving)):
+        for part in parts:
+            mesh=Path(part['obj'])
+            ET.SubElement(assets,'mesh',name=mesh.stem,file=mesh.name,inertia='shell')
+            ET.SubElement(parent,'geom',type='mesh',mesh=mesh.stem,rgba=vec(part['rgba']),
+                          group='2',mass='0',contype='0',conaffinity='0')
+    for p in boxes:
+        surface(body,p['name'],'box',p['pos'],p['half_size'])
+    # External clearance envelopes only. No internal optics or moving XY stage.
+    surface(body,'objective_housing','cylinder',(X,Y,-.085),(.017,.028))
+    surface(body,'objective_tip','cylinder',(X,Y,-.051),(.010,.006))
+    surface(arm,'arm_back','box',(0,0,.088),(.033,.022,.088))
+    surface(arm,'arm_top','box',(0,-.152,.248),(.048,.075,.064))
+    surface(arm,'front_grip','box',(0,-.235,.225),(.048,.008,.040))
+    surface(arm,'carrier_bridge','box',(0,-.109,.172),(.033,.083,.013))
+    surface(arm,'guide','box',(0,-.102,.117),(.0285,.018,.053))
+    surface(arm,'support','box',(0,-.147,.071),(.033,.060,.0075))
+    surface(arm,'condenser_housing','cylinder',(0,-.185,.111),(.039,.054))
+    surface(arm,'condenser_rim','cylinder',(0,-.185,.050),(.044,.007))
+    surface(arm,'condenser_end','cylinder',(0,-.185,.02725),(.023,.01575))
+    site(arm,'housing_push',(0,-.243,.240))
+    site(body,'slide_support',(X,Y,Z))
+    site(body,'top_entry',(X,Y,Z+.09))
+    site(body,'frame_red_dot',(X+.075,Y+.050,Z+.0003))
+    slide=ET.SubElement(world,'body',name='specimen_slide',pos=vec((X,Y,Z+.0005)))
+    ET.SubElement(slide,'freejoint',name='slide_free')
+    ET.SubElement(slide,'geom',name='slide_glass',type='box',size='.038 .013 .0005',
+                  mass='.00494',rgba='.35 .76 .82 .62',friction='.45 .003 .0001',
+                  solref='.0007 1',solimp='.999 .9999 .00001')
+    site(slide,'slide_center',(0,0,0))
+    sensors=ET.SubElement(model,'sensor')
+    ET.SubElement(sensors,'jointpos',name='tilt_rad',joint='carrier_tilt')
+    path=MUJOCO_DIR/'confocal_microscope.xml'
+    ET.indent(model)
+    ET.ElementTree(model).write(path,encoding='utf-8',xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint='carrier_tilt',passive=True,
+                support_site='slide_support',entry_site='top_entry',handle_sites=['housing_push'],
+                sample_port_local_m=[X,Y,Z],free_parts=['specimen_slide'],
+                scope='Tilt the illumination carrier and handle a loose slide on a seated K frame. No clamp, motor, optical or acquisition functions.')
+
 doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='confocal_microscope',
            commercial_model=ROOT_OBJ["commercial_model"],
            manual_source='assets/zeiss_lsm900_confocal_v1/equipment_research.json',
@@ -606,9 +675,10 @@ doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='confocal_m
            control_surface='stand controls, optional right TFT and ZEN workstation',
            control_outward_normal=[0,-math.cos(a),-math.sin(a)],
            normal_scope="TFT only. Stand buttons do not share one normal.",
-           sample_port_local_m=[X,Y,Z-.002],sample_entry_axis=[0,0,-1],
-           sample_interface='slide rests on two ledges, objective below',
-           verification="Static mesh only. No optics, actuated stage, TFT logic or mechanical test.",
+           sample_port_local_m=[X,Y,Z],sample_entry_axis=[0,0,-1],
+           sample_interface='76 x 26 mm slide across the K frame aperture, retainers parked',
+           operation_model=loading_model(),
+           verification="Manual loading proxy. Dimensions and mechanical response partly estimated.",
            door_mechanism=dict(kind='hinge',component='transmitted_light_carrier',joint_axis=[-1,0,0],
                                joint_range=[0,TRAVEL],entry_side='top',origin_local_m=DOOR_ZERO,
                                handle_closed_local_m=[X,-.022,.252],handle_type='housing estimate',

@@ -27,20 +27,30 @@
       "used_for": "4 sample racks (60-position rack for 16 mm OD tubes; 90 x 13 mm, 40 x 20 mm, 24 x 25 mm, 21 x 30 mm alternatives), up to 360 tubes, central standards rack (34 wells: 12 x 29 mm + 22 x 17 mm) + flowing rinse station, XYZ probe arm on rear tower; 600 W x 320 D (363 with pump) x 510 H mm"
     },
     {
-      "title": "LabCompare / distributor listing of Agilent SPS 4 specifications",
-      "url": "https://www.labcompare.com/10-Featured-Articles/ (Agilent SPS 4 Autosampler listing)",
-      "used_for": "Cross-check: 600 mm W, 320 mm D body (363 mm incl. built-in pump), 510 mm H, 13.5-15 kg"
+      "title": "Agilent SPS 4 Autosampler User’s Guide, pp. 39–41 (manual mirror)",
+      "url": "https://manualzz.com/doc/66964913/agilent-technologies-sps-4-user-manual",
+      "used_for": "Two sample bays on each side of the standards rack. Align rack feet with the location mat holes, press until the base is flush, and keep tubes vertical. The manual lists a 17 mm option for 60 positions. For this assembly the exact supplied part listing below governs tube OD."
+    },
+    {
+      "title": "Agilent SPS 4 sample rack, part number 6610025400",
+      "url": "https://www.agilent.com/store/en_US/Prod-6610025400/6610025400",
+      "used_for": "60 positions, nominal 15 mL, maximum tube OD 16 mm. No bore size or locating tolerances inferred from the part number."
+    },
+    {
+      "title": "Agilent 5800 and 5900 ICP-OES User's Guide, p. 20 Fig. 1 and p. 22",
+      "url": "https://icp-oes.help.agilent.com/en/Manuals/Agilent_5800-5900_UG_EN.pdf",
+      "used_for": "Left-side mains switch, lower front power button and upper right status LED. The ICP chassis is a closed approximation in the loading model. The earlier torch compartment proportions, pump position and service connectors are illustrative."
     }
   ],
   "real_dimensions": {
     "spectrometer_mm": {"width": 625.0, "depth": 740.0, "height": 887.0, "mass_kg": 90.0},
     "sps4_autosampler_mm": {"width": 600.0, "depth_body": 320.0, "depth_with_pump": 363.0, "height": 510.0, "mass_kg": 15.0},
     "shipping_crate_mm": {"width": 836.0, "depth": 889.0, "height": 1172.0, "mass_kg": 113.5},
-    "modelled_assembly_layout": "SPS 4 placed on the bench to the LEFT of the spectrometer (sample introduction / peristaltic pump / torch compartment are on the instrument's front-left), 25 mm gap, fronts aligned within 2 mm.",
+    "modelled_assembly_layout": "SPS 4 placed on the bench to the LEFT of the spectrometer (sample introduction / peristaltic pump / torch compartment are on the instrument's front-left), 25 mm gap, SPS 4 housing 2 mm behind main front face.",
     "assembly_envelope_mm": {"width": 1250.0, "depth": 740.0, "height": 887.0, "breakdown": "600 (SPS 4) + 25 gap + 625 (5900); depth governed by 5900 (740); height governed by 5900 (887)"}
   },
   "coordinate_frame": {
-    "units": "metres (1:1 in Blender, uniformly scaled for MuJoCo export)",
+    "units": "metres (1:1 in Blender and MuJoCo)",
     "axes": "right-handed, Z up, -Y = front (operator / robot side), X centred on assembly, bottom flush at -H/2",
     "spectrometer_x_range_m": [0.0, 0.625],
     "sps4_x_range_m": [-0.625, -0.025]
@@ -60,12 +70,20 @@
     "racks": "4 x 60-position racks (6 columns x 10 rows) for 16 mm OD tubes, plus centre standards (34-well) + rinse station module",
     "rack_footprint_mm": {"width": 118.0, "depth": 250.0, "top_above_bench": 194.54},
     "hole_pitch_mm": {"x": 18.5, "y": 23.0},
-    "hole_diameter_mm": 16.5,
+    "estimated_visual_bore_diameter_mm": 17.0,
     "deck_top_above_bench_mm": 90.375,
     "sample_tube": "16 mm OD x 125 mm polypropylene (10-15 mL)",
     "sample_port": "Rack 1 (leftmost), row 1 (front), column 3 - left empty as the robot tube-drop position; probe arm parked over the central rinse station so the port is unobstructed from +Z"
   },
-  "console_buttons_note": "The real 5900 is operated from ICP Expert software (PC) and has a front status indicator; the power switch is on the left side. For ScienceGym robot interaction, a 4-key proxy console (PLASMA / CAL / RUN / STOP mapped to ICP Expert Plasma On, Calibrate, Start Run, Stop/Plasma Off) plus an emissive status display are placed on the lower right front panel, proud at the frontmost -Y plane with zero overhead overhang. Key pitch 50 mm (1:1).",
+  "passive_loading": {
+    "scope": "Uncovered SPS 4. Leftmost rack and one empty tube are independent free bodies. Other loaded racks, standards and rinse station remain fixed. The probe is parked above rinse. No powered motion, liquid handling, plasma, optics, interlock or ICP control simulation.",
+    "path": "Align the four estimated feet with the left bay recesses and lower the rack vertically until its underside rests on the location mat. Lift vertically to clear the feet before transferring. Insert a tube upright through both guide plates to the floor, then withdraw along the same axis.",
+    "sites": "entry_r1_c1 through entry_r10_c6 are rack-local, with front row first and columns numbered from the left by the model. The tube starts at r1_c5. The default target r1_c3 is empty. The front and rear edges are references on the rack, not additional handles.",
+    "estimates": "The 6 by 10 layout, pitch, deck and plate heights, rack size and tube length are reconstructed. Guide collisions use 17 mm clear square openings at the two plate heights. Visual apertures are circular. Tube contact uses the external cylinder. Other loaded bays have conservative envelopes.",
+    "estimated_locator_geometry_mm": {"four_centres_abs_xy_from_rack_centre": [47, 114], "square_foot_width": 6, "projection": 4, "square_socket_width": 8, "socket_depth": 6},
+    "estimated_dynamics": {"empty_rack_kg": 0.265, "empty_tube_kg": 0.006, "sliding_friction": 0.45, "inertia": "estimated diagonal values in SI within MJCF"},
+    "control_surface": "ICP Expert software functions have no mechanical keys. Front power key, status indicator and mains rocker are visual only."
+  },
   "rear_io": "Argon and purge (N2/Ar) gas inlets, cooling water in/out (to Agilent recirculating chiller), IEC/hard-wired mains, Ethernet (instrument-PC LAN), accessory/SPS 4 comms, exhaust fan grilles; exhaust duct collar on top above torch compartment",
   "materials": {
     "body": "pearl-white powder-coated steel/ABS covers with charcoal-grey lower fascia, Agilent blue accents",

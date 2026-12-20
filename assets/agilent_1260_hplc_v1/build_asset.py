@@ -667,6 +667,111 @@ for name,objs in parts.items():
         # Raised printed marks are recessed within the bounding envelope.
         if ((hi-lo)-Vector((.396,d,h))).length>2.e-6:
             raise ValueError((name,lo,hi))
+def export_operation():
+    """G7129A with two removable 66-place G7129-60010 drawers, sampler parked."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{x:.11g}" for x in values)
+
+    root=ET.Element("mujoco",model="infinity_ii_g7129a")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="stack")
+
+    def contact(body,name,pos,size,**kw):
+        ET.SubElement(body,"geom",name=name,type="box",pos=vec(pos),size=vec(size),
+                      group="3",rgba="0 0 0 0",solref=".001 1",
+                      solimp=".995 .999 .00005",friction=".24 .0002 .00001",**kw)
+
+    def attach(name,body,offset=(0,0,0)):
+        for part in submeshes[name]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          pos=vec(-Vector(offset)),mass="0",contype="0",conaffinity="0",group="2")
+        for i,item in enumerate(contacts[name]):
+            half=item["half_size"].copy()
+            if item["name"].startswith("rib_"):
+                half[0]=.0012
+            elif item["name"].startswith("strip_"):
+                half[1]=.0012
+            contact(body,f"{name}_{i}_{item['name']}",Vector(item['pos'])-Vector(offset),half)
+
+    for name in MODULES:
+        attach(name,base)
+    attach("bottles",base)
+    for name,pivot in HINGES.items():
+        direction=-1 if name=="door_left" else 1
+        width=.150 if direction==-1 else .242
+        x=-direction*(width/2-.001)
+        body=ET.SubElement(base,"body",name=name,pos=vec(pivot))
+        ET.SubElement(body,"joint",name=name+"_angle",type="hinge",axis=vec((0,0,direction)),
+                      limited="true",range=vec((0,OPEN)),damping=".018",frictionloss=".012")
+        mass=.19 if direction==-1 else .3
+        ix=mass*.196**2/12
+        iz=mass*width**2/12
+        ET.SubElement(body,"inertial",pos=vec((x,-.003,-.019)),mass=str(mass),
+                      diaginertia=vec((ix,ix+iz,iz)))
+        attach(name,body)
+        for i,z in enumerate((.051,.225)):
+            contact(body,f"{name}_lip{i}",(x,.002,z-pivot[2]),(width/2,.003,.010))
+        edge=(2*x+direction*.003,.002,-.019)
+        contact(body,name+"_pull",edge,(.003,.003,.092))
+        ET.SubElement(body,"site",name=name+"_grip",pos=vec(edge),size=".002",group="4")
+
+    # The manual requires lifting the front before taking a drawer out (pp. 63–64).
+    # A one-axis slide would prevent that motion. The drawer rests on the shelf.
+    for name,x in TRAYS.items():
+        centre=Vector((x,-.1175,.064))
+        tray=ET.SubElement(world,"body",name=name,pos=vec(centre))
+        ET.SubElement(tray,"freejoint",name=name+"_free")
+        ET.SubElement(tray,"inertial",mass=".24",pos="0 0 0",diaginertia=".00088 .00025 .00109")
+        attach(name,tray,centre)
+        # Chamfer the rib intersections to make open octagonal seats with
+        # 13.6 mm across flats. All wells share this one grid and one floor.
+        half=.008*math.sqrt(2)-.0068
+        for r in range(7):
+            for col in range(12):
+                xx=(r-3)*.016
+                yy=-.210+col*.016
+                dx=.002 if r in (0,6) else 0.
+                dy=.003 if col==0 else 0.
+                a=half-(dx+dy)/math.sqrt(2)
+                contact(tray,f"{name}_corner_{r}_{col}",
+                        (xx-math.copysign(dx,xx),yy+.1175+dy,.0045),(a,a,.0115),
+                        quat=".92387953 0 0 .38268343")
+        for slot,pos in well_centers.items():
+            if slot.startswith(name+"-"):
+                ET.SubElement(tray,"site",name=slot,pos=vec(Vector(pos)-centre),
+                              size=".0005",group="4")
+        ET.SubElement(tray,"site",name=name+"_grip",pos=vec(Vector((x,-.221,.065))-centre),
+                      size=".001",group="4")
+
+    # One empty 2 mL vial in P2. P1 is free for loading through the left door.
+    origin=Vector(well_centers["P2-A1"])+Vector((0,0,.016))
+    vial=ET.SubElement(world,"body",name="vial",pos=vec(origin))
+    ET.SubElement(vial,"freejoint",name="vial_free")
+    ET.SubElement(vial,"inertial",mass=".004",pos="0 0 0",diaginertia="4e-7 4e-7 9e-8")
+    ET.SubElement(vial,"geom",name="vial_body",type="cylinder",size=".006 .0125",
+                  pos="0 0 -.0035",rgba=".74 .85 .93 .6",solref=".001 1",
+                  solimp=".995 .999 .00005",friction=".28 .0002 .00001")
+    ET.SubElement(vial,"geom",name="vial_neck",type="cylinder",size=".0045 .0035",
+                  pos="0 0 .0125",rgba=".74 .85 .93 .6")
+    ET.SubElement(vial,"site",name="vial_base",pos="0 0 -.016",size=".0005",group="4")
+    path=HUB_EXPORT_DIR/"hplc_chromatograph.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="door_left_angle",
+                door_joints=[n+"_angle" for n in HINGES],drawer_joints=[n+"_free" for n in TRAYS],
+                vial_joint="vial_free",well_sites=list(well_centers),
+                support_site="P1-A1",sample_port_local_m=well_centers["P1-A1"],
+                insertion_axis=[0,0,-1],initial_state="Doors closed, drawers seated. One empty 2 mL vial in P2-A1.",
+                scope="Idle G7129A. Manual access and vial seating only. Slot sites move with each drawer.")
+
+
 contract={
     "schema":"sciencegym.hplc.geometry_study.v1",
     "device_type":"hplc_chromatograph",
@@ -676,15 +781,16 @@ contract={
     "dimension_scope":"Stack, empty solvent cabinet, aligned fronts. Bottles excluded.",
     "front_axis":[0,-1,0],"up_axis":[0,0,1],
     "bottom_z_local_m":Z_BOTTOM,
-    "submeshes_by_group":submeshes,
+    "submeshes_by_group":dict(submeshes,housing=[s for n in MODULES for s in submeshes[n]]),
     "collision_boxes_by_group_local":contacts,
     "buttons_local_m":switches,
     "control_outward_normal":[0,-1,0],
     "doors":{k:{"origin_m":v,"axis":[0,0,-1 if k=="door_left" else 1],"open_rad":OPEN}
              for k,v in HINGES.items()},
-    "drawers":{k:{"axis":[0,-1,0],"travel_m":STROKE,"grip_edge_m":[x,-.221,.065]} for k,x in TRAYS.items()},
+    "drawers":{k:{"pull_direction":[0,-1,0],"display_offset_m":STROKE,"grip_edge_m":[x,-.221,.065]} for k,x in TRAYS.items()},
     "slot_bottom_drawer_m":well_centers,
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "operation_model":export_operation(),
+    "registration_status":"manual_drawer_and_vial_access_only",
 }
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)

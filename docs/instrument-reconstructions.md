@@ -8,7 +8,7 @@ Run one builder from the repository root with Blender 5.3 on your command path.
 blender --background --factory-startup --python-exit-code 1 --python assets/ika_rct_hotplate_v1/build_asset.py
 ```
 
-By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 builder places its mesh contracts directly under `lab_meshes_extracted/` in the build root.
+By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 builder writes its contact model to `agilent_5900_icpoes_v1/lab_meshes_extracted/icp_oes/icp_oes.xml` under the build root.
 
 The batch command uses the published builder list below:
 
@@ -20,6 +20,12 @@ python scripts/build_instrument_assets.py --all
 Pass instrument directory names instead of `--all` to select individual builds. Use `--blender PATH` if Blender is not on the command path, and `--output-root PATH` to choose external storage. Build logs and temporary caches stay under that output root. `--dry-run` prints the selected commands without running Blender.
 
 ## Inspect an instrument
+
+Use Python 3.11 or later and install the viewer dependencies from the repository root.
+
+```sh
+python -m pip install -r scripts/requirements-instruments.txt
+```
 
 Open a built manipulation model with MuJoCo's interactive viewer:
 
@@ -50,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Thirty-three builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Thirty-six builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -87,6 +93,9 @@ Thirty-three builders export MuJoCo manipulation models alongside `articulation.
 | TA Instruments Discovery DSC 2500 | Removable 54-position tray, sample pan and reference pan; automatic mechanisms parked |
 | TA Instruments Discovery TGA 5500 | Removable transparent cover and hanging pan, with 25 tray positions; furnace and balance arm parked |
 | Angstrom Engineering Nexdep Series | Hinged front door and pull handle only. The chamber is cold, vented and empty with catches released. The optional platen is parked. Sample loading is unsupported because the retention mechanism is unverified. |
+| Agilent 5900 ICP-OES with SPS 4 | Removable leftmost 60-position rack and one free 16 mm tube. The feet fit recesses in the location mat. The probe stays parked over the rinse station and the spectrometer stays closed. |
+| Agilent 1260 Infinity II LC with G7129A Vialsampler | Independent front doors, two freely removable 66-position G7129-60010 drawers and one empty 2 mL vial. The sampler stays idle. |
+| ZEISS LSM 900 on Axio Observer 7 (`confocal_microscope`) | Rearward-tilting illumination carrier and a free 76 × 26 mm slide. Mechanical stage 432016-9902-000 and mounting frame K 451341-0000-000 are already installed. The slide retainers stay parked. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -139,6 +148,12 @@ The inVia fixture opened the guard and placed a slide under the objective; the s
 The Rotavapor receiving flask and fork clamp were removed and refitted by external fixtures; final flask support was 2.362 N. The UNIlab fixture held the outer door open and moved its tray 317 mm before returning a 50 g specimen. Its model omits the gas spring and required a 78.33 N peak door force. The Savannah lid opened to 93.81° and returned; its wafer seat carried 0.53955 N after release. The DSC fixture moved a 50 mg pan from position 00 to 02 while the reference pan remained in its original seat. These are cold mechanical tests; G1 manipulation, vacuum or gas processes and calorimetry remain separate work.
 
 The TGA fixture lifted and withdrew the cover, removed an empty pan, returned it to its original slot and replaced the cover. The slot supported 1.962 mN after release, with no contact against the punch or other obstacles. The test did not use robot-held tweezers or operate the balance and furnace.
+
+The SPS 4 loading test lowered the rack onto the mat, then lowered the tube through both guide plates into row 1, column 3. After external forces were removed, the mat supported 2.659 N and the tube seat supported 0.0589 N. Locator dimensions and guide clearances are estimates. Powered sampling and G1 grasping were outside this test.
+
+The [G7129A manual, pp. 63–66](https://www.agilent.com/cs/library/usermanuals/public/G7129ABUser.pdf) shows drawer exchange by pulling out, lifting the front and lifting the drawer clear. The rear enters first on refitting. A force-limited test opened only the left door and extended P1 by 67.6 mm. After release into P1-A1 and push-back, the vial remained seated, with 0.63 mm of drawer travel and 0.79° of door opening remaining. Full drawer removal, latching and robot grasping were untested.
+
+The [ZEISS system diagram, p. 21](https://asset-downloads.zeiss.com/catalogs/download/mic/3a8e2b42-6dc6-45f5-9dbe-ae81a7f245b8/EN_product-info_Axio-Observer_Bio.pdf#page=21) identifies the stage and frame. In the loading test, a contact fixture held the carrier tilted back by about 31°. A separate external force lifted the slide 90 mm and returned it to the frame. Each side supported 0.0242 N after release. Frame insertion, slide clamping, G1 grasping and image acquisition were outside the test.
 
 ## Select matching labware in a task
 

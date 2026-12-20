@@ -72,27 +72,46 @@
       "url": "https://www.agilent.com/cs/library/usermanuals/public/G7129ABUser.pdf",
       "mirror": "https://www.epfl.ch/labs/gr-cel/wp-content/uploads/2023/07/G7129ABUser.pdf",
       "sha256": "bc1a2a9e6be24600c102cf29814e9a2d7368957b09e0e0c06d223f631149c2f4",
-      "evidence": "Power switch, independent doors, drawer grips, part numbers and slot indexing. Left door alone for P1."
+      "evidence": "Figures 14–15 show A1 at the front left and F11 at the rear right. Drawer exchange on pp. 63–64 starts by pulling, lifting the front and then lifting out the drawer. Refit the rear first. Vial insertion on pp. 65–66 uses partial extension and push-back, with only the left door required for P1."
+    },
+    {
+      "document": "Agilent 5182-0714 vial product specification",
+      "url": "https://www.agilent.com/store/zh_CN/Prod-5182-0714/5182-0714",
+      "evidence": "Clear screw-top 2 mL vial, nominal 32 mm height and 12 mm diameter. Model uses an empty uncapped envelope."
     }
   ],
   "interaction": {
     "physical": [
       "One power switch per active module",
       "Left and right sampler doors",
-      "Two sliding vial drawers with notched front edges"
+      "Two fully removable G7129-60010 drawers with notched front edges and 66 open wells each",
+      "One free 2 mL vial initially seated in P2-A1. The P1-A1 support landmark follows its drawer."
     ],
     "software": "OpenLAB CDS, no modeled method controls",
     "fixed": "Pump and detector covers and integrated column compartment fascia remain closed. Status indicators are visual only.",
     "estimated_geometry_mm": {
       "well_diameter": 13.6,
       "pitch": 16,
-      "drawer_stroke": 200
+      "illustrative_drawer_offset_for_render_only": 200,
+      "well_depth": 23,
+      "vial_neck_diameter": 9,
+      "vial_neck_height": 7
     },
-    "estimated_door_open_deg": 104
+    "estimated_door_open_deg": 104,
+    "estimated_mechanics": {
+      "door_mass_left_right_kg": [0.19, 0.30],
+      "hinge_damping_Nm_s_per_rad": 0.018,
+      "hinge_friction_Nm": 0.012,
+      "drawer_mass_kg": 0.24,
+      "drawer_sliding_friction": 0.24,
+      "empty_vial_mass_kg": 0.004,
+      "vial_body_sliding_friction": 0.28
+    }
   },
   "limitations": [
     "Switch, tube, door, bottle and drawer details are photo estimates. Service components and hoses are simplified or omitted.",
-    "Collision boxes approximate exposed shells, hinges via panels, switch faces and tray ribs. The two display bottles and internal silhouettes are non-contact.",
-    "Static geometry study. No joint force, slide support, latch, interlock, injection or separation behavior validated."
+    "The idle sampler model has two passive door hinges, free drawers supported by shelf contact, and an empty vial. Octagonal contact openings approximate circular wells. The two display bottles and internal silhouettes are non-contact.",
+    "Drawer guidance, retention forces and stops are not dimensioned in the cited instructions. The simulation leaves lateral alignment and support during full removal to the operator. The illustrated 200 mm extension is not a calibrated stroke or a self-supporting pose.",
+    "The sample port is the seated P1-A1 floor. Use the moving site for an extended drawer. No powered controls, interlocks, gripper motion, injection, cooling or separation are simulated."
   ]
 }

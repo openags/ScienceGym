@@ -23,16 +23,15 @@ Run:
 Outputs:
   geometry/agilent_5900_icpoes.{blend,glb}
   evidence/{hero_closed,hero_open,autosampler_closeup,rear_io}.png
-  lab_meshes_extracted/icp_oes/{static_mXX.obj, door_mXX.obj, articulation.json}
+  lab_meshes_extracted/icp_oes/{static_mXX.obj, door_mXX.obj, rack_mXX.obj, tube_mXX.obj, icp_oes.xml, articulation.json}
 """
 from __future__ import annotations
 
 import json
 import os
 import math
-import struct
+import xml.etree.ElementTree as ET
 import sys
-import zlib
 from pathlib import Path
 
 import bmesh
@@ -48,7 +47,7 @@ DEFAULT_BUILD_ROOT = Path(__file__).resolve().parents[2].parent / "ScienceGym_hu
 OUTPUT_ROOT = Path(os.environ.get("SCIENCEGYM_ASSET_BUILD_ROOT", DEFAULT_BUILD_ROOT))
 GEOM_DIR = OUTPUT_ROOT / ASSET_ROOT.name / "geometry"
 EVIDENCE_DIR = OUTPUT_ROOT / ASSET_ROOT.name / "evidence"
-HUB_EXPORT_DIR = OUTPUT_ROOT / "lab_meshes_extracted" / "icp_oes"
+HUB_EXPORT_DIR = OUTPUT_ROOT / ASSET_ROOT.name / "lab_meshes_extracted" / "icp_oes"
 for _d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
@@ -61,8 +60,8 @@ Y_MIN, Y_MAX = -REAL_D * 0.5, REAL_D * 0.5
 ZB = -REAL_H * 0.5           # -0.4435 bench plane
 Z_TOP = REAL_H * 0.5
 
-TARGET_SIZE = (0.6000, 0.4000, 0.4500)
-NORM_SCALE = min(TARGET_SIZE[0] / REAL_W, TARGET_SIZE[1] / REAL_D, TARGET_SIZE[2] / REAL_H)  # 0.48 (width-limited)
+TARGET_SIZE = (REAL_W, REAL_D, REAL_H)
+NORM_SCALE = 1.0
 NORM_SIZE = (REAL_W * NORM_SCALE, REAL_D * NORM_SCALE, REAL_H * NORM_SCALE)
 
 
@@ -101,20 +100,11 @@ HANDLE_CLOSED_1TO1 = Vector((HANDLE_X, HANDLE_Y, Z(HANDLE_H)))
 # Torch / sample-introduction internals
 TORCH_X, TORCH_Y = 0.156, -0.200
 
-# Proxy console buttons (proud at Y_MIN, 50 mm pitch)
-BTN_H = 0.158
-BUTTONS_1TO1 = {
-    "PLASMA": Vector((0.415, Y_MIN, Z(BTN_H))),
-    "CAL": Vector((0.465, Y_MIN, Z(BTN_H))),
-    "RUN": Vector((0.515, Y_MIN, Z(BTN_H))),
-    "STOP": Vector((0.565, Y_MIN, Z(BTN_H))),
-}
-
 # --- SPS 4 autosampler stations (1:1 m) ---
 XS0, XS1 = -0.625, -0.025
 YS0, YS1 = -0.350, -0.004            # body (320 mm incl. tower) ; rear rinse pump to +0.013 (363 mm)
-DECK_TOP = -0.1695 / NORM_SCALE      # -0.353125 -> 90.375 mm above bench
-RACK_TOP = -0.1195 / NORM_SCALE      # -0.248958 -> 194.542 mm above bench (= sample port plane)
+DECK_TOP = Z(0.090375)
+RACK_TOP = DECK_TOP + 0.104166667
 RACK_W, RACK_D = 0.118, 0.250
 RACK_PX, RACK_PY = 0.0185, 0.023
 RACK_COLS, RACK_ROWS = 6, 10
@@ -126,10 +116,9 @@ H_TOWER_TOP = 0.440
 H_SPS_TOP = 0.510
 PROBE_X, PROBE_Y = -0.325, -0.094
 
-# Sample port: rack 1 / row 1 (front) / column 3 -> exact normalized (-0.2688, -0.144, -0.1195)
-SAMPLE_PORT_NORM = [-0.2688, -0.144, -0.1195]
-# Check analytically derived coordinates before Blender's float32 conversion.
-SAMPLE_PORT_1TO1 = tuple(v / NORM_SCALE for v in SAMPLE_PORT_NORM)
+# The third position from the left in the front row is the default entry.
+SAMPLE_PORT_1TO1 = (-0.560, -0.300, RACK_TOP)
+SAMPLE_PORT_NORM = SAMPLE_PORT_1TO1
 PORT_RACK, PORT_COL, PORT_ROW = 0, 2, 0
 
 
@@ -256,18 +245,6 @@ def make_glass(name, srgb, alpha_meta=0.35, roughness=0.02, ior=1.46, tint_stren
     return mat
 
 
-def _write_rgba_png(path: Path, rgba_bottom_up: np.ndarray) -> None:
-    h, w, _ = rgba_bottom_up.shape
-    u8 = np.clip(np.round(rgba_bottom_up[::-1] * 255.0), 0, 255).astype(np.uint8)
-    raw = b"".join(b"\x00" + u8[y].tobytes() for y in range(h))
-
-    def _chunk(tag: bytes, data: bytes) -> bytes:
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 6)) + _chunk(b"IEND", b""))
-
-
 _STROKE_FONT: dict[str, list[list[tuple[float, float]]]] = {
     "0": [[(0.16, 0.05), (0.84, 0.05), (0.94, 0.22), (0.94, 0.78), (0.84, 0.95), (0.16, 0.95), (0.06, 0.78), (0.06, 0.22), (0.16, 0.05)], [(0.24, 0.22), (0.76, 0.78)]],
     "1": [[(0.24, 0.78), (0.54, 0.95), (0.54, 0.05)], [(0.22, 0.05), (0.84, 0.05)]],
@@ -316,100 +293,6 @@ _STROKE_FONT: dict[str, list[list[tuple[float, float]]]] = {
 }
 
 
-def make_status_display_material(name: str) -> bpy.types.Material:
-    """Emissive status display UI rendered to a packed PNG (legible text)."""
-    w, h = 1000, 500
-    img = np.zeros((h, w, 4), dtype=np.float32)
-    img[:, :, 0], img[:, :, 1], img[:, :, 2], img[:, :, 3] = 0.012, 0.020, 0.035, 1.0
-
-    def fill_rect(x0, y0, x1, y1, col):
-        img[max(0, y0):min(h, y1), max(0, x0):min(w, x1), :3] = col
-
-    def draw_seg(x0, y0, x1, y1, radius, col):
-        ix0 = max(0, int(math.floor(min(x0, x1) - radius - 1)))
-        ix1 = min(w - 1, int(math.ceil(max(x0, x1) + radius + 1)))
-        iy0 = max(0, int(math.floor(min(y0, y1) - radius - 1)))
-        iy1 = min(h - 1, int(math.ceil(max(y0, y1) + radius + 1)))
-        if ix1 < ix0 or iy1 < iy0:
-            return
-        xs = np.arange(ix0, ix1 + 1, dtype=np.float32)[None, :]
-        ys = np.arange(iy0, iy1 + 1, dtype=np.float32)[:, None]
-        dx, dy = x1 - x0, y1 - y0
-        l2 = dx * dx + dy * dy
-        if l2 < 1e-6:
-            dist = np.sqrt((xs - x0) ** 2 + (ys - y0) ** 2)
-        else:
-            t = np.clip(((xs - x0) * dx + (ys - y0) * dy) / l2, 0.0, 1.0)
-            dist = np.sqrt((xs - (x0 + t * dx)) ** 2 + (ys - (y0 + t * dy)) ** 2)
-        cov = np.clip((radius + 0.65 - dist) / 1.30, 0.0, 1.0)
-        sub = img[iy0:iy1 + 1, ix0:ix1 + 1, :3]
-        for c_i in range(3):
-            sub[:, :, c_i] = sub[:, :, c_i] * (1.0 - cov) + col[c_i] * cov
-
-    def draw_text(text, x_start, y_bot, ch_h, col, thickness=2.2, aspect=0.56, tracking=1.24):
-        ch_w = ch_h * aspect
-        cx = x_start
-        for ch in text:
-            if ch == " ":
-                cx += ch_w * 0.6
-                continue
-            glyph = _STROKE_FONT.get(ch) or _STROKE_FONT.get(ch.upper())
-            if glyph:
-                for st in glyph:
-                    for i in range(len(st) - 1):
-                        draw_seg(cx + st[i][0] * ch_w, y_bot + st[i][1] * ch_h,
-                                 cx + st[i + 1][0] * ch_w, y_bot + st[i + 1][1] * ch_h, thickness, col)
-            cx += ch_w * (0.68 if ch in ".:" else tracking)
-
-    # Header band (Agilent blue)
-    fill_rect(8, 400, w - 8, 492, (0.00, 0.30, 0.62))
-    draw_text("AGILENT 5900 ICP-OES", 26, 424, 46, (0.97, 0.98, 1.0), thickness=3.4)
-    draw_text("SVDV", 840, 428, 38, (0.70, 0.90, 1.0), thickness=3.0)
-    # Plasma state pill
-    fill_rect(20, 300, 480, 385, (0.03, 0.28, 0.14))
-    draw_text("PLASMA: OFF", 40, 322, 44, (0.30, 1.0, 0.58), thickness=3.4)
-    fill_rect(500, 300, 980, 385, (0.05, 0.08, 0.14))
-    draw_text("RF OFF", 520, 322, 42, (0.98, 0.84, 0.30), thickness=3.2)
-    # Gas / pump telemetry
-    draw_text("DEMO   STANDBY", 26, 222, 38, (0.78, 0.90, 1.0), thickness=2.8)
-    draw_text("PUMP OFF   AVS OFF", 26, 152, 38, (0.78, 0.90, 1.0), thickness=2.8)
-    # Status strip
-    fill_rect(14, 22, w - 14, 118, (0.02, 0.05, 0.09))
-    draw_text("IDLE", 32, 46, 50, (0.30, 1.0, 0.58), thickness=3.6)
-    draw_text("SPS 4 RACK 1 POS 03", 300, 50, 40, (0.88, 0.94, 1.0), thickness=3.0)
-    for (x0, x1) in ((8, 12), (w - 12, w - 8)):
-        fill_rect(x0, 8, x1, h - 8, (0.10, 0.55, 0.95))
-
-    tex_path = EVIDENCE_DIR / "_icp_oes_status_ui.png"
-    _write_rgba_png(tex_path, img)
-    mat = bpy.data.materials.new(name=name)
-    mat.diffuse_color = (0.02, 0.05, 0.1, 1.0)
-    if mat.node_tree is None:
-        mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.10
-    if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = 0.8
-    tex = nt.nodes.new("ShaderNodeTexImage")
-    b_img = bpy.data.images.load(str(tex_path), check_existing=True)
-    b_img.pack()
-    try:
-        tex_path.unlink(missing_ok=True)
-    except OSError:
-        pass
-    tex.image = b_img
-    tex.extension = "CLIP"
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
-    bsdf.inputs["Emission Strength"].default_value = 1.4
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-    MAT_META[name] = {"rgba": [0.06, 0.22, 0.42, 1.0], "specular": 0.88, "shininess": 0.92}
-    return mat
-
-
 MAT_WHITE = make_material("agilent_pearl_white_cover", (0.905, 0.915, 0.925), metallic=0.0, roughness=0.36, coat=0.25, bump_strength=0.01, bump_scale=500.0)
 MAT_WHITE2 = make_material("agilent_light_gray_trim", (0.80, 0.82, 0.845), metallic=0.0, roughness=0.40)
 MAT_CHARCOAL = make_material("agilent_charcoal_fascia", (0.150, 0.160, 0.178), metallic=0.10, roughness=0.42, coat=0.2)
@@ -442,13 +325,7 @@ MAT_SILK_DARK = make_material("panel_silkscreen_dark", (0.10, 0.12, 0.15), metal
 MAT_SILK_WHITE = make_material("panel_silkscreen_white", (0.96, 0.97, 0.99), metallic=0.0, roughness=0.28)
 MAT_YELLOW = make_material("hot_surface_warning_yellow", (0.97, 0.78, 0.06), metallic=0.0, roughness=0.3)
 MAT_RED_CAP = make_material("water_return_red", (0.82, 0.12, 0.12), metallic=0.0, roughness=0.3)
-MAT_BTN_PLASMA = make_material("button_plasma_blue", (0.05, 0.42, 0.86), metallic=0.05, roughness=0.24, coat=0.55)
-MAT_BTN_CAL = make_material("button_cal_amber", (0.90, 0.56, 0.06), metallic=0.05, roughness=0.24, coat=0.55)
-MAT_BTN_RUN = make_material("button_run_green", (0.06, 0.64, 0.32), metallic=0.05, roughness=0.24, coat=0.55)
-MAT_BTN_STOP = make_material("button_stop_red", (0.86, 0.10, 0.12), metallic=0.05, roughness=0.24, coat=0.55)
-MAT_LED_BLUE = make_material("led_status_blue", (0.15, 0.60, 1.0), roughness=0.15, emission_srgb=(0.15, 0.62, 1.0), emission_strength=5.0)
 MAT_LED_GREEN = make_material("led_status_green", (0.10, 0.96, 0.45), roughness=0.15, emission_srgb=(0.10, 0.96, 0.45), emission_strength=4.5)
-MAT_DISPLAY = make_status_display_material("status_display_screen")
 MAT_BEZEL = make_material("display_obsidian_bezel", (0.02, 0.024, 0.03), metallic=0.1, roughness=0.10, coat=0.9)
 
 # ===========================================================================
@@ -805,33 +682,22 @@ for ti, th in enumerate((0.192, 0.210, 0.228)):
     tube_path(f"pump_tube_{ti}", [(0.050, -0.3666, Z(th)), (0.105, -0.3696 + 0.0, Z(th)) if False else (0.105, -0.3668, Z(th)), (0.200, -0.3666, Z(th))], 0.0016, MAT_TYGON, segs=10)
     box(f"pump_bridge_l_{ti}", 0.046, 0.054, -0.3690, -0.3644, Z(th - 0.004), Z(th + 0.004), MAT_TAB_ORG if ti != 1 else MAT_TAB_WHT, bevel=0.0008, segments=1)
     box(f"pump_bridge_r_{ti}", 0.196, 0.204, -0.3690, -0.3644, Z(th - 0.004), Z(th + 0.004), MAT_TAB_ORG if ti != 1 else MAT_TAB_WHT, bevel=0.0008, segments=1)
-    box(f"pump_clamp_{ti}", 0.140, 0.188, -0.3698, -0.3684, Z(th - 0.0065), Z(th + 0.0065), MAT_LIQ_A if False else MAT_WHITE2, bevel=0.001, segments=1)
+    box(f"pump_clamp_{ti}", 0.140, 0.188, Y_MIN, -0.3684, Z(th - 0.0065), Z(th + 0.0065), MAT_LIQ_A if False else MAT_WHITE2, bevel=0.001, segments=1)
     box(f"pump_clamp_lever_{ti}", 0.188, 0.194, -0.3696, -0.3640, Z(th - 0.003), Z(th + 0.003), MAT_BLUE, bevel=0.0008, segments=1)
 text_mesh("pump_label", "PERISTALTIC PUMP", (0.135, -0.3641, Z(0.258)), 0.0060, MAT_SILK_WHITE, facing="-Y", depth=0.0003)
 cyl_span("pump_grommet", 0.007, "y", -0.354, Y_FRONT, 0.226, Z(0.282), MAT_RUBBER, verts=20)
 tube_path("pump_to_compartment_tube", smooth_path([(0.200, -0.3666, Z(0.210)), (0.222, -0.362, Z(0.235)), (0.226, -0.356, Z(0.270)), (0.226, -0.352, Z(0.282))], 5), 0.0016, MAT_TYGON, segs=10)
 
-# 4F. Front right panel: branding, status LED bar, status display, proxy console
+# 4F. Front right panel: branding and visual-only status indicator
 text_mesh("brand_agilent", "AGILENT", (0.470, Y_FRONT - 0.0001, Z(0.805)), 0.026, MAT_BLUE, facing="-Y", depth=0.0006, stroke_ratio=0.17)
 for k in range(12):
     a = 2 * math.pi * k / 12
     box_c(f"agilent_spark_ray_{k}", (0.0018, 0.0006, 0.0115), (0.370 + 0.010 * math.sin(a), Y_FRONT - 0.0003, Z(0.805) + 0.010 * math.cos(a)), MAT_BLUE, rot=(0.0, a, 0.0))
 text_mesh("model_5900", "5900 ICP-OES", (0.470, Y_FRONT - 0.0001, Z(0.765)), 0.017, MAT_SILK_DARK, facing="-Y", depth=0.0005, stroke_ratio=0.16)
 text_mesh("model_svdv", "SYNCHRONOUS VERTICAL DUAL VIEW", (0.470, Y_FRONT - 0.0001, Z(0.738)), 0.0072, MAT_SILK_DARK, facing="-Y", depth=0.0004)
-box("status_led_bar_bezel", 0.322, 0.338, Y_FRONT - 0.0025, Y_FRONT, Z(0.395), Z(0.725), MAT_BEZEL, bevel=0.001, segments=1)
-box("status_led_bar", 0.325, 0.335, Y_FRONT - 0.0032, Y_FRONT - 0.0024, Z(0.400), Z(0.720), MAT_LED_BLUE)
-box("display_bezel", 0.385, 0.595, -0.358, Y_FRONT, Z(0.585), Z(0.695), MAT_BEZEL, bevel=0.003)
-quad_xz("status_display", 0.391, 0.589, Z(0.591), Z(0.689), -0.3582, MAT_DISPLAY)
-text_mesh("display_caption", "INSTRUMENT STATUS", (0.490, Y_FRONT - 0.0001, Z(0.572)), 0.0068, MAT_SILK_DARK, facing="-Y", depth=0.0004)
-# Proxy console strip (PLASMA / CAL / RUN / STOP)
-box("console_strip", 0.380, 0.600, -0.362, Y_FRONT, Z(0.126), Z(0.200), MAT_BEZEL, bevel=0.003)
-_btn_mats = {"PLASMA": MAT_BTN_PLASMA, "CAL": MAT_BTN_CAL, "RUN": MAT_BTN_RUN, "STOP": MAT_BTN_STOP}
-for bname, bpos in BUTTONS_1TO1.items():
-    ring(f"button_bezel_{bname}", 0.0112, 0.0138, 0.002, (bpos.x, -0.363, bpos.z), MAT_ALU, axis="y", verts=36)
-    cyl_span(f"button_{bname}", 0.0110, "y", Y_MIN, -0.362, bpos.x, bpos.z, _btn_mats[bname], verts=36, bevel=0.0015, role="console_button")
-    text_mesh(f"button_label_{bname}", bname, (bpos.x, -0.3621, Z(0.186)), 0.0064, MAT_SILK_WHITE, facing="-Y", depth=0.0003)
-cyl_span("console_ready_led", 0.0030, "y", -0.3645, -0.362, 0.392, Z(0.186), MAT_LED_GREEN, verts=16)
-text_mesh("fascia_label", "ICP EXPERT CONSOLE", (0.490, Y_FRONT - 0.0001, Z(0.110)), 0.0060, MAT_SILK_WHITE, facing="-Y", depth=0.0003)
+# User's Guide Fig. 1, items 13 and 14. Neither part drives an instrument.
+box("status_indicator", 0.565, 0.608, Y_FRONT - 0.001, Y_FRONT, Z(0.785), Z(0.790), MAT_LED_GREEN)
+box("front_power_key", 0.030, 0.075, Y_FRONT - 0.002, Y_FRONT, Z(0.035), Z(0.046), MAT_WHITE2, bevel=0.0008)
 
 # Static hinge knuckles + leaves (interleaved with door knuckles)
 for hi, hh in enumerate(HINGE_CENTERS_H):
@@ -840,7 +706,7 @@ for hi, hh in enumerate(HINGE_CENTERS_H):
 
 # Left-side mains power switch (site prep: power switch on LEFT side)
 box("power_switch_bezel", -0.004, XI0, 0.270, 0.310, Z(0.120), Z(0.160), MAT_BEZEL, bevel=0.001, segments=1)
-box("power_switch_rocker", -0.007, -0.004, 0.276, 0.304, Z(0.126), Z(0.154), MAT_BTN_STOP, bevel=0.001, segments=1)
+box("power_switch_rocker", -0.007, -0.004, 0.276, 0.304, Z(0.126), Z(0.154), MAT_CHARCOAL, bevel=0.001, segments=1)
 
 # 4G. Top: exhaust chimney collar (top of envelope = 887 mm) + top vents
 ring("exhaust_chimney_collar", 0.058, 0.068, H_CHIMNEY_TOP - H_COVER_TOP, (TORCH_X, -0.150, Z(0.5 * (H_COVER_TOP + H_CHIMNEY_TOP))), MAT_ALU, verts=56)
@@ -883,7 +749,22 @@ for fx in (XS0 + 0.040, XS1 - 0.040):
     for fy in (YS0 + 0.040, YS1 - 0.040):
         cyl_span(f"sps_foot_{fx:.3f}_{fy:.3f}", 0.016, "z", Z(0.0), Z(0.012), fx, fy, MAT_RUBBER, verts=20, role="foot")
 box("sps_base_housing", XS0, XS1, YS0, YS1, Z(0.012), Z(0.080), MAT_WHITE, bevel=0.006, segments=3)
-box("sps_spill_tray", XS0 + 0.005, XS1 - 0.005, YS0 + 0.004, TOWER_Y0 - 0.002, Z(0.080), DECK_TOP, MAT_DECK, bevel=0.002)
+mat = box("sps_spill_tray", XS0 + 0.005, XS1 - 0.005, YS0 + 0.004, TOWER_Y0 - 0.002, Z(0.080), DECK_TOP, MAT_DECK, bevel=0.002)
+# Guide pp. 40–41: feet locate in mat holes and the base sits flush.
+# Four feet and mating dimensions are estimates for the leftmost bay.
+ORIGIN = Vector((RACK_XS[0], RACK_Y, DECK_TOP))
+FEET = [(x, y) for x in (-0.047, 0.047) for y in (-0.114, 0.114)]
+for fi, (dx, dy) in enumerate(FEET):
+    x, y = ORIGIN.x + dx, ORIGIN.y + dy
+    box(f"rack1_foot_{fi}", x-.003, x+.003, y-.003, y+.003, DECK_TOP-.004, DECK_TOP, MAT_RACK)
+    cutter = box("mat_cut", x-.004, x+.004, y-.004, y+.004, DECK_TOP-.006, DECK_TOP+.001, MAT_DECK)
+    bpy.context.view_layer.update()
+    cut = mat.modifiers.new("Foot recess", "BOOLEAN")
+    cut.operation, cut.solver, cut.object = "DIFFERENCE", "EXACT", cutter
+    bpy.context.view_layer.objects.active = mat
+    bpy.ops.object.modifier_apply(modifier=cut.name)
+    STATIC_PARTS.remove(cutter)
+    bpy.data.objects.remove(cutter, do_unlink=True)
 for nm, (x0, x1, y0, y1) in {
     "front": (XS0 + 0.005, XS1 - 0.005, YS0 + 0.004, YS0 + 0.009),
     "left": (XS0 + 0.005, XS0 + 0.010, YS0 + 0.009, TOWER_Y0 - 0.002),
@@ -921,18 +802,24 @@ for ri, rx in enumerate(RACK_XS):
     tubes, liq = [], {0: [], 1: [], 2: []}
     for c in range(RACK_COLS):
         for r in range(RACK_ROWS):
-            if ri == 0 and r < 2:
-                continue  # rack 1 front rows kept empty (robot tube-drop port at row 1 / col 3)
+            if ri == 0:
+                continue  # The freely removable rack receives one independent tube below.
             if (c * 7 + r * 3 + ri * 5) % 10 in (3, 8):
                 continue
             p = rack_hole_xy(ri, c, r)
             tubes.append(p)
             liq[(c + r + ri) % 3].append(p)
     if tubes:
-        multi_cyl(f"rack{ri + 1}_sample_tubes", tubes, 0.0080, DECK_TOP + 0.010, DECK_TOP + 0.135, MAT_PP_TUBE, verts=18, r_inner=0.0072, role="sample_tube")
+        multi_cyl(f"rack{ri + 1}_sample_tubes", tubes, 0.0080, DECK_TOP + 0.004, DECK_TOP + 0.129, MAT_PP_TUBE, verts=18, r_inner=0.0072, role="sample_tube")
         for li, pts in liq.items():
             if pts:
                 multi_cyl(f"rack{ri + 1}_liquid_{li}", pts, 0.0071, DECK_TOP + 0.0115, DECK_TOP + 0.085 + 0.008 * li, _liq_mats[li], verts=14, role="sample_liquid")
+
+TUBE_XY = rack_hole_xy(0, 4, 0)
+TUBE_ORIGIN = Vector((*TUBE_XY, DECK_TOP + .004))
+multi_cyl("loose_tube_wall", [TUBE_XY], .008, DECK_TOP+.005, DECK_TOP+.129,
+          MAT_PP_TUBE, verts=32, r_inner=.0072, role="sample_tube")
+cyl_span("loose_tube_floor", .008, "z", DECK_TOP+.004, DECK_TOP+.005, *TUBE_XY, MAT_PP_TUBE, verts=32)
 
 # Central standards rack (12 x 29 mm wells) + flowing rinse station
 CENTER_XC = 0.5 * (CENTER_X0 + CENTER_X1)
@@ -1085,16 +972,6 @@ blockers = [nm for (nm, lo, hi) in static_aabbs if lo[0] - 0.009 < px < hi[0] + 
 print(f"[PORT] Sample port 1:1 {tuple(round(c, 6) for c in SAMPLE_PORT_1TO1)} blockers above (+Z, 9 mm radius): {blockers}")
 assert not blockers, f"Sample port obstructed from +Z by {blockers}"
 
-# Buttons: nothing static proud of the button plane, nothing overhanging above buttons
-all_static_min_y = min(lo[1] for (_, lo, _) in static_aabbs)
-over = [nm for (nm, lo, hi) in static_aabbs if not nm.startswith("button_") and lo[1] < Y_MIN + 0.0005
-        and any(lo[0] - 0.02 < b.x < hi[0] + 0.02 for b in BUTTONS_1TO1.values()) and hi[2] > Z(BTN_H)]
-print(f"[BUTTONS] min static Y {all_static_min_y:.4f} (button plane {Y_MIN}); overhang offenders: {over}")
-assert not over
-btn_list = list(BUTTONS_1TO1.values())
-min_pitch = min((btn_list[i] - btn_list[j]).length for i in range(4) for j in range(i + 1, 4))
-assert min_pitch >= 0.040 - 1e-9
-
 # ===========================================================================
 # 8. GLB + OBJ EXPORT + articulation.json
 # ===========================================================================
@@ -1163,7 +1040,12 @@ def export_group(objs, prefix, origin, scale, out_dir):
     return subs, bmin, bmax
 
 
-static_subs, s_min, s_max = export_group(STATIC_PARTS, "static", Vector((0, 0, 0)), NORM_SCALE, HUB_EXPORT_DIR)
+moving = [obj for obj in STATIC_PARTS if obj.name.startswith("rack1_")]
+tube = [obj for obj in STATIC_PARTS if obj.name.startswith("loose_tube_")]
+rack_subs, _, _ = export_group(moving, "rack", ORIGIN, 1, HUB_EXPORT_DIR)
+tube_subs, _, _ = export_group(tube, "tube", TUBE_ORIGIN, 1, HUB_EXPORT_DIR)
+fixed = [obj for obj in STATIC_PARTS if obj not in moving and obj not in tube]
+static_subs, s_min, s_max = export_group(fixed, "static", Vector((0, 0, 0)), NORM_SCALE, HUB_EXPORT_DIR)
 door_subs, d_min, d_max = export_group(DOOR_PARTS, "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR)
 hn = np.array(HINGE_ORIGIN_1TO1) * NORM_SCALE
 c_min = np.minimum(s_min, d_min + hn)
@@ -1230,7 +1112,97 @@ for i in range(len(collision_boxes)):
         ov = all(abs(a["pos"][k] - b["pos"][k]) < a["half_size"][k] + b["half_size"][k] - 1e-9 for k in range(3))
         assert not ov, f"collision boxes overlap: {a['name']} / {b['name']}"
 
+def export_operation_model():
+    """One exchangeable SPS 4 bay. All coordinates and free-body inertia are SI."""
+    add = ET.SubElement
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    model = ET.Element("mujoco", model="icp_oes")
+    add(model, "compiler", angle="radian")
+    add(model, "option", timestep="0.0002", integrator="implicitfast")
+    assets = add(model, "asset")
+    world = add(model, "worldbody")
+    base = add(world, "body", name="sps4_and_spectrometer")
+    rack = add(world, "body", name="sample_rack", pos=vec(ORIGIN))
+    vial = add(world, "body", name="sample_tube", pos=vec(TUBE_ORIGIN))
+    add(rack, "freejoint", name="rack_free")
+    add(vial, "freejoint", name="tube_free")
+    add(rack, "inertial", pos="0 0 .047", mass=".265", diaginertia=".002 .00087 .0018")
+    add(vial, "inertial", pos="0 0 .060", mass=".006", diaginertia="8.1e-6 8.1e-6 3.5e-7")
+    for body, items, offset in [(base, static_subs, (0,0,0)), (base, door_subs, HINGE_ORIGIN_1TO1),
+                                (rack, rack_subs, (0,0,0)), (vial, tube_subs, (0,0,0))]:
+        for item in items:
+            file = Path(item["obj"])
+            add(assets, "mesh", name=file.stem, file=file.name, inertia="shell")
+            add(body, "geom", type="mesh", mesh=file.stem, pos=vec(offset), rgba=vec(item["rgba"]),
+                contype="0", conaffinity="0", group="2", density="0")
+
+    contact = dict(group="3", rgba="0 0 0 0", solref=".002 1", friction=".45 .002 .0001")
+    def block(body, name, x0, x1, y0, y1, z0, z1):
+        add(body, "geom", name=name, type="box", pos=vec(((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)),
+            size=vec(((x1-x0)/2,(y1-y0)/2,(z1-z0)/2)), **contact)
+
+    def grid(body, name, x, y, z, xs, ys, radius):
+        # Two sets of ribs leave every aperture open through the plate.
+        for axis, (extent, centers) in enumerate(((x,xs), (y,ys))):
+            limits = [extent[0]] + [u for c in centers for u in (c-radius, c+radius)] + [extent[1]]
+            for i, pair in enumerate(zip(limits[::2], limits[1::2])):
+                block(body, f"{name}_{axis}_{i}", *(pair if axis == 0 else x),
+                      *(y if axis == 0 else pair), *z)
+
+    block(base, "closed_spectrometer", XI0,XI1,Y_MIN,Y_MAX,ZB,Z_TOP)
+    block(base, "sps4_base", XS0,XS1,YS0,YS1,ZB,DECK_TOP-.006)
+    block(base, "tower", XS0,XS1,TOWER_Y0,TOWER_Y1,DECK_TOP-.006,Z(H_TOWER_TOP))
+    block(base, "arm_parked", PROBE_X-.026,PROBE_X+.026,-.116,TOWER_Y0,Z(.395),Z(H_SPS_TOP))
+    add(base,"geom",name="probe_parked",type="cylinder",size=".0016 .0925",
+        pos=vec((PROBE_X, PROBE_Y, Z(.3025))), **contact)
+    block(base,"standards",CENTER_X0,CENTER_X1,STD_Y0,STD_Y1,DECK_TOP,RACK_TOP+.040)
+    block(base,"rinse",CENTER_X0,CENTER_X1,RINSE_Y0,RINSE_Y1,DECK_TOP,Z(.1765))
+    for i, x in enumerate(RACK_XS[1:], 2):
+        block(base, f"loaded_rack_{i}", x-RACK_W/2,x+RACK_W/2,ry0,ry1,DECK_TOP,DECK_TOP+.129)
+    block(base,"front_rim",XS0+.005,XS1-.005,YS0+.004,YS0+.009,DECK_TOP,DECK_TOP+.008)
+    for i, x in enumerate((XS0+.005,XS1-.010)):
+        block(base,f"side_rim_{i}",x,x+.005,YS0+.009,TOWER_Y0-.002,DECK_TOP,DECK_TOP+.008)
+    grid(base, "mat", (XS0+.005, XS1-.005), (YS0+.004, TOWER_Y0-.002),
+         (DECK_TOP-.006, DECK_TOP), sorted({ORIGIN.x+x for x,y in FEET}),
+         sorted({ORIGIN.y+y for x,y in FEET}), .004)
+    for i, (x,y) in enumerate(FEET):
+        block(rack,f"foot_{i}",x-.003,x+.003,y-.003,y+.003,-.004,0.)
+
+    w,h,t = RACK_W/2, RACK_D/2, RACK_TOP-DECK_TOP
+    block(rack,"rack_floor",-w,w,-h,h,0,.004)
+    for label,y in [("front",-h),("rear",h-.004)]:
+        block(rack,label,-w,w,y,y+.004,.004,t-.004)
+    xs = [(c-2.5)*RACK_PX for c in range(RACK_COLS)]
+    ys = [(r-4.5)*RACK_PY for r in range(RACK_ROWS)]
+    grid(rack,"upper",(-w,w),(-h,h),(t-.004,t),xs,ys,.0085)
+    grid(rack,"middle",(-w+.002,w-.002),(-h+.004,h-.004),
+         (Z(.140)-DECK_TOP,Z(.144)-DECK_TOP),xs,ys,.0085)
+    add(vial, "geom", type="cylinder", name="tube_shell", pos="0 0 .0625", size=".008 .0625", **contact)
+    def site(body, name, pos):
+        add(body, "site", name=name, pos=vec(pos), size=".001", rgba="0 0 0 0")
+    for row, y in enumerate(ys,1):
+        for col, x in enumerate(xs,1):
+            site(rack, f"entry_r{row}_c{col}", (x,y,t))
+    site(base,"rack_origin",ORIGIN)
+    site(rack,"front_edge",(0,-h,t-.002))
+    site(rack,"rear_edge",(0,h,t-.002))
+    site(rack,"tube_seat",(xs[PORT_COL],ys[PORT_ROW],.004))
+    site(vial,"tube_grip",(0,0,.115))
+    site(vial,"tube_base",(0,0,0))
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR / "icp_oes.xml", encoding="utf-8")
+    return dict(mjcf="icp_oes.xml", rack_joint="rack_free", tube_joint="tube_free",
+                rack_site="rack_origin", rack_edge_sites=["front_edge","rear_edge"],
+                tube_site="tube_grip", support_site="tube_seat", aperture_site="entry_r1_c3",
+                initial_tube_site="entry_r1_c5", sample_port_local_m=list(SAMPLE_PORT_1TO1),
+                scope="Left bay manual rack and tube exchange. Adjacent loaded racks, parked arm and closed ICP are fixed.",
+                controls={})
+
+
 articulation = {
+    "operation_model": export_operation_model(),
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "icp_oes",
     "commercial_model": "Agilent 5900 ICP-OES (Synchronous Vertical Dual View) Benchtop Optical Emission Spectrometer with Agilent SPS 4 Autosampler",
@@ -1258,12 +1230,11 @@ articulation = {
         "submeshes": door_subs,
     },
     "sample_port_local_m": list(SAMPLE_PORT_NORM),
-    "insertion_test": {"tube_od_mm": 16, "bore_diameter_mm": 17, "depth_mm": (RACK_TOP-seat)*1000,
-                       "basis": "reconstructed fixture, only rack 1 row 1 column 3 has collision clearance"},
-    "controls_basis": "Illustrative console buttons, not verified manufacturer controls",
+    "removable_submeshes": {"rack":rack_subs, "tube":tube_subs},
+    "controls_basis": "ICP Expert software, visual-only power key and status light",
+    "control_faces": {},
     "sample_port_description": "SPS 4 rack 1, row 1 (front), column 3: top of 60-position 16 mm tube rack (robot tube-drop position)",
-    "buttons_local_m": {k: npt(v) for k, v in BUTTONS_1TO1.items()},
-    "status_display_local_m": npt((0.490, -0.3582, Z(0.640))),
+    "buttons_local_m": {},
     "collision_boxes_local": collision_boxes,
 }
 art_path = HUB_EXPORT_DIR / "articulation.json"
