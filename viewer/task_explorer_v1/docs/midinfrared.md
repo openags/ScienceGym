@@ -227,7 +227,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R12` Acquire full photon-sparse copper matrix
     - Source occurrence binding: {"source_file":"branches.json","source_pointer":"/branches/3/operations/1","source_node":"R12","meaning":"Exact source-listed operation membership; not execution, chronology or a new specimen"}
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/3","source_contract":{"id":"B04","name":"Photon-sparse copper imaging","source_fact":"F10","operations":["R11","R12"],"source_sections":["Main Fig4"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[16,16],"incident_mean_photons_per_pulse":100,"per_display_ms":5},{"grid":[16,16],"incident_mean_photons_per_pulse":10,"per_display_ms":50},{"grid":[16,16],"incident_mean_photons_per_pulse":5,"per_display_ms":100},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":500},{"grid":[16,16],"incident_mean_photons_per_pulse":0.5,"per_display_ms":1000},{"grid":[64,64],"incident_mean_photons_per_pulse":100,"per_display_ms":5},{"grid":[64,64],"incident_mean_photons_per_pulse":10,"per_display_ms":50},{"grid":[64,64],"incident_mean_photons_per_pulse":5,"per_display_ms":100},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":500},{"grid":[64,64],"incident_mean_photons_per_pulse":0.5,"per_display_ms":1000}],"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/3","source_contract":{"id":"B04","name":"Photon-sparse copper imaging","source_fact":"F10","operations":["R11","R12"],"source_sections":["Main Fig4"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[16,16],"incident_mean_photons_per_pulse":100,"per_display_ms":5,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":10,"per_display_ms":50,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":5,"per_display_ms":100,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":500,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":0.5,"per_display_ms":1000,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":100,"per_display_ms":5,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":10,"per_display_ms":50,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":5,"per_display_ms":100,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":500,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":0.5,"per_display_ms":1000,"target":"E"}],"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -253,7 +253,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 100,
-      "per_display_ms": 5
+      "per_display_ms": 5,
+      "target": "E"
     },
     {
       "grid": [
@@ -261,7 +262,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 10,
-      "per_display_ms": 50
+      "per_display_ms": 50,
+      "target": "E"
     },
     {
       "grid": [
@@ -269,7 +271,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 5,
-      "per_display_ms": 100
+      "per_display_ms": 100,
+      "target": "E"
     },
     {
       "grid": [
@@ -277,7 +280,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 500
+      "per_display_ms": 500,
+      "target": "E"
     },
     {
       "grid": [
@@ -285,7 +289,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 0.5,
-      "per_display_ms": 1000
+      "per_display_ms": 1000,
+      "target": "E"
     },
     {
       "grid": [
@@ -293,7 +298,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 100,
-      "per_display_ms": 5
+      "per_display_ms": 5,
+      "target": "E"
     },
     {
       "grid": [
@@ -301,7 +307,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 10,
-      "per_display_ms": 50
+      "per_display_ms": 50,
+      "target": "E"
     },
     {
       "grid": [
@@ -309,7 +316,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 5,
-      "per_display_ms": 100
+      "per_display_ms": 100,
+      "target": "E"
     },
     {
       "grid": [
@@ -317,7 +325,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 500
+      "per_display_ms": 500,
+      "target": "E"
     },
     {
       "grid": [
@@ -325,7 +334,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 0.5,
-      "per_display_ms": 1000
+      "per_display_ms": 1000,
+      "target": "E"
     }
   ],
   "condition_slot_provenance": "source_reference_not_hardware_command",
@@ -346,7 +356,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R13` Acquire raster/random/Hadamard comparison
     - Source occurrence binding: {"source_file":"branches.json","source_pointer":"/branches/4/operations/0","source_node":"R13","meaning":"Exact source-listed operation membership; not execution, chronology or a new specimen"}
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/4","source_contract":{"id":"B05","name":"Encoding comparison","source_fact":"F15","operations":["R13"],"source_sections":["SI Note5/FigS4"],"required_for_whole_paper_design":true,"detector_mode":null,"sample_role":"copper","condition_slots":[{"encoding":"raster","grid":[16,16],"exposure_policy":null},{"encoding":"raster","grid":[32,32],"exposure_policy":null},{"encoding":"raster","grid":[64,64],"exposure_policy":null},{"encoding":"random","grid":[16,16],"exposure_policy":null},{"encoding":"random","grid":[32,32],"exposure_policy":null},{"encoding":"random","grid":[64,64],"exposure_policy":null},{"encoding":"hadamard","grid":[16,16],"exposure_policy":null},{"encoding":"hadamard","grid":[32,32],"exposure_policy":null},{"encoding":"hadamard","grid":[64,64],"exposure_policy":null}],"required_gap":"U14","same_power_is_equal_dose":false,"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/4","source_contract":{"id":"B05","name":"Encoding comparison","source_fact":"F15","operations":["R13"],"source_sections":["SI Note5/FigS4"],"required_for_whole_paper_design":true,"detector_mode":null,"sample_role":"copper","condition_slots":[{"encoding":"raster","grid":[16,16],"exposure_policy":null,"target":"C"},{"encoding":"raster","grid":[32,32],"exposure_policy":null,"target":"C"},{"encoding":"raster","grid":[64,64],"exposure_policy":null,"target":"C"},{"encoding":"random","grid":[16,16],"exposure_policy":null,"target":"C"},{"encoding":"random","grid":[32,32],"exposure_policy":null,"target":"C"},{"encoding":"random","grid":[64,64],"exposure_policy":null,"target":"C"},{"encoding":"hadamard","grid":[16,16],"exposure_policy":null,"target":"C"},{"encoding":"hadamard","grid":[32,32],"exposure_policy":null,"target":"C"},{"encoding":"hadamard","grid":[64,64],"exposure_policy":null,"target":"C"}],"required_gap":"U14","same_power_is_equal_dose":false,"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -371,7 +381,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16,
         16
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "raster",
@@ -379,7 +390,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32,
         32
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "raster",
@@ -387,7 +399,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64,
         64
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "random",
@@ -395,7 +408,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16,
         16
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "random",
@@ -403,7 +417,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32,
         32
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "random",
@@ -411,7 +426,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64,
         64
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "hadamard",
@@ -419,7 +435,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16,
         16
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "hadamard",
@@ -427,7 +444,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32,
         32
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     },
     {
       "encoding": "hadamard",
@@ -435,7 +453,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64,
         64
       ],
-      "exposure_policy": null
+      "exposure_policy": null,
+      "target": "C"
     }
   ],
   "required_gap": "U14",
@@ -458,7 +477,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R14` Acquire fixed-flux integration-time matrix
     - Source occurrence binding: {"source_file":"branches.json","source_pointer":"/branches/5/operations/0","source_node":"R14","meaning":"Exact source-listed operation membership; not execution, chronology or a new specimen"}
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/5","source_contract":{"id":"B06","name":"Integration-time comparison","source_fact":"F12","operations":["R14"],"source_sections":["SI Note6/FigS5"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":10},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":100},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":200},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":500},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":1000},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":10},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":100},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":200},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":500},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":1000},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":10},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":100},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":200},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":500},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":1000}],"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/5","source_contract":{"id":"B06","name":"Integration-time comparison","source_fact":"F12","operations":["R14"],"source_sections":["SI Note6/FigS5"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":10,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":100,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":200,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":500,"target":"E"},{"grid":[16,16],"incident_mean_photons_per_pulse":1,"per_display_ms":1000,"target":"E"},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":10,"target":"E"},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":100,"target":"E"},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":200,"target":"E"},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":500,"target":"E"},{"grid":[32,32],"incident_mean_photons_per_pulse":1,"per_display_ms":1000,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":10,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":100,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":200,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":500,"target":"E"},{"grid":[64,64],"incident_mean_photons_per_pulse":1,"per_display_ms":1000,"target":"E"}],"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -483,7 +502,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 10
+      "per_display_ms": 10,
+      "target": "E"
     },
     {
       "grid": [
@@ -491,7 +511,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 100
+      "per_display_ms": 100,
+      "target": "E"
     },
     {
       "grid": [
@@ -499,7 +520,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 200
+      "per_display_ms": 200,
+      "target": "E"
     },
     {
       "grid": [
@@ -507,7 +529,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 500
+      "per_display_ms": 500,
+      "target": "E"
     },
     {
       "grid": [
@@ -515,7 +538,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         16
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 1000
+      "per_display_ms": 1000,
+      "target": "E"
     },
     {
       "grid": [
@@ -523,7 +547,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 10
+      "per_display_ms": 10,
+      "target": "E"
     },
     {
       "grid": [
@@ -531,7 +556,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 100
+      "per_display_ms": 100,
+      "target": "E"
     },
     {
       "grid": [
@@ -539,7 +565,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 200
+      "per_display_ms": 200,
+      "target": "E"
     },
     {
       "grid": [
@@ -547,7 +574,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 500
+      "per_display_ms": 500,
+      "target": "E"
     },
     {
       "grid": [
@@ -555,7 +583,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         32
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 1000
+      "per_display_ms": 1000,
+      "target": "E"
     },
     {
       "grid": [
@@ -563,7 +592,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 10
+      "per_display_ms": 10,
+      "target": "E"
     },
     {
       "grid": [
@@ -571,7 +601,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 100
+      "per_display_ms": 100,
+      "target": "E"
     },
     {
       "grid": [
@@ -579,7 +610,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 200
+      "per_display_ms": 200,
+      "target": "E"
     },
     {
       "grid": [
@@ -587,7 +619,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 500
+      "per_display_ms": 500,
+      "target": "E"
     },
     {
       "grid": [
@@ -595,7 +628,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         64
       ],
       "incident_mean_photons_per_pulse": 1,
-      "per_display_ms": 1000
+      "per_display_ms": 1000,
+      "target": "E"
     }
   ],
   "condition_slot_provenance": "source_reference_not_hardware_command",
@@ -618,7 +652,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R16` Compare baseline and denoised reconstruction
     - Source occurrence binding: {"source_file":"branches.json","source_pointer":"/branches/6/operations/1","source_node":"R16","meaning":"Exact source-listed operation membership; not execution, chronology or a new specimen"}
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/6","source_contract":{"id":"B07","name":"Random compressed imaging and denoiser comparison","source_fact":"F11","operations":["R15","R16"],"source_sections":["Main Fig5; SI Note5"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":100,"analysis":"baseline"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":5,"analysis":"baseline"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":5,"analysis":"denoised"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":1,"analysis":"denoised"}],"authored_paired_comparison":"Any newly claimed baseline/denoised comparison must use the identical raw digest; source panels at different flux are not such a pair.","physical_display_convention":null,"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/6","source_contract":{"id":"B07","name":"Random compressed imaging and denoiser comparison","source_fact":"F11","operations":["R15","R16"],"source_sections":["Main Fig5; SI Note5"],"required_for_whole_paper_design":true,"detector_mode":"photon","sample_role":"copper","condition_slots":[{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":100,"analysis":"baseline","target":"E"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":5,"analysis":"baseline","target":"E"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":5,"analysis":"denoised","target":"E"},{"grid":[64,64],"sampling_ratio":0.25,"incident_mean_photons_per_pulse":1,"analysis":"denoised","target":"E"}],"authored_paired_comparison":"Any newly claimed baseline/denoised comparison must use the identical raw digest; source panels at different flux are not such a pair.","physical_display_convention":null,"condition_slot_provenance":"source_reference_not_hardware_command","execution_status":"HOLD_QUALIFICATION"}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -645,7 +679,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       ],
       "sampling_ratio": 0.25,
       "incident_mean_photons_per_pulse": 100,
-      "analysis": "baseline"
+      "analysis": "baseline",
+      "target": "E"
     },
     {
       "grid": [
@@ -654,7 +689,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       ],
       "sampling_ratio": 0.25,
       "incident_mean_photons_per_pulse": 5,
-      "analysis": "baseline"
+      "analysis": "baseline",
+      "target": "E"
     },
     {
       "grid": [
@@ -663,7 +699,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       ],
       "sampling_ratio": 0.25,
       "incident_mean_photons_per_pulse": 5,
-      "analysis": "denoised"
+      "analysis": "denoised",
+      "target": "E"
     },
     {
       "grid": [
@@ -672,7 +709,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       ],
       "sampling_ratio": 0.25,
       "incident_mean_photons_per_pulse": 1,
-      "analysis": "denoised"
+      "analysis": "denoised",
+      "target": "E"
     }
   ],
   "authored_paired_comparison": "Any newly claimed baseline/denoised comparison must use the identical raw digest; source panels at different flux are not such a pair.",
@@ -794,7 +832,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R22` Archive complete evidence and declare bounded outcome
     - Source occurrence binding: {"source_file":"operations.json","source_pointer":"/operations/21/id","source_node":"R22","meaning":"Exact source-listed operation membership; not execution, chronology or a new specimen"}
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"operations.json","source_pointer":"","source_contract":{"schema_version":"midinfrared_task.v2","classification":"authored_robot_translation","operations":[{"id":"R01","name":"Freeze campaign and evidence references","classification":"authored_robot_translation","station":"S01","depends_on":[],"inputs":["Paper/SI identity","approved branch matrix","Approved prospective repeat, metric, uncertainty, acquisition-order and stopping policy"],"outputs":["campaign_id","source_digest_record","branch manifest","immutable repeat_policy_id"],"entry_guards":["Do not count this review as conversion","No execution until services and tolerance policies are qualified","Freeze sample/run/day repeat counts and stopping/quality rules before any measured outcome; missing values block acquisition"],"observations_to_record":["Required branches B01-B08 and known gaps"],"failure_closeout":"Reject an incomplete or substituted program; retain review state","source_anchors":["F01","F20","F22"],"substeps":["Allocate campaign, immutable branch selection and sample/run/day repeat hierarchy","Freeze metrics, uncertainty, order, budget and stopping policies before first observation"],"evidence_role":"campaign_policy","asset_ids":["A03","A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R02","name":"Commission protected samples through service","classification":"authored_robot_translation","station":"S02","depends_on":["R01"],"inputs":["Copper-mask specification","silicon-star specification","batch IDs"],"outputs":["serialized copper carriers","serialized silicon carrier","fabrication and inspection receipts"],"entry_guards":["Qualified fabrication only","No cutting/etching machine recipe or exposed laser access"],"observations_to_record":["Stock identity","parent-child IDs","silicon thickness certificate","reference optical image and uncertainty","defects"],"failure_closeout":"Quarantine uncertified or damaged carriers; no robot repair","source_anchors":["F02","F03"],"substeps":["Bind material lot and approved sample drawing to fabrication job","Submit protected stock to qualified service custody","Receive independent completion, metrology and safe-release receipts","Accept or quarantine returned serialized carrier; service internals are not robot work"],"evidence_role":"independent_fabrication","asset_ids":["A01","A02","A04","A10"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R03","name":"Receive and inspect protected carriers","classification":"authored_robot_translation","station":"S01","depends_on":["R02"],"inputs":["sample carriers","service receipts"],"outputs":["accept/reject receipt","carrier poses","storage assignments"],"entry_guards":["Grasp only outer cassette","Sharp edges enclosed","No assumption about source mask thickness"],"observations_to_record":["ID match","surface orientation","edge damage","fiducial pose uncertainty","custody"],"failure_closeout":"Reject mismatches; preserve images and put in quarantine","source_anchors":["F02","F03"],"substeps":["Read sample/carrier IDs and preparation lineage","Observe sealed edges, orientation and condition","Reconcile receipt, reference image and storage occupancy"],"evidence_role":"independent_inspection","asset_ids":["A01","A02","A03","A09","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R04","name":"Obtain qualified optical station readiness","classification":"authored_robot_translation","station":"S03","depends_on":["R01"],"inputs":["instrument service ID","source and detector identities"],"outputs":["signed readiness receipt","calibration bundle","safe-load authorization"],"entry_guards":["Interlocked enclosure","operator owns beam alignment and source calibration","No power optimization by robot"],"observations_to_record":["Spectral identity","validity period","detector branch","optical registration uncertainty","background and overload bounds"],"failure_closeout":"Do not enable acquisition or load if readiness absent/expired","source_anchors":["F04","F05","F06","F22"],"substeps":["Request closed qualified optical and spatial-diagnostic readiness","Bind detector, source, diagnostic sensor, calibration, interval and allowed branch","Verify independently issued readiness and beam-safe access status"],"evidence_role":"independent_readiness","asset_ids":["A05","A06","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R05","name":"Register station frames and protected transfers","classification":"authored_robot_translation","station":"S01/S03/S04","depends_on":["R03","R04"],"inputs":["carrier and dock drawings","robot handoff contract"],"outputs":["frame registration record","dock and cassette verification"],"entry_guards":["Dimensions/clearances/grip force and motion envelopes must be supplied","No simulated collision result claimed"],"observations_to_record":["Camera-to-dock transform","fiducial residual","latch state","occupancy","transport custody"],"failure_closeout":"Safe stop; maintain custody and park only in validated safe location","source_anchors":["F02","F03"],"substeps":["Bind source/destination frame revisions and nominal asset selectors","Verify supplied qualified transforms and uncertainty","Check gripper/cassette interface and actual source/destination occupancy","Perform only an externally qualified protected handoff; append custody receipt"],"evidence_role":"independent_custody","asset_ids":["A01","A02","A03","A05","A08","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R06","name":"Freeze calibration and acquisition configuration","classification":"authored_robot_translation","station":"S04","depends_on":["R04","R05"],"inputs":["instrument readiness","pattern manifest","branch plan"],"outputs":["config_digest","expected display list","detector selection receipt"],"entry_guards":["Preserve pattern ordering, sign pairing and units","No substituted model weights","Verify repeat_policy_id is frozen and source/evaluator roles are separated before first acquisition"],"observations_to_record":["DMD firmware/interface IDs","FPGA counters","ADC or TTL mode","clock agreement","filter/calibration IDs"],"failure_closeout":"Reject incompatible interface or stale calibration; no partial scientific result","source_anchors":["F06","F16","F17","F20"],"substeps":["Bind mask matrix digest, order, complement convention and normalization","Bind timing/controller/ADC-or-TTL detector revisions and epoch","Freeze expected cross-device event/display bijection and independent repeat policy"],"evidence_role":"configuration_freeze","asset_ids":["A05","A06","A08","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R07","name":"Acquire object-removed calibration branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R06"],"inputs":["empty qualified dock","approved mapping program","Qualified spatially resolved pump/SFG diagnostic-imaging service receipt; bucket detector is insufficient"],"outputs":["raw all-on profile","uncorrected pump/mapped pattern records"],"entry_guards":["Service certifies safe optical configuration","No open-beam robot handling","Full-set pump and representative SFG records kept distinct; spatial sensor specifications and registration must be supplied"],"observations_to_record":["Mask IDs","no-object state","raw intensity maps","sensor settings and calibration epoch"],"failure_closeout":"Invalidate mapping set after drift or saturation; return to service","source_anchors":["F14"],"substeps":["Verify no sample occupies optical path and active calibration lease","Request enclosed spatial pump diagnostic maps","Retain all-on and uncorrected pump maps plus separately identified representative SFG maps","Record spatial sensor and registration, never bucket-only mapping"],"evidence_role":"spatial_diagnostic","asset_ids":["A05","A06","A08","A09","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R08","name":"Evaluate registration and correction evidence","classification":"authored_robot_translation","station":"S05","depends_on":["R07"],"inputs":["raw calibration images","all-on profile","pattern manifest"],"outputs":["correction map with digest","mapping-quality receipt"],"entry_guards":["No metric threshold invented from pictures","Preserve uncorrected images","No divide-by-near-zero region admitted"],"observations_to_record":["ROI","valid pixel mask","coordinate transform","residual definition and uncertainty"],"failure_closeout":"Mask invalid regions; reject whole branch if coverage inadequate under authored policy","source_anchors":["F14"],"substeps":["Keep immutable all-on and uncorrected map inputs","Apply only a supplied qualified correction method and valid-region policy","Version corrected maps, ROI, residual and uncertainty; reject invalid coverage"],"evidence_role":"mapping_evaluation","asset_ids":["A08","A10","A11","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R09","name":"Load copper carrier and acquire static analog letters","classification":"authored_robot_translation","station":"S01/S03/S04","depends_on":["R08"],"inputs":["accepted copper carrier","mapping-quality receipt"],"outputs":["raw analog pattern records for each target/grid","sample-after image"],"entry_guards":["Safe-load authorization and dock latched","Full signed-mask pair manifest","Approved analog detector range"],"observations_to_record":["Carrier ID","target E/C/N/U identity","grid","actual timestamps","ADC clipping","reference checks"],"failure_closeout":"Abort on latch/ID issue; flag/invalidate incomplete pattern cycles; retain failed data","source_anchors":["F02","F08","F16"],"substeps":["Obtain beam-safe load and exclusive dock custody","Transfer accepted copper cassette from rack, latch and independently read identity","Acquire full signed-mask analog cycles for each letter and grid","Preserve every complementary raw event, losses and pre/post reference"],"evidence_role":"analog_acquisition","asset_ids":["A01","A03","A05","A06","A08","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R10","name":"Acquire protected dynamic-target branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R09"],"inputs":["copper carrier","qualified motion fixture service"],"outputs":["timestamped analog sequences","movement/capture manifest"],"entry_guards":["Motion fixture trajectory separately qualified","No free-hand or open-beam movement","Repeat plan approved"],"observations_to_record":["Actual target pose/time","frame latency including reconstruction","dropped patterns","grid and detector"],"failure_closeout":"Stop motion and light via station controller; mark unusable sequences without inventing interpolation","source_anchors":["F09"],"substeps":["Bind qualified guarded motion fixture and retained copper cassette","Acquire analog target-position/time and pattern records","Measure end-to-end acquisition-plus-reconstruction interval independently of movie playback","Stop movement through station service and attest stable safe state"],"evidence_role":"analog_dynamic_acquisition","asset_ids":["A01","A05","A06","A07","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R11","name":"Switch to photon-counting service configuration","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R10"],"inputs":["retained sample identity","service detector-change request"],"outputs":["new configuration epoch","photon-calibration/background receipt"],"entry_guards":["Switch occurs with station safe","Qualified service handles detector protection and flux calibration"],"observations_to_record":["Detector ID","dark/background test","attenuation identity","dead-time/pile-up characterization","TTL counter test"],"failure_closeout":"Stop if overrange or service uncertainty unspecified; do not infer calibration from image brightness","source_anchors":["F06","F10","F18","F22"],"substeps":["End acquisition lease and obtain energy-safe detector-change state","Request service-selected photon detector configuration","Advance epoch and invalidate all prior incompatible readiness and mapping tokens","Record fresh flux, background, dark, overload and timing readiness"],"evidence_role":"independent_configuration_change","asset_ids":["A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R12","name":"Acquire full photon-sparse copper matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R11"],"inputs":["photon readiness","copper carrier","fixed exposure/flux matrix"],"outputs":["raw counts and signed coefficients","complete run ledger"],"entry_guards":["Pair adjacency checked","Exposure budget and stability window approved","Both grids retained","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["Pulse repetition/mean occupancy calibration","each actual integration","counts","dark controls","elapsed acquisition","missed edges"],"failure_closeout":"Mark compromised pairs and campaign drift; restart only with new run ID under approved repeat policy","source_anchors":["F10","F16"],"substeps":["Verify current photon epoch and per-branch authorization","Expand both grids and all paired flux/exposure source-reference condition slots","Acquire immutable physical display events and full complementary pairs","Retain losses, repeat-group identity and actual total acquisition budget"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R13","name":"Acquire raster/random/Hadamard comparison","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R12"],"inputs":["copper carrier","encoding manifests","same-input-power receipt"],"outputs":["three encoding datasets at three grids","budget accounting"],"entry_guards":["Freeze per-scheme exposure and mask counts","Same power alone is not dose equivalence","SI FigS4 detector/exposure configuration is not fully specified; block until approved branch-specific detector/exposure policy is supplied. Do not inherit photon-counting mode silently.","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["Incident and detected budgets","number of physical displays","correction status","power/reference drift"],"failure_closeout":"Reject mislabeled budget or missing manifest; retain separate encoding runs","source_anchors":["F15"],"substeps":["Resolve explicitly missing detector/exposure policy before any encoding comparison","Acquire raster, random and Hadamard manifests at each grid under current qualified epoch","Account separately for power, physical displays, time, incident and detected budgets","Label authored detector choice as departure when source equivalence is unestablished"],"evidence_role":"declared_encoding_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R14","name":"Acquire fixed-flux integration-time matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R13"],"inputs":["one-photon mean calibration","three grids","exposure matrix"],"outputs":["exposure sweep raw counts"],"entry_guards":["Randomized/balanced acquisition order is authored and must be recorded","Do not call pulse accumulation independent replication","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["Pre/post reference stability","per-mask exposure","total elapsed time","all accepted/rejected cycles"],"failure_closeout":"Invalidate drift-affected epochs; no image-driven cherry-picking of exposure","source_anchors":["F12"],"substeps":["Obtain fresh branch-compatible photon readiness after any R13 mode change","Acquire each fixed-flux integration/grid condition in frozen balanced order","Keep pre/post references and all accepted/rejected records"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R15","name":"Acquire random compressed measurement branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R14"],"inputs":["random-pattern manifest","copper target","flux conditions"],"outputs":["raw compressed counts","M/N and display counts"],"entry_guards":["Seeds and exact masks available before exposure","Define whether physical displays are paired; source is not fully explicit","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["Pattern count M","grid N","basis identity","flux","time budget","missing measurements"],"failure_closeout":"Stop if masks/seed ambiguous; no reconstruction from a mismatched matrix","source_anchors":["F11","F20"],"substeps":["Resolve random seeds/masks and exact physical display convention","Bind M, N and mask-matrix digest before acquiring","Collect current-epoch compressed measurement ledger without reconstructing against a mismatched matrix"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R16","name":"Compare baseline and denoised reconstruction","classification":"authored_robot_translation","station":"S05","depends_on":["R15"],"inputs":["raw compressed dataset","approved independent analysis package"],"outputs":["baseline image","denoised image","residual/quality report"],"entry_guards":["Versioned code and weights required","No training on evaluator targets","Do not silently replace unavailable source code"],"observations_to_record":["Model/weights digest","hyperparameters","data-space residual","clipping","metric definitions","runtime"],"failure_closeout":"If package unavailable, mark analysis blocked; a clean-looking image cannot satisfy science acceptance alone","source_anchors":["F11","F20","F21"],"substeps":["Bind immutable raw compressed data and independent package/weights digest","Evaluate baseline and denoised outputs with declared pairing scope","Retain data-space residual, clipping, runtime and held-out references","Blocked code/model dependency remains blocked"],"evidence_role":"versioned_reconstruction","asset_ids":["A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R17","name":"Exchange copper for protected silicon sample","classification":"authored_robot_translation","station":"S01/S03","depends_on":["R12","R13","R14","R16"],"inputs":["safe station receipt","accepted silicon carrier"],"outputs":["silicon dock receipt","copper storage custody"],"entry_guards":["Beam-safe authorization before door access","Preserve wafer parent and orientation","No bare wafer robot grip"],"observations_to_record":["Pre/post surface record","fixture ID","wafer crack check","registration and reference image"],"failure_closeout":"Quarantine damage; never treat a replacement wafer as the same specimen","source_anchors":["F03"],"substeps":["Stop acquisition and obtain independently observed energy-safe access","Unlatch copper only after safe-release, retain it in cassette and move to verified rack slot","Inspect silicon carrier and load from verified rack source","Latch, verify silicon identity/orientation and advance sample context"],"evidence_role":"independent_custody","asset_ids":["A01","A02","A03","A05","A09","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R18","name":"Acquire silicon-star transmission matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R17"],"inputs":["silicon carrier","photon calibration","flux/exposure matrix"],"outputs":["silicon branch raw counts","after inspection receipt"],"entry_guards":["Separate material-specific reference and blank control","No claim of general chip-defect inspection validated","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["10/5/1 mean-flux conditions","exposures","contrast against independent reference","all raw records"],"failure_closeout":"Stop on damage/saturation/drift; retain poor-contrast outcomes and failure metadata","source_anchors":["F03","F13"],"substeps":["Verify current photon epoch and silicon-specific reference/blank","Acquire each silicon flux/exposure condition under supplied qualified grid policy","Retain poor contrast, damage checks and all failed records"],"evidence_role":"photon_acquisition","asset_ids":["A02","A05","A06","A08","A09"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R19","name":"Reconstruct and evaluate all eligible branches","classification":"authored_robot_translation","station":"S05","depends_on":["R10","R12","R13","R14","R16","R18"],"inputs":["immutable raw manifests","valid calibrations","analysis version"],"outputs":["per-branch results with provenance","comparison and uncertainty ledger"],"entry_guards":["No source figures used as target truth","All 8 branches represented or explicitly blocked","Source simulations not rerun"],"observations_to_record":["Raw-to-result hashes","ROI and registration","uncertainty","budget fairness","actual repeats","prospective claim exclusions"],"failure_closeout":"Withhold unsupported comparison or result; retain each blocked branch separately","source_anchors":["F08","F10","F11","F12","F13","F15","F19","F20"],"substeps":["Reconstruct eligible raw datasets with versioned calibration/correction/software parents","Keep all eight branch statuses, including blocked branches","Evaluate against independent held-out truth, metrics and uncertainty","Keep source theory and simulations as unexecuted dependencies"],"evidence_role":"independent_evaluation","asset_ids":["A08","A10","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R20","name":"Run approved independent repeats and controls","classification":"authored_robot_translation","station":"S03/S04/S05","depends_on":["R19"],"inputs":["frozen repeat_policy_id from R01/R06","remaining sample custody","valid instrument epoch"],"outputs":["independent run IDs","repeatability and drift report"],"entry_guards":["Repeat numbers and stopping rule chosen before outcomes","Pair counts/frame count not independent n","Execute only the pre-frozen repeat plan; never create a new plan using the first-run outcomes"],"observations_to_record":["Independent reload/run/day levels","order seed","accepted/rejected repeats","reason for stopping"],"failure_closeout":"Stop at plan safety/quality gate; incomplete evidence remains incomplete, never auto-pass","source_anchors":["F19"],"substeps":["Expand only the repeat hierarchy frozen in R01/R06","Create new run, reload and day contexts as planned; no sample identity reuse across replacements","Revisit acquisition steps with current readiness and condition manifests","Do not count masks, pulses, frames or display pairs as independent experiments"],"evidence_role":"frozen_repeat_ledger","asset_ids":["A01","A02","A03","A05","A06","A07","A08","A09","A10","A11","A12","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R21","name":"Return samples and close station","classification":"authored_robot_translation","station":"S01/S03","depends_on":["R20"],"inputs":["safe-unload receipt","all sample IDs"],"outputs":["stored/quarantined samples","station shutdown receipt"],"entry_guards":["Controller asserts safe access","No unlatching before energy-safe state"],"observations_to_record":["Final carrier inspection","custody location","fixture reset","closed doors","device safe state"],"failure_closeout":"Request qualified service if unsafe/unresponsive; robot remains outside enclosure","source_anchors":["F02","F03"],"substeps":["End acquisition/motion and request station-safe closeout","If independent safe-unload receipt exists, release actual dock and return each carrier to observed storage/quarantine","Reconcile all tools, sample locations, optical door and leases","Otherwise leave supported unresolved hold with robot outside enclosure"],"evidence_role":"independent_safe_closeout","asset_ids":["A01","A02","A03","A05","A07","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R22","name":"Archive complete evidence and declare bounded outcome","classification":"authored_robot_translation","station":"S05/S01","depends_on":["R21"],"inputs":["all run manifests","failed trials","custody and safety receipts"],"outputs":["archived campaign manifest","per-branch pass/fail/blocked","honest completion statement"],"entry_guards":["No missing mandatory dependencies","No files or raw results silently discarded","Distinguish design review from actual experiment"],"observations_to_record":["Hashes","input-output lineage","unresolved gaps","source-vs-authored labels","qualification level"],"failure_closeout":"Remain blocked if receipt or branch missing; do not increment converted-paper count","source_anchors":["F19","F20","F21"],"substeps":["Archive raw, derived, failed and blocked evidence plus immutable provenance","Reconcile all eight branch dispositions, station leases and sample custody","Declare only evidenced design/synthetic/physical scope; incomplete execution stays incomplete"],"evidence_role":"archive_accounting","asset_ids":["A03","A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false}],"ordering_note":"The displayed dependency graph is a conservative review plan, not an executed schedule. Independent calibration/analysis blocks may run in parallel only after custody and safety contracts are designed. A blocked reconstruction branch must remain blocked; it cannot be hidden by continuing unrelated measurements.","station_concurrency_rule":"One exclusive acquisition/motion/detector-change lease for S03. Ordered R09->R10->R11->R12->R13->R14->R15->R16 precedes sample exchange. No unlatch or mode change while a branch owns the station.","repeat_expansion":"R20 re-enters declared acquisition substeps with fresh occurrence IDs and current epochs under the R01/R06 frozen repeat policy. It is not a second plan invented after observing R19."}}
+  - Binding: {"source_file":"operations.json","source_pointer":"","source_contract":{"schema_version":"midinfrared_task.v2","classification":"authored_robot_translation","operations":[{"id":"R01","name":"Freeze campaign and evidence references","classification":"authored_robot_translation","station":"S01","depends_on":[],"inputs":["Paper/SI identity","approved branch matrix","Approved prospective repeat, metric, uncertainty, acquisition-order and stopping policy"],"outputs":["campaign_id","source_digest_record","branch manifest","immutable repeat_policy_id"],"entry_guards":["Do not count this review as conversion","No execution until services and tolerance policies are qualified","Freeze sample/run/day repeat counts and stopping/quality rules before any measured outcome; missing values block acquisition"],"observations_to_record":["Required branches B01-B08 and known gaps"],"failure_closeout":"Reject an incomplete or substituted program; retain review state","source_anchors":["F01","F20","F22"],"substeps":["Allocate campaign, immutable branch selection and sample/run/day repeat hierarchy","Freeze metrics, uncertainty, order, budget and stopping policies before first observation"],"evidence_role":"campaign_policy","asset_ids":["A03","A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R02","name":"Commission protected samples through service","classification":"authored_robot_translation","station":"S02","depends_on":["R01"],"inputs":["Copper-mask specification","silicon-star specification","batch IDs"],"outputs":["serialized copper carriers","serialized silicon carrier","fabrication and inspection receipts"],"entry_guards":["Qualified fabrication only","No cutting/etching machine recipe or exposed laser access"],"observations_to_record":["Stock identity","parent-child IDs","silicon thickness certificate","reference optical image and uncertainty","defects"],"failure_closeout":"Quarantine uncertified or damaged carriers; no robot repair","source_anchors":["F02","F03"],"substeps":["Bind material lot and approved sample drawing to fabrication job","Submit protected stock to qualified service custody","Receive independent completion, metrology and safe-release receipts","Accept or quarantine returned serialized carrier; service internals are not robot work"],"evidence_role":"independent_fabrication","asset_ids":["A01","A02","A04","A10"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R03","name":"Receive and inspect protected carriers","classification":"authored_robot_translation","station":"S01","depends_on":["R02"],"inputs":["sample carriers","service receipts"],"outputs":["accept/reject receipt","carrier poses","storage assignments"],"entry_guards":["Grasp only outer cassette","Sharp edges enclosed","No assumption about source mask thickness"],"observations_to_record":["ID match","surface orientation","edge damage","fiducial pose uncertainty","custody"],"failure_closeout":"Reject mismatches; preserve images and put in quarantine","source_anchors":["F02","F03"],"substeps":["Read sample/carrier IDs and preparation lineage","Observe sealed edges, orientation and condition","Reconcile receipt, reference image and storage occupancy"],"evidence_role":"independent_inspection","asset_ids":["A01","A02","A03","A09","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R04","name":"Obtain qualified optical station readiness","classification":"authored_robot_translation","station":"S03","depends_on":["R01"],"inputs":["instrument service ID","source and detector identities"],"outputs":["signed readiness receipt","calibration bundle","safe-load authorization"],"entry_guards":["Interlocked enclosure","operator owns beam alignment and source calibration","No power optimization by robot"],"observations_to_record":["Spectral identity","validity period","detector branch","optical registration uncertainty","background and overload bounds"],"failure_closeout":"Do not enable acquisition or load if readiness absent/expired","source_anchors":["F04","F05","F06","F22"],"substeps":["Request closed qualified optical and spatial-diagnostic readiness","Bind detector, source, diagnostic sensor, calibration, interval and allowed branch","Verify independently issued readiness and beam-safe access status"],"evidence_role":"independent_readiness","asset_ids":["A05","A06","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R05","name":"Register station frames and protected transfers","classification":"authored_robot_translation","station":"S01/S03/S04","depends_on":["R03","R04"],"inputs":["carrier and dock drawings","robot handoff contract"],"outputs":["frame registration record","dock and cassette verification"],"entry_guards":["Dimensions/clearances/grip force and motion envelopes must be supplied","No simulated collision result claimed"],"observations_to_record":["Camera-to-dock transform","fiducial residual","latch state","occupancy","transport custody"],"failure_closeout":"Safe stop; maintain custody and park only in validated safe location","source_anchors":["F02","F03"],"substeps":["Bind source/destination frame revisions and nominal asset selectors","Verify supplied qualified transforms and uncertainty","Check gripper/cassette interface and actual source/destination occupancy","Perform only an externally qualified protected handoff; append custody receipt"],"evidence_role":"independent_custody","asset_ids":["A01","A02","A03","A05","A08","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R06","name":"Freeze calibration and acquisition configuration","classification":"authored_robot_translation","station":"S04","depends_on":["R04","R05"],"inputs":["instrument readiness","pattern manifest","branch plan"],"outputs":["config_digest","expected display list","detector selection receipt"],"entry_guards":["Preserve pattern ordering, sign pairing and units","No substituted model weights","Verify repeat_policy_id is frozen and source/evaluator roles are separated before first acquisition"],"observations_to_record":["DMD firmware/interface IDs","FPGA counters","ADC or TTL mode","clock agreement","filter/calibration IDs"],"failure_closeout":"Reject incompatible interface or stale calibration; no partial scientific result","source_anchors":["F06","F16","F17","F20"],"substeps":["Bind mask matrix digest, order, complement convention and normalization","Bind timing/controller/ADC-or-TTL detector revisions and epoch","Freeze expected cross-device event/display bijection and independent repeat policy"],"evidence_role":"configuration_freeze","asset_ids":["A05","A06","A08","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R07","name":"Acquire object-removed calibration branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R06"],"inputs":["empty qualified dock","approved mapping program","Qualified spatially resolved pump/SFG diagnostic-imaging service receipt; bucket detector is insufficient"],"outputs":["raw all-on profile","uncorrected pump/mapped pattern records"],"entry_guards":["Service certifies safe optical configuration","No open-beam robot handling","Full-set pump and representative SFG records kept distinct; spatial sensor specifications and registration must be supplied"],"observations_to_record":["Mask IDs","no-object state","raw intensity maps","sensor settings and calibration epoch"],"failure_closeout":"Invalidate mapping set after drift or saturation; return to service","source_anchors":["F14"],"substeps":["Verify no sample occupies optical path and active calibration lease","Request enclosed spatial pump diagnostic maps","Retain all-on and uncorrected pump maps plus separately identified representative SFG maps","Record spatial sensor and registration, never bucket-only mapping"],"evidence_role":"spatial_diagnostic","asset_ids":["A05","A06","A08","A09","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R08","name":"Evaluate registration and correction evidence","classification":"authored_robot_translation","station":"S05","depends_on":["R07"],"inputs":["raw calibration images","all-on profile","pattern manifest"],"outputs":["correction map with digest","mapping-quality receipt"],"entry_guards":["No metric threshold invented from pictures","Preserve uncorrected images","No divide-by-near-zero region admitted"],"observations_to_record":["ROI","valid pixel mask","coordinate transform","residual definition and uncertainty"],"failure_closeout":"Mask invalid regions; reject whole branch if coverage inadequate under authored policy","source_anchors":["F14"],"substeps":["Keep immutable all-on and uncorrected map inputs","Apply only a supplied qualified correction method and valid-region policy","Version corrected maps, ROI, residual and uncertainty; reject invalid coverage"],"evidence_role":"mapping_evaluation","asset_ids":["A08","A10","A11","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R09","name":"Load copper carrier and acquire static analog letters","classification":"authored_robot_translation","station":"S01/S03/S04","depends_on":["R08"],"inputs":["accepted copper carrier","mapping-quality receipt"],"outputs":["raw analog pattern records for each target/grid","sample-after image"],"entry_guards":["Safe-load authorization and dock latched","Full signed-mask pair manifest","Approved analog detector range"],"observations_to_record":["Carrier ID","target E/C/N/U identity","grid","actual timestamps","ADC clipping","reference checks"],"failure_closeout":"Abort on latch/ID issue; flag/invalidate incomplete pattern cycles; retain failed data","source_anchors":["F02","F08","F16"],"substeps":["Obtain beam-safe load and exclusive dock custody","Transfer accepted copper cassette from rack, latch and independently read identity","Acquire full signed-mask analog cycles for each letter and grid","Preserve every complementary raw event, losses and pre/post reference"],"evidence_role":"analog_acquisition","asset_ids":["A01","A03","A05","A06","A08","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R10","name":"Acquire protected dynamic-target branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R09"],"inputs":["copper carrier","qualified motion fixture service"],"outputs":["timestamped analog sequences","movement/capture manifest"],"entry_guards":["Motion fixture trajectory separately qualified","No free-hand or open-beam movement","Repeat plan approved"],"observations_to_record":["Actual target pose/time","frame latency including reconstruction","dropped patterns","grid and detector"],"failure_closeout":"Stop motion and light via station controller; mark unusable sequences without inventing interpolation","source_anchors":["F09"],"substeps":["Bind qualified guarded motion fixture and retained copper cassette","Acquire analog target-position/time and pattern records","Measure end-to-end acquisition-plus-reconstruction interval independently of movie playback","Stop movement through station service and attest stable safe state"],"evidence_role":"analog_dynamic_acquisition","asset_ids":["A01","A05","A06","A07","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R11","name":"Switch to photon-counting service configuration","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R10"],"inputs":["retained sample identity","service detector-change request"],"outputs":["new configuration epoch","photon-calibration/background receipt"],"entry_guards":["Switch occurs with station safe","Qualified service handles detector protection and flux calibration"],"observations_to_record":["Detector ID","dark/background test","attenuation identity","dead-time/pile-up characterization","TTL counter test"],"failure_closeout":"Stop if overrange or service uncertainty unspecified; do not infer calibration from image brightness","source_anchors":["F06","F10","F18","F22"],"substeps":["End acquisition lease and obtain energy-safe detector-change state","Request service-selected photon detector configuration","Advance epoch and invalidate all prior incompatible readiness and mapping tokens","Record fresh flux, background, dark, overload and timing readiness"],"evidence_role":"independent_configuration_change","asset_ids":["A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R12","name":"Acquire full photon-sparse copper matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R11"],"inputs":["photon readiness","copper carrier","fixed exposure/flux matrix","Independent reference image for copper letter E and current carrier identity"],"outputs":["raw counts and signed coefficients","complete run ledger"],"entry_guards":["Pair adjacency checked","Exposure budget and stability window approved","Both grids retained","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.","Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."],"observations_to_record":["Pulse repetition/mean occupancy calibration","each actual integration","counts","dark controls","elapsed acquisition","missed edges","Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"],"failure_closeout":"Mark compromised pairs and campaign drift; restart only with new run ID under approved repeat policy","source_anchors":["F02","F10","F16"],"substeps":["Verify current photon epoch and per-branch authorization","After the motion run and detector change, confirm the stationary E region against its independent reference before starting either grid.","Expand both grids and all paired flux/exposure source-reference condition slots","Acquire immutable physical display events and full complementary pairs","Retain losses, repeat-group identity and actual total acquisition budget"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R13","name":"Acquire raster/random/Hadamard comparison","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R11"],"inputs":["copper carrier","encoding manifests","same-input-power receipt","Independent reference image for copper letter C and current carrier identity"],"outputs":["three encoding datasets at three grids","budget accounting"],"entry_guards":["Freeze per-scheme exposure and mask counts","Same power alone is not dose equivalence","SI FigS4 detector/exposure configuration is not fully specified; block until approved branch-specific detector/exposure policy is supplied. Do not inherit photon-counting mode silently.","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.","Use a verified C registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."],"observations_to_record":["Incident and detected budgets","number of physical displays","correction status","power/reference drift","Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"],"failure_closeout":"Reject mislabeled budget or missing manifest; retain separate encoding runs","source_anchors":["F02","F15"],"substeps":["Resolve explicitly missing detector/exposure policy before any encoding comparison","Register C and retain its field of view across all three encodings at each grid. Do not infer the target from a noisy reconstruction.","Acquire raster, random and Hadamard manifests at each grid under current qualified epoch","Account separately for power, physical displays, time, incident and detected budgets","Label authored detector choice as departure when source equivalence is unestablished"],"evidence_role":"declared_encoding_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R14","name":"Acquire fixed-flux integration-time matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R11"],"inputs":["one-photon mean calibration","three grids","exposure matrix","Independent reference image for copper letter E and current carrier identity"],"outputs":["exposure sweep raw counts"],"entry_guards":["Randomized/balanced acquisition order is authored and must be recorded","Do not call pulse accumulation independent replication","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.","Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."],"observations_to_record":["Pre/post reference stability","per-mask exposure","total elapsed time","all accepted/rejected cycles","Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"],"failure_closeout":"Invalidate drift-affected epochs; no image-driven cherry-picking of exposure","source_anchors":["F02","F12"],"substeps":["Verify current photon readiness and renew it after any incompatible detector or calibration change","Confirm the E region before the exposure sweep and match its field of view across all integration times and grids.","Acquire each fixed-flux integration/grid condition in frozen balanced order","Keep pre/post references and all accepted/rejected records"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R15","name":"Acquire random compressed measurement branch","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R11"],"inputs":["random-pattern manifest","copper target","flux conditions","Independent reference image for copper letter E and current carrier identity"],"outputs":["raw compressed counts","M/N and display counts"],"entry_guards":["Seeds and exact masks available before exposure","Define whether physical displays are paired; source is not fully explicit","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.","Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."],"observations_to_record":["Pattern count M","grid N","basis identity","flux","time budget","missing measurements","Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"],"failure_closeout":"Stop if masks/seed ambiguous; no reconstruction from a mismatched matrix","source_anchors":["F02","F11","F20"],"substeps":["Resolve random seeds/masks and exact physical display convention","Register E before collecting the random measurements. Link each flux condition to its own run and target reference.","Bind M, N and mask-matrix digest before acquiring","Collect current-epoch compressed measurement ledger without reconstructing against a mismatched matrix"],"evidence_role":"photon_acquisition","asset_ids":["A01","A05","A06","A08"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R16","name":"Compare baseline and denoised reconstruction","classification":"authored_robot_translation","station":"S05","depends_on":["R15"],"inputs":["raw compressed dataset","approved independent analysis package"],"outputs":["baseline image","denoised image","residual/quality report"],"entry_guards":["Versioned code and weights required","No training on evaluator targets","Do not silently replace unavailable source code"],"observations_to_record":["Model/weights digest","hyperparameters","data-space residual","clipping","metric definitions","runtime"],"failure_closeout":"If package unavailable, mark analysis blocked; a clean-looking image cannot satisfy science acceptance alone","source_anchors":["F11","F20","F21"],"substeps":["Bind each compressed E dataset to its registered target and reference, raw digest and independent package/weights digest","Evaluate baseline and denoised outputs with declared pairing scope","Retain data-space residual, clipping, runtime and held-out references","Blocked code/model dependency remains blocked"],"evidence_role":"versioned_reconstruction","asset_ids":["A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R17","name":"Exchange copper for protected silicon sample","classification":"authored_robot_translation","station":"S01/S03","depends_on":["R12","R13","R14","R16"],"inputs":["safe station receipt","accepted silicon carrier"],"outputs":["silicon dock receipt","copper storage custody"],"entry_guards":["Beam-safe authorization before door access","Preserve wafer parent and orientation","No bare wafer robot grip"],"observations_to_record":["Pre/post surface record","fixture ID","wafer crack check","registration and reference image"],"failure_closeout":"Quarantine damage; never treat a replacement wafer as the same specimen","source_anchors":["F03"],"substeps":["Stop acquisition and obtain independently observed energy-safe access","Unlatch copper only after safe-release, retain it in cassette and move to verified rack slot","Inspect silicon carrier and load from verified rack source","Latch, verify silicon identity/orientation and advance sample context"],"evidence_role":"independent_custody","asset_ids":["A01","A02","A03","A05","A09","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R18","name":"Acquire silicon-star transmission matrix","classification":"authored_robot_translation","station":"S03/S04","depends_on":["R17"],"inputs":["silicon carrier","photon calibration","flux/exposure matrix"],"outputs":["silicon branch raw counts","after inspection receipt"],"entry_guards":["Separate material-specific reference and blank control","No claim of general chip-defect inspection validated","Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."],"observations_to_record":["10/5/1 mean-flux conditions","exposures","contrast against independent reference","all raw records"],"failure_closeout":"Stop on damage/saturation/drift; retain poor-contrast outcomes and failure metadata","source_anchors":["F03","F13"],"substeps":["Verify current photon epoch and silicon-specific reference/blank","Acquire each silicon flux/exposure condition under supplied qualified grid policy","Retain poor contrast, damage checks and all failed records"],"evidence_role":"photon_acquisition","asset_ids":["A02","A05","A06","A08","A09"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R19","name":"Reconstruct and evaluate all eligible branches","classification":"authored_robot_translation","station":"S05","depends_on":["R10","R12","R13","R14","R16","R18"],"inputs":["immutable raw manifests","valid calibrations","analysis version"],"outputs":["per-branch results with provenance","comparison and uncertainty ledger"],"entry_guards":["No source figures used as target truth","All 8 branches represented or explicitly blocked","Source simulations not rerun"],"observations_to_record":["Raw-to-result hashes","ROI and registration","uncertainty","budget fairness","actual repeats","prospective claim exclusions"],"failure_closeout":"Withhold unsupported comparison or result; retain each blocked branch separately","source_anchors":["F08","F10","F11","F12","F13","F15","F19","F20"],"substeps":["Reconstruct eligible raw datasets with versioned calibration/correction/software parents","Keep all eight branch statuses, including blocked branches","Evaluate against independent held-out truth, metrics and uncertainty","Keep source theory and simulations as unexecuted dependencies"],"evidence_role":"independent_evaluation","asset_ids":["A08","A10","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R20","name":"Run approved independent repeats and controls","classification":"authored_robot_translation","station":"S03/S04/S05","depends_on":["R19"],"inputs":["frozen repeat_policy_id from R01/R06","remaining sample custody","valid instrument epoch"],"outputs":["independent run IDs","repeatability and drift report"],"entry_guards":["Repeat numbers and stopping rule chosen before outcomes","Pair counts/frame count not independent n","Execute only the pre-frozen repeat plan; never create a new plan using the first-run outcomes"],"observations_to_record":["Independent reload/run/day levels","order seed","accepted/rejected repeats","reason for stopping"],"failure_closeout":"Stop at plan safety/quality gate; incomplete evidence remains incomplete, never auto-pass","source_anchors":["F19"],"substeps":["Expand only the repeat hierarchy frozen in R01/R06","Create new run, reload and day contexts as planned; no sample identity reuse across replacements","Revisit acquisition steps with current readiness and condition manifests","Do not count masks, pulses, frames or display pairs as independent experiments"],"evidence_role":"frozen_repeat_ledger","asset_ids":["A01","A02","A03","A05","A06","A07","A08","A09","A10","A11","A12","A13"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R21","name":"Return samples and close station","classification":"authored_robot_translation","station":"S01/S03","depends_on":["R20"],"inputs":["safe-unload receipt","all sample IDs"],"outputs":["stored/quarantined samples","station shutdown receipt"],"entry_guards":["Controller asserts safe access","No unlatching before energy-safe state"],"observations_to_record":["Final carrier inspection","custody location","fixture reset","closed doors","device safe state"],"failure_closeout":"Request qualified service if unsafe/unresponsive; robot remains outside enclosure","source_anchors":["F02","F03"],"substeps":["End acquisition/motion and request station-safe closeout","If independent safe-unload receipt exists, release actual dock and return each carrier to observed storage/quarantine","Reconcile all tools, sample locations, optical door and leases","Otherwise leave supported unresolved hold with robot outside enclosure"],"evidence_role":"independent_safe_closeout","asset_ids":["A01","A02","A03","A05","A07","A12"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false},{"id":"R22","name":"Archive complete evidence and declare bounded outcome","classification":"authored_robot_translation","station":"S05/S01","depends_on":["R21"],"inputs":["all run manifests","failed trials","custody and safety receipts"],"outputs":["archived campaign manifest","per-branch pass/fail/blocked","honest completion statement"],"entry_guards":["No missing mandatory dependencies","No files or raw results silently discarded","Distinguish design review from actual experiment"],"observations_to_record":["Hashes","input-output lineage","unresolved gaps","source-vs-authored labels","qualification level"],"failure_closeout":"Remain blocked if receipt or branch missing; do not increment converted-paper count","source_anchors":["F19","F20","F21"],"substeps":["Archive raw, derived, failed and blocked evidence plus immutable provenance","Reconcile all eight branch dispositions, station leases and sample custody","Declare only evidenced design/synthetic/physical scope; incomplete execution stays incomplete"],"evidence_role":"archive_accounting","asset_ids":["A03","A08","A11"],"physical_execution_qualified":false,"runtime":"unimplemented","failure_disposition":"SUPPORTED_HOLD_OR_QUALIFIED_CLOSEOUT","service_request_is_completion":false}],"ordering_note":"The displayed dependency graph is a conservative review plan, not an executed schedule. Independent calibration/analysis blocks may run in parallel only after custody and safety contracts are designed. A blocked reconstruction branch must remain blocked; it cannot be hidden by continuing unrelated measurements.","station_concurrency_rule":"One exclusive acquisition, motion or detector-change lease for S03. After R11, schedule R12–R15 individually in the order frozen under R01/R06. None requires the preceding figure’s data. End the lease before a configuration change or unlatching. R16 uses R15 records. R17 waits for R12, R13, R14 and R16.","repeat_expansion":"R20 re-enters declared acquisition substeps with fresh occurrence IDs and current epochs under the R01/R06 frozen repeat policy. It is not a second plan invented after observing R19."}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -1380,7 +1418,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "inputs": [
         "photon readiness",
         "copper carrier",
-        "fixed exposure/flux matrix"
+        "fixed exposure/flux matrix",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "raw counts and signed coefficients",
@@ -1390,7 +1429,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         "Pair adjacency checked",
         "Exposure budget and stability window approved",
         "Both grids retained",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pulse repetition/mean occupancy calibration",
@@ -1398,15 +1438,18 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         "counts",
         "dark controls",
         "elapsed acquisition",
-        "missed edges"
+        "missed edges",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Mark compromised pairs and campaign drift; restart only with new run ID under approved repeat policy",
       "source_anchors": [
+        "F02",
         "F10",
         "F16"
       ],
       "substeps": [
         "Verify current photon epoch and per-branch authorization",
+        "After the motion run and detector change, confirm the stationary E region against its independent reference before starting either grid.",
         "Expand both grids and all paired flux/exposure source-reference condition slots",
         "Acquire immutable physical display events and full complementary pairs",
         "Retain losses, repeat-group identity and actual total acquisition budget"
@@ -1429,12 +1472,13 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R12"
+        "R11"
       ],
       "inputs": [
         "copper carrier",
         "encoding manifests",
-        "same-input-power receipt"
+        "same-input-power receipt",
+        "Independent reference image for copper letter C and current carrier identity"
       ],
       "outputs": [
         "three encoding datasets at three grids",
@@ -1444,20 +1488,24 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         "Freeze per-scheme exposure and mask counts",
         "Same power alone is not dose equivalence",
         "SI FigS4 detector/exposure configuration is not fully specified; block until approved branch-specific detector/exposure policy is supplied. Do not inherit photon-counting mode silently.",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified C registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Incident and detected budgets",
         "number of physical displays",
         "correction status",
-        "power/reference drift"
+        "power/reference drift",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Reject mislabeled budget or missing manifest; retain separate encoding runs",
       "source_anchors": [
+        "F02",
         "F15"
       ],
       "substeps": [
         "Resolve explicitly missing detector/exposure policy before any encoding comparison",
+        "Register C and retain its field of view across all three encodings at each grid. Do not infer the target from a noisy reconstruction.",
         "Acquire raster, random and Hadamard manifests at each grid under current qualified epoch",
         "Account separately for power, physical displays, time, incident and detected budgets",
         "Label authored detector choice as departure when source equivalence is unestablished"
@@ -1480,12 +1528,13 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R13"
+        "R11"
       ],
       "inputs": [
         "one-photon mean calibration",
         "three grids",
-        "exposure matrix"
+        "exposure matrix",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "exposure sweep raw counts"
@@ -1493,20 +1542,24 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "entry_guards": [
         "Randomized/balanced acquisition order is authored and must be recorded",
         "Do not call pulse accumulation independent replication",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pre/post reference stability",
         "per-mask exposure",
         "total elapsed time",
-        "all accepted/rejected cycles"
+        "all accepted/rejected cycles",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Invalidate drift-affected epochs; no image-driven cherry-picking of exposure",
       "source_anchors": [
+        "F02",
         "F12"
       ],
       "substeps": [
-        "Obtain fresh branch-compatible photon readiness after any R13 mode change",
+        "Verify current photon readiness and renew it after any incompatible detector or calibration change",
+        "Confirm the E region before the exposure sweep and match its field of view across all integration times and grids.",
         "Acquire each fixed-flux integration/grid condition in frozen balanced order",
         "Keep pre/post references and all accepted/rejected records"
       ],
@@ -1528,12 +1581,13 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R14"
+        "R11"
       ],
       "inputs": [
         "random-pattern manifest",
         "copper target",
-        "flux conditions"
+        "flux conditions",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "raw compressed counts",
@@ -1542,7 +1596,8 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "entry_guards": [
         "Seeds and exact masks available before exposure",
         "Define whether physical displays are paired; source is not fully explicit",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pattern count M",
@@ -1550,15 +1605,18 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         "basis identity",
         "flux",
         "time budget",
-        "missing measurements"
+        "missing measurements",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Stop if masks/seed ambiguous; no reconstruction from a mismatched matrix",
       "source_anchors": [
+        "F02",
         "F11",
         "F20"
       ],
       "substeps": [
         "Resolve random seeds/masks and exact physical display convention",
+        "Register E before collecting the random measurements. Link each flux condition to its own run and target reference.",
         "Bind M, N and mask-matrix digest before acquiring",
         "Collect current-epoch compressed measurement ledger without reconstructing against a mismatched matrix"
       ],
@@ -1611,7 +1669,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
         "F21"
       ],
       "substeps": [
-        "Bind immutable raw compressed data and independent package/weights digest",
+        "Bind each compressed E dataset to its registered target and reference, raw digest and independent package/weights digest",
         "Evaluate baseline and denoised outputs with declared pairing scope",
         "Retain data-space residual, clipping, runtime and held-out references",
         "Blocked code/model dependency remains blocked"
@@ -1958,7 +2016,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
     }
   ],
   "ordering_note": "The displayed dependency graph is a conservative review plan, not an executed schedule. Independent calibration/analysis blocks may run in parallel only after custody and safety contracts are designed. A blocked reconstruction branch must remain blocked; it cannot be hidden by continuing unrelated measurements.",
-  "station_concurrency_rule": "One exclusive acquisition/motion/detector-change lease for S03. Ordered R09->R10->R11->R12->R13->R14->R15->R16 precedes sample exchange. No unlatch or mode change while a branch owns the station.",
+  "station_concurrency_rule": "One exclusive acquisition, motion or detector-change lease for S03. After R11, schedule R12–R15 individually in the order frozen under R01/R06. None requires the preceding figure’s data. End the lease before a configuration change or unlatching. R16 uses R15 records. R17 waits for R12, R13, R14 and R16.",
   "repeat_expansion": "R20 re-enters declared acquisition substeps with fresh occurrence IDs and current epochs under the R01/R06 frozen repeat policy. It is not a second plan invented after observing R19."
 }
 ```
@@ -2346,10 +2404,6 @@ Original editable static 3D scene and three renders only. Geometry, dimensions, 
 
 ### Immutable source JSON
 
-- [EXPORT_ALLOWLIST.json](../../../tasks/midinfrared_operations_v2/EXPORT_ALLOWLIST.json)
-- [RELEASE_BOUNDARY.json](../../../tasks/midinfrared_operations_v2/RELEASE_BOUNDARY.json)
-- [STATUS.json](../../../tasks/midinfrared_operations_v2/STATUS.json)
-- [VERIFICATION.json](../../../tasks/midinfrared_operations_v2/VERIFICATION.json)
 - [adversarial_cases.json](../../../tasks/midinfrared_operations_v2/adversarial_cases.json)
 - [agent_visible.json](../../../tasks/midinfrared_operations_v2/agent_visible.json)
 - [analysis_contracts.json](../../../tasks/midinfrared_operations_v2/analysis_contracts.json)
@@ -2362,6 +2416,7 @@ Original editable static 3D scene and three renders only. Geometry, dimensions, 
 - [episode_input_contract.json](../../../tasks/midinfrared_operations_v2/episode_input_contract.json)
 - [evaluator_reference.json](../../../tasks/midinfrared_operations_v2/evaluator_reference.json)
 - [evidence_map.json](../../../tasks/midinfrared_operations_v2/evidence_map.json)
+- [EXPORT_ALLOWLIST.json](../../../tasks/midinfrared_operations_v2/EXPORT_ALLOWLIST.json)
 - [lifecycle_contract.json](../../../tasks/midinfrared_operations_v2/lifecycle_contract.json)
 - [lineage_contract.json](../../../tasks/midinfrared_operations_v2/lineage_contract.json)
 - [material_cards.json](../../../tasks/midinfrared_operations_v2/material_cards.json)
@@ -2371,6 +2426,7 @@ Original editable static 3D scene and three renders only. Geometry, dimensions, 
 - [preparation_routes.json](../../../tasks/midinfrared_operations_v2/preparation_routes.json)
 - [provenance.json](../../../tasks/midinfrared_operations_v2/provenance.json)
 - [recovery_boundaries.json](../../../tasks/midinfrared_operations_v2/recovery_boundaries.json)
+- [RELEASE_BOUNDARY.json](../../../tasks/midinfrared_operations_v2/RELEASE_BOUNDARY.json)
 - [review/INDEPENDENT_REVIEW.json](../../../tasks/midinfrared_operations_v2/review/INDEPENDENT_REVIEW.json)
 - [safety_boundaries.json](../../../tasks/midinfrared_operations_v2/safety_boundaries.json)
 - [source_access_audit.json](../../../tasks/midinfrared_operations_v2/source_access_audit.json)
@@ -2378,7 +2434,9 @@ Original editable static 3D scene and three renders only. Geometry, dimensions, 
 - [source_outcomes.json](../../../tasks/midinfrared_operations_v2/source_outcomes.json)
 - [source_parameters.json](../../../tasks/midinfrared_operations_v2/source_parameters.json)
 - [station_contracts.json](../../../tasks/midinfrared_operations_v2/station_contracts.json)
+- [STATUS.json](../../../tasks/midinfrared_operations_v2/STATUS.json)
 - [transport_routes.json](../../../tasks/midinfrared_operations_v2/transport_routes.json)
 - [unknown_parameters.json](../../../tasks/midinfrared_operations_v2/unknown_parameters.json)
+- [VERIFICATION.json](../../../tasks/midinfrared_operations_v2/VERIFICATION.json)
 
 Source links are repository-relative. The recorded local commit and file hashes do not assert remote publication.

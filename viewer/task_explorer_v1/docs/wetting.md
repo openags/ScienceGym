@@ -446,7 +446,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R06_O04` Record whether a crossover is actually observed; do not fabricate a relaxation time when absent.
   - `R06_O05` Retain SI Table1 as a literature-only modality comparison; the physical PDMS30:1 detection-limit acquisition is a distinct R11 branch, not a rheometer result.
 - **CONDITION: Exact source contract · unexpanded**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/6","source_contract":{"id":"R06","title":"Check rheology and modality limits","route_operation_ids":["R06_O01","R06_O02","R06_O03","R06_O04","R06_O05"],"kind":"physical_service_and_manipulation_design","depends_on":["R03"],"source_evidence_ids":["E05","E15"],"required_outputs":["rheology_raw_data","frequency_schedule","crossover_assessment","literature_modality_comparison_record"],"qualification_gate":"Rheometer geometry, environmental conditions and repeats are not supplied. SI Table1 comparisons are literature context, not extra local experiments.","physical_implemented":false,"applicability":"Only relevant material/cohort ancestors, not every silicone family","source_conflict_ids":[],"unknown_ids":["U08","U24"],"closeout_reachable_on_abort":true,"material_ids":["PDMS_50:1","CY_9:10"],"family_scope":["CY","PDMS"],"mixed_material_policy":"Explicit constituent lineages; campaign bundle is not a physical specimen"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/6","source_contract":{"id":"R06","title":"Check rheology and modality limits","route_operation_ids":["R06_O01","R06_O02","R06_O03","R06_O04","R06_O05"],"kind":"physical_service_and_manipulation_design","depends_on":["R03"],"source_evidence_ids":["E05","E15"],"required_outputs":["rheology_raw_data","frequency_schedule","crossover_assessment","literature_modality_comparison_record","per_specimen_sweep_and_crossover_links"],"qualification_gate":"Rheometer geometry, environmental conditions and repeats are not supplied. SI Table1 comparisons are literature context, not extra local experiments.","physical_implemented":false,"applicability":"R06_O01 through R06_O04 concern the two formulation-specific rheometry series. R06_O05 is independent literature context.","source_conflict_ids":[],"unknown_ids":["U08","U24"],"closeout_reachable_on_abort":true,"material_ids":["PDMS_50:1","CY_9:10"],"family_scope":["CY","PDMS"],"mixed_material_policy":"Explicit constituent lineages; campaign bundle is not a physical specimen"}}
 - **CONDITION: Exact lifecycle and safe closeout · independent records required**
   - Binding: {"source_file":"lifecycle_contract.json","source_pointer":"","source_contract":{"schema_version":"wetting_transition_task.v1","states":["UNREGISTERED","IDENTIFIED","SERVICE_REQUESTED","QUALIFIED_RECEIPT","AGED_CUSTODY","SPOT_RELEASED","MOUNT_VERIFIED","CALIBRATED","OBSERVED","DATA_HOLD","ANALYZED","CLOSEOUT_REQUEST","ISOLATION_VERIFIED","HELD_CONTAINED","QUARANTINED","ARCHIVED"],"failure_edges":[{"from_route":"R00","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R01","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R02","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R03","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R04","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R05","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R06","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R07","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R08","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R09","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R10","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R11","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R12","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R13","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R14","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R15","to":"CLOSEOUT_REQUEST","scientific_success_required":false}],"closure_rules":["Request is not safe-state evidence","Unknown isolation remains held_contained","No physical sample removal from an unqualified state","Raw failures, exclusions and every retry remain archived","Retry needs new attempt/droplet/acquisition IDs and separately qualified spot","No auto-cleaning, recuring, hazardous disposal or reuse recipe"]}}
 
@@ -475,11 +475,12 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
     "rheology_raw_data",
     "frequency_schedule",
     "crossover_assessment",
-    "literature_modality_comparison_record"
+    "literature_modality_comparison_record",
+    "per_specimen_sweep_and_crossover_links"
   ],
   "qualification_gate": "Rheometer geometry, environmental conditions and repeats are not supplied. SI Table1 comparisons are literature context, not extra local experiments.",
   "physical_implemented": false,
-  "applicability": "Only relevant material/cohort ancestors, not every silicone family",
+  "applicability": "R06_O01 through R06_O04 concern the two formulation-specific rheometry series. R06_O05 is independent literature context.",
   "source_conflict_ids": [],
   "unknown_ids": [
     "U08",
@@ -1132,7 +1133,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   - `R15_O03` Archive raw data, exclusions, annotations, source versions and derived-result hashes without overwriting raw evidence.
   - `R15_O04` Report route-level status as completed observation, failed observation, unattempted, or held; never substitute source outcomes for new measurements.
 - **CONDITION: Exact source contract · unexpanded**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/15","source_contract":{"id":"R15","title":"Close custody and archive evidence","route_operation_ids":["R15_O01","R15_O02","R15_O03","R15_O04"],"kind":"authored_safe_closeout","depends_on":["R09","R10","R11","R12","R14"],"source_evidence_ids":["E16"],"required_outputs":["safe_state_receipt","custody_closeout","immutable_manifest","route_status_report"],"qualification_gate":"This closing/recovery design is authored; the paper does not report a complete shutdown, cleaning or waste workflow.","physical_implemented":false,"applicability":"Only relevant material/cohort ancestors, not every silicone family","source_conflict_ids":[],"unknown_ids":["U21","U24"],"closeout_reachable_on_abort":true,"material_ids":["PDMS_9:1","PDMS_30:1","PDMS_50:1","CY_5:6","CY_9:10"],"family_scope":["CY","PDMS"],"mixed_material_policy":"Explicit constituent lineages; campaign bundle is not a physical specimen"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/15","source_contract":{"id":"R15","title":"Close custody and archive evidence","route_operation_ids":["R15_O01","R15_O02","R15_O03","R15_O04"],"kind":"authored_safe_closeout","depends_on":["R06","R09","R10","R11","R12","R14"],"source_evidence_ids":["E16"],"required_outputs":["safe_state_receipt","custody_closeout","immutable_manifest","route_status_report"],"qualification_gate":"This closing/recovery design is authored; the paper does not report a complete shutdown, cleaning or waste workflow.","physical_implemented":false,"applicability":"Only relevant material/cohort ancestors, not every silicone family","source_conflict_ids":[],"unknown_ids":["U21","U24"],"closeout_reachable_on_abort":true,"material_ids":["PDMS_9:1","PDMS_30:1","PDMS_50:1","CY_5:6","CY_9:10"],"family_scope":["CY","PDMS"],"mixed_material_policy":"Explicit constituent lineages; campaign bundle is not a physical specimen"}}
 - **CONDITION: Exact lifecycle and safe closeout · independent records required**
   - Binding: {"source_file":"lifecycle_contract.json","source_pointer":"","source_contract":{"schema_version":"wetting_transition_task.v1","states":["UNREGISTERED","IDENTIFIED","SERVICE_REQUESTED","QUALIFIED_RECEIPT","AGED_CUSTODY","SPOT_RELEASED","MOUNT_VERIFIED","CALIBRATED","OBSERVED","DATA_HOLD","ANALYZED","CLOSEOUT_REQUEST","ISOLATION_VERIFIED","HELD_CONTAINED","QUARANTINED","ARCHIVED"],"failure_edges":[{"from_route":"R00","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R01","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R02","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R03","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R04","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R05","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R06","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R07","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R08","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R09","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R10","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R11","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R12","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R13","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R14","to":"CLOSEOUT_REQUEST","scientific_success_required":false},{"from_route":"R15","to":"CLOSEOUT_REQUEST","scientific_success_required":false}],"closure_rules":["Request is not safe-state evidence","Unknown isolation remains held_contained","No physical sample removal from an unqualified state","Raw failures, exclusions and every retry remain archived","Retry needs new attempt/droplet/acquisition IDs and separately qualified spot","No auto-cleaning, recuring, hazardous disposal or reuse recipe"]}}
 
@@ -1150,6 +1151,7 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
   ],
   "kind": "authored_safe_closeout",
   "depends_on": [
+    "R06",
     "R09",
     "R10",
     "R11",
@@ -1259,10 +1261,6 @@ Original editable static 3D assets and renders only. The task asset_pack_id is a
 
 ### Immutable source JSON
 
-- [EXPORT_ALLOWLIST.json](../../../tasks/wetting_operations_v2/EXPORT_ALLOWLIST.json)
-- [RELEASE_BOUNDARY.json](../../../tasks/wetting_operations_v2/RELEASE_BOUNDARY.json)
-- [STATUS.json](../../../tasks/wetting_operations_v2/STATUS.json)
-- [VERIFICATION.json](../../../tasks/wetting_operations_v2/VERIFICATION.json)
 - [adversarial_cases.json](../../../tasks/wetting_operations_v2/adversarial_cases.json)
 - [agent_visible.json](../../../tasks/wetting_operations_v2/agent_visible.json)
 - [analysis_contracts.json](../../../tasks/wetting_operations_v2/analysis_contracts.json)
@@ -1275,6 +1273,7 @@ Original editable static 3D assets and renders only. The task asset_pack_id is a
 - [episode_input_contract.json](../../../tasks/wetting_operations_v2/episode_input_contract.json)
 - [evaluator_reference.json](../../../tasks/wetting_operations_v2/evaluator_reference.json)
 - [evidence_map.json](../../../tasks/wetting_operations_v2/evidence_map.json)
+- [EXPORT_ALLOWLIST.json](../../../tasks/wetting_operations_v2/EXPORT_ALLOWLIST.json)
 - [lifecycle_contract.json](../../../tasks/wetting_operations_v2/lifecycle_contract.json)
 - [lineage_contract.json](../../../tasks/wetting_operations_v2/lineage_contract.json)
 - [material_cards.json](../../../tasks/wetting_operations_v2/material_cards.json)
@@ -1284,13 +1283,16 @@ Original editable static 3D assets and renders only. The task asset_pack_id is a
 - [preparation_routes.json](../../../tasks/wetting_operations_v2/preparation_routes.json)
 - [provenance.json](../../../tasks/wetting_operations_v2/provenance.json)
 - [recovery_boundaries.json](../../../tasks/wetting_operations_v2/recovery_boundaries.json)
+- [RELEASE_BOUNDARY.json](../../../tasks/wetting_operations_v2/RELEASE_BOUNDARY.json)
 - [review/INDEPENDENT_REVIEW.json](../../../tasks/wetting_operations_v2/review/INDEPENDENT_REVIEW.json)
 - [source_access_audit.json](../../../tasks/wetting_operations_v2/source_access_audit.json)
 - [source_conflicts.json](../../../tasks/wetting_operations_v2/source_conflicts.json)
 - [source_outcomes.json](../../../tasks/wetting_operations_v2/source_outcomes.json)
 - [source_parameters.json](../../../tasks/wetting_operations_v2/source_parameters.json)
 - [station_contracts.json](../../../tasks/wetting_operations_v2/station_contracts.json)
+- [STATUS.json](../../../tasks/wetting_operations_v2/STATUS.json)
 - [transport_routes.json](../../../tasks/wetting_operations_v2/transport_routes.json)
 - [unknown_parameters.json](../../../tasks/wetting_operations_v2/unknown_parameters.json)
+- [VERIFICATION.json](../../../tasks/wetting_operations_v2/VERIFICATION.json)
 
 Source links are repository-relative. The recorded local commit and file hashes do not assert remote publication.

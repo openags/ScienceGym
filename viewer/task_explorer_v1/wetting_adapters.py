@@ -6,7 +6,7 @@ from paired_adapters import clone, read, context_key, contract, absent
 from recent_paper_adapters import view
 
 PACKAGES = {'wetting': 'wetting_operations_v2'}
-SOURCE_COMMIT = '23799405e6a68909a769c98285de5f22231965bc'
+SOURCE_COMMIT = '997f435d22de892d4954243e6175629cd8707469'
 ASSET_PACKAGE = 'wetting_scene_assets_v1'
 KINDS = {
     'authored_design': ('design_only', 'AUTHORED DESIGN'),

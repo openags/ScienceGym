@@ -841,7 +841,8 @@ def public_family(key, package, commit):
         hashes[name]=hashlib.sha256(blob).hexdigest()
 
     f=ADAPTERS[key](package)
-    folder=f'https://github.com/openags/ScienceGym/blob/{commit}/{path}'
+    folder=(f['source_folder'] if f.get('source_link_mode')=='repository_relative_frozen_local_snapshot'
+            else f'https://github.com/openags/ScienceGym/blob/{commit}/{path}')
     f.update(source_commit=commit,source_folder=folder)
     for name,entry in f['source_files'].items():
         if name not in hashes:

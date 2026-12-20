@@ -4,7 +4,7 @@ import json
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'midinfrared': 'midinfrared_operations_v2'}
-SOURCE_COMMIT = 'c8f980af5570871842ef19b73a4c9f98f13aa701'
+SOURCE_COMMIT = '72f6832b45f6f744279b309e9cff64981b3e8c09'
 ASSET_PACKAGE = 'midinfrared_scene_assets_v1'
 BOUNDARY = ('Whole-paper DESIGN only; zero validated runnable whole-paper tasks. '
     'Read-only author/evaluator reference, not an actor context, hardware controller, optical simulation or scientific reproduction. '
