@@ -58,7 +58,7 @@ def validate(profile):
 def load(path=None,include_solar=True):
     path=Path(path or HERE/'selected_reconstruction.json');profile=json.loads(path.read_text());values=validate(profile)
     packet=dict(record_kind='selected_simulation_inputs_not_observations',profile_id=profile['id'],
-        profile_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),selected_parameter_cards=values,
+        profile_sha256=hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),selected_parameter_cards=values,
         provenance=copy.deepcopy(profile['cards']),physical_success_receipts=[],hardware_qualified=False)
     if include_solar:
         solar_path=HERE/'selected_solar_path.json';solar=json.loads(solar_path.read_text())

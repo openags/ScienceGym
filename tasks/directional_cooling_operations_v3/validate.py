@@ -6,6 +6,7 @@ import struct
 import jsonschema
 from pathlib import Path
 import planner
+import episode_inputs
 from validate_manipulation import artifact_path, asset_directory, checked_scene_parts, review_digest, validate_contract, RTD_PORTS
 
 HERE=Path(__file__).resolve().parent
@@ -13,6 +14,7 @@ def check(ok,message):
     if not ok:raise ValueError(message)
 
 def validate():
+    episode_inputs.load()
     scene=asset_directory()
     package=planner.read('package');roles=package['artifact_roles']
     required={'narrative','source_inventory','coverage','resources','initial_state','operations','dependencies','branches_and_loops','reconstruction_inferences','lineage','controls_and_repeats','recovery','episode_inputs','asset_bindings','actor_projection','evaluator','unknown_inputs','verification'}

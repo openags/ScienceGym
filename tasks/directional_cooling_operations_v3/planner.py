@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-def read(name):return json.loads((HERE/(name+'.json')).read_text())
+def read(name):return json.loads((HERE/(name+'.json')).read_bytes())
 
 # Supplementary Figure 2 and Note 3. These are coverage labels for
 # deriving emissivity, not a spectrometer scan range or acceptance limits.

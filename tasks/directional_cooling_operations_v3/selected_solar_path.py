@@ -53,7 +53,7 @@ def generate():
         method='pvlib 0.16.1 NREL SPA; apparent sun direction, east/north/up frame',
         reference='https://pvlib-python.readthedocs.io/en/stable/reference/generated/pvlib.solarposition.spa_python.html',
         source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-        inputs_sha256={n:hashlib.sha256((HERE/n).read_bytes()).hexdigest() for n in ['selected_reconstruction.json','selected_solar_path.py','solar_geometry.py']},
+        inputs_sha256={n:hashlib.sha256((HERE/n).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for n in ['selected_reconstruction.json','selected_solar_path.py','solar_geometry.py']},
         command_cadence_s=60,command_count=len(samples),samples=[{**s,**p} for s,p in zip(samples,path['samples'])],
         geometry_checks=dict(passed=bool(margins.min()>0 and band_margins.min()>0),check_period_s=1,
             tracked_zero_order_hold_min_margin_m=float(margins.min()),fixed_band_min_margin_m=float(band_margins.min()),

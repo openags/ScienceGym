@@ -35,8 +35,8 @@ scene lacks the full terminal and thermal-map geometry. The authoring command
 and review inputs in place. The symbolic planner tests can run separately
 with `python3 -m unittest discover -s tasks/directional_cooling_operations_v3/tests -p test_pilot.py`.
 
-Python 3 and `jsonschema` are required for validation; the authoring scripts
-otherwise use the standard library. `operations.schema.json` checks the serialized
+Validation uses Python 3, `jsonschema` and the precomputed solar path. Only
+recomputing the solar path requires NumPy, `pvlib==0.16.1` and time zone data. `operations.schema.json` checks the serialized
 operation contract, while `validate.py` checks cross-file semantics. The
 authoring scripts produce portable JSON; `planner.py` also implements
 a limited symbolic transition checker and an actor-input allowlist. There is no
@@ -69,7 +69,7 @@ are design selections, not historical measurements or successful robot actions.
 
 ```bash
 python selected_reconstruction.py
-python -m pip install pvlib==0.16.1
+python -m pip install pvlib==0.16.1 tzdata
 python selected_solar_path.py
 python episode_inputs.py
 ```
