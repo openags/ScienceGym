@@ -344,6 +344,7 @@ class TaskOutcome:
         self.track = np.isin(self.root,list(self.names))
         self.copper = m.geom('optical_copper_witness').id
         self.lip = m.body('vacuum_pen_lip').id
+        self._bind_pen_rest(d)
         self.optical = m.geom('pike_reference_optical_face').id
         self.valve = m.actuator('vacuum_pen_suction').id
         self.force = np.empty(6)
@@ -495,6 +496,53 @@ class TaskOutcome:
         return (not on_port and self.gold_weight>0 and abs(cap_load-self.gold_weight)<=.1*self.gold_weight
                 and mujoco.mju_norm3(self.gold_linear)<.005 and mujoco.mju_norm3(self.gold_angular)<.02)
 
+    def _bind_pen_rest(self,d):
+        """Recover the authored 16-sided bore, excluding the bench-only proxy."""
+        m = self.m
+        self.collar = m.geom('vacuum_pen_front_collar').id
+        self.wedges = {m.geom(f'pen_rest_wedge_{i}').id for i in range(16)}
+        # Each sector has two inner corners at each height. Their midpoint
+        # defines one boundary of the regular polygon in stand coordinates.
+        faces,levels = [],[]
+        rest_R = d.xmat[self.rest].reshape(3,3)
+        for g in sorted(self.wedges):
+            mesh = m.geom_dataid[g]
+            if m.geom_bodyid[g]!=self.rest or mesh<0:
+                raise ValueError('Missing bored pen rest geometry')
+            a = m.mesh_vertadr[mesh]
+            points = m.mesh_vert[a:a+m.mesh_vertnum[mesh]] @ d.geom_xmat[g].reshape(3,3).T + d.geom_xpos[g]
+            local = (points-d.xpos[self.rest]) @ rest_R
+            r = np.linalg.norm(local[:,:2],axis=1)
+            inner = local[r<(r.min()+r.max())/2]
+            if not len(inner):
+                raise ValueError('Missing pen rest inner wall')
+            low,high = inner.min(axis=0),inner.max(axis=0)
+            faces.append((low[:2]+high[:2])/2)
+            levels.append((low[2],high[2]))
+        self.bore_bottom,self.bore_top = np.mean(levels,axis=0)
+        faces = np.asarray(faces)
+        radii = np.linalg.norm(faces,axis=1)
+        lip_radius = max(np.linalg.norm(m.geom_pos[g,:2])+m.geom_size[g,0]
+                         for g in np.flatnonzero(m.geom_bodyid==self.lip))
+        self.bore_normals = faces / radii[:,None]
+        self.bore_limits = radii-lip_radius
+        self.pen_weight = float(-m.body_subtreemass[self.pen]*m.opt.gravity[2])
+        velocity = d.joint('vacuum_pen_free').qvel
+        self.pen_linear,self.pen_angular = velocity[:3],velocity[3:]
+        self.lip_offset,self.lip_local = np.empty(3),np.empty(3)
+
+    def _pen_parked(self,d,collar_load,released,suction,pressed):
+        if (not released or suction or pressed or collar_load<=.8*self.pen_weight
+                or np.linalg.norm(d.xpos[self.rest]-self.home[self.rest])>=.001
+                or mujoco.mju_norm3(self.pen_linear)>=.005 or mujoco.mju_norm3(self.pen_angular)>=.02):
+            return False
+        # A collar on the rim is insufficient if the tip hangs outside the stand.
+        np.subtract(d.xpos[self.lip],d.xpos[self.rest],out=self.lip_offset)
+        mujoco.mju_mulMatTVec3(self.lip_local,d.xmat[self.rest],self.lip_offset)
+        return (d.xmat[self.rest,8]>0 and d.xmat[self.pen,8]>0
+                and self.bore_bottom<self.lip_local[2]<self.bore_top
+                and np.all(self.bore_normals @ self.lip_local[:2] <= self.bore_limits))
+
     def observe_native(self,d,status):
         from itertools import chain
         m, history, lim = self.m, self.history, self.limits
@@ -520,6 +568,7 @@ class TaskOutcome:
         held = dict.fromkeys(history.tail,False)
         load = dict.fromkeys(history.tail,0.)
         cap_load = 0.
+        collar_load = 0.
         gold_on_port = False
         foreign = set()
         touched = set()
@@ -573,6 +622,8 @@ class TaskOutcome:
                     cap_load += up
             elif r==self.pen and s==self.rest:
                 load[name] += up
+                if own==self.collar and other in self.wedges:
+                    collar_load += up
             elif r==self.tool and s==self.guard.tray:
                 load[name] += up
             elif normal>.001:
@@ -593,8 +644,7 @@ class TaskOutcome:
         settled = dict(
             gold=released('gold') and supported['gold'] and home(self.gold)
                  and self._cap_stable(cap_load,gold_on_port),
-            pen=released('pen') and home(self.pen) and home(self.rest,.001) and
-                load['pen']>.8*m.body_subtreemass[self.pen]*9.81 and not suction and not status['button_pressed'],
+            pen=self._pen_parked(d,min(collar_load,load['pen']),released('pen'),suction,status['button_pressed']),
             tweezers=released('tweezers') and load['tweezers']>.05 and
                 np.linalg.norm(d.joint('tweezer_free').qvel[:3])<.005,
             face_up=bool(white and all(white['checks'].values()) and released('face_up') and empty))

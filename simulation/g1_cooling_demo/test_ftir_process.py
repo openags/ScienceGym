@@ -270,6 +270,85 @@ class ProcessTest(unittest.TestCase):
 
 
 class ContactRoleTest(unittest.TestCase):
+    def test_return_to_bored_pen_rest(self):
+        import mujoco as mj
+        import numpy as np
+        from types import SimpleNamespace
+        from native_chain_replay import OutcomeHistory,TaskOutcome
+
+        # Same annular sectors as the apparatus. The collar rests at +5 mm;
+        # the tip hangs in the bore. A separate table and finger can also bear load.
+        vertices=' '.join(str(x) for angle in (0,np.pi/8) for r in (.006,.025)
+                          for z in (-.035,.005) for x in (r*np.cos(angle),r*np.sin(angle),z))
+        sectors=''.join(f'<geom name="pen_rest_wedge_{i}" type="mesh" mesh="sector" euler="0 0 {22.5*i}"/>'
+                        for i in range(16))
+        m=mj.MjModel.from_xml_string(f'''<mujoco>
+            <default><geom solref=".002 1" solimp=".99 .99 .0001"/></default>
+            <asset><mesh name="sector" vertex="{vertices}"/></asset>
+            <worldbody>
+                <body name="pen_parking_rest">{sectors}</body>
+                <body name="vacuum_pen"><freejoint name="vacuum_pen_free"/>
+                    <geom type="cylinder" name="vacuum_pen_front_collar" pos="0 0 .009" size=".0075 .004"/>
+                    <geom type="cylinder" pos="0 0 .0805" size=".0073 .0675"/>
+                    <body name="vacuum_pen_lip" pos="0 0 -.030"><geom pos="0 0 .00325" size=".00325"/></body>
+                </body>
+                <geom name="table" type="box" pos=".1 0 -.035" size=".03 .03 .005"/>
+                <body name="pelvis" pos="0 0 .8"><freejoint/><geom name="finger" size=".004"/></body>
+                <body pos="1 0 0"><joint name="nicolet_cover_hinge"/>
+                    <joint name="nicolet_door_slide" type="slide"/><geom size=".01"/></body>
+            </worldbody>
+            <actuator><motor joint="nicolet_cover_hinge"/></actuator>
+        </mujoco>''')
+        d=mj.MjData(m)
+        mj.mj_forward(m,d)
+        obs=TaskOutcome.__new__(TaskOutcome)
+        obs.m,obs.home=m,d.xpos.copy()
+        obs.pen,obs.rest,obs.lip,obs.robot=[m.body(n).id for n in
+            ('vacuum_pen','pen_parking_rest','vacuum_pen_lip','pelvis')]
+        obs.root=m.body_rootid[m.geom_bodyid]
+        obs.track=obs.root==obs.pen
+        obs.names={obs.pen:'pen'}
+        obs.valve=0
+        obs.white=obs.gold=obs.tool=-1
+        obs.bench=obs.sample=None
+        obs.guard=SimpleNamespace(minimum_bound=.00002)
+        obs.limits=dict(minimum_pelvis_height_m=-1,minimum_upright_cosine=.9,maximum_normal_force_n=4.)
+        obs.port,obs.accessed,obs.initial=set(),set(),set()
+        obs.intended,obs.key=set(),set()
+        obs.support=SimpleNamespace(latest=None)
+        obs.force=np.empty(6)
+        obs.device=np.zeros(m.ngeom,dtype=bool)
+        obs._bind_pen_rest(d)
+        for case in ('centered','shifted_yaw','outside_bore','table','finger','moving','spinning','pressed','suction'):
+            with self.subTest(case=case):
+                mj.mj_resetData(m,d)
+                pen=d.joint('vacuum_pen_free')
+                pen.qpos[2]=-.000001
+                if case=='shifted_yaw':
+                    pen.qpos[0]=.0022
+                    pen.qpos[3:]=[.5,0,0,np.sqrt(.75)]
+                if case=='outside_bore':pen.qpos[0]=.029
+                if case=='table':pen.qpos[0]=.1
+                if case=='finger':
+                    d.qpos[7:10]=[0,0,-.033988]
+                    d.qvel[8]=.05  # push upward instead of a free-falling finger
+                if case=='moving':pen.qvel[0]=.006
+                if case=='spinning':pen.qvel[5]=.03
+                d.ctrl[0]=float(case=='suction')
+                mj.mj_forward(m,d)
+                obs.history=OutcomeHistory(0.,m.opt.timestep)
+                d.time=m.opt.timestep
+                obs.observe_native(d,dict(adhesion_active=case=='suction',invalid_surface=False,
+                                          button_pressed=case=='pressed'))
+                self.assertGreater(d.ncon,0)
+                if case in ('table','finger'):
+                    reactions=[up for _,g,_,_,up,*_ in obs._contacts(d,range(d.ncon))
+                               if g==m.geom(case).id]
+                    self.assertGreater(sum(reactions),.001)
+                if case in ('centered','shifted_yaw'):
+                    self.assertIsNone(obs.history.failure)
+                self.assertEqual(obs.history.tail['pen'],int(case in ('centered','shifted_yaw')))
+
     def test_gold_needs_actual_cap_load_and_low_speed(self):
         import numpy as np
         from native_chain_replay import TaskOutcome
