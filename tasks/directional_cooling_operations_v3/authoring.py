@@ -199,7 +199,7 @@ DETAIL = {
     ],
     "OPT_SUMMARY": [
         ("A", "Process accepted reference-linked spectra using the declared optical model", "Reflectance, transmittance and emissivity retain separate measurement/assumption bases"),
-        ("A", "Combine angular s/p results only under the declared weighting rule", "Each derived spectrum retains all raw parents"),
+        ("A", "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean", "Each witness-angle result links both reference-qualified polarizations. Record the chosen wavelength weighting separately because the source does not specify it"),
         ("D", "Report missing channels or unjustified absorption assumptions as incomplete quantities", "Transmission is not silently set to one minus reflection for an absorbing film"),
     ],
     "SITE_SETUP": [

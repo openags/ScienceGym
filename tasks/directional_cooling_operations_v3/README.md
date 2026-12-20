@@ -23,6 +23,11 @@ python3 tasks/directional_cooling_operations_v3/validate.py
 python3 -m unittest discover -s tasks/directional_cooling_operations_v3/tests -v
 ```
 
+Full geometry validation requires the scene parts referenced by the interaction
+contracts and the `geometry/interaction_checks.json` receipt. The published 634-part scene lacks
+that receipt and 69 referenced parts. The symbolic planner tests can run separately
+with `python3 -m unittest discover -s tasks/directional_cooling_operations_v3/tests -p test_pilot.py`.
+
 Python 3 and `jsonschema` are required for validation; the authoring scripts
 otherwise use the standard library. `operations.schema.json` checks the serialized
 operation contract, while `validate.py` checks cross-file semantics. The
@@ -62,10 +67,7 @@ python selected_solar_path.py
 python episode_inputs.py
 ```
 
-Physical controllers and bounded contact evidence now live in
-[simulation/cooling_v1](../../simulation/cooling_v1/README.md), with model-specific
-[Keithley 2000](../../assets/keithley_2000_v1/README.md),
-[Omega RTD](../../assets/omega_pm_rtd_v1/README.md), and
-[Omega heater](../../assets/omega_khr_2_2_p_v1/README.md) assets. The earlier
-no-runtime description applies to the symbolic planner itself. Complete branch
-acceptance still requires every actual manipulation occurrence and its evidence.
+This package reconstructs the full paper at the symbolic level. The current
+[Unitree G1 29DoF with dual Dex3 demonstration](../../docs/FTIR_POLICY_INTERFACE.md)
+covers selected FTIR operations only. The earlier
+[cooling_v1 simulation](../../simulation/cooling_v1/README.md) is a historical archive.

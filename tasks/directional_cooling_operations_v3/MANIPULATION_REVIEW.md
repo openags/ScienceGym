@@ -1110,9 +1110,9 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Note 3,
 - **OPT_SUMMARY.01 · analysis** — Process accepted reference-linked spectra using the declared optical model
   Basis: `reconstruction_inference` · `INF_OPT_SUMMARY`.
   Completion observation: Reflectance, transmittance and emissivity retain separate measurement/assumption bases
-- **OPT_SUMMARY.02 · analysis** — Combine angular s/p results only under the declared weighting rule
+- **OPT_SUMMARY.02 · analysis** — For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean
   Basis: `reconstruction_inference` · `INF_OPT_SUMMARY`.
-  Completion observation: Each derived spectrum retains all raw parents
+  Completion observation: Each witness-angle result links both reference-qualified polarizations. Record the chosen wavelength weighting separately because the source does not specify it
 - **OPT_SUMMARY.03 · planning** — Report missing channels or unjustified absorption assumptions as incomplete quantities
   Basis: `reconstruction_inference` · `INF_OPT_SUMMARY`.
   Completion observation: Transmission is not silently set to one minus reflection for an absorbing film

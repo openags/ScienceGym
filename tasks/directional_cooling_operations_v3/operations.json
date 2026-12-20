@@ -3573,7 +3573,7 @@
       "kind": "analysis",
       "operator_actions": [
         "Process accepted reference-linked spectra using the declared optical model",
-        "Combine angular s/p results only under the declared weighting rule",
+        "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean",
         "Report missing channels or unjustified absorption assumptions as incomplete quantities"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -3628,8 +3628,8 @@
         {
           "id": "OPT_SUMMARY.02",
           "capability": "analysis",
-          "action": "Combine angular s/p results only under the declared weighting rule",
-          "completion_observation": "Each derived spectrum retains all raw parents",
+          "action": "For angular FTIR, average s and p emissivity for each white or black witness at each incidence angle and report its 8–13 µm window mean",
+          "completion_observation": "Each witness-angle result links both reference-qualified polarizations. Record the chosen wavelength weighting separately because the source does not specify it",
           "basis": "reconstruction_inference",
           "inference_id": "INF_OPT_SUMMARY"
         },

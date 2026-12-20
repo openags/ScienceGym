@@ -42,6 +42,57 @@ class PilotTests(unittest.TestCase):
         self.plan['occurrences'].remove(self.event('OPT_SCAN'));self.rejects()
     def test_missing_one_angular_condition(self):
         self.plan['occurrences'].remove(self.event('ANGLE_SCAN'));self.rejects()
+    def test_mount_and_release_are_required(self):
+        for oid in ('OPT_MOUNT','OPT_UNLOAD'):
+            with self.subTest(oid=oid):
+                plan=copy.deepcopy(self.plan)
+                events=plan['occurrences']
+                events.remove(next(e for e in events if e['operation_id']==oid))
+                with self.assertRaises(planner.PlanError):planner.verify_plan(plan)
+    def test_angular_scan_cannot_swap_prepared_witnesses(self):
+        # Keep the same complete condition set and the same two instrument locations.
+        white,black=[e for e in self.plan['occurrences'] if e['operation_id']=='ANGLE_SCAN'
+                     and e['angle_deg']==12 and e['polarization']=='s']
+        white['payload_ids'],black['payload_ids']=black['payload_ids'],white['payload_ids']
+        self.rejects()
+    def test_configuration_change_invalidates_only_the_affected_reference(self):
+        rows=self.plan['occurrences']
+        ref=next(e for e in rows if e['operation_id']=='OPT_REFERENCE' and e['station_id']=='WS_FTIR')
+        other=copy.deepcopy(self.event('OPT_REFERENCE'))
+        other['id']='OTHER_STATION'
+        rows.insert(rows.index(ref)+1,other)
+        self.assertTrue(planner.verify_plan(self.plan)['passed'])
+        replacement=dict(ref,id='REPLACED',configuration_id='changed_port')
+        rows.insert(rows.index(ref)+1,replacement)
+        self.rejects()
+        rows.insert(rows.index(replacement)+1,dict(ref,id='REQUALIFIED'))
+        self.assertTrue(planner.verify_plan(self.plan)['passed'])
+    def test_summary_has_both_emitters_and_both_polarizations_at_each_angle(self):
+        summary=next(e for e in self.plan['occurrences'] if e['operation_id']=='OPT_SUMMARY'
+                     and e['branch_id']=='OPT_ANGULAR')
+        self.assertEqual(summary['emissivity_window_um'],[8,13])
+        self.assertEqual(len(summary['angular_groups']),14)
+        for name,value in [('emissivity_window_um',[2.5,25]),('average_polarizations',['p']),
+                           ('angular_groups',summary['angular_groups'][:-1])]:
+            with self.subTest(field=name):
+                original=summary[name]
+                summary[name]=value
+                self.rejects()
+                summary[name]=original
+        rows=self.plan['occurrences']
+        rows.remove(summary)
+        self.rejects()
+        rows.insert(rows.index(self.event('ANGLE_SCAN')),summary)
+        self.rejects()
+    def test_reversed_polarization_blocks_and_repeats(self):
+        order=planner.fixture()
+        order['optical_repeats']=2
+        plan=planner.compile_reference(order)
+        rows=plan['occurrences']
+        i=next(i for i,e in enumerate(rows) if e['operation_id']=='ANGLE_MOUNT')
+        j,k=[n for n in range(i+1,len(rows)) if rows[n]['operation_id']=='ANGLE_MOUNT'][:2]
+        rows[i:k]=rows[j:k]+rows[i:j]
+        self.assertTrue(planner.verify_plan(plan)['passed'])
     def test_missing_one_map_condition(self):
         self.plan['occurrences'].remove(self.event('MAP_LOG'));self.rejects()
     def test_missing_pid_plateau(self):

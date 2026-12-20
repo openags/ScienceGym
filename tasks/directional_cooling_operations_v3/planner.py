@@ -13,6 +13,12 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 def read(name):return json.loads((HERE/(name+'.json')).read_text())
 
+# Supplementary Figure 2 and Note 3. These are coverage labels for
+# deriving emissivity, not a spectrometer scan range or acceptance limits.
+ANGLES_DEG=(12,30,40,50,60,70,80)
+ANGULAR_WITNESSES=('W_white','W_black')
+SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
+
 class PlanError(ValueError):pass
 
 def require(condition,message):
@@ -174,7 +180,7 @@ def compile_reference(order):
     leaf='OPT_ANGULAR';session='angular'
     for material in ('white','black'):
         wid='W_'+material
-        for angle in (12,30,40,50,60,70,80):
+        for angle in ANGLES_DEG:
             for polarization in ('s','p'):
                 config='Harrick12' if angle==12 else 'SpectraTechVariable'
                 config+='_%d_%s'%(angle,polarization)
@@ -182,7 +188,11 @@ def compile_reference(order):
                 emit('ANGLE_REFERENCE',station='WS_FTIR',configuration_id=config,angle_deg=angle,polarization=polarization)
                 for rep in range(order['optical_repeats']):emit('ANGLE_SCAN',[wid],configuration_id=config,reference_configuration_id=config,angle_deg=angle,polarization=polarization,repeat_index=rep)
                 emit('OPT_UNLOAD',[wid],station='WS_FTIR')
-    emit('OPT_SUMMARY')
+    # Link by condition keys, not occurrence positions. Independent scans can
+    # move in the plan without renumbering or changing the reported groups.
+    emit('OPT_SUMMARY',emissivity_window_um=[8,13],average_polarizations=['s','p'],
+         angular_groups=[dict(witness_id=wid,angle_deg=angle)
+                         for wid in ANGULAR_WITNESSES for angle in ANGLES_DEG])
     leaf='ENVIRONMENT';session='environment_setup'
     emit('ENV_SETUP');emit('SYNC');emit('ENV_LOG',stream='weather_solar_ambient',weather_cadence_s=300,other_cadences='required_inputs')
 
@@ -232,9 +242,18 @@ def compile_reference(order):
 
 def verify_plan(plan):
     require(plan['record_kind']=='symbolic_reference_plan_not_execution','execution claim in symbolic plan')
-    states=initial_states();refs=set();ids=set();coat={};branches=set();seen=set()
+    states=initial_states();ids=set();branches=set();seen=set()
     ops={o['id']:o for o in read('operations')['operations']}
-    angular_setup={};angular_references={}
+    mounted={};references={};summaries=set()
+    repeats=plan['input']['optical_repeats']
+    require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
+    expected={
+        'OPT_HEMISPHERICAL':{(wid,station,r) for wid in
+            ('W_white','W_black','W_aluminum','W_nanoporous_PE','W_LDPE')
+            for station in SPHERE_STATIONS for r in range(repeats)},
+        'OPT_ANGULAR':{(wid,a,p,r) for wid in ANGULAR_WITNESSES for a in ANGLES_DEG
+            for p in ('s','p') for r in range(repeats)}}
+    acquired={branch:set() for branch in expected}
     for event in plan['occurrences']:
         require(event['id'] not in ids,'duplicate occurrence');ids.add(event['id'])
         oid=event['operation_id'];branches.add(event['branch_id']);seen.add(oid)
@@ -249,33 +268,58 @@ def verify_plan(plan):
                 states[wid]=witness_state(wid,event['parent_material_lots'][wid])
         if oid=='COAT_RUN':
             require([x['coat_index'] for x in event['coat_iterations']]==[1,2,3],'three distinct coats required')
-        if oid=='ANGLE_MOUNT':
-            refs={x for x in refs if x[1]!=event['station_id']}
-            angular_setup[event['station_id']]=(event.get('configuration_id'),event.get('angle_deg'),event.get('polarization'))
-            angular_references.pop(event['station_id'],None)
-        if oid=='ANGLE_REFERENCE':
-            config=(event.get('configuration_id'),event.get('angle_deg'),event.get('polarization'))
-            require(config==angular_setup.get(event['station_id']),'angular reference differs from physically set angle/polarization')
-            angular_references[event['station_id']]=config
-        if oid=='ANGLE_SCAN':
-            config=(event.get('configuration_id'),event.get('angle_deg'),event.get('polarization'))
-            require(config==angular_setup.get(event['station_id'])==angular_references.get(event['station_id']), 'angle/polarization changed after reference')
-        if oid in ('OPT_REFERENCE','ANGLE_REFERENCE'):refs.add((event.get('configuration_id'),event['station_id']))
-        if oid in ('OPT_SCAN','ANGLE_SCAN'):
-            require(event['configuration_id']==event['reference_configuration_id'],'stale optical reference')
-            require((event['configuration_id'],event['station_id']) in refs,'optical reference not acquired in plan')
+        station=event['station_id']
+        payload=tuple(event.get('payload_ids',[]))
+        if oid=='MOVE':
+            require(not any(p in payload for p,_ in mounted.values()),'moving a mounted witness')
+        if oid in ('OPT_MOUNT','ANGLE_MOUNT','OPT_REFERENCE','ANGLE_REFERENCE','OPT_SCAN','ANGLE_SCAN'):
+            angular=oid.startswith('ANGLE_')
+            branch='OPT_ANGULAR' if angular else 'OPT_HEMISPHERICAL'
+            require(event['branch_id']==branch and station in SPHERE_STATIONS,'incorrect optical branch or station')
+            config=event.get('configuration_id')
+            require(isinstance(config,str) and config,'unidentified optical configuration')
+            setup=(branch,config)
+            if angular:
+                require(station=='WS_FTIR','angular fixture requires FTIR')
+                setup+=(event.get('angle_deg'),event.get('polarization'))
+            if oid.endswith('_MOUNT'):
+                require(len(payload)==1 and station not in mounted,'invalid optical mount or occupied station')
+                mounted[station]=(payload[0],setup)
+                if references.get(station)!=setup:
+                    references.pop(station,None)
+            elif oid=='ANGLE_REFERENCE':
+                require(station in mounted and mounted[station][1]==setup,'reference differs from angular setup')
+                references[station]=setup
+            elif oid=='OPT_REFERENCE':
+                require(event.get('instrument')==SPHERE_STATIONS[station] and (station not in mounted or mounted[station][1]==setup),
+                        'sphere reference differs from instrument or mounted setup')
+                references[station]=setup
+            else:
+                require(len(payload)==1 and mounted.get(station)==(payload[0],setup),'scan differs from mounted witness or optical setup')
+                require(references.get(station)==setup and event.get('reference_configuration_id')==config,
+                        'missing or stale optical reference')
+                key=(payload[0],)+(setup[2:] if angular else (station,))+(event.get('repeat_index'),)
+                require(key in expected[branch] and key not in acquired[branch],'unknown or duplicate optical condition')
+                acquired[branch].add(key)
+        if oid=='OPT_UNLOAD':
+            require(station in mounted and payload==(mounted[station][0],),'unload differs from mounted witness')
+            del mounted[station]
+        if oid=='OPT_SUMMARY':
+            branch=event['branch_id']
+            require(branch in expected and acquired[branch]==expected[branch],'summary lacks its reference-linked scans')
+            if branch=='OPT_ANGULAR':
+                require(event.get('emissivity_window_um')==[8,13],'incorrect atmospheric window in micrometres')
+                require(event.get('average_polarizations') in (['s','p'],['p','s']),'both polarizations required')
+                groups=event.get('angular_groups',[])
+                keys={(g['witness_id'],g['angle_deg']) for g in groups}
+                require(len(keys)==len(groups) and keys=={k[:2] for k in acquired[branch]},
+                        'angular summary must keep each witness and angle separate')
+            summaries.add(branch)
         transition(states,event)
-    expected={b['id'] for b in read('branches')['branches']}
-    require(branches==expected,'missing selected physical branch')
+    require(branches=={b['id'] for b in read('branches')['branches']},'missing selected physical branch')
     require(seen=={o['id'] for o in read('operations')['operations']},'operation omitted from walkthrough')
-    optical=[e for e in plan['occurrences'] if e['operation_id']=='OPT_SCAN']
-    expected_optical={(m,station,r) for m in ('white','black','aluminum','nanoporous_PE','LDPE') for station in ('WS_UVVIS','WS_FTIR') for r in range(plan['input']['optical_repeats'])}
-    actual_optical=[(e['payload_ids'][0][2:],e['station_id'],e['repeat_index']) for e in optical]
-    require(len(actual_optical)==len(expected_optical) and set(actual_optical)==expected_optical,'incomplete or duplicated optical condition')
-    angular=[e for e in plan['occurrences'] if e['operation_id']=='ANGLE_SCAN']
-    expected_angular={(m,a,p,r) for m in ('white','black') for a in (12,30,40,50,60,70,80) for p in ('s','p') for r in range(plan['input']['optical_repeats'])}
-    actual_angular=[(e['payload_ids'][0][2:],e['angle_deg'],e['polarization'],e['repeat_index']) for e in angular]
-    require(len(actual_angular)==len(expected_angular) and set(actual_angular)==expected_angular,'incomplete or duplicated angular condition')
+    require(not mounted,'optical station still occupied')
+    require(summaries==set(acquired),'missing optical summary')
     maps=[e['branch_id'] for e in plan['occurrences'] if e['operation_id']=='MAP_LOG']
     require(sorted(maps)==sorted(['MAP_CLEAR_DAY','MAP_CLEAR_NIGHT','MAP_HAZY_NOON']),'missing or duplicated map condition')
     plateaus=[e for e in plan['occurrences'] if e['operation_id']=='PID_STEP']

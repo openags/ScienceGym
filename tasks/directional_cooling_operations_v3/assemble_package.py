@@ -68,6 +68,8 @@ def main():
         ]})
     provenance=get('provenance');provenance['review_date']='2026-10-17'
     provenance['source_ids'].update(URL)
+    provenance['evidence']['E_OPT']['facts']='Direct-hemispherical reflectance of reflector, polyethylene cover and absorbers using Cary 5000 with Internal DRA-2500 and Nicolet 6700 with PIKE Mid-IR IntegratIR'
+    provenance['evidence']['E_ANGLE'].update(locator='Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3',facts='FTIR reflectance with variable-angle and 12-degree accessories. Angular emissivity averages s and p for solar-white and solar-black emitters. Figure 2c,d show the 8–13 µm window mean by incidence angle. Displayed angles are 12, 30, 40, 50, 60, 70 and 80 degrees.')
     provenance['evidence']['E_DAQ_MANUAL']={'source_id':'USB_TC_MANUAL','locator':'p7 and p17','facts':'K thermocouples require configuration away from Type J default; 30 minute warm-up; actual channel terminal map','basis':'manufacturer_manual_text'}
     provenance['evidence']['E_BATH_FILL']={'source_id':'BATH_MANUAL','locator':'printed p3-15, Filling Requirements','facts':'Closed drain, retained plumbing, inspect residue and include immersed-object displacement before filling','basis':'manufacturer_manual_text'}
     provenance['evidence']['E_TC_WIRE']={'source_id':'TC_DATASHEET','locator':'p1 ordering table, 5TC-TT-(*)-36-(**)','facts':'36 AWG PFA insulated stripped-lead K-type probe; USB-TC p17 instead specifies 16-30 AWG terminal wires; transition is a reconstruction requirement','basis':'manufacturer_manual_text'}
