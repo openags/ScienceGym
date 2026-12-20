@@ -99,6 +99,10 @@ Do not merge table rows 16 and 17: table row16 has ε=0.014, while the ED10 FE e
 
 ## 6. All condition families and their essential differences
 
+For a Fig. 4e comparison, use the ≈5.5 MPa rubber reference. The small Fig. 4c specimens use the ≈15 MPa group. Retain unknown grade assignments where a table row cannot be matched to a plotted curve. Methods (Samples, p9) gives a useful rod length L0 of 30 mm for the standard rod prisms, octahedra and Kelvin lattices. The two small chiral specimens have h0 of 20 mm.
+
+For the ED9h comparison, record prism midspan motion in x under axial compression along z. Pair two-layer boxed and unboxed curves over common measured strains up to 0.10. ED9i compares one, two and four in-plane layers. Its two-layer curve is reused in Fig. 4e. Convert kPa to MPa before overlaying curves. Keep the intervention demonstration separate.
+
 Every row fully reuses "feedstock→fabrication→release→applicable assembly→metrology→mounting→observation/cycles→removal→archiving and cleanup." The 28 records include conditions, overlapping figure/table labels, four displayed specimens, and a tool demonstration; they are not a claim of 28 independent experiments by the authors.
 
 |Task ID|Configuration and source parameters|Boundary/assembly differences|Observations, endpoints, and identity qualifications|
@@ -198,9 +202,9 @@ Location: WS_STOCK; Targets: material_cartridge, transport_tray, build_tray; Obj
 
 Preconditions: branch material and object identity bound; empty cart slots
 
-Actions: Grasp the cartridge handle, retrieve the sealed cartridge from its designated rubber or TC4 shelf slot, and place it in the transport slot; Slide the empty build tray into another slot and drive the cart to the printer station for that material
+Actions: Read the work order and cartridge label. For rubber, record the stock ID and compare its grade with the selected rubber_reference. Use ≈5.5 MPa for Fig. 4e and ≈15 MPa for other identified samples (Methods, Samples, p9). Leave an unresolved figure assignment or batch unknown.; Grasp the cartridge handle, retrieve the sealed cartridge from its designated rubber or TC4 shelf slot, and place it in the transport slot; Slide the empty build tray into another slot and drive the cart to the printer station for that material
 
-Postconditions: correct material cartridge and tray at selected printer; no TC4/rubber cross-use
+Postconditions: correct material cartridge and tray at selected printer; no TC4/rubber cross-use; rubber reference and actual stock identity tracked separately
 
 Recovery: Return incorrect material to its original slot and retrieve the correct material if not yet loaded; send cartridges of unknown identity to quarantine
 
@@ -226,7 +230,7 @@ Location: material_printer; Targets: build_tray, printer_door, printer_panel; Ob
 
 Preconditions: FAB02 done; branch build recipe surrogate available
 
-Actions: Grasp the tray handle and slide it onto the build rails; Withdraw the hand, close the chamber door, select this branch's build work order on the panel, and press start
+Actions: Match the cartridge and work order to the branch. Check radius versus diameter, thickness and applicable h0 or useful L0 against source_parameters before starting. Keep the measured whole-object height separate.; Grasp the tray handle and slide it onto the build rails; Withdraw the hand, close the chamber door, select this branch's build work order on the panel, and press start
 
 Postconditions: machine in printing state; build job binds components to object lineage
 
@@ -422,7 +426,7 @@ Location: WS_TEST; Targets: lateral_box_base, removable_box_walls, specimen; Obj
 
 Preconditions: TEST03 done; branch requires lateral_box
 
-Actions: Take sidewalls of the corresponding height from the tooling rack and insert them individually into the base-frame slots; Close the task latches; keep the upper platen's travel clear while the sidewalls suppress bulging in the target lateral direction
+Actions: Take sidewalls of the corresponding height from the tooling rack and insert them individually into the base-frame slots; Latch the walls on both sides of the prism along the specimen x-axis (ED9b,c). Check that the platens travel freely along z.
 
 Postconditions: boxed condition set; loading direction unblocked
 
@@ -478,7 +482,7 @@ Location: WS_TEST; Targets: camera, camera_stand, specimen; Object: this branch'
 
 Preconditions: boundary set; machine idle
 
-Actions: Adjust the camera mount so the field of view includes all layers and end plates; Capture the current shape: material/specimen/cycle/boundary IDs and chiral angle, rod shape, and layer state
+Actions: Adjust the camera mount so the field of view includes all layers and end plates; Capture the starting shape and bind material, object, condition and boundary IDs. Record the layer state and rod shape, and the initial angle where a chiral unit is present.; For rod prisms, identify specimen x and loading z in the camera view. Include both end plates and the midspan in a lateral view. ED9a uses a different view from ED9b,c.
 
 Postconditions: initial image fixture linked; camera outside moving volume
 
@@ -492,7 +496,7 @@ Location: WS_TEST; Targets: guard, tester_panel; Object: this branch's object/co
 
 Preconditions: OBS01 done; robot retracted from pinch zone
 
-Actions: Close the guard; Select the branch and condition on the panel and set this task's endpoint event/strain and cycle label; leave speed/sampling rate as unknown parameter slots
+Actions: Close the guard; Initialize cycle_index to 1 for this object and condition. Bind the initial image, measured dimensions and strain reference to the run.; Select the branch and condition on the panel and set this task's endpoint event/strain and cycle label; leave speed/sampling rate as unknown parameter slots
 
 Postconditions: guard closed; mock cycle armed; scientific recipe not fabricated
 
@@ -504,11 +508,11 @@ Sources and design: Cyclic compression is source-supported; specific control inp
 
 Location: WS_TEST; Targets: tester_panel, upper_platen, camera; Object: this branch's object/condition ID
 
-Preconditions: TEST04 done; load identity bound; guard closed
+Preconditions: first cycle armed by TEST04 or repeat armed by RELOAD; load identity bound; guard closed
 
-Actions: Press the start-compression button; keep the robot outside the platen hazard zone; The mock testing machine decreases platen spacing axially until the branch target event, while force/displacement/image events are received
+Actions: Press the start-compression button; keep the robot outside the platen hazard zone; The mock testing machine decreases platen spacing axially until the branch target event, while force/displacement/image events are received; For rod prisms, track x displacement of the midspan relative to the end plates against axial strain. Record observed in-plane bending, lateral bulging or unresolved motion separately from the fixture label.; Only for R_TOOL_DEMO, pause the mock fixture at load_terminal and await fixture_paused before HAND_TOOL.
 
-Postconditions: load segment stored for this object/cycle/boundary; observed mode retained without forcing ideality
+Postconditions: load segment stored for this object/cycle/boundary; observed mode retained without forcing ideality; R_TOOL_DEMO only: fixture_paused
 
 Recovery: An incorrect boundary/object slippage/drop triggers a stop; target bulging, contact, or asynchronous buckling is retained as a normal observation rather than classified as failure
 
@@ -518,7 +522,7 @@ Sources and design: Compression buckling and deformation observations are source
 
 Location: WS_TEST; Targets: tester_panel, upper_platen; Object: this branch's object/condition ID
 
-Preconditions: load terminal event; guard closed
+Preconditions: load terminal event; guard closed; R_TOOL_DEMO only: probe_withdrawn and probe stowed
 
 Actions: Press unload to retract the upper platen until the external load is removed; Continue recording the unloading segment and finish the cycle after zero_load and safe_clearance events
 
@@ -546,9 +550,9 @@ Sources and design: Residual plasticity and increased angle after the first TC4 
 
 Location: WS_TEST; Targets: tester_panel, camera, specimen; Object: this branch's object/condition ID
 
-Preconditions: UNLOAD and OBS_RESIDUAL done; same object remains seated; cycle_index incremented
+Preconditions: UNLOAD and OBS_RESIDUAL done; same object remains seated; cycle_index < design_cycles and previous residual image saved
 
-Actions: Without removing or replacing the specimen, select the next cycle on the panel and retain this condition's boundary and target amplitude; Repeat LOAD→UNLOAD→OBS_RESIDUAL, saving separate segments; the default total of 2 cycles is an authored minimum demonstration
+Actions: Leave the object seated. Increment cycle_index once and rearm the panel with the same boundary, strain reference and target amplitude. Use the preceding residual image as the next starting state.; Repeat LOAD → UNLOAD → OBS_RESIDUAL, storing each segment under the new cycle index. Stop at design_cycles. The default of two cycles is an authored demonstration.
 
 Postconditions: repeat segment separately addressable; same object lineage for repeats
 
@@ -560,7 +564,7 @@ Sources and design: Repeatability in subsequent cycles is source-supported; the 
 
 Location: WS_TEST; Targets: guard, specimen, rotation_lock, box_walls, transport_tray; Object: this branch's object/condition ID
 
-Preconditions: UNLOAD completed; safe_clearance and zero_load; guard release
+Preconditions: final OBS_RESIDUAL saved at cycle_index = design_cycles; safe_clearance and zero_load; guard release
 
 Actions: Open the guard, first support the bottom plate/thick nodes, then release the anti-rotation clamp or detach the removable lateral-box walls; Lift the specimen vertically into its original numbered transport slot and retract the robot arm
 
@@ -616,11 +620,11 @@ Sources and design: The task's closed-loop reset is authored. The specific grasp
 
 Location: WS_TEST; Targets: blunt_probe, specimen, tool_rack; Object: this branch's object/condition ID
 
-Preconditions: R_TOOL_DEMO only; dedicated object; fixture-controlled pause; no real loaded-machine access without separate engineering safety design
+Preconditions: R_TOOL_DEMO only; dedicated object; fixture_paused after load_terminal; no real loaded-machine access without separate engineering safety design
 
 Actions: Take the mock soft-tipped probe from the rack and approach the lattice through the side demonstration opening; Trigger one tool_contact event at the scene-designated contact point, then withdraw and return the probe to the rack; Continue recording the bulging state during the demonstration; tool_contact does not automatically imply that it caused the bulging
 
-Postconditions: approach/contact/withdraw events recorded; demonstration tagged intervention; no pollution of quantitative unboxed curves
+Postconditions: approach/contact/withdraw events recorded; demonstration tagged intervention; no pollution of quantitative unboxed curves; probe_withdrawn and probe stowed
 
 Recovery: If the contact point/motion is unknown, retain only the symbolic task path without inventing force amplitude; if real testing prohibits entry, keep the guard closed and use a dedicated remote tool interface
 

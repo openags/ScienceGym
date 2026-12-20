@@ -20,12 +20,14 @@
         "empty cart slots"
       ],
       "actions": [
+        "Read the work order and cartridge label. For rubber, record the stock ID and compare its grade with the selected rubber_reference. Use ≈5.5 MPa for Fig. 4e and ≈15 MPa for other identified samples (Methods, Samples, p9). Leave an unresolved figure assignment or batch unknown.",
         "Grasp the cartridge handle, retrieve the sealed cartridge from its designated rubber or TC4 shelf slot, and place it in the transport slot",
         "Slide the empty build tray into another slot and drive the cart to the printer station for that material"
       ],
       "postconditions": [
         "correct material cartridge and tray at selected printer",
-        "no TC4/rubber cross-use"
+        "no TC4/rubber cross-use",
+        "rubber reference and actual stock identity tracked separately"
       ],
       "recovery": [
         "Return incorrect material to its original slot and retrieve the correct material if not yet loaded; send cartridges of unknown identity to quarantine"
@@ -100,6 +102,7 @@
         "branch build recipe surrogate available"
       ],
       "actions": [
+        "Match the cartridge and work order to the branch. Check radius versus diameter, thickness and applicable h0 or useful L0 against source_parameters before starting. Keep the measured whole-object height separate.",
         "Grasp the tray handle and slide it onto the build rails",
         "Withdraw the hand, close the chamber door, select this branch's build work order on the panel, and press start"
       ],
@@ -640,7 +643,7 @@
       ],
       "actions": [
         "Take sidewalls of the corresponding height from the tooling rack and insert them individually into the base-frame slots",
-        "Close the task latches; keep the upper platen's travel clear while the sidewalls suppress bulging in the target lateral direction"
+        "Latch the walls on both sides of the prism along the specimen x-axis (ED9b,c). Check that the platens travel freely along z."
       ],
       "postconditions": [
         "boxed condition set",
@@ -797,7 +800,8 @@
       ],
       "actions": [
         "Adjust the camera mount so the field of view includes all layers and end plates",
-        "Capture the current shape: material/specimen/cycle/boundary IDs and chiral angle, rod shape, and layer state"
+        "Capture the starting shape and bind material, object, condition and boundary IDs. Record the layer state and rod shape, and the initial angle where a chiral unit is present.",
+        "For rod prisms, identify specimen x and loading z in the camera view. Include both end plates and the midspan in a lateral view. ED9a uses a different view from ED9b,c."
       ],
       "postconditions": [
         "initial image fixture linked",
@@ -833,6 +837,7 @@
       ],
       "actions": [
         "Close the guard",
+        "Initialize cycle_index to 1 for this object and condition. Bind the initial image, measured dimensions and strain reference to the run.",
         "Select the branch and condition on the panel and set this task's endpoint event/strain and cycle label; leave speed/sampling rate as unknown parameter slots"
       ],
       "postconditions": [
@@ -868,17 +873,20 @@
       ],
       "branch_identity_binding": "{branch.id} / {branch.condition_id} / {branch.physical_object_id}",
       "preconditions": [
-        "TEST04 done",
+        "first cycle armed by TEST04 or repeat armed by RELOAD",
         "load identity bound",
         "guard closed"
       ],
       "actions": [
         "Press the start-compression button; keep the robot outside the platen hazard zone",
-        "The mock testing machine decreases platen spacing axially until the branch target event, while force/displacement/image events are received"
+        "The mock testing machine decreases platen spacing axially until the branch target event, while force/displacement/image events are received",
+        "For rod prisms, track x displacement of the midspan relative to the end plates against axial strain. Record observed in-plane bending, lateral bulging or unresolved motion separately from the fixture label.",
+        "Only for R_TOOL_DEMO, pause the mock fixture at load_terminal and await fixture_paused before HAND_TOOL."
       ],
       "postconditions": [
         "load segment stored for this object/cycle/boundary",
-        "observed mode retained without forcing ideality"
+        "observed mode retained without forcing ideality",
+        "R_TOOL_DEMO only: fixture_paused"
       ],
       "recovery": [
         "An incorrect boundary/object slippage/drop triggers a stop; target bulging, contact, or asynchronous buckling is retained as a normal observation rather than classified as failure"
@@ -907,7 +915,8 @@
       "branch_identity_binding": "{branch.id} / {branch.condition_id} / {branch.physical_object_id}",
       "preconditions": [
         "load terminal event",
-        "guard closed"
+        "guard closed",
+        "R_TOOL_DEMO only: probe_withdrawn and probe stowed"
       ],
       "actions": [
         "Press unload to retract the upper platen until the external load is removed",
@@ -981,11 +990,11 @@
       "preconditions": [
         "UNLOAD and OBS_RESIDUAL done",
         "same object remains seated",
-        "cycle_index incremented"
+        "cycle_index < design_cycles and previous residual image saved"
       ],
       "actions": [
-        "Without removing or replacing the specimen, select the next cycle on the panel and retain this condition's boundary and target amplitude",
-        "Repeat LOAD→UNLOAD→OBS_RESIDUAL, saving separate segments; the default total of 2 cycles is an authored minimum demonstration"
+        "Leave the object seated. Increment cycle_index once and rearm the panel with the same boundary, strain reference and target amplitude. Use the preceding residual image as the next starting state.",
+        "Repeat LOAD → UNLOAD → OBS_RESIDUAL, storing each segment under the new cycle index. Stop at design_cycles. The default of two cycles is an authored demonstration."
       ],
       "postconditions": [
         "repeat segment separately addressable",
@@ -1021,7 +1030,7 @@
       ],
       "branch_identity_binding": "{branch.id} / {branch.condition_id} / {branch.physical_object_id}",
       "preconditions": [
-        "UNLOAD completed",
+        "final OBS_RESIDUAL saved at cycle_index = design_cycles",
         "safe_clearance and zero_load",
         "guard release"
       ],
@@ -1170,7 +1179,7 @@
       "preconditions": [
         "R_TOOL_DEMO only",
         "dedicated object",
-        "fixture-controlled pause",
+        "fixture_paused after load_terminal",
         "no real loaded-machine access without separate engineering safety design"
       ],
       "actions": [
@@ -1181,7 +1190,8 @@
       "postconditions": [
         "approach/contact/withdraw events recorded",
         "demonstration tagged intervention",
-        "no pollution of quantitative unboxed curves"
+        "no pollution of quantitative unboxed curves",
+        "probe_withdrawn and probe stowed"
       ],
       "recovery": [
         "If the contact point/motion is unknown, retain only the symbolic task path without inventing force amplitude; if real testing prohibits entry, keep the guard closed and use a dedicated remote tool interface"
