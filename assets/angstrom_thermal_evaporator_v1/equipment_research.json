@@ -17,8 +17,24 @@
     {
       "url": "https://angstromengineering.com/products/nexdep/",
       "evidence": "Configurable deposition platform."
+    },
+    {
+      "url": "https://patents.google.com/patent/US20200071648A1/en",
+      "evidence": "Example using an Angstrom Nexdep PVD. A laboratory adapter has a centre attachment and a cover secured with four screws. The loaded plate is returned to the chamber suspended. The source describes another specimen geometry. Only the installed two-plate arrangement is adapted here."
     }
   ],
+  "cold_fixture": {
+    "configuration": "Laboratory adapter for an inert 50 mm circular coupon. The suspended substrate plate, backing plate and recessed cover are treated as an installed rigid assembly. The coupon is a free body supported by the rim under gravity.",
+    "estimated_coupon_diameter_thickness_mm": [50, 1],
+    "assumed_coupon_density_kg_m3": 2500,
+    "estimated_backing_diameter_thickness_mm": [92, 4],
+    "estimated_pocket_diameter_depth_mm": [51.2, 1.5],
+    "estimated_cover_opening_diameter_mm": 43,
+    "estimated_rim_thickness_mm": 3,
+    "estimated_screw_pattern_mm": [50, 50],
+    "estimated_sliding_friction": 0.5,
+    "geometry": "The pocket and aperture are regular 32-sided polygons. Diameters are measured across vertices. The central attachment is implicit and flush."
+  },
   "estimates": {
     "outer_wdh_mm": [
       600,
@@ -34,8 +50,8 @@
   },
   "limitations": [
     "Historic brochure configuration. Solid front door with optional small viewport, no cutaway or MBRAUN components.",
-    "Cabinet, fittings, drive, platen, handle, hinge travel and passive mechanics are estimates. The cold access model starts vented with released catches and a stationary empty platen. Closing the door does not establish a latch or a vacuum seal.",
-    "The 50 mm coupon in the static illustration is omitted from MJCF. A mounting or mask mechanism for this configuration has not been verified. The underside landmark is not a sample port. No sample transfer, rotation, heating, vacuum or deposition is simulated."
+    "Cabinet, fittings, drive, platen, handle, hinge travel and passive mechanics are estimates. The cold access model starts vented with released catches and a stationary loaded platen. Closing the door does not establish a latch or a vacuum seal.",
+    "The laboratory adapter is a design adaptation with estimated dimensions. The manufacturer does not specify this geometry. Its aperture exposes the face and is too small to exchange the coupon. Fastener operation, plate transfer, clamping preload, rotation, heating, vacuum and deposition are outside scope."
   ],
   "schema": "sciencegym.equipment_research.v1"
 }

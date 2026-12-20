@@ -92,7 +92,7 @@ All 49 builders export MuJoCo manipulation models alongside `articulation.json`.
 | Veeco Savannah S200 | Manual top lid and recessed 200 mm wafer seat; service doors fixed, cold configuration |
 | TA Instruments Discovery DSC 2500 | Removable 54-position tray, sample pan and reference pan; automatic mechanisms parked |
 | TA Instruments Discovery TGA 5500 | Removable transparent cover and hanging pan, with 25 tray positions; furnace and balance arm parked |
-| Angstrom Engineering Nexdep Series | Hinged front door and pull handle only. The chamber is cold, vented and empty with catches released. The optional platen is parked. Sample loading is unsupported because the retention mechanism is unverified. |
+| Angstrom Engineering Nexdep Series | Hinged front door and a preassembled laboratory adapter supporting a free 50 mm inert coupon. After an external pad withdrew, the annular rim carried the coupon's 0.04815 N weight for 0.5 s. Adapter dimensions are estimated; fastener operation and coupon exchange are not implemented. The chamber is cold and vented with catches released. |
 | Agilent 5900 ICP-OES with SPS 4 | Removable leftmost 60-position rack and one free 16 mm tube. The feet fit recesses in the location mat. The probe stays parked over the rinse station and the spectrometer stays closed. |
 | Agilent 1260 Infinity II LC with G7129A Vialsampler | Independent front doors, two freely removable 66-position G7129-60010 drawers and one empty 2 mL vial. The sampler stays idle. |
 | ZEISS LSM 900 on Axio Observer 7 (`confocal_microscope`) | Rearward-tilting illumination carrier and a free 76 × 26 mm slide. Mechanical stage 432016-9902-000 and mounting frame K 451341-0000-000 are already installed. The slide retainers stay parked. |

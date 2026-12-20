@@ -23,7 +23,8 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=-.95
-HINGES={'door':(-.216,-.26,.28)}
+Y=-.041
+HINGES={'door':(-.216,-.26,.28),"sample":(0,Y,.3915)}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -451,7 +452,6 @@ for name,x,r,mat in [("pilot",-.147,.011,amber),("estop_back",-.048,.028,amber),
 contacts[g].append(make_cbox("estop",-.07,-.026,-.4475,-.421,-.24,-.198))
 # D-shaped rear wall and square front flange, 406.4 wide, 508 high.
 W=.2032
-Y=-.041
 z0,z1=.021,.529
 for z in [.033,.517]:
     outline=[(-W,-.228),(W,-.228)]
@@ -483,7 +483,15 @@ contacts[c].append(make_cbox("rear",-.200,.2,.08,.162,.021,.529))
 # Substrate holder underside and external rotation feedthrough. Sources omitted.
 cyl("shaft",.011,.108,(0,Y,.457),brushed,group=c)
 cyl("platen",.079,.009,(0,Y,.401),steel,72,group=c)
-cyl("test_coupon",.025,.001,(0,Y,.396),stone,56,.0001,group="sample")
+# Lab adapter, shown assembled in its inverted working orientation. The
+# source establishes two bolted plates, not the dimensions of this coupon seat.
+cyl("adapter_back",.046,.004,(0,Y,.3945),brushed,64,.0001,group=c)
+make_ring("adapter_pocket",.0256,.046,.0015,(0,Y,.39175),steel,32,bevel=0,group=c)
+make_ring("adapter_rim",.0215,.046,.003,(0,Y,.3895),brushed,32,bevel=0,group=c)
+studs=[(x,Y+y,.387) for x in (-.025,.025) for y in (-.025,.025)]
+for pos in studs:
+    cyl("cover_fastener",.003,.002,pos,steel,24,.0001,group=c)
+cyl("test_coupon",.025,.001,HINGES["sample"],stone,56,.0001,group="sample")
 for x,y,r,z,hgt,mat in [(0,Y,.039,.55,.042,steel),(0,Y,.031,.625,.12,brass),
         (-.099,Y,.019,.721,.38,brass),(-.099,Y,.025,.895,.032,brass),
         (0,Y,.034,.72,.086,grey),(.085,Y,.035,.73,.11,grey)]:
@@ -651,9 +659,9 @@ def export_operation():
                       group="3",rgba="0 0 0 0",friction=".5 .001 .0001",
                       solref=".002 1",solimp=".98 .999 .0001",**kw)
 
-    # The coupon drawn in the static study has no documented retention mechanism.
-    # Omit it entirely here rather than weld it to the underside of the platen.
-    for group,body in ((g,base),(c,base),(h,door)):
+    coupon=ET.SubElement(world,"body",name="inert_coupon",pos=vec(HINGES["sample"]))
+    ET.SubElement(coupon,"freejoint",name="coupon_free")
+    for group,body in ((g,base),(c,base),(h,door),("sample",coupon)):
         for part in submeshes[group]:
             path=Path(part["obj"])
             ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
@@ -674,6 +682,23 @@ def export_operation():
                 (.0045,.032,.23),quat=vec((math.cos(a/2),0,0,math.sin(a/2))))
     contact(base,"platen",(0,Y,.401),(.079,.0045),"cylinder")
     contact(base,"shaft",(0,Y,.457),(.011,.054),"cylinder")
+    contact(base,"adapter_back",(0,Y,.3945),(.046,.002),"cylinder")
+    for i,pos in enumerate(studs):
+        contact(base,f"cover_fastener_{i}",pos,(.003,.001),"cylinder")
+    # Each octet of vertices is one convex sector, leaving the aperture open.
+    for label,inner,z,dz in (("pocket",.0256,.39175,.00075),("rim",.0215,.3895,.0015)):
+        for i in range(32):
+            mesh=f"adapter_{label}_{i}"
+            vertices=[v for a in (i*math.pi/16,(i+1)*math.pi/16)
+                      for r in (inner,.046) for height in (-dz,dz)
+                      for v in (r*math.cos(a),r*math.sin(a),height)]
+            ET.SubElement(assets,"mesh",name=mesh,vertex=vec(vertices))
+            ET.SubElement(base,"geom",type="mesh",mesh=mesh,name=mesh,pos=vec((0,Y,z)),
+                          group="3",rgba="0 0 0 0",friction=".5 .001 .0001",
+                          solref=".002 1",solimp=".98 .999 .0001")
+    contact(coupon,"glass_coupon",(0,0,0),(.025,.0005),"cylinder",density="2500")
+    ET.SubElement(coupon,"site",name="coupon_center",size=".001",group="4")
+    ET.SubElement(base,"site",name="adapter_opening",pos=vec((0,Y,.391)),size=".001",group="4")
     for i in range(12):
         a=i*math.pi/6
         centre=(.036*math.cos(a),-.281,.275+.036*math.sin(a))
@@ -689,12 +714,13 @@ def export_operation():
     ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
     return dict(mjcf=path.name,lid_joint="door_angle",handle_site="handle_grip",
                 sample_port_local_m=None,platen_landmark="platen_underside",
-                initial_state="Cold vented chamber, catches released, door closed, parked empty platen.",
-                scope="Manual door access only. No documented sample retainer for this configuration.")
+                coupon_joint="coupon_free",support_site="adapter_opening",
+                initial_state="Vented, catches released, door closed. Laboratory adapter installed with free coupon.",
+                scope="Door access and passive support in assembled adapter. Opening exposes the coupon face only. No fastener actuation or exchange.")
 
 
 contract={
-    "schema":"sciencegym.nexdep.geometry_study.v1","device_type":"thermal_evaporator",
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"thermal_evaporator",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.60,.8725,1.861],
     "support_surface":"floor","bottom_z_local_m":Z_BOTTOM,
@@ -705,11 +731,11 @@ contract={
     "manual_source":"assets/angstrom_thermal_evaporator_v1/equipment_research.json",
     "normalized_size_m":[.60,.8725,1.861],
     "submeshes_by_group":dict(submeshes,housing=submeshes[g]+submeshes[c]),"collision_boxes_by_group_local":contacts,
-    "cylinder_contacts_m":{"chamber":[[0,Y,.401,.079,.009]],"sample":[[0,Y,.396,.025,.001]]},
+    "cylinder_contacts_m":{"chamber":[[0,Y,.401,.079,.009]],"sample":[[0,Y,.3915,.025,.001]]},
     "cylinder_format":"x y z radius full_height",
     "hinge":{"origin_m":HINGES[h],"axis":[0,0,-1],"open_rad":math.radians(105)},
     "platen_underside_m":[0,Y,.3965],"operation_model":export_operation(),
-    "registration_status":"cold_door_access_only"}
+    "registration_status":"cold_door_and_installed_lab_adapter"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
