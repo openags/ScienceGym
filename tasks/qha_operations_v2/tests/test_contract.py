@@ -14,11 +14,119 @@ def characterization():
 def analysis(op='R12'):
  r=header('analysis',op);r.update({'raw_bundle_ids':['SYNTHETIC_BUNDLE'],'raw_source_class':'synthetic_metadata_only','source_outcome_ids':[],'unresolved_equation_holds':[],'qualified_method_revision':'SYNTHETIC_APPROVED_METADATA_METHOD','numerical_analysis_performed':False,'covariance_record':'SYNTHETIC_COV','exclusion_log':'SYNTHETIC_EXCLUDE','source_graph_edge_ids':['E01','E02','E03','E04','E05'],'acquired_direct_edge_ids':[],'edge_statuses':{f'E{i:02d}':'held_qualification' for i in range(1,6)},'simple_loop_count':3,'independent_cycle_count':2,'derived_paths_are_independent':False,'claims_exact_absolute_quantization':False,'branch_statuses':{'R09':'held_qualification','R10':'unattempted','R11':'unattempted'}});return r
 
+def block(op,i,pair=('Array1','Array2'),**attrs):
+ m,c,l=measurement_fixture(op,pair)
+ for r in (m,c,l):r['id']+=str(i)
+ m.update(calibration_receipt_id=c['id'],lease_receipt_id=l['id'],bundle_hash=f'{i:064x}')
+ m['raw_ratio_record_ids']=[f'{x}_{i}' for x in m['raw_ratio_record_ids']]
+ m.update(attrs)
+ return [m,c,l]
+
 class ContractTests(unittest.TestCase):
+ def test_two_regions_one_standard(self):
+  a=block('R07',1,('Array1','REF100'))
+  b=block('R07',2,('REF100','Array2'))
+  retry=block('R07',3,('Array1','REF100'))
+  self.assertEqual(evaluate(a+retry)['coverage']['missing'],['Array2_REF100'])
+  self.assertEqual(evaluate(b+retry+a)['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  for key in ('bundle_hash','raw_ratio_record_ids'):
+   altered=deepcopy(b)
+   altered[0][key]=a[0][key]
+   with self.assertRaises(ContractError):evaluate(a+altered)
+  b[0]['standard_resource_id']=b[0]['physical_resource_ids'][-1]='OTHER_STANDARD'
+  with self.assertRaises(ContractError):evaluate(a+b)
+ def test_field_groups_and_reversal(self):
+  rows=[block('R08',i,('HB','Array1'),source_field_group=g) for i,g in enumerate(('5.5 T','4.5 T','5.0 T'))]
+  self.assertEqual(evaluate(sum(rows,[]))['coverage']['missing'],['negative'])
+  rows[1][0]['field_sign']='negative'
+  self.assertEqual(evaluate(rows[0]+rows[1])['coverage']['missing'],['5.0 T'])
+  self.assertEqual(evaluate(sum(rows,[]))['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  rows[1][0]['field_sign']='zero_characterization'
+  with self.assertRaises(ContractError):evaluate(sum(rows,[]))
+ def test_off_plateau_control_not_precision(self):
+  direct=block('R09',1)
+  transfer=block('R09',2,('Array1','REF100'))+block('R09',3,('Array2','REF100'))
+  self.assertEqual(evaluate(transfer)['coverage']['missing'],['off_plateau_direct'])
+  full=evaluate(direct+transfer)
+  self.assertEqual(full['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  self.assertEqual(full['coverage']['direct_edges'],[])
+  direct[0]['condition_id']='OTHER_CONDITION'
+  with self.assertRaises(ContractError):evaluate(direct+transfer)
+  with self.assertRaises(ContractError):evaluate(block('R05',1,intentional_nonquantizing=True))
+ def test_short_and_long_bias_records(self):
+  short=block('R10',1)
+  def long(i,bias,field):
+   return block('R10',i,screen_kind='long_record',bias_group_id=bias,field_level_id=field,
+                uncertainty_semantics='Allan_SEM',allan_used=True)
+  a=long(2,'biasA','field1')
+  for b in (long(3,'biasB','field2'),long(4,'biasA','field1')):
+   self.assertEqual(evaluate(short+a+b)['coverage']['missing'],['field_comparison_at_common_bias'])
+  b=long(5,'biasA','field2')
+  self.assertEqual(evaluate(a+b+short)['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  b[0]['uncertainty_semantics']='reading_SD'
+  with self.assertRaises(ContractError):evaluate(a+b+short)
+  for k in ('raw_timestamps','raw_ratio_record_ids','per_reading_SD_record_ids'):short[0][k].pop()
+  with self.assertRaises(ContractError):evaluate(short)
+ def test_external_bias_series_for_either_region(self):
+  for region in ('Array1','Array2'):
+   with self.subTest(region=region):
+    high=block('R11',1,(region,'REF12K9'),source_subarray_bias='8.5 mA')
+    low=block('R11',2,('REF12K9',region),source_subarray_bias='3 mA')
+    mid=block('R11',3,(region,'REF12K9'),source_subarray_bias='5 mA')
+    retry=block('R11',4,(region,'REF12K9'),source_subarray_bias='3 mA')
+    self.assertEqual(evaluate(low)['status'],'SYNTHETIC_METADATA_PARTIAL')
+    self.assertEqual(evaluate(high+low+retry)['coverage']['missing'],['5 mA'])
+    self.assertEqual(evaluate(high+low+mid)['status'],'SYNTHETIC_METADATA_ACCEPTED')
+    mid[0]['standard_resource_id']=mid[0]['physical_resource_ids'][-1]='OTHER_EXTERNAL'
+    with self.assertRaises(ContractError):evaluate(high+low+mid)
+ def test_external_series_cannot_pool_subarrays(self):
+  low=block('R11',1,('Array1','REF12K9'),source_subarray_bias='3 mA')
+  mid=block('R11',2,('Array1','REF12K9'),source_subarray_bias='5 mA')
+  high=block('R11',3,('Array2','REF12K9'),source_subarray_bias='8.5 mA')
+  with self.assertRaises(ContractError):evaluate(low+mid+high)
+  low[0]['source_subarray_bias']='10 mA'
+  with self.assertRaises(ContractError):evaluate(low)
+ def test_external_series_analysis_with_separate_transfer_standard(self):
+  r=analysis('R13')
+  r['branch_statuses']['R11']='completed_observation'
+  r['edge_statuses']['E02']='completed_observation'
+  r['acquired_direct_edge_ids']=['E02']
+  transfer=block('R06',1,('HB','REF100'))
+  series=[]
+  for i,bias in enumerate(('5 mA','3 mA','8.5 mA'),2):
+   series+=block('R11',i,('Array1','REF12K9'),source_subarray_bias=bias)
+   r['measurement_evidence_ids']={'R06':[x['id'] for x in transfer],'R11':[x['id'] for x in series]}
+   checker=MetadataContract(SyntheticStore([r]+transfer+series))
+   action=dict(operation_id='R13',evidence_ids=[r['id']])
+   if i<4:
+    with self.assertRaises(ContractError):checker.review(action)
+   else:self.assertEqual(checker.review(action)['status'],'SYNTHETIC_METADATA_ACCEPTED')
+ def test_network_claims_resolve_underlying_records(self):
+  r=analysis('R13')
+  a=block('R06',1,('HB','REF100'))
+  b=block('R07',2,('Array1','REF100'))
+  def check():
+   return MetadataContract(SyntheticStore([r]+a+b)).review(dict(operation_id='R13',evidence_ids=[r['id']]))
+  for edge in ('E02','E03'):
+   r['edge_statuses'][edge]='completed_observation'
+   r['acquired_direct_edge_ids'].append(edge)
+  with self.assertRaises(ContractError):check()
+  r['measurement_evidence_ids']={'R06':[x['id'] for x in a],'R07':[x['id'] for x in b]}
+  self.assertEqual(check()['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  r['edge_statuses']['E04']='completed_observation'
+  r['acquired_direct_edge_ids'].append('E04')
+  with self.assertRaises(ContractError):check()
+  r['edge_statuses']['E04']='held_qualification'
+  r['acquired_direct_edge_ids'].pop()
+  b[0]['chip_id']=b[2]['chip_id']=b[0]['region_chip_ids']['Array1']='OTHER_CHIP'
+  with self.assertRaises(ContractError):check()
+
  def test_positive_measurement_families(self):
   for op,pair in [('R05',('Array1','Array2')),('R06',('HB','REF100')),('R07',('Array1','REF100')),('R07',('Array2','REF100')),('R08',('HB','Array1')),('R09',('Array1','Array2')),('R09',('Array1','REF100')),('R09',('Array2','REF100')),('R10',('Array1','Array2')),('R11',('Array1','REF12K9')),('R11',('Array2','REF12K9'))]:
    with self.subTest(op=op,pair=pair):
-    r=evaluate(list(measurement_fixture(op,pair)));self.assertEqual(r['status'],'SYNTHETIC_METADATA_ACCEPTED');self.assertFalse(r['physical_execution_enabled']);self.assertEqual(r['physical_qualification'],'HOLD_QUALIFICATION')
+    r=evaluate(list(measurement_fixture(op,pair)))
+    expected='SYNTHETIC_METADATA_PARTIAL' if op in ('R07','R08','R09','R10','R11') else 'SYNTHETIC_METADATA_ACCEPTED'
+    self.assertEqual(r['status'],expected);self.assertFalse(r['physical_execution_enabled']);self.assertEqual(r['physical_qualification'],'HOLD_QUALIFICATION')
  def test_every_measurement_field_required(self):
   for key in MEASUREMENT_FIELDS+LIST_FIELDS+['physical_resource_ids','per_device_current_records','per_device_power_records','reference_baths','bath_stability_record_ids','region_chip_ids']:
    with self.subTest(key=key):

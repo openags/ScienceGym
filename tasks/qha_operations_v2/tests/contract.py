@@ -45,6 +45,10 @@ MEASUREMENT_ROUTES={f'R{i:02d}' for i in range(5,12)}
 MEASUREMENT_FIELDS=['bundle_hash','sample_id','chip_id','carrier_id','mount_id','custodian_id','job_id','configuration_revision','terminal_map_revision','method_revision','reference_id','test_id','ratio_direction','ratio_units','condition_id','field_sign','field_magnitude_record_id','temperature_record_id','thermal_history_id','uncertainty_semantics','chronology_id','exclusion_log_id']
 LIST_FIELDS=['lease_ids','instrument_ids','calibration_ids','raw_timestamps','polarity_cycle_ids','raw_ratio_record_ids','per_reading_SD_record_ids','covariance_dependency_ids','repeat_unit_ids']
 DIRECT_PAIRS={'R05':{'Array1','Array2'},'R06':{'HB','REF100'},'R08':{'HB','Array1'}}
+BRANCH={'R05':'DIRECT','R06':'TRANSFER_HB','R07':'TRANSFER_ARRAYS','R08':'DIRECT_HB',
+        'R09':'OFF_PLATEAU','R10':'HIGH_BIAS','R11':'EXTERNAL'}
+EXTERNAL_BIAS_GROUPS={'3 mA','5 mA','8.5 mA'}  # SI Fig. 4, subarray only
+EDGE={'R05':'E01','R06':'E02','R08':'E05'}
 SAFE_CHANNELS={'electrical_access','accessible_field','thermal_pressure','stopped_supported_motion','support_occupancy'}
 
 class MetadataContract:
@@ -57,12 +61,14 @@ class MetadataContract:
         receipts=[self.store.lookup(x) for x in action['evidence_ids']]
         require(all(r.get('operation_id')==op for r in receipts),'wrong operation evidence')
         kinds=[r.get('kind') for r in receipts]
+        if op in MEASUREMENT_ROUTES:
+            coverage=self.measurement_series(receipts,op)
+            return dict(status='SYNTHETIC_METADATA_PARTIAL' if coverage['missing'] else 'SYNTHETIC_METADATA_ACCEPTED',
+                        operation_id=op,coverage=coverage,physical_execution_enabled=False,
+                        physical_qualification='HOLD_QUALIFICATION',scientific_observation_generated=False)
         require(len(kinds)==len(set(kinds)),'ambiguous duplicate evidence kinds')
         index={r['kind']:r for r in receipts}
-        if op in MEASUREMENT_ROUTES:
-            require(set(index)=={'measurement','calibration','lease'},'measurement, calibration and lease required')
-            self.measurement(index['measurement'],op);self.calibration(index['calibration'],index['measurement']);self.measurement_lease(index['lease'],index['measurement'])
-        elif op=='R04':
+        if op=='R04':
             require(set(index)=={'characterization'},'characterization receipt required')
             self.characterization(index['characterization'])
         elif op=='R14':
@@ -99,6 +105,64 @@ class MetadataContract:
         require(r.get('apparent_plateau_certifies_quantization') is False,'ordinary plateau is not precision quantization')
         require(r.get('HB_density_is_direct_subarray_measurement') is False,'Hall-bar proxy cannot become direct array measurement')
 
+    def measurement_series(self,receipts,op):
+        """Review unordered acquisition blocks. One block can be valid but incomplete."""
+        rows=[r for r in receipts if r['kind']=='measurement']
+        by_id={r['id']:r for r in receipts}
+        used=set()
+        require(rows,'missing measurement')
+        for row in rows:
+            self.measurement(row,op)
+            for role,check in [('calibration',self.calibration),('lease',self.measurement_lease)]:
+                rid=row.get(role+'_receipt_id')
+                require(nonempty(rid) and by_id.get(rid,{}).get('kind')==role,'unbound '+role)
+                check(by_id[rid],row)
+                used.add(rid)
+        require(len(used)+len(rows)==len(receipts),'unlinked receipt in series')
+        require(len({(r['sample_id'],r['chip_id']) for r in rows})==1,'mixed sample or chip lineage')
+        require(unique_strings([r['bundle_hash'] for r in rows]),'same acquisition bundle reused')
+        require(unique_strings([x for r in rows for x in r['raw_ratio_record_ids']]),'same raw reading reused')
+        standards={r['standard_resource_id'] for r in rows if 'REF100' in (r['test_id'],r['reference_id'])}
+        require(len(standards)<=1,'transfer requires the same physical 100-ohm standard')
+        missing=set()
+        edges=set()
+        if op in EDGE:
+            edges.add(EDGE[op])
+        if op in ('R07','R09'):
+            # F17, F21. Off-plateau controls never populate the precision graph.
+            pairs={frozenset((r['test_id'],r['reference_id'])) for r in rows}
+            for a,e in [('Array1','E03'),('Array2','E04')]:
+                if {a,'REF100'} not in pairs:
+                    missing.add(a+'_REF100')
+                elif op=='R07':
+                    edges.add(e)
+            if op=='R09' and {'Array1','Array2'} not in pairs:
+                missing.add('off_plateau_direct')
+        if op=='R09':
+            require(len({r['condition_id'] for r in rows})==1,'off-plateau comparison mixes conditions')
+        if op=='R08':
+            # Fig. 4e reports both signs and three magnitudes. Neither a sweep
+            # order nor a Cartesian product of field levels is inferred.
+            missing.update({'positive','negative'}-{r['field_sign'] for r in rows})
+            missing.update({'4.5 T','5.0 T','5.5 T'}-{r['source_field_group'] for r in rows})
+        if op=='R10':
+            missing.update({'short_screen','long_record'}-{r['screen_kind'] for r in rows})
+            fields={}
+            for r in rows:
+                if r['screen_kind']=='long_record':
+                    fields.setdefault(r['bias_group_id'],set()).add(r['field_level_id'])
+            if not any(len(levels)>1 for levels in fields.values()):
+                missing.add('field_comparison_at_common_bias')
+        if op=='R11':
+            # SI Fig. 4 uses one unnamed subarray, not a pooled pair of regions.
+            regions={next(iter(r['region_chip_ids'])) for r in rows}
+            require(len(regions)==1,'external bias series mixes subarrays')
+            require(len({r['standard_resource_id'] for r in rows})==1,'external bias series mixes standards')
+            missing.update(EXTERNAL_BIAS_GROUPS-{r['source_subarray_bias'] for r in rows})
+        return dict(branch=BRANCH[op],missing=sorted(missing),direct_edges=sorted(edges),
+                    blocks=len(rows),chip_id=rows[0]['chip_id'],sample_id=rows[0]['sample_id'],
+                    standard_resource_id=rows[0]['standard_resource_id'] if op=='R11' else next(iter(standards),None))
+
     def measurement(self,r,op):
         require(all(nonempty(r.get(k)) for k in MEASUREMENT_FIELDS),'measurement lineage missing')
         require(all(unique_strings(r.get(k)) for k in LIST_FIELDS),'measurement list lineage missing')
@@ -111,6 +175,12 @@ class MetadataContract:
         require(r['ratio_direction']==f"{r['test_id']}/{r['reference_id']}",'ratio orientation mismatch')
         require(r['reference_id']!=r['test_id'],'reference/test identity alias')
         pair={r['reference_id'],r['test_id']}
+        require(r.get('branch_id')==BRANCH[op],'wrong measurement branch')
+        require(r.get('intentional_nonquantizing') is (op=='R09'),'wrong control condition')
+        if op!='R10':
+            require(r.get('screen_kind') is None,'high-bias record relabelled as another branch')
+        if op=='R08':
+            require(r.get('source_field_group') in ('4.5 T','5.0 T','5.5 T'),'unknown field group')
         if op in DIRECT_PAIRS: require(pair==DIRECT_PAIRS[op],'wrong source comparison edge')
         if op=='R07': require(pair in ({'Array1','REF100'},{'Array2','REF100'}),'wrong transfer edge')
         if op=='R09': require(pair in ({'Array1','Array2'},{'Array1','REF100'},{'Array2','REF100'}) and r.get('intentional_nonquantizing') is True,'off-plateau semantics missing')
@@ -118,12 +188,23 @@ class MetadataContract:
             require(pair=={'Array1','Array2'},'wrong high-bias pair')
             require(r.get('performance_test_permit')=='SYNTHETIC_PERMIT','high-bias permit missing')
             require(r.get('screen_kind') in {'short_screen','long_record'},'screen identity missing')
-            if r['screen_kind']=='short_screen': require(r['uncertainty_semantics']=='reading_SD' and r.get('allan_used') is False,'short-screen uncertainty mismatch')
+            if r['screen_kind']=='short_screen':
+                require(r['uncertainty_semantics']=='reading_SD' and r.get('allan_used') is False,'short-screen uncertainty mismatch')
+                require(5<=len(r['raw_ratio_record_ids'])<=10,'Fig. 5 screen requires 5 to 10 readings per condition')
+            else:
+                require(r['uncertainty_semantics']=='Allan_SEM' and r.get('allan_used') is True,
+                        'long-record uncertainty mismatch')
+                require(nonempty(r.get('bias_group_id')) and nonempty(r.get('field_level_id')),
+                        'missing high-bias field comparison grouping')
         if op=='R11':
             require('REF12K9' in pair and len(pair & {'Array1','Array2'})==1,'external identity unresolved')
+            require(nonempty(r.get('source_subarray_bias')) and r['source_subarray_bias'] in EXTERNAL_BIAS_GROUPS,
+                    'unknown SI4 subarray bias group')
+            require(nonempty(r.get('standard_resource_id')) and r['standard_resource_id'] in r.get('physical_resource_ids',[]),
+                    'missing leased external standard')
             require(r.get('source_SI4_identity_resolved') is False,'do not claim historical SI4 identity resolved')
             require(r.get('runtime_region_evidence')=='SYNTHETIC_REGION_RECEIPT','new-run region evidence missing')
-        require(r['field_sign'] in {'positive','negative','zero_characterization'},'field sign unresolved')
+        require(r['field_sign'] in {'positive','negative'},'field sign unresolved')
         regions=pair & {'Array1','Array2','HB'}
         require(r.get('region_chip_ids')=={x:r['chip_id'] for x in regions},'chip/region mismatch')
         require(r.get('per_device_current_records') and set(r['per_device_current_records'])==pair,'per-device current missing')
@@ -131,7 +212,10 @@ class MetadataContract:
         for k in ('per_device_current_records','per_device_power_records'):
             require(all(nonempty(x) for x in r[k].values()),'empty per-device record')
         baths=r.get('reference_baths',{})
-        if 'REF100' in pair: require(baths.get('REF100')=='OIL100','100-ohm bath mismatch')
+        if 'REF100' in pair:
+            require(nonempty(r.get('standard_resource_id')) and r['standard_resource_id'] in r.get('physical_resource_ids',[]),
+                    'missing leased 100-ohm standard')
+            require(baths.get('REF100')=='OIL100','100-ohm bath mismatch')
         if 'REF12K9' in pair: require(baths.get('REF12K9')=='AIR12K9','12k9 bath mismatch')
         require(r.get('bath_stability_record_ids') and all(nonempty(x) for x in r['bath_stability_record_ids']),'bath evidence missing')
         start,end=instant(r.get('start')),instant(r.get('end'));require(start<end,'invalid acquisition interval')
@@ -202,6 +286,39 @@ class MetadataContract:
             acquired=r.get('acquired_direct_edge_ids')
             require(isinstance(acquired,list) and len(acquired)==len(set(acquired)) and set(acquired)<=set(r['source_graph_edge_ids']),'acquired edge inventory invalid')
             require(set(acquired)=={e for e,v in r['edge_statuses'].items() if v in {'completed_observation','partial_evidence','failed_observation'}},'source edges cannot masquerade as acquired edges')
+            self.analysis_coverage(r)
+
+    def analysis_coverage(self,r):
+        # Only completed claims require complete source coverage. Holds, failures
+        # and partial observations can be inventoried without fabricating data.
+        edge_ops={'E01':'R05','E02':'R06','E03':'R07','E04':'R07','E05':'R08'}
+        complete={e for e,status in r['edge_statuses'].items() if status=='completed_observation'}
+        branches={b for b,status in r['branch_statuses'].items() if status=='completed_observation'}
+        required={edge_ops[e] for e in complete} | (branches & MEASUREMENT_ROUTES)
+        links=r.get('measurement_evidence_ids',{})
+        require(isinstance(links,dict) and required<=set(links),'missing measurement evidence for completed claim')
+        chips=set()
+        standards=set()
+        bundles=set()
+        readings=set()
+        for route in required:
+            result=self.review(dict(operation_id=route,evidence_ids=links[route]))
+            coverage=result['coverage']
+            if route in branches or route!='R07':
+                require(not coverage['missing'],'incomplete measurement branch')
+            claimed={e for e in complete if edge_ops[e]==route}
+            require(claimed<=set(coverage['direct_edges']),'missing claimed direct comparison')
+            chips.add((coverage['sample_id'],coverage['chip_id']))
+            if route!='R11' and coverage['standard_resource_id']:  # only shared 100-ohm transfers
+                standards.add(coverage['standard_resource_id'])
+            for rid in links[route]:
+                block=self.store.lookup(rid)
+                if block['kind']=='measurement':
+                    require(block['bundle_hash'] not in bundles and readings.isdisjoint(block['raw_ratio_record_ids']),
+                            'same acquisition counted across branches')
+                    bundles.add(block['bundle_hash'])
+                    readings.update(block['raw_ratio_record_ids'])
+        require(len(chips)<=1 and len(standards)<=1,'incompatible chip or transfer standard across comparisons')
 
     def closeout(self,r):
         require(isinstance(r.get('started_jobs'),list) and bool(r['started_jobs']),'started-job inventory required')
@@ -227,13 +344,21 @@ def measurement_fixture(op='R05', pair=('Array1','Array2')):
     m={'id':'SYNTHETIC_M','origin':'synthetic_evaluator_fixture','provider':'SYNTHETIC_QUALIFIED_PROVIDER','status':'accepted','operation_id':op,'kind':'measurement'}
     m.update({k:'SYNTHETIC_'+k for k in MEASUREMENT_FIELDS})
     m.update({k:['SYNTHETIC_'+k] for k in LIST_FIELDS})
-    m.update({'bundle_hash':'a'*64,'sample_id':'SYNTHETIC_SAMPLE','chip_id':'SYNTHETIC_CHIP','test_id':test,'reference_id':ref,'ratio_direction':test+'/'+ref,'ratio_units':'dimensionless','new_observation':False,'scientific_values':None,'source_outcome_ids':[],'source_derived_threshold':False,'field_sign':'positive','region_chip_ids':{x:'SYNTHETIC_CHIP' for x in set(pair)&{'Array1','Array2','HB'}},'per_device_current_records':{x:'SYNTHETIC_CURRENT_'+x for x in pair},'per_device_power_records':{x:'SYNTHETIC_POWER_'+x for x in pair},'reference_baths':{'REF100':'OIL100','REF12K9':'AIR12K9'},'bath_stability_record_ids':['SYNTHETIC_BATH'],'start':'2000-01-01T00:00:00Z','end':'2000-01-01T00:00:02Z','raw_timestamps':['2000-01-01T00:00:01Z'],'independent_unit':'within_run_readings','independent_chip_count':None,'intentional_nonquantizing':True,'performance_test_permit':'SYNTHETIC_PERMIT','screen_kind':'short_screen','uncertainty_semantics':'reading_SD','allan_used':False,'source_SI4_identity_resolved':False,'runtime_region_evidence':'SYNTHETIC_REGION_RECEIPT'})
+    m.update({'bundle_hash':'a'*64,'sample_id':'SYNTHETIC_SAMPLE','chip_id':'SYNTHETIC_CHIP','test_id':test,'reference_id':ref,'ratio_direction':test+'/'+ref,'ratio_units':'dimensionless','new_observation':False,'scientific_values':None,'source_outcome_ids':[],'source_derived_threshold':False,'field_sign':'positive','region_chip_ids':{x:'SYNTHETIC_CHIP' for x in set(pair)&{'Array1','Array2','HB'}},'per_device_current_records':{x:'SYNTHETIC_CURRENT_'+x for x in pair},'per_device_power_records':{x:'SYNTHETIC_POWER_'+x for x in pair},'reference_baths':{'REF100':'OIL100','REF12K9':'AIR12K9'},'bath_stability_record_ids':['SYNTHETIC_BATH'],'start':'2000-01-01T00:00:00Z','end':'2000-01-01T00:00:02Z','raw_timestamps':['2000-01-01T00:00:01Z'],'independent_unit':'within_run_readings','independent_chip_count':None,'intentional_nonquantizing':op=='R09','performance_test_permit':'SYNTHETIC_PERMIT','screen_kind':'short_screen' if op=='R10' else None,'uncertainty_semantics':'reading_SD','allan_used':False,'source_SI4_identity_resolved':False,'runtime_region_evidence':'SYNTHETIC_REGION_RECEIPT'})
     c={'id':'SYNTHETIC_C','origin':'synthetic_evaluator_fixture','provider':'SYNTHETIC_QUALIFIED_PROVIDER','status':'accepted','operation_id':op,'kind':'calibration','revision':'SYNTHETIC_REV','configuration_revision':m['configuration_revision'],'calibration_ids':m['calibration_ids'],'instrument_ids':m['instrument_ids'],'valid_from':'1999-01-01T00:00:00Z','valid_until':'2001-01-01T00:00:00Z','before_check':'SYNTHETIC_BEFORE','after_check':'SYNTHETIC_AFTER','reference_change':False,'configuration_change':False}
     c.update({'method_revision':m['method_revision'],'sample_mount_id':m['mount_id'],'terminal_map_revision':m['terminal_map_revision']})
     m['lease_ids']=['SYNTHETIC_LEASE_ID'];m['physical_resource_ids']=['SYNTHETIC_CHIP_RESOURCE','SYNTHETIC_CCC_RESOURCE','SYNTHETIC_CRYOSTAT_RESOURCE']
     if 'REF100' in pair:m['physical_resource_ids'].append('SYNTHETIC_REF100_RESOURCE')
     if 'REF12K9' in pair:m['physical_resource_ids'].append('SYNTHETIC_REF12K9_RESOURCE')
     l={'id':'SYNTHETIC_L','origin':'synthetic_evaluator_fixture','provider':'SYNTHETIC_QUALIFIED_PROVIDER','status':'accepted','operation_id':op,'kind':'lease','lease_id':'SYNTHETIC_LEASE_ID','lease_owner':m['job_id'],'job_id':m['job_id'],'custodian_id':m['custodian_id'],'sample_mount_id':m['mount_id'],'chip_id':m['chip_id'],'resources':m['physical_resource_ids'],'resource_ids_are_physical':True,'conflicting_owners':[],'release_requested':False}
+    m.update(branch_id=BRANCH.get(op),calibration_receipt_id=c['id'],lease_receipt_id=l['id'])
+    if 'REF100' in pair:m['standard_resource_id']='SYNTHETIC_REF100_RESOURCE'
+    if op=='R11':m.update(source_subarray_bias='3 mA',standard_resource_id='SYNTHETIC_REF12K9_RESOURCE')
+    if op=='R08':m['source_field_group']='4.5 T'
+    if op=='R10':
+        m['raw_timestamps']=[f'2000-01-01T00:00:01.{i}Z' for i in range(5)]
+        for name in ('raw_ratio_record_ids','per_reading_SD_record_ids'):
+            m[name]=[f'SYNTHETIC_{name}_{i}' for i in range(5)]
     return m,c,l
 
 def closeout_fixture():
