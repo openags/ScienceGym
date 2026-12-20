@@ -13,6 +13,7 @@
     "tube": [
       "sample_id",
       "geometry_id",
+      "tube_mount_event",
       "frequency_hz",
       "load_id",
       "port_id",
@@ -26,7 +27,8 @@
       "receiver_frame_id",
       "pulse_card_id",
       "trigger_id",
-      "record_window"
+      "record_window",
+      "termination_id"
     ],
     "field": [
       "lens_manifest_hash",
@@ -80,7 +82,7 @@
     "Waveform content and acquisition protocols are required future fixture inputs; this package has neither author waveforms nor purported completed acquisitions"
   ],
   "derived_quantities": {
-    "tube": "Derive complex t and phase from complete two-load/four-position complex-pressure records; do not confuse names/units of |t| and |t|²",
+    "tube": "SI Note 2, Eqs. 9–16. Reference reduction uses c0=343.2 m/s and ρ0=1.2 kg/m³. These are equation inputs, not measured ambient conditions. Preserve raw IDs and the face convention in t=2 exp(ikL)/(T11+T12/(ρ0 c0)+ρ0 c0 T21+T22). Keep arg(t), |t| and |t|² distinct.",
     "pulse": "Task-defined arrival-time differences; sample-speed calculations must explicitly account for replaced-air propagation time and geometric length, not treat extra delay as total transit time",
     "field": "Pressure magnitude with coordinate masks; retain intensity separately as source processing terminology, without claiming real energy-flux intensity absent calibration/conversion"
   },

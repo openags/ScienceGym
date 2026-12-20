@@ -191,7 +191,7 @@
                 "TUBE_CLOSE",
                 {
                   "loop_variable": "frequency_hz",
-                  "values": "condition_card.frequency_grid_hz.value",
+                  "values": "condition_cards.frequency_grid_hz.value",
                   "body": [
                     "SIGNAL_SET",
                     "CHECK_CHANNEL",
@@ -1486,9 +1486,7 @@
             "PROBE_MOUNT",
             "PROBE_ROUTE",
             "UPPER_CLOSE",
-            "ACCESS_CHECK",
-            "FRAME_REGISTER",
-            "SCAN_PLAN"
+            "FRAME_REGISTER"
           ],
           "produces_outputs": [
             "assembled_field_station"
@@ -1503,18 +1501,24 @@
           "steps": [
             {
               "verify_condition": "no_obstacle",
-              "evidence": "obstacle physically in carrier; lens and source installed"
+              "evidence": "obstacle physically in carrier; lens and source installed",
+              "produces_outputs": [
+                "field_condition_verified",
+                "obstacle_condition_clear"
+              ]
             },
+            "ACCESS_CHECK",
+            "SCAN_PLAN",
             "FIELD_SOURCE",
             {
               "loop_variable": "scan_point_id",
-              "values": "condition_card.scan_point_ids",
+              "values": "condition_cards.scan_point_ids",
               "body": [
                 "SCAN_MOVE",
                 "SCAN_SAMPLE",
                 "SCAN_SAVE"
               ],
-              "completion_rule": "Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"
+              "completion_rule": "For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."
             },
             "FIELD_STOP",
             "FIELD_ANALYZE"
@@ -1992,9 +1996,7 @@
             "PROBE_MOUNT",
             "PROBE_ROUTE",
             "UPPER_CLOSE",
-            "ACCESS_CHECK",
-            "FRAME_REGISTER",
-            "SCAN_PLAN"
+            "FRAME_REGISTER"
           ],
           "produces_outputs": [
             "assembled_field_station"
@@ -2009,18 +2011,24 @@
           "steps": [
             {
               "verify_condition": "no_obstacle",
-              "evidence": "obstacle physically in carrier; lens and source installed"
+              "evidence": "obstacle physically in carrier; lens and source installed",
+              "produces_outputs": [
+                "field_condition_verified",
+                "obstacle_condition_clear"
+              ]
             },
+            "ACCESS_CHECK",
+            "SCAN_PLAN",
             "FIELD_SOURCE",
             {
               "loop_variable": "scan_point_id",
-              "values": "condition_card.scan_point_ids",
+              "values": "condition_cards.scan_point_ids",
               "body": [
                 "SCAN_MOVE",
                 "SCAN_SAMPLE",
                 "SCAN_SAVE"
               ],
-              "completion_rule": "Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"
+              "completion_rule": "For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."
             },
             "FIELD_STOP",
             "FIELD_ANALYZE"
@@ -2038,16 +2046,18 @@
           ],
           "steps": [
             "OBSTACLE_INSTALL",
+            "ACCESS_CHECK",
+            "SCAN_PLAN",
             "FIELD_SOURCE",
             {
               "loop_variable": "scan_point_id",
-              "values": "condition_card.scan_point_ids",
+              "values": "condition_cards.scan_point_ids",
               "body": [
                 "SCAN_MOVE",
                 "SCAN_SAMPLE",
                 "SCAN_SAVE"
               ],
-              "completion_rule": "Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"
+              "completion_rule": "For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."
             },
             "FIELD_STOP",
             "FIELD_ANALYZE",
@@ -2303,7 +2313,7 @@
                 "TUBE_CLOSE",
                 {
                   "loop_variable": "frequency_hz",
-                  "values": "condition_card.frequency_grid_hz.value",
+                  "values": "condition_cards.frequency_grid_hz.value",
                   "body": [
                     "SIGNAL_SET",
                     "CHECK_CHANNEL",
@@ -2663,9 +2673,7 @@
             "PROBE_MOUNT",
             "PROBE_ROUTE",
             "UPPER_CLOSE",
-            "ACCESS_CHECK",
-            "FRAME_REGISTER",
-            "SCAN_PLAN"
+            "FRAME_REGISTER"
           ],
           "produces_outputs": [
             "assembled_field_station"
@@ -2680,18 +2688,24 @@
           "steps": [
             {
               "verify_condition": "no_obstacle",
-              "evidence": "obstacle physically in carrier; lens and source installed"
+              "evidence": "obstacle physically in carrier; lens and source installed",
+              "produces_outputs": [
+                "field_condition_verified",
+                "obstacle_condition_clear"
+              ]
             },
+            "ACCESS_CHECK",
+            "SCAN_PLAN",
             "FIELD_SOURCE",
             {
               "loop_variable": "scan_point_id",
-              "values": "condition_card.scan_point_ids",
+              "values": "condition_cards.scan_point_ids",
               "body": [
                 "SCAN_MOVE",
                 "SCAN_SAMPLE",
                 "SCAN_SAVE"
               ],
-              "completion_rule": "Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"
+              "completion_rule": "For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."
             },
             "FIELD_STOP",
             "FIELD_ANALYZE"
@@ -2709,16 +2723,18 @@
           ],
           "steps": [
             "OBSTACLE_INSTALL",
+            "ACCESS_CHECK",
+            "SCAN_PLAN",
             "FIELD_SOURCE",
             {
               "loop_variable": "scan_point_id",
-              "values": "condition_card.scan_point_ids",
+              "values": "condition_cards.scan_point_ids",
               "body": [
                 "SCAN_MOVE",
                 "SCAN_SAMPLE",
                 "SCAN_SAVE"
               ],
-              "completion_rule": "Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"
+              "completion_rule": "For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."
             },
             "FIELD_STOP",
             "FIELD_ANALYZE",

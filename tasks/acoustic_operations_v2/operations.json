@@ -648,7 +648,8 @@
         "Confirm amplifier-proxy mute and inactive acquisition before touching samples, probes or end plugs"
       ],
       "postconditions": [
-        "tube_safe_to_handle"
+        "tube_safe_to_handle",
+        "outputs_off"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -757,7 +758,8 @@
       ],
       "actions": [
         "Close the task locating clamp, support the cell and withdraw the transport sleeve",
-        "Read seating and mock-seal states; visual overlap alone is unacceptable"
+        "Read seating and mock-seal states; visual overlap alone is unacceptable",
+        "Bind tube_mount_event to this sample and orientation. Register x=0 at its upstream face and x=L at its downstream face, using this cell’s length. Record the transform from the fixed hole coordinates."
       ],
       "postconditions": [
         "tube_cell_mounted"
@@ -767,7 +769,8 @@
         "When prerequisites fail, stop safely, retain invalid records and identify missing inputs; do not directly rewrite device truth or copy qualification labels"
       ],
       "evidence_ids": [
-        "a.tube"
+        "a.tube",
+        "a.si_tube"
       ],
       "provenance": {
         "source_macro": "source_supported",
@@ -909,10 +912,12 @@
       "actions": [
         "If reusing an already connected chain, verify entity/port/cable IDs and record existing_connection_verified; do not insert another connector into an occupied port. New connections and corrections require stopped output.",
         "Hold the legacy Type4958 probe body and connector to mate with the task acquisition interface",
-        "Leave a cable slack loop in the guide; instantiate only one active tube-measurement probe on the bench"
+        "Leave a cable slack loop in the guide; instantiate only one active tube-measurement probe on the bench",
+        "Dock MIC01 in its cradle after connection. If still mounted, first retract it with the output stopped."
       ],
       "postconditions": [
-        "mic_signal_connected"
+        "mic_signal_connected",
+        "probe_in_cradle"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -1020,7 +1025,7 @@
         "tube_safe_to_handle"
       ],
       "actions": [
-        "For open, withdraw the plug by its handle into its slot; for sealed, align the numbered rubber plug with the termination seat and insert to the mock seated state",
+        "Inspect the termination first. If already in the requested state, verify it without moving the plug. Otherwise remove the seated plug to its slot for open, or insert the numbered plug from its slot for rubber_sealed.",
         "Read physical presence/absence and load labels; retain the corresponding image or state evidence"
       ],
       "postconditions": [
@@ -1055,11 +1060,11 @@
         "mic_cable"
       ],
       "preconditions": [
-        "tube_safe_to_handle"
+        "tube_safe_to_handle",
+        "probe_in_cradle"
       ],
       "actions": [
-        "Hold the probe body and release this hole's proxy clamp",
-        "Lift from the cradle if docked; verify cable slack before lifting and do not slide horizontally through tube walls between holes"
+        "Support MIC01 by its body, check cable slack and lift it from the cradle. The previous point was already unclamped and capped during PROBE_RETRACT."
       ],
       "postconditions": [
         "probe_supported_and_free"
@@ -1096,8 +1101,8 @@
         "requested_load_physically_set"
       ],
       "actions": [
-        "After leaving a hole, replace its numbered cap; remove the target cap into its numbered slot",
-        "Verify x1/x2 lie before the sample and x3/x4 after it, and read the scene-coordinate card"
+        "Read all four hole coordinates in the current mount frame. Require distinct upstream x1,x2 < 0 and downstream x3,x4 > L. Report missing coordinates instead of using the numerical validation spacing.",
+        "Check that all four idle holes are capped, then remove only the target cap to its numbered slot."
       ],
       "postconditions": [
         "target_port_open"
@@ -1212,7 +1217,7 @@
       ],
       "actions": [
         "Enable task signal output and wait for a public stability receipt",
-        "Trigger this point's acquisition, distinguish source_active, signal_detected and record_valid, and stop output immediately after saving"
+        "Capture the time-domain pressure window with its reference and acquisition receipt. Keep source_active, signal_detected and record_valid separate. Stop output and wait for idle before handling the probe."
       ],
       "postconditions": [
         "pressure_attempt_exists",
@@ -1247,7 +1252,7 @@
         "pressure_attempt_exists"
       ],
       "actions": [
-        "Save record_id, sample_id, load, port_id, coordinates, frequency, probe_serial, phase_reference_id, time window and mock label",
+        "Commit the raw window or failed-attempt receipt under raw_record_id. Bind tube_mount_event, sample_id, geometry_id, frequency_hz, load_id, port_id, x coordinate and units, probe_serial, phase_reference_id and acquisition_card_id.",
         "Retain invalid/missing acquisition records and reasons; do not fill gaps with another hole's data"
       ],
       "postconditions": [
@@ -1283,7 +1288,8 @@
         "mic_cradle"
       ],
       "preconditions": [
-        "tube_safe_to_handle"
+        "tube_safe_to_handle",
+        "pressure_record_committed"
       ],
       "actions": [
         "Support and unclamp the probe, lift along the hole axis to clearance height, then move to the external cradle",
@@ -1323,8 +1329,11 @@
         "tube_safe_to_handle"
       ],
       "actions": [
-        "Load eight valid records for open/sealed x1 through x4, grouped by sample_id and frequency",
-        "Check shared phase reference, coordinates and conditions before invoking mock-labeled transmission/phase processing; output unknown and a missing-measurement list if incomplete"
+        "Group saved attempts by mount, sample, frequency, probe, phase reference and acquisition card. Select one valid raw ID for each distinct pair in {open, rubber_sealed} × {x1,x2,x3,x4}. Repeats at one hole cannot replace another pair.",
+        "Retain the time windows. Use the PULSE Reflex Core processing role to obtain phase-referenced complex pressures at this frequency or bind the corresponding complex-pressure fixtures to their records. Magnitudes alone cannot supply phase.",
+        "For each physical load separately, resolve forward and backward waves on both sides from the two pressure pairs, then evaluate pressure and velocity at x=0 and x=L (SI Note 2, Eqs. 9–12). Require a supported plane-wave range and the registered coordinates.",
+        "Solve for the transfer matrix using the two load columns (Eqs. 13–14), then compute complex t with the propagation factor in Eq. 16. Retain phase convention, arg(t), |t| and |t|² separately. Missing inputs, inconsistent references or a singular solve yield explicit incomplete status and reasons.",
+        "Keep PML and hard-wall simulations separate from the physical load records. Compare cell phases at 4170 Hz only under matching phase conventions and preserve the individual cell identities."
       ],
       "postconditions": [
         "transmission_or_explicit_incomplete"
@@ -1335,7 +1344,8 @@
       ],
       "evidence_ids": [
         "a.tube",
-        "a.si_tube"
+        "a.si_tube",
+        "a.lens_design"
       ],
       "provenance": {
         "source_macro": "source_supported",
@@ -1403,7 +1413,8 @@
       ],
       "actions": [
         "Open the sample seat and confirm no metamaterial cell remains; execute TUBE_UNLOAD if needed",
-        "Retain the task-specified tube/support configuration and record air state; another cell is not an air control"
+        "Retain the task-specified tube/support configuration and record air state; another cell is not an air control",
+        "Check the authored pulse termination and path against the public card. A preceding spectrum ends rubber-sealed. Never inherit that load by default. Resolve mismatches with output stopped or report a missing pulse setup. Close the empty seat."
       ],
       "postconditions": [
         "air_path_physically_empty"
@@ -1436,7 +1447,9 @@
         "mic_cable"
       ],
       "preconditions": [
-        "tube_safe_to_handle"
+        "tube_safe_to_handle",
+        "probe_in_cradle",
+        "air_path_physically_empty"
       ],
       "actions": [
         "Hold the body, seat it in the public pulse-receiver fixture and close the proxy clamp",
@@ -1516,7 +1529,7 @@
         "path_condition_verified"
       ],
       "actions": [
-        "Trigger this mock pulse and await an acquisition receipt",
+        "With the path closed, verify the same pulse termination as for air. Trigger this mock pulse and await an acquisition receipt.",
         "Do not move the receiver; stop output afterward and retain the complete window and trigger timestamp"
       ],
       "postconditions": [
@@ -1552,7 +1565,7 @@
         "pulse_attempt_exists"
       ],
       "actions": [
-        "Save the air/A/B condition and raw mock-waveform reference",
+        "Save the air/A/B identity, termination and raw mock waveform under a distinct raw_record_id.",
         "Save trigger rule, path, receiver position, sampling units and validity; do not rename a spectrum record as a waveform"
       ],
       "postconditions": [
@@ -2301,7 +2314,7 @@
         "outputs_off"
       ],
       "actions": [
-        "Guide the probe/shaft into measurement position through a public collision-checked entry",
+        "Guide the probe through the public checked entry and verify a safe return path to the external stage dock.",
         "Leave full-travel slack in cable guides and keep routing clear of acoustic paths; undefined entry does not permit passing through the upper plate"
       ],
       "postconditions": [
@@ -2378,14 +2391,17 @@
       ],
       "preconditions": [
         "waveguide_closed_verified",
-        "outputs_off"
+        "outputs_off",
+        "field_frame_registered",
+        "field_condition_verified"
       ],
       "actions": [
-        "Perform the task's low-risk empty-travel check and read per-point reachability/collision/cable-slack feedback",
-        "Retain unreachable points and reasons; probe diameter below 28 mm does not prove shaft/cable access over the full travel"
+        "Read condition_cards.scan_point_ids and the corresponding public coordinates. Stop if absent. Transform the requested grid into the current station frame and check the path from the dock, including the cylinder when installed.",
+        "With output off, use the supported stage to check only cleared routes. Keep blocked paths, cable or shaft conflicts and their reasons in a separate reachability mask for this condition. Never drive through an excluded point."
       ],
       "postconditions": [
-        "access_mask_bound"
+        "access_mask_bound",
+        "probe_safe"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -2420,7 +2436,8 @@
       ],
       "actions": [
         "Inspect lens direction, x/z labels and task reference points",
-        "Save an explicit source (z,x)-to-scene transform and error state; do not guess from mesh Y-up/Z-up conventions"
+        "Save an explicit source (z,x)-to-scene transform and error state; do not guess from mesh Y-up/Z-up conventions",
+        "Record the design phase-array plane z0=−0.02 m in source coordinates separately from the authored stage origin. Do not derive scan limits from the design curve."
       ],
       "postconditions": [
         "field_frame_registered"
@@ -2459,10 +2476,11 @@
       ],
       "actions": [
         "Load an authored-labeled point table, axis/origin/spacing/order and the 2.3 x 1.0 m extent statement",
-        "Verify reachability masks and limited-main-lobe labels point by point; report missing contracts as blockers rather than claiming a complete field"
+        "Verify reachability masks and limited-main-lobe labels point by point; report missing contracts as blockers rather than claiming a complete field",
+        "Start a fresh measurement mask under this run and obstacle ID. Keep the requested grid unchanged. Schedule only reachable points and retain exclusions. Issue valid_scan_plan only when the plan is executable."
       ],
       "postconditions": [
-        "scan_plan_valid_or_blocked"
+        "valid_scan_plan"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -2689,10 +2707,11 @@
       ],
       "actions": [
         "Stop acquisition, then task sound output, and verify states",
-        "Withdraw the probe along a valid path to an external safe dock; do not remove obstacles/plates with output active"
+        "Return the mounted probe along a clear route to the external stage dock. Confirm motion stopped and keep the probe attached for the next condition or final release."
       ],
       "postconditions": [
-        "field_safe_to_handle"
+        "field_safe_to_handle",
+        "outputs_off"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -2728,10 +2747,13 @@
       ],
       "actions": [
         "Support the 40 mm-diameter cylinder using the task's specified plate-opening or separate entry interface",
-        "Position through the transform from source (z,x)=(1.211,0.175) m, secure the proxy clamp and recheck plate/probe access; do not present its height as a paper value"
+        "Position through the transform from source (z,x)=(1.211,0.175) m, secure the proxy clamp and recheck plate/probe access; do not present its height as a paper value",
+        "If the upper plate was opened, restore and secure it. Recheck the 28 mm gap, registered frame, lens and source before allowing any motion. Invalidate the empty-station access and scan plan. Keep the baseline data intact."
       ],
       "postconditions": [
-        "obstacle_condition_physically_set"
+        "obstacle_condition_physically_set",
+        "field_condition_verified",
+        "waveguide_closed_verified"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -2839,8 +2861,8 @@
         "baseline_and_obstacle_maps_present_or_incomplete_flag"
       ],
       "actions": [
-        "Compare the main-lobe region only with matching coordinates, frequency, lens/array configuration and normalization definitions",
-        "Separate the paper's Fig5d experiment from these mock results; similar preset maps do not experimentally demonstrate self-healing"
+        "Intersect the two valid measurement masks on registered coordinates. Match frequency, lens, array and normalization. Mark blocked or missing points separately. Without common valid positions report incomplete.",
+        "Compare only the measured main-lobe subset (Fig. 5b,d and SI Fig. 10). Panels 5a,c are simulations and cannot fill missing values or establish experimental recovery."
       ],
       "postconditions": [
         "paired_field_comparison_or_incomplete"
@@ -2850,7 +2872,9 @@
         "When prerequisites fail, stop safely, retain invalid records and identify missing inputs; do not directly rewrite device truth or copy qualification labels"
       ],
       "evidence_ids": [
-        "a.obstacle"
+        "a.obstacle",
+        "a.field",
+        "a.si_scan"
       ],
       "provenance": {
         "source_macro": "source_supported",
@@ -2878,11 +2902,12 @@
         "obstacle_condition_clear"
       ],
       "actions": [
-        "Withdraw the probe through the verified interface, open the upper plate with its support proxy, unlock the lens and return it to the long carrier",
+        "At the external dock, support and release the probe from the stage into its cradle. Open the upper plate with its support proxy, unlock the lens and return it to the long carrier.",
         "Keep large plates stably supported; retain long-term equipment assembly according to terminal state, without freely lifting plates or pulling 40 cells through the middle"
       ],
       "postconditions": [
-        "field_payloads_returned"
+        "field_payloads_returned",
+        "probe_in_cradle"
       ],
       "observable_completion": "Completion must derive from public object-location/interface-state/acquisition-receipt feedback; invoking an action or displaying an image is not completion",
       "recovery": [
@@ -3134,8 +3159,9 @@
         "pulse_rx_fixed"
       ],
       "actions": [
-        "Confirm the receiver clamp/coordinates are unchanged, then open the independent sample interface",
-        "Support and remove the old sample; leave the seat empty for air, or verify A/B identity before axial insertion and locking; record this condition's physical entity"
+        "Confirm the receiver clamp and coordinates are unchanged. If the requested air path is already empty and closed, verify it in place.",
+        "Otherwise open the independent sample access, support any present cell, release it and return it to its numbered carrier. For A or B, insert and lock only the requested entity. For air, verify the seat is empty.",
+        "Close the access and verify path identity, termination, unchanged receiver frame and trigger settings before any pulse."
       ],
       "postconditions": [
         "path_condition_verified",

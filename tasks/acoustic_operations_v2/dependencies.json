@@ -45,8 +45,12 @@
       "after": "field_run"
     },
     {
-      "before": "frame_transform_and_scan_points_verified",
-      "after": "scan_move"
+      "before": "registered_frame_and_verified_current_obstacle_state",
+      "after": "condition_specific_probe_access_check"
+    },
+    {
+      "before": "condition_specific_access_mask_and_scan_plan",
+      "after": "field_source_and_scan_motion"
     },
     {
       "before": "position_settled_and_source_stable",
@@ -74,7 +78,8 @@
     "outputs_off": "Public output/amplifier-proxy state is stopped; agent assertion alone is insufficient",
     "tube_safe_to_handle": "This tube chain has stopped output and idle acquisition; separately check other station resources",
     "field_safe_to_handle": "Array output, acquisition and stage are stopped, and the probe is docked",
-    "all_payloads_supported": "The sample occupies a tube seat, carrier, assembly holder or archive rack, never unsupported free space"
+    "all_payloads_supported": "The sample occupies a tube seat, carrier, assembly holder or archive rack, never unsupported free space",
+    "baseline_raw_preserved": "Committed baseline_raw retained unchanged under its own obstacle-free run ID."
   },
   "recovery_templates": [
     "QUARANTINE",

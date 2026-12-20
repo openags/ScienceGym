@@ -76,13 +76,15 @@ The sample occupies 0<x<L. The source establishes an acoustic source at one end,
 - Stop output, support and open the sample interface, insert the correct cell using face labels, secure it and close the interface
 - Connect DS345 FUNCTION, amplifier input/output, tube-end source and acquisition roles according to a port diagram. The tube speaker model is unspecified and must not automatically become the PUI array model
 - Set DS345 with buttons/numeric input and read back frequency/units. An example asset display or button displacement is not a valid configuration receipt
-- Physically move the rubber plug to establish open or rubber_sealed state; changing a data label is insufficient
-- For each load, support the same probe, unclamp, lift along the hole axis, reseal the previous hole, move to the next, insert axially, secure and check the other three holes
-- Read stability, enable output and acquire the current point; save and stop output before repositioning. The probe cannot move horizontally through tube walls
+- Verify the actual termination. Move the rubber plug only when the requested state differs from the current one.
+- For each point, lift the single probe from its cradle, remove only the target cap, insert axially, secure and check the other three holes.
+- Enable output, confirm stability, acquire the pressure window and stop output. Commit the attempt, withdraw axially, return the probe to its cradle and replace the cap.
 - Bind every raw record to sample_id, frequency, load, hole, scene coordinates, probe_serial, phase reference and acquisition card. source_active, signal_detected and record_valid are distinct events
 - Each sample/frequency requires two loads times four positions: eight valid records with a consistent reference. Missing holes/loads or inconsistent phase references produce incomplete and a missing-measurement list
 - PULSE Reflex Core is a processing role only. Name complex transmission t, magnitude |t| and energy ratio |t|² separately according to the contract. Without author raw waveforms, use clearly labeled mock data
-- After each sample, withdraw the probe, cap holes, support/unload the cell and return it to its original carrier. Every geometry instance requires actual mounting/unmounting events
+- After each sample, verify the docked probe and capped holes, then support and unload the cell into its original carrier. Every geometry instance requires actual mounting/unmounting events
+
+For each mount set x=0 at the upstream face and x=L at the downstream face. Under the plane-wave assumption, resolve forward and backward waves separately for each termination, then use both loads to recover the transfer matrix and the complex transmission coefficient (SI Note 2, Eqs. 9–16). Keep the propagation phase term. Report missing inputs or a singular solve as incomplete.
 
 Record SI analytical/numerical validation separately; its complex speed, density, thickness and 7 cm spacing are not physical instrument settings.
 
@@ -90,7 +92,7 @@ Record SI analytical/numerical validation separately; its complex speed, density
 
 The source compares acoustic pulses centered at 4170 Hz through air and A/B. It reports approximately 4.745 ms in air, additional A/B delays of 0.206/0.216 ms, and effective speeds of approximately 50.3/52.8 m/s. These are source references, not target rewards the agent must reproduce. [a.pulse]
 
-First remove all metamaterial and establish a genuinely empty path, fixing the same receiver probe in the public fixture. Preserve receiver coordinates, trigger, envelope and sampling cards across air/A/B. Stop output and exchange samples through an independent interface without moving the receiver. Trigger/save raw waveforms separately for each condition; remove the receiver only after the comparison.
+First remove all metamaterial and establish a genuinely empty path, fixing the same receiver probe in the public fixture. Check the authored pulse termination independently of the final spectrum load. Keep it fixed along with receiver coordinates, trigger, envelope and sampling cards across air/A/B. Stop output and exchange samples through an independent interface without moving the receiver. Trigger/save raw waveforms separately for each condition; remove the receiver only after the comparison.
 
 Use one condition-card-defined arrival-time rule and retain ringing, clipping and invalid records. Sample-speed calculations must include propagation time through the short segment formerly occupied by air; do not simply divide L by additional delay. Visible receiver displacement requires a new valid matched comparison or a report that the comparison is invalid; do not combine mismatched waveforms into a delay claim.
 
@@ -128,7 +130,7 @@ PULSE Labshop is a processing role. Produce pressure-amplitude maps with coordin
 
 Acquire the obstacle-free baseline first, then stop acquisition/sound and dock the probe. Use a defined plate-opening or separate access interface to support the 40 mm-diameter aluminum-alloy cylinder, map source (z,x)=(1.211,0.175) m into scene coordinates, secure it and recheck plate clearance/probe access. Diameter does not establish height, positioning tolerance or fixation. The existing asset's 28 mm height is authored.
 
-Acquire the obstacle condition using the same grid, frequency, lens/array configuration and normalization. Preserve both independent datasets and compare only common valid regions. Reporting that two preset conditions were correctly acquired and compared is valid; claiming that these measurements again prove beam self-healing is not. Preserve the source Fig5d's experimental identity.
+After securing the plates, rerun the access check and bind a fresh mask before restarting the array. Preserve the requested grid, frequency, lens/array configuration and normalization. Preserve both independent datasets and compare only common valid regions. Reporting that two preset conditions were correctly acquired and compared is valid; claiming that these measurements again prove beam self-healing is not. Preserve the source Fig5d's experimental identity.
 
 At completion, physically remove the obstacle, withdraw the probe, open the upper plate with support and unload the lens. obstacle visibility=false is not a return-to-carrier event.
 
