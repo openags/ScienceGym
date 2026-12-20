@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -652,12 +653,127 @@ dg=bpy.context.evaluated_depsgraph_get()
 points=[obj.matrix_world @ v.co for group in parts.values() for obj in group for v in obj.evaluated_get(dg).data.vertices]
 bounds=[[min(p[i] for p in points),max(p[i] for p in points)] for i in range(3)]
 span=[round(hi-lo,6) for lo,hi in bounds]
+
+
+def export_loading_model():
+    """Centered stage, fixed optical housings, open approach from the front."""
+    def vec(v):
+        return " ".join(f"{x:.11g}" for x in v)
+
+    model=ET.Element("mujoco",model="m2000xi_medium")
+    ET.SubElement(model,"compiler",angle="radian")
+    ET.SubElement(model,"option",timestep=".00005",integrator="implicitfast")
+    assets=ET.SubElement(model,"asset")
+    world=ET.SubElement(model,"worldbody")
+    # OBJ coordinates have the sample surface at zero. IR uses an envelope
+    # center height so that the feet sit exactly on the supporting bench.
+    z0=-Z_BOTTOM-span[2]/2
+    base=ET.SubElement(world,"body",name="ellipsometer",pos=vec((0,0,z0)))
+    st=ET.SubElement(base,"body",name="centered_stage")
+    style=dict(group="3",rgba="0 0 0 0",solref=".0005 1",solimp=".999 .9999 .00001")
+
+    def visuals(parent,key):
+        for part in submeshes[key]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(parent,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          contype="0",conaffinity="0",mass="0",group="2")
+
+    def surface(parent,name,center,full_size,kind="box",**kwargs):
+        size=[s/2 for s in full_size] if kind=="box" else full_size
+        ET.SubElement(parent,"geom",name=name,type=kind,pos=vec(center),size=vec(size),**style,**kwargs)
+
+    def site(parent,name,center):
+        ET.SubElement(parent,"site",name=name,pos=vec(center),size=".001",group="4",rgba="0 0 0 0")
+
+    visuals(base,"static")
+    visuals(st,"stage")
+    # The exposed exterior, with separate foot and switch clearances.
+    for name,center,size in (
+        ("base_plate",(0,.013,-.235),(.464,.472,.016)),
+        ("apron",(0,-.262,-.235),(.246,.078,.016)),
+        ("vacuum_block",(-.169,-.2075,-.2575),(.029,.031,.029)),
+        ("y_drive",(0,-.287,-.188),(.051,.133,.051)),
+        ("carriage",(0,-.04,-.204),(.302,.363,.046)),
+        ("x_drive",(.042,0,-.152),(.454,.184,.042)),
+        ("column",(0,.211,-.002),(.156,.085,.368)),
+        ("column_top",(0,.201,.195),(.172,.096,.026)),
+        ("alignment_housing",(0,0,.153),(.142,.088,.034)),
+        ("alignment_head",(0,0,.1955),(.057,.052,.051)),
+    ):
+        surface(base,name,center,size)
+    for i in (-1,1):
+        for j in (-1,1):
+            surface(base,f"foot_{i}_{j}",(.205*i,.188*j,-.2605),(.017,.0175),"cylinder")
+        surface(base,f"rear_bracket_{i}",(.064*i,.083,.1445),(.008,.17,.04))
+    surface(base,"alignment_barrel",(0,0,.1025),(.026,.0335),"cylinder")
+    surface(base,"vacuum_switch",(-.169,-.232,-.254),(.0035,.005),"cylinder",euler=vec(F))
+    site(base,"vacuum_switch_face",(-.169,-.237,-.254))
+    for sign,key,y in [(-1,"source",.122),(1,"receiver",.149)]:
+        arm=ET.SubElement(base,"body",name=key,pos="0 0 0",
+                          euler=vec((0,sign*math.radians(DEFAULT_AOI-90),0)))
+        visuals(arm,key)
+        surface(arm,key+"_arm",(sign*.116,y,0),(.163,.023,.083))
+        surface(arm,key+"_mount",(sign*.186,y/2+.023,0),(.044,y-.046,.089))
+        surface(arm,key+"_nose",(sign*.162,0,0),(.034,.016),"cylinder",euler=vec(S))
+        surface(arm,key+"_shield",(sign*.198,0,0),(.042,.106,.102))
+        surface(arm,key+"_barrel",(sign*.268,0,0),(.041,.049),"cylinder",euler=vec(S))
+        if sign<0:
+            surface(arm,"source_case",(-.411,0,0),(.193,.119,.145))
+        else:
+            surface(arm,"receiver_case",(.362,0,0),(.109,.079,.078))
+
+    surface(st,"stage_plinth",(0,0,-.0995),(.20,.177,.067))
+    surface(st,"table",(0,0,-.035),(.218,.205,.012))
+    surface(st,"lower_plate",(0,0,-.0235),(.102,.0055),"cylinder")
+    surface(st,"disconnect",(-.089,0,-.054),(.007,.0325),"cylinder",euler=vec(S))
+    for i in (-1,1):
+        for j in (-1,1):
+            surface(st,f"mount_{i}_{j}",(.074*i,.075*j,-.0535),(.009,.0125),"cylinder")
+            surface(st,f"thumb_screw_{i}_{j}",(.074*i,.075*j,-.0605),(.016,.0055),"cylinder")
+
+    # Partition the disk into convex pieces. A hull over the whole visual
+    # mesh would close the front recess and trap a lower jaw on withdrawal.
+    radius=.102
+    half=.054
+    slot=.026
+    edge=math.sqrt(radius**2-half**2)
+    surface(st,"chuck_center",(0,0,-.009),(2*edge,2*half,.018))
+    a=math.asin(half/radius)
+    b=math.acos(slot/radius)
+    for name,start,end,corner in [
+        ("right",-a,a,None),("left",math.pi-a,math.pi+a,None),
+        ("rear",a,math.pi-a,None),("front_right",-b,-a,(slot,-half)),
+        ("front_left",math.pi+a,math.pi+b,(-slot,-half))]:
+        points=[(radius*math.cos(start+(end-start)*i/32),
+                 radius*math.sin(start+(end-start)*i/32)) for i in range(33)]
+        if corner:
+            points.append(corner)
+        key="chuck_"+name
+        ET.SubElement(assets,"mesh",name=key,vertex=vec(
+            k for z in (-.018,0) for x,y in points for k in (x,y,z)))
+        ET.SubElement(st,"geom",name=key,type="mesh",mesh=key,**style)
+    site(st,"chuck_top",(0,0,0))
+    site(st,"front_entry",(0,-.15,.025))
+    site(st,"finger_recess",(0,-.078,-.009))
+    ET.indent(model)
+    path=HUB_EXPORT_DIR/"ellipsometer.xml"
+    ET.ElementTree(model).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,sample_port_local_m=[0,0,z0],support_site="chuck_top",
+                entry_site="front_entry",recess_site="finger_recess",
+                handle_sites=["vacuum_switch_face"],passive=True,
+                estimated_chuck_diameter_m=.204,estimated_slot_width_m=.052,
+                estimated_slot_floor_m=-.018,estimated_head_clearance_m=.069,
+                scope="Front loading at fixed 65 degrees, centered stage. Switch face contact only. No vacuum holding force.")
+
+
 articulation={
-    "schema":"sciencegym.ellipsometer.geometry_study.v1",
+    "schema":"sciencegym.articulated_instrument.v1",
     "device_type":"ellipsometer",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "manual_source":"assets/woollam_m2000_ellipsometer_v1/equipment_research.json",
-    "real_dimensions_m":None,
+    "real_dimensions_m":span,
+    "dimension_status":"estimated_photo_envelope_at_65_deg",
     "estimated_dimensions_m":span,
     "front_axis":[0,-1,0],"up_axis":[0,0,1],
     "bottom_z_local_m":Z_BOTTOM,
@@ -669,7 +785,8 @@ articulation={
     "arms":{name:{"origin_m":[0,0,0],"axis":[0,sign,0],"angle_deg":"AOI - 90",
                   "submeshes":submeshes[name]} for name,sign in (("source",-1),("receiver",1))},
     "aoi_deg":DEFAULT_AOI,"aoi_range_deg":[45,90],
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "registration_status":"isolated_manual_loading_model",
+    "operation_model":export_loading_model(),
 }
 art_path = HUB_EXPORT_DIR / "articulation.json"
 art_path.write_text(json.dumps(articulation, indent=2) + "\n", encoding="utf-8")

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -403,6 +404,8 @@ def shell(group,name,lo,hi,mat,b=.0015,contact=True):
 
 
 g,e,t,h="frame","enclosure","table","door"
+UNLOAD_Y=-.055  # Vision64 Unload Sample, Bruker User Manual p. 3-4
+contact_hulls=[]
 cobalt=make_material("cobalt",(.075,.233,.355),metallic=.38,roughness=.42)
 indigo=make_material("indigo",(.061,.118,.21),metallic=.43,roughness=.29)
 grey=make_material("stage_grey",(.21,.215,.223),roughness=.36)
@@ -452,20 +455,24 @@ for sign in [-1,1]:
         sections.append([(sign*(.097+r*math.cos(a)),y,-.032+r*math.sin(a))
                         for r,y in [(.122,-.0305),(.166,-.0305),(.166,.0305),(.122,.0305)]])
     sweep("arch",sections,stone,g,.004)
+    for k in range(0,30,5):
+        contact_hulls.append((g,f"arch_{sign}_{k}",sections[k]+sections[k+5]))
     contacts[g].append(make_cbox("pillar",x-.022,x+.022,-.0305,.0305,-.151,-.032))
-shell(g,"tower",(-.107,-.069,.041),(.107,.081,.140),indigo,.01)
-shell(g,"cap",(-.112,-.074,.134),(.112,.086,.1495),cobalt,.005)
-label("logo","BRUKER",(0,-.0695,.085),.015,ivory,group=g)
+# The closed sloping window limits the upper housing's forward extent.
+# The stylus and sensor stay on the scan datum.
+shell(g,"tower",(-.107,-.049,.041),(.107,.101,.140),indigo,.01)
+shell(g,"cap",(-.112,-.054,.134),(.112,.106,.1495),cobalt,.005)
+label("logo","BRUKER",(0,-.0495,.085),.015,ivory,group=g)
 cyl("sensor_housing",.034,.023,(0,0,.030),black,48,.003,group=g)
 shell(g,"stylus_carrier",(-.009,-.012,.012),(.009,.012,.02),steel)
 cyl("probe",.0008,.007,(0,0,.0085),steel,20,.0001,group=g)
 cyl("locator",.001,.001,(0,0,.005),rubin,20,.0001,group=g)
-contacts[g].append(make_cbox("sensor_clearance",-.034,.034,-.034,.034,.0045,.041))
+
 for i in range(2):
-    shell(g,"linear_stage",(-.119+i*.016,-.104,-.148+i*.017),(.119-i*.016,.115,-.131+i*.017),grey,.002)
-shell(g,"carriage",(-.093,-.082,-.114),(.093,.082,-.081),black,.003)
-cyl("level_knob",.014,.028,(0,-.096,-.097),grey,40,.001,F,group=g)
-cyl("level_hub",.008,.006,(0,-.112,-.097),steel,36,.001,F,group=g)
+    shell(t,"linear_stage",(-.119+i*.016,-.104,-.148+i*.017),(.119-i*.016,.115,-.131+i*.017),grey,.002)
+shell(t,"carriage",(-.093,-.082,-.114),(.093,.082,-.081),black,.003)
+cyl("level_knob",.014,.028,(0,-.096,-.097),grey,40,.001,F,group=t)
+cyl("level_hub",.008,.006,(0,-.112,-.097),steel,36,.001,F,group=t)
 cyl("chuck_base",.074,.014,(0,0,-.074),grey,60,group=t)
 cyl("vacuum_chuck",.1015,.007,(0,0,-.0635),cobalt,96,.0008,group=t)
 for r in [.026,.051,.076,.094]:
@@ -475,6 +482,12 @@ for i in range(8):
     box("radial_track",(.001,.091,.0001),(.048*math.sin(a),-.048*math.cos(a),-.05994),
         steel,.00003,rot=(0,0,a),group=t)
 shell("sample","coupon",(-.018,-.018,-.05989),(.018,.018,-.05889),stone,.00015)
+
+# Keep both the gallery and the operation model in the parked unload pose.
+for group in (t,"sample"):
+    groups[group].location.y=UNLOAD_Y
+    for contact in contacts[group]:
+        contact["pos"][1]+=UNLOAD_Y
 
 # No integral front keys. EMO is a separate box (User Manual Fig 2-10).
 shell(e,"apron",(-.297,-.254,-.2225),(.297,-.238,-.085),ivory,.005)
@@ -489,6 +502,8 @@ for sign in (-1,1):
         sections.append([(sign*outer,front,z),(sign*inner,front,z),
                          (sign*inner,back,z),(sign*outer,back,z)])
     sweep("side_shell",sections,ivory,e,.003)
+    for k in range(2,len(sections)-1):
+        contact_hulls.append((e,f"side_{sign}_{k}",sections[k]+sections[k+1]))
     x=sign*.285
     contacts[e].append(make_cbox("side_panel",x-.009,x+.009,-.245,.263,-.2225,-.007))
     rim=[]
@@ -496,22 +511,27 @@ for sign in (-1,1):
                          (-.067,.145,.201,.262),(-.011,.191,.184,.222),(.013,.211,.177,.19)]:
         rim.append([(sign*x,y+offset,z) for x,offset in [(wi,0),(wo,0),(wo,.023),(wi,.023)]])
     sweep("jamb",rim,ivory,e,.001)
+    for k in range(len(rim)-1):
+        contact_hulls.append((e,f"edge_{sign}_{k}",rim[k]+rim[k+1]))
 shell(e,"rear",(-.289,.256,-.2225),(.289,.273,-.007),ivory,.005)
 sections=[]
 for y,z,w in [(.256,-.007,.287),(.222,.145,.255),(.195,.191,.216),(.161,.211,.188)]:
     sections.append([(x,y+offset,z) for x,offset in [(-w,0),(w,0),(w,.015),(-w,.015)]])
 sweep("back_curve",sections,ivory,e,.001)
+for k in range(len(sections)-1):
+    contact_hulls.append((e,f"back_{k}",sections[k]+sections[k+1]))
 shell(e,"roof",(-.188,.022,.201),(.188,.181,.215),ivory,.005)
 # Acrylic hatch folded from the front sill over the sloping face.
-sweep("acrylic_door",[
+window=[
     [(-w,y,z),(w,y,z),(w,y+.006,z),(-w,y+.006,z)]
-    for w,y,z in [(.255,-.251,-.082),(.255,-.251,-.007),(.174,.010,.214)]],smoke,h,.0008)
+    for w,y,z in [(.255,-.251,-.082),(.255,-.251,-.007),(.174,.010,.214)]]
+sweep("acrylic_door",window,smoke,h,.0008)
+contact_hulls.append((h,"sloping_pane",window[1]+window[2]))
 for sign in [-1,1]:
     cyl("hinge",.006,.024,(sign*.103,.015,.2165),steel,32,.0003,A,group=h)
     box("strap",(.019,.022,.005),(sign*.103,.01,.211),dark,.001,group=h)
-    shell(h,"standoff",(sign*.063-.004,-.273,-.078),(sign*.063+.004,-.249,-.069),steel,.001)
-shell(h,"grip",(-.067,-.273,-.078),(.067,-.264,-.069),steel,.002)
-# Contacts follow the inclined plane with a rotated box. No optical internals.
+    shell(h,"standoff",(sign*.122-.004,-.273,-.018),(sign*.122+.004,-.249,-.010),steel,.001)
+shell(h,"grip",(-.126,-.273,-.018),(.126,-.265,-.010),steel,.002)
 contacts[h].append(make_cbox("window",-.255,.255,-.266,-.260,-.2985,-.2235))
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -630,8 +650,56 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Passive acrylic hatch. Powered axes are stationary at Unload Sample."""
+    root=ET.Element("mujoco",model="DektakXT")
+    add=ET.SubElement
+    def vec(xs):
+        return " ".join(f"{x:.12g}" for x in xs)
+
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    fixed=add(world,"body",name="instrument")
+    door=add(world,"body",name="door",pos=vec(HINGES[h]))
+    add(door,"joint",type="hinge",name="door_angle",axis="-1 0 0",range=vec((0,math.pi/2)),
+        damping=".35",frictionloss=".25")
+    add(door,"inertial",mass="1.46",pos="0 -.16 -.14",diaginertia=".026 .043 .044")
+    add(door,"site",name="handle",pos=vec(_to_group_loc((0,-.269,-.014),h)),size=".002",rgba="0 0 0 0")
+    add(fixed,"site",name="chuck_surface",pos=vec((0,UNLOAD_Y,-.060)),size=".002",rgba="0 0 0 0")
+    add(add(root,"sensor"),"jointpos",name="door_position",joint="door_angle")
+    contact=dict(mass="0",rgba="0 0 0 0",friction=".5 .004 .0001",solref=".002 1")
+    for group in (g,e,t,h):
+        body=door if group==h else fixed
+        for item in submeshes[group]:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                mass="0",contype="0",conaffinity="0")
+        for i,item in enumerate(contacts[group]):
+            add(body,"geom",type="box",name=f"{item['name']}_{i}",size=vec(item["half_size"]),
+                pos=vec(item["pos"]),**contact)
+    for group,name,points in contact_hulls:
+        vertices=[v for point in points for v in _to_group_loc(point,group)]
+        add(asset,"mesh",name=name,vertex=vec(vertices))
+        add(door if group==h else fixed,"geom",type="mesh",name=name,mesh=name,**contact)
+    for name,radius,height,y,z in [
+            ("chuck",.1015,.007,UNLOAD_Y,-.0635),("chuck_base",.074,.014,UNLOAD_Y,-.074),
+            ("sensor_housing",.034,.023,0,.030),("stylus",.001,.0075,0,.00825),
+            ("level_knob",.014,.028,UNLOAD_Y-.096,-.097),("level_hub",.008,.006,UNLOAD_Y-.112,-.097)]:
+        add(fixed,"geom",type="cylinder",name=name,pos=vec((0,y,z)),size=vec((radius,height/2)),
+            euler=vec(F if name.startswith("level_") else (0,0,0)),**contact)
+    path=HUB_EXPORT_DIR/"stylus_profilometer.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="door_angle",lid_site="handle",support_site="chuck_surface",
+                initial_state="door_closed_tower_raised_stage_forward_55mm",
+                scope="Dry loading. Fixed motorized axes. No chuck suction or scan. Hinge response estimated.")
+
+
 contract={
-    "schema":"sciencegym.dektak.geometry_study.v1","device_type":"stylus_profilometer",
+    "schema":"sciencegym.dektak.articulation.v1","device_type":"stylus_profilometer",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.594,.546,.445],
     "dimension_scope":"Facility Specification Figures 1 and 2. Enclosed, door closed. Height at hinge top.",
@@ -639,13 +707,13 @@ contract={
     "alternative_brochure_wdh_m":[.585,.55,.445],
     "estimated_features":"Hinge pivot and travel, chuck location, clearances, stylus and grip",
     "manual_source":"assets/bruker_dektakxt_profilometer_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "cylinder_contact_table":{"radius_m":.1015,"height_m":.007,"center_m":[0,0,-.0635]},
-    "inclined_door_proxy_local":{"center_m":[0,-.133,-.113],"size_m":[.51,.006,math.hypot(.261,.221)],
-                                 "rotation_x_rad":-math.atan2(.261,.221)},
-    "hinge":{"origin_m":HINGES[h],"axis":[-1,0,0],"open_rad":math.pi/2},
-    "stage_center_m":[0,0,-.06],"coupon_dimensions_m":[.036,.036,.001],
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "static_submeshes":submeshes[g]+submeshes[e]+submeshes[t],"collision_boxes_by_group_local":contacts,
+    "cylinder_contact_table":{"radius_m":.1015,"height_m":.007,"center_m":[0,UNLOAD_Y,-.0635]},
+    "door_mechanism":dict(kind="hinge",origin_local_m=HINGES[h],joint_axis=[-1,0,0],
+                          joint_range=[0,math.pi/2],entry_side="front",
+                          handle_closed_local_m=[0,-.269,-.014],submeshes=submeshes[h]),
+    "stage_center_m":[0,UNLOAD_Y,-.06],"sample_port_local_m":[0,UNLOAD_Y,-.06],
+    "coupon_dimensions_m":[.036,.036,.001],"operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

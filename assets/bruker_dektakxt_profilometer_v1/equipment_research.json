@@ -1,10 +1,10 @@
 {
   "schema": "sciencegym.equipment_research.v1",
   "commercial_model": "Bruker DektakXT enclosed, automated XY stage",
-  "manufacturer": "TA Instruments (Waters)",
+  "manufacturer": "Bruker",
   "device_type": "stylus_profilometer",
   "category": "Stylus profiler",
-  "verification_status": "selected_manufacturer_figure_dimensions_only",
+  "verification_status": "manufacturer_dimensions_and_unload_configuration_checked_geometry_estimated",
   "official_specifications": {
     "enclosed_wdh_mm": [
       594,
@@ -36,8 +36,8 @@
     {
       "url": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2020/06/DektakXT-User.pdf",
       "sha256": "67f1c3c8898d48cea8728bcb737c7962e5f74221bb484fcf561bd2493eb9e314",
-      "document": "Bruker DektakXT User Manual, EPFL archive, Figs 2-3, 2-4, 2-9, 2-10",
-      "evidence": "Auto-stage with 203 mm dedicated wafer chuck option, sensor, acrylic lift door. EMO is separate."
+      "document": "Bruker DektakXT User Manual, EPFL archive, Figs 2-3, 2-4, 2-9, 2-10 and pp. 3-4 and 4-4",
+      "evidence": "Auto-stage with 203 mm dedicated wafer chuck option, sensor, acrylic lift door and separate EMO. Unload Sample advances the stage by 55 mm and raises the tower on the automated model."
     },
     {
       "url": "https://www.alliance-concept.com/wp-content/uploads/2024/05/brochure-Dektak-XT-A.pdf",
@@ -48,15 +48,20 @@
   ],
   "interaction": {
     "controls": "External EMO and host computer excluded. No integral physical command panel.",
-    "loading": "Lift front acrylic door by the handle. Geometry shows the raised head and centered example coupon."
+    "loading": "Lift the front acrylic door at the horizontal grip. The fixed stage is 55 mm forward of home in the automatic unload posture. The gallery coupon is omitted from the operation model.",
+    "powered_axes": "No manual XY, Z or probe motion. The chuck is passive and suction is off."
   },
   "estimates_mm": {
     "door_pivot_above_base": 439,
     "assumed_open_degrees": 90,
-    "stage_height": 162.5
+    "stage_height": 162.5,
+    "handle_span": 252,
+    "handle_height_above_base": 208.5,
+    "head_cap_front_of_scan_datum": 54,
+    "stylus_clearance_above_chuck_plane": 64.5
   },
   "limitations": [
-    "No calibrated hinge data. Sample and chuck heights, leveling knob, sensor clearance, door and shell curvature are estimated. The stylus is a visible proxy.",
+    "Handle placement inferred from Fig. 2-9. The grip clearance, housing contours, chuck dimensions, stylus clearance, hinge friction, door mass and inertia are estimates. The accessible stylus tip has a fixed contact proxy.",
     "No certified stage actuation, grip or loading dynamics, vacuum, metrology or safety behavior. External controller and isolation table omitted."
   ]
 }

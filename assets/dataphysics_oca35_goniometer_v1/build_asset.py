@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -640,6 +641,46 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Empty standard table in a fixed loading pose, with exposed tip obstacles."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco",model="oca35_loading")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    base=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="oca35")
+    # The XYZ table and E-MD are software driven. Keep both parked.
+    for group in (g,t,d):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(base,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",contype="0",conaffinity="0",mass="0")
+        for i,item in enumerate(contacts[group]):
+            key=item["name"]
+            name=key if group!=g else f"{key}_{i}"
+            kind="cylinder" if key.startswith(("tip_","hub_","syringe_")) else "box"
+            half=item["half_size"]
+            ET.SubElement(base,"geom",name=name,type=kind,pos=vec(item["pos"]),
+                          size=vec(half if kind=="box" else (half[0],half[2])),
+                          group="3",rgba="0 0 0 0",friction=".5 .002 .0001",
+                          solref=".001 1",solimp=".999 .9999 .00001")
+    ET.SubElement(base,"geom",name="dosing_cap",type="cylinder",pos=".096 -.005 .239",
+                  size=".024 .036",group="3",rgba="0 0 0 0")
+    for idx,(x,y,z) in enumerate(tips):
+        ET.SubElement(base,"site",name=f"needle_{idx}",pos=vec((x,y,z)),size=".0002",group="4")
+    for name,pos in (("table_center",(X,0,TOP)),("front_edge",(X,-.05,TOP))):
+        ET.SubElement(base,"site",name=name,pos=vec(pos),size=".0005",group="4")
+    path=HUB_EXPORT_DIR/"contact_angle_goniometer.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,support_site="table_center",support_normal=[0,0,1],
+                sample_port_local_m=[X,0,TOP],sample_port_state="empty standard table parked low",
+                table_size_m=[.1,.1],entry_side="front",center_tip_site="needle_2",
+                estimated_center_clearance_m=TIP-TOP)
+
+
 contract={
     "schema":"sciencegym.oca.geometry_study.v1","device_type":"contact_angle_goniometer",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -648,11 +689,12 @@ contract={
     "dimension_status":"official_nominal_instrument_envelope_only",
     "estimated_features":"Local profiles, support heights, drives, E-MD/6 fit and tip locations, tubing routes",
     "manual_source":"assets/dataphysics_oca35_goniometer_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
+    "submeshes_by_group":dict(submeshes,housing=submeshes[g]),"collision_boxes_by_group_local":contacts,
     "stage_size_m":[.10,.10],"xyz_total_travel_m":[.10,.10,.05],
     "stage_loading_center_m":[X,0,TOP],"illustrative_stage_offset_m":[0,0,.050],
     "tip_positions_m":tips,"coupon_dimensions_m":[.03,.03,.002],
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation(),
+    "registration_status":"passive_loading_on_parked_stage_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

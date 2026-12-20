@@ -12,7 +12,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from sciencegym.assets.articulated_contract import load_articulated_instrument
-from sciencegym.assets.labware_catalog import LABWARE_CATALOG
+from sciencegym.assets.labware_catalog import LABWARE_CATALOG, LABWARE_VARIANTS, get_labware_spec
 from sciencegym.devices.catalog import DEVICE_CATALOG
 from sciencegym.pipeline.pmc_full_ingestor_v2 import (
     FULLTEXT_CACHE_DIR,
@@ -211,6 +211,18 @@ def main() -> None:
             f"- {k}: {sp.display_name} ({sp.default_size_m[0]*1000:.0f}x{sp.default_size_m[1]*1000:.0f}x{sp.default_size_m[2]*1000:.0f} mm)"
             for k, sp in sorted(LABWARE_CATALOG.items())
         ]
+        lw_lines.append(
+            'Manufacturer labware: set scientific_properties.labware_variant, keep the parent kind, '
+            'and use the listed empty mass_kg. Build the matching instrument before simulation. '
+            'These variants describe dry mechanical assemblies; they do not model liquid mass or flow.'
+        )
+        for variant, (parent, builder, *_rest) in sorted(LABWARE_VARIANTS.items()):
+            sp = get_labware_spec(parent, variant)
+            size_mm = 'x'.join(f'{v * 1000:g}' for v in sp.default_size_m)
+            lw_lines.append(
+                f'- {variant}: {sp.display_name} | kind={parent} | size={size_mm} mm '
+                f'| mass_kg={sp.default_mass_kg:g} | builder=assets/{builder}/build_asset.py'
+            )
         print(json.dumps({
             'device_guide': '\n'.join(dev_lines),
             'labware_guide': '\n'.join(lw_lines),

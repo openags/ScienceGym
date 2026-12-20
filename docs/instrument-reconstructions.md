@@ -21,7 +21,7 @@ Pass instrument directory names instead of `--all` to select individual builds. 
 
 ## Load contact-driven instruments in MuJoCo
 
-Twenty builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Twenty-three builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -45,6 +45,9 @@ Twenty builders export MuJoCo manipulation models alongside `articulation.json`.
 | Quorum Q150T ES Plus | Rear-hinged cover, separate free specimen table and hollow glass cylinder; unlocked loading configuration |
 | Thermo Scientific Mini-Mite TF55035A-1 | Split furnace hood, hollow process tube, end supports and removable sample boat; cold, unlatched configuration |
 | Formlabs Form 4 | Rear-hinged cover, removable build platform and dry resin tank; carriage parked and latches released |
+| J.A. Woollam M-2000XI | Sample chuck with a front finger recess and vacuum-switch contact face; fixed 65° configuration, vacuum off |
+| Bruker DektakXT | Hinged enclosure with a horizontal handle and sample chuck in the forward unloading position; measurement head raised |
+| DataPhysics OCA 35 | Open 100 × 100 mm sample table and six needle obstacles; motorized stages parked, optional vacuum table absent |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -87,6 +90,8 @@ The Labconco, Spinsolve and HERACELL models also loaded together with G1: 46 joi
 The open Quorum chamber accepted a 10 g specimen; the table supported 0.0981 N after the fixture withdrew. In the Mini-Mite test, a torque-limited fixture opened the hood to 97.42° and closed it, while a fork removed and returned the sample boat through the tube mouth. The hood remained under fixture control. Unlocking, hands-free hood retention, vacuum deposition and heating were not tested.
 
 The Form 4 platform slides off its mounting arm with the latch released. A force-limited fixture pulled it out 230.29 mm, returned it and released it; the arm then carried 8.04 N. The model includes a separate empty resin tank and accessible grips. Cover retention, latch operation, robot grasping and printing are not established by this test.
+
+External fixtures loaded the Woollam, DektakXT and OCA 35 sample tables. After release, their support loads were 0.448 N, 0.0981 N and 0.04415 N, respectively. The Woollam lower finger withdrew through the front recess. The DektakXT cover opened to 83.19° under a 10.93 N peak handle force and remained held by the fixture. These models provide loading contacts; powered scanning, vacuum retention and optical or stylus measurements are not implemented.
 
 ## Select matching labware in a task
 
