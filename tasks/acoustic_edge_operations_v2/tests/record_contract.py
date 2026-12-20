@@ -45,10 +45,20 @@ def validate_run(r):
         dim=1 if typ=='scan_1d' else 2; step=0.6 if typ=='scan_1d' else 1.6
         coords=[s['coordinates_mm'] for s in expected.values()]
         if all(isinstance(c,list) and len(c)==dim and all(finite(v) for v in c) for c in coords):
-            if len({tuple(c) for c in coords})!=len(coords):e.append('duplicate_physical_coordinate')
+            # Index the scheduled lattice, independent of travel order and ROI shape.
+            origin=coords[0]
+            sites=set()
+            for c in coords:
+                delta=[(v-base)/step for v,base in zip(c,origin)]
+                if not all(math.isfinite(d) and abs(d-round(d))<=1e-8 for d in delta):
+                    e.append('coordinates_not_on_physical_grid')
+                    continue
+                site=tuple(round(d) for d in delta)
+                if site in sites:e.append('duplicate_physical_coordinate')
+                sites.add(site)
             for axis in range(dim):
-                vals=sorted(set(c[axis] for c in coords)); origin=vals[0]
-                if any(not math.isclose((v-origin)/step,round((v-origin)/step),abs_tol=1e-8) for v in vals):e.append('coordinates_not_on_physical_grid')
+                if not any(site[:axis]+(site[axis]+1,)+site[axis+1:] in sites for site in sites):
+                    e.append('missing_physical_pitch_on_axis:'+str(axis))
     cal=r['calibration']
     if not isinstance(cal,dict) or fail_missing(cal,['calibration_id','channel_map_id','sensor_serials','guide_version','valid','valid_from','valid_until']):e.append('incomplete_calibration');return e
     if cal['valid'] is not True:e.append('failed_calibration')
@@ -72,7 +82,9 @@ def validate_run(r):
         s=expected[q['point_id']]
         for key in BIND+['sensor_serials','data_class']:
             if q[key]!=r[key]:e.append('raw_binding_mismatch:'+key)
-        if q['coordinates_mm']!=s['coordinates_mm'] or q['frequency_hz']!=s['frequency_hz']:e.append('wrong_actual_condition')
+        if (q['coordinates_mm']!=s['coordinates_mm'] or q['frequency_hz']!=s['frequency_hz']
+                or not isinstance(q['coordinates_mm'],list) or not all(finite(v) for v in q['coordinates_mm'])):
+            e.append('wrong_actual_condition')
         if not finite(q['timestamp']):e.append('invalid_timestamp')
         else:
             if not cal['valid_from']<=q['timestamp']<=cal['valid_until']:e.append('expired_calibration')

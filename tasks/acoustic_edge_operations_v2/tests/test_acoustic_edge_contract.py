@@ -10,7 +10,7 @@ def load(name):return json.loads((ROOT/name).read_text())
 
 def run_fixture(branch='DISC_2D'):
     typ='sweep' if branch in ['NO_OBJECT','HALF_APERTURE'] else ('scan_1d' if branch.endswith('1D') else 'scan_2d')
-    coords=[[],[]] if typ=='sweep' else [[0.0],[0.6]] if typ=='scan_1d' else [[0.0,0.0],[1.6,0.0]]
+    coords=[[],[]] if typ=='sweep' else [[0.0],[0.6]] if typ=='scan_1d' else [[0.0,0.0],[1.6,0.0],[1.6,1.6],[0.0,1.6]]
     bind={'guide_id':'G-SYNTH','guide_version':1,'target_id':None if branch=='NO_OBJECT' else 'T-SYNTH','target_version':None if branch=='NO_OBJECT' else 1,'rig_signature':'RIG-SYNTH-1','channel_map_id':'MAP-SYNTH-1','calibration_id':'CAL-SYNTH-1','reference_id':'REF-SYNTH-1'}
     r={**bind,'branch_id':branch,'acquisition_type':typ,'data_class':'synthetic_mock','sensor_serials':['S1','S2','S3','S4'],'physical_step_mm':None if typ=='sweep' else 0.6 if typ=='scan_1d' else 1.6,'repeat_count':1,'source_enabled':True,'configuration_valid':True,'condition_verified':True,'schedule':[],'records':[],'calibration':{'calibration_id':bind['calibration_id'],'channel_map_id':bind['channel_map_id'],'sensor_serials':['S1','S2','S3','S4'],'guide_version':1,'valid':True,'valid_from':0,'valid_until':100},'final_state':{'source_off':True,'motion_stopped':True,'target_stored_or_absent':True,'records_archived':True}}
     for i,c in enumerate(coords):
@@ -64,6 +64,33 @@ class AcquisitionTests(unittest.TestCase):
         r=run_fixture();r['physical_step_mm']=0.8;self.assertIn('display_grid_used_for_acquisition',validate_run(r))
     def test_falsely_labelled_grid_rejected(self):
         r=run_fixture();r['schedule'][1]['coordinates_mm']=[0.8,0];r['records'][1]['coordinates_mm']=[0.8,0];self.assertIn('coordinates_not_on_physical_grid',validate_run(r))
+    def test_single_line_cannot_supply_a_2d_image(self):
+        for branch in ('DISC_2D','ETH_2D'):
+            r=run_fixture(branch)
+            for key in ('schedule','records'):
+                r[key]=r[key][:2]
+            self.assertIn('missing_physical_pitch_on_axis:1',validate_run(r))
+    def test_pitch_must_be_present_even_on_integer_lattice(self):
+        for branch in ('SINGLE_EDGE_1D','PLATE_32_1D','ROD_10_1D','DISC_2D'):
+            r=run_fixture(branch)
+            for key in ('schedule','records'):
+                for p in r[key]:
+                    p['coordinates_mm']=[2*p['coordinates_mm'][0],*p['coordinates_mm'][1:]]
+            self.assertIn('missing_physical_pitch_on_axis:0',validate_run(r))
+    def test_traversal_and_nonrectangular_roi(self):
+        r=run_fixture('ETH_2D')
+        sites=[[5.3,2.8],[3.7,2.8],[3.7,4.4]]
+        for key in ('schedule','records'):
+            r[key]=r[key][:3]
+            for p,site in zip(r[key],sites):
+                p['coordinates_mm']=site.copy()
+        self.assertEqual(validate_run(r),[])
+        r['records'][0]['coordinates_mm'][0]=5.4
+        self.assertIn('wrong_actual_condition',validate_run(r))
+    def test_missing_position_cannot_use_a_boolean_for_zero(self):
+        r=run_fixture()
+        r['records'][0]['coordinates_mm']=[False,0]
+        self.assertIn('wrong_actual_condition',validate_run(r))
     def test_numerical_record_rejected(self):
         r=run_fixture();r['data_class']='numerical_prediction';self.assertIn('not_acquisition_data',validate_run(r))
     def test_literature_record_rejected(self):
