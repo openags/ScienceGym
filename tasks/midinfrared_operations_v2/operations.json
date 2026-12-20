@@ -579,7 +579,8 @@
       "inputs": [
         "photon readiness",
         "copper carrier",
-        "fixed exposure/flux matrix"
+        "fixed exposure/flux matrix",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "raw counts and signed coefficients",
@@ -589,7 +590,8 @@
         "Pair adjacency checked",
         "Exposure budget and stability window approved",
         "Both grids retained",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pulse repetition/mean occupancy calibration",
@@ -597,15 +599,18 @@
         "counts",
         "dark controls",
         "elapsed acquisition",
-        "missed edges"
+        "missed edges",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Mark compromised pairs and campaign drift; restart only with new run ID under approved repeat policy",
       "source_anchors": [
+        "F02",
         "F10",
         "F16"
       ],
       "substeps": [
         "Verify current photon epoch and per-branch authorization",
+        "After the motion run and detector change, confirm the stationary E region against its independent reference before starting either grid.",
         "Expand both grids and all paired flux/exposure source-reference condition slots",
         "Acquire immutable physical display events and full complementary pairs",
         "Retain losses, repeat-group identity and actual total acquisition budget"
@@ -628,12 +633,13 @@
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R12"
+        "R11"
       ],
       "inputs": [
         "copper carrier",
         "encoding manifests",
-        "same-input-power receipt"
+        "same-input-power receipt",
+        "Independent reference image for copper letter C and current carrier identity"
       ],
       "outputs": [
         "three encoding datasets at three grids",
@@ -643,20 +649,24 @@
         "Freeze per-scheme exposure and mask counts",
         "Same power alone is not dose equivalence",
         "SI FigS4 detector/exposure configuration is not fully specified; block until approved branch-specific detector/exposure policy is supplied. Do not inherit photon-counting mode silently.",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified C registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Incident and detected budgets",
         "number of physical displays",
         "correction status",
-        "power/reference drift"
+        "power/reference drift",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Reject mislabeled budget or missing manifest; retain separate encoding runs",
       "source_anchors": [
+        "F02",
         "F15"
       ],
       "substeps": [
         "Resolve explicitly missing detector/exposure policy before any encoding comparison",
+        "Register C and retain its field of view across all three encodings at each grid. Do not infer the target from a noisy reconstruction.",
         "Acquire raster, random and Hadamard manifests at each grid under current qualified epoch",
         "Account separately for power, physical displays, time, incident and detected budgets",
         "Label authored detector choice as departure when source equivalence is unestablished"
@@ -679,12 +689,13 @@
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R13"
+        "R11"
       ],
       "inputs": [
         "one-photon mean calibration",
         "three grids",
-        "exposure matrix"
+        "exposure matrix",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "exposure sweep raw counts"
@@ -692,20 +703,24 @@
       "entry_guards": [
         "Randomized/balanced acquisition order is authored and must be recorded",
         "Do not call pulse accumulation independent replication",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pre/post reference stability",
         "per-mask exposure",
         "total elapsed time",
-        "all accepted/rejected cycles"
+        "all accepted/rejected cycles",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Invalidate drift-affected epochs; no image-driven cherry-picking of exposure",
       "source_anchors": [
+        "F02",
         "F12"
       ],
       "substeps": [
-        "Obtain fresh branch-compatible photon readiness after any R13 mode change",
+        "Verify current photon readiness and renew it after any incompatible detector or calibration change",
+        "Confirm the E region before the exposure sweep and match its field of view across all integration times and grids.",
         "Acquire each fixed-flux integration/grid condition in frozen balanced order",
         "Keep pre/post references and all accepted/rejected records"
       ],
@@ -727,12 +742,13 @@
       "classification": "authored_robot_translation",
       "station": "S03/S04",
       "depends_on": [
-        "R14"
+        "R11"
       ],
       "inputs": [
         "random-pattern manifest",
         "copper target",
-        "flux conditions"
+        "flux conditions",
+        "Independent reference image for copper letter E and current carrier identity"
       ],
       "outputs": [
         "raw compressed counts",
@@ -741,7 +757,8 @@
       "entry_guards": [
         "Seeds and exact masks available before exposure",
         "Define whether physical displays are paired; source is not fully explicit",
-        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch."
+        "Verify branch-compatible detector configuration and calibration epoch immediately before acquisition; obtain fresh qualified readiness after any configuration change. An earlier photon-counting receipt cannot authorize a later incompatible epoch.",
+        "Use a verified E registration for the current specimen, pose and detector epoch. Hold on mismatch or an unresolved field of view."
       ],
       "observations_to_record": [
         "Pattern count M",
@@ -749,15 +766,18 @@
         "basis identity",
         "flux",
         "time budget",
-        "missing measurements"
+        "missing measurements",
+        "Target letter, sample and carrier IDs, reference image ID, registered field of view and registration ID per run"
       ],
       "failure_closeout": "Stop if masks/seed ambiguous; no reconstruction from a mismatched matrix",
       "source_anchors": [
+        "F02",
         "F11",
         "F20"
       ],
       "substeps": [
         "Resolve random seeds/masks and exact physical display convention",
+        "Register E before collecting the random measurements. Link each flux condition to its own run and target reference.",
         "Bind M, N and mask-matrix digest before acquiring",
         "Collect current-epoch compressed measurement ledger without reconstructing against a mismatched matrix"
       ],
@@ -810,7 +830,7 @@
         "F21"
       ],
       "substeps": [
-        "Bind immutable raw compressed data and independent package/weights digest",
+        "Bind each compressed E dataset to its registered target and reference, raw digest and independent package/weights digest",
         "Evaluate baseline and denoised outputs with declared pairing scope",
         "Retain data-space residual, clipping, runtime and held-out references",
         "Blocked code/model dependency remains blocked"
@@ -1157,6 +1177,6 @@
     }
   ],
   "ordering_note": "The displayed dependency graph is a conservative review plan, not an executed schedule. Independent calibration/analysis blocks may run in parallel only after custody and safety contracts are designed. A blocked reconstruction branch must remain blocked; it cannot be hidden by continuing unrelated measurements.",
-  "station_concurrency_rule": "One exclusive acquisition/motion/detector-change lease for S03. Ordered R09->R10->R11->R12->R13->R14->R15->R16 precedes sample exchange. No unlatch or mode change while a branch owns the station.",
+  "station_concurrency_rule": "One exclusive acquisition, motion or detector-change lease for S03. After R11, schedule R12–R15 individually in the order frozen under R01/R06. None requires the preceding figure’s data. End the lease before a configuration change or unlatching. R16 uses R15 records. R17 waits for R12, R13, R14 and R16.",
   "repeat_expansion": "R20 re-enters declared acquisition substeps with fresh occurrence IDs and current epochs under the R01/R06 frozen repeat policy. It is not a second plan invented after observing R19."
 }

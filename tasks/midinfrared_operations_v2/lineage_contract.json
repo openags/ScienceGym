@@ -9,6 +9,7 @@
     "fabrication_job_id",
     "sample_id",
     "carrier_id",
+    "target_id",
     "reference_image_id",
     "service_readiness_id",
     "calibration_epoch_id",
@@ -26,6 +27,7 @@
   "required_edges": [
     "stock -> fabrication job -> sample -> protected carrier",
     "sample -> independent reference image",
+    "sample + target region -> independent regional reference -> run registration -> raw display records",
     "service readiness -> calibration epoch -> detector configuration",
     "pattern manifest + run + configuration -> each raw measurement",
     "raw measurement pair -> signed Hadamard coefficient",
@@ -38,6 +40,7 @@
     "run_id",
     "sample_id",
     "target_id",
+    "registration_id",
     "grid",
     "physical_display_index",
     "pattern_id_and_digest",
@@ -61,5 +64,22 @@
   ],
   "derived_records": "Version every correction, registration, reconstruction and metric; never overwrite raw signals",
   "cross_device_contract": "DMD display IDs, controller event counters and detector records must agree. A FIFO claim alone does not prove current instrument synchronization; explicit consistency receipts are mandatory.",
-  "authored_timestamp_convention": "Synthetic guard raw event time is exposure start. Complete [time,time+exposure] must lie within current readiness validity. A later readiness check cannot retroactively qualify expired raw events."
+  "authored_timestamp_convention": "Synthetic guard raw event time is exposure start. Complete [time,time+exposure] must lie within current readiness validity. A later readiness check cannot retroactively qualify expired raw events.",
+  "copper_region_registration": {
+    "scope": [
+      "B04",
+      "B05",
+      "B06",
+      "B07"
+    ],
+    "key": [
+      "sample_id",
+      "carrier_id",
+      "target_id",
+      "reference_image_id",
+      "calibration_epoch_id",
+      "registration_id"
+    ],
+    "rule": "Match the registered region to the condition target before exposure. The letter identifies a region, not a specimen or replicate. Reuse a registration only after confirming unchanged identity, pose, field of view and epoch. Re-register after motion, exchange or any incompatible change. Never use the publication panels as the independent reference."
+  }
 }
