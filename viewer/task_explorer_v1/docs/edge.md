@@ -8,13 +8,13 @@ Author/evaluator logical inspector; source-bounded design only; no actor project
 
 **Reading rule:** rows preserve source operation membership once, without chronology. Loop bodies, count text and nesting obligations are retained as metadata, not added occurrences or executed repetitions. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/) · [Interactive inspector](../index.html)
 
 ## NO_OBJECT — PHYSICAL DESIGN · No-object frequency response
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/0`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -96,7 +96,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/1`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -189,7 +189,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/2`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -286,7 +286,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/3`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -383,7 +383,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/4`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/4`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -480,7 +480,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/5`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/5`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -577,7 +577,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/6`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/branches/6`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -674,7 +674,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/0`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -755,7 +755,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/1`
 
 - **CHOICE: Exclusive alternatives · choose exactly one per target**
   - Binding: {"selection_rule":"target_card.process_or_supplied_part_route chooses exactly one route per target; no fabricated device process on supplied-part route"}
@@ -821,7 +821,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/families/2`
 
 - **OBLIGATIONS: Operation membership · conditional applicability retained**
   - Binding: {"order":"Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed."}
@@ -898,7 +898,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/0`
 
 - **CONDITION: Numerical prediction obligations · no operation IDs or solver supplied**
   - Binding: {"source_contract":{"id":"N_TRANSMISSION","title":"Multimodal transmission matrix","evidence_ids":["E_MODEL","E_TM"],"source_scope":"Plane and antisymmetric modes, resonant conversion, ideal lossless length trade-off","operations":["Bind full segment/mode/port convention","Resolve SI equation/index conflicts","Construct straight and discontinuity scattering elements","Validate convergence, composition and physical consistency","Compute/report model-only transmission"],"inputs_unknown":["mode_truncation","element_topology","frequency_grid","loss_parameters","validated_algebra"],"output_class":"numerical_prediction"}}
@@ -938,7 +938,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/1`
 
 - **CONDITION: Numerical prediction obligations · no operation IDs or solver supplied**
   - Binding: {"source_contract":{"id":"N_TRAPPED_MODES","title":"Trapped-resonance eigenanalysis","evidence_ids":["E_TR"],"source_scope":"Complex eigenmodes with PML on both guide ends","operations":["Bind exact guide model and mesh","Set qualified PML and eigenmode solver","Check convergence and mode classification","Report computed complex modes separately from measured peaks"],"inputs_unknown":["mesh","PML","solver_version","eigensolver_settings","convergence_thresholds"],"output_class":"numerical_prediction"}}
@@ -976,7 +976,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_branches/2`
 
 - **CONDITION: Numerical prediction obligations · no operation IDs or solver supplied**
   - Binding: {"source_contract":{"id":"N_FE_1D","title":"Finite-element comparisons for all three 1D objects","evidence_ids":["E_FE"],"source_scope":"Single edge, 32-mm plate and 10-mm rod; rigid guide/objects in air, axial source at 280 mm, object at 1 mm, exterior/outlet PML","operations":["Bind per-target geometry and scan coordinates","Resolve mesh/material/solver settings","Compute each numerical scan only if authorized","Compare with separately parented experimental records under declared scaling"],"inputs_unknown":["complete_target_geometry","COMSOL_version","mesh","PML","normalization","loss_and_material_parameters"],"output_class":"numerical_prediction"}}
@@ -1015,7 +1015,7 @@ Source operation membership only; no chronological adjacency. Apply scoped depen
 
 Source operation membership only; no chronological adjacency. Apply scoped dependencies, conditional gates and actual occurrence identities. Nothing here is executed. Numerical/theoretical records never count as physical measurements. Source facts, task-authored interfaces and qualified episode inputs stay distinct.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/campaign`
+[Exact route source](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json) · JSON pointer: `/campaign`
 
 - **CONDITION: Required independent branch dispositions · never one merged sample history**
   - Binding: {"source_contract":{"required_branch_ids":["NO_OBJECT","HALF_APERTURE","SINGLE_EDGE_1D","PLATE_32_1D","ROD_10_1D","DISC_2D","ETH_2D"],"required_control_package_ids":["CP_TRANSMISSION","CP_1D_OBJECTS","CP_2D_CHANNELS"],"completion":"All seven required branch dispositions must be valid-complete for complete status. Gated, failed or missing branches are reported and prevent completion; truthful non-paper outcomes do not automatically fail procedures."}}
@@ -1085,27 +1085,27 @@ The complete source contracts remain in the inspector, including unknown inputs,
 
 This public author/evaluator inspector is not actor-safe input. No runtime projection, solver, task loader, physical simulation, new storyboard or robot execution is implemented.
 
-- [EXPORT_ALLOWLIST.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/EXPORT_ALLOWLIST.json)
-- [RELEASE_BOUNDARY.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/RELEASE_BOUNDARY.json)
-- [STATUS.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/STATUS.json)
-- [VERIFICATION.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/VERIFICATION.json)
-- [agent_visible.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/agent_visible.json)
-- [asset_needs.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/asset_needs.json)
-- [branches.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/branches.json)
-- [control_packages.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/control_packages.json)
-- [coverage_matrix.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/coverage_matrix.json)
-- [dependencies.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/dependencies.json)
-- [episode_input_contract.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/episode_input_contract.json)
-- [evaluator_reference.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/evaluator_reference.json)
-- [lineage_contract.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/lineage_contract.json)
-- [material_cards.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/material_cards.json)
-- [mock_contract.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/mock_contract.json)
-- [nonmanual_scope.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/nonmanual_scope.json)
-- [operations.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/operations.json)
-- [provenance.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/provenance.json)
-- [source_access_audit.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/source_access_audit.json)
-- [source_conflicts.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/source_conflicts.json)
-- [source_outcomes.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/source_outcomes.json)
-- [station_contracts.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/station_contracts.json)
-- [tests/validation_report.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/tests/validation_report.json)
-- [unknown_parameters.json](https://github.com/openags/ScienceGym/blob/162905c0aeebd6da5eb9794df118458c24bb7d63/tasks/acoustic_edge_operations_v2/unknown_parameters.json)
+- [agent_visible.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/agent_visible.json)
+- [asset_needs.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/asset_needs.json)
+- [branches.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/branches.json)
+- [control_packages.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/control_packages.json)
+- [coverage_matrix.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/coverage_matrix.json)
+- [dependencies.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/dependencies.json)
+- [episode_input_contract.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/episode_input_contract.json)
+- [evaluator_reference.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/evaluator_reference.json)
+- [EXPORT_ALLOWLIST.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/EXPORT_ALLOWLIST.json)
+- [lineage_contract.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/lineage_contract.json)
+- [material_cards.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/material_cards.json)
+- [mock_contract.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/mock_contract.json)
+- [nonmanual_scope.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/nonmanual_scope.json)
+- [operations.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/operations.json)
+- [provenance.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/provenance.json)
+- [RELEASE_BOUNDARY.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/RELEASE_BOUNDARY.json)
+- [source_access_audit.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/source_access_audit.json)
+- [source_conflicts.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/source_conflicts.json)
+- [source_outcomes.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/source_outcomes.json)
+- [station_contracts.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/station_contracts.json)
+- [STATUS.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/STATUS.json)
+- [tests/validation_report.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/tests/validation_report.json)
+- [unknown_parameters.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/unknown_parameters.json)
+- [VERIFICATION.json](https://github.com/openags/ScienceGym/blob/51bab8f820372cf997c7ed4b77b5a34edbb3c8de/tasks/acoustic_edge_operations_v2/VERIFICATION.json)

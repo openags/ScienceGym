@@ -119,10 +119,10 @@ class AcousticBundleTests(unittest.TestCase):
 
     def test_json_js_and_source_pins(self):
         for key in KEYS:
-            f = get(key); self.assertEqual(f['source_commit'], acoustic.ACOUSTIC_COMMIT)
+            f = get(key); self.assertEqual(f['source_commit'], acoustic.source_commit(key))
             for name, entry in f['source_files'].items():
                 self.assertEqual(entry['url'], f['source_folder'] + name)
-                self.assertIn(acoustic.ACOUSTIC_COMMIT, entry['url'])
+                self.assertIn(acoustic.source_commit(key), entry['url'])
             raw_json = json.loads((ROOT / 'data' / (key + '.json')).read_text())
             payload = (ROOT / 'data' / (key + '.js')).read_text().split('[' + json.dumps(key) + ']=', 1)[1].rsplit(';', 1)[0]
             self.assertEqual(raw_json, json.loads(payload))

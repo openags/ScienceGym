@@ -2,7 +2,7 @@
 """Deterministic, standard-library-only adapters for 44 public task schemas (41 paper-level designs and three bounded subsets)."""
 import argparse, json, pathlib, hashlib, html, textwrap, sys, subprocess, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from acoustic_adapters import adapt_wavefront, adapt_bianisotropic, adapt_edge, ACOUSTIC_COMMIT, PACKAGES as ACOUSTIC_PACKAGES
+from acoustic_adapters import adapt_wavefront, adapt_bianisotropic, adapt_edge, ACOUSTIC_COMMIT, ACOUSTIC_REVISIONS, PACKAGES as ACOUSTIC_PACKAGES
 from mechanical_adapters import adapt_origami_memory, adapt_ring_origami, adapt_mechanical_backprop, MECHANICAL_COMMIT, PACKAGES as MECHANICAL_PACKAGES
 from assembly_adapters import adapt_granular_assembly, adapt_beaded, adapt_thermal_jamming, ASSEMBLY_COMMIT, PACKAGES as ASSEMBLY_PACKAGES
 from final_materials_adapters import adapt_horn_acoustics, adapt_mechanical_logic, adapt_cold_shape, FINAL_MATERIALS_COMMIT, PACKAGES as FINAL_MATERIALS_PACKAGES
@@ -30,6 +30,8 @@ REVISED_FAMILIES=('chiral','acoustic','fibre','perovskite','thermoelectric','dis
 SOURCE_COMMITS.update(dict.fromkeys(REVISED_FAMILIES,'b9cad2496f25610bf9066e8376b611b676692d5c'))
 SOURCE_COMMITS.update(CROSSDISCIPLINARY_REVISIONS)
 REVISED_FAMILIES += tuple(CROSSDISCIPLINARY_REVISIONS)
+SOURCE_COMMITS.update(ACOUSTIC_REVISIONS)
+REVISED_FAMILIES += tuple(ACOUSTIC_REVISIONS)
 def source_commit(key): return SOURCE_COMMITS.get(key,COMMIT)
 def source_base(key): return f'https://github.com/openags/ScienceGym/blob/{source_commit(key)}/tasks/'
 NAMES={'cooling':'Directional radiative cooling','emvp':'Embedded extrusion-volumetric printing','prismatic':'Prismatic metamaterials','perovskite':'Perovskite solar modules','chiral':'Chiral metamaterials','microscopy':'Deconwolf microscopy','fibre':'Semiconductor fibres','thermoelectric':'Thermoelectric devices','dispim':'diSPIM microscopy','acoustic':'Helical acoustic metamaterials'}

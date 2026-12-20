@@ -7,6 +7,11 @@ import hashlib
 import json
 
 ACOUSTIC_COMMIT = '162905c0aeebd6da5eb9794df118458c24bb7d63'
+ACOUSTIC_REVISIONS = {'edge': '51bab8f820372cf997c7ed4b77b5a34edbb3c8de'}
+
+def source_commit(key):
+    return ACOUSTIC_REVISIONS.get(key, ACOUSTIC_COMMIT)
+
 PACKAGES = {'wavefront': 'acoustic_wavefront_operations_v2',
             'bianisotropic': 'bianisotropic_operations_v2',
             'edge': 'acoustic_edge_operations_v2'}
@@ -71,14 +76,15 @@ def operation(key, original, index):
 
 def base(p, key):
     raw = read(p, 'operations.json'); branches = read(p, 'branches.json'); prov = read(p, 'provenance.json')
-    folder = f'https://github.com/openags/ScienceGym/blob/{ACOUSTIC_COMMIT}/tasks/{p.name}/'
+    commit = source_commit(key)
+    folder = f'https://github.com/openags/ScienceGym/blob/{commit}/tasks/{p.name}/'
     evidence = prov['evidence']
     if isinstance(evidence, list): evidence = {e['id']: e for e in evidence}
     evidence = copy.deepcopy(evidence)
     if key == 'edge':
         for entry in evidence.values(): entry['url'] = prov['source_ids'][entry['source_id']]
     f = {'id': key, 'label': LABELS[key], 'title': prov['title'], 'doi': prov['doi'], 'color': COLORS[key],
-         'source_commit': ACOUSTIC_COMMIT, 'source_folder': folder,
+         'source_commit': commit, 'source_folder': folder,
          'status': 'Author/evaluator logical inspector; source-bounded design only; no actor projection, solver, simulator or robot execution',
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': [operation(key, op, i) for i, op in enumerate(raw['operations'])], 'routes': [],
@@ -207,7 +213,7 @@ def validate_projection(f, p):
     if set(f['context']) != expected_context: raise ValueError('Context inventory loss or leakage')
     for name in f['source_files']:
         if f['source_files'][name]['sha256'] != hashlib.sha256((p / name).read_bytes()).hexdigest(): raise ValueError('Incorrect source hash')
-        expected_url = f'https://github.com/openags/ScienceGym/blob/{ACOUSTIC_COMMIT}/tasks/{p.name}/{name}'
+        expected_url = f'https://github.com/openags/ScienceGym/blob/{source_commit(key)}/tasks/{p.name}/{name}'
         if f['source_files'][name]['url'] != expected_url: raise ValueError('Source URL must use the acoustic release pin')
         if name not in ('operations.json', 'branches.json', 'dependencies.json'):
             if f['context'].get(context_key(name)) != read(p, name):
