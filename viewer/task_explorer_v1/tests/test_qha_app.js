@@ -96,7 +96,8 @@ for (const [routeId, expectedIds] of expectedRoutes) {
     assert(text(elements.inspector).includes(sourceOp.name));
     assert(text(elements.inspector).includes('No observed post-state field supplied'));
     assert(text(elements.inspector).includes('no live device control'));
-    assert(text(elements.inspector).includes('Design/evidence-schema coverage only'));
+    assert(text(elements.inspector).includes(sourceOp.completion));
+    if (step.id === 'R05') assert(sourceOp.completion.includes('fewer than 45 readings'));
     document.querySelectorAll('.operation')[step.index].onclick();
     document.querySelectorAll('.operation')[step.index].onclick();
     assert.strictEqual(state.op, step.id);

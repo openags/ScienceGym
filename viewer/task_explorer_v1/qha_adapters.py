@@ -4,7 +4,7 @@ import json
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'qha': 'qha_operations_v2'}
-SOURCE_COMMIT = '9de425d0b5694832bd7a4b6188d3b2db3134657e'
+SOURCE_COMMIT = 'b9ca660e906cb61b6e028256f120311be20ed2b9'
 TASK_ARCHIVE_SHA256 = '511c17d13242c9b063157a927559fbeb049b0830234ec5dd83fa3cd3a8406d31'
 ASSET_ARCHIVE_SHA256 = 'f9aad46761b8f422fccf19009038b282d3aefd5f11b6905d7502ca7a06e87b9a'
 ASSET_PACKAGE = 'qha_scene_assets_v1'

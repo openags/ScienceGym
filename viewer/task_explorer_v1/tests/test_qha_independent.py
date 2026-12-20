@@ -1,4 +1,4 @@
-"""Independent QHA viewer audit against historical release pins and eight published source revisions.
+"""Independent QHA viewer audit against historical release pins and nine revised source files.
 
 The companion qha_frozen_oracle.json was extracted from the two supplied ZIPs,
 not from viewer code. No adapter, generator, package validator, or projection
@@ -20,16 +20,17 @@ ROOT = Path(os.environ.get('SCIENCEGYM_ROOT', str(HERE.parents[2]))).resolve()
 VIEW = ROOT / 'viewer/task_explorer_v1'
 MANIFEST = json.loads((HERE / 'qha_frozen_oracle.json').read_text())
 PACKAGES = MANIFEST['packages']
-REVISION = '9de425d0b5694832bd7a4b6188d3b2db3134657e'
+REVISION = 'b9ca660e906cb61b6e028256f120311be20ed2b9'
 REVISION_FILES = {
-    ('asset', 'paired_task_core_manifest.json'): (7091, '664b6fd27a1ed6baaa9077976776066ad4d98d42a4f0189a9820918e9f73f7cc'),
-    ('asset', 'paired_task_reference.json'): (873, '1fc5f55c101a111691a6f90158fd1b39b5773db160ad311ff4fe0d98ef736e0c'),
-    ('task', 'EXPORT_ALLOWLIST.json'): (8446, 'db9cc4e1c00421b164f914f5e90db746f06625d52756148ed0411dd2605498a8'),
-    ('task', 'measurement_contract.json'): (3974, '6404e5227fef769af9b83d0652b67d75738ac8408f8122f6aadbf0d5bdbddf42'),
-    ('task', 'paired_asset_reference.json'): (1661, 'ddbc9aff02c0fa62dd5242ec521c0169e380370345dbc80710e6f54ad8fca6b5'),
-    ('task', 'task_semantic_core_manifest.json'): (7091, '664b6fd27a1ed6baaa9077976776066ad4d98d42a4f0189a9820918e9f73f7cc'),
-    ('task', 'tests/contract.py'): (29749, 'b6c0d2ad90e37bc519ee27ca1d193ed9788cf763ac2c158438d42071699a1eda'),
-    ('task', 'tests/test_contract.py'): (17671, 'b9fe4ad51a943f6865adf833df54f67f8fe2457f1b3e454d09f7fec5457cd0ad'),
+    ('asset', 'paired_task_core_manifest.json'): (7091, '23008898089be60ba2590b06197defbe41631fbf8ded0fd011abe6ec2a989a53'),
+    ('asset', 'paired_task_reference.json'): (872, '8661bc765698d0d970fe536e65ef9de756d71b4189c9aec53015efa9d434419e'),
+    ('task', 'EXPORT_ALLOWLIST.json'): (8446, '39cbc1a3cf9ec9a6ffa73ecc4d1f814c5b44095fb542ac298a1b6897f56c91bb'),
+    ('task', 'measurement_contract.json'): (4541, '1af1cb1ac35d4c91cccfae27b07ab71639d3083b213c5b60e0386172c33613bf'),
+    ('task', 'operations.json'): (27374, '7111fc678e9725a5970e4a915a1fb3453a6b24c71fbfcac39256c0119240cc53'),
+    ('task', 'paired_asset_reference.json'): (1660, '7c759422ab79634dfd07e55b159ae3117d4914787f6805a02dad2ecc1a3d183e'),
+    ('task', 'task_semantic_core_manifest.json'): (7091, '23008898089be60ba2590b06197defbe41631fbf8ded0fd011abe6ec2a989a53'),
+    ('task', 'tests/contract.py'): (30185, 'e0c413641543519e9a0a3231a28658d805ba5f752f01866a4133e542a0865a69'),
+    ('task', 'tests/test_contract.py'): (19022, '0c531d50dac6b48347de25805389272d8a689341eb944f11236463f02b6f7f62'),
 }
 
 ALIASES = {'evaluator_reference.json': 'acceptance', 'lineage_contract.json': 'lineage'}
@@ -118,7 +119,7 @@ def checkout_bytes(path):
 
 
 def audit_raw(raw):
-    assert len(REVISION_FILES) == 8
+    assert len(REVISION_FILES) == 9
     assert all(name in PACKAGES[kind]['files'] for kind, name in REVISION_FILES)
     for kind, package in PACKAGES.items():
         assert set(raw[kind]) == set(package['files']), kind + ' exact package membership'
@@ -196,7 +197,7 @@ def audit_sanitized_lineage(task, assets, raw):
     historical = [dict(path=item['path'], **PACKAGES['task']['files'][item['path']]) for item in current['files']]
     assert canonical_digest(historical) == original_task_core
     assert PACKAGES['task']['files']['task_semantic_core_manifest.json']['sha256'] == original_manifest
-    assert current['semantic_core_sha256'] == 'f9426760de4520579a7ccb2980990673ae62864ad20e523de0be27dfeaaf78e2'
+    assert current['semantic_core_sha256'] == '8e586e0638c53364fb80e7b383da7524f0fa37efe04d2ab9fca80d678782ec01'
     assert digest(raw['task']['task_semantic_core_manifest.json']) == REVISION_FILES['task', 'task_semantic_core_manifest.json'][1]
     assert digest(raw['task']['shared_binding_contract.json']) == original_binding
     preserved = MANIFEST['original_revision_preserved_files']
