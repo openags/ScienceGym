@@ -12,7 +12,7 @@ By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repos
 
 ## Load contact-driven instruments in MuJoCo
 
-Eleven builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Fourteen builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -27,6 +27,9 @@ Eleven builders export a passive MuJoCo model alongside `articulation.json`. The
 | Memmert UF55 | Independent rotary handle, right-hinged door and load-bearing shelf; unlocked configuration |
 | Ossila L2002A3 | Pull-out sample drawer with a 150 mm tray; loading coordinate at full opening |
 | MTI MSK-AFA-III | Hinged top cover, fixed sample platen, guide pusher and removable blade; dry configuration |
+| METTLER TOLEDO SevenCompact S220 | Vertically adjustable uPlace holder, removable InLab electrode and hollow fixed beaker |
+| Malvern Zetasizer Ultra | Push-button lid release, passive spring lid and latch, cuvette seat and removable cell |
+| BioTek Synergy H1 | Fixed ejected plate nest, A1 landmark and downward-open access flap |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -60,7 +63,9 @@ The catalog lists `passive_joints` and `interaction_sites` for built instruments
 
 The Cary operation model selects the internal DRA-2500 accessory. Its loading coordinate overrides the static cuvette configuration when loaded. The manufacturer manual specifies the reflectance port, spring clamp and sample ledge; cover travel and clamp mechanics are estimates. The UF55 model represents an unlocked door without a latch or compressed seal.
 
-**Measured scope.** All seven instruments compiled together with a Unitree G1 and dual Dex3 hands, yielding 59 joints, 43 robot actuators and 12 sensors. In a separate two-instrument check, external pushers moved the XPR205 top window 60.25 mm and depressed the IKA heat knob 0.384 mm over 3,500 steps at 0.2 ms. The example above loads the scene and lists sensors. Autonomous robot operation, powered processes, locks and metrology remain unverified.
+**Measured scope.** A seven-instrument scene compiled with a Unitree G1 and dual Dex3 hands, yielding 59 joints, 43 robot actuators and 12 sensors. In a separate two-instrument check, external pushers moved the XPR205 top window 60.25 mm and depressed the IKA heat knob 0.384 mm over 3,500 steps at 0.2 ms. The example above loads the scene and lists sensors. These component checks do not establish autonomous G1 operation or instrument metrology.
+
+The S220, Zetasizer and H1 also loaded together with G1 and both Dex3 hands: 47 joints, 43 robot actuators and three instrument sensors. Their loading sites match the declared sample ports. In component tests, an external pusher raised the S220 holder 75 mm, and the removable electrode returned to a seat carrying 0.343 N. The Zetasizer fixture opened the lid to 98°, inserted and seated a cell for 4.1 s, closed the latch, reopened the lid and gripped the cell clear of the port. Its spring and latch mechanics are uncalibrated equivalents. The H1 model holds its carrier at the ejected endpoint: a 55 g plate rested on four ledges carrying 0.540 N in total. EJECT-driven travel and Gen5 acquisition are not implemented.
 
 ## Builders and sources
 

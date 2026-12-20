@@ -1,8 +1,9 @@
-"""METTLER TOLEDO SevenCompact S220. Closed shell and static sample access geometry in metres."""
+"""SevenCompact S220 with uPlace vertical holder and removable InLab electrode."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -466,18 +467,17 @@ for x in (-43,-14,14,43):
 pad(-32,-64,51,17,grey,"Read")
 pad(44,-64,22,17,dark,"Cal")
 label("model","SevenCompact                 pH/Ion",key(0,24,1.1),.006,black,(angle,0,0),group=g)
-# Right stand. Two stationary links and vertical sliding holder.
+# Standalone right-hand uPlace. Equivalent straight vertical travel.
 B("stand",(190,62,6),(101,95,12),ivory,"stand",5)
 C("shaft",(190,62,173),9,322,brushed,"stand",contact=True)
-C("sleeve",(190,62,189),17,49,white,h,contact=True)
+C("sleeve",(190,62,154),17,49,white,h,contact=True)
 for i in (-1,1):
-    B("parallel link",(190,7,188+9*i),(14,110,9),ivory,h,3)
-C("elbow",(190,-48,188),15,21,grey,h,A)
-B("fork",(190,-62,188),(30,26,12),dark,h)
-R("clip",(190,-78,188),6.2,14,12,white,h)
-C("electrode",(190,-78,115),6,151,poly,"probe",contact=True)
-C("cap",(190,-78,213),9,38,blue,"probe",contact=True)
-C("bulb",(190,-78,35),4.5,9,poly,"probe")
+    B("parallel link",(190,0,154+9*i),(14,96,9),ivory,h,3)
+C("elbow",(190,-48,154),15,21,grey,h,A)
+B("fork",(190,-58,154),(30,20,12),dark,h)
+R("clip",(190,-78,154),6.5,14,12,white,h)
+C("electrode",(190,-78,100),6,120,ivory,"probe",contact=True)
+C("cap",(190,-78,179),9,38,blue,"probe",contact=True)
 R("beaker",(190,-78,46),32,34,90,poly,t)
 C("bottom",(190,-78,1),34,2,poly,t)
 
@@ -598,6 +598,78 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    def vec(v):
+        return " ".join(f"{x:.10g}" for x in v)
+
+    root=ET.Element("mujoco",model="sevencompact_s220_uplace")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    # Meter case centre is the scene placement origin. The free probe has
+    # its own frame on the shoulder that carries its weight on the holder.
+    base=ET.SubElement(world,"body",name="meter",pos="0 0 -.037")
+    arm=ET.SubElement(base,"body",name="uplace")
+    ET.SubElement(arm,"joint",name="arm_lift",type="slide",axis="0 0 1",
+                  range="0 .1",damping="3",frictionloss="2.5",solreflimit=".001 1",
+                  solreffriction=".001 1",solimpfriction=".999 .9999 .00001")
+    ET.SubElement(arm,"inertial",pos=".19 .004 .154",mass=".14",diaginertia=".0004 .00004 .0004")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="lift_m",joint="arm_lift")
+    probe=ET.SubElement(world,"body",name="inlab",pos=".19 -.078 .123")
+    ET.SubElement(probe,"freejoint",name="electrode_free")
+    ET.SubElement(probe,"inertial",pos="0 0 -.036",mass=".035",diaginertia=".000079 .000079 .0000009")
+    for group,body in ((g,base),("stand",base),(t,base),(h,arm),("probe",probe)):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          pos="-.19 .078 -.16" if body is probe else "0 0 0",
+                          group="2",contype="0",conaffinity="0",mass="0")
+
+    def contact(body,name,kind,pos,size=None,**kw):
+        if size is not None:
+            kw["size"]=vec(size)
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),group="3",rgba="0 0 0 0",
+                      solref=".001 1",solimp=".999 .9999 .00001",**kw)
+
+    ET.SubElement(assets,"mesh",name="case_profile",
+                  vertex=vec(n for x in (-102,102) for y,z in profile for n in mm((x,y,z))))
+    contact(base,"case","mesh",(0,0,0),mesh="case_profile")
+    for group,body in (("stand",base),(h,arm)):
+        for i,item in enumerate(contacts[group]):
+            if item["name"] not in ("shaft","sleeve"):
+                contact(body,f"{group}_{i}","box",item["pos"],item["half_size"])
+    contact(base,"post","cylinder",(.19,.062,.173),(.009,.161))
+    contact(arm,"elbow","cylinder",(.19,-.048,.154),(.015,.0105),quat=".70710678 0 .70710678 0")
+    contact(probe,"shaft","cylinder",(0,0,-.06),(.006,.06))
+    contact(probe,"cap","cylinder",(0,0,.019),(.009,.019))
+    contact(base,"cup_bottom","cylinder",(.19,-.078,.001),(.034,.001))
+
+    # Circumscribe inner diameters so the open bores remain unobstructed.
+    for body,name,y,z,ri,ro,height,count in ((arm,"seat",-.078,.154,.0065,.014,.012,16),
+                                            (arm,"sleeve",.062,.154,.0095,.017,.049,12),
+                                            (base,"cup",-.078,.046,.032,.034,.09,32)):
+        radius=(ri+ro)/2
+        for i in range(count):
+            a=math.tau*i/count
+            contact(body,f"{name}_{i}","box",(.19+radius*math.cos(a),y+radius*math.sin(a),z),
+                    ((ro-ri)/2,ro*math.tan(math.pi/count),height/2),
+                    quat=vec((math.cos(a/2),0,0,math.sin(a/2))))
+    for body,name,xyz in ((arm,"lift_pad",(.2025,-.058,.148)),(arm,"seat_top",(.19,-.078,.16)),
+                          (probe,"grip",(0,0,.019)),(probe,"tip",(0,0,-.12)),
+                          (base,"cup_mouth",(.19,-.078,.091))):
+        ET.SubElement(body,"site",name=name,pos=vec(xyz),group="4",size=".001")
+    path=HUB_EXPORT_DIR/"ph_meter.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lift_joint="arm_lift",lift_range_m=[0,.1],
+                electrode_joint="electrode_free",handle_sites=["lift_pad","grip"],
+                support_site="seat_top",sample_port_local_m=[.19,-.078,.054],
+                sample_port_state="fixed beaker mouth, electrode initially seated",
+                seat_bore_m=.013,shaft_diameter_m=.012,shaft_length_m=.12)
+
+
 contract={
     "schema":"sciencegym.mettler_s220_ph_meter.geometry_study.v1","device_type":"ph_meter",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -609,7 +681,8 @@ contract={
     "meter_group":"housing",
     "manual_source":"assets/mettler_s220_ph_meter_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation(),
+    "registration_status":"passive_electrode_handling_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

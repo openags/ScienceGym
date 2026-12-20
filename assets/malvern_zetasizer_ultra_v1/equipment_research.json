@@ -1,10 +1,10 @@
 {
   "schema": "sciencegym.equipment_research.v1",
   "commercial_model": "Malvern Panalytical Zetasizer Ultra",
-  "manufacturer": "TA Instruments (Waters)",
+  "manufacturer": "Malvern Panalytical",
   "device_type": "dls_zetasizer",
   "category": "Dynamic light scattering analyzer",
-  "verification_status": "manufacturer_envelope_and_interface_layout_only",
+  "verification_status": "manufacturer_envelope_and_manual_loading_sequence_with_estimated_contact_geometry",
   "official_specifications": {
     "width_depth_height_mm": [
       322,
@@ -24,7 +24,7 @@
       "url": "https://www.chim.unifi.it/upload/sub/ricerca/strumentaz/lista%20strumenti/ZetaSizer/Zetasizer%20Ultra-Pro%20basic%20user%20guide%20english.pdf",
       "sha256": "7e77403be8fa1812b693315f17b09b877ff3397037328c678e31a0725ac7e91b",
       "document": "Malvern Panalytical MAN0593-06-EN, 13 May 2021, Univ. Florence archive, Table 3.3, Figs.4.2,4.4,5.7, Tables 4.1-2",
-      "evidence": "Overall dimensions, physical cell access button and separate indicator, cell holder, removable cap storage, hinge, fill guide and vertical cell insertion."
+      "evidence": "PDF pp. 35, 39–40 and 51. The cell access button opens the lid. Push down to lock it. Insert the cell vertically in the prescribed orientation. The indicator is separate from the button."
     },
     {
       "url": "https://www.malvernpanalytical.com/en/products/product-range/zetasizer-range/zetasizer-advance-range/accessories/12-mm-square-polystyrene-cuvettes-dts0012/12-mm-square-polystyrene-cuvettes-dts0012",
@@ -33,16 +33,20 @@
   ],
   "interaction": {
     "controls": "One physical cell access button. Green strip under the button is a visual ready-state example. ZS Xplorer is external. No on-instrument display.",
-    "loading": "Hinged cover, square seat, cuvette and simplified storage blocks. Marks and tubing channel are illustrative only."
+    "loading": "Press ACCESS, insert the square cuvette vertically, release on the floor and press the lid closed. Reopen before extraction. The empty instrument is the default. loading_with_cell.xml includes an unsupported free cuvette above the lid sweep for an external gripper.",
+    "contact_model": "Two passive hinge joints with spring preload and a pair of contacting stops approximate the release and relock behavior. The actual catch geometry, spring rates, damping, masses and motion times are unknown. This equivalent mechanism is not a manufacturer drawing.",
+    "cell": "DTS0012 nominal exterior envelope. The open visual shell has a solid collision proxy for external handling only. Estimated empty mass 2.18 g."
   },
   "estimates_mm": {
     "assumed_cell_height": 45,
     "assumed_square_seat_width": 14,
     "wall_thickness": 1,
-    "hinge_open_angle_deg": 98
+    "seat_depth": 35,
+    "access_button_center_travel": 1.49
   },
+  "estimated_hinge_open_angle_deg": 98,
   "limitations": [
     "Local profiles and aperture are not dimensioned by the manual. Cuvette geometry uses the product nominal width as a test envelope. No fit guarantee.",
-    "No dynamic release, latch, clamp, safety interlocks, optics, fluid transfer, thermal or measurement simulation. Rear panel and electrical contacts are omitted."
+    "The holder has fixed guide walls. No active clamp, cell orientation detection, safety interlock, optics, fluid transfer, thermal or measurement simulation. Rear panel and electrical contacts are omitted."
   ]
 }

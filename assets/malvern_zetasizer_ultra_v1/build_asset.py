@@ -1,10 +1,11 @@
 """Zetasizer Ultra. MRK2351-01 p.10, MAN0593-06-EN figs.4.2, 4.4, 5.7.
-Only the overall dimensions are installation dimensions. Static geometry.
+Only the overall dimensions are installation dimensions. Passive loading study.
 """
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -23,7 +24,7 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=-.1225
-HINGES={'lid':(.055,.056,.025)}
+HINGES={'lid':(.055,.056,.025),'button':(.055,-.1575,.010)}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -147,7 +148,7 @@ ROOT_OBJ["device_type"] = "dls_zetasizer"
 
 
 groups={}
-for name in ["housing","lid","cell"]:
+for name in ["housing","lid","cell","button"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -494,7 +495,7 @@ bpy.ops.object.modifier_apply(modifier=cut.name)
 parts[g].remove(cutter)
 bpy.data.objects.remove(cutter,do_unlink=True)
 # Exterior boundaries only. Shoulder and corner radii remain visual estimates.
-contacts[g].extend([make_cbox("base",-.161,.161,-.2825,.2825,-.1225,S),
+contacts[g].extend([make_cbox("base",-.161,.161,-.2825,.2825,-.1225,S-.002),
     make_cbox("left",-.161,-.01,-.165,.06,S,.017),
     make_cbox("right",.12,.161,-.165,.06,S,.017),
     make_cbox("nose",-.161,.161,-.2825,-.165,S,.017),
@@ -520,8 +521,10 @@ for i in [-1,1]:
     x=X+i*.060
     shell(g,"rim",(x-.004,-.155,-.003),(x+.004,.059,.018),dark,.001)
 shell(g,"latch_panel",(-.01,-.197,.010),(.12,-.128,.019),panel,.002)
-shell(g,"latch_front",(-.009,-.195,.018),(.119,-.158,.024),panel,.002)
-shell(g,"access_button",(.020,-.185,.024),(.090,-.166,.027),stone,.003)
+for side,x0,x1,y0,y1 in [('left',-.009,.019,-.195,-.158),('right',.091,.119,-.195,-.158),
+                         ('front',.019,.091,-.195,-.188),('rear',.019,.091,-.165,-.158)]:
+    shell(g,"latch_"+side,(x0,y0,.018),(x1,y1,.024),panel,.0006)
+shell("button","access_cap",(.020,-.185,.024),(.090,-.166,.027),stone,.003)
 shell(g,"status_light",(.022,-.194,.024),(.088,-.191,.025),green,.0004,False)
 for x,y in [(.055,-.023),(.055,.017)]:
     box("storage",(.037,.032,.007),(x,y,.0005),black,.003,group=g)
@@ -543,14 +546,16 @@ box("red_label",(.019,.021,.0004),(.079,-.132,.0282),red,.00012,group=d)
 label("name","Zetasizer",(.045,-.132,.0285),.008,panel,(0,0,0),.0001,group=d)
 label("type","ULTRA",(.079,-.132,.0286),.004,white,(0,0,0),.0001,group=d)
 
-# Nominal DTS0012 square cell. Wall thickness and height are estimates.
+# Nominal DTS0012 square cell. Use the cell bottom as the local origin.
+HINGES[c]=(X,Y,S)
+groups[c].location=HINGES[c]
 shell(c,"bottom",(X-.006,Y-.006,S),(X+.006,Y+.006,S+.001),poly,.0001,False)
 for i in [-1,1]:
     x=X+i*.0055
     y=Y+i*.0055
     shell(c,"wall_x",(x-.0005,Y-.006,S+.001),(x+.0005,Y+.006,S+.045),poly,.0001,False)
     shell(c,"wall_y",(X-.005,y-.0005,S+.001),(X+.005,y+.0005,S+.045),poly,.0001,False)
-contacts[c].append(make_cbox("cuvette",X-.006,X+.006,Y-.006,Y+.006,S,S+.045))
+contacts[c].append(make_cbox("cuvette",-.006,.006,-.006,.006,0,.045))
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
 bpy.context.view_layer.update()
@@ -668,8 +673,87 @@ for name,objs in parts.items():
 
 
 
+def export_loading_model():
+    """Passive catch surrogate for the observed press-to-open, push-to-lock sequence."""
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    model=ET.Element("mujoco",model="zetasizer_ultra_loading")
+    ET.SubElement(model,"compiler",angle="radian",autolimits="true")
+    ET.SubElement(model,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(model,"asset")
+    world=ET.SubElement(model,"worldbody")
+    base=ET.SubElement(world,"body",name="zetasizer")
+    sensors=ET.SubElement(model,"sensor")
+
+    def parts_for(parent,group):
+        for part in submeshes[group]:
+            obj=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            ET.SubElement(parent,"geom",type="mesh",mesh=obj.stem,rgba=vec(part["rgba"]),
+                          group="2",mass="0",contype="0",conaffinity="0")
+        for i,item in enumerate(contacts[group]):
+            name=item["name"]
+            if name in ("clamp_side","clamp_end","rim","storage"):
+                name+=f"_{i}"
+            ET.SubElement(parent,"geom",name=name,type="box",pos=vec(item["pos"]),
+                          size=vec(item["half_size"]),group="3",rgba="0 0 0 0",
+                          solref=".0007 1",solimp=".999 .9999 .00001")
+
+    def site(body,name,pos):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".001",group="4",rgba="0 0 0 0")
+
+    parts_for(base,g)
+    site(base,"cell_seat",(X,Y,S))
+    site(base,"cell_mouth",(X,Y,.004))
+    # Two contact pins represent the catch only. Neither pin is an asserted
+    # production part. Button travel moves the stop clear of the lid edge.
+    for group,joint,axis,limit,k,rest,damping,mass,com,inertia,pin in [
+        (d,"lid_angle","-1 0 0",math.radians(98),.06,2.2,.017,.075,
+         (0,-.106,-.0015),(.000282,.000078,.000358),(-.023,-.21265,.001)),
+        ("button","access","1 0 0",.08,.15,-.04,.0014,.006,
+         (0,-.018,.0155),(.00000019,.00000246,.00000263),(-.023,0,.01716))]:
+        body=ET.SubElement(base,"body",name=group,pos=vec(HINGES[group]))
+        ET.SubElement(body,"joint",name=joint,type="hinge",axis=axis,range=vec((0,limit)),
+                      limited="true",stiffness=str(k),springref=str(rest),damping=str(damping),
+                      solreflimit=".0007 1",solimplimit=".999 .9999 .00001")
+        ET.SubElement(body,"inertial",mass=str(mass),pos=vec(com),diaginertia=vec(inertia))
+        parts_for(body,group)
+        ET.SubElement(body,"geom",name=group+"_catch",type="sphere",pos=vec(pin),size=".0007",
+                      group="3",rgba="0 0 0 0",friction=".08 .00001 .000001",
+                      solref=".0005 1",solimp=".999 .9999 .00001")
+        ET.SubElement(sensors,"jointpos",name=joint+"_rad",joint=joint)
+        if group==d:
+            site(body,"close_surface",(0,-.185,.003))
+        else:
+            site(body,"ACCESS",(0,-.018,.017))
+    # The empty instrument can accept an external cell. A separate fixture
+    # XML adds one free, open-top cuvette above the entire lid sweep.
+    def write(name):
+        ET.indent(model)
+        ET.ElementTree(model).write(HUB_EXPORT_DIR/name,encoding="utf-8",xml_declaration=True)
+
+    write("dls_zetasizer.xml")
+    cell=ET.SubElement(world,"body",name="DTS0012",pos=vec((X,Y,.26)))
+    ET.SubElement(cell,"freejoint",name="cell_free")
+    ET.SubElement(cell,"inertial",mass=".00218",pos="0 0 .02145",
+                  diaginertia="4.36e-7 4.36e-7 8.68e-8")
+    parts_for(cell,c)
+    site(cell,"cell_bottom",(0,0,0))
+    site(cell,"cell_grasp",(0,0,.040))
+    write("loading_with_cell.xml")
+    return dict(mjcf="dls_zetasizer.xml",loading_fixture_mjcf="loading_with_cell.xml",
+                passive=True,lid_joint="lid_angle",lid_sites=["close_surface"],
+                controls={"ACCESS":dict(press_joint="access",cap_site="ACCESS",
+                                        estimated_stroke_m=.00149,estimated_angle_rad=.08)},
+                sample_port_local_m=[X,Y,S],support_site="cell_seat",entry_site="cell_mouth",
+                insertion_axis=[0,0,-1],seat_width_m=.014,seat_depth_m=.035,
+                accessory="DTS0012 nominal exterior collision envelope, empty",
+                mechanism="Estimated passive catch and opening spring. Press ACCESS to open, push lid to re-engage.")
+
+
 contract={
-    "schema":"sciencegym.zetasizer.geometry_study.v1","device_type":"dls_zetasizer",
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"dls_zetasizer",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.322,.565,.245],
     "dimension_scope":"Zetasizer Ultra, closed, MRK2351-01 p.19 and MAN0593-06-EN Table 3.3.",
@@ -680,7 +764,8 @@ contract={
     "hinge":{"origin_m":HINGES[d],"axis":[-1,0,0],"open_rad":math.radians(98)},
     "button_surface_m":[X,-.1755,.027],"button_normal":[0,0,1],
     "cell_seat_m":[X,Y,S],"test_cell_m":[.012,.012,.045],
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "bottom_z_local_m":Z_BOTTOM,"operation_model":export_loading_model(),
+    "registration_status":"isolated_passive_loading_model"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
