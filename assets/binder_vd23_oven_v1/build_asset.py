@@ -667,6 +667,8 @@ make_hollow_frame("silicone_seal",.315,.315,-.1425,.1425,-.1425,.1425,.010,
 for sign in (-1,1):
     for y in (-.132,.083):
         make_cylinder("rail",.002,.245,(sign*.139,y,-.090),steel)
+        collision_boxes.append(make_cbox(f"rack_post_{sign}_{y}",sign*.139-.002,sign*.139+.002,
+                                          y-.002,y+.002,-.2125,.0325))
     for i in range(4):
         z=-.188+i*.051
         make_cylinder("rack_guide",.0018,.243,(sign*.126,-.022,z),steel,rot=front)
@@ -674,11 +676,13 @@ for sign in (-1,1):
             make_cylinder("guide_return",.0018,.014,(sign*.133,y,z),steel,rot=(0,math.pi/2,0))
         a,b=sorted([sign*.124,sign*.1425])
         collision_boxes.append(make_cbox("guide_%s_%s"%(i,sign),a,b,-.144,.100,z-.005,z+.005))
-    make_box("folded_edge",(.004,.249,.035),(sign*.119,-.021,-.119),alu)
-    make_box("contact_shoe",(.013,.242,.008),(sign*.127,-.021,-.1312),alu)
-slab("vacuum_oven_shelf_deck",(-.121,.121,-.147,.105,rack_top-.010,rack_top),alu,.001)
-make_box("expander_link",(.238,.012,.004),(0,-.131,-.122),steel)
-make_box("expander_tab",(.026,.014,.018),(0,-.133,-.114),dark)
+# Fig. 11: one removable deck with lateral wall contacts between the upright posts.
+rack_parts = {
+    "deck": slab("vacuum_oven_shelf_deck",(-.121,.121,-.147,.105,rack_top-.010,rack_top),alu,.001),
+    "rack_tab": make_box("expander_tab",(.026,.014,.018),(0,-.153,-.116),dark),
+}
+for sign, name in ((-1,"left_shoe"),(1,"right_shoe")):
+    rack_parts[name] = make_box(name,(.0215,.196,.026),(sign*.13175,-.021,-.119),alu,.0006)
 make_cylinder("rear_bore",.008,.0008,(0,.1208,-.123),black,rot=front)
 
 # Rear VD 23 (non-UL). Rear view left corresponds to positive world X.
@@ -873,9 +877,13 @@ def _export_group_objs(
     return submeshes, bmin, bmax
 
 
-static_subs, s_min, s_max = _export_group_objs(
-    STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
+case_subs, s_min, s_max = _export_group_objs(
+    [obj for obj in STATIC_PARTS if obj not in rack_parts.values()],
+    "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
 )
+rack_subs = {name: _export_group_objs([obj], name, Vector((0,0,0)), NORM_SCALE, HUB_EXPORT_DIR)[0]
+             for name,obj in rack_parts.items()}
+static_subs = case_subs + [part for parts in rack_subs.values() for part in parts]
 key_objects = {obj for parts in key_parts.values() for obj in parts}
 frame_subs, f_min, f_max = _export_group_objs(
     [obj for obj in DOOR_PARTS if obj != lever_obj and obj not in key_objects],
@@ -910,7 +918,8 @@ def export_loading_model():
     ET.SubElement(root, "compiler", angle="radian")
     ET.SubElement(root, "option", timestep=".0002", integrator="implicitfast")
     assets = ET.SubElement(root, "asset")
-    base = ET.SubElement(ET.SubElement(root, "worldbody"), "body", name="oven")
+    world = ET.SubElement(root, "worldbody")
+    base = ET.SubElement(world, "body", name="oven")
     sensors = ET.SubElement(root, "sensor")
     door = ET.SubElement(base, "body", name="door", pos=vec(HINGE_ORIGIN_1TO1))
     lever = ET.SubElement(door, "body", name="lever")
@@ -926,7 +935,27 @@ def export_loading_model():
     ET.SubElement(door, "inertial", mass="8.995", pos="-.241 -.008 .10", diaginertia=".37 .58 .215")
     ET.SubElement(lever, "inertial", mass=".16", pos=vec(grip), diaginertia=".00030 .00031 .000016")
     key_bodies = {key: ET.SubElement(door, "body", name="rd4_"+key) for key in key_parts}
-    visuals = [(base, static_subs), (door, frame_subs), (lever, lever_subs)]
+    # Only the rack's internal stroke relation is constrained. The oven and
+    # rack interact exclusively at physical contacts on the guides and walls.
+    rack = ET.SubElement(world, "body", name="expansion_rack")
+    ET.SubElement(rack, "freejoint", name="rack_pose")
+    rack_bodies = {"deck": rack}
+    linkage = ET.SubElement(root, "equality")
+    for name, axis in (("rack_tab","0 1 0"), ("left_shoe","1 0 0"), ("right_shoe","-1 0 0")):
+        body = rack_bodies[name] = ET.SubElement(rack, "body", name=name)
+        tab = name == "rack_tab"
+        ET.SubElement(body, "joint", name=name, type="slide", axis=axis,
+                      range="0 .020" if tab else "-.001 .009", frictionloss="3" if tab else "0",
+                      damping="8", solreflimit=".001 1", solreffriction=".001 1",
+                      solimpfriction=".999 .9999 .00001")
+        ET.SubElement(sensors,"jointpos",name=name+"_m",joint=name)
+        if not tab:
+            # Estimated compliant transmission. Pulling the tab to its stop
+            # demands a small overtravel, resisted by each real chamber wall.
+            ET.SubElement(linkage,"joint",joint1=name,joint2="rack_tab",
+                          polycoef="-.0005 .02 20 0 0",solref=".002 1",solimp=".5 .5 .001")
+    visuals = [(base, case_subs), (door, frame_subs), (lever, lever_subs)]
+    visuals.extend((rack_bodies[name],parts) for name,parts in rack_subs.items())
     visuals.extend((key_bodies[key], parts) for key, parts in key_subs.items())
     for parent, parts in visuals:
         for part in parts:
@@ -942,7 +971,12 @@ def export_loading_model():
                       solref=".001 1", solimp=".999 .9999 .00001", **attrs)
 
     for item in collision_boxes:
-        contact(base, item["name"], item["pos"], item["half_size"])
+        if item["name"] != "vacuum_oven_shelf_deck":
+            contact(base, item["name"], item["pos"], item["half_size"])
+    for name, obj in rack_parts.items():
+        geom = "vacuum_oven_shelf_deck" if name == "deck" else name+"_face"
+        contact(rack_bodies[name],geom,obj.location,tuple(obj.dimensions*.5),
+                mass={"deck":"1.55","rack_tab":".032"}.get(name,".18"))
     # Preserve the recessed 265 mm viewing pane and the clear gap behind the grip.
     for name, center, half in (
         ("door_head", (0, -.2125, .201), (.2615, .0325, .159)),
@@ -972,7 +1006,10 @@ def export_loading_model():
         ET.SubElement(body, "site", name=key, pos=vec(face), size=".0005", group="4")
         ET.SubElement(sensors, "jointpos", name=press+"_m", joint=press)
         controls[key] = dict(press_joint=press, cap_site=key, estimated_stroke_m=stroke)
-    for parent, name, pos in ((base, "shelf_top", SAMPLE_PORT_1TO1), (lever, "grip", grip),
+    for parent, name, pos in ((rack, "shelf_top", SAMPLE_PORT_1TO1),
+                              (rack_bodies["rack_tab"], "rack_push", (0,-.160,-.116)),
+                              (rack_bodies["rack_tab"], "rack_pull", (0,-.146,-.116)),
+                              (lever, "grip", grip),
                               (lever, "pull", grip + Vector((0,.0095,0))),
                               (lever, "push", grip - Vector((0,.0095,0))),
                               (door, "close_stile", Vector((-.231, -.245, -.206)) - HINGE_ORIGIN_1TO1)):
@@ -982,7 +1019,11 @@ def export_loading_model():
     path = HUB_EXPORT_DIR / "vacuum_oven.xml"
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
     return {"mjcf": path.name, "state": "unlatched, ambient pressure",
-            "joints": ["door_angle", "lever_angle"] + [c["press_joint"] for c in controls.values()],
+            "joints": ["door_angle", "lever_angle", "rack_pose", "rack_tab", "left_shoe", "right_shoe"]
+                      + [c["press_joint"] for c in controls.values()],
+            "expansion_rack": {"free_joint": "rack_pose", "push_site": "rack_push", "pull_site": "rack_pull",
+                               "push_to_release_m": .020, "initial_level_from_bottom": 2,
+                               "side_contacts": ["left_shoe_face", "right_shoe_face"]},
             "controls": controls, "handle_sites": ["grip", "pull", "push"],
             "lever_travel_estimate_rad": math.pi / 2, "shelf_site": "shelf_top",
             "door_close_site": "close_stile",

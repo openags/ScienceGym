@@ -80,7 +80,7 @@ All 49 builders export MuJoCo manipulation models alongside `articulation.json`.
 | IKA RCT basic | Two independently rotating, pressable knobs with spring return |
 | Eppendorf 5425 R | Passive safety lid and opposed tube holders; rotor lid removed |
 | METTLER TOLEDO XPR205 | Three sliding chamber windows and a load-bearing SmartGrid pan |
-| BINDER VD 23 | Hinged door, rotary handle, load-bearing shelf and five independent spring-return RD4 keys with displacement sensors; unlocked configuration, estimated key mechanics |
+| BINDER VD 23 | Hinged door, rotary handle, five spring-return RD4 keys and a removable expansion rack. Push its tab to release the lateral contacts; pull to clamp against the chamber walls. Estimated transmission and forces; door unlatched. |
 | Laurell WS-650 | Passive lid and sample chuck; front-loading access without suction |
 | Harrick PDC-32G-2 | Graspable hinged door and removable Pyrex sample tray |
 | Branson CPX2800H | Loose cover and suspended insert with two grips and a sample support in a dry tank |
