@@ -36,6 +36,26 @@ class PilotTests(unittest.TestCase):
         planner.verify_plan(self.plan)
         setup['ambient']=planner.ambient_action('inspect')
         self.rejects()
+    def test_witness_paint_lot_matches_its_own_finish(self):
+        lots=self.event('WITNESS_PREP')['parent_material_lots']
+        lots['W_white'][1]='black_paint_lot'
+        self.rejects()
+    def test_emitter_preparation_cannot_replace_cutting_the_witness(self):
+        self.plan['occurrences']=[e for e in self.plan['occurrences']
+            if not (e['operation_id']=='WITNESS_CUT' and e['payload_ids']==['W_white'])]
+        self.rejects()
+    def test_cannot_reuse_an_emitter_layer_for_a_same_color_witness(self):
+        runs={e['payload_ids'][0]:e for e in self.plan['occurrences'] if e['operation_id']=='COAT_RUN'}
+        self.assertIsNone(runs['W_white']['coating']['support'])
+        runs['W_white']['coat_iterations'][1]=runs['white']['coat_iterations'][1]
+        self.rejects()
+    def test_correct_color_support_cannot_excuse_the_wrong_can(self):
+        op=self.event('COAT_RUN')
+        op['coating']['can']='COLORMASTER_BLACK' if op['payload_ids']==['white'] else 'COLORMASTER_WHITE'
+        self.rejects()
+    def test_nozzle_press_cannot_replace_a_layer_application(self):
+        self.event('COAT_RUN')['coat_iterations'][0]['apply_step']='press_only'
+        self.rejects()
     def test_pe_staging_follows_the_tube_across_reassembly(self):
         setup=self.event('LAYOUT')
         self.assertEqual(self.event('EMITTER')['pe_slot'],setup['pe_slot'])

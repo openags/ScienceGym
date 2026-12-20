@@ -34,6 +34,23 @@ PE_STEPS = {
 }
 
 
+PAINT_CANDIDATES={'white':'K05150202','black':'K05160202'}
+COAT_PHASES=('COAT_LOAD','COAT_RUN','COAT_UNLOAD')
+
+
+def coating_job(payload):
+    color=payload.removeprefix('W_')
+    witness=payload.startswith('W_')
+    return dict(finish='flat '+color,can='COLORMASTER_'+color.upper(),paint_lot=color+'_paint_lot',
+                blank=payload if witness else 'COOLER_'+color.upper()+'__emitter_copper',
+                support=None if witness else 'COATING_FIXTURE__support_'+color)
+
+
+def layer_plan(payload):
+    return [dict(coat_index=i,layer_id=f'{payload}.top.{i}',apply_step='COAT_RUN.02',
+                 wait_step='COAT_RUN.03',record_kind='planned_suboccurrence') for i in (1,2,3)]
+
+
 def pe_slot(color):
     tube='COOLER_'+color.upper()+'__PE_support'
     return dict(tube=tube,wrap=tube+'_mylar',base='PE_STORAGE__base',
@@ -111,7 +128,7 @@ def initial_states():return {x['id']:copy.deepcopy(x) for x in read('initial_sta
 def witness_state(wid,parents):
     return {'id':wid,'location':'WS_STOCK','supported':True,'configuration':'witness_'+wid[2:],
             'assembly_revision':0,'qc_revision':None,'film_layers':0,'heater_output':False,
-            'probe_calibration':None,'parent_material_lots':parents,'specimen_ready':False}
+            'probe_calibration':None,'parent_material_lots':list(parents),'specimen_ready':False}
 
 def transition(states,event):
     """Advance expected symbolic state only. Evidence validation is not implemented."""
@@ -198,6 +215,10 @@ def compile_reference(order):
                'required_step_ids':required_steps(op,payload),**params}
         event['required_iteration_contracts']=copy.deepcopy(op.get('iteration_contracts',[]))
         if oid=='MOVE':event['required_step_ids']=[s['id'] for s in ops['MOVE']['reference_steps']]
+        if oid in COAT_PHASES:
+            event['coating']=coating_job(payload[0])
+            if oid=='COAT_RUN':
+                event['coat_iterations']=layer_plan(payload[0])
         if oid in PE_STEPS and oid!='RESET':
             event['pe_slot']=pe_slot(payload[0])
         transition(states,event);events.append(event)
@@ -207,7 +228,7 @@ def compile_reference(order):
         for oid in ('MACHINE_PARTS','FAB_LOAD','FAB_RUN','FAB_UNLOAD','COAT_LOAD'):emit(oid,[pid])
         # One COAT_RUN occurrence contains three apply/wait sub-occurrences;
         # do not repeat its complete three-coat procedure three times.
-        emit('COAT_RUN',[pid],coat_iterations=[{'coat_index':i,'apply_step':'COAT_RUN.02','wait_step':'COAT_RUN.03','record_kind':'planned_suboccurrence'} for i in (1,2,3)])
+        emit('COAT_RUN',[pid])
         for oid in ('COAT_UNLOAD','LAYOUT','BASE','EMITTER','FILM','SHIELD','REFLECTOR','ASSEMBLY_QC'):emit(oid,[pid])
     leaf='CALIBRATE';session='calibration'
     emit('CAL_BLOCK_PREP',block_id='CAL_BLOCK',hole_roles=['REF_RTD','TC_W','TC_B']+['TC_MAP_%d'%i for i in range(1,7)])
@@ -226,7 +247,7 @@ def compile_reference(order):
         states[wid]=witness_state(wid,parents[wid])
         emit('WITNESS_CUT',[wid])
         if material in ('white','black'):
-            emit('COAT_LOAD',[wid]);emit('COAT_RUN',[wid],coat_iterations=[{'coat_index':i,'apply_step':'COAT_RUN.02','wait_step':'COAT_RUN.03','record_kind':'planned_suboccurrence'} for i in (1,2,3)]);emit('COAT_UNLOAD',[wid])
+            emit('COAT_LOAD',[wid]);emit('COAT_RUN',[wid]);emit('COAT_UNLOAD',[wid])
         for instrument,station in [('UVVIS','WS_UVVIS'),('FTIR','WS_FTIR')]:
             config=instrument+'_hemispherical';emit('OPT_REFERENCE',station=station,instrument=instrument,configuration_id=config)
             for rep in range(order['optical_repeats']):
@@ -317,6 +338,8 @@ def verify_plan(plan):
     air_support=AIR_GRIP
     ambient_active=False
     weather_ready=False
+    prepared_blanks=set()
+    coat_next={pid:0 for pid in ('white','black','W_white','W_black')}
     tube_state={'white':'fabricated','black':'fabricated'}
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
@@ -422,9 +445,26 @@ def verify_plan(plan):
             for wid in event['witness_ids']:
                 require(wid not in states,'witness identity reused')
                 require(event.get('parent_material_lots',{}).get(wid),'missing witness material parents')
-                states[wid]=witness_state(wid,event['parent_material_lots'][wid])
-        if oid=='COAT_RUN':
-            require([x['coat_index'] for x in event['coat_iterations']]==[1,2,3],'three distinct coats required')
+                lots=event['parent_material_lots'][wid]
+                if wid in ('W_white','W_black'):
+                    require(sorted(lots)==sorted(['copper_stock_lot',coating_job(wid)['paint_lot']]),
+                            'witness copper or paint lot does not match assigned finish')
+                states[wid]=witness_state(wid,lots)
+        if oid in ('FAB_UNLOAD','WITNESS_CUT'):
+            for pid in event['payload_ids']:
+                if pid in coat_next:
+                    require((oid=='WITNESS_CUT')==pid.startswith('W_'),'wrong blank preparation route')
+                    prepared_blanks.add(pid)
+        if oid in COAT_PHASES:
+            targets=event['payload_ids']
+            require(len(targets)==1 and targets[0] in coat_next,'unknown coating target')
+            pid=targets[0]
+            require(pid in prepared_blanks,'missing preparation of this coating blank')
+            require(coat_next[pid]==COAT_PHASES.index(oid),'missing coating support, application or release')
+            require(event.get('coating')==coating_job(pid),'wrong can, finish, blank or backing for coating')
+            if oid=='COAT_RUN':
+                require(event.get('coat_iterations')==layer_plan(pid),'three distinct layers on the assigned face required')
+            coat_next[pid]+=1
         station=event['station_id']
         payload=tuple(event.get('payload_ids',[]))
         if oid=='MOVE':
@@ -479,6 +519,7 @@ def verify_plan(plan):
     require(not covered and lid_supports==lid_stands,'lid left off its stand')
     require(not ambient_active and air_support==AIR_GRIP,'ambient stream not stopped or air probe not retrieved')
     require(summaries==set(acquired),'missing optical summary')
+    require(all(n==len(COAT_PHASES) for n in coat_next.values()),'incomplete emitter or witness coating plan')
     maps=[e['branch_id'] for e in plan['occurrences'] if e['operation_id']=='MAP_LOG']
     require(sorted(maps)==sorted(['MAP_CLEAR_DAY','MAP_CLEAR_NIGHT','MAP_HAZY_NOON']),'missing or duplicated map condition')
     plateaus=[e for e in plan['occurrences'] if e['operation_id']=='PID_STEP']

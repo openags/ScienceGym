@@ -80,16 +80,93 @@
     },
     {
       "id": "coating",
-      "target_role": "emitter, masking, paint can and cap",
-      "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+      "target_role": "emitter or separate witness, masking, paint can and cap",
+      "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
       "tool_role": "edge fixture, masking tool and spray-can gripper",
-      "support_transition": "emitter remains on coating support during every coat and cure",
-      "preserve": "Protect optical face from gripper contact; retain the paint identity",
+      "support_transition": "retain each payload on its own support through all three coats and cure",
+      "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
       "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Spray can/nozzle, masking, coating support and compatible surface-preparation tools need geometry.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "COLORMASTER_WHITE",
+          "part_ids": [
+            "COLORMASTER_WHITE__body",
+            "COLORMASTER_WHITE__cap",
+            "COLORMASTER_WHITE__cap_top",
+            "COLORMASTER_WHITE__nozzle",
+            "COLORMASTER_WHITE__outlet"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "COLORMASTER_BLACK",
+          "part_ids": [
+            "COLORMASTER_BLACK__body",
+            "COLORMASTER_BLACK__cap",
+            "COLORMASTER_BLACK__cap_top",
+            "COLORMASTER_BLACK__nozzle",
+            "COLORMASTER_BLACK__outlet"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "COATING_FIXTURE",
+          "part_ids": [
+            "COATING_FIXTURE__base",
+            "COATING_FIXTURE__support_white",
+            "COATING_FIXTURE__support_black",
+            "COATING_FIXTURE__label_white",
+            "COATING_FIXTURE__label_black",
+            "COATING_FIXTURE__stop_white_0",
+            "COATING_FIXTURE__stop_white_1",
+            "COATING_FIXTURE__stop_white_2",
+            "COATING_FIXTURE__stop_black_0",
+            "COATING_FIXTURE__stop_black_1",
+            "COATING_FIXTURE__stop_black_2"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "COOLER_WHITE",
+          "part_ids": [
+            "COOLER_WHITE__emitter_copper"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "COOLER_BLACK",
+          "part_ids": [
+            "COOLER_BLACK__emitter_copper"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.",
+      "execution_qualified": false,
+      "paint": {
+        "source_ids": [
+          "SI",
+          "COLORMASTER_CATALOG"
+        ],
+        "paper_finish": "Krylon ColorMaster flat white or flat black",
+        "selected_skus": {
+          "white": "K05150202",
+          "black": "K05160202"
+        },
+        "sku_basis": "inferred_selection",
+        "layers_per_top_face": 3,
+        "lot_roles": {
+          "white_paint_lot": "allocation_card.lots.white_paint",
+          "black_paint_lot": "allocation_card.lots.black_paint"
+        },
+        "cap_state": "loosened and gravity seated",
+        "actuator": "EZ Touch conical tip, estimated travel",
+        "press_proves_deposition": false,
+        "witness_support_modeled": false,
+        "binding": "Match the can to the assigned finish. The corresponding backing and edge stops serve only the 50 mm copper emitter. A separate optical witness retains its own blank and needs its own fixture.",
+        "evidence": "Each layer requires its own face, lot, application and readiness record. Assess final coverage and cure separately."
+      }
     },
     {
       "id": "base",

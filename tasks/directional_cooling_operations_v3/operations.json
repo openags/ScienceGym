@@ -669,18 +669,18 @@
     },
     {
       "id": "COAT_LOAD",
-      "title": "Prepare and mask supported emitter disks for coating",
+      "title": "Prepare and mask a supported emitter or optical witness",
       "location_id": "WS_COATING",
       "kind": "hands_on",
       "operator_actions": [
-        "Inspect the fabricated copper disk and identify its intended white or black condition",
-        "Clean the supported disk using the selected compatible surface-preparation procedure",
-        "Mask the back and fixture contact region, then place the disk on a coating support",
-        "Read the Krylon product and color label and inspect the coating workspace"
+        "Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish",
+        "Clean the supported blank using the selected compatible surface-preparation procedure",
+        "Mask the rear and fixture contact region. Seat the emitter on its assigned backing between the stops or use a separately qualified witness fixture",
+        "Read the Krylon ColorMaster label, flat finish, color and lot and inspect the coating workspace"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
       "preconditions": [
-        "Emitter and qualified process known"
+        "Fabricated emitter or separately cut witness identified with its assigned finish"
       ],
       "postconditions": [
         "Coating identity bound"
@@ -704,7 +704,8 @@
       "execution_mode": "reconstructed_design_not_controller",
       "actor": "mobile_human_like_robot_operator",
       "manipulated_objects": [
-        "copper disk and coating lot"
+        "identified emitter disk or optical witness",
+        "paint lot and mask"
       ],
       "tools_or_interfaces": [
         "qualified coating fixture"
@@ -720,25 +721,25 @@
         {
           "id": "COAT_LOAD.01",
           "capability": "perception",
-          "action": "Inspect the fabricated copper disk and identify its intended white or black condition",
-          "completion_observation": "The disk identity, diameter, thickness and intended optical face are recorded",
+          "action": "Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish",
+          "completion_observation": "Payload identity, dimensions and intended optical face are recorded before choosing the support",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_LOAD"
         },
         {
           "id": "COAT_LOAD.02",
           "capability": "manipulation",
-          "action": "Clean the supported disk using the selected compatible surface-preparation procedure",
+          "action": "Clean the supported blank using the selected compatible surface-preparation procedure",
           "completion_observation": "The face is free of visible debris; process chemistry remains tied to its operating card",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_LOAD",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "The face is free of visible debris; process chemistry remains tied to its operating card"
@@ -747,26 +748,26 @@
         {
           "id": "COAT_LOAD.03",
           "capability": "manipulation",
-          "action": "Mask the back and fixture contact region, then place the disk on a coating support",
-          "completion_observation": "The top optical face is exposed and the disk is mechanically supported",
+          "action": "Mask the rear and fixture contact region. Seat the emitter on its assigned backing between the stops or use a separately qualified witness fixture",
+          "completion_observation": "The top optical face is exposed and the blank is mechanically supported",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_LOAD",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "The top optical face is exposed and the disk is mechanically supported"
+            "completion_evidence": "The top optical face is exposed and the blank is mechanically supported"
           }
         },
         {
           "id": "COAT_LOAD.04",
           "capability": "perception",
-          "action": "Read the Krylon product and color label and inspect the coating workspace",
+          "action": "Read the Krylon ColorMaster label, flat finish, color and lot and inspect the coating workspace",
           "completion_observation": "Selected coating matches the assigned condition; product-specific preparation inputs exist",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_LOAD"
@@ -786,20 +787,20 @@
       "location_id": "WS_COATING",
       "kind": "device_process",
       "operator_actions": [
-        "Prepare the identified spray can and remove its cap at the coating station",
-        "Aim and sweep the nozzle over the supported optical face using the selected coating card",
+        "Retain the identified can by its body and lift off the loosened cap to expose the EZ Touch tip",
+        "Aim the side outlet at the supported top face. Depress the tip, sweep according to the coating card and release the tip at the end of the pass",
         "Wait for the coating card's intercoat condition while retaining the part on its support",
         "Repeat the apply-and-wait body until three separately recorded coats have been applied",
         "Allow the final coating to meet the selected cure condition",
-        "Release the nozzle, replace the cap and return the can to its assigned storage"
+        "Verify the tip has returned, replace the cap and return the can to its assigned storage"
       ],
       "device_process": "Robot applies each coat; drying and curing are timed material processes with observed conditions",
       "preconditions": [
-        "Identified disk is masked and supported",
+        "Identified blank is masked and supported",
         "Correct paint can, coating workspace and qualified intercoat/cure inputs are available"
       ],
       "postconditions": [
-        "Three distinct coats and final cure condition have been observed for this disk"
+        "Three distinct coats and final cure condition have been observed for this blank"
       ],
       "depends_on": [
         "COAT_LOAD"
@@ -821,7 +822,7 @@
       "actor": "mobile_human_like_robot_operator",
       "manipulated_objects": [
         "paint can and cap",
-        "supported emitter disk",
+        "supported emitter disk or optical witness",
         "masking"
       ],
       "tools_or_interfaces": [
@@ -840,17 +841,17 @@
         {
           "id": "COAT_RUN.01",
           "capability": "manipulation",
-          "action": "Prepare the identified spray can and remove its cap at the coating station",
+          "action": "Retain the identified can by its body and lift off the loosened cap to expose the EZ Touch tip",
           "completion_observation": "The nozzle is accessible and the can remains identified with its color and lot",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_RUN",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "The nozzle is accessible and the can remains identified with its color and lot"
@@ -859,20 +860,20 @@
         {
           "id": "COAT_RUN.02",
           "capability": "manipulation",
-          "action": "Aim and sweep the nozzle over the supported optical face using the selected coating card",
-          "completion_observation": "One coat is applied to the intended face; spray motion is an inferred robot action",
+          "action": "Aim the side outlet at the supported top face. Depress the tip, sweep according to the coating card and release the tip at the end of the pass",
+          "completion_observation": "Record the layer against this face and paint lot. Actuation alone cannot establish deposition, coverage or thickness",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_RUN",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "One coat is applied to the intended face; spray motion is an inferred robot action"
+            "completion_evidence": "Record the layer against this face and paint lot. Actuation alone cannot establish deposition, coverage or thickness"
           }
         },
         {
@@ -895,24 +896,24 @@
           "id": "COAT_RUN.05",
           "capability": "device_process_or_wait",
           "action": "Allow the final coating to meet the selected cure condition",
-          "completion_observation": "Cure evidence belongs to this disk and coating batch",
+          "completion_observation": "Cure evidence belongs to this blank and coating batch",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_RUN"
         },
         {
           "id": "COAT_RUN.06",
           "capability": "manipulation",
-          "action": "Release the nozzle, replace the cap and return the can to its assigned storage",
+          "action": "Verify the tip has returned, replace the cap and return the can to its assigned storage",
           "completion_observation": "Coating equipment is left in its declared idle state",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_RUN",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "Coating equipment is left in its declared idle state"
@@ -7364,14 +7365,14 @@
     },
     {
       "id": "COAT_UNLOAD",
-      "title": "Unload and inspect cured coated emitter",
+      "title": "Inspect and release the cured emitter or optical witness",
       "location_id": "WS_COATING",
       "kind": "hands_on",
       "operator_actions": [
         "Inspect coating coverage, contamination, runs and damage under the declared lighting",
         "Remove masking without touching or peeling the optical face",
-        "Release the disk from its support and return it to the identified edge-supported carrier",
-        "Retain failed disks and select a new identified blank for replacement if needed"
+        "Release the coated blank from its support and return it to the identified edge-supported carrier",
+        "Retain failed blanks and select a new identified blank for replacement if needed"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
       "preconditions": [
@@ -7379,7 +7380,7 @@
         "Qualified cure and safe release true"
       ],
       "postconditions": [
-        "Coated emitter physically unloaded, inspected and identified"
+        "Coated blank inspected and returned to its own carrier with its original identity"
       ],
       "depends_on": [
         "COAT_RUN"
@@ -7400,8 +7401,8 @@
       "execution_mode": "reconstructed_design_not_controller",
       "actor": "mobile_human_like_robot_operator",
       "manipulated_objects": [
-        "coated emitter",
-        "service fixture"
+        "coated emitter or separately prepared witness",
+        "coating support"
       ],
       "tools_or_interfaces": [
         "supported output tray",
@@ -7433,11 +7434,11 @@
           "inference_id": "INF_COAT_UNLOAD",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "Backside attachment region is accessible and the optical face is intact"
@@ -7446,17 +7447,17 @@
         {
           "id": "COAT_UNLOAD.03",
           "capability": "manipulation",
-          "action": "Release the disk from its support and return it to the identified edge-supported carrier",
+          "action": "Release the coated blank from its support and return it to the identified edge-supported carrier",
           "completion_observation": "No unrecorded specimen substitution occurs",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_UNLOAD",
           "interaction": {
             "interface_id": "coating",
-            "target_role": "emitter, masking, paint can and cap",
-            "contact_region": "disk backside/edge, mask margin and nozzle actuator",
+            "target_role": "emitter or separate witness, masking, paint can and cap",
+            "contact_region": "backing, edge stops, mask margin, can body, removable cap and conical actuator",
             "tool_role": "edge fixture, masking tool and spray-can gripper",
-            "support_transition": "emitter remains on coating support during every coat and cure",
-            "preserve": "Protect optical face from gripper contact; retain the paint identity",
+            "support_transition": "retain each payload on its own support through all three coats and cure",
+            "preserve": "Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure",
             "recovery": "Release nozzle, retain disk and inspect coat before rework or replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "No unrecorded specimen substitution occurs"
@@ -7465,7 +7466,7 @@
         {
           "id": "COAT_UNLOAD.04",
           "capability": "planning",
-          "action": "Retain failed disks and select a new identified blank for replacement if needed",
+          "action": "Retain failed blanks and select a new identified blank for replacement if needed",
           "completion_observation": "Replacement consumes a new allocation and does not erase the failed attempt",
           "basis": "reconstruction_inference",
           "inference_id": "INF_COAT_UNLOAD"

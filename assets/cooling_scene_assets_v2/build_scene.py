@@ -21,6 +21,7 @@ from ambient_probe import build_ambient
 from hobo_u30 import build_logger
 from khr_heaters import build_heaters
 from pe_storage import build_storage
+from coating_station import build_station
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -406,6 +407,7 @@ build_ambient(globals(),(1.92,1.54))
 build_logger(globals(),(2.48,1.54,.30))
 build_heaters(globals(),(1.74,.68))
 build_storage(globals(),(.53,.38,0))
+build_station(globals(),(-.14,.42))
 usb_tc((.08,.74,0))
 bath((.53,1.03,0))
 exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())

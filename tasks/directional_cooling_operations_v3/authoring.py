@@ -67,24 +67,24 @@ DETAIL = {
         ("P", "Measure thickness and compare the cut path and mounting endpoints with the job drawing", "Inspection records measured deviations and rejects mismatched geometry"),
     ],
     "COAT_LOAD": [
-        ("P", "Inspect the fabricated copper disk and identify its intended white or black condition", "The disk identity, diameter, thickness and intended optical face are recorded"),
-        ("M", "Clean the supported disk using the selected compatible surface-preparation procedure", "The face is free of visible debris; process chemistry remains tied to its operating card"),
-        ("M", "Mask the back and fixture contact region, then place the disk on a coating support", "The top optical face is exposed and the disk is mechanically supported"),
-        ("P", "Read the Krylon product and color label and inspect the coating workspace", "Selected coating matches the assigned condition; product-specific preparation inputs exist"),
+        ("P", "Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish", "Payload identity, dimensions and intended optical face are recorded before choosing the support"),
+        ("M", "Clean the supported blank using the selected compatible surface-preparation procedure", "The face is free of visible debris; process chemistry remains tied to its operating card"),
+        ("M", "Mask the rear and fixture contact region. Seat the emitter on its assigned backing between the stops or use a separately qualified witness fixture", "The top optical face is exposed and the blank is mechanically supported"),
+        ("P", "Read the Krylon ColorMaster label, flat finish, color and lot and inspect the coating workspace", "Selected coating matches the assigned condition; product-specific preparation inputs exist"),
     ],
     "COAT_RUN": [
-        ("M", "Prepare the identified spray can and remove its cap at the coating station", "The nozzle is accessible and the can remains identified with its color and lot"),
-        ("M", "Aim and sweep the nozzle over the supported optical face using the selected coating card", "One coat is applied to the intended face; spray motion is an inferred robot action"),
+        ("M", "Retain the identified can by its body and lift off the loosened cap to expose the EZ Touch tip", "The nozzle is accessible and the can remains identified with its color and lot"),
+        ("M", "Aim the side outlet at the supported top face. Depress the tip, sweep according to the coating card and release the tip at the end of the pass", "Record the layer against this face and paint lot. Actuation alone cannot establish deposition, coverage or thickness"),
         ("X", "Wait for the coating card's intercoat condition while retaining the part on its support", "Elapsed time and observed readiness are recorded; no unreported duration is invented"),
         ("D", "Repeat the apply-and-wait body until three separately recorded coats have been applied", "Exactly three coats are accounted for, rather than one event labeled three coats"),
-        ("X", "Allow the final coating to meet the selected cure condition", "Cure evidence belongs to this disk and coating batch"),
-        ("M", "Release the nozzle, replace the cap and return the can to its assigned storage", "Coating equipment is left in its declared idle state"),
+        ("X", "Allow the final coating to meet the selected cure condition", "Cure evidence belongs to this blank and coating batch"),
+        ("M", "Verify the tip has returned, replace the cap and return the can to its assigned storage", "Coating equipment is left in its declared idle state"),
     ],
     "COAT_UNLOAD": [
         ("P", "Inspect coating coverage, contamination, runs and damage under the declared lighting", "Acceptance or rejection is recorded without assigning literature optical properties"),
         ("M", "Remove masking without touching or peeling the optical face", "Backside attachment region is accessible and the optical face is intact"),
-        ("M", "Release the disk from its support and return it to the identified edge-supported carrier", "No unrecorded specimen substitution occurs"),
-        ("D", "Retain failed disks and select a new identified blank for replacement if needed", "Replacement consumes a new allocation and does not erase the failed attempt"),
+        ("M", "Release the coated blank from its support and return it to the identified edge-supported carrier", "No unrecorded specimen substitution occurs"),
+        ("D", "Retain failed blanks and select a new identified blank for replacement if needed", "Replacement consumes a new allocation and does not erase the failed attempt"),
     ],
     "LAYOUT": [
         ("P", "Read the fabricated-part and coated-emitter identities at the assembly station", "Required parts and their inspections are present"),
@@ -507,12 +507,19 @@ def main():
         if ident=='LAYOUT':
             op['manipulated_objects']+=['cut PE tube','foam layers','aluminized Mylar']
             op['tools_or_interfaces']+=['foil attachment tool','labeled PE staging rack']
-        if ident=='COAT_LOAD':op['title']='Prepare and mask supported emitter disks for coating'
+        if ident=='COAT_LOAD':
+            op.update(title='Prepare and mask a supported emitter or optical witness',
+                preconditions=['Fabricated emitter or separately cut witness identified with its assigned finish'],
+                manipulated_objects=['identified emitter disk or optical witness','paint lot and mask'])
+        if ident=='COAT_UNLOAD':
+            op.update(title='Inspect and release the cured emitter or optical witness',
+                manipulated_objects=['coated emitter or separately prepared witness','coating support'],
+                postconditions=['Coated blank inspected and returned to its own carrier with its original identity'])
         if ident=='COAT_RUN':
             op.update(title='Apply three coats and observe cure',
-                preconditions=['Identified disk is masked and supported','Correct paint can, coating workspace and qualified intercoat/cure inputs are available'],
-                postconditions=['Three distinct coats and final cure condition have been observed for this disk'],
-                manipulated_objects=['paint can and cap','supported emitter disk','masking'],
+                preconditions=['Identified blank is masked and supported','Correct paint can, coating workspace and qualified intercoat/cure inputs are available'],
+                postconditions=['Three distinct coats and final cure condition have been observed for this blank'],
+                manipulated_objects=['paint can and cap','supported emitter disk or optical witness','masking'],
                 tools_or_interfaces=['spray nozzle','coating fixture','timer and cure inspection'])
     from manipulation_refinement import refine
     ops = refine(ops)

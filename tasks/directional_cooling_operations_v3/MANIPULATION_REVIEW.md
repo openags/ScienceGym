@@ -213,36 +213,36 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 ## COAT LOAD
 
-**Prepare and mask supported emitter disks for coating**
+**Prepare and mask a supported emitter or optical witness**
 
 Station: `WS_COATING`. Prerequisites: MACHINE_PARTS.
 
 Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
-- **COAT_LOAD.01 · perception** — Inspect the fabricated copper disk and identify its intended white or black condition
+- **COAT_LOAD.01 · perception** — Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
-  Completion observation: The disk identity, diameter, thickness and intended optical face are recorded
-- **COAT_LOAD.02 · manipulation** — Clean the supported disk using the selected compatible surface-preparation procedure
+  Completion observation: Payload identity, dimensions and intended optical face are recorded before choosing the support
+- **COAT_LOAD.02 · manipulation** — Clean the supported blank using the selected compatible surface-preparation procedure
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
   Completion observation: The face is free of visible debris; process chemistry remains tied to its operating card
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
-- **COAT_LOAD.03 · manipulation** — Mask the back and fixture contact region, then place the disk on a coating support
+- **COAT_LOAD.03 · manipulation** — Mask the rear and fixture contact region. Seat the emitter on its assigned backing between the stops or use a separately qualified witness fixture
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
-  Completion observation: The top optical face is exposed and the disk is mechanically supported
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Completion observation: The top optical face is exposed and the blank is mechanically supported
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
-- **COAT_LOAD.04 · perception** — Read the Krylon product and color label and inspect the coating workspace
+- **COAT_LOAD.04 · perception** — Read the Krylon ColorMaster label, flat finish, color and lot and inspect the coating workspace
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
   Completion observation: Selected coating matches the assigned condition; product-specific preparation inputs exist
 
 **Unresolved interaction geometry:**
 
-- `coating`: Spray can/nozzle, masking, coating support and compatible surface-preparation tools need geometry.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## COAT RUN
 
@@ -252,19 +252,19 @@ Station: `WS_COATING`. Prerequisites: COAT_LOAD.
 
 Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
-- **COAT_RUN.01 · manipulation** — Prepare the identified spray can and remove its cap at the coating station
+- **COAT_RUN.01 · manipulation** — Retain the identified can by its body and lift off the loosened cap to expose the EZ Touch tip
   Basis: `reconstruction_inference` · `INF_COAT_RUN`.
   Completion observation: The nozzle is accessible and the can remains identified with its color and lot
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
-- **COAT_RUN.02 · manipulation** — Aim and sweep the nozzle over the supported optical face using the selected coating card
+- **COAT_RUN.02 · manipulation** — Aim the side outlet at the supported top face. Depress the tip, sweep according to the coating card and release the tip at the end of the pass
   Basis: `reconstruction_inference` · `INF_COAT_RUN`.
-  Completion observation: One coat is applied to the intended face; spray motion is an inferred robot action
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Completion observation: Record the layer against this face and paint lot. Actuation alone cannot establish deposition, coverage or thickness
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
 - **COAT_RUN.03 · device_process_or_wait** — Wait for the coating card's intercoat condition while retaining the part on its support
   Basis: `reconstruction_inference` · `INF_COAT_RUN`.
@@ -274,18 +274,18 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
   Completion observation: Exactly three coats are accounted for, rather than one event labeled three coats
 - **COAT_RUN.05 · device_process_or_wait** — Allow the final coating to meet the selected cure condition
   Basis: `reconstruction_inference` · `INF_COAT_RUN`.
-  Completion observation: Cure evidence belongs to this disk and coating batch
-- **COAT_RUN.06 · manipulation** — Release the nozzle, replace the cap and return the can to its assigned storage
+  Completion observation: Cure evidence belongs to this blank and coating batch
+- **COAT_RUN.06 · manipulation** — Verify the tip has returned, replace the cap and return the can to its assigned storage
   Basis: `reconstruction_inference` · `INF_COAT_RUN`.
   Completion observation: Coating equipment is left in its declared idle state
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
 
 **Unresolved interaction geometry:**
 
-- `coating`: Spray can/nozzle, masking, coating support and compatible surface-preparation tools need geometry.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## LAYOUT
 
@@ -2200,7 +2200,7 @@ Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8; E_SOLAR: Methods: Solar
 
 ## COAT UNLOAD
 
-**Unload and inspect cured coated emitter**
+**Inspect and release the cured emitter or optical witness**
 
 Station: `WS_COATING`. Prerequisites: COAT_RUN.
 
@@ -2212,24 +2212,24 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 - **COAT_UNLOAD.02 · manipulation** — Remove masking without touching or peeling the optical face
   Basis: `reconstruction_inference` · `INF_COAT_UNLOAD`.
   Completion observation: Backside attachment region is accessible and the optical face is intact
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
-- **COAT_UNLOAD.03 · manipulation** — Release the disk from its support and return it to the identified edge-supported carrier
+- **COAT_UNLOAD.03 · manipulation** — Release the coated blank from its support and return it to the identified edge-supported carrier
   Basis: `reconstruction_inference` · `INF_COAT_UNLOAD`.
   Completion observation: No unrecorded specimen substitution occurs
-  Contact: disk backside/edge, mask margin and nozzle actuator. Tool: edge fixture, masking tool and spray-can gripper.
-  Support: emitter remains on coating support during every coat and cure.
-  Preserve: Protect optical face from gripper contact; retain the paint identity.
+  Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
+  Support: retain each payload on its own support through all three coats and cure.
+  Preserve: Protect the optical face and preserve paint lot and layer identity. A press cannot establish coverage or cure.
   Recovery: Release nozzle, retain disk and inspect coat before rework or replacement.
-- **COAT_UNLOAD.04 · planning** — Retain failed disks and select a new identified blank for replacement if needed
+- **COAT_UNLOAD.04 · planning** — Retain failed blanks and select a new identified blank for replacement if needed
   Basis: `reconstruction_inference` · `INF_COAT_UNLOAD`.
   Completion observation: Replacement consumes a new allocation and does not erase the failed attempt
 
 **Unresolved interaction geometry:**
 
-- `coating`: Spray can/nozzle, masking, coating support and compatible surface-preparation tools need geometry.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## FIXED QC
 

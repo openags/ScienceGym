@@ -41,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_actuation_cannot_replace_deposition_evidence(self):
+        paint=next(i for i in self.interfaces['interfaces'] if i['id']=='coating')['paint']
+        paint['press_proves_deposition']=True
+        self.rejects()
     def test_heater_pair_cannot_share_a_single_emitter(self):
         mount=next(i for i in self.interfaces['interfaces'] if i['id']=='heater')['attachment']
         mount['pairs']['black']['emitter']=mount['pairs']['white']['emitter']

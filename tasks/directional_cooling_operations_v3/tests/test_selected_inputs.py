@@ -39,6 +39,10 @@ class SelectedInputs(unittest.TestCase):
             if mutation=='channels':p['cards']['calibration_card']['probe_to_channel_map']['value']['TC_B']=0
             else:p['cards']['fabrication_card']['actual_dimensions']['value'][{'bore':'RTD_bore_mm','heater':'heater_diameter_mm'}[mutation]]=6 if mutation=='bore' else 50
             with self.subTest(mutation=mutation),self.assertRaises(episode_inputs.InputError):episode_inputs.validate(p)
+    def test_one_pass_cannot_replace_three_coats(self):
+        self.profile['cards']['fabrication_card']['coating_cure']['value']['coat_count']=1
+        with self.assertRaises(episode_inputs.InputError):
+            episode_inputs.validate(self.profile)
     def test_unresolved_heater_cannot_be_marked_installed(self):
         mount=self.profile['cards']['heater_card']['mount_receipt']['value']
         self.assertIsNone(mount['receipt'])

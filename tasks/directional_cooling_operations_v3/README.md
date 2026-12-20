@@ -52,11 +52,15 @@ USB-TC channel/polarity/transition requirements, and seven source-related therma
 map locations. It corrects angular-reference ordering and supplies block drilling,
 bath filling, reference/sample exchanges and supported underside access.
 
-Of the 33 interfaces in `interaction_contracts.json`, 26 have partial named
-geometry and 7 still lack geometry. Interaction qualification remains open.
+Of the 33 interfaces in `interaction_contracts.json`, 27 have partial named
+geometry and 6 still lack geometry. Interaction qualification remains open.
 The five-port U30-NRC is a reconstruction choice. The U30 logs four weather
 channels every five minutes. The shielded P-L air probe has a separate stream
 whose readout and sampling interval remain unknown.
+
+The two ColorMaster cans are catalog selections with loosened caps. The backing
+seats fit emitter disks only. Each layer requires separate evidence of application.
+Pressing the tip cannot establish coverage, thickness or cure.
 
 The two KHR-2/2-P heaters remain on separate supports. Attachment is blocked
 at `HEATER_ATTACH.07`. The 50.8 mm nominal outline overhangs the 50 mm

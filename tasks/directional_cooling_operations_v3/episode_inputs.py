@@ -51,7 +51,12 @@ def validate(profile):
             and set(angles)==set(ANGLES_DEG),'The complete optical card needs all reported incidence angles')
     require(optical['polarizations'] in (['s','p'],['p','s']),
             'Specify s and p relative to the plane of incidence, not mechanical dial settings')
-    geometry=values['fabrication_card']['actual_dimensions']
+    fabrication=values['fabrication_card']
+    emitter=fabrication['part_manifest']['copper_emitter']
+    require(emitter['coat_count']==fabrication['coating_cure']['coat_count']==3
+            and set(emitter['coat_options'])=={'flat_white','flat_black'},
+            'Emitter and coating card must preserve three flat white or flat black coats')
+    geometry=fabrication['actual_dimensions']
     require(geometry['RTD_bore_mm']>6.35,'Commercial RTD cannot fit the selected bore')
     require(abs(geometry['heater_diameter_mm']-50.8)<1e-8,'Commercial heater was silently resized')
     unresolved=values['geometry_card']['selected_geometry_and_unresolved_conflict_record']

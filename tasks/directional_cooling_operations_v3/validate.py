@@ -130,6 +130,20 @@ def validate():
           and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
           and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
           'air probe identity or mechanical support differs from the selected fixture')
+    paint=next(i['paint'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='coating')
+    stations=ray_receipt['coating_checks']
+    check(len(stations)==2 and 'COLORMASTER_CATALOG' in probes['COATING']['researched_source_ids'],
+          'missing coating support or catalog')
+    for color in paint['selected_skus']:
+        job=planner.coating_job(color)
+        row=next((r for r in stations if r['root']==job['can']),None)
+        check(row and row['blank']==job['blank'] and row['support']==job['support']
+              and row['label']=='COATING_FIXTURE__label_'+color
+              and all(row[k]==job['can']+'__'+k for k in ('body','cap','nozzle','outlet'))
+              and abs(row['diameter_m']-.05)<1e-5 and abs(row['thickness_m']-.0005)<1e-5
+              and row['supported_geometry'] and 0<row['backing_radius_m']<.025
+              and min(row['cap_clearance_m'],row['fixture_clearance_m'])>0,
+              'incomplete coating geometry for '+color)
     slots=planner.read('interaction_contracts')['pe_staging']['slots']
     rack=ray_receipt['pe_storage_checks']
     check(len(rack)==2 and {r['tube'] for r in rack}=={s['tube'] for s in slots.values()},'missing PE tube')

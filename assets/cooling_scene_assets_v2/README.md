@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 962 named parts across 20 assemblies.
+The current Blender build contains 1009 named parts across 23 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -21,7 +21,7 @@ The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
-`geometry/khr_heaters.xml` and `geometry/pe_storage.xml`.
+`geometry/khr_heaters.xml`, `geometry/pe_storage.xml` and `geometry/coating_station.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -31,6 +31,25 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Selected ColorMaster cans with removable loose caps and copper-backed coating supports](../../docs/instruments/cooling-coating.png)
+
+Supplementary Note 2 identifies Krylon ColorMaster flat white and black
+for three coats on the 50 × 0.5 mm copper disks. The [Krylon catalogue,
+pp. 12 and 57](https://images.orgill.com/weblarge/10023/Krylon_3942_Catalog.pdf#page=12)
+lists 51502 and 51602 with EZ Touch conical tips. These 12 oz cans are
+candidate products. The can dimensions, masses, nozzle spring and 2.2 mm
+travel are estimates. The two labeled stands are reconstruction fixtures.
+Each supports the copper backside and leaves the optical face clear.
+
+```sh
+python assets/cooling_scene_assets_v2/coating_station.py --exercise-coating
+```
+
+Opposed pads lift the already loosened caps. Separate probes press and
+release the exposed nozzles before the pads reseat the caps.
+`evidence/coating.json` records contact loads, motion and copper support.
+The exercise excludes latch release, spraying, coating quality and disk transfer.
 
 ![A PE support tube on the labeled staging rack beside a vacant locating post](../../docs/instruments/cooling-pe-storage.png)
 

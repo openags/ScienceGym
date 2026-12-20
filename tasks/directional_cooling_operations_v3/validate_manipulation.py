@@ -17,6 +17,18 @@ RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
 LID_PARTS = ('baseline_lid','aperture_plate','lid_stand')
+COATING_CANS = ('body','cap','cap_top','nozzle','outlet')
+COATING_PARTS = [
+    (['COLORMASTER_WHITE','COLORMASTER_BLACK'], COATING_CANS),
+    (['COATING_FIXTURE'], ('base','support_white','support_black','label_white','label_black',
+                           *(f'stop_{color}_{i}' for color in ('white','black') for i in range(3)))),
+    (['COOLER_WHITE','COOLER_BLACK'], ['emitter_copper'])]
+
+
+def coating_part_ids():
+    return {root+'__'+p for roots,names in COATING_PARTS for root in roots for p in names}
+
+
 HEATER_ROOTS = ('KHR_2_2_P_WHITE','KHR_2_2_P_BLACK')
 HEATER_PARTS = ('foil','lead_exit','lead_a','lead_b','support')
 WEATHER_ROOT = 'HOBO_U30_NRC'
@@ -74,6 +86,7 @@ def checked_scene_parts():
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
     required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
     required.update(air_part_ids())
+    required.update(coating_part_ids())
     for color in ('white','black'):
         required.update(planner.pe_slot(color).values())
     required.update(WEATHER_ROOT+'__'+name for name in WEATHER_PARTS)
@@ -125,6 +138,13 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
     check(staging['slots']=={c:planner.pe_slot(c) for c in ('white','black')}
           and all(pid in partbyid for slot in staging['slots'].values() for pid in slot.values()),
           'missing labeled PE support or wrong tube')
+    coat=byid['coating']
+    check({p for v in coat['asset_variants'] for p in v['part_ids']}==coating_part_ids(),
+          'incomplete spray can or emitter backing')
+    spray=coat['paint']
+    check(spray['sku_basis']=='inferred_selection' and spray['selected_skus']==planner.PAINT_CANDIDATES
+          and not spray['press_proves_deposition'] and not spray['witness_support_modeled']
+          and spray['layers_per_top_face']==3, 'unjustified coating or specimen claim')
     heater=byid['heater']
     check({p for v in heater['asset_variants'] for p in v['part_ids']}==
           {root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS},

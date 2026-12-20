@@ -1,10 +1,10 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS
 import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
-from planner import PE_STEPS, pe_slot
+from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES
 
 HERE = Path(__file__).resolve().parent
 ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
@@ -24,6 +24,7 @@ def write(name, value, base=HERE):
 # A geometry selection is a review link, not an executable grasp binding.
 COOLERS = ['COOLER_WHITE', 'COOLER_BLACK', 'COOLER_FIXED_BAND', 'COOLER_THERMAL_MAP']
 SELECT = {
+    'coating': COATING_PARTS,
     'base': [(COOLERS, ['acrylic_base', 'foam_1', 'foam_2'])],
     'emitter': [(COOLERS, ['emitter_copper', 'PE_support'])],
     'film': [(COOLERS, ['film_spacer', 'cover_lower', 'cover_upper'])],
@@ -57,7 +58,7 @@ MISSING = {
     'stock': 'Stock rack, trays, unfinished blanks and replacement inventory need geometry.',
     'cutting': 'Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.',
     'machine_ui': 'Water-jet model and actual control interface are unselected.',
-    'coating': 'Spray can/nozzle, masking, coating support and compatible surface-preparation tools need geometry.',
+    'coating': 'Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.',
     'base': 'Exact framing fastener and jig interfaces remain inferred.',
     'emitter': 'Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.',
     'film': 'Ring jig, attachment tooling and membrane load-bearing qualification are absent.',
@@ -110,6 +111,14 @@ def build():
         diameter_m=.00635, probe_length_m=.1524, source_ids=['OMEGA_PL','OMEGA_PL_ORDER'],
         support='AMBIENT_FIXTURE__support_fork', grip='AMBIENT_RTD__tail_grip',
         mounting_basis='inferred_selection', thread_engaged=False, readout=None, cadence_s=None)
+    byid['coating']['paint']=dict(
+        source_ids=['SI','COLORMASTER_CATALOG'], paper_finish='Krylon ColorMaster flat white or flat black',
+        selected_skus=PAINT_CANDIDATES, sku_basis='inferred_selection', layers_per_top_face=3,
+        lot_roles={'white_paint_lot':'allocation_card.lots.white_paint','black_paint_lot':'allocation_card.lots.black_paint'},
+        cap_state='loosened and gravity seated', actuator='EZ Touch conical tip, estimated travel',
+        press_proves_deposition=False, witness_support_modeled=False,
+        binding='Match the can to the assigned finish. The corresponding backing and edge stops serve only the 50 mm copper emitter. A separate optical witness retains its own blank and needs its own fixture.',
+        evidence='Each layer requires its own face, lot, application and readiness record. Assess final coverage and cure separately.')
     byid['heater']['attachment']=dict(
         pairs={color:dict(root='KHR_2_2_P_'+color.upper(),emitter='COOLER_'+color.upper()+'__emitter_copper')
                for color in ('white','black')},

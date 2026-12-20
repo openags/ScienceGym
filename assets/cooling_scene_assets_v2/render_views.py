@@ -9,6 +9,7 @@ from interaction_geometry import BUILD
 from hobo_u30 import LOGGER, open_for_render
 from khr_heaters import HEATERS
 from pe_storage import RACK, tube_id
+from coating_station import CANS,STATION,BLANK_Y,SEAT,SUPPORT_TOP,can_id
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -24,6 +25,7 @@ VIEWS=[
  ('hobo_ports',[LOGGER],(2.535,.98,.062),(2.432,1.49,.39),.39),
  ('heater_edges',list(HEATERS),(1.65,.50,.34),(1.777,.68,.008),.234),
  ('pe_storage',[RACK],(.71,-.10,.51),(.53,.38,.032),.405),
+ ('coating',[can_id(c) for c in CANS]+[STATION],(.035,-.32,.417),(-.14,.37,.084),.411),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
  ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),
@@ -81,6 +83,22 @@ def render(selected=()):
             if o.parent:o.hide_render=o.parent.name not in roots
         camera.location=pos;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
         temporary=thermal_section(scene) if name=='thermal_map' else []
+        if name=='coating':
+            # Inspection arrangement. The master scene keeps both original disks in place.
+            floor=scene.objects['presentation_floor']
+            closed=[(floor,floor.matrix_basis.copy())]
+            floor.location.z=-floor.dimensions.z/2
+            for suffix in ('cap','cap_top'):
+                obj=scene.objects[can_id('black')+'__'+suffix]
+                closed.append((obj,obj.matrix_basis.copy()))
+                obj.location+=Vector((-CANS['black'],-.019,-SEAT))
+            for color,x in CANS.items():
+                disk=scene.objects['COOLER_'+color.upper()+'__emitter_copper'].copy()
+                scene.collection.objects.link(disk)
+                disk.parent=scene.objects[STATION]
+                disk.location=(x,BLANK_Y,SUPPORT_TOP+disk.dimensions.z/2)
+                disk.hide_render=False
+                temporary.append(disk)
         if name=='pe_storage':
             # One occupied and one empty slot to expose the seating geometry.
             pin=scene.objects[RACK+'__locator_white']
@@ -107,7 +125,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name=='hobo_ports':
+        if name in ('hobo_ports','coating'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:
