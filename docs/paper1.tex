@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,booktabs,tabularx,graphicx}
+\graphicspath{{../docs/}{docs/}{../../ScienceGym/docs/}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={ScienceGym: Agent-Built Laboratories for Embodied Scientific Experimentation},pdfauthor={ScienceGym Research Team}}
+\setlength{\emergencystretch}{2em}
+\title{ScienceGym: Agent-Built Laboratories for Embodied Scientific Experimentation}
+\author{ScienceGym Research Team}
+\date{Working manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scientific papers describe experiments at a level that presumes human expertise in handling specimens, selecting fixtures and operating instruments. ScienceGym turns these descriptions into structured tasks and simulated laboratories through two cooperating groups of agents. Experiment builders reconstruct source-linked procedures, mechanical interfaces and acceptance conditions. Research agents develop and execute policies, returning task and model defects to the builders. The benchmark is therefore an output of the construction process as well as a setting for policy evaluation. We describe 44 static task families and a library of commercial instrument reconstructions, including 14 implemented manipulation models. A continuous 12-stage FTIR procedure, motivated by Bhatia et al.~\cite{bhatia2018cooling}, provides the embodied evaluation case for a Unitree G1 with two Dex3 hands. It combines tool use, specimen turnover, reference exchange, acquisition requests and apparatus restoration in one evolving physical state. We distinguish source fidelity, mechanical function and complete execution, with two independent starts and dynamics replay required for the final endpoint.
+\end{abstract}
+
+\section{Introduction}
+Autonomous generalist scientists must connect the knowledge in a paper to the physical operations needed to test it. This requires more than selecting a sequence of instrument commands. The robot must identify compatible equipment, preserve specimen identity across transfers, and resolve handling decisions that an experienced human would infer. A fixed set of manually authored tasks captures only part of this work.
+
+ScienceGym treats the construction of the laboratory and its benchmark as agent tasks. One group reconstructs experiments from papers and equipment documentation; another develops policies and executes the resulting tasks. Failures can reveal either a control problem or an error in the task or instrument model. The resulting feedback loop connects environment construction with embodied research (Figure~\ref{fig:framework}). Our longer-term target is a collection derived from 1,000 papers across experimental disciplines. This study focuses on 44 static families, commercial manipulation interfaces and a single continuous humanoid procedure.
+
+Consider a white coating on a copper substrate. An operator can identify the coated face, turn the specimen over without touching that face, and choose where to support it between measurements. A methods section can convey what was measured without specifying any of these choices. When a robot must make them, the choice of support can determine whether the specimen remains accessible and whether its active surface survives handling.
+
+We take the optical characterization in a study of directional radiative cooling~\cite{bhatia2018cooling} as a concrete example. The measurement of interest uses Fourier-transform infrared spectroscopy (FTIR). We reconstruct a substitution procedure in which a reference and a specimen occupy the same sampling port in succession. A record that the instrument accepted a sample request cannot establish which object occupied the port, which face pointed toward the aperture, or whether a gripper still carried part of the load. Each of these questions requires evidence from the mechanical state.
+
+We therefore ask three questions. Which obligations can a reader recover from a paper and its supporting material? Can a proposed instrument model physically support the required exchanges? Can one robot perform them in sequence while the consequences of earlier actions persist? We address the first question across the collection and reserve the continuous execution study for a single, explicitly bounded procedure.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{sciencegym-overview.png}
+\caption{Two cooperating groups construct and use the laboratory. Experiment builders turn source descriptions into task dependencies and mechanical interfaces. Research agents execute policies and return model or task defects to the builders. The rendered robot views illustrate the G1 with Dex3 hands in the FTIR scene.}
+\label{fig:framework}
+\end{figure}
+
+\section{Two groups of agents}
+\paragraph{Experiment builders.}
+The first group extracts actions, objects, controls and reported outcomes from the primary source and supporting material. A task author links an operation to the state it requires, the change it should produce and the evidence needed to accept it. A second pass examines object identity across operations. For example, a specimen at a new station must have a predecessor and a means of transport. An equipment model can establish that a tray is needed even when the paper omits it. We record the tray choice as a reconstruction decision. An unreported physical parameter remains an unknown unless an identified source or an explicitly labelled simulation assumption supplies it.
+
+The builders associate scientific obligations with stations, tools and fixtures. They compare the proposed interfaces with drawings and instructions for the selected instrument variant. Structural checks resolve references among records. A source reviewer must still establish whether the cited passage supports the interpretation. A successfully resolved reference alone gives no evidence about the accuracy of a numerical setting.
+
+\paragraph{Research agents.}
+The second group develops control policies, executes candidate tasks and investigates failures. Its inputs for action selection include the permitted robot observations, device feedback and a declared model of the workspace. The evaluator can additionally inspect object identities, loads and support geometry. Keeping these roles separate allows the evaluator to detect a misplaced specimen without providing its pose to the controller.
+
+The first failed condition guides the next intervention. A loss of grasp after a loaded step motivates a controller change. A blocked loading path calls for a comparison between the model and the manufacturer drawing. If a missing source detail prevents the distinction, the task retains an unresolved assumption. A change to the mechanical scene defines a new evaluation configuration. We require the entire procedure to run under that configuration before counting a completion.
+
+\section{Static task specifications}
+\paragraph{Unit of analysis.}
+The frozen Task Explorer manifest contains 41 paper-level designs and three bounded subsets. Each family groups operation definitions and inspection views. A view can describe a branch, an evidence subset or an inventory of operations. Two views may share an operation, and neighbouring entries in an inventory do not establish temporal precedence. We use declared dependencies and object transitions to interpret ordering.
+
+The 44 families contain 3,262 operation definitions and 994 inspection records. The number of definitions per family ranges from 12 to 752 with a median of 48.5. These counts describe authored material, so they cannot estimate the number of robot actions needed for a trial. The domain labels are unevenly distributed. For example, mechanical metamaterials account for 14 families, whereas geophysics and planetary science account for one. We make no population-level inference from these proportions.
+
+\paragraph{Structural sampling.}
+We fix the collection by its manifest digest and record the source files used for each family. The audit distinguishes populated fields from explicit notices of missing information. To reproduce the sample, we first separate the three bounded subsets. Of the remaining designs, 25 have canonical files for unknown parameters, source conflicts, control packages and source access, together with a test directory containing Python tests. Nine more have source-conflict records and tests. The remaining seven form the early-draft stratum. File availability governs this stratification. It does not establish that a test passed or that a procedure is complete.
+
+\paragraph{Paired source review.}
+The protocol reserves the cooling example for development. It selects eight other papers across eight domains, with four, one, two and one papers from the full-file, bounded, intermediate and early strata, respectively. For each paper, the reviewer sees two randomly labelled variants. One retains the structured reconstruction. The other is a deterministic procedure-only ablation of the same material, removing handling obligations and other safeguards according to the extraction rules. This comparison tests the contribution of those records. It cannot measure performance against an independently developed extraction method. The length and content of each variant may reveal its identity.
+
+The review protocol calls for two reviewers to identify source obligations and score coverage independently before adjudication. For a paper with $n$ assessed obligations, the missed-obligation score is
+\[
+  M=\frac{n_{\mathrm{absent}}+\tfrac12 n_{\mathrm{partial}}}{n}.
+\]
+We also examine implicit handling and control requirements separately, measure the fraction of unknowns explicitly preserved, and divide unsupported additions by the total number of assessed items. We compare variants within paper so a long operation inventory cannot dominate the estimate. The scoring protocol uses paper-level bootstrap intervals and an exact paired sign-flip test. With eight pairs, we treat uncertainty and individual disagreements as important parts of the comparison.
+
+\section{Commercial instrument interfaces}
+The library contains 49 exterior reconstructions tied to named commercial instruments. Fourteen builders additionally export manipulation models through a shared scene-loading interface. These include sliding windows, rotating and pressable knobs, free lids and tools, removable sample holders, and stationary loading nests. The models cover mechanical interaction; they do not simulate each instrument's measurement process.
+
+We tie each reconstruction to a model and configuration. Manufacturer dimensions establish scale, photographs locate visible controls, and operating instructions determine which parts a user moves and which the instrument drives. For missing dimensions we record estimates separately. We use a common metric coordinate system with the instrument facing negative $y$ and height along positive $z$. Rendering and collision geometry serve different purposes. A labelled panel can help identify a switch, while a separate contact surface defines where force can act.
+
+For each implemented operation interface, the asset contract identifies a MuJoCo~\cite{todorov2012mujoco} model. Scene assembly assigns device-specific names to mechanical joints, contact surfaces, observation sites and available sensors. A loose cover or tool retains a free body. A hinged door rotates about its own pivot. A stationary nest can support a specimen even when its powered travel has not been modelled. For each proposed interaction, the evaluation records the applied force, the motion of the intended part, contact with neighbouring parts and the support state after release.
+
+Two examples illustrate why these distinctions matter. In the MTI MSK-AFA-III reconstruction~\cite{mti}, a guided bar pushes a removable applicator across a fixed table. Retraction should separate the bar from the applicator. A shared translation joint would force both parts to return together. In the BioTek Synergy H1 reconstruction, the robotic interface drawing defines the orientation and exposed position of the microplate nest~\cite{h1}. The carrier is held at the ejected endpoint for tests of plate seating and removal. This test covers the load-bearing perimeter and available clearance. The powered ejection sequence requires a separate drive model.
+
+\section{Continuous FTIR evaluation}
+\paragraph{Scope and provenance.}
+The experimental target is a single white-witness substitution measurement. We use the optical-property methods and supplementary material of Bhatia et al.~\cite{bhatia2018cooling} for the measurement context. Instrument instructions inform the operator sequence and the use of a gold reference~\cite{nicolet,pike}. The witness dimensions, robot trajectory, staging locations and tool choices are reconstruction assumptions. The console model produces timed acquisition records. Optical spectra and cooling performance lie outside this evaluation.
+
+\paragraph{Execution protocol.}
+We model a Unitree G1 with 29 body degrees of freedom and two seven-motor Dex3 hands. The 43 robot commands are distinct from the vacuum tool's device channel. The simulator advances at $12.5\,\mu\mathrm{s}$ per native step, with 80 steps per millisecond of robot control. We keep one compiled scene, one evolving integration state and the observation history across controller transitions. The actor uses its allowed observations and workspace model. The private evaluator inspects the underlying contacts and device state. The physical task has twelve stages (Table~\ref{tab:procedure}). We distinguish the two parts of stage 9 because successful recovery of the reference still leaves the sample exchange untested.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Physical events required in one continuous execution. The final column identifies evidence that a command log alone would miss.}
+\label{tab:procedure}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Stages & Operation & Evaluator evidence \\
+\midrule
+1--2 & Grasp the tweezers and walk to the materials station. & Loaded grasp, foot motion, tool drift and arrival pose. \\
+3--4 & Lift and turn the witness. & Bilateral contact, unsupported lift, retained orientation and protected coating. \\
+5--6 & Stage the witness and return the tweezers. & Support after release and stable tool placement on the tray. \\
+7--8 & Install the gold reference, close the cover and acquire a background. & Reference identity and seating, physical key sequence and acquisition record. \\
+9a--9b & Return the reference to its protective cap. Use the vacuum tool to transfer the witness and return the tool. & Cap support, free transfer, release, witness seating and tool parking. \\
+10 & Close the cover and request the sample measurement. & Correct specimen and a valid link to the earlier background. \\
+11--12 & Unload the witness, restore its coated face upward, return tools, close and retreat. & Final support and orientation, tool release, closure and robot clearance. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Seating and acquisition.}
+The evaluator transforms contact locations into the sample-port frame. Let $\mathbf n$ be the upward port normal and $\mathbf f_i$ the force on the candidate object from the port at contact $i$. We require the projected support force to satisfy
+\[
+  \left|\sum_i\mathbf n^\top\mathbf f_i-W_n\right|\leq 0.1W_n,
+  \qquad W_n=-m\mathbf n^\top\mathbf g>0 .
+\]
+Only one eligible object may be seated. Its centre must lie within 0.5\,mm of the aperture centre, and its measurement face must point toward the aperture within $5^\circ$. The allowed face height relative to the port spans $-20$ to $200\,\mu\mathrm{m}$. Translational and angular speeds must remain below 5\,mm/s and 0.02\,rad/s. We reject foreign support, penetration above $20\,\mu\mathrm{m}$ at the mount, load inside the 18\,mm aperture and load on the gold optical face. Peripheral contact outside the aperture can support the flat witness. These conditions must hold for 0.25\,s without an observation gap above 10\,ms. The thresholds specify the simulation test and have not been calibrated as instrument tolerances.
+
+The controller requests \textsc{Background} followed by \textsc{Enter}, then \textsc{Sample} followed by \textsc{Enter} after the exchange. Button contact and travel determine a press. The evaluator separately verifies the cover, mounted object and acquisition interval, and links the sample record to the qualified background. We evaluate unloading and restoration even after the console reports completion.
+
+\paragraph{Independent starts and replay.}
+Each qualifying execution must begin from its own declared initial state and run through closeout without restoring an intermediate checkpoint. We record the compiled plant, initial integration state, applied control changes and stage boundaries. Independent replay advances the dynamics from the recorded start without querying the policy. It recomputes the vacuum valve state from contact and compares the result with the recorded device channel at every step when the tool is active. We compare integration digests at boundaries and at termination, and evaluate the physical conditions using the original contracts. A matching terminal state tests reproducibility of the applied commands. It cannot establish that the policy derived those commands from permitted observations. That question requires separate checks of the actor inputs and isolation boundary.
+
+The primary endpoint requires two independently started, complete executions with the corresponding replay checks. Replaying the same start twice counts as one execution. We retain the first failed condition and its stage for interrupted or unsuccessful attempts. We report component trials separately from the endpoint.
+
+% Generated by scripts/score_source_audit.py --latex-out tables/source_audit.tex
+% after independent ratings and adjudication. Do not import the legacy macros.
+\IfFileExists{tables/source_audit.tex}{
+\section{Paired source review}
+\begin{table}[htbp]
+\centering
+\caption{Paired review of source obligations. Each paper contributes one paired difference.}
+\resizebox{\linewidth}{!}{\input{tables/source_audit.tex}}
+\end{table}
+}{}
+
+\begin{thebibliography}{6}
+\bibitem{bhatia2018cooling} B. Bhatia et al. Passive directional sub-ambient daytime radiative cooling. \emph{Nature Communications} \textbf{9}, 5001 (2018). \href{https://doi.org/10.1038/s41467-018-07293-9}{doi:10.1038/s41467-018-07293-9}.
+\bibitem{todorov2012mujoco} E. Todorov, T. Erez and Y. Tassa. MuJoCo: A physics engine for model-based control. \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems}, 5026--5033 (2012).
+\bibitem{mti} MTI Corporation. \href{https://mtixtl.com/products/msk-afa-iii}{MSK-AFA-III}, top-heater configuration, product dimensions and open-hood photograph.
+\bibitem{h1} BioTek Instruments. \href{https://tzabam-lifesciences.huji.ac.il/sites/default/files/tzabam_lifesciences/files/synergy_h1_user_manual_sd-xb000426.pdf}{\emph{Synergy H1 User Manual}}, Appendix C, Figs. C-1 and C-3.
+\bibitem{nicolet} Thermo Fisher Scientific. \href{https://knowledge1.thermofisher.com/@api/deki/files/4426/269-155800_-_Nicolet_FT-IR_User_Guide.pdf?revision=1}{\emph{Nicolet FT-IR User Guide}}, pp. 52--53.
+\bibitem{pike} PIKE Technologies. \href{https://www.piketech.com/files/user-manuals/MidIntegratIRwDTGSManual.pdf}{\emph{Mid-IR IntegratIR with DTGS Detector}}, pp. 4--5.
+\end{thebibliography}
+\end{document}
