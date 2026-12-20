@@ -6,21 +6,21 @@ import struct
 import jsonschema
 from pathlib import Path
 import planner
-from validate_manipulation import validate_contract
+from validate_manipulation import artifact_path, asset_directory, checked_scene_parts, review_digest, validate_contract
 
 HERE=Path(__file__).resolve().parent
-ASSET=HERE.parents[1]/'assets/cooling_scene_assets_v2'
 def check(ok,message):
     if not ok:raise ValueError(message)
 
 def validate():
+    scene=asset_directory()
     package=planner.read('package');roles=package['artifact_roles']
     required={'narrative','source_inventory','coverage','resources','initial_state','operations','dependencies','branches_and_loops','reconstruction_inferences','lineage','controls_and_repeats','recovery','episode_inputs','asset_bindings','actor_projection','evaluator','unknown_inputs','verification'}
     check({r['role'] for r in roles}==required and len(roles)==18,'incomplete or duplicate artifact roles')
     for r in roles:
         check((HERE/r['path']).is_file(),'missing role file '+r['path'])
     for path in package.get('supporting_artifacts',{}).values():
-        check((HERE/path).is_file(),'missing supporting artifact '+path)
+        check(artifact_path(path).is_file(),'missing supporting artifact '+str(artifact_path(path)))
     jsonschema.Draft202012Validator(planner.read('operations.schema')).validate(planner.read('operations'))
     ops=planner.read('operations')['operations'];byid={o['id']:o for o in ops}
     check(len(byid)==len(ops),'duplicate operation id')
@@ -70,12 +70,12 @@ def validate():
     for e in p['occurrences']:
         check(e['operation_id'] in byid,'unknown planned operation')
         check(set(e['required_step_ids'])=={s['id'] for s in byid[e['operation_id']]['reference_steps']},'missing occurrence step obligations')
-    parts=json.loads((ASSET/'parts.json').read_text())['parts'];partids={p['id'] for p in parts}
+    parts=checked_scene_parts();partids={p['id'] for p in parts}
     manipulation=validate_contract(ops,planner.read('interaction_contracts'),planner.read('asset_bindings'),
         planner.read('daq_terminal_contract'),planner.read('sensor_installation'),parts,planner.read('manipulation_coverage'))
     check(len(parts)==len(partids),'duplicate geometry part id')
     check(all(all(math.isfinite(v) for v in p['bounds_m']+p['local_position_m']) for p in parts),'nonfinite geometry')
-    glb=(ASSET/'geometry/cooling_pilot.glb').read_bytes();magic,version,length=struct.unpack('<4sII',glb[:12])
+    glb=(scene/'geometry/cooling_pilot.glb').read_bytes();magic,version,length=struct.unpack('<4sII',glb[:12])
     check(magic==b'glTF' and version==2 and length==len(glb),'invalid glTF container')
     n,t=struct.unpack('<II',glb[12:20]);g=json.loads(glb[20:20+n]);nodes={x.get('name') for x in g['nodes']}
     binary_start=28+n;binary=glb[binary_start:]
@@ -102,9 +102,11 @@ def validate():
     exported_meshes={x.get('name') for x in g['nodes'] if 'mesh' in x}
     check(partids<=exported_meshes,'export dropped authored geometry (including wires/labels): '+str(sorted(partids-exported_meshes)[:5]))
     bypart={p['id']:p for p in parts}
-    ray_receipt=json.loads((ASSET/'geometry/interaction_checks.json').read_text())
-    check(ray_receipt['native_sha256']==hashlib.sha256((ASSET/'geometry/cooling_pilot.blend').read_bytes()).hexdigest(),'geometry ray check belongs to another scene')
+    ray_receipt=json.loads((scene/'geometry/interaction_checks.json').read_text())
+    check(ray_receipt['native_sha256']==hashlib.sha256((scene/'geometry/cooling_pilot.blend').read_bytes()).hexdigest(),'geometry ray check belongs to another scene')
     check(ray_receipt['passed'] and ray_receipt['usb_shell_open'],'failed authored cavity checks')
+    signals={t['pin']:t['signal'] for t in planner.read('daq_terminal_contract')['terminals']}
+    check({c['pin']:c['signal'] for c in ray_receipt['terminal_checks']}==signals,'cavity receipt pin map mismatch')
     check(len(ray_receipt['terminal_checks'])==52 and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>0 for c in ray_receipt['terminal_checks']),'incomplete authored terminal cavity checks')
     for ident,expected in {
         'COOLER_WHITE__emitter_copper':[.05,.05,.0005],
@@ -124,7 +126,7 @@ def validate():
     check(all(g['status'] in {'not_reviewed','pass','changes_required','not_applicable'} for g in review['gates']),'nonstandard review status')
     check(not review['accepted_as_gold_standard'],'open gates cannot certify gold standard')
     for path,expected in review['reviewed_inputs_sha256'].items():
-        check(hashlib.sha256((HERE/path).read_bytes()).hexdigest()==expected,'review input changed: '+path)
+        check(review_digest(path)==expected,'review input changed: '+path)
     return {'package_roles':len(roles),'operations':len(ops),'reference_steps':len(stepids),'branches':len(branches),
             'planned_occurrences':result['planned_occurrences'],'asset_parts':len(parts),'export_roots':len(roots),
             'physical_successes':0,'equipment_fidelity_accepted':False,**manipulation}

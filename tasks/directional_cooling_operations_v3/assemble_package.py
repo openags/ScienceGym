@@ -3,10 +3,10 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+from validate_manipulation import asset_directory, checked_scene_parts
 
 HERE=Path(__file__).resolve().parent
 OLD=HERE.parent/'directional_cooling_operations_v2'
-ASSET=HERE.parents[1]/'assets/cooling_scene_assets_v2'
 SCHEMA='sciencegym.directional_cooling.v3'
 def get(n,base=HERE): return json.loads((base/(n+'.json')).read_text())
 def put(n,d,base=HERE):
@@ -54,6 +54,7 @@ URL={
  'CARY_DIMENSIONS':'https://www.agilent.com/cs/library/sitepreparationchecklists/8510128000_Cary_4000-5000-6000i-7000_Site_Prep.pdf',
 }
 def main():
+    checked_scene_parts()
     ops=get('operations')['operations'];branches=get('branches')['branches']
     put('dependencies',{'schema_version':SCHEMA,'edges':[{'from':p,'to':o['id']} for o in ops for p in o['depends_on']],
         'semantics':'Reusable operation-definition prerequisites. Concrete occurrences also require scoped state guards and explicit transport; branch lists are not self-contained executable schedules.',
@@ -118,13 +119,13 @@ def main():
             {'equipment':'BATH','search':'Thermo A25 manufacturer manual','result':'A25 dimensions found; paper does not name AC150/AC200 head','decision':'AC150 is a selected reconstruction, not asserted historical identity'},
             {'equipment':'UVVIS,FTIR,SOLAR_TRACKER','search':'Manufacturer product, accessory and manual pages','result':'Primary references obtained; Caltech mirror supplies Thermo-authored brochure photos','decision':'Original compartment/port/selector/mount reconstructions; unmeasured envelope and accessory dimensions remain inferred, with no fidelity certification'}],
         'license':'No vendor CAD, images or manuals redistributed. New procedural geometry is project-authored. Manufacturer trademarks identify devices, not endorsement.',
-        'release_grade':'partial_visual_reconstruction_not_equipment_fidelity_accepted'},ASSET)
+        'release_grade':'partial_visual_reconstruction_not_equipment_fidelity_accepted'},asset_directory())
     dims=[('emitter_diameter',.05,'m','SI Note 2','source'),('emitter_thickness',.0005,'m','SI Note 2','source'),('foam_layer_thickness',.025,'m','SI Note 2, two layers','source'),('PE_support_ID',.076,'m','SI Note 2','source'),('PE_support_OD',.102,'m','SI Note 2','source'),('spacer_ID',.107,'m','SI Note 2','source'),('spacer_OD',.127,'m','SI Note 2','source'),('spacer_thickness',.0064,'m','SI Note 2','source'),('nanoporous_film_each',.000016,'m','SI Note 2','source'),('LDPE_film_each',.000050,'m','SI Note 6, approximately 50 micrometres','source_approximate'),('shield_ID',.14,'m','SI Note 2','source'),('shield_OD',.152,'m','SI Note 2','source'),('shield_height',.057,'m','SI Note 2','source'),('reflector_diameter',.06,'m','SI Note 2','source'),('track_stock_thickness',.0015,'m','Main Methods','source'),('fixed_band_width',.06,'m','SI Note 6','source'),('frame_inner_span',.305,'m','SI Figure 1a2 endpoints','source'),('reflector_plane_height',.15,'m','SI Note 2 selected over unresolved Figure 1a2 100 mm','inference_with_conflict'),('PE_support_height',.057,'m','Stack alignment reconstruction','inference'),('acrylic_base', [.305,.28,.006],'m','Photo proportions and selected stock','inference'),('frame_rail', [.02,.34,.02],'m','Photo-guided approximate extrusion; exact 80/20 profile unknown','inference'),('SMU_chassis',[.213,.370,.089],'m','2425 specification W,D,H','manufacturer'),('USB_TC_case',[.12852,.08839,.03556],'m','USB-TC manual p16 metric values; imperial column has a printed unit typo','manufacturer'),('A25_overall',[.273,.483,.749],'m','Thermo manual p2-2 W,D,H','manufacturer'),('A25_work_area',[.173,.184,.2],'m','Thermo manual p2-2 W,L,depth','manufacturer')]
     dims += [('Cary5000_envelope',[1.020,.710,.380],'m','Agilent site preparation guide p13','manufacturer'),('Nicolet6700_envelope',[.69,.655,.25],'m','Selected approximate envelope; manufacturer brochure photos support shape but no dimensional verification','inference'),('IntegratIR_sample_port',.018,'m','PIKE DTGS manual p1','manufacturer_selected_variant'),('STR32G_flange_span',.302,'m','EKO manual Figure 9-2 main-body flange span; appended sun sensor excluded','manufacturer')]
     put('dimensions',{'unit':'m','dimensions':[{'id':i,'value':v,'unit':u,'source_locator':s,'basis':b} for i,v,u,s,b in dims],
         'global_inference_rule':'Every dimension not explicitly source/manufacturer listed is a selected visual reconstruction: fasteners, port placement, track curve, frame supports, accessory offsets and wire routes. They are not metrology-ready.',
         'known_geometry_gaps':['Track shown is illustrative, not generated for a site/date; solar_geometry.py checks qualified samples separately','Fixed-band model uses two nominal 50 micrometre LDPE layers; optical material values and attachment mechanics remain unqualified','Heater and underside mounting/lead fit are not modeled','Full rooftop support, foil DAQ box and shielded ambient mast not yet modeled','Seven source-related map contact locations now have explicit target parts; exact coordinates, two internal insulation recesses and lead routes remain inferred and unqualified','The 107 mm spacer bore exceeds the 102 mm PE support outside diameter: the cover attachment/load path is not specified by the source and needs qualification, not invisible support geometry','Cary DRA accessory shape/ports inferred from photos; Nicolet envelope and selected DTGS variant require dimensional and historical verification'],
-        'physics':'No mass, friction, contact, deformable-film, heat transfer or spectral-material validation'},ASSET)
+        'physics':'No mass, friction, contact, deformable-film, heat transfer or spectral-material validation'},asset_directory())
     initial={'schema_version':SCHEMA,'objects':[
         {'id':'white','location':'WS_STOCK','supported':True,'configuration':'raw','assembly_revision':0,'qc_revision':None,'film_layers':0,'heater_output':False,'probe_calibration':None},
         {'id':'black','location':'WS_STOCK','supported':True,'configuration':'raw','assembly_revision':0,'qc_revision':None,'film_layers':0,'heater_output':False,'probe_calibration':None}],
@@ -172,7 +173,9 @@ def main():
         'forbidden_success_shortcuts':['match a literature temperature','claim a completed macro','select an evidence category','count a render as manipulation','count a test fixture as a real episode'],
         'raw_record_contract':{'required':['record_id','occurrence_id','attempt_id','specimen_id','assembly_revision','calibration_ids','instrument_configuration_id','timestamp_interval','units','raw_file_sha256','quality_flags','processing_parent_ids'], 'files_must_exist':True},
         'implementation_scope':'Static package and symbolic planning validation only; no real acquisition adapter or observation verifier'})
-    put('review',{'reviewer':'Codex author self-review; not independent approval','date':'2026-10-15','gates':[
+    prior_review=get('review') if (HERE/'review.json').is_file() else {}
+    put('review',{**{k:prior_review[k] for k in ('author_amendment',) if k in prior_review},
+        'reviewer':'Codex author self-review; not independent approval','date':'2026-10-15','gates':[
         {'id':'PTR-01','status':'design_reviewed','evidence':['source_inventory.json','coverage_matrix.json'],'remaining':'Raw author data unavailable; no quantitative replication claim'},
         {'id':'PTR-02','status':'partial','evidence':['operations.json','resources.json','dependencies.json'],'remaining':'Qualified fixture/tool choices and commercial interface geometry remain incomplete'},
         {'id':'PTR-03','status':'design_reviewed','evidence':['branches.json','planner.py'],'remaining':'Historical repeats and PID targets are not reported; test work order must not become experiment default'},

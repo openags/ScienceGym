@@ -56,4 +56,6 @@ def compact(path):
     path.write_bytes(result)
     return {'bytes_before':len(raw),'bytes_after':len(result),'meshes':len(meshes),'nodes':len(doc['nodes']),'method':'lossless_buffer_accessor_mesh_deduplication'}
 
-if __name__=='__main__':print(json.dumps(compact(Path(__file__).resolve().parent/'geometry/cooling_pilot.glb')))
+if __name__=='__main__':
+    from interaction_geometry import BUILD
+    print(json.dumps(compact(BUILD/'geometry/cooling_pilot.glb')))

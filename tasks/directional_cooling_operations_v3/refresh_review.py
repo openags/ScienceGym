@@ -4,13 +4,13 @@ This updates author review pins and reruns static/symbolic checks. It never
 grants whole-paper, equipment, hardware or independent-review acceptance.
 """
 from datetime import datetime,timezone
-import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 from episode_inputs import load
 from validate import validate
+from validate_manipulation import checked_scene_parts, review_digest
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -18,6 +18,7 @@ REVISION='2026-10-19.selected-inputs.1'
 
 
 def refresh():
+    checked_scene_parts()
     packet=load()
     package=json.loads((HERE/'package.json').read_text())
     package['reconstruction_revision']=REVISION
@@ -42,8 +43,7 @@ def refresh():
         if gate['id'] in {'PTR-02','PTR-04','PTR-06'}:
             gate['evidence']=list(dict.fromkeys(gate['evidence']+['selected_reconstruction.json','episode_inputs.py','selected_solar_path.json']))
     names=list(review['reviewed_inputs_sha256'])+['selected_reconstruction.json','episode_inputs.py','selected_solar_path.json','agent_visible.json']
-    sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
-    review['reviewed_inputs_sha256']={name:sha(HERE/name) for name in dict.fromkeys(names)}
+    review['reviewed_inputs_sha256']={name:review_digest(name) for name in dict.fromkeys(names)}
     (HERE/'review.json').write_text(json.dumps(review,indent=2)+'\n')
     counts=validate();runs=[]
     for args,log in [([sys.executable,'-m','unittest','discover','-s',str(HERE/'tests'),'-v'],'pilot-tests.txt'),
@@ -64,7 +64,8 @@ def refresh():
         'Full object lineage, station handoffs and all manipulation occurrence observations remain incomplete']
     (HERE/'VERIFICATION.json').write_text(json.dumps(old,indent=2)+'\n')
     paths=[p for p in HERE.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and p!=HERE/'MANIFEST.sha256']
-    (HERE/'MANIFEST.sha256').write_text(''.join(sha(p)+'  '+str(p.relative_to(HERE))+'\n' for p in sorted(paths)))
+    names=sorted(p.relative_to(HERE).as_posix() for p in paths)
+    (HERE/'MANIFEST.sha256').write_text(''.join(review_digest(n)+'  '+n+'\n' for n in names))
     print(json.dumps(dict(static_checks='passed',selected_inputs=old['selected_inputs'],whole_paper_validated=False),indent=2))
 
 

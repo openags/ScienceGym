@@ -1,7 +1,7 @@
-"""Original, metric reconstruction. Blender 2.82+; no imported vendor CAD.
+"""Original, metric reconstruction for Blender 5.3. No imported vendor CAD.
 
 Run: blender --background --python build_scene.py -- --render
-All non-paper dimensions are design choices recorded in dimensions.json.
+Unspecified fixture dimensions and contact locations are estimates.
 The scene is a review assembly, not a robot dynamics environment.
 """
 import bpy
@@ -11,9 +11,11 @@ import sys
 from pathlib import Path
 from mathutils import Vector
 
-ROOT = Path(__file__).resolve().parent
+SOURCE = Path(__file__).resolve().parent
+sys.path.insert(0, str(SOURCE))
+from interaction_geometry import BUILD, SENSOR_LAYOUT, PIN_SIGNALS
 for sub in ['geometry', 'evidence']:
-    (ROOT / sub).mkdir(parents=True, exist_ok=True)
+    (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 scene = bpy.context.scene
@@ -32,7 +34,7 @@ scene.world.use_nodes = True
 scene.world.node_tree.nodes['Background'].inputs[0].default_value = (.22, .25, .3, 1)
 scene.world.node_tree.nodes['Background'].inputs[1].default_value = .45
 scene.view_settings.view_transform = 'Filmic'
-scene.view_settings.look = 'Filmic - Medium High Contrast' if bpy.app.version < (3, 0, 0) else 'Medium High Contrast'
+scene.view_settings.look = 'Medium High Contrast'
 scene.view_settings.exposure = -1
 registry = []
 current = None
@@ -66,7 +68,7 @@ BLACK = material('flat_black_coating', (.012, .014, .017), 0, .85, .1)
 FOAM = material('foamular_insulation', (.48, .25, .39), 0, .92, .2)
 PE = material('solid_polyethylene', (.83, .84, .78), 0, .42)
 FILM = material('PE_film_visual_approximation', (.82, .86, .88), 0, .22)
-FILM.node_tree.nodes['Principled BSDF'].inputs['Transmission'].default_value = .98
+FILM.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight' if bpy.app.version >= (4,0,0) else 'Transmission'].default_value = .98
 FILM.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = 1.5
 COPPER = material('copper', (.65, .26, .1), .9, .3)
 ORANGE = material('frame_insert_orange', (.8, .27, .025), 0, .5)
@@ -95,7 +97,8 @@ def finish(obj, name, mat, role='structural', bevel=0):
     if mat:
         obj.data.materials.append(mat)
     if bevel:
-        obj.data.use_auto_smooth = True
+        if hasattr(obj.data,'use_auto_smooth'):
+            obj.data.use_auto_smooth = True
         m = obj.modifiers.new('manufactured_edge', 'BEVEL')
         m.width = bevel; m.segments = 3
         obj.modifiers.new('weighted_normals', 'WEIGHTED_NORMAL')
@@ -178,7 +181,7 @@ def extrusion(name, x, y, z, length, vertical=False):
             for sz in [-1,1]:box(name+'_flange_%s_%s'%(sx,sz),(.007,length,.007),(x+sx*.0065,y,z+sz*.0065),AL)
 
 
-def cooling(name, xyz, black=False, exploded=False, fixed=False):
+def cooling(name, xyz, black=False, exploded=False, fixed=False, thermal=False):
     root(name,xyz)
     # Base/frame endpoints are inferred from the SI photograph; 305 mm inner span is measured text.
     for x in [-.1625,.1625]:
@@ -205,9 +208,10 @@ def cooling(name, xyz, black=False, exploded=False, fixed=False):
     ring('PE_support',.038,.051,.057,(0,0,z+.0285),PE,'removable_support')
     ring('PE_support_mylar',.051,.05103,.057,(0,0,z+.0285),FOIL,'radiation_cover')
     fz=z+.057+3*dz
-    cylinder('cover_lower',.0635,.000016,(0,0,fz),FILM,'removable_film')
+    film_thickness = .000050 if fixed else .000016
+    cylinder('cover_lower',.0635,film_thickness,(0,0,fz),FILM,'removable_film')
     ring('film_spacer',.0535,.0635,.0064,(0,0,fz+.0032+dz),BRUSH,'removable_spacer')
-    cylinder('cover_upper',.0635,.000016,(0,0,fz+.0064+2*dz),FILM,'removable_film')
+    cylinder('cover_upper',.0635,film_thickness,(0,0,fz+.0064+2*dz),FILM,'removable_film')
     sz=z+.0064+5*dz
     ring('radiation_shield',.07,.076,.057,(0,0,sz+.0285),AL,'removable_shield')
     ring('aperture_plate',.025,.076,.001,(0,0,sz+.0575),AL,'removable_aperture')
@@ -220,13 +224,18 @@ def cooling(name, xyz, black=False, exploded=False, fixed=False):
         ribbon('reflector_track',pts,.006,.0015,BRUSH,'track')
         box('reflector_carriage',(.015,.013,.004),(0,.055,rz+.002),DARK,'movable_carriage')
         cylinder('solar_reflector',.03,.001,(0,.055,rz+.005),AL,'removable_reflector')
-    # Four independent sides of the lead terminal support plus retained, non-floating wires.
+    # Only the white-emitter map has the six extra inferred probe locations.
     box('terminal_mount',(.115,.02,.005),(0,-.105,.034),DARK)
-    for i in range(7):
-        x=-.048+i*.016
+    for i,(probe,target,point,region,basis) in enumerate(SENSOR_LAYOUT if thermal else SENSOR_LAYOUT[:1]):
+        x=-.048+i*.016 if thermal else 0.
         box('TC_terminal_%d'%i,(.01,.012,.008),(x,-.105,.04),YELLOW,'terminal')
         for dx in [-.002,.002]:cylinder('TC_screw',.0012,.001,(x+dx,-.105,.0445),BRUSH)
-        wire('sensor_lead_%d'%i,[(x,-.105,.043),(x,-.075,.039),(.015,-.035,z+.006+i*.002),(0,-.025,z+.024+i*.004)],YELLOW,.00035)
+        end=(point[0],point[1],z+point[2]+2*dz)
+        wire('sensor_lead_%d'%i,[(x,-.105,.043),(x,-.075,.039),(.015,-.035,z+.006+i*.002),end],YELLOW,.00035)
+        if thermal:
+            marker=cylinder('probe_contact_'+probe,.0015,.001,end,RED,'inferred_probe_marker',(math.pi/2,0,0))
+            marker['contact_target']=name+'__'+target
+            marker['geometry_basis']=basis
     return current
 
 
@@ -271,20 +280,82 @@ def keithley(name, xyz):
     box('rear_IEC',(.027,.006,.02),(.07,.188,.037),DARK,'electrical_port')
 
 
+def profile_part(name, pos, mat, role, sections):
+    """Closed planar extrusions in one part. Coordinates are local millimetres."""
+    verts, faces = [], []
+    for outline, low, high in sections:
+        n, start = len(outline), len(verts)
+        for z in (low, high):
+            verts.extend((x*.001,y*.001,z*.001) for x,y in outline)
+        faces.extend([tuple(reversed(range(start,start+n))),tuple(range(start+n,start+2*n))])
+        for i in range(n):
+            a,b=start+i,start+(i+1)%n
+            faces.append((a,b,b+n,a+n))
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(verts,[],faces)
+    mesh.update()
+    obj=bpy.data.objects.new(name,mesh)
+    scene.collection.objects.link(obj)
+    obj.location=pos
+    return finish(obj,name,mat,role)
+
+
+def rect(x0,x1,y0,y1,z0,z1):
+    return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)],z0,z1
+
+
 def usb_tc(xyz):
     root('MCC_USB_TC',xyz)
-    box('case',(.12852,.08839,.03556),(0,0,.01778),DARK,bevel=.003)
-    box('top_label',(.09,.039,.0002),(0,0,.0357),CASE,bevel=0)
-    label('identity','USB-TC',(-.035,-.006,.0359),.009,DARK,False)
-    for y in [-.041,.041]:
-        for row in range(2):
-            yy=y+(.007 if y<0 else -.007)*row
-            for i in range(13):
-                x=-.0564+i*.0094
-                box('terminal_%s_%d_%d'%(y,row,i),(.0045,.005,.007),(x,yy,.034),GREEN,'screw_terminal',bevel=.0002)
-                cylinder('terminal_screw',.0013,.0007,(x,yy,.038),BRUSH)
-    box('USB_B',(.012,.009,.012),(.052,0,.020),BRUSH,'electrical_port')
-    for x in [-.046,.046]:cylinder('CJC_'+str(x),.002,.003,(x,0,.038),DARK,'CJC_sensor')
+    # Rotate manual Fig. 2 counterclockwise, with USB on +X. The stepped
+    # enclosure leaves both long edges and the recessed USB throat clear.
+    profile_part('case',(0,0,0),DARK,'enclosure',[
+        rect(-64.26,54,-44.195,44.195,0,22),
+        rect(54,64.26,-44.195,44.195,0,12),
+        rect(54,64.26,-44.195,-16.5,12,22),
+        rect(54,64.26,-4,44.195,12,22),
+        rect(-64.26,54,-34,34,22,35.56),
+        rect(54,64.26,-34,34,23,35.56),
+        rect(54,64.26,-34,-16.5,22,23),
+        rect(54,64.26,-4,34,22,23)])
+    port=profile_part('USB_B',(.06426,-.01025,.0175),BRUSH,'electrical_port',[
+        rect(-6.25,6.25,-5.5,-5,0,10),rect(-6.25,6.25,5,5.5,0,10),
+        rect(-6.25,-5.75,-5,5,0,10),rect(5.75,6.25,-5,5,0,10)])
+    # Socket-local axes map to -Y, +Z, -X.
+    port.rotation_mode='QUATERNION'
+    from mathutils import Matrix
+    port.rotation_quaternion=Matrix(((0,0,-1),(-1,0,0),(0,1,0))).to_quaternion()
+    box('top_label',(.098,.041,.0002),(0,0,.03566),CASE,bevel=0)
+    label('identity','USB-TC',(-.033,-.003,.0358),.009,DARK,False)
+    # A slotted head has a continuous floor below two opposing circular
+    # segments, not a painted stripe or an invisible nominal driver target.
+    radius=1.5
+    angle=math.asin(.29/radius)
+    def arc(start, stop, n):
+        return [(radius*math.cos(t),radius*math.sin(t))
+                for t in [start+(stop-start)*i/n for i in range(n+1)]]
+    head=[(arc(0,math.tau*47/48,47),0,.75),
+          (arc(angle,math.pi-angle,24),.75,1.3),
+          (arc(math.pi+angle,math.tau-angle,24),.75,1.3)]
+    for side, first in [(-1,1),(1,27)]:
+        cylinder('CJC_'+str(first),.00165,.004,(-.0132,side*.039,.024),DARK,'CJC_sensor')
+        for i in range(26):
+            pin=first+i
+            tag='pin_%02d'%pin
+            x=(i-13+(i>=10))*.0044
+            # Wire mouth 2.8 mm square with a hollow 2.2 mm ID liner.
+            body=profile_part(tag,(x,side*.039,.027),GREEN,'screw_terminal',[
+                rect(-2.15,2.15,-5,5,-5,-1.4),rect(-2.15,2.15,-5,5,1.4,7),
+                rect(-2.15,-1.4,-5,5,-1.4,1.4),rect(1.4,2.15,-5,5,-1.4,1.4),
+                rect(-1.4,1.4,*sorted((-5*side,-4*side)),-1.4,1.4)])
+            liner=ring(tag+'_wire_entry',.0011,.00136,.0089,(x,side*.0395,.027),BRUSH,'wire_entry')
+            liner.rotation_euler=(math.pi/2,0,0)
+            screw=profile_part(tag+'_screw',(x,side*.039,.034),BRUSH,'slotted_head',head)
+            screw.rotation_euler.z=math.pi/4
+            for part in (body,liner,screw):
+                part['pin_number']=pin
+                part['signal']=PIN_SIGNALS[pin]
+                part['geometry_basis']='USB-TC Fig. 2 and Table 14 topology; estimated pitch, recess, bore and screw sizes'
+            label(tag+'_number',str(pin),(x-.0013,side*.030,.0356),.0018,WHITE,False)
 
 
 def bath(xyz):
@@ -317,10 +388,11 @@ cooling('COOLER_WHITE',(-.23,0,0))
 cooling('COOLER_BLACK',(.23,0,0),True)
 cooling('COOLER_EXPLODED',(1.15,0,0),exploded=True)
 cooling('COOLER_FIXED_BAND',(1.65,0,0),fixed=True)
+cooling('COOLER_THERMAL_MAP',(2.15,0,0),thermal=True)
 keithley('KEITHLEY_2425',(-.24,.85,0))
 usb_tc((.08,.74,0))
 bath((.53,1.03,0))
-exec(compile((ROOT/'extra_devices.py').read_text(),str(ROOT/'extra_devices.py'),'exec'),globals())
+exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())
 current=None
 box('presentation_floor',(200,200,.02),(0,0,-.02),material('floor',(.15,.17,.19),0,.8),bevel=0)
 
@@ -339,11 +411,11 @@ view((.74,-1.15,.85),(0,0,.13),.97)
 bpy.context.view_layer.update()
 parts=[{'id':o.name,'root':o.parent.name if o.parent else None,'role':o.get('role'),
         'local_position_m':list(o.location),'bounds_m':list(o.dimensions),
+        **{k:o[k] for k in ('pin_number','signal','contact_target','geometry_basis') if k in o},
         'physics_validated':False} for o in registry if o.parent]
-(ROOT/'parts.json').write_text(json.dumps({'unit':'m','parts':parts},indent=2)+'\n')
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'geometry/cooling_pilot.blend'),compress=True)
+(BUILD/'parts.json').write_bytes((json.dumps({'unit':'m','parts':parts},indent=2)+'\n').encode())
+bpy.ops.wm.save_as_mainfile(filepath=str(BUILD/'geometry/cooling_pilot.blend'),compress=True)
 # Only assemblies are exported. Studio floor/lights/camera are presentation assets.
-sys.path.insert(0,str(ROOT))
 from export_geometry import export
 export()
 if '--render' in sys.argv:

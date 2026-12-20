@@ -1,14 +1,27 @@
 import copy
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 import jsonschema
 
 HERE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HERE))
 import planner
-from validate_manipulation import validate_contract, validate_terminal_connection
+from validate_manipulation import artifact_path, asset_directory, checked_scene_parts, validate_contract, validate_terminal_connection
+
+
+class ScenePaths(unittest.TestCase):
+    def test_explicit_missing_root_does_not_reuse_checkout_or_default(self):
+        root=HERE/'tests'/'missing_build'
+        with patch.dict(os.environ, SCIENCEGYM_ASSET_BUILD_ROOT=str(root)):
+            path=artifact_path('../../assets/cooling_scene_assets_v2/parts.json')
+            self.assertEqual(path,root/'cooling_scene_assets_v2'/'parts.json')
+            with self.assertRaises(FileNotFoundError) as error:
+                checked_scene_parts()
+            self.assertEqual(Path(error.exception.filename),path)
 
 
 class ManipulationTests(unittest.TestCase):
@@ -18,7 +31,7 @@ class ManipulationTests(unittest.TestCase):
         self.bindings=planner.read('asset_bindings')
         self.terminals=planner.read('daq_terminal_contract')
         self.sensors=planner.read('sensor_installation')
-        self.parts=json.loads((HERE.parents[1]/'assets/cooling_scene_assets_v2/parts.json').read_text())['parts']
+        self.parts=json.loads((asset_directory()/'parts.json').read_text())['parts']
         self.coverage=planner.read('manipulation_coverage')
     def validate(self):
         return validate_contract(self.ops,self.interfaces,self.bindings,self.terminals,self.sensors,self.parts,self.coverage)
@@ -28,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_unassigned_terminal_cannot_borrow_adjacent_entry(self):
+        first, second = self.terminals['terminals'][:2]
+        first['wire_entry_part_id'] = second['wire_entry_part_id']
+        self.rejects()
     def test_manual_action_requires_support_and_observation(self):
         s=next(s for o in self.ops for s in o['reference_steps'] if 'interaction' in s)
         s['interaction'].pop('support_transition');self.rejects()

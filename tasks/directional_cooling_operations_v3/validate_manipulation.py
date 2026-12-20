@@ -2,7 +2,58 @@
 
 This checks authored contracts, not sensor observations or robot success.
 """
+import hashlib
+import json
 import math
+import os
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ASSET_PACKAGE = Path('../../assets/cooling_scene_assets_v2')
+
+
+def asset_directory():
+    """Resolve the whole scene together. Never mix external and bundled files."""
+    root = os.environ.get('SCIENCEGYM_ASSET_BUILD_ROOT',
+                          str(HERE.parents[2] / 'ScienceGym_hub' / 'asset_builds'))
+    if not root.strip():
+        raise ValueError('SCIENCEGYM_ASSET_BUILD_ROOT must name the parent of cooling_scene_assets_v2')
+    scene = Path(root).expanduser().resolve() / ASSET_PACKAGE.name
+    if scene == (HERE / ASSET_PACKAGE).resolve():
+        raise ValueError('Choose an external SCIENCEGYM_ASSET_BUILD_ROOT for generated artifacts')
+    return scene
+
+
+def artifact_path(name):
+    path = Path(name)
+    if path.is_relative_to(ASSET_PACKAGE):
+        return asset_directory() / path.relative_to(ASSET_PACKAGE)
+    return HERE / path
+
+
+def review_digest(name):
+    # Text pins use the repository LF representation on all checkout platforms.
+    data = artifact_path(name).read_bytes()
+    return hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest()
+
+
+def checked_scene_parts():
+    """Check shipped identities before rebuilding selectors that omit absent parts."""
+    scene = asset_directory()
+    parts = json.loads((scene / 'parts.json').read_bytes())['parts']
+    ids = {p['id'] for p in parts}
+    check(len(ids) == len(parts), 'duplicate part in ' + str(scene))
+    interfaces = json.loads((HERE / 'interaction_contracts.json').read_bytes())['interfaces']
+    required = {p for i in interfaces for v in i['asset_variants'] for p in v['part_ids']}
+    required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
+                    for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
+    missing = required - ids
+    check(not missing, f'{scene}: {len(missing)} missing geometry IDs {sorted(missing)[:3]}')
+    for name in ('interaction_checks.json', 'cooling_pilot.blend', 'cooling_pilot.glb'):
+        path = scene / 'geometry' / name
+        check(path.is_file(), 'missing scene artifact ' + str(path))
+    return parts
 
 
 def check(condition, message):
@@ -61,8 +112,9 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
     check(len(terminals)==52 and set(pins)==set(range(1,53)), 'incomplete physical terminal map')
     check(len(terminal_doc['channels'])==8 and {c['channel'] for c in terminal_doc['channels']}==set(range(8)), 'incomplete channel map')
     for n,t in pins.items():
-        for key in ('part_id','wire_entry_part_id','screw_part_id'):
-            check(t[key] in partbyid,'missing terminal geometry '+t[key])
+        for key,suffix in (('part_id',''),('wire_entry_part_id','_wire_entry'),('screw_part_id','_screw')):
+            check(t[key]=='MCC_USB_TC__pin_%02d%s'%(n,suffix) and t[key] in partbyid,
+                  'missing or mismatched terminal geometry '+t[key])
         part=partbyid[t['part_id']]
         check(part['pin_number']==n and part['signal']==t['signal'], 'pin identity differs from geometry')
     for c in terminal_doc['channels']:

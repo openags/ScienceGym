@@ -1,8 +1,11 @@
 """Render isolated inspection groups from the saved native scene."""
 import bpy
+import bmesh
+import sys
 from mathutils import Vector
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from interaction_geometry import BUILD
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('exploded_stack',['COOLER_EXPLODED'],(1.78,-.78,.65),(1.15,0,.19),.60),
@@ -10,21 +13,69 @@ VIEWS=[
  ('commercial_devices',['KEITHLEY_2425','MCC_USB_TC','THERMO_A25_AC150_HYPOTHESIS'],(.95,-.30,.91),(.13,.93,.32),1.28),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
+ ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
+ ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),
  ('optical_instruments',['AGILENT_CARY_5000','THERMO_NICOLET_6700'],(1.6,.65,1.20),(0,2.05,.18),2.10),
  ('solar_tracker',['EKO_STR_32G'],(1.70,.45,.47),(1.25,1,.14),.49),
 ]
 
-def render():
+def thermal_section(scene):
+    """Use cut copies for the inspection render. Preserve marker positions."""
+    sections=[]
+    for obj in list(scene.objects):
+        if obj.hide_render or not obj.parent or obj.get('role')=='inferred_probe_marker':
+            continue
+        obj.hide_render=True
+        if obj.type!='MESH' or obj.get('role')=='routed_lead' or abs(obj.location.y)>.001:
+            continue
+        mesh=obj.data.copy()
+        cut=obj.copy()
+        cut.modifiers.clear()
+        cut.data=mesh
+        scene.collection.objects.link(cut)
+        cut.hide_render=False
+        sections.append(cut)
+        bm=bmesh.new()
+        bm.from_mesh(mesh)
+        # The review plane is just behind the markers, looking along +Y.
+        plane=obj.matrix_local.inverted() @ Vector((0,.001,0))
+        normal=obj.matrix_local.to_3x3().transposed() @ Vector((0,1,0))
+        result=bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                                      plane_co=plane,plane_no=normal,clear_inner=True)
+        edges=[e for e in result['geom_cut'] if isinstance(e,bmesh.types.BMEdge) and e.is_boundary]
+        if edges:
+            bmesh.ops.holes_fill(bm,edges=edges)
+            bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.to_mesh(mesh)
+        bm.free()
+    lamp=bpy.data.lights.new('section_fill','AREA')
+    lamp.energy=1.5
+    lamp.size=.22
+    fill=bpy.data.objects.new('section_fill',lamp)
+    scene.collection.objects.link(fill)
+    fill.location=(2.15,-.18,.104)
+    fill.rotation_euler=Vector((0,1,0)).to_track_quat('-Z','Y').to_euler()
+    return sections+[fill]
+
+
+def render(selected=()):
     scene=bpy.context.scene;camera=scene.camera
+    unknown=set(selected)-{v[0] for v in VIEWS}
+    if unknown:
+        raise ValueError('Unknown views: '+', '.join(sorted(unknown)))
     for name,roots,pos,target,scale in VIEWS:
+        if selected and name not in selected:continue
         for o in scene.objects:
             if o.parent:o.hide_render=o.parent.name not in roots
         camera.location=pos;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
-        scene.render.filepath=str(ROOT/'evidence'/(name+'.png'))
+        temporary=thermal_section(scene) if name=='thermal_map' else []
+        scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
+        for obj in temporary:
+            bpy.data.objects.remove(obj,do_unlink=True)
     for o in scene.objects:
         if o.parent:o.hide_render=False
 
 if __name__=='__main__':
-    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'geometry/cooling_pilot.blend'))
-    render()
+    bpy.ops.wm.open_mainfile(filepath=str(BUILD/'geometry/cooling_pilot.blend'))
+    render(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ())

@@ -1,13 +1,13 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-import hashlib
+from validate_manipulation import checked_scene_parts, review_digest
 import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
 
 HERE = Path(__file__).resolve().parent
-ASSET = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
-sys.path.insert(0, str(ASSET))
+ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
+sys.path.insert(0, str(ASSET_SOURCE))
 from interaction_geometry import TC_CHANNEL_PINS, PIN_SIGNALS, SENSOR_LAYOUT
 
 
@@ -84,7 +84,7 @@ MISSING = {
 
 def build():
     ops = read('operations')['operations']
-    parts = {v['id']: v for v in read('parts', ASSET)['parts']}
+    parts = {v['id']: v for v in checked_scene_parts()}
     interfaces = []
     for iid, (target, region, tool, support, constraint, recovery) in INTERFACES.items():
         variants = []
@@ -243,7 +243,7 @@ def update_revision_metadata():
             g['evidence']=list(dict.fromkeys(g['evidence']+['interaction_contracts.json','manipulation_coverage.json','MANIPULATION_REVIEW.md']))
     review['accepted_as_manipulation_template']=False
     inputs_to_pin=['operations.json','operations.schema.json','interaction_contracts.json','asset_bindings.json','daq_terminal_contract.json','sensor_installation.json','manipulation_coverage.json','source_inventory.json','episode_input_contract.json','package.json','../../assets/cooling_scene_assets_v2/parts.json']
-    review['reviewed_inputs_sha256']={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in inputs_to_pin}
+    review['reviewed_inputs_sha256']={name:review_digest(name) for name in inputs_to_pin}
     write('review',review)
 
 

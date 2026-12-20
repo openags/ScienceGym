@@ -17,15 +17,22 @@ them to 365 planned occurrences, including transport, repetitions, optical speci
 lineage and configuration restoration. **365 is a fixture-dependent planning count,
 not an experiment count.** No observations or successful robot attempts are supplied.
 
+Build the [static scene](../../assets/cooling_scene_assets_v2/README.md) from
+the repository root before checking the published task. Set the same parent
+directory for Blender, Python and the tests.
+
 ```bash
-python3 tasks/directional_cooling_operations_v3/rebuild.py
+export SCIENCEGYM_ASSET_BUILD_ROOT=/path/to/asset_builds
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
 python3 tasks/directional_cooling_operations_v3/validate.py
 python3 -m unittest discover -s tasks/directional_cooling_operations_v3/tests -v
 ```
 
-Full geometry validation requires the scene parts referenced by the interaction
-contracts and the `geometry/interaction_checks.json` receipt. The published 634-part scene lacks
-that receipt and 69 referenced parts. The symbolic planner tests can run separately
+An explicit root selects its `cooling_scene_assets_v2` subdirectory for the
+parts list, native scene, GLB and cavity checks together. The earlier 634-part
+scene lacks the full terminal and thermal-map geometry. The authoring command
+`python3 tasks/directional_cooling_operations_v3/rebuild.py` regenerates the task
+and review inputs in place. The symbolic planner tests can run separately
 with `python3 -m unittest discover -s tasks/directional_cooling_operations_v3/tests -p test_pilot.py`.
 
 Python 3 and `jsonschema` are required for validation; the authoring scripts
