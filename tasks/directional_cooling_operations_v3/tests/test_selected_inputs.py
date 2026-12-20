@@ -56,6 +56,14 @@ class SelectedInputs(unittest.TestCase):
             with self.subTest(depth=depth),self.assertRaises(episode_inputs.InputError):
                 episode_inputs.validate(p)
 
+    def test_optical_carrier_is_not_an_instrument_adapter(self):
+        mount=self.profile['cards']['optical_card']['sample_mount']['value']
+        mount['port_diameter_m']['angular_accessories']=.018
+        with self.assertRaises(episode_inputs.InputError):episode_inputs.validate(self.profile)
+    def test_witness_sheets_cannot_be_merged(self):
+        mount=self.profile['cards']['optical_card']['sample_mount']['value']
+        mount['specimens']['W_nanoporous_PE'].update(layers=1,sheet_m=.000032)
+        with self.assertRaises(episode_inputs.InputError):episode_inputs.validate(self.profile)
     def test_bore_is_not_insertion_depth(self):
         for key,value in [('RTD_insert_m',.078),('RTD_sheath_m',.17),('block_m',[.04]*3)]:
             p=copy.deepcopy(self.profile)

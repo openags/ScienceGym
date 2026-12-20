@@ -20,9 +20,37 @@ class PilotTests(unittest.TestCase):
         moves=[e for e in self.plan['occurrences'] if e['operation_id']=='MOVE']
         self.assertEqual({e['transfer_support'] for e in moves if e['payload_ids']==['white']},
                          {'stock_holder','cooler_tray'})
-        witness=next(e for e in moves if e['payload_ids']==['W_white'])
+        witness=next(e for e in moves if e['payload_ids']==['W_white'] and e['origin']=='WS_FAB')
         self.assertEqual(witness['transfer_support'],'optical_holder')
         witness['transfer_support']='cooler_tray'
+        self.rejects()
+    def test_witness_stock_and_cut_specimens_use_distinct_supports(self):
+        moves=[e for e in self.plan['occurrences'] if e['operation_id']=='MOVE' and e['payload_ids'][0].startswith('W_')]
+        stock=[e for e in moves if e['origin']=='WS_STOCK']
+        self.assertEqual((len(moves),len(stock)),(22,5))
+        for e in moves:
+            if e in stock:
+                self.assertEqual(e['transfer_support'],'stock_holder')
+                self.assertNotIn('witness_holder',e)
+            else:
+                self.assertEqual(e['witness_holder'],'HOLDER_'+e['payload_ids'][0])
+        stock[0]['witness_holder']='HOLDER_W_white'
+        self.rejects()
+    def test_bare_copper_cannot_arrive_with_paint_layers(self):
+        move=next(e for e in self.plan['occurrences'] if e['operation_id']=='MOVE'
+                  and e['payload_ids']==['W_white'] and e['destination']=='WS_COATING')
+        self.assertEqual(move.pop('bare_blank'),'HOLDER_W_white__blank')
+        self.rejects()
+    def test_film_holder_cannot_swap_at_storage(self):
+        archive=next(e for e in self.plan['occurrences'] if e['operation_id']=='ARCHIVE' and e['payload_ids']==['W_LDPE'])
+        archive['witness_holder']='HOLDER_W_nanoporous_PE'
+        self.rejects()
+    def test_angular_substitution_preserves_specimen(self):
+        ref=self.event('ANGLE_REFERENCE')
+        ref.update(payload_ids=['W_black'],witness_holder='HOLDER_W_black')
+        self.rejects()
+    def test_film_lot_must_match_both_sheets(self):
+        self.event('WITNESS_PREP')['parent_material_lots']['W_LDPE']=['Targray_film_lot']
         self.rejects()
     def test_both_coolers_need_support_at_unmount(self):
         event=self.event('UNMOUNT')

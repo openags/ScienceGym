@@ -17,6 +17,7 @@ from pe_storage import check_storage
 from coating_station import check_station
 from calibration_bath import check_calibration
 from carrier import check_carrier
+from witness_holders import check_witnesses
 from compact_glb import compact
 
 
@@ -76,9 +77,11 @@ def check_interfaces(native):
     coating=check_station(scene.objects)
     calibration=check_calibration(scene.objects)
     carrier=check_carrier(scene.objects)
+    witnesses=check_witnesses(scene.objects)
     nominal=all(abs(row['diameter_m']-2*RADIUS)<1e-6 and abs(row['thickness_m']-THICKNESS)<1e-6
                 and all(abs(d-LEAD)<1e-6 for d in row['lead_lengths_m']) for row in heaters)
     passed=(nominal and all(s['supported_geometry'] for s in storage)
+            and all(w['supported_geometry'] for w in witnesses)
             and carrier['supported_geometry']
             and calibration['supported_geometry'] and calibration['terminal_fit']
             and all(s['supported_geometry'] for s in coating)
@@ -92,7 +95,8 @@ def check_interfaces(native):
                 usb_shell_open=shell_open,terminal_checks=checks,rtd_terminal_checks=rtd,
                 polarizer_check=polarizer,metal_lid_checks=lids,ambient_probe_check=ambient,
                 weather_logger_check=weather,heater_checks=heaters,pe_storage_checks=storage,
-                coating_checks=coating,calibration_check=calibration,carrier_check=carrier,passed=passed,
+                coating_checks=coating,calibration_check=calibration,carrier_check=carrier,
+                witness_checks=witnesses,passed=passed,
                 scope='Static dimensions and opening checks. Heater fit is reported separately. No electrical qualification.')
     (BUILD/'geometry/interaction_checks.json').write_text(json.dumps(result,indent=2)+'\n')
     if not passed:

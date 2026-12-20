@@ -41,6 +41,15 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_film_parking_slot_is_specimen_specific(self):
+        optical=next(i for i in self.interfaces['interfaces'] if i['id']=='optical_sample')
+        holders=optical['holders']
+        holders['HOLDER_W_LDPE']['slot']=holders['HOLDER_W_nanoporous_PE']['slot']
+        self.rejects()
+    def test_angle_mount_does_not_get_a_sphere_port(self):
+        mount=next(b for b in self.bindings['bindings'] if b['operation_id']=='ANGLE_MOUNT')
+        mount['part_selection'].append('THERMO_NICOLET_6700__IntegratIR_18mm_sample_port')
+        self.rejects()
     def test_move_has_no_unconditional_cooler_dock(self):
         move=next(b for b in self.bindings['bindings'] if b['operation_id']=='MOVE')
         self.assertEqual(move['cooler_tray']['steps'],['MOVE.02','MOVE.04'])

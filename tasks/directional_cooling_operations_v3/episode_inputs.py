@@ -46,6 +46,24 @@ def validate(profile):
     optical=values['optical_card']
     require(optical['spectral_windows']['FTIR_um']==[2.5,25],
             'The selected FTIR scan covers 2.5 to 25 um, distinct from the 8 to 13 um summary')
+    mount=optical['sample_mount']
+    require(mount['instrument_fit_verified'] is False and mount['port_diameter_m']==
+            {'PIKE_IntegratIR':.018,'Cary_DRA2500':None,'angular_accessories':None},
+            'Only the PIKE sphere port has an assigned diameter')
+    specs=mount['specimens']
+    require(set(specs)=={'W_white','W_black','W_aluminum','W_nanoporous_PE','W_LDPE'}
+            and mount['protected_diameter_m']==.018<mount['holder_aperture_m']<mount['coupon_diameter_m']==.025,
+            'Check witness identity, protected region and carrier aperture')
+    for wid,thickness in [('W_nanoporous_PE',.000016),('W_LDPE',.000050)]:
+        spec=specs[wid]
+        require(spec['layers']==2 and spec['sheet_m']==thickness and spec['spacer_m']==.0064,
+                'Check both sheets and witness spacer for '+wid)
+    for color in ('white','black'):
+        spec=specs['W_'+color]
+        require(spec['substrate']=='copper' and spec['finish']=='flat '+color and spec['coats']==3,
+                'Check witness substrate and finish')
+    require(specs['W_aluminum']['substrate']=='polished aluminum' and specs['W_aluminum']['coats']==0,
+            'Reflector witness must stay unpainted')
     angles=optical['angles']
     require(isinstance(angles,list) and all(type(a) in (int,float) for a in angles)
             and set(angles)==set(ANGLES_DEG),'The complete optical card needs all reported incidence angles')

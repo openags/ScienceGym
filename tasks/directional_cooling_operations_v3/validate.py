@@ -51,6 +51,37 @@ def validate_bath(card,probe,parts,row):
           <=min(row['terminal_axis_clearance_m'].values()), 'Insufficient dry calibration terminal clearance')
 
 
+def validate_witnesses(mount,bindings,parts,checks):
+    specs=mount['specimens']
+    check(len(checks)==len(specs) and {row['identity'] for row in checks}==set(specs),
+          'incomplete witness set')
+    for row in checks:
+        name=row['identity']
+        spec=specs[name]
+        root='HOLDER_'+name
+        holder=bindings['holders'][root]
+        check(row['root']==root and row['slot']==holder['slot'] and row['supported_geometry']
+              and set(row['sample_parts'])==set(holder['specimen'])
+              and set([row['seat'],*row['ears'],*row['latches']])==set(holder['retainer'][:5]),
+              'incorrect witness parts or slot '+name)
+        for field,selected in [('coupon_diameter_m','coupon_diameter_m'),('holder_outer_diameter_m','holder_outer_m'),
+                               ('holder_aperture_m','holder_aperture_m'),('protected_diameter_m','protected_diameter_m')]:
+            check(abs(row[field]-mount[selected])<1e-6,'witness geometry mismatch '+field)
+        def thickness(suffix):
+            return parts[root+'__'+suffix]['bounds_m'][2]
+        if 'layers' in spec:
+            check(abs(row['film_gap_m']-spec['spacer_m'])<1e-6
+                  and all(abs(thickness('layer_'+side)-spec['sheet_m'])<1e-7 for side in ('lower','upper')),
+                  'missing or incorrect film pair '+name)
+        else:
+            check(abs(thickness('blank')-spec['thickness_m'])<1e-7,'incorrect metal thickness '+name)
+            if spec['coats']:
+                paint=mount['paint_geometry']
+                check(abs(row['masked_rim_m']-paint['masked_radial_rim_m'])<1e-6
+                      and all(abs(thickness('coat_'+str(i))-paint['estimated_layer_m'])<1e-7 for i in (1,2,3)),
+                      'incorrect reconstructed coating or edge margin '+name)
+
+
 def validate():
     selected=episode_inputs.load()['selected_parameter_cards']
     scene=asset_directory()
@@ -162,6 +193,8 @@ def validate():
     check(polarizer['root']=='HARRICK_PWG_U1R' and polarizer['aperture_axis_open']
           and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
           and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
+    optics=next(i for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='optical_sample')
+    validate_witnesses(selected['optical_card']['sample_mount'],optics,bypart,ray_receipt['witness_checks'])
     carrier=ray_receipt['carrier_check']
     dock=selected['scene_card']['docks']
     check(carrier['root']=='RETAINED_CARRIER' and carrier['dock']=='CARRIER_DOCK'

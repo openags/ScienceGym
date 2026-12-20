@@ -106,7 +106,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 
 ## FAB LOAD
 
@@ -222,7 +222,7 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 - **COAT_LOAD.01 · perception** — Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
   Completion observation: Payload identity, dimensions and intended optical face are recorded before choosing the support
-- **COAT_LOAD.02 · manipulation** — Clean the supported blank using the selected compatible surface-preparation procedure
+- **COAT_LOAD.02 · manipulation** — For a witness, transfer the bare blank from its dedicated holder to a separate coating fixture. Clean the supported blank using the selected procedure
   Basis: `reconstruction_inference` · `INF_COAT_LOAD`.
   Completion observation: The face is free of visible debris; process chemistry remains tied to its operating card
   Contact: backing, edge stops, mask margin, can body, removable cap and conical actuator. Tool: edge fixture, masking tool and spray-can gripper.
@@ -242,7 +242,7 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
 **Unresolved interaction geometry:**
 
-- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## COAT RUN
 
@@ -285,7 +285,7 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
 **Unresolved interaction geometry:**
 
-- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## LAYOUT
 
@@ -816,7 +816,7 @@ Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `probe_attachment`: Contact markers are inferred locations, not attachment/thermal qualification; insulation recesses and lead channels are not cut into the mesh.
@@ -936,7 +936,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
   Support: specimen carrier -> retained measurement holder -> carrier.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
-- **OPT_MOUNT.05 · manipulation** — Pick the specimen by allowed edges, align its face with the measurement plane and seat it against the locating surfaces
+- **OPT_MOUNT.05 · manipulation** — Lift the assigned holder by its ears. With a qualified instrument adapter, transfer the metal rim or rigid film frame to the measurement plane while protecting the central area
   Basis: `reconstruction_inference` · `INF_OPT_MOUNT`.
   Completion observation: Specimen covers the aperture and its layer spacing is preserved
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -962,7 +962,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.
+- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
 
 ## OPT SCAN
 
@@ -1037,7 +1037,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
   Support: accessory stand -> instrument locating base -> stand.
   Preserve: Do not lift by optics, selector, purge tube or detector cable.
   Recovery: Support on stand and resolve variant/locating mismatch before fitting.
-- **ANGLE_MOUNT.05 · manipulation** — Seat and retain the identified white or black specimen at the declared optical plane
+- **ANGLE_MOUNT.05 · manipulation** — From its own holder, seat the white or black witness on the qualified angular fixture at its declared optical plane
   Basis: `reconstruction_inference` · `INF_ANGLE_MOUNT`.
   Completion observation: Specimen face, holder seating and incidence datum are observed
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -1068,7 +1068,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - `angle_controls`: Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_accessory`: Exact holders/locators and all angular accessories remain unqualified or absent.
-- `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.
+- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
 
 ## ANGLE SCAN
 
@@ -1473,7 +1473,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -1713,7 +1713,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
@@ -1847,7 +1847,7 @@ Evidence: E_MAP: Note 5, pp16-17; Figure 5, p6.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
@@ -1989,7 +1989,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `heater_wiring`: Four-wire nodes/terminations and second independently controlled instrument instance require binding.
 
 ## ARCHIVE
@@ -2003,7 +2003,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 - **ARCHIVE.01 · motion** — Transport supported samples and assemblies to their declared storage locations
   Basis: `reconstruction_inference` · `INF_ARCHIVE`.
   Completion observation: Archive location is established by an actual transfer occurrence
-- **ARCHIVE.02 · manipulation** — Seat each object on its labeled storage support and release the carrier retainers
+- **ARCHIVE.02 · manipulation** — Seat each object on its labeled storage support. For a witness, park its loaded holder in the matching slot, leaving the edge retainers engaged. Release the transport grip once supported
   Basis: `reconstruction_inference` · `INF_ARCHIVE`.
   Completion observation: Physical storage and digital specimen identity agree
   Contact: container handles, specimen supports and compartment latches. Tool: gripper and material-specific handling tool.
@@ -2151,7 +2151,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplem
   Support: specimen carrier -> retained measurement holder -> carrier.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
-- **OPT_UNLOAD.04 · manipulation** — Lift the specimen clear and seat it in its labeled carrier
+- **OPT_UNLOAD.04 · manipulation** — Lift by the metal rim or rigid film frame and return to the same holder. Check both edge stops and leave both film faces clear
   Basis: `reconstruction_inference` · `INF_OPT_UNLOAD`.
   Completion observation: The same specimen is supported and inspected for damage
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -2178,7 +2178,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplem
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.
+- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
 
 ## ENV LOG
 
@@ -2229,7 +2229,7 @@ Evidence: E_BUILD: Note 2, PDF p13; Figure 1, p2.
 
 **Unresolved interaction geometry:**
 
-- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
+- `coating`: Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.
 
 ## FIXED QC
 
@@ -2334,7 +2334,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
   Support: blank retained in fixture -> cut part retained -> labeled carrier.
   Preserve: Keep clamps clear of cut and retain the offcut independently.
   Recovery: Stop the tool, inspect restraint, replace damaged stock under a new identity.
-- **WITNESS_CUT.04 · manipulation** — Finish and clean metal edges or fit the two film layers to the declared optical carrier
+- **WITNESS_CUT.04 · manipulation** — Finish and clean metal edges or retain two separate films on opposite faces of the spacer. Seat the coupon or framed pair in its own annular holder and verify both edge stops
   Basis: `reconstruction_inference` · `INF_WITNESS_CUT`.
   Completion observation: Offcuts are retained separately and the optical area is protected
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -2348,7 +2348,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 **Unresolved interaction geometry:**
 
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
-- `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.
+- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
 
 ## ANGLE REFERENCE
 
@@ -2361,7 +2361,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - **ANGLE_REFERENCE.01 · perception** — Read the installed accessory, angle and polarization without changing them
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.
   Completion observation: Configuration matches the pending sample measurement
-- **ANGLE_REFERENCE.02 · manipulation** — Support the specimen, release its holder and place it in its labeled nest
+- **ANGLE_REFERENCE.02 · manipulation** — Support the specimen by its rim, release the angular fixture and place the specimen in its matching witness holder
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.
   Completion observation: Sample is retained separately from the reference
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -2406,7 +2406,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
   Support: reference nest -> measurement port -> capped nest.
   Preserve: Never grip gold/reference optical surface; bind substitution/Taylor method.
   Recovery: Retain sample and reference separately and reacquire after configuration changes.
-- **ANGLE_REFERENCE.09 · manipulation** — Restore and retain the identified sample at the unchanged optical plane
+- **ANGLE_REFERENCE.09 · manipulation** — Return the same specimen from that holder and retain it at the unchanged optical plane
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.
   Completion observation: Sample identity and seating are rechecked
   Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
@@ -2426,7 +2426,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.
+- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
 
 ## HEATER REMOVE
 
@@ -2529,7 +2529,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -2714,7 +2714,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
 - `shield`: Lead clearance and fasteners are not metrology qualified.

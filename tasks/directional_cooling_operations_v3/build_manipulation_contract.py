@@ -1,10 +1,10 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS, CARRIER_PARTS, COOLER_RAILS, tray_part_ids
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS, CARRIER_PARTS, COOLER_RAILS, tray_part_ids, witness_parts, SPHERE_PORTS
 import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
-from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES
+from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES, WITNESS_STEPS, WITNESS_LOTS
 
 HERE = Path(__file__).resolve().parent
 ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
@@ -55,11 +55,11 @@ SELECT = {
 }
 
 MISSING = {
-    'carrier': 'Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.',
+    'carrier': 'Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.',
     'stock': 'Stock rack, trays, unfinished blanks and replacement inventory need geometry.',
     'cutting': 'Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.',
     'machine_ui': 'Water-jet model and actual control interface are unselected.',
-    'coating': 'Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.',
+    'coating': 'Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.',
     'base': 'Exact framing fastener and jig interfaces remain inferred.',
     'emitter': 'Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.',
     'film': 'Ring jig, attachment tooling and membrane load-bearing qualification are absent.',
@@ -76,7 +76,7 @@ MISSING = {
     'optical_accessory': 'Exact holders/locators and all angular accessories remain unqualified or absent.',
     'ftir_connections': 'Selected DTGS detector interface and purge arrangement need actual-model checks.',
     'optical_reference': 'Angular reference/holder and DRA reference layout require verification.',
-    'optical_sample': 'Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.',
+    'optical_sample': 'Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.',
     'angle_controls': 'Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.',
     'acquisition_ui': 'Per-instrument software/button interface and input tool are not implemented.',
     'ambient_mount': 'The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.',
@@ -110,12 +110,19 @@ def build():
     for variant in byid['carrier']['asset_variants']:
         variant['instance_selection']='Use the tray together with the current station dock for cooler_tray only. Allocate a separate retained tray for each concurrent cooler.'
     byid['carrier'].update(rail_pairs=COOLER_RAILS, full_load_qualified=False,
-        unresolved_roles=['stock_holder','optical_holder'],
+        unresolved_roles=['stock_holder'],
         basis='Reconstructed fixture. The 0.536112 kg aluminum rail pair represents only the two base sections.',
         frame='Tray bottom center in metres, +x right, +y rearward, +z up.',
         handle_undersides_m=[[0,-.175,.017],[0,.175,.017]],
         latch_release='With both handles supported, push left toward -x and right toward +x until both hooks clear. Keep rail keepers installed.',
         handoff='Confirm identity, three occupied seats and both dock hooks engaged before unloading the lift tool. Leave the dock at its station.')
+    byid['optical_sample'].update(
+        holders={'HOLDER_'+w:witness_parts(w) for w in WITNESS_LOTS},
+        rack_rails=['OPTICAL_WITNESS_RACK__rail_'+s for s in ('front','back')],
+        sphere_ports=SPHERE_PORTS,angular_port=None,instrument_fit_verified=False,
+        selection='Use the holder matching the cut specimen. For copper before coating use only the blank in witness_blanks.xml. Use witness_holders.xml for finished specimens. Never spray in the holder.',
+        handling='Support the ears before lifting from both rack rails. Open both slides with the specimen supported. Handle only the outer bare metal margin or rigid film frame. Verify lip retention and park at the matching label.',
+        port_rule='Only OPT_HEMISPHERICAL uses sphere ports. Use a separately qualified instrument fixture. The 20 mm holder opening does not establish instrument fit.')
     byid['cal_block']['immersion_probe']=dict(
         equipment_id='REF_RTD', model='P-M-A-1/4-3-1/2-PS-12', element='4-wire Pt100 Class A',
         diameter_m=.00635, selected_sheath_m=.0762, historical_sheath_m=None,
@@ -171,12 +178,18 @@ def build():
     for o in ops:
         ids=o['manipulation_interface_ids']
         selected=sorted({p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']})
+        if 'optical_sample' in ids:
+            selected=sorted(set(selected)-set(SPHERE_PORTS.values()))
         if o['id'] in ('MOVE','UNMOUNT'):
             selected=sorted(set(selected)-tray_part_ids())
         bindings.append(dict(operation_id=o['id'], interface_ids=ids, part_selection=selected,
             binding_status='partial_review_links' if ids else 'nonmanual_context',
             unmodeled_interface_ids=[i for i in ids if not byid[i]['asset_variants']],
             robot_controller_implemented=False, collision_and_reachability_validated=False))
+        if o['id'] in WITNESS_STEPS:
+            bindings[-1]['witness']=dict(selector='witness_holder',
+                steps=[o['id']+'.'+step for step in WITNESS_STEPS[o['id']]],
+                port_by_station_when='OPT_HEMISPHERICAL' if o['id'] in ('OPT_MOUNT','OPT_UNLOAD') else None)
         if 'carrier' in ids:
             bindings[-1]['cooler_tray']=dict(
                 steps=[s['id'] for s in o['reference_steps'] if s.get('interaction',{}).get('interface_id')=='carrier'])

@@ -29,6 +29,23 @@ def coating_part_ids():
     return {root+'__'+p for roots,names in COATING_PARTS for root in roots for p in names}
 
 
+SPHERE_PORTS={'WS_UVVIS':'AGILENT_CARY_5000__DRA2500_sample_port',
+              'WS_FTIR':'THERMO_NICOLET_6700__IntegratIR_18mm_sample_port'}
+
+
+def witness_parts(wid):
+    root='HOLDER_'+wid+'__'
+    parts=['seat','ear_left','ear_right','latch_front','latch_back','lip_front','lip_back']
+    if wid in planner.ANGULAR_WITNESSES:
+        sample=['blank','coat_1','coat_2','coat_3']
+    elif wid=='W_aluminum':
+        sample=['blank']
+    else:
+        sample=['rim_lower','layer_lower','spacer','layer_upper','rim_upper']
+    return dict(retainer=[root+p for p in parts],specimen=[root+p for p in sample],
+                slot='OPTICAL_WITNESS_RACK__slot_'+wid)
+
+
 CARRIER_PARTS = {
     'RETAINED_CARRIER': ('deck','handle_front','handle_back',
                          *(f'{p}_{side}_{end}' for p in ('corner','end','keeper')
@@ -106,6 +123,10 @@ def checked_scene_parts():
     required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
     required.update(BATH_ROOT+'__'+s for s in BATH_PARTS+PROBE_PARTS)
     required.update('CALIBRATION_TABLES__'+s for s in TABLE_TOPS)
+    for wid in planner.WITNESS_LOTS:
+        holder=witness_parts(wid)
+        required.update(holder['retainer']+holder['specimen']+[holder['slot']])
+    required.update('OPTICAL_WITNESS_RACK__rail_'+s for s in ('front','back'))
     required.update(tray_part_ids())
     required.update(p for pair in COOLER_RAILS.values() for p in pair)
     required.update(air_part_ids())
@@ -157,6 +178,10 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    optics=byid['optical_sample']
+    check(optics['holders']=={'HOLDER_'+w:witness_parts(w) for w in planner.WITNESS_LOTS}
+          and optics['sphere_ports']==SPHERE_PORTS and optics['instrument_fit_verified'] is False
+          and optics['angular_port'] is None, 'witness holder identity or port scope changed')
     tray=byid['carrier']
     check({p for v in tray['asset_variants'] for p in v['part_ids']}==tray_part_ids()
           and tray['rail_pairs']==COOLER_RAILS and tray['full_load_qualified'] is False,
@@ -250,6 +275,14 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
                 check('interaction' not in s, 'nonmanual context credited as manipulation')
         check(ids==set(o['manipulation_interface_ids'])==set(byop[o['id']]['interface_ids']), 'stale operation/interface mapping')
         expected={p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']}
+        steps=planner.WITNESS_STEPS.get(o['id'])
+        if steps:
+            binding=byop[o['id']]['witness']
+            check(binding['steps']==[o['id']+'.'+step for step in steps]
+                  and binding['selector']=='witness_holder' and binding['port_by_station_when']==
+                  ('OPT_HEMISPHERICAL' if o['id'] in ('OPT_MOUNT','OPT_UNLOAD') else None), 'incorrect witness handoff or port')
+        if 'optical_sample' in ids:
+            expected.difference_update(SPHERE_PORTS.values())
         if 'carrier' in ids:
             binding=byop[o['id']]['cooler_tray']
             steps=[s['id'] for s in o['reference_steps'] if s.get('interaction',{}).get('interface_id')=='carrier']

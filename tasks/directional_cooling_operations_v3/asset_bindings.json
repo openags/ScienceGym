@@ -36,6 +36,14 @@
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
       "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "MOVE.02",
+          "MOVE.04"
+        ],
+        "port_by_station_when": null
+      },
       "cooler_tray": {
         "steps": [
           "MOVE.02",
@@ -144,7 +152,15 @@
       "binding_status": "partial_review_links",
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "COAT_LOAD.02",
+          "COAT_LOAD.03"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "COAT_RUN",
@@ -632,10 +648,8 @@
       ],
       "part_selection": [
         "AGILENT_CARY_5000__DRA2500_port_plug",
-        "AGILENT_CARY_5000__DRA2500_sample_port",
         "AGILENT_CARY_5000__sample_front_door",
         "AGILENT_CARY_5000__sample_lid",
-        "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port",
         "THERMO_NICOLET_6700__IntegratIR_gold_reference",
         "THERMO_NICOLET_6700__IntegratIR_reference_cap",
         "THERMO_NICOLET_6700__IntegratIR_selector",
@@ -644,7 +658,16 @@
       "binding_status": "partial_review_links",
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "OPT_MOUNT.04",
+          "OPT_MOUNT.05",
+          "OPT_MOUNT.06"
+        ],
+        "port_by_station_when": "OPT_HEMISPHERICAL"
+      }
     },
     {
       "operation_id": "OPT_SCAN",
@@ -670,7 +693,6 @@
       ],
       "part_selection": [
         "AGILENT_CARY_5000__DRA2500_body",
-        "AGILENT_CARY_5000__DRA2500_sample_port",
         "AGILENT_CARY_5000__sample_floor",
         "AGILENT_CARY_5000__sample_front_door",
         "AGILENT_CARY_5000__sample_lid",
@@ -678,7 +700,6 @@
         "HARRICK_PWG_U1R__rotation_ring",
         "HARRICK_PWG_U1R__scale",
         "HARRICK_PWG_U1R__slide_plate",
-        "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port",
         "THERMO_NICOLET_6700__IntegratIR_base",
         "THERMO_NICOLET_6700__sample_bay_lid",
         "THERMO_NICOLET_6700__sample_compartment_floor"
@@ -688,7 +709,14 @@
         "acquisition_ui"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "ANGLE_MOUNT.05"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "ANGLE_SCAN",
@@ -1380,6 +1408,13 @@
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
       "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "UNMOUNT.02"
+        ],
+        "port_by_station_when": null
+      },
       "cooler_tray": {
         "steps": [
           "UNMOUNT.02"
@@ -1454,7 +1489,14 @@
         "storage"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "ARCHIVE.02"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "RESET",
@@ -1588,10 +1630,8 @@
       ],
       "part_selection": [
         "AGILENT_CARY_5000__DRA2500_port_plug",
-        "AGILENT_CARY_5000__DRA2500_sample_port",
         "AGILENT_CARY_5000__sample_front_door",
         "AGILENT_CARY_5000__sample_lid",
-        "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port",
         "THERMO_NICOLET_6700__IntegratIR_gold_reference",
         "THERMO_NICOLET_6700__IntegratIR_reference_cap",
         "THERMO_NICOLET_6700__IntegratIR_selector",
@@ -1602,7 +1642,15 @@
         "acquisition_ui"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "OPT_UNLOAD.03",
+          "OPT_UNLOAD.04"
+        ],
+        "port_by_station_when": "OPT_HEMISPHERICAL"
+      }
     },
     {
       "operation_id": "ENV_LOG",
@@ -1646,7 +1694,14 @@
       "binding_status": "partial_review_links",
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "COAT_UNLOAD.03"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "FIXED_QC",
@@ -1678,16 +1733,20 @@
         "cutting",
         "optical_sample"
       ],
-      "part_selection": [
-        "AGILENT_CARY_5000__DRA2500_sample_port",
-        "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port"
-      ],
+      "part_selection": [],
       "binding_status": "partial_review_links",
       "unmodeled_interface_ids": [
         "cutting"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "WITNESS_CUT.04"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "ANGLE_REFERENCE",
@@ -1699,10 +1758,8 @@
       ],
       "part_selection": [
         "AGILENT_CARY_5000__DRA2500_port_plug",
-        "AGILENT_CARY_5000__DRA2500_sample_port",
         "AGILENT_CARY_5000__sample_front_door",
         "AGILENT_CARY_5000__sample_lid",
-        "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port",
         "THERMO_NICOLET_6700__IntegratIR_gold_reference",
         "THERMO_NICOLET_6700__IntegratIR_reference_cap",
         "THERMO_NICOLET_6700__IntegratIR_selector",
@@ -1713,7 +1770,15 @@
         "acquisition_ui"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness": {
+        "selector": "witness_holder",
+        "steps": [
+          "ANGLE_REFERENCE.02",
+          "ANGLE_REFERENCE.09"
+        ],
+        "port_by_station_when": null
+      }
     },
     {
       "operation_id": "HEATER_REMOVE",

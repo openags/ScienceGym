@@ -72,7 +72,7 @@
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and separate stock and optical holders.",
+      "remaining": "Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.",
       "execution_qualified": false,
       "rail_pairs": {
         "white": [
@@ -86,8 +86,7 @@
       },
       "full_load_qualified": false,
       "unresolved_roles": [
-        "stock_holder",
-        "optical_holder"
+        "stock_holder"
       ],
       "basis": "Reconstructed fixture. The 0.536112 kg aluminum rail pair represents only the two base sections.",
       "frame": "Tray bottom center in metres, +x right, +y rearward, +z up.",
@@ -209,7 +208,7 @@
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness support, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.",
+      "remaining": "Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.",
       "execution_qualified": false,
       "paint": {
         "source_ids": [
@@ -894,8 +893,112 @@
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Witness carriers, clamps and angular sample holder are missing; full cooler is not a substitute.",
-      "execution_qualified": false
+      "remaining": "Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.",
+      "execution_qualified": false,
+      "holders": {
+        "HOLDER_W_white": {
+          "retainer": [
+            "HOLDER_W_white__seat",
+            "HOLDER_W_white__ear_left",
+            "HOLDER_W_white__ear_right",
+            "HOLDER_W_white__latch_front",
+            "HOLDER_W_white__latch_back",
+            "HOLDER_W_white__lip_front",
+            "HOLDER_W_white__lip_back"
+          ],
+          "specimen": [
+            "HOLDER_W_white__blank",
+            "HOLDER_W_white__coat_1",
+            "HOLDER_W_white__coat_2",
+            "HOLDER_W_white__coat_3"
+          ],
+          "slot": "OPTICAL_WITNESS_RACK__slot_W_white"
+        },
+        "HOLDER_W_black": {
+          "retainer": [
+            "HOLDER_W_black__seat",
+            "HOLDER_W_black__ear_left",
+            "HOLDER_W_black__ear_right",
+            "HOLDER_W_black__latch_front",
+            "HOLDER_W_black__latch_back",
+            "HOLDER_W_black__lip_front",
+            "HOLDER_W_black__lip_back"
+          ],
+          "specimen": [
+            "HOLDER_W_black__blank",
+            "HOLDER_W_black__coat_1",
+            "HOLDER_W_black__coat_2",
+            "HOLDER_W_black__coat_3"
+          ],
+          "slot": "OPTICAL_WITNESS_RACK__slot_W_black"
+        },
+        "HOLDER_W_aluminum": {
+          "retainer": [
+            "HOLDER_W_aluminum__seat",
+            "HOLDER_W_aluminum__ear_left",
+            "HOLDER_W_aluminum__ear_right",
+            "HOLDER_W_aluminum__latch_front",
+            "HOLDER_W_aluminum__latch_back",
+            "HOLDER_W_aluminum__lip_front",
+            "HOLDER_W_aluminum__lip_back"
+          ],
+          "specimen": [
+            "HOLDER_W_aluminum__blank"
+          ],
+          "slot": "OPTICAL_WITNESS_RACK__slot_W_aluminum"
+        },
+        "HOLDER_W_nanoporous_PE": {
+          "retainer": [
+            "HOLDER_W_nanoporous_PE__seat",
+            "HOLDER_W_nanoporous_PE__ear_left",
+            "HOLDER_W_nanoporous_PE__ear_right",
+            "HOLDER_W_nanoporous_PE__latch_front",
+            "HOLDER_W_nanoporous_PE__latch_back",
+            "HOLDER_W_nanoporous_PE__lip_front",
+            "HOLDER_W_nanoporous_PE__lip_back"
+          ],
+          "specimen": [
+            "HOLDER_W_nanoporous_PE__rim_lower",
+            "HOLDER_W_nanoporous_PE__layer_lower",
+            "HOLDER_W_nanoporous_PE__spacer",
+            "HOLDER_W_nanoporous_PE__layer_upper",
+            "HOLDER_W_nanoporous_PE__rim_upper"
+          ],
+          "slot": "OPTICAL_WITNESS_RACK__slot_W_nanoporous_PE"
+        },
+        "HOLDER_W_LDPE": {
+          "retainer": [
+            "HOLDER_W_LDPE__seat",
+            "HOLDER_W_LDPE__ear_left",
+            "HOLDER_W_LDPE__ear_right",
+            "HOLDER_W_LDPE__latch_front",
+            "HOLDER_W_LDPE__latch_back",
+            "HOLDER_W_LDPE__lip_front",
+            "HOLDER_W_LDPE__lip_back"
+          ],
+          "specimen": [
+            "HOLDER_W_LDPE__rim_lower",
+            "HOLDER_W_LDPE__layer_lower",
+            "HOLDER_W_LDPE__spacer",
+            "HOLDER_W_LDPE__layer_upper",
+            "HOLDER_W_LDPE__rim_upper"
+          ],
+          "slot": "OPTICAL_WITNESS_RACK__slot_W_LDPE"
+        }
+      },
+      "rack_rails": [
+        "OPTICAL_WITNESS_RACK__rail_front",
+        "OPTICAL_WITNESS_RACK__rail_back"
+      ],
+      "sphere_ports": {
+        "WS_UVVIS": "AGILENT_CARY_5000__DRA2500_sample_port",
+        "WS_FTIR": "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port"
+      },
+      "angular_port": null,
+      "instrument_fit_verified": false,
+      "selection": "Use the holder matching the cut specimen. For copper before coating use only the blank in witness_blanks.xml. Use witness_holders.xml for finished specimens. Never spray in the holder.",
+      "handling": "Support the ears before lifting from both rack rails. Open both slides with the specimen supported. Handle only the outer bare metal margin or rigid film frame. Verify lip retention and park at the matching label.",
+      "port_rule": "Only OPT_HEMISPHERICAL uses sphere ports. Use a separately qualified instrument fixture. The 20 mm holder opening does not establish instrument fit."
     },
     {
       "id": "angle_controls",

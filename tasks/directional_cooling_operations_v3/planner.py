@@ -17,6 +17,12 @@ def read(name):return json.loads((HERE/(name+'.json')).read_bytes())
 # deriving emissivity, not a spectrometer scan range or acceptance limits.
 ANGLES_DEG=(12,30,40,50,60,70,80)
 ANGULAR_WITNESSES=('W_white','W_black')
+WITNESS_LOTS={'W_white':['copper_stock_lot','white_paint_lot'],'W_black':['copper_stock_lot','black_paint_lot'],
+              'W_aluminum':['reflector_aluminum_lot'],'W_nanoporous_PE':['Targray_film_lot'],'W_LDPE':['LDPE_film_lot']}
+WITNESS_STEPS={
+    'WITNESS_CUT':('04',),'COAT_LOAD':('02','03'),'COAT_UNLOAD':('03',),
+    'MOVE':('02','04'),'OPT_MOUNT':('04','05','06'),'ANGLE_MOUNT':('05',),
+    'ANGLE_REFERENCE':('02','09'),'OPT_UNLOAD':('03','04'),'UNMOUNT':('02',),'ARCHIVE':('02',)}
 SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
 AIR_GRIP='AMBIENT_RTD__tail_grip'
 AIR_FORK='AMBIENT_FIXTURE__support_fork'
@@ -40,12 +46,24 @@ def carrier_roles(states,payload):
     for pid in payload:
         require(pid in states,'unknown carrier payload')
         if pid.startswith('W_'):
-            roles[pid]='optical_holder'
+            roles[pid]='stock_holder' if states[pid]['configuration']=='witness_stock' else 'optical_holder'
         elif states[pid]['configuration']=='raw':
             roles[pid]='stock_holder'
         else:
             roles[pid]='cooler_tray'
     return roles
+
+
+def witness_binding(oid,payload,states):
+    if oid not in WITNESS_STEPS or len(payload)!=1 or payload[0] not in WITNESS_LOTS:
+        return {}
+    wid=payload[0]
+    if oid=='MOVE' and states[wid]['configuration']=='witness_stock':
+        return {}
+    result={'witness_holder':'HOLDER_'+wid}
+    if wid in ANGULAR_WITNESSES and oid!='COAT_UNLOAD' and not states[wid]['specimen_ready']:
+        result['bare_blank']='HOLDER_'+wid+'__blank'
+    return result
 
 
 PAINT_CANDIDATES={'white':'K05150202','black':'K05160202'}
@@ -140,7 +158,7 @@ def validate_state(s,acquisition=False):
 def initial_states():return {x['id']:copy.deepcopy(x) for x in read('initial_state')['objects']}
 
 def witness_state(wid,parents):
-    return {'id':wid,'location':'WS_STOCK','supported':True,'configuration':'witness_'+wid[2:],
+    return {'id':wid,'location':'WS_STOCK','supported':True,'configuration':'witness_stock',
             'assembly_revision':0,'qc_revision':None,'film_layers':0,'heater_output':False,
             'probe_calibration':None,'parent_material_lots':list(parents),'specimen_ready':False}
 
@@ -169,6 +187,8 @@ def transition(states,event):
             require(event.get('calibration_id'),'calibration identity missing')
             s['probe_calibration']=event['calibration_id']
         if oid=='WITNESS_CUT':
+            require(s['configuration']=='witness_stock','witness already cut')
+            s['configuration']='witness_'+pid[2:]
             s['specimen_ready']=pid not in ('W_white','W_black')
             if pid in ('W_nanoporous_PE','W_LDPE'):s['film_layers']=2
         if oid=='COAT_UNLOAD' and pid.startswith('W_'):s['specimen_ready']=True
@@ -230,6 +250,7 @@ def compile_reference(order):
         event['required_iteration_contracts']=copy.deepcopy(op.get('iteration_contracts',[]))
         if oid=='UNMOUNT':
             event['support_roles']=carrier_roles(states,payload)
+        event.update(witness_binding(oid,payload,states))
         if oid in COAT_PHASES:
             event['coating']=coating_job(payload[0])
             if oid=='COAT_RUN':
@@ -253,8 +274,7 @@ def compile_reference(order):
     for pid in ('white','black'):
         emit('TC_ATTACH',[pid],calibration_id='PLANNED_CAL_'+pid);emit('ASSEMBLY_QC',[pid])
     leaf='OPT_HEMISPHERICAL';session='optical'
-    parents={'W_white':['copper_stock_lot','white_paint_lot'],'W_black':['copper_stock_lot','black_paint_lot'],
-             'W_aluminum':['reflector_aluminum_lot'],'W_nanoporous_PE':['Targray_film_lot'],'W_LDPE':['LDPE_film_lot']}
+    parents=copy.deepcopy(WITNESS_LOTS)
     emit('WITNESS_PREP',witness_ids=list(parents),parent_material_lots=parents)
     # Witnesses are new retained payloads, never renamed whole cooler assemblies.
     for material in ('white','black','aluminum','nanoporous_PE','LDPE'):
@@ -278,7 +298,7 @@ def compile_reference(order):
                 config='Harrick12' if angle==12 else 'SpectraTechVariable'
                 config+='_%d_%s'%(angle,polarization)
                 emit('ANGLE_MOUNT',[wid],configuration_id=config,angle_deg=angle,polarization=polarization)
-                emit('ANGLE_REFERENCE',station='WS_FTIR',configuration_id=config,angle_deg=angle,polarization=polarization)
+                emit('ANGLE_REFERENCE',[wid],station='WS_FTIR',configuration_id=config,angle_deg=angle,polarization=polarization)
                 for rep in range(order['optical_repeats']):emit('ANGLE_SCAN',[wid],configuration_id=config,reference_configuration_id=config,angle_deg=angle,polarization=polarization,repeat_index=rep)
                 emit('OPT_UNLOAD',[wid],station='WS_FTIR')
     # Link by condition keys, not occurrence positions. Independent scans can
@@ -461,9 +481,8 @@ def verify_plan(plan):
                 require(wid not in states,'witness identity reused')
                 require(event.get('parent_material_lots',{}).get(wid),'missing witness material parents')
                 lots=event['parent_material_lots'][wid]
-                if wid in ('W_white','W_black'):
-                    require(sorted(lots)==sorted(['copper_stock_lot',coating_job(wid)['paint_lot']]),
-                            'witness copper or paint lot does not match assigned finish')
+                require(wid in WITNESS_LOTS and sorted(lots)==sorted(WITNESS_LOTS[wid]),
+                        'witness material or paint lot mismatch')
                 states[wid]=witness_state(wid,lots)
         if oid in ('FAB_UNLOAD','WITNESS_CUT'):
             for pid in event['payload_ids']:
@@ -482,6 +501,14 @@ def verify_plan(plan):
             coat_next[pid]+=1
         station=event['station_id']
         payload=tuple(event.get('payload_ids',[]))
+        if oid in WITNESS_STEPS:
+            require(all(p in states for p in payload),'unknown support payload')
+            bound={k:event[k] for k in ('witness_holder','bare_blank') if k in event}
+            require(bound==witness_binding(oid,payload,states),'wrong optical carrier or preparation state')
+            if oid in ('OPT_MOUNT','ANGLE_MOUNT'):
+                require(len(payload)==1 and states[payload[0]].get('specimen_ready')
+                        and (oid!='ANGLE_MOUNT' or payload[0] in ANGULAR_WITNESSES),
+                        'optical mount requires the prepared specimen for this accessory')
         if oid=='MOVE':
             require(not any(p in payload for p,_ in mounted.values()),'moving a mounted witness')
             require(len(payload)==1 and event.get('transfer_support')==carrier_roles(states,payload)[payload[0]],
@@ -505,7 +532,8 @@ def verify_plan(plan):
                 if references.get(station)!=setup:
                     references.pop(station,None)
             elif oid=='ANGLE_REFERENCE':
-                require(station in mounted and mounted[station][1]==setup,'reference differs from angular setup')
+                require(len(payload)==1 and mounted.get(station)==(payload[0],setup),
+                        'angular substitution must restore the same witness and setup')
                 references[station]=setup
             elif oid=='OPT_REFERENCE':
                 require(event.get('instrument')==SPHERE_STATIONS[station] and (station not in mounted or mounted[station][1]==setup),

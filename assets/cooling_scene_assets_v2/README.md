@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 1076 named parts across 26 assemblies.
+The current Blender build contains 1160 named parts across 32 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section witnesses film_holder
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -22,7 +22,8 @@ The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
 `geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`,
-`geometry/calibration_bath.xml` and `geometry/carrier.xml`.
+`geometry/calibration_bath.xml`, `geometry/carrier.xml`,
+`geometry/witness_blanks.xml` and `geometry/witness_holders.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -32,6 +33,32 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Five independently labeled optical witness carriers](../../docs/instruments/cooling-witnesses.png)
+
+The witness rack has a labeled slot for each of five separate specimens.
+The v3 optical card selects 25 mm disks and an 18 mm protected field.
+Each 36 mm holder supports the outer margin around a 20 mm opening.
+The white and black identities start as uncoated 0.5 mm copper blanks.
+The finished model adds three estimated 20 µm coats inside a 2.5 mm
+masked margin. The polished aluminium witness uses an assumed 0.5 mm stock.
+
+The film witnesses carry two 16 µm nanoporous PE sheets or two roughly
+50 µm LDPE sheets, following the materials described in the paper and
+supplementary information. The rigid perimeter frames and the use of
+6.4 mm spacing for both witness pairs are reconstruction choices.
+
+![Reconstructed perimeter frame and retaining slides for the paired film witness](../../docs/instruments/cooling-film-holder.png)
+
+```sh
+python assets/cooling_scene_assets_v2/witness_holders.py --exercise-witnesses
+```
+
+The dry exercise opens and releases the slides, lifts the holders by
+their ears and returns them to the rack. `evidence/witness_blanks.json`
+and `evidence/witness_holders.json` describe separate preparation states.
+These tests do not qualify raw stock, spraying, film handling, specimen
+exchange at the instrument or compatibility with a measurement port.
 
 ![Reconstructed carrier and dock with two aluminium rail test specimens](../../docs/instruments/cooling-carrier.png)
 

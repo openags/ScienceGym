@@ -79,7 +79,18 @@ def build():
         fine_wire_transition_and_qualification=({'probe_AWG':36,'extension_AWG':24,'transition':'K-compatible miniature connector with conductor-specific crimp contacts','direct_DAQ_clamp':False,'qualification':'whole-path synthetic calibration plus observed retention; no hardware qualification'},'The USB-TC accepts AWG16–30, so AWG36 cannot be treated as a qualified direct screw-terminal connection.'),
         complete_connection_path_id=('SIM_TC_PATH_R1','Version the complete probe–transition–extension–terminal path.')))
     card('optical_card',dict(
-        sample_mount=({'coupon_diameter_m':.025,'sample_port_m':.018,'retention':'annular edge holder','film_frame':'two separate retained layers'},'A selected coupon covers the manufacturer-described FTIR sample port without grasping the optical centre.'),
+        sample_mount=({
+            'coupon_diameter_m':.025,'holder_outer_m':.036,'holder_aperture_m':.020,'protected_diameter_m':.018,
+            'port_diameter_m':{'PIKE_IntegratIR':.018,'Cary_DRA2500':None,'angular_accessories':None},
+            'instrument_fit_verified':False,
+            'specimens':{
+                'W_white':{'substrate':'copper','thickness_m':.0005,'coats':3,'finish':'flat white'},
+                'W_black':{'substrate':'copper','thickness_m':.0005,'coats':3,'finish':'flat black'},
+                'W_aluminum':{'substrate':'polished aluminum','thickness_m':.0005,'coats':0},
+                'W_nanoporous_PE':{'layers':2,'sheet_m':.000016,'spacer_m':.0064},
+                'W_LDPE':{'layers':2,'sheet_m':.000050,'spacer_m':.0064}},
+            'paint_geometry':{'estimated_layer_m':.000020,'masked_radial_rim_m':.0025}},
+            'Methods p. 7 and SI Notes 2, 3 and 6 specify materials and measurements. Witness dimensions, aluminum thickness, masked paint profile and carrying the spacer to both film pairs are reconstruction choices. The PIKE manual gives an 18 mm sample port. No fit is established for any instrument.'),
         reference=({'FTIR':'gold reference cap','UVVIS':'instrument white reference'},'Use the device-specific reference and preserve its identity.'),
         scan_parameters=({'mode':'synthetic device process','FTIR_resolution_cm_1':4,'FTIR_scans':32,'UVVIS_step_nm':5},'Concrete simulated scan settings; no scientific result is inferred from completion.'),
         spectral_windows=({'UVVIS_nm':[300,2500],'FTIR_um':[2.5,25]},'Selected process windows cover the paper-relevant solar and infrared regions.'),

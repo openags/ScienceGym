@@ -68,7 +68,7 @@ DETAIL = {
     ],
     "COAT_LOAD": [
         ("P", "Identify the copper emitter or separate optical witness and its assigned flat white or flat black finish", "Payload identity, dimensions and intended optical face are recorded before choosing the support"),
-        ("M", "Clean the supported blank using the selected compatible surface-preparation procedure", "The face is free of visible debris; process chemistry remains tied to its operating card"),
+        ("M", "For a witness, transfer the bare blank from its dedicated holder to a separate coating fixture. Clean the supported blank using the selected procedure", "The face is free of visible debris; process chemistry remains tied to its operating card"),
         ("M", "Mask the rear and fixture contact region. Seat the emitter on its assigned backing between the stops or use a separately qualified witness fixture", "The top optical face is exposed and the blank is mechanically supported"),
         ("P", "Read the Krylon ColorMaster label, flat finish, color and lot and inspect the coating workspace", "Selected coating matches the assigned condition; product-specific preparation inputs exist"),
     ],
@@ -342,7 +342,7 @@ DETAIL = {
     ],
     "ARCHIVE": [
         ("T", "Transport supported samples and assemblies to their declared storage locations", "Archive location is established by an actual transfer occurrence"),
-        ("M", "Seat each object on its labeled storage support and release the carrier retainers", "Physical storage and digital specimen identity agree"),
+        ("M", "Seat each object on its labeled storage support. For a witness, park its loaded holder in the matching slot, leaving the edge retainers engaged. Release the transport grip once supported", "Physical storage and digital specimen identity agree"),
         ("A", "Save raw files, processing parents, configuration records and attempt histories", "Checksums identify actual stored files rather than hypothetical outputs"),
     ],
     "RESET": [
@@ -371,7 +371,7 @@ EXTRA = [
         ("P", "Identify the allocated material lot and the compatible specimen/holder drawing", "Material, coating route and aperture coverage are bound to this specimen"),
         ("M", "Clamp the copper/aluminum blank or retain the polymer sheets in a supported cutting jig", "The selected material is supported without stretching or damaging its optical area"),
         ("M", "Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required", "The produced coupon or film pair has actual dimensions and distinct component identities"),
-        ("M", "Finish and clean metal edges or fit the two film layers to the declared optical carrier", "Offcuts are retained separately and the optical area is protected"),
+        ("M", "Finish and clean metal edges or retain two separate films on opposite faces of the spacer. Seat the coupon or framed pair in its own annular holder and verify both edge stops", "Offcuts are retained separately and the optical area is protected"),
         ("P", "Inspect the specimen and route white/black copper coupons to the explicit three-coat procedure", "Uncoated copper witnesses cannot be accepted as white/black optical samples"),
     ]),
     ("ANGLE_REFERENCE", "Acquire the angular accessory reference", "WS_FTIR", ["ANGLE_MOUNT"], ["E_ANGLE"], ["U_OPT"], [

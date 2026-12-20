@@ -12,6 +12,7 @@ from pe_storage import RACK, tube_id
 from coating_station import CANS,STATION,BLANK_Y,SEAT,SUPPORT_TOP,can_id
 from calibration_bath import BATH,TABLES
 from carrier import TRAY,DOCK,DECK,HALF_PITCH,rail_parts
+import witness_holders as witnesses
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -20,6 +21,10 @@ VIEWS=[
  ('commercial_devices',['KEITHLEY_2000','MCC_USB_TC',BATH,TABLES],(1.12,-1.3,1.70),(.51,.90,.365),1.62),
  ('calibration',[BATH],(.72,.56,.70),(.53,.94,.396),.389),
  ('carrier',[TRAY,DOCK],(-.39,.24,.545),(-.69,.85,.025),.635),
+ ('witnesses',[witnesses.RACK]+[witnesses.holder(k) for k in witnesses.ALL],
+  (-.555,.155,.475),(-.69,.466,.014),.338),
+ ('film_holder',[witnesses.RACK,witnesses.holder('W_nanoporous_PE')],
+  (-.584,.33,.091),(-.629,.47,.017),.067),
  ('rail_section',[TRAY],(-.55,.42,.081),(-.525,.692,.04),.061),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('keithley_2000',['KEITHLEY_2000',TABLES],(1.04,.10,.88),(.92,.672,.535),.295),
@@ -138,7 +143,7 @@ def render(selected=()):
                 part.location=(HALF_PITCH+x,(length/2-.158)/2,DECK+.010+z)
                 part.data.materials.append(metal)
                 temporary.append(part)
-        if name in ('coating','commercial_devices','carrier'):
+        if name in ('coating','commercial_devices','carrier','witnesses','film_holder'):
             floor=scene.objects['presentation_floor']
             closed=[(floor,floor.matrix_basis.copy())]
             floor.location.z=-floor.dimensions.z/2
@@ -181,7 +186,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name in ('hobo_ports','coating','commercial_devices','carrier'):
+        if name in ('hobo_ports','coating','commercial_devices','carrier','witnesses','film_holder'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:

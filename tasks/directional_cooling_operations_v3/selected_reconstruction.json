@@ -816,12 +816,51 @@
       "sample_mount": {
         "value": {
           "coupon_diameter_m": 0.025,
-          "sample_port_m": 0.018,
-          "retention": "annular edge holder",
-          "film_frame": "two separate retained layers"
+          "holder_outer_m": 0.036,
+          "holder_aperture_m": 0.02,
+          "protected_diameter_m": 0.018,
+          "port_diameter_m": {
+            "PIKE_IntegratIR": 0.018,
+            "Cary_DRA2500": null,
+            "angular_accessories": null
+          },
+          "instrument_fit_verified": false,
+          "specimens": {
+            "W_white": {
+              "substrate": "copper",
+              "thickness_m": 0.0005,
+              "coats": 3,
+              "finish": "flat white"
+            },
+            "W_black": {
+              "substrate": "copper",
+              "thickness_m": 0.0005,
+              "coats": 3,
+              "finish": "flat black"
+            },
+            "W_aluminum": {
+              "substrate": "polished aluminum",
+              "thickness_m": 0.0005,
+              "coats": 0
+            },
+            "W_nanoporous_PE": {
+              "layers": 2,
+              "sheet_m": 1.6e-05,
+              "spacer_m": 0.0064
+            },
+            "W_LDPE": {
+              "layers": 2,
+              "sheet_m": 5e-05,
+              "spacer_m": 0.0064
+            }
+          },
+          "paint_geometry": {
+            "estimated_layer_m": 2e-05,
+            "masked_radial_rim_m": 0.0025
+          }
         },
         "origin": "inferred_selection",
-        "rationale": "A selected coupon covers the manufacturer-described FTIR sample port without grasping the optical centre.",
+        "rationale": "Methods p. 7 and SI Notes 2, 3 and 6 specify materials and measurements. Witness dimensions, aluminum thickness, masked paint profile and carrying the spacer to both film pairs are reconstruction choices. The PIKE manual gives an 18 mm sample port. No fit is established for any instrument.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false
