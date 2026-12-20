@@ -51,6 +51,30 @@ def validate_bath(card,probe,parts,row):
           <=min(row['terminal_axis_clearance_m'].values()), 'Insufficient dry calibration terminal clearance')
 
 
+def validate_stock(mount,parts,checks):
+    specs=mount['specimens']
+    check(len(checks)==len(specs) and {row['identity'] for row in checks}==set(specs),
+          'incomplete uncut stock allocation')
+    for row in checks:
+        wid=row['identity']
+        box=planner.witness_stock(wid)
+        spec=specs[wid]
+        check(row['root']==box['root'] and row['label']==box['root']+'__label'
+              and row['lot']==box['stock_lot'] and row['supported_geometry']
+              and set(row['sheets'])==set(box['sheet_to_cut_part']), 'incorrect stock box or sheet lot '+wid)
+        check(abs(row['cut_margin_m']-mount['cut_margin_m'])<1e-6
+              and abs(row['protected_diameter_m']-mount['stock_protected_diameter_m'])<1e-6,
+              'uncut stock protection must cover the whole coupon '+wid)
+        if 'layers' in spec:
+            check(row['layer_clearance_m']>0 and len(row['separators'])==2 and len(row['frames'])==16,
+                  'film layers require separate supports '+wid)
+        for sheet in row['sheets']:
+            dims=parts[sheet]['bounds_m']
+            check(math.dist(dims[:2],mount['stock_xy_m'])<1e-6
+                  and abs(dims[2]-spec.get('sheet_m',spec.get('thickness_m')))<1e-7,
+                  'uncut stock size mismatch '+sheet)
+
+
 def validate_witnesses(mount,bindings,parts,checks):
     specs=mount['specimens']
     check(len(checks)==len(specs) and {row['identity'] for row in checks}==set(specs),
@@ -194,6 +218,7 @@ def validate():
           and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
           and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
     optics=next(i for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='optical_sample')
+    validate_stock(selected['optical_card']['sample_mount'],bypart,ray_receipt['stock_checks'])
     validate_witnesses(selected['optical_card']['sample_mount'],optics,bypart,ray_receipt['witness_checks'])
     carrier=ray_receipt['carrier_check']
     dock=selected['scene_card']['docks']

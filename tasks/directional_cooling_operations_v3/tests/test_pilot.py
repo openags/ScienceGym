@@ -36,6 +36,23 @@ class PilotTests(unittest.TestCase):
                 self.assertEqual(e['witness_holder'],'HOLDER_'+e['payload_ids'][0])
         stock[0]['witness_holder']='HOLDER_W_white'
         self.rejects()
+    def test_same_copper_lot_does_not_allow_sharing_a_sheet(self):
+        boxes=self.event('WITNESS_PREP')['stock_boxes']
+        self.assertEqual(sum(len(box['sheet_to_cut_part']) for box in boxes.values()),7)
+        self.assertEqual(boxes['W_white']['stock_lot'],boxes['W_black']['stock_lot'])
+        boxes['W_black']=boxes['W_white']
+        self.rejects()
+    def test_film_stock_cannot_lose_a_sheet_during_transport(self):
+        move=next(e for e in self.plan['occurrences'] if e.get('stock_box',{}).get('root')=='STOCK_W_LDPE'
+                  and e['operation_id']=='MOVE')
+        move['stock_box']['sheet_to_cut_part'].pop('STOCK_W_LDPE__sheet_upper')
+        self.rejects()
+    def test_cut_upper_film_retains_its_own_parent(self):
+        cut=next(e for e in self.plan['occurrences'] if e['operation_id']=='WITNESS_CUT'
+                 and e['payload_ids']==['W_nanoporous_PE'])
+        mapping=cut['stock_box']['sheet_to_cut_part']
+        mapping['STOCK_W_nanoporous_PE__sheet_upper']=mapping['STOCK_W_nanoporous_PE__sheet_lower']
+        self.rejects()
     def test_bare_copper_cannot_arrive_with_paint_layers(self):
         move=next(e for e in self.plan['occurrences'] if e['operation_id']=='MOVE'
                   and e['payload_ids']==['W_white'] and e['destination']=='WS_COATING')

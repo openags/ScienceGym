@@ -13,6 +13,7 @@ from coating_station import CANS,STATION,BLANK_Y,SEAT,SUPPORT_TOP,can_id
 from calibration_bath import BATH,TABLES
 from carrier import TRAY,DOCK,DECK,HALF_PITCH,rail_parts
 import witness_holders as witnesses
+import stock_holders as stock
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -25,6 +26,10 @@ VIEWS=[
   (-.555,.155,.475),(-.69,.466,.014),.338),
  ('film_holder',[witnesses.RACK,witnesses.holder('W_nanoporous_PE')],
   (-.584,.33,.091),(-.629,.47,.017),.067),
+ ('stock',[stock.DOCK]+[stock.box_id(k) for k in stock.ALL],
+  (-.665,-.702,.450),(-.80,-.245,.012),.462),
+ ('stock_layers',[stock.DOCK,stock.box_id('W_nanoporous_PE')],
+  (-.681,-.45,.073),(-.721,-.28,.023),.093),
  ('rail_section',[TRAY],(-.55,.42,.081),(-.525,.692,.04),.061),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('keithley_2000',['KEITHLEY_2000',TABLES],(1.04,.10,.88),(.92,.672,.535),.295),
@@ -143,10 +148,22 @@ def render(selected=()):
                 part.location=(HALF_PITCH+x,(length/2-.158)/2,DECK+.010+z)
                 part.data.materials.append(metal)
                 temporary.append(part)
-        if name in ('coating','commercial_devices','carrier','witnesses','film_holder'):
+        if name in ('coating','commercial_devices','carrier','witnesses','film_holder','stock','stock_layers'):
             floor=scene.objects['presentation_floor']
             closed=[(floor,floor.matrix_basis.copy())]
             floor.location.z=-floor.dimensions.z/2
+        if name=='stock_layers':
+            # Exploded inspection only. The two loaded frames keep their
+            # own top and bottom strips together. No opening motion implied.
+            for obj in scene.objects:
+                if not obj.parent or obj.parent.name!=stock.box_id('W_nanoporous_PE'):
+                    continue
+                piece=obj.name.split('__')[-1]
+                if piece in ('wall_front','tag','label','lot'):
+                    obj.hide_render=True
+                elif piece.startswith(('retainer_','separator_')) or '_upper' in piece:
+                    closed.append((obj,obj.matrix_basis.copy()))
+                    obj.location.z+=.018 if piece.startswith('retainer_') else .006 if piece.startswith('separator_') else .012
         if name=='coating':
             # Inspection arrangement. The master scene keeps both original disks in place.
             for suffix in ('cap','cap_top'):
@@ -186,7 +203,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name in ('hobo_ports','coating','commercial_devices','carrier','witnesses','film_holder'):
+        if name in ('hobo_ports','coating','commercial_devices','carrier','witnesses','film_holder','stock','stock_layers'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:

@@ -1,10 +1,10 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS, CARRIER_PARTS, COOLER_RAILS, tray_part_ids, witness_parts, SPHERE_PORTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS, CARRIER_PARTS, COOLER_RAILS, tray_part_ids, witness_parts, SPHERE_PORTS, STOCK_PARTS
 import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
-from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES, WITNESS_STEPS, WITNESS_LOTS
+from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES, WITNESS_STEPS, WITNESS_LOTS, STOCK_STEPS, STOCK_LOT_KEYS, witness_stock
 
 HERE = Path(__file__).resolve().parent
 ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
@@ -24,6 +24,7 @@ def write(name, value, base=HERE):
 # A geometry selection is a review link, not an executable grasp binding.
 COOLERS = ['COOLER_WHITE', 'COOLER_BLACK', 'COOLER_FIXED_BAND', 'COOLER_THERMAL_MAP']
 SELECT = {
+    'stock': [([root],names) for root,names in STOCK_PARTS.items()],
     'carrier': [([root],parts) for root,parts in CARRIER_PARTS.items()],
     'coating': COATING_PARTS,
     'base': [(COOLERS, ['acrylic_base', 'foam_1', 'foam_2'])],
@@ -55,8 +56,8 @@ SELECT = {
 }
 
 MISSING = {
-    'carrier': 'Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.',
-    'stock': 'Stock rack, trays, unfinished blanks and replacement inventory need geometry.',
+    'carrier': 'Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.',
+    'stock': 'Five preloaded witness boxes only. General stock, replacements, opening retainers, removing sheets and cutting remain unmodeled.',
     'cutting': 'Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.',
     'machine_ui': 'Water-jet model and actual control interface are unselected.',
     'coating': 'Only the emitter fixture, loose cap, can and tip are represented. Masking, cleaning, witness coating fixture, cap retention and actuator forces remain unqualified. No deposition, thickness, cure or optical result is inferred.',
@@ -107,10 +108,16 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    for variant in byid['stock']['asset_variants']:
+        variant['instance_selection']='For allocated witness stock use only the assigned box and the current end of STOCK_DOCK.'
+    byid['stock'].update(boxes={w:witness_stock(w) for w in WITNESS_LOTS},
+        lot_keys=STOCK_LOT_KEYS,lot_table='allocation_card.lots',
+        scope='Separate mother sheets for five witnesses. The assigned color identifies a future finish. Each film pair has two framed sheets. No coating or cutting is credited.',
+        transfer='Take both ears after checking the retainers. Transfer from the source rails to both destination rails before unloading the handling tool.')
     for variant in byid['carrier']['asset_variants']:
         variant['instance_selection']='Use the tray together with the current station dock for cooler_tray only. Allocate a separate retained tray for each concurrent cooler.'
     byid['carrier'].update(rail_pairs=COOLER_RAILS, full_load_qualified=False,
-        unresolved_roles=['stock_holder'],
+        unresolved_roles=['stock_holder without stock_box'],
         basis='Reconstructed fixture. The 0.536112 kg aluminum rail pair represents only the two base sections.',
         frame='Tray bottom center in metres, +x right, +y rearward, +z up.',
         handle_undersides_m=[[0,-.175,.017],[0,.175,.017]],
@@ -178,6 +185,8 @@ def build():
     for o in ops:
         ids=o['manipulation_interface_ids']
         selected=sorted({p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']})
+        if o['id']=='STOCK':
+            selected=[]
         if 'optical_sample' in ids:
             selected=sorted(set(selected)-set(SPHERE_PORTS.values()))
         if o['id'] in ('MOVE','UNMOUNT'):
@@ -186,6 +195,12 @@ def build():
             binding_status='partial_review_links' if ids else 'nonmanual_context',
             unmodeled_interface_ids=[i for i in ids if not byid[i]['asset_variants']],
             robot_controller_implemented=False, collision_and_reachability_validated=False))
+        if o['id']=='STOCK':
+            bindings[-1].update(binding_status='unimplemented',unmodeled_interface_ids=['stock'])
+        if o['id'] in STOCK_STEPS:
+            bindings[-1]['witness_stock']=dict(
+                selector='stock_boxes' if o['id']=='WITNESS_PREP' else 'stock_box',
+                steps=[o['id']+'.'+step for step in STOCK_STEPS[o['id']]])
         if o['id'] in WITNESS_STEPS:
             bindings[-1]['witness']=dict(selector='witness_holder',
                 steps=[o['id']+'.'+step for step in WITNESS_STEPS[o['id']]],

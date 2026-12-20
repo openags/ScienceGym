@@ -41,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_general_inventory_cannot_claim_witness_stock(self):
+        stock=next(b for b in self.bindings['bindings'] if b['operation_id']=='STOCK')
+        stock['part_selection'].append('STOCK_W_white__sheet')
+        self.rejects()
     def test_film_parking_slot_is_specimen_specific(self):
         optical=next(i for i in self.interfaces['interfaces'] if i['id']=='optical_sample')
         holders=optical['holders']

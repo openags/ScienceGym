@@ -1,6 +1,6 @@
 """Load explicit simulation selections without turning them into evidence."""
 from pathlib import Path
-from planner import ANGLES_DEG
+from planner import ANGLES_DEG, STOCK_LOT_KEYS
 import copy
 import hashlib
 import json
@@ -50,6 +50,12 @@ def validate(profile):
     require(mount['instrument_fit_verified'] is False and mount['port_diameter_m']==
             {'PIKE_IntegratIR':.018,'Cary_DRA2500':None,'angular_accessories':None},
             'Only the PIKE sphere port has an assigned diameter')
+    lots=values['allocation_card']['lots']
+    stock_lots=[lots.get(k) for k in STOCK_LOT_KEYS.values()]
+    require(all(stock_lots) and len(set(stock_lots))==len(stock_lots),'Missing or cross-material witness stock lot')
+    require(mount['stock_xy_m']==[.040,.040] and mount['stock_protected_diameter_m']==mount['coupon_diameter_m']
+            and abs((min(mount['stock_xy_m'])-mount['coupon_diameter_m'])/2-mount['cut_margin_m'])<1e-9,
+            'Selected stock must retain the full cut profile and nominal edge allowance')
     specs=mount['specimens']
     require(set(specs)=={'W_white','W_black','W_aluminum','W_nanoporous_PE','W_LDPE'}
             and mount['protected_diameter_m']==.018<mount['holder_aperture_m']<mount['coupon_diameter_m']==.025,

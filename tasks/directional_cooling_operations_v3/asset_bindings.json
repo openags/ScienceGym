@@ -19,7 +19,7 @@
         "stock"
       ],
       "part_selection": [],
-      "binding_status": "partial_review_links",
+      "binding_status": "unimplemented",
       "unmodeled_interface_ids": [
         "stock"
       ],
@@ -36,6 +36,13 @@
       "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
       "collision_and_reachability_validated": false,
+      "witness_stock": {
+        "selector": "stock_box",
+        "steps": [
+          "MOVE.02",
+          "MOVE.04"
+        ]
+      },
       "witness": {
         "selector": "witness_holder",
         "steps": [
@@ -1740,6 +1747,14 @@
       ],
       "robot_controller_implemented": false,
       "collision_and_reachability_validated": false,
+      "witness_stock": {
+        "selector": "stock_box",
+        "steps": [
+          "WITNESS_CUT.01",
+          "WITNESS_CUT.02",
+          "WITNESS_CUT.03"
+        ]
+      },
       "witness": {
         "selector": "witness_holder",
         "steps": [
@@ -1920,13 +1935,106 @@
       "interface_ids": [
         "stock"
       ],
-      "part_selection": [],
-      "binding_status": "partial_review_links",
-      "unmodeled_interface_ids": [
-        "stock"
+      "part_selection": [
+        "STOCK_DOCK__destination_back",
+        "STOCK_DOCK__destination_front",
+        "STOCK_DOCK__source_back",
+        "STOCK_DOCK__source_front",
+        "STOCK_W_LDPE__ear_left",
+        "STOCK_W_LDPE__ear_right",
+        "STOCK_W_LDPE__frame_lower_back",
+        "STOCK_W_LDPE__frame_lower_front",
+        "STOCK_W_LDPE__frame_lower_left",
+        "STOCK_W_LDPE__frame_lower_right",
+        "STOCK_W_LDPE__frame_lower_top_back",
+        "STOCK_W_LDPE__frame_lower_top_front",
+        "STOCK_W_LDPE__frame_lower_top_left",
+        "STOCK_W_LDPE__frame_lower_top_right",
+        "STOCK_W_LDPE__frame_upper_back",
+        "STOCK_W_LDPE__frame_upper_front",
+        "STOCK_W_LDPE__frame_upper_left",
+        "STOCK_W_LDPE__frame_upper_right",
+        "STOCK_W_LDPE__frame_upper_top_back",
+        "STOCK_W_LDPE__frame_upper_top_front",
+        "STOCK_W_LDPE__frame_upper_top_left",
+        "STOCK_W_LDPE__frame_upper_top_right",
+        "STOCK_W_LDPE__label",
+        "STOCK_W_LDPE__lot",
+        "STOCK_W_LDPE__retainer_back",
+        "STOCK_W_LDPE__retainer_front",
+        "STOCK_W_LDPE__separator_back",
+        "STOCK_W_LDPE__separator_front",
+        "STOCK_W_LDPE__sheet_lower",
+        "STOCK_W_LDPE__sheet_upper",
+        "STOCK_W_LDPE__support_back",
+        "STOCK_W_LDPE__support_front",
+        "STOCK_W_aluminum__ear_left",
+        "STOCK_W_aluminum__ear_right",
+        "STOCK_W_aluminum__label",
+        "STOCK_W_aluminum__lot",
+        "STOCK_W_aluminum__retainer_back",
+        "STOCK_W_aluminum__retainer_front",
+        "STOCK_W_aluminum__sheet",
+        "STOCK_W_aluminum__support_back",
+        "STOCK_W_aluminum__support_front",
+        "STOCK_W_black__ear_left",
+        "STOCK_W_black__ear_right",
+        "STOCK_W_black__label",
+        "STOCK_W_black__lot",
+        "STOCK_W_black__retainer_back",
+        "STOCK_W_black__retainer_front",
+        "STOCK_W_black__sheet",
+        "STOCK_W_black__support_back",
+        "STOCK_W_black__support_front",
+        "STOCK_W_nanoporous_PE__ear_left",
+        "STOCK_W_nanoporous_PE__ear_right",
+        "STOCK_W_nanoporous_PE__frame_lower_back",
+        "STOCK_W_nanoporous_PE__frame_lower_front",
+        "STOCK_W_nanoporous_PE__frame_lower_left",
+        "STOCK_W_nanoporous_PE__frame_lower_right",
+        "STOCK_W_nanoporous_PE__frame_lower_top_back",
+        "STOCK_W_nanoporous_PE__frame_lower_top_front",
+        "STOCK_W_nanoporous_PE__frame_lower_top_left",
+        "STOCK_W_nanoporous_PE__frame_lower_top_right",
+        "STOCK_W_nanoporous_PE__frame_upper_back",
+        "STOCK_W_nanoporous_PE__frame_upper_front",
+        "STOCK_W_nanoporous_PE__frame_upper_left",
+        "STOCK_W_nanoporous_PE__frame_upper_right",
+        "STOCK_W_nanoporous_PE__frame_upper_top_back",
+        "STOCK_W_nanoporous_PE__frame_upper_top_front",
+        "STOCK_W_nanoporous_PE__frame_upper_top_left",
+        "STOCK_W_nanoporous_PE__frame_upper_top_right",
+        "STOCK_W_nanoporous_PE__label",
+        "STOCK_W_nanoporous_PE__lot",
+        "STOCK_W_nanoporous_PE__retainer_back",
+        "STOCK_W_nanoporous_PE__retainer_front",
+        "STOCK_W_nanoporous_PE__separator_back",
+        "STOCK_W_nanoporous_PE__separator_front",
+        "STOCK_W_nanoporous_PE__sheet_lower",
+        "STOCK_W_nanoporous_PE__sheet_upper",
+        "STOCK_W_nanoporous_PE__support_back",
+        "STOCK_W_nanoporous_PE__support_front",
+        "STOCK_W_white__ear_left",
+        "STOCK_W_white__ear_right",
+        "STOCK_W_white__label",
+        "STOCK_W_white__lot",
+        "STOCK_W_white__retainer_back",
+        "STOCK_W_white__retainer_front",
+        "STOCK_W_white__sheet",
+        "STOCK_W_white__support_back",
+        "STOCK_W_white__support_front"
       ],
+      "binding_status": "partial_review_links",
+      "unmodeled_interface_ids": [],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "witness_stock": {
+        "selector": "stock_boxes",
+        "steps": [
+          "WITNESS_PREP.02",
+          "WITNESS_PREP.03"
+        ]
+      }
     },
     {
       "operation_id": "RESTORE_TRACKED",

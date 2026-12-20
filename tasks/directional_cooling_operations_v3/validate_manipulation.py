@@ -29,6 +29,18 @@ def coating_part_ids():
     return {root+'__'+p for roots,names in COATING_PARTS for root in roots for p in names}
 
 
+STOCK_PARTS={'STOCK_DOCK':('source_front','source_back','destination_front','destination_back')}
+for wid in planner.WITNESS_LOTS:
+    names=('ear_left','ear_right','label','lot','support_front','support_back','retainer_front','retainer_back')
+    if wid in ('W_nanoporous_PE','W_LDPE'):
+        names+=('sheet_lower','sheet_upper','separator_front','separator_back',
+                *(f'frame_{layer}{top}_{edge}' for layer in ('lower','upper')
+                  for top in ('','_top') for edge in ('front','back','left','right')))
+    else:
+        names+=('sheet',)
+    STOCK_PARTS['STOCK_'+wid]=names
+
+
 SPHERE_PORTS={'WS_UVVIS':'AGILENT_CARY_5000__DRA2500_sample_port',
               'WS_FTIR':'THERMO_NICOLET_6700__IntegratIR_18mm_sample_port'}
 
@@ -127,6 +139,7 @@ def checked_scene_parts():
         holder=witness_parts(wid)
         required.update(holder['retainer']+holder['specimen']+[holder['slot']])
     required.update('OPTICAL_WITNESS_RACK__rail_'+s for s in ('front','back'))
+    required.update(root+'__'+s for root,names in STOCK_PARTS.items() for s in names)
     required.update(tray_part_ids())
     required.update(p for pair in COOLER_RAILS.values() for p in pair)
     required.update(air_part_ids())
@@ -178,6 +191,12 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    stock=byid['stock']
+    check(stock['boxes']=={w:planner.witness_stock(w) for w in planner.WITNESS_LOTS}
+          and stock['lot_keys']==planner.STOCK_LOT_KEYS
+          and {p for v in stock['asset_variants'] for p in v['part_ids']}==
+              {root+'__'+s for root,names in STOCK_PARTS.items() for s in names},
+          'incomplete witness stock support or sheet lineage')
     optics=byid['optical_sample']
     check(optics['holders']=={'HOLDER_'+w:witness_parts(w) for w in planner.WITNESS_LOTS}
           and optics['sphere_ports']==SPHERE_PORTS and optics['instrument_fit_verified'] is False
@@ -275,6 +294,14 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
                 check('interaction' not in s, 'nonmanual context credited as manipulation')
         check(ids==set(o['manipulation_interface_ids'])==set(byop[o['id']]['interface_ids']), 'stale operation/interface mapping')
         expected={p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']}
+        if o['id']=='STOCK':
+            expected.clear()
+            check(byop['STOCK']['unmodeled_interface_ids']==['stock'],'general inventory is not a witness box')
+        if o['id'] in planner.STOCK_STEPS:
+            binding=byop[o['id']]['witness_stock']
+            check(binding['selector']==('stock_boxes' if o['id']=='WITNESS_PREP' else 'stock_box')
+                  and binding['steps']==[o['id']+'.'+step for step in planner.STOCK_STEPS[o['id']]],
+                  'incorrect witness stock handoff')
         steps=planner.WITNESS_STEPS.get(o['id'])
         if steps:
             binding=byop[o['id']]['witness']

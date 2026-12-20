@@ -56,6 +56,10 @@ class SelectedInputs(unittest.TestCase):
             with self.subTest(depth=depth),self.assertRaises(episode_inputs.InputError):
                 episode_inputs.validate(p)
 
+    def test_cut_profile_needs_more_than_the_optical_field(self):
+        mount=self.profile['cards']['optical_card']['sample_mount']['value']
+        mount['stock_protected_diameter_m']=mount['protected_diameter_m']
+        with self.assertRaises(episode_inputs.InputError):episode_inputs.validate(self.profile)
     def test_optical_carrier_is_not_an_instrument_adapter(self):
         mount=self.profile['cards']['optical_card']['sample_mount']['value']
         mount['port_diameter_m']['angular_accessories']=.018

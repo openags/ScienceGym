@@ -25,6 +25,7 @@ from coating_station import build_station
 from calibration_bath import TABLE_XY, TABLE_H, build_tables, build_calibration
 from carrier import build_carrier
 from witness_holders import build_witnesses
+from stock_holders import build_stock
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -413,6 +414,7 @@ build_storage(globals(),(.53,.38,0))
 build_station(globals(),(-.14,.42))
 build_carrier(globals(),(-.69,.85))
 build_witnesses(globals(),(-.69,.47))
+build_stock(globals(),(-.80,-.28))
 usb_tc((*TABLE_XY['daq'],TABLE_H))
 bath((.53,1.03,0))
 exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())

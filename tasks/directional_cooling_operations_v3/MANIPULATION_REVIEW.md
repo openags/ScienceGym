@@ -53,15 +53,15 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 - **STOCK.02 · manipulation** — Open the appropriate stock compartment and separate supported items into labeled tray slots
   Basis: `reconstruction_inference` · `INF_STOCK`.
   Completion observation: Different coatings, film types and raw stock remain individually identifiable
-  Contact: compartment handle and stock edges. Tool: gripper, sheet support or film frame.
-  Support: stock rack -> retained tray.
+  Contact: compartment handle or witness box ears and supported margins. Tool: gripper, sheet support or film frame.
+  Support: source supports -> labeled retained tray.
   Preserve: Separate accepted, unused and rejected stock.
   Recovery: Return identified stock to a supported slot and reconcile count.
 - **STOCK.03 · manipulation** — Secure sheets, tubes and fragile films in compatible retainers
   Basis: `reconstruction_inference` · `INF_STOCK`.
   Completion observation: The carrier supports edges without contacting the active film or optical faces
-  Contact: compartment handle and stock edges. Tool: gripper, sheet support or film frame.
-  Support: stock rack -> retained tray.
+  Contact: compartment handle or witness box ears and supported margins. Tool: gripper, sheet support or film frame.
+  Support: source supports -> labeled retained tray.
   Preserve: Separate accepted, unused and rejected stock.
   Recovery: Return identified stock to a supported slot and reconcile count.
 - **STOCK.04 · perception** — Count stock and reserve offcuts, witness samples and replacement allowances
@@ -70,7 +70,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `stock`: Stock rack, trays, unfinished blanks and replacement inventory need geometry.
+- `stock`: Five preloaded witness boxes only. General stock, replacements, opening retainers, removing sheets and cutting remain unmodeled.
 
 ## MOVE
 
@@ -83,7 +83,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 - **MOVE.01 · perception** — Inspect the payload identity, source support, destination dock and any attached leads
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: Payload is supported; live tethers and obstructions are resolved
-- **MOVE.02 · manipulation** — Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear
+- **MOVE.02 · manipulation** — Retain the identified payload in its assigned carrier. For witness stock take both ears after checking the label, retainers and sheet count. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear
   Basis: `reconstruction_inference` · `INF_MOVE`.
   Completion observation: The same payload is retained without gripping films, tracks or sensor wires
   Contact: payload-specific carrier supports and retention surfaces. Tool: matched handling tool, with paired forks and latch pushers for complete coolers.
@@ -106,7 +106,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 
 ## FAB LOAD
 
@@ -816,7 +816,7 @@ Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `probe_attachment`: Contact markers are inferred locations, not attachment/thermal qualification; insulation recesses and lead channels are not cut into the mesh.
@@ -1473,7 +1473,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -1713,7 +1713,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
@@ -1847,7 +1847,7 @@ Evidence: E_MAP: Note 5, pp16-17; Figure 5, p6.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
@@ -1989,7 +1989,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `heater_wiring`: Four-wire nodes/terminations and second independently controlled instrument instance require binding.
 
 ## ARCHIVE
@@ -2320,7 +2320,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 - **WITNESS_CUT.01 · perception** — Identify the allocated material lot and the compatible specimen/holder drawing
   Basis: `reconstruction_inference` · `INF_WITNESS_CUT`.
   Completion observation: Material, coating route and aperture coverage are bound to this specimen
-- **WITNESS_CUT.02 · manipulation** — Clamp the copper/aluminum blank or retain the polymer sheets in a supported cutting jig
+- **WITNESS_CUT.02 · manipulation** — At the fabrication support, unload each sheet using a qualified release procedure and secure it in the cutting jig. Keep film layers separate
   Basis: `reconstruction_inference` · `INF_WITNESS_CUT`.
   Completion observation: The selected material is supported without stretching or damaging its optical area
   Contact: blank clamp lands and tool work origin. Tool: clamp driver, selected cutter and edge-finishing tool.
@@ -2329,7 +2329,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
   Recovery: Stop the tool, inspect restraint, replace damaged stock under a new identity.
 - **WITNESS_CUT.03 · manipulation** — Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required
   Basis: `reconstruction_inference` · `INF_WITNESS_CUT`.
-  Completion observation: The produced coupon or film pair has actual dimensions and distinct component identities
+  Completion observation: Record each cut part against its source sheet, retain offcuts and account for both lower and upper identities before assembly
   Contact: blank clamp lands and tool work origin. Tool: clamp driver, selected cutter and edge-finishing tool.
   Support: blank retained in fixture -> cut part retained -> labeled carrier.
   Preserve: Keep clamps clear of cut and retain the offcut independently.
@@ -2529,7 +2529,7 @@ Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement.
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
@@ -2623,11 +2623,11 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 - **WITNESS_PREP.02 · planning** — Allocate distinct copper, polished-aluminum, nanoporous film and LDPE blank identities with material and paint parent lots
   Basis: `reconstruction_inference` · `INF_WITNESS_PREP`.
   Completion observation: White/black specimens are not considered coated merely because they were allocated
-- **WITNESS_PREP.03 · manipulation** — Pick the allocated stock into separate supported carriers and identify both sheets for each film pair
+- **WITNESS_PREP.03 · manipulation** — Stage the five preloaded witness boxes on their source supports by the ears. Identify the separate copper sheets by assigned finish, the polished aluminum and each lower and upper film sheet in its own frame
   Basis: `reconstruction_inference` · `INF_WITNESS_PREP`.
-  Completion observation: The selected stock is physically retained and distinct from the finished cooler assemblies
-  Contact: compartment handle and stock edges. Tool: gripper, sheet support or film frame.
-  Support: stock rack -> retained tray.
+  Completion observation: Count seven retained sheets. Confirm separation, lot and a clear central cutting region before taking either ear off support
+  Contact: compartment handle or witness box ears and supported margins. Tool: gripper, sheet support or film frame.
+  Support: source supports -> labeled retained tray.
   Preserve: Separate accepted, unused and rejected stock.
   Recovery: Return identified stock to a supported slot and reconcile count.
 - **WITNESS_PREP.04 · perception** — Check the proposed specimen size, film spacing and actual fixture compatibility before cutting
@@ -2636,7 +2636,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 
 **Unresolved interaction geometry:**
 
-- `stock`: Stock rack, trays, unfinished blanks and replacement inventory need geometry.
+- `stock`: Five preloaded witness boxes only. General stock, replacements, opening retainers, removing sheets and cutting remain unmodeled.
 
 ## RESTORE TRACKED
 
@@ -2714,7 +2714,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure
 
 **Unresolved interaction geometry:**
 
-- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and stock holders. Optical carriers have a separate specimen-specific selector.
+- `carrier`: Preset corner keepers and one dock prototype. Remaining work includes initial rail loading, full cooler mass and stability, paired lift tooling, installed station docks, transport and general stock holders. Witness stock and cut parts have separate selectors.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
 - `shield`: Lead clearance and fasteners are not metrology qualified.

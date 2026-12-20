@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 1160 named parts across 32 assemblies.
+The current Blender build contains 1274 named parts across 38 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section witnesses film_holder
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section witnesses film_holder stock stock_layers
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -23,7 +23,8 @@ MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
 `geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`,
 `geometry/calibration_bath.xml`, `geometry/carrier.xml`,
-`geometry/witness_blanks.xml` and `geometry/witness_holders.xml`.
+`geometry/witness_blanks.xml`, `geometry/witness_holders.xml` and
+`geometry/stock_holders.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -33,6 +34,27 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Five labeled boxes for seven uncut witness sheets](../../docs/instruments/cooling-stock.png)
+
+Five stock boxes hold seven 40 mm square sheets before witness cutting.
+This selected size leaves 7.5 mm on each side of a centered 25 mm cut.
+Two unpainted copper sheets from one lot have separate destinations.
+The aluminium sheet occupies a third box. Each film box has two independent
+perimeter frames with a 4.15 mm clear gap. The exploded view separates
+the frames and rails for inspection.
+
+![Exploded view of two separately framed sheets and their supports](../../docs/instruments/cooling-stock-layers.png)
+
+```sh
+python assets/cooling_scene_assets_v2/stock_holders.py --exercise-stock
+```
+
+The contact fixture supports each box across its 14 mm lifting ears,
+raises it 17 mm, moves it 92 mm and withdraws at the destination.
+`evidence/stock_holders.json` records lot identity, layer positions and
+support loads. The boxes start loaded with fixed retainers. This exercise
+excludes opening, cutting, gripping loose film and robot navigation.
 
 ![Five independently labeled optical witness carriers](../../docs/instruments/cooling-witnesses.png)
 

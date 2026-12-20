@@ -42,7 +42,7 @@ DETAIL = {
     ],
     "MOVE": [
         ("P", "Inspect the payload identity, source support, destination dock and any attached leads", "Payload is supported; live tethers and obstructions are resolved"),
-        ("M", "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear", "The same payload is retained without gripping films, tracks or sensor wires"),
+        ("M", "Retain the identified payload in its assigned carrier. For witness stock take both ears after checking the label, retainers and sheet count. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear", "The same payload is retained without gripping films, tracks or sensor wires"),
         ("T", "Retract the manipulator and transport the supported carrier along the supplied route", "Robot and payload reach the destination without an unexplained location change"),
         ("M", "Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder", "Support transfers to the destination; the gripper is clear"),
         ("P", "Recheck identity, orientation, intactness and station occupancy", "A destination observation belongs to this actual transfer occurrence"),
@@ -369,8 +369,8 @@ EXTRA = [
     ]),
     ("WITNESS_CUT", "Cut and retain the selected optical specimen", "WS_FAB", ["WITNESS_PREP"], ["E_OPT", "E_FIXED"], ["U_OPT", "U_FAB"], [
         ("P", "Identify the allocated material lot and the compatible specimen/holder drawing", "Material, coating route and aperture coverage are bound to this specimen"),
-        ("M", "Clamp the copper/aluminum blank or retain the polymer sheets in a supported cutting jig", "The selected material is supported without stretching or damaging its optical area"),
-        ("M", "Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required", "The produced coupon or film pair has actual dimensions and distinct component identities"),
+        ("M", "At the fabrication support, unload each sheet using a qualified release procedure and secure it in the cutting jig. Keep film layers separate", "The selected material is supported without stretching or damaging its optical area"),
+        ("M", "Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required", "Record each cut part against its source sheet, retain offcuts and account for both lower and upper identities before assembly"),
         ("M", "Finish and clean metal edges or retain two separate films on opposite faces of the spacer. Seat the coupon or framed pair in its own annular holder and verify both edge stops", "Offcuts are retained separately and the optical area is protected"),
         ("P", "Inspect the specimen and route white/black copper coupons to the explicit three-coat procedure", "Uncoated copper witnesses cannot be accepted as white/black optical samples"),
     ]),
@@ -403,7 +403,7 @@ EXTRA = [
     ("WITNESS_PREP", "Allocate matched-lot optical specimens and supported stock", "WS_STOCK", ["STOCK", "COAT_UNLOAD", "FILM"], ["E_OPT", "E_FIXED"], ["U_OPT", "U_FAB"], [
         ("D", "Choose direct component measurement where it fits, or a documented same-batch witness specimen", "The choice is an inference; the paper does not establish every historical sample identity"),
         ("D", "Allocate distinct copper, polished-aluminum, nanoporous film and LDPE blank identities with material and paint parent lots", "White/black specimens are not considered coated merely because they were allocated"),
-        ("M", "Pick the allocated stock into separate supported carriers and identify both sheets for each film pair", "The selected stock is physically retained and distinct from the finished cooler assemblies"),
+        ("M", "Stage the five preloaded witness boxes on their source supports by the ears. Identify the separate copper sheets by assigned finish, the polished aluminum and each lower and upper film sheet in its own frame", "Count seven retained sheets. Confirm separation, lot and a clear central cutting region before taking either ear off support"),
         ("P", "Check the proposed specimen size, film spacing and actual fixture compatibility before cutting", "A full 127 mm cover ring is not assumed to fit every spectrometer holder"),
     ]),
     ("RESTORE_TRACKED", "Restore the tracked nanoporous configuration after the fixed-band route", "WS_ASSEMBLY", ["STOP_SAFE"], ["E_FIXED", "E_MAP"], ["U_GEOM", "U_FAB"], [

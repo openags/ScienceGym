@@ -34,7 +34,7 @@ def build():
         interlocks=({'machine_access':'output disabled and spindle/jet stationary before opening','electrical_transfer':'source output off and readback below 1 V','release':'support and retention observed','thermal_handling_C_max':40},'Explicit environment states precede physical access; they never prove the hand motion.')))
     card('allocation_card',dict(
         specimen_ids=(['white','black'],'Use distinct physical apparatus instances.'),
-        lots=({'copper':'SIM_CU_01','white_paint':'SIM_WHITE_01','black_paint':'SIM_BLACK_01','nanoporous_PE':'SIM_NPPE_01','LDPE':'SIM_LDPE_01','foam':'SIM_XPS_01'},'Synthetic inventory identifiers preserve lineage without inventing historical batch numbers.'),
+        lots=({'copper':'SIM_CU_01','aluminum':'SIM_AL_01','white_paint':'SIM_WHITE_01','black_paint':'SIM_BLACK_01','nanoporous_PE':'SIM_NPPE_01','LDPE':'SIM_LDPE_01','foam':'SIM_XPS_01'},'Synthetic inventory identifiers preserve lineage without inventing historical batch numbers.'),
         condition_assignment=({'white':['tracked','power','fixed_LDPE','thermal_map'],'black':['tracked','power','fixed_LDPE']},'The mapping branch uses the white apparatus; preserve separate white/black identities.'),
         independent_specimen_count=(2,'One white and one black specimen in this selected demonstration, not an inference about the paper sample count.'),
         session_count=(8,'Calibration, optical and six outdoor sessions are separately identified.'),
@@ -80,6 +80,7 @@ def build():
         complete_connection_path_id=('SIM_TC_PATH_R1','Version the complete probe–transition–extension–terminal path.')))
     card('optical_card',dict(
         sample_mount=({
+            'stock_xy_m':[.040,.040],'stock_protected_diameter_m':.025,'cut_margin_m':.0075,
             'coupon_diameter_m':.025,'holder_outer_m':.036,'holder_aperture_m':.020,'protected_diameter_m':.018,
             'port_diameter_m':{'PIKE_IntegratIR':.018,'Cary_DRA2500':None,'angular_accessories':None},
             'instrument_fit_verified':False,
@@ -90,7 +91,7 @@ def build():
                 'W_nanoporous_PE':{'layers':2,'sheet_m':.000016,'spacer_m':.0064},
                 'W_LDPE':{'layers':2,'sheet_m':.000050,'spacer_m':.0064}},
             'paint_geometry':{'estimated_layer_m':.000020,'masked_radial_rim_m':.0025}},
-            'Methods p. 7 and SI Notes 2, 3 and 6 specify materials and measurements. Witness dimensions, aluminum thickness, masked paint profile and carrying the spacer to both film pairs are reconstruction choices. The PIKE manual gives an 18 mm sample port. No fit is established for any instrument.'),
+            'Methods p. 7 and SI Notes 2, 3 and 6 specify materials and measurements. The 40 mm square sheets are selected workpieces of unknown purchase size. Witness dimensions, aluminum thickness, masked paint profile and carrying the spacer to both film pairs are reconstruction choices. The PIKE manual gives an 18 mm sample port. No fit is established for any instrument.'),
         reference=({'FTIR':'gold reference cap','UVVIS':'instrument white reference'},'Use the device-specific reference and preserve its identity.'),
         scan_parameters=({'mode':'synthetic device process','FTIR_resolution_cm_1':4,'FTIR_scans':32,'UVVIS_step_nm':5},'Concrete simulated scan settings; no scientific result is inferred from completion.'),
         spectral_windows=({'UVVIS_nm':[300,2500],'FTIR_um':[2.5,25]},'Selected process windows cover the paper-relevant solar and infrared regions.'),

@@ -19,6 +19,21 @@ ANGLES_DEG=(12,30,40,50,60,70,80)
 ANGULAR_WITNESSES=('W_white','W_black')
 WITNESS_LOTS={'W_white':['copper_stock_lot','white_paint_lot'],'W_black':['copper_stock_lot','black_paint_lot'],
               'W_aluminum':['reflector_aluminum_lot'],'W_nanoporous_PE':['Targray_film_lot'],'W_LDPE':['LDPE_film_lot']}
+STOCK_LOT_KEYS={'copper_stock_lot':'copper','reflector_aluminum_lot':'aluminum',
+                'Targray_film_lot':'nanoporous_PE','LDPE_film_lot':'LDPE'}
+STOCK_STEPS={'WITNESS_PREP':('02','03'),'MOVE':('02','04'),'WITNESS_CUT':('01','02','03')}
+
+
+def witness_stock(wid):
+    root='STOCK_'+wid
+    holder='HOLDER_'+wid
+    if wid in ('W_nanoporous_PE','W_LDPE'):
+        cuts={root+'__sheet_'+s:holder+'__layer_'+s for s in ('lower','upper')}
+    else:
+        cuts={root+'__sheet':holder+'__blank'}
+    return dict(root=root,stock_lot=WITNESS_LOTS[wid][0],sheet_to_cut_part=cuts)
+
+
 WITNESS_STEPS={
     'WITNESS_CUT':('04',),'COAT_LOAD':('02','03'),'COAT_UNLOAD':('03',),
     'MOVE':('02','04'),'OPT_MOUNT':('04','05','06'),'ANGLE_MOUNT':('05',),
@@ -59,8 +74,10 @@ def witness_binding(oid,payload,states):
         return {}
     wid=payload[0]
     if oid=='MOVE' and states[wid]['configuration']=='witness_stock':
-        return {}
+        return {'stock_box':witness_stock(wid)}
     result={'witness_holder':'HOLDER_'+wid}
+    if oid=='WITNESS_CUT':
+        result['stock_box']=witness_stock(wid)
     if wid in ANGULAR_WITNESSES and oid!='COAT_UNLOAD' and not states[wid]['specimen_ready']:
         result['bare_blank']='HOLDER_'+wid+'__blank'
     return result
@@ -275,7 +292,8 @@ def compile_reference(order):
         emit('TC_ATTACH',[pid],calibration_id='PLANNED_CAL_'+pid);emit('ASSEMBLY_QC',[pid])
     leaf='OPT_HEMISPHERICAL';session='optical'
     parents=copy.deepcopy(WITNESS_LOTS)
-    emit('WITNESS_PREP',witness_ids=list(parents),parent_material_lots=parents)
+    emit('WITNESS_PREP',witness_ids=list(parents),parent_material_lots=parents,
+         stock_boxes={wid:witness_stock(wid) for wid in parents})
     # Witnesses are new retained payloads, never renamed whole cooler assemblies.
     for material in ('white','black','aluminum','nanoporous_PE','LDPE'):
         wid='W_'+material
@@ -477,6 +495,9 @@ def verify_plan(plan):
         if covered and oid in ('MOVE','UNMOUNT','STOP_SAFE'):
             require(covered.isdisjoint(event['payload_ids']),'covered device moved or session ended before lid removal')
         if oid=='WITNESS_PREP':
+            require(set(event['witness_ids'])==set(WITNESS_LOTS) and
+                    event.get('stock_boxes')=={w:witness_stock(w) for w in WITNESS_LOTS},
+                    'missing, shared or misallocated witness stock')
             for wid in event['witness_ids']:
                 require(wid not in states,'witness identity reused')
                 require(event.get('parent_material_lots',{}).get(wid),'missing witness material parents')
@@ -503,12 +524,15 @@ def verify_plan(plan):
         payload=tuple(event.get('payload_ids',[]))
         if oid in WITNESS_STEPS:
             require(all(p in states for p in payload),'unknown support payload')
-            bound={k:event[k] for k in ('witness_holder','bare_blank') if k in event}
+            bound={k:event[k] for k in ('stock_box','witness_holder','bare_blank') if k in event}
             require(bound==witness_binding(oid,payload,states),'wrong optical carrier or preparation state')
             if oid in ('OPT_MOUNT','ANGLE_MOUNT'):
                 require(len(payload)==1 and states[payload[0]].get('specimen_ready')
                         and (oid!='ANGLE_MOUNT' or payload[0] in ANGULAR_WITNESSES),
                         'optical mount requires the prepared specimen for this accessory')
+        if oid=='WITNESS_CUT':
+            require(len(payload)==1 and payload[0] in WITNESS_LOTS and station=='WS_FAB',
+                    'cut one allocated witness at the fabrication station')
         if oid=='MOVE':
             require(not any(p in payload for p,_ in mounted.values()),'moving a mounted witness')
             require(len(payload)==1 and event.get('transfer_support')==carrier_roles(states,payload)[payload[0]],

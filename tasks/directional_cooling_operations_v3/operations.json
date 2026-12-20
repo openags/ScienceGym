@@ -151,9 +151,9 @@
           "interaction": {
             "interface_id": "stock",
             "target_role": "stock, storage compartment and labeled tray",
-            "contact_region": "compartment handle and stock edges",
+            "contact_region": "compartment handle or witness box ears and supported margins",
             "tool_role": "gripper, sheet support or film frame",
-            "support_transition": "stock rack -> retained tray",
+            "support_transition": "source supports -> labeled retained tray",
             "preserve": "Separate accepted, unused and rejected stock",
             "recovery": "Return identified stock to a supported slot and reconcile count",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -170,9 +170,9 @@
           "interaction": {
             "interface_id": "stock",
             "target_role": "stock, storage compartment and labeled tray",
-            "contact_region": "compartment handle and stock edges",
+            "contact_region": "compartment handle or witness box ears and supported margins",
             "tool_role": "gripper, sheet support or film frame",
-            "support_transition": "stock rack -> retained tray",
+            "support_transition": "source supports -> labeled retained tray",
             "preserve": "Separate accepted, unused and rejected stock",
             "recovery": "Return identified stock to a supported slot and reconcile count",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -203,7 +203,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Inspect the payload identity, source support, destination dock and any attached leads",
-        "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
+        "Retain the identified payload in its assigned carrier. For witness stock take both ears after checking the label, retainers and sheet count. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
         "Retract the manipulator and transport the supported carrier along the supplied route",
         "Seat the carrier at the destination. For a cooler, confirm all three supports, both hooks re-engaged and identity before unloading the forks. For stock or a witness, check its separate holder",
         "Recheck identity, orientation, intactness and station occupancy"
@@ -256,7 +256,7 @@
         {
           "id": "MOVE.02",
           "capability": "manipulation",
-          "action": "Retain the identified payload in its assigned carrier. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
+          "action": "Retain the identified payload in its assigned carrier. For witness stock take both ears after checking the label, retainers and sheet count. For a cooler, verify both rails under four keepers, support both handles from below, push both dock latches outward and lift clear",
           "completion_observation": "The same payload is retained without gripping films, tracks or sensor wires",
           "basis": "reconstruction_inference",
           "inference_id": "INF_MOVE",
@@ -7779,7 +7779,7 @@
       "postconditions": [
         "Material, coating route and aperture coverage are bound to this specimen",
         "The selected material is supported without stretching or damaging its optical area",
-        "The produced coupon or film pair has actual dimensions and distinct component identities",
+        "Record each cut part against its source sheet, retain offcuts and account for both lower and upper identities before assembly",
         "Offcuts are retained separately and the optical area is protected",
         "Uncoated copper witnesses cannot be accepted as white/black optical samples"
       ],
@@ -7807,7 +7807,7 @@
         {
           "id": "WITNESS_CUT.02",
           "capability": "manipulation",
-          "action": "Clamp the copper/aluminum blank or retain the polymer sheets in a supported cutting jig",
+          "action": "At the fabrication support, unload each sheet using a qualified release procedure and secure it in the cutting jig. Keep film layers separate",
           "completion_observation": "The selected material is supported without stretching or damaging its optical area",
           "basis": "reconstruction_inference",
           "inference_id": "INF_WITNESS_CUT",
@@ -7827,7 +7827,7 @@
           "id": "WITNESS_CUT.03",
           "capability": "manipulation",
           "action": "Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required",
-          "completion_observation": "The produced coupon or film pair has actual dimensions and distinct component identities",
+          "completion_observation": "Record each cut part against its source sheet, retain offcuts and account for both lower and upper identities before assembly",
           "basis": "reconstruction_inference",
           "inference_id": "INF_WITNESS_CUT",
           "interaction": {
@@ -7839,7 +7839,7 @@
             "preserve": "Keep clamps clear of cut and retain the offcut independently",
             "recovery": "Stop the tool, inspect restraint, replace damaged stock under a new identity",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "The produced coupon or film pair has actual dimensions and distinct component identities"
+            "completion_evidence": "Record each cut part against its source sheet, retain offcuts and account for both lower and upper identities before assembly"
           }
         },
         {
@@ -7877,7 +7877,7 @@
       "station_transfer_policy": "Insert a bound MOVE occurrence for every payload/station change; record origin, destination, payload, retained support and observations",
       "operator_actions": [
         "Identify the allocated material lot and the compatible specimen/holder drawing",
-        "Clamp the copper/aluminum blank or retain the polymer sheets in a supported cutting jig",
+        "At the fabrication support, unload each sheet using a qualified release procedure and secure it in the cutting jig. Keep film layers separate",
         "Cut the specimen profile with the material-appropriate qualified tool, retaining both film layers separately where required",
         "Finish and clean metal edges or retain two separate films on opposite faces of the spacer. Seat the coupon or framed pair in its own annular holder and verify both edge stops",
         "Inspect the specimen and route white/black copper coupons to the explicit three-coat procedure"
@@ -8700,7 +8700,7 @@
       "postconditions": [
         "The choice is an inference; the paper does not establish every historical sample identity",
         "White/black specimens are not considered coated merely because they were allocated",
-        "The selected stock is physically retained and distinct from the finished cooler assemblies",
+        "Count seven retained sheets. Confirm separation, lot and a clear central cutting region before taking either ear off support",
         "A full 127 mm cover ring is not assumed to fit every spectrometer holder"
       ],
       "manipulated_objects": [
@@ -8734,20 +8734,20 @@
         {
           "id": "WITNESS_PREP.03",
           "capability": "manipulation",
-          "action": "Pick the allocated stock into separate supported carriers and identify both sheets for each film pair",
-          "completion_observation": "The selected stock is physically retained and distinct from the finished cooler assemblies",
+          "action": "Stage the five preloaded witness boxes on their source supports by the ears. Identify the separate copper sheets by assigned finish, the polished aluminum and each lower and upper film sheet in its own frame",
+          "completion_observation": "Count seven retained sheets. Confirm separation, lot and a clear central cutting region before taking either ear off support",
           "basis": "reconstruction_inference",
           "inference_id": "INF_WITNESS_PREP",
           "interaction": {
             "interface_id": "stock",
             "target_role": "stock, storage compartment and labeled tray",
-            "contact_region": "compartment handle and stock edges",
+            "contact_region": "compartment handle or witness box ears and supported margins",
             "tool_role": "gripper, sheet support or film frame",
-            "support_transition": "stock rack -> retained tray",
+            "support_transition": "source supports -> labeled retained tray",
             "preserve": "Separate accepted, unused and rejected stock",
             "recovery": "Return identified stock to a supported slot and reconcile count",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "The selected stock is physically retained and distinct from the finished cooler assemblies"
+            "completion_evidence": "Count seven retained sheets. Confirm separation, lot and a clear central cutting region before taking either ear off support"
           }
         },
         {
@@ -8767,7 +8767,7 @@
       "operator_actions": [
         "Choose direct component measurement where it fits, or a documented same-batch witness specimen",
         "Allocate distinct copper, polished-aluminum, nanoporous film and LDPE blank identities with material and paint parent lots",
-        "Pick the allocated stock into separate supported carriers and identify both sheets for each film pair",
+        "Stage the five preloaded witness boxes on their source supports by the ears. Identify the separate copper sheets by assigned finish, the polished aluminum and each lower and upper film sheet in its own frame",
         "Check the proposed specimen size, film spacing and actual fixture compatibility before cutting"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
