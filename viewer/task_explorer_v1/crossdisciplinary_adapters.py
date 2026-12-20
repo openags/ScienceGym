@@ -8,6 +8,7 @@ import json
 from collections import Counter
 
 CROSSDISCIPLINARY_COMMIT = '990f98529182af0ddd03fba53587b0931630de96'
+CROSSDISCIPLINARY_REVISIONS = {'afm_metrology': '45f054e19981ecd4fb9cced0a94126287f262909'}
 PACKAGES = {key: key + '_operations_v2' for key in ('atmospheric_optics', 'afm_metrology', 'martian_geophysics', 'transistor')}
 LABELS = {'atmospheric_optics': 'Atmospheric wavefront sensing', 'afm_metrology': 'Parallel AFM bounded metrology',
           'martian_geophysics': 'Martian core-mantle geophysics', 'transistor': '3D metal-oxide transistor devices'}
@@ -72,12 +73,13 @@ def contract(label, record, filename, pointer):
 
 def base(p, key):
     raw = read(p, 'operations.json'); branches = read(p, 'branches.json'); prov = read(p, 'provenance.json')
-    folder = f'https://github.com/openags/ScienceGym/blob/{CROSSDISCIPLINARY_COMMIT}/tasks/{p.name}/'
+    commit = CROSSDISCIPLINARY_REVISIONS.get(key, CROSSDISCIPLINARY_COMMIT)
+    folder = f'https://github.com/openags/ScienceGym/blob/{commit}/tasks/{p.name}/'
     evidence = prov['evidence']
     if isinstance(evidence, list): evidence = {r['id']: r for r in evidence}
     title = prov.get('title', prov.get('paper_title', prov.get('paper', {}).get('title', LABELS[key])))
     f = {'id': key, 'label': LABELS[key], 'title': title, 'doi': prov['doi'], 'color': COLORS[key],
-         'source_commit': CROSSDISCIPLINARY_COMMIT, 'source_folder': folder,
+         'source_commit': commit, 'source_folder': folder,
          'status': BOUNDARY + ' ' + WARNINGS[key], 'source_warnings': WARNINGS[key],
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': [operation(o, i) for i, o in enumerate(raw['operations'])], 'routes': [], 'evidence': clone(evidence),

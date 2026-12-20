@@ -7,7 +7,7 @@ from mechanical_adapters import adapt_origami_memory, adapt_ring_origami, adapt_
 from assembly_adapters import adapt_granular_assembly, adapt_beaded, adapt_thermal_jamming, ASSEMBLY_COMMIT, PACKAGES as ASSEMBLY_PACKAGES
 from final_materials_adapters import adapt_horn_acoustics, adapt_mechanical_logic, adapt_cold_shape, FINAL_MATERIALS_COMMIT, PACKAGES as FINAL_MATERIALS_PACKAGES
 from nature_materials_adapters import adapt_gear, adapt_hydrogel_optical, NATURE_MATERIALS_COMMIT, PACKAGES as NATURE_MATERIALS_PACKAGES
-from crossdisciplinary_adapters import adapt_atmospheric_optics, adapt_afm_metrology, adapt_martian_geophysics, adapt_transistor, CROSSDISCIPLINARY_COMMIT, PACKAGES as CROSSDISCIPLINARY_PACKAGES
+from crossdisciplinary_adapters import adapt_atmospheric_optics, adapt_afm_metrology, adapt_martian_geophysics, adapt_transistor, CROSSDISCIPLINARY_COMMIT, CROSSDISCIPLINARY_REVISIONS, PACKAGES as CROSSDISCIPLINARY_PACKAGES
 from paired_adapters import adapt_laser_control, adapt_solar_water, adapt_sucrose_metrology, adapt_actuator_metrology, PAIRED_COMMIT, PACKAGES as PAIRED_PACKAGES
 from recent_paper_adapters import adapt_lockable_origami, adapt_varactor, SOURCE_COMMITS as RECENT_SOURCE_COMMITS, PACKAGES as RECENT_PACKAGES
 from frictional_adapters import adapt_frictional, SOURCE_COMMIT as FRICTIONAL_COMMIT, PACKAGES as FRICTIONAL_PACKAGES, ASSET_PACKAGE as FRICTIONAL_ASSETS
@@ -28,6 +28,8 @@ COOLING_COMMIT='9a9472b996145ff7f7a4c138c7477b4e734d8835'
 SOURCE_COMMITS={'frictional':FRICTIONAL_COMMIT, 'microsphere':MICROSPHERE_COMMIT, 'thermalmeta':THERMALMETA_COMMIT, 'qha':QHA_COMMIT, 'scattering':SCATTERING_COMMIT, 'conformal':CONFORMAL_COMMIT, 'midinfrared':MIDINFRARED_COMMIT, 'arcmorph':ARCMORPH_COMMIT, 'wetting':WETTING_COMMIT, **RECENT_SOURCE_COMMITS, 'woven':WOVEN_COMMIT, **{key:PAIRED_COMMIT for key in PAIRED_PACKAGES}, **{key:CROSSDISCIPLINARY_COMMIT for key in CROSSDISCIPLINARY_PACKAGES}, **{key:NATURE_MATERIALS_COMMIT for key in NATURE_MATERIALS_PACKAGES}, **{key:FINAL_MATERIALS_COMMIT for key in FINAL_MATERIALS_PACKAGES}, **{key:ASSEMBLY_COMMIT for key in ASSEMBLY_PACKAGES}, **{key:MECHANICAL_COMMIT for key in MECHANICAL_PACKAGES}, 'cooling':COOLING_COMMIT, **{key:ACOUSTIC_COMMIT for key in ACOUSTIC_PACKAGES}}
 REVISED_FAMILIES=('chiral','acoustic','fibre','perovskite','thermoelectric','dispim')
 SOURCE_COMMITS.update(dict.fromkeys(REVISED_FAMILIES,'b9cad2496f25610bf9066e8376b611b676692d5c'))
+SOURCE_COMMITS.update(CROSSDISCIPLINARY_REVISIONS)
+REVISED_FAMILIES += tuple(CROSSDISCIPLINARY_REVISIONS)
 def source_commit(key): return SOURCE_COMMITS.get(key,COMMIT)
 def source_base(key): return f'https://github.com/openags/ScienceGym/blob/{source_commit(key)}/tasks/'
 NAMES={'cooling':'Directional radiative cooling','emvp':'Embedded extrusion-volumetric printing','prismatic':'Prismatic metamaterials','perovskite':'Perovskite solar modules','chiral':'Chiral metamaterials','microscopy':'Deconwolf microscopy','fibre':'Semiconductor fibres','thermoelectric':'Thermoelectric devices','dispim':'diSPIM microscopy','acoustic':'Helical acoustic metamaterials'}

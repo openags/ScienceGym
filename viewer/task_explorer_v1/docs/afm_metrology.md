@@ -8,13 +8,13 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 **Reading rule:** rows show unordered source inventory for inspection. Exact phase, lifecycle and dependency contracts remain authoritative; no loop, specimen, condition or chronology is inferred. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/) · [Interactive inspector](../index.html)
 
 ## ARRAY_CAL — PHYSICAL DESIGN · Level and calibrate the probe array
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/0`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -98,7 +98,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/1`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -182,7 +182,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/2`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -265,7 +265,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/3`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -348,7 +348,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/4`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/4`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -426,7 +426,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/5`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/5`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -505,7 +505,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/6`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/6`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -588,7 +588,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/7`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json) · JSON pointer: `/branches/7`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -597,6 +597,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
   - `TRANSFER_IN` Dock at selected instrument
   - `MOUNT_COUPON` Mount cylindrical probe coupon
   - `LOCATE_CENTER` Locate cylinder center
+  - `BASELINE` Record out-of-contact baseline
   - `OFF_CENTER_SCHEDULE` Acquire off-center normal-loading series
   - `RELEASE` Verify full release before handoff
   - `TRANSFER_OUT` Retrieve retained carrier
@@ -604,7 +605,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
   - `ARCHIVE` Archive raw records and lineage
   - `CLEAN_STORE` Close cleanup and storage custody
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
-  - Binding: {"source_file":"branches.json","source_pointer":"/branches/7","source_contract":{"id":"OFF_CENTER","title":"Observe off-center optical deformation","type":"bounded_physical_metrology_design","setup_id":"coupon","specimen_role":"qualified_cylinder_coupon","target_role":"cylinder","depends_on":["LEVER_CAL"],"source_evidence_ids":["E_SI7","E_SI3","E_SI5"],"unknown_parameter_ids":["U_ANALYSIS","U_AUTHORITY","U_CAMERA","U_CLEAN","U_CONTACT","U_CYLINDER","U_LINEAGE","U_MOUNT","U_OFFCENTER","U_ROBOT"],"operation_ids":["RECEIVE","VERIFY_INPUT","TRANSFER_IN","MOUNT_COUPON","LOCATE_CENTER","OFF_CENTER_SCHEDULE","RELEASE","TRANSFER_OUT","INSPECT","ARCHIVE","CLEAN_STORE"],"expected_output":"Offset-normal-loading records and asymmetric optical profiles, without claiming direct gradient measurement","source_independent_repeat_count":null,"default_repeat_count":null,"fabrication_is_precondition":true,"physical_execution_implemented":false,"retained_probe_role":"conventional_lever","exchange_custody_role":"target_or_coupon","branch_tail_scope":"Only the target or coupon is retrieved at branch tail; installed array/lever remains retained.","session_teardown_required_after_last_setup_branch":true,"calibration_reusable_between_episodes":false,"session_teardown_operation_id":"FINAL_SESSION_TEARDOWN"}}
+  - Binding: {"source_file":"branches.json","source_pointer":"/branches/7","source_contract":{"id":"OFF_CENTER","title":"Observe off-center optical deformation","type":"bounded_physical_metrology_design","setup_id":"coupon","specimen_role":"qualified_cylinder_coupon","target_role":"cylinder","depends_on":["LEVER_CAL"],"source_evidence_ids":["E_SI7","E_SI3","E_SI5"],"unknown_parameter_ids":["U_ANALYSIS","U_AUTHORITY","U_CAMERA","U_CLEAN","U_CONTACT","U_CYLINDER","U_LINEAGE","U_MOUNT","U_OFFCENTER","U_ROBOT"],"operation_ids":["RECEIVE","VERIFY_INPUT","TRANSFER_IN","MOUNT_COUPON","LOCATE_CENTER","BASELINE","OFF_CENTER_SCHEDULE","RELEASE","TRANSFER_OUT","INSPECT","ARCHIVE","CLEAN_STORE"],"expected_output":"Offset-normal-loading records and asymmetric optical profiles, without claiming direct gradient measurement","source_independent_repeat_count":null,"default_repeat_count":null,"fabrication_is_precondition":true,"physical_execution_implemented":false,"retained_probe_role":"conventional_lever","exchange_custody_role":"target_or_coupon","branch_tail_scope":"Only the target or coupon is retrieved at branch tail; installed array/lever remains retained.","session_teardown_required_after_last_setup_branch":true,"calibration_reusable_between_episodes":false,"session_teardown_operation_id":"FINAL_SESSION_TEARDOWN"}}
 - **CONDITION: Episode custody, retained probe and calibration boundaries**
   - Binding: {"source_file":"episode_input_contract.json","source_pointer":"","source_contract":{"schema_version":"afm_metrology_task.v1","doi":"10.1038/s41467-020-20612-3","required_initial_inputs":["qualified prefabricated conical array or cylindrical coupon as branch relevant","configured instrument and verified optics","qualified inert target/reference","calibrated force and motion sensor interface","branch-relevant qualified cards","registered specimen/probe/target custody","qualified bounded acquisition schedule"],"defaults_for_missing_cards":null,"production_inputs_accepted_by_mock":false,"array_and_lever_remain_installed_until_final_session_teardown":true,"calibration_reuse_between_episodes":false,"prefabricated_input_does_not_complete_fabrication":true}}
 
@@ -644,6 +645,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
     "TRANSFER_IN",
     "MOUNT_COUPON",
     "LOCATE_CENTER",
+    "BASELINE",
     "OFF_CENTER_SCHEDULE",
     "RELEASE",
     "TRANSFER_OUT",
@@ -671,7 +673,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/preparation_routes.json) · JSON pointer: `/routes/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/preparation_routes.json) · JSON pointer: `/routes/0`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -711,7 +713,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/preparation_routes.json) · JSON pointer: `/routes/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/preparation_routes.json) · JSON pointer: `/routes/1`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -752,7 +754,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/operations.json) · JSON pointer: `/operations/26`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/operations.json) · JSON pointer: `/operations/26`
 
 - **OBLIGATIONS: Source operation inventory · no adjacency chronology**
   - Binding: {"order":"Unordered inspection membership. Apply exact source phase, lifecycle and dependency contracts; no counts or schedule are instantiated."}
@@ -809,7 +811,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/0`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/numerical_only/0","source_contract":{"source_evidence_id":"E_MAIN_MODEL","disposition":"Retained as an analysis/model obligation; no extra robot branch and no numerical execution"}}
@@ -829,7 +831,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/1`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/numerical_only/1","source_contract":{"source_evidence_id":"E_SI1","disposition":"Retained as an analysis/model obligation; no extra robot branch and no numerical execution"}}
@@ -849,7 +851,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/2`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/numerical_only/2","source_contract":{"source_evidence_id":"E_SI2","disposition":"Retained as an analysis/model obligation; no extra robot branch and no numerical execution"}}
@@ -869,7 +871,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/numerical_only/3`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/numerical_only/3","source_contract":{"source_evidence_id":"E_SI4","disposition":"Retained as an analysis/model obligation; no extra robot branch and no numerical execution"}}
@@ -889,7 +891,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/0`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/0","source_contract":"Tissue and soft-sample extensions"}
@@ -908,7 +910,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/1`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/1","source_contract":"Hundred-fold larger array area"}
@@ -927,7 +929,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/2`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/2","source_contract":"MHz measurement bandwidth"}
@@ -946,7 +948,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/3`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/3","source_contract":"Two-dimensional gradient maps"}
@@ -965,7 +967,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/4`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/4`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/4","source_contract":"Independent active modulation of probes"}
@@ -984,7 +986,7 @@ Author/evaluator design reference only; not an actor projection, executable proc
 
 Author/evaluator design reference only; not an actor projection, executable procedure, task runner, solver, physical simulation or execution receipt. Navigation and operation membership do not invent chronology, control settings, specimen counts or completed services. BOUNDED INERT IMAGING / METROLOGY ONLY; not full fabrication. The calibrated array or lever remains installed while targets or coupons are exchanged. Branch tails do not unmount the retained probe. Final session teardown invalidates calibration; calibration cannot be reused between episodes. Two incomplete fabrication preparation contracts remain separately gated. Prefabricated inputs never earn historical fabrication credit. Prospective extensions are not experiments.
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/5`
+[Exact route source](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json) · JSON pointer: `/prospective_not_experiments/5`
 
 - **CONDITION: Exact source scope and typed obligations · unexpanded**
   - Binding: {"source_file":"nonmanual_scope.json","source_pointer":"/prospective_not_experiments/5","source_contract":"Near-field optical microscopy"}
@@ -1015,31 +1017,31 @@ Operation inventories are shown once without adjacency. Source phase order, life
 
 No actor loader, solver, physical simulation, new scene, robot controller or scientific execution is implemented.
 
-- [EXPORT_ALLOWLIST.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/EXPORT_ALLOWLIST.json)
-- [RELEASE_BOUNDARY.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/RELEASE_BOUNDARY.json)
-- [STATUS.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/STATUS.json)
-- [VERIFICATION.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/VERIFICATION.json)
-- [adversarial_cases.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/adversarial_cases.json)
-- [agent_visible.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/agent_visible.json)
-- [analysis_contracts.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/analysis_contracts.json)
-- [asset_needs.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/asset_needs.json)
-- [branches.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/branches.json)
-- [control_packages.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/control_packages.json)
-- [coverage_matrix.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/coverage_matrix.json)
-- [design_assumptions.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/design_assumptions.json)
-- [episode_input_contract.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/episode_input_contract.json)
-- [evaluator_reference.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/evaluator_reference.json)
-- [lineage_contract.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/lineage_contract.json)
-- [material_cards.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/material_cards.json)
-- [mock_contract.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/mock_contract.json)
-- [nonmanual_scope.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/nonmanual_scope.json)
-- [operations.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/operations.json)
-- [preparation_routes.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/preparation_routes.json)
-- [provenance.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/provenance.json)
-- [review/audit.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/review/audit.json)
-- [review/export_receipt.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/review/export_receipt.json)
-- [source_access_audit.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/source_access_audit.json)
-- [source_conflicts.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/source_conflicts.json)
-- [station_contracts.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/station_contracts.json)
-- [transport_routes.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/transport_routes.json)
-- [unknown_parameters.json](https://github.com/openags/ScienceGym/blob/990f98529182af0ddd03fba53587b0931630de96/tasks/afm_metrology_operations_v2/unknown_parameters.json)
+- [adversarial_cases.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/adversarial_cases.json)
+- [agent_visible.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/agent_visible.json)
+- [analysis_contracts.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/analysis_contracts.json)
+- [asset_needs.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/asset_needs.json)
+- [branches.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/branches.json)
+- [control_packages.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/control_packages.json)
+- [coverage_matrix.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/coverage_matrix.json)
+- [design_assumptions.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/design_assumptions.json)
+- [episode_input_contract.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/episode_input_contract.json)
+- [evaluator_reference.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/evaluator_reference.json)
+- [EXPORT_ALLOWLIST.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/EXPORT_ALLOWLIST.json)
+- [lineage_contract.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/lineage_contract.json)
+- [material_cards.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/material_cards.json)
+- [mock_contract.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/mock_contract.json)
+- [nonmanual_scope.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/nonmanual_scope.json)
+- [operations.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/operations.json)
+- [preparation_routes.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/preparation_routes.json)
+- [provenance.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/provenance.json)
+- [RELEASE_BOUNDARY.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/RELEASE_BOUNDARY.json)
+- [review/audit.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/review/audit.json)
+- [review/export_receipt.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/review/export_receipt.json)
+- [source_access_audit.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/source_access_audit.json)
+- [source_conflicts.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/source_conflicts.json)
+- [station_contracts.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/station_contracts.json)
+- [STATUS.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/STATUS.json)
+- [transport_routes.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/transport_routes.json)
+- [unknown_parameters.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/unknown_parameters.json)
+- [VERIFICATION.json](https://github.com/openags/ScienceGym/blob/45f054e19981ecd4fb9cced0a94126287f262909/tasks/afm_metrology_operations_v2/VERIFICATION.json)

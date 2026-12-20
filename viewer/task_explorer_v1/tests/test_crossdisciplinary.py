@@ -79,8 +79,9 @@ class CrossdisciplinaryBundleTests(unittest.TestCase):
 
     def test_source_pins_json_js_equality_and_markdown_boundaries(self):
         for key, f in self.families.items():
-            self.assertEqual(f['source_commit'], PIN)
-            for name, record in f['source_files'].items(): self.assertEqual(record['url'], f'https://github.com/openags/ScienceGym/blob/{PIN}/tasks/{key}_operations_v2/{name}')
+            pin = '45f054e19981ecd4fb9cced0a94126287f262909' if key == 'afm_metrology' else PIN
+            self.assertEqual(f['source_commit'], pin)
+            for name, record in f['source_files'].items(): self.assertEqual(record['url'], f'https://github.com/openags/ScienceGym/blob/{pin}/tasks/{key}_operations_v2/{name}')
             js = (ROOT / 'data' / (key + '.js')).read_text().split('[' + json.dumps(key) + ']=', 1)[1].rsplit(';', 1)[0]
             self.assertEqual(json.loads(js), json.loads((ROOT / 'data' / (key + '.json')).read_text()))
             md = (ROOT / 'docs' / (key + '.md')).read_text()
@@ -100,6 +101,10 @@ class CrossdisciplinaryBundleTests(unittest.TestCase):
     def test_afm_retained_probe_teardown_and_incomplete_fabrication(self):
         f = self.families['afm_metrology']
         self.assertIn('not full fabrication', f['status'])
+        for branch, acquisition in [('SINGLE_OPTICS', 'SYNCHRONIZED_FORCE_OPTICS'), ('OFF_CENTER', 'OFF_CENTER_SCHEDULE')]:
+            members = ids(byid(f['routes'])[branch]['nodes'])
+            self.assertIn('BASELINE', members)
+            self.assertIn(acquisition, members)
         self.assertNotIn('dependencies.json', f['source_files']); self.assertEqual(f['dependencies'], {})
         for r in f['routes'][:8]:
             self.assertIs(r['detail']['calibration_reusable_between_episodes'], False)
