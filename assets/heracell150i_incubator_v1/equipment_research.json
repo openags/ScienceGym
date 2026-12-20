@@ -22,11 +22,27 @@
   "sources": [
     {
       "url": "https://assets.thermofisher.com/TFS-Assets/LSG/manuals/D21737.pdf",
-      "evidence": "50115191_C 2018 Fig. 4, pp.29, 161."
+      "evidence": "50115191_C (January 2018), pp. 20 and 28 for single glass door, alternative three-door configuration and reversible hinges. Fig. 4, pp. 29-30 for right-side pivots, handle, glass latch and shelf supports. P. 161 for dimensions and shelf count."
     }
   ],
+  "operation_model": {
+    "configuration": "HERACELL 150i as drawn in Figure 4. Right-hinged outer door, one right-hinged inner glass door with the latch already released, three fixed full-width shelves.",
+    "frame": "Bench Z=0 for gallery meshes. Scene centre is 433.5 mm above bench. Door meshes use their respective hinge coordinates.",
+    "estimated_parameters": {
+      "outer_then_inner_pivots_mm_above_bench": [[313, -343, 425], [242.5, -251, 425]],
+      "outer_then_inner_open_limits_deg": [115, 93],
+      "outer_then_inner_masses_kg": [9, 5.5],
+      "outer_then_inner_damping_Nm_s_per_rad": [1, 0.35],
+      "outer_then_inner_friction_Nm": [0.42, 0.17],
+      "shelf_tops_above_bench_mm": [227, 427, 627]
+    },
+    "clearance": "The outer grip has a recessed finger gap. A first estimated inner pivot at X=241 mm swept the glass into the seal. The revised 242.5 mm axis clears the seal in the opening test.",
+    "test_scope": "Separate contact probes drive the doors. The probes can also touch the backing and glass. A broad inert disk is transferred by external force and released above the middle shelf. This checks access and weight support, not robot grasping."
+  },
   "limitations": [
-    "Hinges, grip, handle shape, screen, seals, shelf positions and 90 mm dish estimated. Slots shown as markings. No incubation, gas or temperature control."
+    "Door travel, hinge friction, inertia, grip and latch profiles, shelf heights, screen and seals are estimates. Latch release and seal compression are not modeled.",
+    "Shelf openings are visual markings. Contact uses a continuous surface for broad objects. The gallery's 90 mm disk is absent from the empty operation model.",
+    "No incubation, gas, temperature control or touchscreen response."
   ],
   "schema": "sciencegym.equipment_research.v1"
 }

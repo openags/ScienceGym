@@ -1,8 +1,9 @@
-"""Thermo Scientific HERACELL 150i. Closed shell and static sample access geometry in metres."""
+"""Thermo Scientific HERACELL 150i. Right-hand hinges and a single glass door."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -21,7 +22,7 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=0
-HINGES={"outer_door":[0.313,-0.343,0.425],"glass_door":[0.241,-0.251,0.425]}
+HINGES={"outer_door":[0.313,-0.343,0.425],"glass_door":[0.2425,-0.251,0.425]}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -405,7 +406,7 @@ def shell(group,name,lo,hi,mat,b=.0015,contact=True):
 g,h,t="housing","outer_door","sample"
 silver=make_material("silver",(.766,.782,.803),metallic=.50,roughness=.46)
 white=make_material("upper_shell",(.977,.975,.971),roughness=.46)
-poly=make_material("borosilicate",(.76,.86,.94),roughness=.19,alpha=.19)
+poly=make_material("glass",(.76,.86,.94),roughness=.19,alpha=.19)
 poly.surface_render_method="BLENDED"
 poly.diffuse_color=(*poly.diffuse_color[:3],.19)
 panel=make_material("panel",(.187,.192,.23),roughness=.41)
@@ -443,7 +444,7 @@ for i in (-1,1):
     B("side",(278.75*i,77,425),(79.5,628,790),ivory,b=6)
     B("liner",(237*i,28,425),(4,530,607),brushed,b=.4)
     for j in (-1,1):
-        C("foot",(270*i,272*j,15),22,30,black)
+        C("foot",(270*i,272*j,15),22,30,black,contact=True)
     for z in (225,425,625):
         B("shelf runner",(i*222,25,z-6),(26,470,8),steel)
 B("roof",(0,77,797.75),(473,628,138.5),ivory,b=4)
@@ -464,14 +465,20 @@ for x in (-247,247):
     B("outer seal seat",(274 if x>0 else -274,-269,425),(50,64,760),ivory)
     B("seal",(x,-241,425),(13,9,624),dark)
 B("glass",(0,-251,425),(492,7,620),poly,"glass_door")
-B("glass latch",(-224,-268,425),(17,27,81),brushed,"glass_door")
+B("glass latch post",(-224,-266,425),(14,23,27),brushed,"glass_door")
+B("glass latch tab",(-211,-281,425),(42,7,22),brushed,"glass_door")
 for z in (171,680):
-    B("glass hinge",(242,-249,z),(16,21,42),steel,"glass_door")
+    C("glass hinge",(242.5,-251,z),4.5,42,steel,"glass_door")
 for z in (133,711):
-    B("outer hinge",(309,-284,z),(15,95,44),steel)
-B("perimeter gasket",(0,-309,425),(600,16,757),panel,h,5)
-B("outer door",(0,-352,425),(632,70,776),white,h,8)
-B("left grip",(-300,-339,425),(21,76,746),grey,h,5)
+    B("outer bracket",(309,-274,z),(15,74,44),steel)
+    C("outer pin",(313,-343,z),5.5,44,steel,h)
+# The grip stands off the recessed left edge. A solid full-width door here
+# would put both the fingers and the grip inside the collision volume.
+B("outer backing",(0,-310,425),(600,14,757),panel,h,5)
+B("outer door",(25,-352,425),(582,70,776),white,h,8)
+B("left grip",(-300,-357,425),(21,20,746),grey,h,5)
+for z in (62,788):
+    B("grip mount",(-282,-355,z),(42,28,20),grey,h,3)
 B("iCan surround",(-179,-388,662),(132,6,233),ivory,h,3)
 B("touch surface",(-179,-390,659),(100,2,141),navy,h)
 L("Thermo",(-179,-390.84,758),24,red,h)
@@ -595,6 +602,63 @@ for name,objs in parts.items():
     submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
 
 
+def export_operation_model():
+    """Fig. 4 mechanical access with both leaves closed and latch released."""
+    def vec(v):
+        return " ".join(f"{x:.10g}" for x in v)
+
+    def site(body,name,pos):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".002",rgba="0 0 0 0")
+
+    root=ET.Element("mujoco",model="HERACELL_150i")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    # In the gallery, bench z=0. In the scene, the closed cabinet centre is 0.
+    housing=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name=g,pos="0 0 -.4335")
+    sensors=ET.SubElement(root,"sensor")
+    bodies={g:housing}
+    for name,mass,com,inertia,damping,drag,grip,point in [
+        (h,9,(-.305,-.009,0),(.45,.30,.75),1.,.42,"outer_grip",(-.300,-.357,.425)),
+        ("glass_door",5.5,(-.241,0,0),(.177,.112,.287),.35,.17,"inner_grip",(-.202,-.281,.425)),
+    ]:
+        pivot=HINGES[name]
+        leaf=ET.SubElement(housing,"body",name=name,pos=vec(pivot))
+        bodies[name]=leaf
+        joint=name+"_angle"
+        ET.SubElement(leaf,"joint",name=joint,type="hinge",axis="0 0 1",
+                      range=vec([0,math.radians(motions[name]["rotation_deg"][2])]),
+                      damping=str(damping),frictionloss=str(drag),solreflimit=".003 1")
+        ET.SubElement(leaf,"inertial",mass=str(mass),pos=vec(com),diaginertia=vec(inertia))
+        site(leaf,grip,Vector(point)-Vector(pivot))
+        ET.SubElement(sensors,"jointpos",name=name+"_rad",joint=joint)
+    for name,body in bodies.items():
+        for part in submeshes[name]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",mass="0",contype="0",conaffinity="0")
+        for i,box in enumerate(contacts[name]):
+            label=box["name"].replace(" ","_")
+            ET.SubElement(body,"geom",name=f"{name}_{label}_{i}",type="box",
+                          pos=vec(box["pos"]),size=vec(box["half_size"]),group="3",
+                          rgba="0 0 0 0",mass="0",friction=".45 .002 .0001",
+                          solref=".003 1",solimp=".99 .999 .0001")
+    shelves=["lower_shelf","middle_shelf","upper_shelf"]
+    for label,z in zip(shelves,[.227,.427,.627]):
+        site(housing,label,(0,0,z))
+    site(housing,"middle_entry",(0,-.251,.467))
+    file=HUB_EXPORT_DIR/"incubator.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(file,encoding="utf-8")
+    return dict(mjcf=file.name,lid_joint="outer_door_angle",inner_joint="glass_door_angle",
+                handle_site="outer_grip",inner_handle_site="inner_grip",
+                support_site=shelves[1],shelf_sites=shelves,mouth_site="middle_entry",
+                state="Right hinges, single glass door unlocked, three fixed shelves, empty.")
+
+
+motions={name:dict(origin_m=HINGES[name],rotation_deg=[0,0,end],translation_m=[0,0,0])
+         for name,end in ((h,115),("glass_door",93))}
 
 contract={
     "schema":"sciencegym.heracell150i_incubator.geometry_study.v1","device_type":"incubator",
@@ -602,12 +666,17 @@ contract={
     "real_dimensions_m":[0.637,0.782,0.867],
     "dimension_scope":"Manual 50115191_C p.161. Closed with feet.",
     "dimension_status":"official_envelope_only",
-    "motions":{"outer_door":{"origin_m":[0.313,-0.343,0.425],"rotation_deg":[0,0,115],"translation_m":[0,0,0]},"glass_door":{"origin_m":[0.241,-0.251,0.425],"rotation_deg":[0,0,93],"translation_m":[0,0,0]}},
+    "motions":motions,
+    "coordinate_frames":"Gallery meshes and motion origins use bench Z=0. Operation model and scene landmarks use the closed cabinet centre.",
+    "door_mechanism":dict(kind="hinge",origin_local_m=[.313,-.343,-.0085],joint_axis=[0,0,1],
+                          joint_range=[0,math.radians(115)],entry_side="front",
+                          handle_closed_local_m=[-.300,-.357,-.0085],submeshes=submeshes[h]),
+    "sample_port_local_m":[0,0,-.0065],
     "interior_dimensions_m":[.47,.53,.607],"shelf_size_m":[.423,.465],
     "opening_order":["outer_door","glass_door"],
     "manual_source":"assets/heracell150i_incubator_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

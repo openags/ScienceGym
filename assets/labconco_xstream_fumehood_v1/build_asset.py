@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -449,24 +450,34 @@ for i in (-1,1):
         C("receptacle",(523*i,-477.5,z),17,2,dark,g,F)
 B("back",(0,466,736),(972,25,1472),ivory)
 B("lintel",(0,47,1299.2),(971,770,348),ivory)
-B("upper fascia",(0,-447,1214),(1116,63,518),white,b=16)
-B("lower brow",(0,-461,1001),(1116,33,92),ivory,b=13)
+B("upper fascia",(0,-447,1220.75),(1116,63,504.5),white,b=16)
+B("lower brow",(0,-461,1014.5),(1116,33,92),ivory,b=13)
 L("LABCONCO",(421,-478,1010),28,blue)
 B("switch plate",(525,-474,718),(55,9,128),dark)
 for z in (696,744):
     B("switch",(525,-477,z),(32,3,21),grey,b=1)
-B("baffle",(0,342,560),(971,24,1090),ivory)
+# Fig B-1 section B-B, 27.14 in from the inside face of the sash.
+rear_y=-374+27.14*25.4
+B("baffle",(0,rear_y+12,560),(971,24,1090),ivory)
 for row in range(14):
     count=min(10,15-row)
     for j in range(count):
-        B("baffle slot",((j-(count-1)/2)*94,329,110+row*54),(69,2,10),grey,b=1,contact=False)
+        B("baffle slot",((j-(count-1)/2)*94,rear_y-1,110+row*54),(69,2,10),grey,b=1,contact=False)
 # Reference plane at the base. The separate support cabinet is omitted.
 B("work plane",(0,0,8),(971.55,910,16),dark)
-B("foil",(0,-439,28),(971.55,77,24),silver,b=10)
-B("sash glass",(0,-378,512),(971.55,8,922),poly,h)
-B("sash handle",(0,-405,48),(971.55,69,16),brushed,h,6)
+# Recess the lower foil under the radiused pull, preserving its crown.
+foil_profile=[(-477.5,0),(-477.5,18),(-411,40),(-400.5,40),(-400.5,0)]
+foil_vertices=[mm((x,y,z)) for x in (-485.775,485.775) for y,z in foil_profile]
+foil=B("foil",(0,-439,20),(971.55,77,40),silver,b=2,contact=False)
+foil.data.clear_geometry()
+foil.data.from_pydata(foil_vertices,[],[tuple(range(5)),tuple(reversed(range(5,10)))]+
+                      [(i,i+5,(i+1)%5+5,(i+1)%5) for i in range(5)])
+foil.location=(0,0,0)
+foil.data.update()
+B("sash glass",(0,-378,512),(969.55,8,922),poly,h)
+B("sash handle",(0,-418.75,48),(969.55,96.5,16),brushed,h,6)
 for j in range(21):
-    B("sweep intake",((j-10)*45,-439,48),(25,2,6),dark,h,1,False)
+    B("sweep intake",((j-10)*45,-466.5,48),(25,2,6),dark,h,1,False)
 C("vessel",(0,0,76),50,120,poly,t)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
@@ -586,6 +597,52 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    root=ET.Element("mujoco",model="protector_xstream_110410000")
+    ET.SubElement(root,"option",timestep=".00025",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    hood=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="hood",pos="0 0 -.7366")
+    sash=ET.SubElement(hood,"body",name="sash",gravcomp="1")
+    # Equal moving and reflected counterweight masses. No motor or latch.
+    ET.SubElement(sash,"joint",name="sash_lift",type="slide",axis="0 0 1",range="0 .4572",
+                  damping="9",frictionloss="8",solreflimit=".001 1",
+                  solreffriction=".001 1",solimpfriction=".999 .9999 .00001")
+    ET.SubElement(sash,"inertial",pos="0 -.382 .48",mass="36",diaginertia="2.7 5.5 2.9")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="opening_m",joint="sash_lift")
+    for group,body in ((g,hood),(h,sash)):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          mass="0",contype="0",conaffinity="0",group="2")
+        for i,item in enumerate(contacts[group]):
+            key=item["name"]
+            # Faceplates are flush with the jamb. Worktop and baffle remain
+            # physical. The example vessel in the studio render is removable.
+            if key in ("switch","switch plate","sash guide"):
+                continue
+            name=key.replace(" ","_")+(f"_{i}" if key=="jamb" else "")
+            ET.SubElement(body,"geom",name=name,type="box",pos=vec(item["pos"]),
+                          size=vec(item["half_size"]),rgba="0 0 0 0",group="3",
+                          solref=".002 1",solimp=".999 .9999 .00001")
+    ET.SubElement(assets,"mesh",name="airfoil",vertex=vec(x for v in foil_vertices for x in v))
+    ET.SubElement(hood,"geom",name="sill",type="mesh",mesh="airfoil",group="3",
+                  rgba="0 0 0 0",solref=".002 1",solimp=".999 .9999 .00001")
+    for body,name,xyz in ((sash,"lift",(0,-.455,.04)),(sash,"lower",(0,-.455,.056)),
+                          (hood,"worktop",(0,0,.016)),(hood,"sill_top",(0,-.405,.04))):
+        ET.SubElement(body,"site",name=name,pos=vec(xyz),size=".002",group="4")
+    path=HUB_EXPORT_DIR/"fume_hood_reactor.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="sash_lift",handle_sites=["lift","lower"],
+                support_site="worktop",sample_port_local_m=[0,0,-.7206],
+                sample_port_state="empty work surface behind vertical sash",
+                opening_at_stop_m=[.97155,.4572],usable_depth_m=.689356)
+
+
 contract={
     "schema":"sciencegym.labconco_xstream_fumehood.geometry_study.v1","device_type":"fume_hood_reactor",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -596,7 +653,11 @@ contract={
     "internal_width_m":.97155,"sash_stop_travel_m":.4572,
     "manual_source":"assets/labconco_xstream_fumehood_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "door_mechanism":{"kind":"slide","entry_side":"front","joint_axis":[0,0,1],
+                      "origin_local_m":[0,0,-.7366],"joint_range":[0,.4572],
+                      "submeshes":submeshes[h]},
+    "operation_model":export_operation(),
+    "registration_status":"passive_sash_and_work_surface_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

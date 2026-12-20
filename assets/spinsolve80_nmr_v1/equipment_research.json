@@ -1,6 +1,6 @@
 {
   "schema": "sciencegym.equipment_research.v1",
-  "research_date": "2026-12-19",
+  "research_date": "2026-12-20",
   "commercial_model": "Magritek Spinsolve 80 Carbon",
   "manufacturer": "Magritek",
   "device_type": "nmr_spectrometer",
@@ -23,7 +23,7 @@
     },
     {
       "url": "https://www.fsr.ecm.uwa.edu.au/wp-content/uploads/2020/02/Spinsolve_SOP.pdf",
-      "notes": "Magritek family operating manual, January 2016, printed pp.16-20. Holder, insertion, temperature status indicator and software controls. Not an 80 Carbon mechanical drawing.",
+      "notes": "Magritek family operating manual, January 2016. Printed pp. 16–18 show the 145 mm lower holder face to tube bottom gauge, p. 19 shows vertical assembly insertion with the white collar above the deck. This is a family procedure, not a dimensioned 80 Carbon drawing.",
       "sha256": "ec72f8b1def13842d5eca58d88254ac53071cfedc82250d56af185f70f6c83bb"
     }
   ],
@@ -45,7 +45,7 @@
     "tube_outer_diameter_mm": 5.0,
     "tube_length_mm": 177.8,
     "depth_gauge_reference_mm": 145,
-    "depth_source": "family operating manual, not a bore depth",
+    "depth_source": "Family manual pp. 16–18, measured from the plastic holder base down to the glass tip. Total insertion depth also includes the estimated holder stem.",
     "entry_m": [
       0,
       -0.086,
@@ -53,17 +53,27 @@
     ],
     "estimated_profile": {
       "guide_radius": 0.008,
-      "shoulder_z": 0.146,
+      "shoulder_z": 0.129,
       "lower_radius": 0.0035,
-      "floor_z": -0.01
+      "floor_z": -0.02
     },
+    "estimated_holder_mm": {
+      "stem_length": 66,
+      "stem_diameter": 11,
+      "collar_diameter": 24,
+      "collar_height": 14,
+      "seated_insertion_depth": 211,
+      "glass_bottom_clearance": 8
+    },
+    "estimated_empty_assembly_mass_g": 12.5,
     "holder_required": true,
     "holder_validated": false
   },
-  "interaction": "Vertical loading through fixed top plate. Front aluminium pillar indicates temperature. Protocol selection and start in Spinsolve software. No physical scan keys or actuated lid.",
+  "interaction": "Grip the collar, lower through the fixed top plate and release onto the guide ring. Extract vertically. The front aluminium pillar indicates temperature. Protocol selection and start are in Spinsolve software. No scan keys or moving lid.",
   "assumptions": [
     "Outer shell curvature, markings, rear, ventilation, bore radius, offset, guide and shoulder reconstructed from photographs or estimated.",
-    "Stepped collision boxes approximate the shell and cylindrical clearances. Legacy 28 mm square holder base cannot enter the guide.",
-    "Physical tube and holder assembly, force and measurement response not verified. No autosampler."
+    "Stepped collision boxes approximate cylindrical clearances and four sectors model the bearing ring. The stem and glass have clearance at rest. The supporting collar stays above the entry.",
+    "loading_with_tube.xml contains one free tube preassembled with its holder. The default instrument is empty. Masses, friction, holder dimensions and bore depth have no hardware calibration.",
+    "No separate tube-to-holder assembly operation, cap retention, breakage, liquid, magnetic field, NMR measurement or autosampler model."
   ]
 }

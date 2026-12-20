@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import bpy
 import bmesh
@@ -20,6 +21,16 @@ SIZE = (.430,.580,.400)
 Z_BOTTOM = -.200
 NORM_SCALE = 1.
 Y = -.086
+# Family manual pp. 16–19: the gauge measures exposed glass below the
+# holder. The holder's stem and guide depths are photo-based estimates.
+TUBE_LENGTH=.1778
+TUBE_RADIUS=.0025
+EXPOSED=.145
+STEM=.066
+GRIP_HEIGHT=.014
+MOUTH=.199
+SHOULDER=MOUTH-STEM-.004
+FLOOR=MOUTH-STEM-EXPOSED-.008
 # ---------------------------------------------------------------------------
 # Reset Scene & Configure Cycles CPU + OpenImageDenoise (Blender 5.3)
 # ---------------------------------------------------------------------------
@@ -302,9 +313,9 @@ loft("bottom_pan",[(-.184,.0001,0),(-.184,None,-.004)],black,smooth=False)
 loft("top_trim",[(.186,None,-.004),(.187,None,0),(.192,None,0),(.195,None,-.004)],grey)
 loft("top_deck",[(.195,None,-.004),(.195,.129,0),(.194,.126,0),(.194,.086,0)],grey,smooth=False)
 loft("bore_bezel",[(.194,.086,0),(.197,.086,0),(.198,.084,0),(.198,.012,0)],grey,smooth=False)
-loft("ptfe_guide",[(.198,.012,0),(.199,.012,0),(.199,.009,0),(.197,.008,0),(.146,.008,0),(.146,.0035,0)],white,smooth=False)
-loft("sample_bore",[(.146,.0035,0),(-.01,.0035,0)],black)
-make_cylinder("bore_floor",.0035,.002,(0,Y,-.011),black,bevel=0)
+loft("guide",[(.198,.012,0),(MOUTH,.012,0),(MOUTH,.009,0),(.197,.008,0),(SHOULDER,.008,0),(SHOULDER,.0035,0)],white,smooth=False)
+loft("sample_bore",[(SHOULDER,.0035,0),(FLOOR,.0035,0)],black)
+make_cylinder("bore_floor",.0035,.002,(0,Y,FLOOR-.001),black,bevel=0)
 for i in range(3):
     a=math.tau*i/3
     x,y=math.sin(a)*.066,Y+math.cos(a)*.066
@@ -505,8 +516,8 @@ for i,(y0,y1) in enumerate(zip([-.29,-.26,-.21,-.16,.16,.21,.26],
         block("back",-.09,.09,Y+.074,y1,-.184,.195)
     else:
         block("shell_"+str(i),-w,w,y0,y1,-.184,.195)
-block("well_floor",-.09,.09,Y-.074,Y+.074,-.184,-.010)
-for level,r,z0,z1 in [('tube',.0035,-.010,.146),('holder',.008,.146,.198)]:
+block("well_floor",-.09,.09,Y-.074,Y+.074,-.184,FLOOR)
+for level,r,z0,z1 in [('tube',.0035,FLOOR,SHOULDER),('holder',.008,SHOULDER,.198)]:
     block(level+'_left',-.09,-r,Y-.074,Y+.074,z0,z1)
     block(level+'_right',r,.09,Y-.074,Y+.074,z0,z1)
     block(level+'_front',-r,r,Y-.074,Y-r,z0,z1)
@@ -517,6 +528,11 @@ for level,r,z0,z1 in [('tube',.0035,-.010,.146),('holder',.008,.146,.198)]:
             inner=.708*r
             block(f'{level}_corner_{sx}_{sy}',*sorted((sx*inner,sx*r)),
                   *sorted((Y+sy*inner,Y+sy*r)),z0,z1)
+
+# Four bearing sectors on the white ring. Leave the central opening free.
+for i in (-1,1):
+    block(f"rim_x_{i}",*sorted((i*.009,i*.0115)),Y-.003,Y+.003,.198,MOUTH)
+    block(f"rim_y_{i}",-.003,.003,*sorted((Y+i*.009,Y+i*.0115)),.198,MOUTH)
 
 # Catch unintended closure across the tube axis or a return to catalog rescaling.
 if any(abs((s_max[i]-s_min[i])-SIZE[i]) > .000002 for i in range(3)):
@@ -531,6 +547,69 @@ for z, nominal in [(.18,.008), (.02,.0035)]:
     if abs(min(distances)-nominal) > 1.e-6:
         raise ValueError(f"Check sample axis clearance at {z} m")
 
+def export_loading_model():
+    """Export the empty instrument and a second scene with a hand-loadable assembly."""
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    root=ET.Element("mujoco",model="spinsolve80_carbon")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="spinsolve")
+    visual=dict(group="2",mass="0",contype="0",conaffinity="0")
+    contact=dict(group="3",rgba="0 0 0 0",solref=".0007 1",solimp=".999 .9999 .00001")
+    for part in static_subs:
+        obj=Path(part["obj"])
+        ET.SubElement(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+        ET.SubElement(base,"geom",type="mesh",mesh=obj.stem,rgba=vec(part["rgba"]),**visual)
+    for box in collision_boxes:
+        ET.SubElement(base,"geom",name=box["name"],type="box",pos=vec(box["pos"]),
+                      size=vec(box["half_size"]),**contact)
+
+    def site(body,name,pos):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".0006",rgba="0 0 0 0",group="4")
+
+    site(base,"entry",(0,Y,MOUTH))
+    site(base,"holder_seat",(0,Y,MOUTH))
+    site(base,"tube_tip_seated",(0,Y,MOUTH-STEM-EXPOSED))
+    def write(name):
+        ET.indent(root)
+        ET.ElementTree(root).write(HUB_EXPORT_DIR/name,encoding="utf-8",xml_declaration=True)
+
+    write("nmr_spectrometer.xml")
+    # One free rigid body represents the already gauged tube + holder. The
+    # leading end is rounded. Only the holder collar bears on the guide.
+    carrier=ET.SubElement(world,"body",name="tube_in_holder",pos=vec((0,Y,MOUTH+.030)))
+    ET.SubElement(carrier,"freejoint",name="tube_free")
+    ET.SubElement(carrier,"geom",type="capsule",name="glass",size=vec((TUBE_RADIUS,)),
+                  fromto=vec((0,0,TUBE_RADIUS,0,0,TUBE_LENGTH-TUBE_RADIUS)),
+                  mass=".002",rgba=".66 .83 .94 .4",solref=".0007 1",solimp=".999 .9999 .00001")
+    def cylinder(name,lo,hi,r,mass,rgba):
+        ET.SubElement(carrier,"geom",name=name,type="cylinder",size=vec((r,(hi-lo)/2)),
+                      pos=vec((0,0,(lo+hi)/2)),mass=str(mass),rgba=rgba,
+                      solref=".0007 1",solimp=".999 .9999 .00001")
+
+    flange=EXPOSED+STEM
+    cylinder("stem",EXPOSED,flange,.0055,.005,".92 .92 .91 1")
+    cylinder("grip_collar",flange,flange+GRIP_HEIGHT,.012,.0055,".96 .96 .95 1")
+    # Visual recess at the top of the preassembled holder.
+    ET.SubElement(carrier,"geom",type="cylinder",size=".0035 .00005",
+                  pos=vec((0,0,flange+GRIP_HEIGHT)),rgba=".38 .38 .38 1",**visual)
+    site(carrier,"tube_tip",(0,0,0))
+    site(carrier,"holder_base",(0,0,EXPOSED))
+    site(carrier,"collar_bottom",(0,0,flange))
+    site(carrier,"grip",(0,0,flange+GRIP_HEIGHT/2))
+    write("loading_with_tube.xml")
+    return dict(mjcf="nmr_spectrometer.xml",loading_fixture_mjcf="loading_with_tube.xml",
+                passive=True,entry_site="entry",support_site="holder_seat",
+                sample_port_local_m=[0,Y,MOUTH],insertion_axis=[0,0,-1],
+                tube_outer_diameter_m=2*TUBE_RADIUS,tube_length_m=TUBE_LENGTH,
+                exposed_tube_m=EXPOSED,estimated_insertion_depth_m=STEM+EXPOSED,
+                accessory="Free preassembled 5 mm tube in manual holder. Grip the white collar.")
+
+
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type":"nmr_spectrometer",
@@ -540,10 +619,11 @@ articulation = {
     "front_axis":[0,-1,0],"up_axis":[0,0,1],"bottom_z_local_m":Z_BOTTOM,
     "normalization_scale":1.0,"uniform_scale_factor":1.0,
     "static_submeshes":static_subs,"door_mechanism":None,"buttons_local_m":{},
-    "sample_port_local_m":[0,Y,.199],
-    "sample_port_role":"vertical insertion mouth, not a seating target",
-    "assumed_bore_profile_m":{"guide_radius":.008,"shoulder_z":.146,"lower_radius":.0035,"floor_z":-.01},
-    "registration_status":"undeployed; tube holder and insertion physics unverified",
+    "sample_port_local_m":[0,Y,MOUTH],
+    "sample_port_role":"vertical entry axis at the collar bearing plane",
+    "assumed_bore_profile_m":{"guide_radius":.008,"shoulder_z":SHOULDER,"lower_radius":.0035,"floor_z":FLOOR},
+    "registration_status":"isolated_manual_loading_model",
+    "operation_model":export_loading_model(),
     "collision_boxes_local":collision_boxes,
 }
 art_path = HUB_EXPORT_DIR / "articulation.json"
