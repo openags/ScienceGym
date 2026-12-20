@@ -309,7 +309,7 @@ class ContactRoleTest(unittest.TestCase):
         obs.track=obs.root==obs.pen
         obs.names={obs.pen:'pen'}
         obs.valve=0
-        obs.white=obs.gold=obs.tool=-1
+        obs.white=obs.gold=obs.tool=obs.cup=-1
         obs.bench=obs.sample=None
         obs.guard=SimpleNamespace(minimum_bound=.00002)
         obs.limits=dict(minimum_pelvis_height_m=-1,minimum_upright_cosine=.9,maximum_normal_force_n=4.)
@@ -348,6 +348,86 @@ class ContactRoleTest(unittest.TestCase):
                 if case in ('centered','shifted_yaw'):
                     self.assertIsNone(obs.history.failure)
                 self.assertEqual(obs.history.tail['pen'],int(case in ('centered','shifted_yaw')))
+
+    def test_gold_requires_seated_cap_on_worktop(self):
+        import mujoco as mj
+        import numpy as np
+        from types import SimpleNamespace
+        from native_chain_replay import OutcomeHistory,TaskOutcome
+
+        def prism(angles,radii,levels):
+            return ' '.join(str(v) for a in angles for r in radii for z in levels
+                            for v in (r*np.cos(a),r*np.sin(a),z))
+        rim=prism((0,np.pi/16),(.025/np.cos(np.pi/32),.028),(.003,.024))
+        holder=prism(np.arange(32)*np.pi/16,(.027,),(0,.027))
+        walls=''.join(f'<geom name="pike_reference_cap_surface_wall_{i}" type="mesh" mesh="rim" '
+                      f'euler="0 0 {11.25*i}"/>' for i in range(32))
+        m=mj.MjModel.from_xml_string(f'''<mujoco>
+            <default><geom solref=".002 1" solimp=".99 .99 .0001"/></default>
+            <asset><mesh name="rim" vertex="{rim}"/><mesh name="holder" vertex="{holder}"/></asset>
+            <worldbody>
+                <geom name="worktop" type="box" pos="0 0 -.01" size=".3 .2 .01"/>
+                <body name="pelvis" pos=".45 0 -.01"><geom name="hand" type="box" size=".05 .05 .01"/></body>
+                <body name="cap"><freejoint name="pike_reference_cap_free"/>
+                    <inertial mass=".025" pos="0 0 .0085" diaginertia="8e-6 8e-6 14e-6"/>
+                    <geom type="cylinder" name="pike_reference_cap_surface_floor" pos="0 0 .0015"
+                          size=".028 .0015"/>{walls}</body>
+                <body name="gold" pos="0 0 .051" quat="0 1 0 0"><freejoint name="pike_reference_free"/>
+                    <inertial mass=".094" pos="0 0 .016" diaginertia="23e-6 23e-6 30e-6"/>
+                    <geom name="pike_reference_holder" type="mesh" mesh="holder"/>
+                    <geom type="cylinder" pos="0 0 .03" size=".023 .003"/></body>
+                <body pos="1 0 0"><joint name="nicolet_cover_hinge"/>
+                    <joint name="nicolet_door_slide" type="slide"/><geom size=".01"/></body>
+            </worldbody>
+            <actuator><motor joint="nicolet_cover_hinge"/></actuator></mujoco>''')
+        d=mj.MjData(m)
+        mj.mj_forward(m,d)
+        obs=TaskOutcome.__new__(TaskOutcome)
+        obs.m=m
+        obs.gold,obs.cup,obs.robot=[m.body(n).id for n in ('gold','cap','pelvis')]
+        obs.names={obs.gold:'gold',obs.cup:'cap'}
+        obs.root=m.body_rootid[m.geom_bodyid]
+        obs.track=np.isin(obs.root,list(obs.names))
+        obs.valve=0
+        obs.white=obs.pen=obs.tool=obs.optical=-1
+        obs.pen_weight=1.
+        obs.sample=None
+        obs.guard=SimpleNamespace(minimum_bound=.00002,bench={'worktop'},bound=lambda pair:.00002)
+        obs.limits=dict(minimum_pelvis_height_m=-1,minimum_upright_cosine=.9,maximum_normal_force_n=4.)
+        obs.port,obs.accessed,obs.initial=set(),set(),set()
+        obs.intended,obs.key=set(),set()
+        obs.support=SimpleNamespace(latest=None)
+        obs.force=np.empty(6)
+        obs.device=np.zeros(m.ngeom,dtype=bool)
+        obs.bench=obs._worktop_bounds(d)
+        v=d.joint('pike_reference_free').qvel
+        obs.gold_linear,obs.gold_angular=v[:3],v[3:]
+        obs.gold_weight=.094*9.81
+        obs._bind_cap(d)
+        self.assertAlmostEqual(obs.seat_height,.051,places=6)
+        for case in ('center','translated','hand','off_table','offset','cap_tilt','gold_tilt'):
+            with self.subTest(case=case):
+                mj.mj_resetData(m,d)
+                cap=d.joint('pike_reference_cap_free').qpos
+                gold=d.joint('pike_reference_free').qpos
+                gold[0]=cap[0]={'translated':.13,'hand':.45,'off_table':-.4}.get(case,0.)
+                if case=='translated':gold[1]=.001
+                if case=='offset':gold[0]=.0022
+                if case=='cap_tilt':cap[3:]=[np.cos(.02),np.sin(.02),0,0]
+                if case=='gold_tilt':gold[3:]=[-np.sin(.02),np.cos(.02),0,0]
+                cap[2]-=2e-7
+                gold[2]-=4e-7
+                mj.mj_forward(m,d)
+                obs.history=OutcomeHistory(0.,m.opt.timestep)
+                d.time=m.opt.timestep
+                obs.observe_native(d,dict(adhesion_active=False,invalid_surface=False,button_pressed=False))
+                if case in ('center','translated'):
+                    self.assertIsNone(obs.history.failure)
+                    self.assertEqual(obs.history.tail['cap'],1)
+                if case=='hand':
+                    self.assertGreater(sum(up for _,g,_,_,up,*_ in obs._contacts(d,range(d.ncon))
+                                           if g==m.geom('hand').id),.1)
+                self.assertEqual(obs.history.tail['gold'],int(case in ('center','translated')))
 
     def test_gold_needs_actual_cap_load_and_low_speed(self):
         import numpy as np

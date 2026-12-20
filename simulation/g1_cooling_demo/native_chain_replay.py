@@ -256,7 +256,7 @@ class OutcomeHistory:
         self.gap = False
         self.failure = None
         self.carried = set()
-        self.tail = dict.fromkeys(('gold', 'pen', 'tweezers', 'face_up'), 0)
+        self.tail = dict.fromkeys(('gold', 'cap', 'pen', 'tweezers', 'face_up'), 0)
         self.sample = self.opened = self.clearance = None
         self.unloaded = False
         self.clear = self.closed = self.empty = False
@@ -339,8 +339,9 @@ class TaskOutcome:
         gold_velocity = d.joint('pike_reference_free').qvel
         self.gold_linear,self.gold_angular = gold_velocity[:3],gold_velocity[3:]
         self.gold_weight = float(-m.body_mass[self.gold]*m.opt.gravity[2])
+        self._bind_cap(d)
         self.root = m.body_rootid[m.geom_bodyid]
-        self.names = {self.gold:'gold',self.tool:'tweezers',self.pen:'pen',self.white:'face_up'}
+        self.names = {self.gold:'gold',self.cup:'cap',self.tool:'tweezers',self.pen:'pen',self.white:'face_up'}
         self.track = np.isin(self.root,list(self.names))
         self.copper = m.geom('optical_copper_witness').id
         self.lip = m.body('vacuum_pen_lip').id
@@ -362,6 +363,9 @@ class TaskOutcome:
         self.glass |= self.support.supports
         self.support.support_names = {g:m.geom(g).name for g in self.support.supports}
         self.probe = self.sleep_key = None
+        # Gold-to-cap reactions are counted only from the gold side. The cap's
+        # own support is the fixed worktop, so a moving gold piece cannot
+        # invalidate a sleeping cap's bench cache on every native step.
         self.pairs = [(self.gold,self.cup),(self.pen,self.rest),(self.tool,self.guard.tray)]
         self.sample = None
 
@@ -398,7 +402,7 @@ class TaskOutcome:
             mujoco.mj_contactForce(self.m,d,int(i),self.force)
             z = float(c.frame.reshape(3,3)[:,2]@self.force[:3])
             for own,other,r,s,up in ((a,b,ra,rb,-z),(b,a,rb,ra,z)):
-                if r in self.names:
+                if r in self.names and not (r==self.cup and s==self.gold):
                     yield own,other,r,s,up,float(self.force[0]),float(c.dist),c.pos
 
     def _sleeping(self,d):
@@ -490,6 +494,43 @@ class TaskOutcome:
         if self.pen in (self.root[g],self.root[h]) or self.gold in (a,b):
             return .00002
         return self.guard.bound((g,h))
+
+    def _bind_cap(self,d):
+        m = self.m
+        self.cap_base = m.geom('pike_reference_cap_surface_floor').id
+        self.cap_rim = {m.geom(f'pike_reference_cap_surface_wall_{i}').id for i in range(32)}
+        self.cap_bench = m.geom(self.bench[0]).id if self.bench else -1
+        self.holder = m.geom('pike_reference_holder').id
+        self.cap_weight = float(-m.body_mass[self.cup]*m.opt.gravity[2])
+        v = d.joint('pike_reference_cap_free').qvel
+        self.cap_linear,self.cap_angular = v[:3],v[3:]
+        # Seating depth from the holder end and the rim, not from the initial pose.
+        def top(g):
+            mesh = m.geom_dataid[g]
+            if mesh<0:
+                raise ValueError('Missing PIKE seating surface mesh')
+            start = m.mesh_vertadr[mesh]
+            body = m.geom_bodyid[g]
+            p = m.mesh_vert[start:start+m.mesh_vertnum[mesh]] @ d.geom_xmat[g].reshape(3,3).T
+            return float(((p+d.geom_xpos[g]-d.xpos[body]) @ d.xmat[body,2::3]).max())
+        self.seat_height = top(self.holder)+max(top(g) for g in self.cap_rim)
+        self.cap_offset,self.seat_error = np.empty(3),np.empty(3)
+        self.alignment_cos = float(np.cos(.03))
+
+    def _cap_seated(self,d,bench_load,reference_load):
+        # The worktop bears both the cap and whatever load is on its rim.
+        return (self.cap_weight>0 and abs(bench_load-reference_load-self.cap_weight)<=.1*self.cap_weight
+                and d.xmat[self.cup,8]>self.alignment_cos
+                and mujoco.mju_norm3(self.cap_linear)<.005 and mujoco.mju_norm3(self.cap_angular)<.02)
+
+    def _gold_seated(self,d):
+        if d.xmat[self.cup,2::3] @ d.xmat[self.gold,2::3] >= -self.alignment_cos:
+            return False
+        np.subtract(d.xpos[self.gold],d.xpos[self.cup],out=self.cap_offset)
+        mujoco.mju_mulMatTVec3(self.seat_error,d.xmat[self.cup],self.cap_offset)
+        self.seat_error[2] -= self.seat_height
+        # 25 mm cap inradius minus 23 mm shoulder radius. Yaw is unrestricted.
+        return mujoco.mju_norm3(self.seat_error)<.002
 
     def _cap_stable(self,cap_load,on_port):
         # Same support and velocity tolerances as NativeMountAudit, now on the cap.
@@ -618,8 +659,12 @@ class TaskOutcome:
                 load[name] += up
                 if at_port:
                     gold_on_port = True
-                else:
+                elif own==self.holder and other in self.cap_rim:
                     cap_load += up
+                elif normal>.001:
+                    foreign.add(name)
+            elif r==self.cup and own==self.cap_base and other==self.cap_bench:
+                load[name] += up
             elif r==self.pen and s==self.rest:
                 load[name] += up
                 if own==self.collar and other in self.wedges:
@@ -637,12 +682,12 @@ class TaskOutcome:
         if self.sample is not None:
             self.support.update(d,d.time)
         white = self.support.latest
-        def home(body,limit=.002):
-            return np.linalg.norm(d.xpos[body]-self.home[body])<limit
         def released(k):
             return k not in touched and k not in foreign
+        cap_ok = released('cap') and supported['cap'] and self._cap_seated(d,load['cap'],cap_load)
         settled = dict(
-            gold=released('gold') and supported['gold'] and home(self.gold)
+            cap=cap_ok,
+            gold=cap_ok and released('gold') and supported['gold'] and self._gold_seated(d)
                  and self._cap_stable(cap_load,gold_on_port),
             pen=self._pen_parked(d,min(collar_load,load['pen']),released('pen'),suction,status['button_pressed']),
             tweezers=released('tweezers') and load['tweezers']>.05 and
@@ -656,7 +701,7 @@ class TaskOutcome:
         if not self.accessed and closed and empty and not touched:
             if source_loaded and d.xmat[self.white,8]<-np.cos(.03):
                 self.initial.add('face_up')
-            for k in ('gold','pen','tweezers'):
+            for k in ('gold','cap','pen','tweezers'):
                 if settled[k]:
                     self.initial.add(k)
         self.accessed.update(touched)
