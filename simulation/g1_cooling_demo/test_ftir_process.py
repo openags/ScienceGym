@@ -187,7 +187,7 @@ class ProcessTest(unittest.TestCase):
                 self.assertFalse(self.measurement(**changes)['passed'])
 
 
-    def outcome(self, measurement, *, delay=0, defect=None):
+    def outcome(self, measurement, *, delay=0, defect=None, early_exit=False):
         """Synthetic contact history at the console clock. No robot credit."""
         from native_chain_replay import OutcomeHistory
         h=OutcomeHistory(0.,.005)
@@ -211,10 +211,14 @@ class ProcessTest(unittest.TestCase):
             if defect=='drop' and 11<=n<17:
                 held['pen']=n<16
                 supported['pen']=False
+            distance=.15+.25*min(1,max(0,n-(25 if early_exit else 120))/75)
+            if defect=='no_exit' or (defect=='returned' and n>220):
+                distance=.15
+            reopened=defect=='reopened' and n>220
             h.observe(t,sample=end if t>=end else None,held=held,supported=supported,settled=settled,
-                cover=-1. if 0<n<110 or defect=='open' else 0.,slide=0.,
-                distance=.3+.25*min(1,max(0,n-120)/100) if defect!='no_exit' else .3,
-                clear=not any(held.values()),empty=unloaded,
+                cover=-1. if 0<n<110 or defect=='open' or reopened else 0.,slide=0.,
+                distance=distance,clear=not any(held.values()) and not (defect=='touch' and n>220),
+                empty=unloaded,
                 failure=defect if i==60 and defect in ('coating_contact','penetration') else None)
         return h.report(measurement,total)
 
@@ -223,6 +227,19 @@ class ProcessTest(unittest.TestCase):
             self.setUp()
             result=self.outcome(self.measurement(repeat=repeat),delay=delay)
             self.assertTrue(result['passed'],result)
+
+    def test_withdrawal_uses_terminal_clearance_independent_of_closure_time(self):
+        receipt=self.measurement()
+        for early in (False,True):
+            result=self.outcome(receipt,early_exit=early)
+            self.assertTrue(result['passed'],result)
+            self.assertEqual(result['required_bench_clearance_m'],.35)
+            self.assertAlmostEqual(result['bench_clearance_m'],.40)
+        for defect in ('returned','touch','reopened'):
+            with self.subTest(defect=defect):
+                result=self.outcome(receipt,early_exit=True,defect=defect)
+                self.assertFalse(result['passed'])
+                self.assertFalse(result['checks']['reopened_and_closed' if defect=='reopened' else 'withdrawn'])
 
     def test_task_outcome_requires_identity_and_independent_release(self):
         self.assertFalse(self.outcome(self.measurement(witness='other'))['passed'])
@@ -237,6 +254,54 @@ class ProcessTest(unittest.TestCase):
 
 
 class ContactRoleTest(unittest.TestCase):
+    def test_worktop_clearance_and_terminal_contact(self):
+        import mujoco as mj
+        import numpy as np
+        from types import SimpleNamespace
+        from native_chain_replay import OutcomeHistory, TaskOutcome
+        m=mj.MjModel.from_xml_string('''<mujoco><asset>
+            <mesh name="top" vertex="-.5 -.25 0  .5 -.25 0  .5 .25 0  -.5 .25 0
+                                     -.5 -.25 .05  .5 -.25 .05  .5 .25 .05  -.5 .25 .05"/>
+            </asset><worldbody>
+            <body pos="2 3 0" euler="0 0 90"><geom name="bench" type="mesh" mesh="top"/></body>
+            <geom name="instrument" type="box" size=".25 .5 .1" pos="2 3 .15"/>
+            <body name="pelvis"><freejoint/><geom pos=".4 0 0" size=".005"/></body>
+            </worldbody></mujoco>''')
+        d=mj.MjData(m)
+        mj.mj_forward(m,d)
+        obs=TaskOutcome.__new__(TaskOutcome)
+        obs.m,obs.root,obs.robot=m,m.body_rootid[m.geom_bodyid],m.body('pelvis').id
+        obs.device=np.arange(m.ngeom)==m.geom('instrument').id
+        obs.guard=SimpleNamespace(bench={'bench'})
+        obs.bench=obs._worktop_bounds(d)
+        for xyz,clear in (((1.35,3,.5),True),((2,3.9,.5),True),
+                          ((1.35,3,.025),False),((1.35,3,.15),False)):
+            d.qpos[:3]=xyz
+            mj.mj_forward(m,d)
+            distance,free=obs._exit_state(d)
+            self.assertAlmostEqual(distance,.40,places=6)
+            self.assertEqual(free,clear)
+        obs.guard.bench={'missing'}
+        obs.bench=obs._worktop_bounds(d)
+        distance,free=obs._exit_state(d)
+        self.assertIsNone(distance)
+        obs.history=OutcomeHistory(0.,.005)
+        obs.names=dict(enumerate(obs.history.tail))
+        obs.initial=set(obs.names.values())
+        console=SimpleNamespace(operator_status=lambda:dict(sample_completed=False,background_available=False))
+        obs.measurement=SimpleNamespace(report=lambda:dict(sample=None,passed=False),
+                                        procedure=SimpleNamespace(console=console))
+        for t in (.005,.010):
+            obs.history.observe(t,sample=None,held=dict.fromkeys(obs.history.tail,False),
+                supported=dict.fromkeys(obs.history.tail,True),settled=dict.fromkeys(obs.history.tail,True),
+                cover=0.,slide=0.,distance=distance,clear=free,empty=True,failure=None)
+        result=obs.report(2)
+        self.assertTrue(result['incomplete'] and result['checks']['continuous_native_history'])
+        self.assertFalse(result['passed'] or result['checks']['withdrawn'])
+        self.assertIsNone(result['bench_geom'])
+        self.assertIsNone(result['bench_clearance_m'])
+        self.assertEqual(result['failure'],'missing_or_invalid_ftir_bench_worktop')
+
     def test_bilateral_pad_contacts(self):
         import mujoco as mj
         import numpy as np

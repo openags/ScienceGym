@@ -244,6 +244,9 @@ class MeasurementComponent:
 
 class OutcomeHistory:
     """Physical handovers and the last uninterrupted support intervals, in native ticks."""
+    # Scene design: 0.15 m working clearance plus the 0.20 m exit allowance.
+    REQUIRED_CLEARANCE_M = .35
+
     def __init__(self, start, dt):
         self.dt = dt
         self.start = self.last = float(start)
@@ -252,8 +255,8 @@ class OutcomeHistory:
         self.failure = None
         self.carried = set()
         self.tail = dict.fromkeys(('gold', 'pen', 'tweezers', 'face_up'), 0)
-        self.sample = self.opened = self.close_distance = None
-        self.retreat = 0.
+        self.sample = self.opened = self.clearance = None
+        self.closed_after_unload = False
         self.unloaded = self.gold_through_exit = False
         self.clear = self.closed = self.empty = False
 
@@ -275,7 +278,8 @@ class OutcomeHistory:
         for name in self.tail:
             self.tail[name] = self.tail[name]+1 if settled[name] and not held[name] else 0
         if sample != self.sample:
-            self.sample, self.opened, self.close_distance = sample, None, None
+            self.sample, self.opened = sample, None
+            self.closed_after_unload = False
             self.tail['face_up'] = 0
             self.unloaded = False
         self.closed = abs(cover)<.01 and abs(slide)<.001
@@ -288,12 +292,12 @@ class OutcomeHistory:
             if not empty:
                 self.unloaded = False
             if not self.closed:
-                self.close_distance = None
-            elif self.unloaded and self.close_distance is None:
-                self.close_distance = distance
+                self.closed_after_unload = False
+            elif self.unloaded and not self.closed_after_unload:
+                self.closed_after_unload = True
                 self.gold_through_exit = True
             self.gold_through_exit &= self.tail['gold']>0
-        self.retreat = 0. if self.close_distance is None else distance-self.close_distance
+        self.clearance = distance
 
     def report(self, measurement, expected_steps):
         sample = measurement['sample']
@@ -307,10 +311,11 @@ class OutcomeHistory:
             tweezers_released_on_tray=duration['tweezers']>=.2,
             unloaded_face_up=duration['face_up']>=.5 and self.unloaded and self.empty,
             reopened_and_closed=self.opened is not None and self.closed,
-            withdrawn=self.clear and self.retreat>=.20)
-        return dict(scope='task_outcome', passed=all(checks.values()), incomplete=not covered,
+            withdrawn=self.clear and self.clearance is not None and self.clearance>=self.REQUIRED_CLEARANCE_M)
+        return dict(scope='task_outcome', passed=all(checks.values()), incomplete=not covered or self.clearance is None,
                     checks=checks, native_steps=self.steps, failure=self.failure,
-                    stable_support_s=duration, retreat_m=self.retreat,
+                    stable_support_s=duration, bench_clearance_m=self.clearance,
+                    required_bench_clearance_m=self.REQUIRED_CLEARANCE_M,
                     support_scope='Continuous final physical support on the declared cap, pen rest, tray and unload slides')
 
 
@@ -324,14 +329,8 @@ class TaskOutcome:
         self.measurement = MeasurementComponent(bg['device_process_configuration_id'], m)
         self.mount = self.measurement.adapter.mount_audit
         self.guard = ToolContactGuard(m,contract,imported)
-        # Use the actual closed instrument footprint, not a signed world-axis
-        # displacement or a waypoint from one controller.
         self.device = np.isin(m.geom_bodyid,list(self.measurement.adapter.device_bodies))
-        ids = np.flatnonzero(self.device & ((m.geom_contype!=0)|(m.geom_conaffinity!=0)))
-        R = d.geom_xmat[ids].reshape(-1,3,3)
-        c = d.geom_xpos[ids]+np.einsum('ijk,ik->ij',R,m.geom_aabb[ids,:3])
-        h = np.einsum('ijk,ik->ij',abs(R),m.geom_aabb[ids,3:])
-        self.low, self.high = (c-h).min(axis=0)[:2],(c+h).max(axis=0)[:2]
+        self.bench = self._worktop_bounds(d)
         self.initial = set()
         self.accessed = set()
         self.source_slide = m.geom('materials_glass_slide_contact').id
@@ -426,6 +425,41 @@ class TaskOutcome:
             self.sleep_contacts = [row for row in self._contacts(p,range(p.ncon)) if row[2] in bodies]
             self.sleep_key = key
         return self.sleep_contacts
+
+    def _worktop_bounds(self,d):
+        """Bind the actual fixed FTIR worktop from the hash-checked laboratory import."""
+        m = self.m
+        if len(self.guard.bench)!=1:
+            return None
+        name = next(iter(self.guard.bench))
+        g = mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_GEOM,name)
+        if (g<0 or m.body_weldid[m.geom_bodyid[g]]!=0 or
+                not (m.geom_contype[g] or m.geom_conaffinity[g])):
+            return None
+        R = d.geom_xmat[g].reshape(3,3)[:2]
+        pos = d.geom_xpos[g,:2]
+        if m.geom_type[g]==mujoco.mjtGeom.mjGEOM_MESH:
+            mesh = m.geom_dataid[g]
+            start = m.mesh_vertadr[mesh]
+            vertices = m.mesh_vert[start:start+m.mesh_vertnum[mesh]] @ R.T + pos
+            low,high = vertices.min(axis=0),vertices.max(axis=0)
+        elif m.geom_type[g]==mujoco.mjtGeom.mjGEOM_BOX:
+            half = abs(R) @ m.geom_size[g]
+            low,high = pos-half,pos+half
+        else:
+            return None
+        if not np.all(np.isfinite([low,high])) or not np.all(high>low):
+            return None
+        self.device[g] = True  # Only the terminal contact check uses this mask.
+        return name,low,high
+
+    def _exit_state(self,d):
+        distance = None if self.bench is None else float(np.linalg.norm(
+            d.qpos[:2]-np.clip(d.qpos[:2],*self.bench[1:])))
+        g = d.contact.geom
+        contact = np.any(np.any(self.device[g],axis=1) & np.any(self.root[g]==self.robot,axis=1)
+                         & (d.contact.dist<=0))
+        return distance,not contact
 
     def _bind_contact_roles(self,bg):
         """Mirror only the named Dex3 distal pads on this observer's private guard."""
@@ -564,16 +598,17 @@ class TaskOutcome:
                 if settled[k]:
                     self.initial.add(k)
         self.accessed.update(touched)
-        distance = np.linalg.norm(d.qpos[:2]-np.clip(d.qpos[:2],self.low,self.high))
-        contact = np.any(np.any(self.device[g],axis=1) & np.any(self.root[g]==self.robot,axis=1)
-                         & (d.contact.dist<=0))
+        distance,clear = self._exit_state(d)
         history.observe(float(d.time),sample=self.sample,held=held,supported=supported,settled=settled,
             cover=float(d.joint('nicolet_cover_hinge').qpos[0]),
-            slide=float(d.joint('nicolet_door_slide').qpos[0]),distance=float(distance),
-            clear=not touched and not contact,empty=empty,failure=failure)
+            slide=float(d.joint('nicolet_door_slide').qpos[0]),distance=distance,
+            clear=not touched and clear,empty=empty,failure=failure)
 
     def report(self,expected_steps):
         result = self.history.report(self.measurement.report(),expected_steps)
+        result['bench_geom'] = self.bench[0] if self.bench else None
+        if self.bench is None:
+            result['failure'] = result['failure'] or 'missing_or_invalid_ftir_bench_worktop'
         status = self.measurement.procedure.console.operator_status()
         result['checks'].update(initial_supports=self.initial==set(self.names.values()),
                                 console_complete=status['sample_completed'] and status['background_available'])

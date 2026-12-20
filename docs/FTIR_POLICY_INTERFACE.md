@@ -114,6 +114,8 @@ python native_chain_replay.py "$ROOT/native_chain.zip" "$ROOT/result.json" \
 
 The independent observer assigns the same contact limits to corresponding distal finger pads on either hand: index pads for keys and the pen button, and the declared grip pads for the barrel, reference holder, cover and tweezers. Other surfaces and specimen protection retain their existing limits. This changes contact eligibility, not the simulated contact parameters; prepared scenes may still contain side-specific solver pairs, so symmetric scoring alone does not establish symmetric dynamics.
 
+Independent scoring measures withdrawal from the FTIR worktop footprint. For this scene, the pelvis must finish at least 0.35 m away in the horizontal plane, with no robot contact with the worktop or instrument. This reconstruction criterion combines the 0.15 m working clearance and a 0.20 m exit allowance; it does not depend on the route or when the cover closed. The task outcome reports the worktop identity and the measured and required clearances.
+
 Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for the process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.
 
 ## Render a native replay
