@@ -116,6 +116,8 @@ The independent observer assigns the same contact limits to corresponding distal
 
 Independent scoring measures withdrawal from the FTIR worktop footprint. For this scene, the pelvis must finish at least 0.35 m away in the horizontal plane, with no robot contact with the worktop or instrument. This reconstruction criterion combines the 0.15 m working clearance and a 0.20 m exit allowance; it does not depend on the route or when the cover closed. The task outcome reports the worktop identity and the measured and required clearances.
 
+The reference must remain released and stably supported by its protective cap for the final second, independently of when the compartment closes. This interval is a task design choice derived from the reference return window. Cap support requires its own measured load, low reference velocity and no remaining port contact; the optical face remains protected throughout the episode.
+
 Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for the process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.
 
 ## Render a native replay

@@ -246,6 +246,8 @@ class OutcomeHistory:
     """Physical handovers and the last uninterrupted support intervals, in native ticks."""
     # Scene design: 0.15 m working clearance plus the 0.20 m exit allowance.
     REQUIRED_CLEARANCE_M = .35
+    # Use the reference return's last second of support, independent of lid timing.
+    REQUIRED_CAP_SUPPORT_S = 1.
 
     def __init__(self, start, dt):
         self.dt = dt
@@ -256,8 +258,7 @@ class OutcomeHistory:
         self.carried = set()
         self.tail = dict.fromkeys(('gold', 'pen', 'tweezers', 'face_up'), 0)
         self.sample = self.opened = self.clearance = None
-        self.closed_after_unload = False
-        self.unloaded = self.gold_through_exit = False
+        self.unloaded = False
         self.clear = self.closed = self.empty = False
 
     def observe(self, t, *, sample, held, supported, settled, cover, slide, distance, clear, empty, failure):
@@ -279,7 +280,6 @@ class OutcomeHistory:
             self.tail[name] = self.tail[name]+1 if settled[name] and not held[name] else 0
         if sample != self.sample:
             self.sample, self.opened = sample, None
-            self.closed_after_unload = False
             self.tail['face_up'] = 0
             self.unloaded = False
         self.closed = abs(cover)<.01 and abs(slide)<.001
@@ -291,12 +291,6 @@ class OutcomeHistory:
                     self.unloaded = True
             if not empty:
                 self.unloaded = False
-            if not self.closed:
-                self.closed_after_unload = False
-            elif self.unloaded and not self.closed_after_unload:
-                self.closed_after_unload = True
-                self.gold_through_exit = True
-            self.gold_through_exit &= self.tail['gold']>0
         self.clearance = distance
 
     def report(self, measurement, expected_steps):
@@ -307,7 +301,8 @@ class OutcomeHistory:
             linked_measurement=bool(measurement['passed'] and sample and
                 self.start<=measurement['background']['started_s'] and
                 self.sample==sample['finished_s'] and self.sample<self.last),
-            reference_in_cap=self.gold_through_exit and duration['gold']>0, pen_released_on_rest=duration['pen']>=.99,
+            reference_in_cap=duration['gold']>=self.REQUIRED_CAP_SUPPORT_S,
+            pen_released_on_rest=duration['pen']>=.99,
             tweezers_released_on_tray=duration['tweezers']>=.2,
             unloaded_face_up=duration['face_up']>=.5 and self.unloaded and self.empty,
             reopened_and_closed=self.opened is not None and self.closed,
@@ -315,6 +310,7 @@ class OutcomeHistory:
         return dict(scope='task_outcome', passed=all(checks.values()), incomplete=not covered or self.clearance is None,
                     checks=checks, native_steps=self.steps, failure=self.failure,
                     stable_support_s=duration, bench_clearance_m=self.clearance,
+                    required_cap_support_s=self.REQUIRED_CAP_SUPPORT_S,
                     required_bench_clearance_m=self.REQUIRED_CLEARANCE_M,
                     support_scope='Continuous final physical support on the declared cap, pen rest, tray and unload slides')
 
@@ -340,6 +336,9 @@ class TaskOutcome:
             m.body(n).id for n in ('pelvis','pike_reference','pike_reference_cap','vacuum_pen',
                                    'pen_parking_rest','tweezer','optical_witness_white')]
         self.home = d.xpos.copy()
+        gold_velocity = d.joint('pike_reference_free').qvel
+        self.gold_linear,self.gold_angular = gold_velocity[:3],gold_velocity[3:]
+        self.gold_weight = float(-m.body_mass[self.gold]*m.opt.gravity[2])
         self.root = m.body_rootid[m.geom_bodyid]
         self.names = {self.gold:'gold',self.tool:'tweezers',self.pen:'pen',self.white:'face_up'}
         self.track = np.isin(self.root,list(self.names))
@@ -491,6 +490,11 @@ class TaskOutcome:
             return .00002
         return self.guard.bound((g,h))
 
+    def _cap_stable(self,cap_load,on_port):
+        # Same support and velocity tolerances as NativeMountAudit, now on the cap.
+        return (not on_port and self.gold_weight>0 and abs(cap_load-self.gold_weight)<=.1*self.gold_weight
+                and mujoco.mju_norm3(self.gold_linear)<.005 and mujoco.mju_norm3(self.gold_angular)<.02)
+
     def observe_native(self,d,status):
         from itertools import chain
         m, history, lim = self.m, self.history, self.limits
@@ -515,6 +519,8 @@ class TaskOutcome:
                 break
         held = dict.fromkeys(history.tail,False)
         load = dict.fromkeys(history.tail,0.)
+        cap_load = 0.
+        gold_on_port = False
         foreign = set()
         touched = set()
         source_loaded = False
@@ -559,7 +565,12 @@ class TaskOutcome:
                 elif normal>.001:
                     failure = 'foreign_witness_support'
             elif r==self.gold and (s==self.cup or at_port):
+                # Both are valid transfer supports. Only the cap counts for storage.
                 load[name] += up
+                if at_port:
+                    gold_on_port = True
+                else:
+                    cap_load += up
             elif r==self.pen and s==self.rest:
                 load[name] += up
             elif r==self.tool and s==self.guard.tray:
@@ -580,7 +591,8 @@ class TaskOutcome:
         def released(k):
             return k not in touched and k not in foreign
         settled = dict(
-            gold=released('gold') and supported['gold'] and home(self.gold) and empty,
+            gold=released('gold') and supported['gold'] and home(self.gold)
+                 and self._cap_stable(cap_load,gold_on_port),
             pen=released('pen') and home(self.pen) and home(self.rest,.001) and
                 load['pen']>.8*m.body_subtreemass[self.pen]*9.81 and not suction and not status['button_pressed'],
             tweezers=released('tweezers') and load['tweezers']>.05 and

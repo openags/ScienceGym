@@ -187,21 +187,25 @@ class ProcessTest(unittest.TestCase):
                 self.assertFalse(self.measurement(**changes)['passed'])
 
 
-    def outcome(self, measurement, *, delay=0, defect=None, early_exit=False):
+    def outcome(self, measurement, *, delay=0, defect=None, early_exit=False, gold_at=None):
         """Synthetic contact history at the console clock. No robot credit."""
         from native_chain_replay import OutcomeHistory
         h=OutcomeHistory(0.,.005)
         end=measurement['sample']['finished_s']
-        total=round(end/.005)+delay+240
+        tail=329 if gold_at is not None else 240
+        total=round(end/.005)+delay+tail
         for i in range(1,total+1):
             if defect=='gap' and i==42:
                 continue
             t=.005*i
-            n=i-(total-240)
+            n=i-(total-tail)
             unloaded=n>=10 and defect!='still_mounted'
             held=dict.fromkeys(h.tail,False)
             supported=dict.fromkeys(h.tail,True)
             settled=dict.fromkeys(h.tail,True)
+            if gold_at is not None:
+                held['gold']=n<gold_at or defect=='gold_held'
+                settled['gold']=n>=gold_at and not (defect=='gold_disturbed' and n==240)
             settled['face_up']=unloaded and n>=21 and defect!='paint_down'
             if 10<=n<21:
                 held['face_up']=True
@@ -252,8 +256,35 @@ class ProcessTest(unittest.TestCase):
                 self.assertFalse(result['passed'],result)
                 self.assertEqual(result['incomplete'],defect=='gap')
 
+    def test_reference_return_can_precede_or_follow_closure(self):
+        receipt=self.measurement()
+        # Closure is at tick 110. Returning at 130 yields exactly 200 stable ticks.
+        for tick in (30,130):
+            result=self.outcome(receipt,gold_at=tick)
+            self.assertTrue(result['passed'],result)
+            self.assertGreaterEqual(result['stable_support_s']['gold'],1.)
+        for tick,defect in ((131,None),(329,None),(30,'gold_held'),(30,'gold_disturbed')):
+            with self.subTest(tick=tick,defect=defect):
+                result=self.outcome(receipt,gold_at=tick,defect=defect)
+                self.assertFalse(result['passed'] or result['checks']['reference_in_cap'])
+
 
 class ContactRoleTest(unittest.TestCase):
+    def test_gold_needs_actual_cap_load_and_low_speed(self):
+        import numpy as np
+        from native_chain_replay import TaskOutcome
+        obs=TaskOutcome.__new__(TaskOutcome)
+        obs.gold_weight=1.
+        obs.gold_linear=np.zeros(3)
+        obs.gold_angular=np.zeros(3)
+        self.assertTrue(obs._cap_stable(1.,False))
+        for load,port in ((0.,True),(1.,True),(0.,False),(.89,False),(1.11,False)):
+            self.assertFalse(obs._cap_stable(load,port))
+        for velocity,limit in ((obs.gold_linear,.005),(obs.gold_angular,.02)):
+            velocity[1]=limit
+            self.assertFalse(obs._cap_stable(1.,False))
+            velocity[1]=0.
+
     def test_worktop_clearance_and_terminal_contact(self):
         import mujoco as mj
         import numpy as np
