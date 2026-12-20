@@ -739,7 +739,9 @@ door_box("RD4_LCD",(.079,.002,.052),(-.187,-.285,.288),black,.0008)
 door_label("temperature","28.6 C",-.180,-.2862,.302,.016)
 door_label("pressure","12.0",-.178,-.2862,.284,.017)
 door_label("units","Pressure (mbar)",-.187,-.2862,.269,.007)
+key_parts = {}
 for i,key in enumerate(("UP","DOWN","OK","BACK","STANDBY")):
+    first_part = len(DOOR_PARTS)
     x=-.219+.016*i
     BUTTONS_1TO1[key]=Vector((x,-.287,.249))
     door_box("key_"+key,(.012,.003,.012),(x,-.2855,.249),dark,.001,role="key_face")
@@ -757,6 +759,7 @@ for i,key in enumerate(("UP","DOWN","OK","BACK","STANDBY")):
         door_box("back_return",(.0007,.00025,.003),(x+.003,-.28715,.2485),ink,.00005)
     else:
         door_label("ok_mark","OK",x,-.2872,.249,.006)
+    key_parts[key] = DOOR_PARTS[first_part:]
 
 
 # 6A. Export compact GLB of instrument only (CLOSED pose, before studio lights/floor!)
@@ -873,14 +876,18 @@ def _export_group_objs(
 static_subs, s_min, s_max = _export_group_objs(
     STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
 )
+key_objects = {obj for parts in key_parts.values() for obj in parts}
 frame_subs, f_min, f_max = _export_group_objs(
-    [obj for obj in DOOR_PARTS if obj != lever_obj], "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
+    [obj for obj in DOOR_PARTS if obj != lever_obj and obj not in key_objects],
+    "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
 )
+key_subs = {key: _export_group_objs(parts, "key_"+key, HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR)[0]
+            for key, parts in key_parts.items()}
 lever_subs, l_min, l_max = _export_group_objs(
     [lever_obj], "lever", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
 )
 # Legacy single-hinge consumers still see the complete door including its handle.
-door_subs = frame_subs + lever_subs
+door_subs = frame_subs + lever_subs + [part for parts in key_subs.values() for part in parts]
 d_min = Vector(tuple(map(min, f_min, l_min)))
 d_max = Vector(tuple(map(max, f_max, l_max)))
 
@@ -916,9 +923,12 @@ def export_loading_model():
         ET.SubElement(body, "joint", name=joint, type="hinge", pos=vec(origin), axis=vec(axis),
                       range=vec((0, limit)), damping=damping, frictionloss=friction, solreflimit=".001 1")
         ET.SubElement(sensors, "jointpos", name=joint + "_rad", joint=joint)
-    ET.SubElement(door, "inertial", mass="9", pos="-.241 -.008 .10", diaginertia=".37 .58 .215")
+    ET.SubElement(door, "inertial", mass="8.995", pos="-.241 -.008 .10", diaginertia=".37 .58 .215")
     ET.SubElement(lever, "inertial", mass=".16", pos=vec(grip), diaginertia=".00030 .00031 .000016")
-    for parent, parts in ((base, static_subs), (door, frame_subs), (lever, lever_subs)):
+    key_bodies = {key: ET.SubElement(door, "body", name="rd4_"+key) for key in key_parts}
+    visuals = [(base, static_subs), (door, frame_subs), (lever, lever_subs)]
+    visuals.extend((key_bodies[key], parts) for key, parts in key_subs.items())
+    for parent, parts in visuals:
         for part in parts:
             path = Path(part["obj"])
             ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
@@ -950,6 +960,18 @@ def export_loading_model():
     points = [(x, y, z) for y in (-.284, -.245) for x,z in ((-.260,.039),(.059,.358),(-.260,.358))]
     ET.SubElement(assets, "mesh", name="pod", vertex=vec(v for pt in points for v in pt))
     contact(door, "panel_face", -HINGE_ORIGIN_1TO1, kind="mesh", mesh="pod")
+    # RD4 section 5.1 identifies the keys. Travel and passive response are estimates.
+    controls = {}
+    stroke = .0006
+    for key, body in key_bodies.items():
+        press = "press_" + key
+        face = BUTTONS_1TO1[key] - HINGE_ORIGIN_1TO1
+        ET.SubElement(body, "joint", name=press, type="slide", axis="0 1 0",
+                      range=vec((0, stroke)), stiffness="2000", damping="2.8", solreflimit=".001 1")
+        contact(body, press+"_cap", face + Vector((0,.0015,0)), (.006,.0015,.006), mass=".001")
+        ET.SubElement(body, "site", name=key, pos=vec(face), size=".0005", group="4")
+        ET.SubElement(sensors, "jointpos", name=press+"_m", joint=press)
+        controls[key] = dict(press_joint=press, cap_site=key, estimated_stroke_m=stroke)
     for parent, name, pos in ((base, "shelf_top", SAMPLE_PORT_1TO1), (lever, "grip", grip),
                               (lever, "pull", grip + Vector((0,.0095,0))),
                               (lever, "push", grip - Vector((0,.0095,0))),
@@ -960,7 +982,8 @@ def export_loading_model():
     path = HUB_EXPORT_DIR / "vacuum_oven.xml"
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
     return {"mjcf": path.name, "state": "unlatched, ambient pressure",
-            "joints": ["door_angle", "lever_angle"], "handle_sites": ["grip", "pull", "push"],
+            "joints": ["door_angle", "lever_angle"] + [c["press_joint"] for c in controls.values()],
+            "controls": controls, "handle_sites": ["grip", "pull", "push"],
             "lever_travel_estimate_rad": math.pi / 2, "shelf_site": "shelf_top",
             "door_close_site": "close_stile",
             "shelf_size_m": [.242, .252, .010]}

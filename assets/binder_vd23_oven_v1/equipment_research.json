@@ -35,7 +35,9 @@
       "BACK",
       "STANDBY"
     ],
-    "description": "Five RD4 keys on the triangular door panel. Display readings are static examples. Only the door-local control faces move with the panel. Top-level button positions identify the closed pose. USB recess represented visually.",
+    "description": "Five RD4 keys on the moving door panel. Each cap slides independently and reports displacement in metres. Top-level button positions identify the released, closed pose. Display readings are static examples. USB recess represented visually.",
+    "manual_scope": "M section 5.1 describes arrow navigation, OK to confirm, Back to return and Standby. Page 38 also specifies holding Back for five seconds to display two temperatures. The model exposes mechanical travel only. Firmware, electrical switching and temperature readings are outside its scope.",
+    "key_estimates": "Assumed 0.6 mm travel, 1 g moving mass per cap, 2000 N/m return stiffness and 2.8 N s/m damping. Neither key travel nor force is calibrated to a factory measurement.",
     "omissions": "No optional light switch, MB2 touch interface, VDL controls, pressure gauge or front valve knobs."
   },
   "rear_interfaces": {
@@ -52,7 +54,7 @@
   },
   "articulation": {
     "source": "M p. 167 and photos F,O",
-    "door": "Right hinge. Maximum 110 degrees. Left lever on the moving door. Hinge location derived from the 957 mm to rear wall at 90 degrees and the closed projection. Seal mechanics, pressure interlocks and key actuation are not simulated.",
+    "door": "Right hinge. Maximum 110 degrees. Left lever on the moving door. Hinge location derived from the 957 mm to rear wall at 90 degrees and the closed projection. Seal mechanics and pressure interlocks are not simulated.",
     "shelf": "One solid AlMg3 rack on the second of four levels. Nominal upper surface 137 mm above the chamber floor from the section drawing. Rail and deck collisions approximate external contact surfaces.",
     "operation_model": "At ambient pressure with the latch disengaged. Independent lever swing from downward to window side (90 degrees about -Y) inferred from F/O and estimated, not manufacturer-confirmed. No mechanical catch or door release logic.",
     "mechanical_estimates": "Approximate door/lever masses 9/0.16 kg with estimated inertia. Assumed damping 1.2/0.035 N m s/rad and friction losses 0.45/0.09 N m. Fixed expansion shelf."
