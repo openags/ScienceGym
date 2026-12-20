@@ -19,6 +19,7 @@ from calibration_bath import check_calibration
 from carrier import check_carrier
 from witness_holders import check_witnesses
 from stock_holders import check_stock
+from integratir_aluminum import check_integratir
 from compact_glb import compact
 
 
@@ -80,9 +81,11 @@ def check_interfaces(native):
     carrier=check_carrier(scene.objects)
     witnesses=check_witnesses(scene.objects)
     stock=check_stock(scene.objects)
+    integratir=check_integratir(scene.objects)
     nominal=all(abs(row['diameter_m']-2*RADIUS)<1e-6 and abs(row['thickness_m']-THICKNESS)<1e-6
                 and all(abs(d-LEAD)<1e-6 for d in row['lead_lengths_m']) for row in heaters)
     passed=(nominal and all(s['supported_geometry'] for s in storage)
+            and integratir['supported_geometry']
             and all(s['supported_geometry'] for s in stock)
             and all(w['supported_geometry'] for w in witnesses)
             and carrier['supported_geometry']
@@ -99,7 +102,7 @@ def check_interfaces(native):
                 polarizer_check=polarizer,metal_lid_checks=lids,ambient_probe_check=ambient,
                 weather_logger_check=weather,heater_checks=heaters,pe_storage_checks=storage,
                 coating_checks=coating,calibration_check=calibration,carrier_check=carrier,
-                witness_checks=witnesses,stock_checks=stock,passed=passed,
+                witness_checks=witnesses,stock_checks=stock,integratir_check=integratir,passed=passed,
                 scope='Static dimensions and opening checks. Heater fit is reported separately. No electrical qualification.')
     (BUILD/'geometry/interaction_checks.json').write_text(json.dumps(result,indent=2)+'\n')
     if not passed:

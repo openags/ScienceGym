@@ -451,7 +451,8 @@ def main():
         "FAB_LOAD": ["STOCK", "TRACK_DESIGN"],
         "COAT_LOAD": ["MACHINE_PARTS"],
         "LAYOUT": ["MACHINE_PARTS", "FAB_UNLOAD", "COAT_UNLOAD"],
-        "OPT_MOUNT": ["OPT_REFERENCE", "WITNESS_CUT"],
+        "OPT_MOUNT": ["WITNESS_CUT"],
+        "OPT_SCAN": ["OPT_MOUNT", "OPT_REFERENCE"],
         "ANGLE_MOUNT": ["WITNESS_CUT"],
         "ANGLE_SCAN": ["ANGLE_REFERENCE"],
         "CAL_MOUNT": ["CAL_BLOCK_PREP"],
@@ -483,10 +484,15 @@ def main():
                 'completion_observation': 'Channel pairs are configured for the installed probes and a 30-minute powered warm-up has elapsed',
                 'basis': 'manufacturer_supplement', 'source_id': 'USB_TC_MANUAL',
                 'source_locator': 'USB-TC User Guide, October 2016 Rev 10A, p7; default Type J differs from paper Type K'})
+        if ident=='OPT_MOUNT':
+            op['preconditions']=['Intact specimen and compatible installed accessory',
+                                 'Valid prior reference for substitution. Taylor background requires the mounted sample.']
+        if ident=='OPT_SCAN':
+            op['preconditions']=['Same mounted specimen, valid matching background and sample mode']
         if ident=='OPT_REFERENCE':
             for action,observation in [
                 ('For the selected DTGS IntegratIR configuration, verify bench and accessory power off before connecting the detector cable and seat its model-specific locating pin','Power state, compatible FTIR interface and seated accessory are observed'),
-                ('Remove the gold reference protective cap, place the reference over the top sample port and select the declared substitution or Taylor method','Reference identity, selector detent and method are recorded; the cap has a retained location'),
+                ('For substitution place the uncapped gold reference on top. For Taylor leave the sample in place and select REFERENCE','Reference identity, selector detent and method are recorded; the cap has a retained location'),
             ]:
                 op['reference_steps'].append({'id':ident+'.%02d'%(len(op['reference_steps'])+1),
                     'capability':'manipulation','action':action,'completion_observation':observation,

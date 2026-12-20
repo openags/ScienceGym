@@ -1038,14 +1038,21 @@
       ],
       "geometry_status": "partial_named_geometry",
       "remaining": "Angular reference/holder and DRA reference layout require verification.",
-      "execution_qualified": false
+      "execution_qualified": false,
+      "pike": {
+        "standard": "THERMO_NICOLET_6700__IntegratIR_gold_reference",
+        "protective_cap": "THERMO_NICOLET_6700__IntegratIR_reference_cap",
+        "selector": "THERMO_NICOLET_6700__IntegratIR_selector",
+        "substitution": "Uncap and place the gold standard at SAMPLE. After background, cap and store the removed standard and substitute the specimen at SAMPLE.",
+        "Taylor": "Keep the specimen mounted, take background at REFERENCE and switch to SAMPLE for the scan."
+      }
     },
     {
       "id": "optical_sample",
       "target_role": "identified optical specimen and holder",
-      "contact_region": "specimen edge, holder latch and selected measurement port",
+      "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
       "tool_role": "edge gripper and compatible holder",
-      "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+      "support_transition": "transport holder -> verified measurement support -> transport holder",
       "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
       "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
       "asset_variants": [
@@ -1065,7 +1072,7 @@
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.",
+      "remaining": "PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.",
       "execution_qualified": false,
       "holders": {
         "HOLDER_W_white": {
@@ -1170,7 +1177,23 @@
       "instrument_fit_verified": false,
       "selection": "Use the holder matching the cut specimen. For copper before coating use only the blank in witness_blanks.xml. Use witness_holders.xml for finished specimens. Never spray in the holder.",
       "handling": "Support the ears before lifting from both rack rails. Open both slides with the specimen supported. Handle only the outer bare metal margin or rigid film frame. Verify lip retention and park at the matching label.",
-      "port_rule": "Only OPT_HEMISPHERICAL uses sphere ports. Use a separately qualified instrument fixture. The 20 mm holder opening does not establish instrument fit."
+      "port_rule": "Only OPT_HEMISPHERICAL uses sphere ports. The 20 mm holder opening does not establish instrument fit.",
+      "pike_direct": {
+        "source": "PIKE_DTGS_MANUAL pp. 1, 4\u20135",
+        "port": "THERMO_NICOLET_6700__IntegratIR_18mm_sample_port",
+        "coupon": "HOLDER_W_aluminum__blank",
+        "holder": "HOLDER_W_aluminum",
+        "holder_staging_m": [
+          -0.0325,
+          -0.233,
+          0.074
+        ],
+        "measurement_face": "-Z",
+        "configuration": "WS_FTIR / OPT_HEMISPHERICAL",
+        "component": "geometry/integratir_aluminum.xml",
+        "handling": "At the selected local staging spot remove the coupon from its tray. Keep the measured face down and the tray off the 18 mm opening. Confirm flat, centered gravity support with the tool unloaded. Lift the coupon by the outer edge and restore it to its own tray.",
+        "limitations": "Only the opening and horizontal placement follow the manual. The pose, metal thickness and rim profile are reconstruction choices. No window, weight, factory latch or optical performance assumed."
+      }
     },
     {
       "id": "angle_controls",

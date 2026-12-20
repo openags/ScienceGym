@@ -66,7 +66,8 @@ def main():
         'state_contract':'state_contract.json','occurrence_compiler':'planner.py',
         'loops':[
             {'id':'coats','axis':'specimen,coat_index','cardinality':3,'basis':'E_BUILD','ordering':'one coat, inspect, supplied intercoat wait; final supplied cure'},
-            {'id':'optical','axis':'material,instrument,technical_repeat','materials':['white','black','aluminum','nanoporous_PE','LDPE'],'instruments':['UVVIS','FTIR'],'repeats':'episode.optical_repeats'},
+            {'id':'optical','axis':'material,instrument,technical_repeat','materials':['white','black','aluminum','nanoporous_PE','LDPE'],'instruments':['UVVIS','FTIR'],'repeats':'episode.optical_repeats',
+             'PIKE_order':'Substitution takes background first with gold on the port and SAMPLE selected. Taylor takes background at REFERENCE with the sample mounted and returns to SAMPLE before acquisition.'},
             {'id':'angular','axis':'paint,angle_deg,polarization,technical_repeat','paints':['white','black'],'angles_deg':[12,30,40,50,60,70,80],'polarizations':['s','p'],'repeats':'episode.optical_repeats'},
             {'id':'pid','axis':'target_index,device','targets':'episode.pid_targets_K_relative_ambient','devices':['white','black'],'duration_s':300,'summary_last_s':120},
             {'id':'tracking','axis':'observed_sun_position_or_supplied_schedule','count':None,'note':'No invented adjustment count from source plot'},
@@ -105,7 +106,7 @@ def main():
     for ident,(file,pages,sha,review) in inspected.items():
         source.append({'id':ident,'url':URL[ident],'retrieved_file_name':file,'sha256':sha,'pages':pages,'access':'retrieved','review':review,'review_date':'2026-12-20' if ident=='DMM_MANUAL' else '2026-10-15','redistributed':False})
     source += [
-        {'id':'PIKE_DTGS_MANUAL','url':URL['PIKE_DTGS_MANUAL'],'access':'web_tool_full_text','sha256':None,'pages':11,'review':'18 mm upward sample port, 3 inch sphere, model-specific mount, isolated detector connection, gold reference cap and selector; DTGS variant is a reconstruction choice','redistributed':False},
+        {'id':'PIKE_DTGS_MANUAL','url':URL['PIKE_DTGS_MANUAL'],'access':'web_tool_full_text','sha256':None,'pages':11,'review':'PN 350-048400-01 pp. 1, 3–5. Upward 18 mm opening and direct horizontal sample placement. Separate diffuse gold reference and protective cap. Substitution and Taylor selector sequences differ. The DTGS variant is a reconstruction choice','redistributed':False},
         {'id':'CARY_DIMENSIONS','url':URL['CARY_DIMENSIONS'],'access':'web_tool_text','sha256':None,'review':'Cary5000 envelope W1020 D710 H380 mm; newer site guide, not proof of every historical exterior detail','redistributed':False},
         {'id':'USB_TC_MANUAL','url':URL['USB_TC_MANUAL'],'access':'retrieved','retrieved_file_name':'usb-tc-user.pdf','sha256':'fc835290f37dcfee8af0b9669a0f3aa4ac01c72703c99588e4a267d1797c5637','pages':19,'review_date':'2026-10-17','review':'Configuration p7; Figure2 p8 visually inspected; Table14 p17, terminal wire gauge and dimensions p16. Numbered diagram/table used over contradictory row-count prose. Direct download now succeeded.','redistributed':False},
         {'id':'TC_DATASHEET','url':URL['TC_DATASHEET'],'access':'retrieved','retrieved_file_name':'omega-5tc.pdf','sha256':'07983d32ae59b48c16a5a4c444546ec9ffd552106a263f28736f2ba5783a8fff','pages':1,'review_date':'2026-10-17','review':'5TC-TT-36 ordering-table wire gauge and stripped lead termination; exact transition part is not selected','redistributed':False},

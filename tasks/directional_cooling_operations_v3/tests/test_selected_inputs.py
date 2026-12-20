@@ -60,6 +60,9 @@ class SelectedInputs(unittest.TestCase):
         mount=self.profile['cards']['optical_card']['sample_mount']['value']
         mount['stock_protected_diameter_m']=mount['protected_diameter_m']
         with self.assertRaises(episode_inputs.InputError):episode_inputs.validate(self.profile)
+    def test_protective_cap_is_not_the_reference(self):
+        self.profile['cards']['optical_card']['reference']['value']['FTIR']='gold reference cap'
+        with self.assertRaises(episode_inputs.InputError):episode_inputs.validate(self.profile)
     def test_optical_carrier_is_not_an_instrument_adapter(self):
         mount=self.profile['cards']['optical_card']['sample_mount']['value']
         mount['port_diameter_m']['angular_accessories']=.018

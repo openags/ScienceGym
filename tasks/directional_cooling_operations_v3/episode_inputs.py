@@ -46,6 +46,9 @@ def validate(profile):
     optical=values['optical_card']
     require(optical['spectral_windows']['FTIR_um']==[2.5,25],
             'The selected FTIR scan covers 2.5 to 25 um, distinct from the 8 to 13 um summary')
+    reference=optical['reference']
+    require(reference['FTIR']=='diffuse gold reference' and reference['FTIR_method'] in ('substitution','Taylor'),
+            'Use the PIKE gold standard for substitution or the Taylor selector sequence')
     mount=optical['sample_mount']
     require(mount['instrument_fit_verified'] is False and mount['port_diameter_m']==
             {'PIKE_IntegratIR':.018,'Cary_DRA2500':None,'angular_accessories':None},

@@ -38,6 +38,28 @@ WITNESS_STEPS={
     'WITNESS_CUT':('04',),'COAT_LOAD':('02','03'),'COAT_UNLOAD':('03',),
     'MOVE':('02','04'),'OPT_MOUNT':('04','05','06'),'ANGLE_MOUNT':('05',),
     'ANGLE_REFERENCE':('02','09'),'OPT_UNLOAD':('03','04'),'UNMOUNT':('02',),'ARCHIVE':('02',)}
+PIKE='THERMO_NICOLET_6700__IntegratIR_'
+PIKE_PORT=PIKE+'18mm_sample_port'
+PIKE_GOLD=PIKE+'gold_reference'
+PIKE_CAP=PIKE+'reference_cap'
+
+
+def pike_configuration(event,method):
+    if (event['station_id']!='WS_FTIR' or event['branch_id']!='OPT_HEMISPHERICAL'
+            or event['operation_id'] not in ('OPT_REFERENCE','OPT_MOUNT','OPT_SCAN','OPT_UNLOAD')):
+        return None
+    oid=event['operation_id']
+    reference=oid=='OPT_REFERENCE'
+    gold=reference and method=='substitution'
+    payload=event['payload_ids']
+    require(len(payload)==(0 if gold else 1),'PIKE port occupancy differs from the reference method')
+    setup=dict(method=method,port=PIKE_PORT,on_port=PIKE_GOLD if gold else payload[0])
+    if gold:setup['cap_removed']=PIKE_CAP
+    if reference or oid=='OPT_SCAN':
+        setup['selector']='REFERENCE' if reference and not gold else 'SAMPLE'
+    return setup
+
+
 SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
 AIR_GRIP='AMBIENT_RTD__tail_grip'
 AIR_FORK='AMBIENT_FIXTURE__support_fork'
@@ -233,7 +255,7 @@ def transition(states,event):
 
 def fixture():
     return {'record_kind':'symbolic_planner_test_fixture_not_qualified_episode',
-        'optical_repeats':1,'calibration_setpoints_C':[0,10,20],
+        'optical_repeats':1,'pike_method':'substitution','calibration_setpoints_C':[0,10,20],
         'pid_targets_K_relative_ambient':[-1,0,1],
         'tracking_occurrences_per_day_session':2,
         'note':'These numbers exercise nonempty loops only. They are not extracted from the paper and must not be used to run hardware.',
@@ -242,6 +264,8 @@ def fixture():
 def compile_reference(order):
     require(order.get('record_kind')=='symbolic_planner_test_fixture_not_qualified_episode','compiler accepts explicitly labeled test work orders only')
     require(not order.get('qualified_for_execution',True),'fixture cannot certify execution')
+    method=order.get('pike_method','substitution')
+    require(method in ('substitution','Taylor'),'unknown PIKE background method')
     for name in ('optical_repeats','tracking_occurrences_per_day_session'):
         require(type(order.get(name)) is int and order[name]>0,'empty or invalid loop '+name)
     for name in ('calibration_setpoints_C','pid_targets_K_relative_ambient'):
@@ -268,6 +292,8 @@ def compile_reference(order):
         if oid=='UNMOUNT':
             event['support_roles']=carrier_roles(states,payload)
         event.update(witness_binding(oid,payload,states))
+        pike=pike_configuration(event,method)
+        if pike:event['pike']=pike
         if oid in COAT_PHASES:
             event['coating']=coating_job(payload[0])
             if oid=='COAT_RUN':
@@ -302,9 +328,14 @@ def compile_reference(order):
         if material in ('white','black'):
             emit('COAT_LOAD',[wid]);emit('COAT_RUN',[wid]);emit('COAT_UNLOAD',[wid])
         for instrument,station in [('UVVIS','WS_UVVIS'),('FTIR','WS_FTIR')]:
-            config=instrument+'_hemispherical';emit('OPT_REFERENCE',station=station,instrument=instrument,configuration_id=config)
+            config=instrument+'_hemispherical'
+            taylor=instrument=='FTIR' and method=='Taylor'
+            if not taylor:
+                emit('OPT_REFERENCE',station=station,instrument=instrument,configuration_id=config)
             for rep in range(order['optical_repeats']):
                 emit('OPT_MOUNT',[wid],station,configuration_id=config)
+                if taylor:
+                    emit('OPT_REFERENCE',[wid],station,instrument=instrument,configuration_id=config)
                 emit('OPT_SCAN',[wid],station,configuration_id=config,reference_configuration_id=config,repeat_index=rep)
                 emit('OPT_UNLOAD',[wid],station)
     emit('OPT_SUMMARY')
@@ -394,6 +425,8 @@ def verify_plan(plan):
     prepared_blanks=set()
     coat_next={pid:0 for pid in ('white','black','W_white','W_black')}
     tube_state={'white':'fabricated','black':'fabricated'}
+    method=plan['input'].get('pike_method','substitution')
+    require(method in ('substitution','Taylor'),'unknown PIKE background method')
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
     expected={
@@ -522,6 +555,8 @@ def verify_plan(plan):
             coat_next[pid]+=1
         station=event['station_id']
         payload=tuple(event.get('payload_ids',[]))
+        pike=pike_configuration(event,method)
+        require(event.get('pike')==pike,'wrong PIKE target, port, method or selector')
         if oid in WITNESS_STEPS:
             require(all(p in states for p in payload),'unknown support payload')
             bound={k:event[k] for k in ('stock_box','witness_holder','bare_blank') if k in event}
@@ -552,6 +587,8 @@ def verify_plan(plan):
                 setup+=(event.get('angle_deg'),event.get('polarization'))
             if oid.endswith('_MOUNT'):
                 require(len(payload)==1 and station not in mounted,'invalid optical mount or occupied station')
+                if pike and method=='substitution':
+                    require(references.get(station)==setup,'acquire gold background before substituting the specimen')
                 mounted[station]=(payload[0],setup)
                 if references.get(station)!=setup:
                     references.pop(station,None)
@@ -560,6 +597,10 @@ def verify_plan(plan):
                         'angular substitution must restore the same witness and setup')
                 references[station]=setup
             elif oid=='OPT_REFERENCE':
+                if pike and method=='Taylor':
+                    require(mounted.get(station)==(payload[0],setup),'Taylor background requires the same mounted witness')
+                elif pike:
+                    require(station not in mounted,'remove the specimen before placing gold on the port')
                 require(event.get('instrument')==SPHERE_STATIONS[station] and (station not in mounted or mounted[station][1]==setup),
                         'sphere reference differs from instrument or mounted setup')
                 references[station]=setup
@@ -572,6 +613,8 @@ def verify_plan(plan):
                 acquired[branch].add(key)
         if oid=='OPT_UNLOAD':
             require(station in mounted and payload==(mounted[station][0],),'unload differs from mounted witness')
+            require(event['branch_id']==mounted[station][1][0],'wrong optical removal interface')
+            if pike and method=='Taylor':references.pop(station,None)
             del mounted[station]
         if oid=='OPT_SUMMARY':
             branch=event['branch_id']

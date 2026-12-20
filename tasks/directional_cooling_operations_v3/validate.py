@@ -220,6 +220,19 @@ def validate():
     optics=next(i for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='optical_sample')
     validate_stock(selected['optical_card']['sample_mount'],bypart,ray_receipt['stock_checks'])
     validate_witnesses(selected['optical_card']['sample_mount'],optics,bypart,ray_receipt['witness_checks'])
+    direct=optics['pike_direct']
+    rim=ray_receipt['integratir_check']
+    sample=selected['optical_card']['sample_mount']
+    check(rim['supported_geometry'] and rim['port']==direct['port']==planner.PIKE_PORT
+          and rim['coupon']==direct['coupon']=='HOLDER_W_aluminum__blank'
+          and rim['holder']==direct['holder']=='HOLDER_W_aluminum'
+          and rim['measurement_face']==direct['measurement_face']=='-Z'
+          and math.dist(rim['holder_staging_m'],direct['holder_staging_m'])<1e-6
+          and abs(rim['port_diameter_m']-sample['port_diameter_m']['PIKE_IntegratIR'])<1e-6
+          and abs(rim['coupon_diameter_m']-sample['coupon_diameter_m'])<1e-6
+          and abs(rim['coupon_thickness_m']-sample['specimens']['W_aluminum']['thickness_m'])<1e-7
+          and rim['coverage_margin_m']>0 and (scene/direct['component']).is_file(),
+          'PIKE aluminum sample or staging geometry mismatch')
     carrier=ray_receipt['carrier_check']
     dock=selected['scene_card']['docks']
     check(carrier['root']=='RETAINED_CARRIER' and carrier['dock']=='CARRIER_DOCK'

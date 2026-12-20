@@ -2709,8 +2709,8 @@
         "Open the installed sample lid or door along its supported access path",
         "If changing accessories, support and remove the previous accessory to its stand, then seat and secure the selected accessory on its locating base",
         "For the selected IntegratIR, align and seat the keyed detector cable, then connect the declared purge arrangement if required",
-        "Remove the reference protective cap and place the identified reference at the selected instrument's reference port",
-        "Set the reference/sample selector, required port plugs and specular configuration for the chosen method",
+        "For PIKE substitution remove the protective cap and place the diffuse gold standard on the top port. For Taylor keep the mounted specimen in place. For Cary use its own reference",
+        "Select the PIKE SAMPLE detent for substitution or REFERENCE for Taylor. For Cary verify the selected reference configuration",
         "Close the required sample access without disturbing the reference or detector lead",
         "Restore required power, select the detector/source and background settings, and start the reference after the required warm-up",
         "Acquire and inspect the background/reference"
@@ -2845,8 +2845,8 @@
         },
         {
           "capability": "manipulation",
-          "action": "Remove the reference protective cap and place the identified reference at the selected instrument's reference port",
-          "completion_observation": "Reference optical face is untouched; cap has a named retained location",
+          "action": "For PIKE substitution remove the protective cap and place the diffuse gold standard on the top port. For Taylor keep the mounted specimen in place. For Cary use its own reference",
+          "completion_observation": "Identify the actual background target and secure any removed protective cap",
           "basis": "reconstruction_inference",
           "id": "OPT_REFERENCE.06",
           "inference_id": "INF_OPT_REFERENCE",
@@ -2859,12 +2859,12 @@
             "preserve": "Never grip gold/reference optical surface; bind substitution/Taylor method",
             "recovery": "Retain sample and reference separately and reacquire after configuration changes",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Reference optical face is untouched; cap has a named retained location"
+            "completion_evidence": "Identify the actual background target and secure any removed protective cap"
           }
         },
         {
           "capability": "manipulation",
-          "action": "Set the reference/sample selector, required port plugs and specular configuration for the chosen method",
+          "action": "Select the PIKE SAMPLE detent for substitution or REFERENCE for Taylor. For Cary verify the selected reference configuration",
           "completion_observation": "Actual selector and port configuration are recorded before background acquisition",
           "basis": "reconstruction_inference",
           "id": "OPT_REFERENCE.07",
@@ -2949,20 +2949,20 @@
         "Identify the allocated specimen, optical face, film spacing and compatible holder",
         "Open the sample access after acquisition has stopped",
         "For a substitution route, lift the reference by its nonoptical rim, replace its cap and seat it in its nest",
-        "Open the empty holder latch while retaining the holder",
-        "Lift the assigned holder by its ears. With a qualified instrument adapter, transfer the metal rim or rigid film frame to the measurement plane while protecting the central area",
-        "Close the holder retention feature and release the gripper after the seating check",
+        "Support the specimen at its outer margin or rigid frame before retracting both transport retainers. Check that the measurement support is clear",
+        "Transfer only the specimen. For PIKE center it horizontally over the upward opening with the measured side down. For Cary use the separately qualified fixture",
+        "For PIKE verify stable direct seating and complete aperture coverage before withdrawal. For Cary verify its own retention mechanism",
         "Close the required access cover and retract the manipulator"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
       "preconditions": [
-        "Reference valid and sample intact"
+        "Intact specimen and compatible installed accessory",
+        "Valid prior reference for substitution. Taylor background requires the mounted sample."
       ],
       "postconditions": [
         "Component mount receipt"
       ],
       "depends_on": [
-        "OPT_REFERENCE",
         "WITNESS_CUT"
       ],
       "evidence_ids": [
@@ -3048,26 +3048,26 @@
         },
         {
           "capability": "manipulation",
-          "action": "Open the empty holder latch while retaining the holder",
-          "completion_observation": "Holder is clear and supported before specimen insertion",
+          "action": "Support the specimen at its outer margin or rigid frame before retracting both transport retainers. Check that the measurement support is clear",
+          "completion_observation": "Transport holder remains supported outside the beam",
           "basis": "reconstruction_inference",
           "id": "OPT_MOUNT.04",
           "inference_id": "INF_OPT_MOUNT",
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Holder is clear and supported before specimen insertion"
+            "completion_evidence": "Transport holder remains supported outside the beam"
           }
         },
         {
           "capability": "manipulation",
-          "action": "Lift the assigned holder by its ears. With a qualified instrument adapter, transfer the metal rim or rigid film frame to the measurement plane while protecting the central area",
+          "action": "Transfer only the specimen. For PIKE center it horizontally over the upward opening with the measured side down. For Cary use the separately qualified fixture",
           "completion_observation": "Specimen covers the aperture and its layer spacing is preserved",
           "basis": "reconstruction_inference",
           "id": "OPT_MOUNT.05",
@@ -3075,9 +3075,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -3086,21 +3086,21 @@
         },
         {
           "capability": "manipulation",
-          "action": "Close the holder retention feature and release the gripper after the seating check",
-          "completion_observation": "Specimen stays retained without gripper support or optical-face contact",
+          "action": "For PIKE verify stable direct seating and complete aperture coverage before withdrawal. For Cary verify its own retention mechanism",
+          "completion_observation": "Sample remains flat and centered without assistance. Stop if the protected area contacts a support or the measurement face is recessed without qualification",
           "basis": "reconstruction_inference",
           "id": "OPT_MOUNT.06",
           "inference_id": "INF_OPT_MOUNT",
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Specimen stays retained without gripper support or optical-face contact"
+            "completion_evidence": "Sample remains flat and centered without assistance. Stop if the protected area contacts a support or the measurement face is recessed without qualification"
           }
         },
         {
@@ -3139,7 +3139,7 @@
       "location_id": "WS_OPTICAL_ACTIVE",
       "kind": "device_process",
       "operator_actions": [
-        "Select the specimen identity and supplied scan settings",
+        "Select the specimen identity and scan settings. For PIKE confirm SAMPLE, switching back from REFERENCE after a Taylor background",
         "Issue the scan-start command through the bound instrument interface",
         "Monitor the device-owned scan and fault feedback",
         "Inspect saturation, missing bands, reference validity and specimen movement",
@@ -3147,13 +3147,14 @@
       ],
       "device_process": "Spectrometer acquires raw signals after physical mounting and reference qualification",
       "preconditions": [
-        "OPT_MOUNT verified at each relevant instrument"
+        "Same mounted specimen, valid matching background and sample mode"
       ],
       "postconditions": [
         "Spectral raw records"
       ],
       "depends_on": [
-        "OPT_MOUNT"
+        "OPT_MOUNT",
+        "OPT_REFERENCE"
       ],
       "evidence_ids": [
         "E_OPT"
@@ -3190,7 +3191,7 @@
       "reference_steps": [
         {
           "capability": "manipulation",
-          "action": "Select the specimen identity and supplied scan settings",
+          "action": "Select the specimen identity and scan settings. For PIKE confirm SAMPLE, switching back from REFERENCE after a Taylor background",
           "completion_observation": "Sample, reference and settings belong to the current configuration",
           "basis": "reconstruction_inference",
           "id": "OPT_SCAN.01",
@@ -3400,9 +3401,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -7103,9 +7104,9 @@
       "operator_actions": [
         "Stop acquisition and confirm access is permitted",
         "Open the sample access while retaining its cover",
-        "Grip the specimen by its allowed edges before releasing the holder latch",
+        "Support the edge or rigid frame. Lift directly from the PIKE sphere port. Release any separate Cary or angular fixture according to its own retention procedure",
         "Lift by the metal rim or rigid film frame and return to the same holder. Check both edge stops and leave both film faces clear",
-        "Restore the declared port plugs and protected reference storage state",
+        "Verify instrument-specific port closure and protected reference storage. The PIKE cap belongs on the stored gold standard",
         "Close sample access without a trapped lead or specimen"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -7195,7 +7196,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Grip the specimen by its allowed edges before releasing the holder latch",
+          "action": "Support the edge or rigid frame. Lift directly from the PIKE sphere port. Release any separate Cary or angular fixture according to its own retention procedure",
           "completion_observation": "Support transfers from holder to gripper before removal",
           "basis": "reconstruction_inference",
           "id": "OPT_UNLOAD.03",
@@ -7203,9 +7204,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -7222,9 +7223,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -7233,7 +7234,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Restore the declared port plugs and protected reference storage state",
+          "action": "Verify instrument-specific port closure and protected reference storage. The PIKE cap belongs on the stored gold standard",
           "completion_observation": "Reference and port closure state match the selected accessory manual",
           "basis": "reconstruction_inference",
           "id": "OPT_UNLOAD.05",
@@ -7852,9 +7853,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -7941,9 +7942,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
@@ -8063,9 +8064,9 @@
           "interaction": {
             "interface_id": "optical_sample",
             "target_role": "identified optical specimen and holder",
-            "contact_region": "specimen edge, holder latch and selected measurement port",
+            "contact_region": "specimen edge or frame, transport retainer and selected measurement port",
             "tool_role": "edge gripper and compatible holder",
-            "support_transition": "specimen carrier -> retained measurement holder -> carrier",
+            "support_transition": "transport holder -> verified measurement support -> transport holder",
             "preserve": "Two-film specimen spacing and aperture coverage remain physical requirements",
             "recovery": "Support sample before releasing holder, inspect fit and re-reference if needed",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",

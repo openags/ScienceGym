@@ -863,14 +863,14 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
   Support: accessory seated; cable supported independently.
   Preserve: Bench and accessory power off for detector-cable changes; purge route requires actual setup.
   Recovery: Keep power off, inspect connector key and restore the correct supported cable route.
-- **OPT_REFERENCE.06 · manipulation** — Remove the reference protective cap and place the identified reference at the selected instrument's reference port
+- **OPT_REFERENCE.06 · manipulation** — For PIKE substitution remove the protective cap and place the diffuse gold standard on the top port. For Taylor keep the mounted specimen in place. For Cary use its own reference
   Basis: `reconstruction_inference` · `INF_OPT_REFERENCE`.
-  Completion observation: Reference optical face is untouched; cap has a named retained location
+  Completion observation: Identify the actual background target and secure any removed protective cap
   Contact: reference nonoptical rim, cap and declared measurement port. Tool: edge gripper and reference storage nest.
   Support: reference nest -> measurement port -> capped nest.
   Preserve: Never grip gold/reference optical surface; bind substitution/Taylor method.
   Recovery: Retain sample and reference separately and reacquire after configuration changes.
-- **OPT_REFERENCE.07 · manipulation** — Set the reference/sample selector, required port plugs and specular configuration for the chosen method
+- **OPT_REFERENCE.07 · manipulation** — Select the PIKE SAMPLE detent for substitution or REFERENCE for Taylor. For Cary verify the selected reference configuration
   Basis: `reconstruction_inference` · `INF_OPT_REFERENCE`.
   Completion observation: Actual selector and port configuration are recorded before background acquisition
   Contact: reference nonoptical rim, cap and declared measurement port. Tool: edge gripper and reference storage nest.
@@ -907,7 +907,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
 **Mount identified optical component**
 
-Station: `WS_OPTICAL_ACTIVE`. Prerequisites: OPT_REFERENCE, WITNESS_CUT.
+Station: `WS_OPTICAL_ACTIVE`. Prerequisites: WITNESS_CUT.
 
 Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
@@ -929,25 +929,25 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
   Support: reference nest -> measurement port -> capped nest.
   Preserve: Never grip gold/reference optical surface; bind substitution/Taylor method.
   Recovery: Retain sample and reference separately and reacquire after configuration changes.
-- **OPT_MOUNT.04 · manipulation** — Open the empty holder latch while retaining the holder
+- **OPT_MOUNT.04 · manipulation** — Support the specimen at its outer margin or rigid frame before retracting both transport retainers. Check that the measurement support is clear
   Basis: `reconstruction_inference` · `INF_OPT_MOUNT`.
-  Completion observation: Holder is clear and supported before specimen insertion
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Completion observation: Transport holder remains supported outside the beam
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
-- **OPT_MOUNT.05 · manipulation** — Lift the assigned holder by its ears. With a qualified instrument adapter, transfer the metal rim or rigid film frame to the measurement plane while protecting the central area
+- **OPT_MOUNT.05 · manipulation** — Transfer only the specimen. For PIKE center it horizontally over the upward opening with the measured side down. For Cary use the separately qualified fixture
   Basis: `reconstruction_inference` · `INF_OPT_MOUNT`.
   Completion observation: Specimen covers the aperture and its layer spacing is preserved
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
-- **OPT_MOUNT.06 · manipulation** — Close the holder retention feature and release the gripper after the seating check
+- **OPT_MOUNT.06 · manipulation** — For PIKE verify stable direct seating and complete aperture coverage before withdrawal. For Cary verify its own retention mechanism
   Basis: `reconstruction_inference` · `INF_OPT_MOUNT`.
-  Completion observation: Specimen stays retained without gripper support or optical-face contact
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Completion observation: Sample remains flat and centered without assistance. Stop if the protected area contacts a support or the measurement face is recessed without qualification
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **OPT_MOUNT.07 · manipulation** — Close the required access cover and retract the manipulator
@@ -962,17 +962,17 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
+- `optical_sample`: PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.
 
 ## OPT SCAN
 
 **Acquire solar and IR sphere scans**
 
-Station: `WS_OPTICAL_ACTIVE`. Prerequisites: OPT_MOUNT.
+Station: `WS_OPTICAL_ACTIVE`. Prerequisites: OPT_MOUNT, OPT_REFERENCE.
 
 Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
-- **OPT_SCAN.01 · manipulation** — Select the specimen identity and supplied scan settings
+- **OPT_SCAN.01 · manipulation** — Select the specimen identity and scan settings. For PIKE confirm SAMPLE, switching back from REFERENCE after a Taylor background
   Basis: `reconstruction_inference` · `INF_OPT_SCAN`.
   Completion observation: Sample, reference and settings belong to the current configuration
   Contact: explicit start, stop, settings and record-selection interface. Tool: button/keyboard tool or authorized device interface.
@@ -1040,8 +1040,8 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - **ANGLE_MOUNT.05 · manipulation** — From its own holder, seat the white or black witness on the qualified angular fixture at its declared optical plane
   Basis: `reconstruction_inference` · `INF_ANGLE_MOUNT`.
   Completion observation: Specimen face, holder seating and incidence datum are observed
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **ANGLE_MOUNT.06 · manipulation** — Release the angle lock if adjustable, set the bound incidence angle and resecure the lock
@@ -1068,7 +1068,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - `angle_controls`: Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_accessory`: Exact holders/locators and all angular accessories remain unqualified or absent.
-- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
+- `optical_sample`: PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.
 
 ## ANGLE SCAN
 
@@ -2144,21 +2144,21 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplem
   Support: cover follows actual supported joint or is seated on its stand.
   Preserve: Bind instrument-specific opening path; no generic hinge trajectory is assumed.
   Recovery: Stop at observed obstruction and inspect holder/lead clearance.
-- **OPT_UNLOAD.03 · manipulation** — Grip the specimen by its allowed edges before releasing the holder latch
+- **OPT_UNLOAD.03 · manipulation** — Support the edge or rigid frame. Lift directly from the PIKE sphere port. Release any separate Cary or angular fixture according to its own retention procedure
   Basis: `reconstruction_inference` · `INF_OPT_UNLOAD`.
   Completion observation: Support transfers from holder to gripper before removal
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **OPT_UNLOAD.04 · manipulation** — Lift by the metal rim or rigid film frame and return to the same holder. Check both edge stops and leave both film faces clear
   Basis: `reconstruction_inference` · `INF_OPT_UNLOAD`.
   Completion observation: The same specimen is supported and inspected for damage
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
-- **OPT_UNLOAD.05 · manipulation** — Restore the declared port plugs and protected reference storage state
+- **OPT_UNLOAD.05 · manipulation** — Verify instrument-specific port closure and protected reference storage. The PIKE cap belongs on the stored gold standard
   Basis: `reconstruction_inference` · `INF_OPT_UNLOAD`.
   Completion observation: Reference and port closure state match the selected accessory manual
   Contact: reference nonoptical rim, cap and declared measurement port. Tool: edge gripper and reference storage nest.
@@ -2178,7 +2178,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplem
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
+- `optical_sample`: PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.
 
 ## ENV LOG
 
@@ -2337,8 +2337,8 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 - **WITNESS_CUT.04 · manipulation** — Finish and clean metal edges or retain two separate films on opposite faces of the spacer. Seat the coupon or framed pair in its own annular holder and verify both edge stops
   Basis: `reconstruction_inference` · `INF_WITNESS_CUT`.
   Completion observation: Offcuts are retained separately and the optical area is protected
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **WITNESS_CUT.05 · perception** — Inspect the specimen and route white/black copper coupons to the explicit three-coat procedure
@@ -2348,7 +2348,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 **Unresolved interaction geometry:**
 
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
-- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
+- `optical_sample`: PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.
 
 ## ANGLE REFERENCE
 
@@ -2364,8 +2364,8 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - **ANGLE_REFERENCE.02 · manipulation** — Support the specimen by its rim, release the angular fixture and place the specimen in its matching witness holder
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.
   Completion observation: Sample is retained separately from the reference
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **ANGLE_REFERENCE.03 · manipulation** — Seat the qualified angular reference at the same optical plane and retain it
@@ -2409,8 +2409,8 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - **ANGLE_REFERENCE.09 · manipulation** — Return the same specimen from that holder and retain it at the unchanged optical plane
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.
   Completion observation: Sample identity and seating are rechecked
-  Contact: specimen edge, holder latch and selected measurement port. Tool: edge gripper and compatible holder.
-  Support: specimen carrier -> retained measurement holder -> carrier.
+  Contact: specimen edge or frame, transport retainer and selected measurement port. Tool: edge gripper and compatible holder.
+  Support: transport holder -> verified measurement support -> transport holder.
   Preserve: Two-film specimen spacing and aperture coverage remain physical requirements.
   Recovery: Support sample before releasing holder, inspect fit and re-reference if needed.
 - **ANGLE_REFERENCE.10 · manipulation** — Close sample access without changing angle or polarization
@@ -2426,7 +2426,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
 - `optical_access`: Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.
 - `optical_reference`: Angular reference/holder and DRA reference layout require verification.
-- `optical_sample`: Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.
+- `optical_sample`: PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.
 
 ## HEATER REMOVE
 

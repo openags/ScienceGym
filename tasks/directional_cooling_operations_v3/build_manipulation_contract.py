@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 from manipulation_refinement import INTERFACES
-from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES, WITNESS_STEPS, WITNESS_LOTS, STOCK_STEPS, STOCK_LOT_KEYS, witness_stock
+from planner import PE_STEPS, pe_slot, PAINT_CANDIDATES, WITNESS_STEPS, WITNESS_LOTS, STOCK_STEPS, STOCK_LOT_KEYS, witness_stock, PIKE_PORT, PIKE_GOLD, PIKE_CAP, PIKE
 
 HERE = Path(__file__).resolve().parent
 ASSET_SOURCE = HERE.parents[1] / 'assets/cooling_scene_assets_v2'
@@ -77,7 +77,7 @@ MISSING = {
     'optical_accessory': 'Exact holders/locators and all angular accessories remain unqualified or absent.',
     'ftir_connections': 'Selected DTGS detector interface and purge arrangement need actual-model checks.',
     'optical_reference': 'Angular reference/holder and DRA reference layout require verification.',
-    'optical_sample': 'Staging supports only. Rigidity of dual films is assumed. Instrument adapters, specimen transfer, angular aperture and measurement clearance remain unqualified.',
+    'optical_sample': 'PIKE direct support is modeled only for the bare aluminum coupon. Paint contact and the recessed film plane need separate checks. Cary and angular fixture fit remain unknown.',
     'angle_controls': 'Only the PWG-U1R ring and slide plate are modeled. Joint fit and clearance on the Nicolet 6700, incidence-angle hardware and the ring-to-polarization calibration are unresolved. The ERA-12G product title says 12 degrees but its specification lists 12.5 degrees.',
     'acquisition_ui': 'Per-instrument software/button interface and input tool are not implemented.',
     'ambient_mount': 'The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.',
@@ -129,7 +129,15 @@ def build():
         sphere_ports=SPHERE_PORTS,angular_port=None,instrument_fit_verified=False,
         selection='Use the holder matching the cut specimen. For copper before coating use only the blank in witness_blanks.xml. Use witness_holders.xml for finished specimens. Never spray in the holder.',
         handling='Support the ears before lifting from both rack rails. Open both slides with the specimen supported. Handle only the outer bare metal margin or rigid film frame. Verify lip retention and park at the matching label.',
-        port_rule='Only OPT_HEMISPHERICAL uses sphere ports. Use a separately qualified instrument fixture. The 20 mm holder opening does not establish instrument fit.')
+        port_rule='Only OPT_HEMISPHERICAL uses sphere ports. The 20 mm holder opening does not establish instrument fit.',
+        pike_direct=dict(source='PIKE_DTGS_MANUAL pp. 1, 4–5',port=PIKE_PORT,coupon='HOLDER_W_aluminum__blank',
+            holder='HOLDER_W_aluminum',holder_staging_m=[-.0325,-.233,.074],measurement_face='-Z',
+            configuration='WS_FTIR / OPT_HEMISPHERICAL',component='geometry/integratir_aluminum.xml',
+            handling='At the selected local staging spot remove the coupon from its tray. Keep the measured face down and the tray off the 18 mm opening. Confirm flat, centered gravity support with the tool unloaded. Lift the coupon by the outer edge and restore it to its own tray.',
+            limitations='Only the opening and horizontal placement follow the manual. The pose, metal thickness and rim profile are reconstruction choices. No window, weight, factory latch or optical performance assumed.'))
+    byid['optical_reference']['pike']=dict(standard=PIKE_GOLD,protective_cap=PIKE_CAP,selector=PIKE+'selector',
+        substitution='Uncap and place the gold standard at SAMPLE. After background, cap and store the removed standard and substitute the specimen at SAMPLE.',
+        Taylor='Keep the specimen mounted, take background at REFERENCE and switch to SAMPLE for the scan.')
     byid['cal_block']['immersion_probe']=dict(
         equipment_id='REF_RTD', model='P-M-A-1/4-3-1/2-PS-12', element='4-wire Pt100 Class A',
         diameter_m=.00635, selected_sheath_m=.0762, historical_sheath_m=None,
@@ -187,6 +195,8 @@ def build():
         selected=sorted({p for i in ids for v in byid[i]['asset_variants'] for p in v['part_ids']})
         if o['id']=='STOCK':
             selected=[]
+        if 'optical_reference' in ids:
+            selected=sorted(set(selected)-{p for v in byid['optical_reference']['asset_variants'] for p in v['part_ids']})
         if 'optical_sample' in ids:
             selected=sorted(set(selected)-set(SPHERE_PORTS.values()))
         if o['id'] in ('MOVE','UNMOUNT'):
@@ -197,6 +207,8 @@ def build():
             robot_controller_implemented=False, collision_and_reachability_validated=False))
         if o['id']=='STOCK':
             bindings[-1].update(binding_status='unimplemented',unmodeled_interface_ids=['stock'])
+        if 'optical_reference' in ids:
+            bindings[-1]['reference_by_station_when']='OPT_HEMISPHERICAL' if o['id']!='ANGLE_REFERENCE' else None
         if o['id'] in STOCK_STEPS:
             bindings[-1]['witness_stock']=dict(
                 selector='stock_boxes' if o['id']=='WITNESS_PREP' else 'stock_box',

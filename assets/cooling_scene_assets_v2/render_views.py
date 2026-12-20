@@ -14,6 +14,7 @@ from calibration_bath import BATH,TABLES
 from carrier import TRAY,DOCK,DECK,HALF_PITCH,rail_parts
 import witness_holders as witnesses
 import stock_holders as stock
+import integratir_aluminum as pike
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -30,6 +31,8 @@ VIEWS=[
   (-.665,-.702,.450),(-.80,-.245,.012),.462),
  ('stock_layers',[stock.DOCK,stock.box_id('W_nanoporous_PE')],
   (-.681,-.45,.073),(-.721,-.28,.023),.093),
+ ('integratir',[pike.ROOT,pike.HOLDER],(.532,1.66,.55),(.5175,1.865,.121),.235),
+ ('integratir_open',[pike.ROOT,pike.HOLDER],(.532,1.66,.55),(.5175,1.865,.121),.235),
  ('rail_section',[TRAY],(-.55,.42,.081),(-.525,.692,.04),.061),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('keithley_2000',['KEITHLEY_2000',TABLES],(1.04,.10,.88),(.92,.672,.535),.295),
@@ -98,6 +101,14 @@ def render(selected=()):
             if o.parent:o.hide_render=o.parent.name not in roots
         camera.location=pos;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
         temporary=thermal_section(scene) if name=='thermal_map' else []
+        if name in ('integratir','integratir_open'):
+            # Display one holder and one disk. Restore the source arrangement after each view.
+            seat=scene.objects[pike.HOLDER]
+            coupon=scene.objects[pike.COUPON]
+            closed=[(o,o.matrix_basis.copy()) for o in (seat,coupon)]
+            seat.location=scene.objects[pike.ROOT].location+Vector(pike.STAGE)
+            if name=='integratir':
+                coupon.location=Vector(pike.TARGET)-Vector(pike.STAGE)+Vector((0,0,pike.THICK/2))
         if name=='calibration':
             # Expose the rails and blind-hole pattern without the outer cabinet.
             for o in scene.objects:
@@ -203,7 +214,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name in ('hobo_ports','coating','commercial_devices','carrier','witnesses','film_holder','stock','stock_layers'):
+        if name in ('hobo_ports','coating','commercial_devices','carrier','witnesses','film_holder','stock','stock_layers','integratir_open','integratir'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:

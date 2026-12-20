@@ -197,6 +197,37 @@ class PilotTests(unittest.TestCase):
         with self.assertRaises(planner.PlanError):planner.compile_reference(f)
     def test_stale_optical_reference(self):
         self.event('ANGLE_SCAN')['reference_configuration_id']='previous_accessory';self.rejects()
+    def test_pike_substitution_uses_uncapped_gold_before_the_sample(self):
+        events=[e for e in self.plan['occurrences'] if 'pike' in e]
+        ref,mount,scan,unload=events[:4]
+        self.assertEqual((ref['pike']['on_port'],ref['pike']['cap_removed']),(planner.PIKE_GOLD,planner.PIKE_CAP))
+        self.assertEqual(ref['pike']['selector'],scan['pike']['selector'])
+        self.assertEqual(mount['pike']['on_port'],unload['payload_ids'][0])
+        ref['pike']['on_port']=planner.PIKE_CAP
+        self.rejects()
+    def test_pike_gold_cannot_be_loaded_over_mounted_sample(self):
+        rows=self.plan['occurrences']
+        ref,mount=[e for e in rows if 'pike' in e][:2]
+        rows.insert(rows.index(mount)+1,dict(ref,id='EXTRA_GOLD'))
+        self.rejects()
+    def test_taylor_keeps_the_same_specimen_through_background_and_scan(self):
+        self.plan=planner.compile_reference(dict(planner.fixture(),pike_method='Taylor'))
+        self.assertTrue(planner.verify_plan(self.plan)['passed'])
+        events=[e for e in self.plan['occurrences'] if 'pike' in e]
+        mount,ref,scan=events[:3]
+        self.assertEqual(mount['operation_id'],'OPT_MOUNT')
+        self.assertEqual(ref['pike']['selector'],'REFERENCE')
+        self.assertEqual(scan['pike']['selector'],'SAMPLE')
+        ref['payload_ids']=['W_black']
+        ref['pike']['on_port']='W_black'
+        self.rejects()
+    def test_taylor_background_cannot_precede_mount(self):
+        self.plan=planner.compile_reference(dict(planner.fixture(),pike_method='Taylor'))
+        rows=self.plan['occurrences']
+        mount,ref=[e for e in rows if 'pike' in e][:2]
+        i,j=rows.index(mount),rows.index(ref)
+        rows[i],rows[j]=rows[j],rows[i]
+        self.rejects()
     def test_no_optical_reference(self):
         self.plan['occurrences']=[e for e in self.plan['occurrences'] if e['operation_id']!='OPT_REFERENCE'];self.rejects()
     def test_missing_one_optical_condition(self):

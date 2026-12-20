@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section witnesses film_holder stock stock_layers
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration carrier rail_section witnesses film_holder stock stock_layers integratir integratir_open
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -23,8 +23,8 @@ MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
 `geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`,
 `geometry/calibration_bath.xml`, `geometry/carrier.xml`,
-`geometry/witness_blanks.xml`, `geometry/witness_holders.xml` and
-`geometry/stock_holders.xml`.
+`geometry/witness_blanks.xml`, `geometry/witness_holders.xml`,
+`geometry/stock_holders.xml` and `geometry/integratir_aluminum.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -34,6 +34,28 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Open PIKE sample port with the aluminium witness in its transport holder](../../docs/instruments/cooling-integratir-open.png)
+
+The [PIKE IntegratIR manual, pp. 1, 3–5](https://www.piketech.com/files/user-manuals/MidIntegratIRwDTGSManual.pdf)
+describes placing flat samples horizontally on the 18 mm opening. In this
+reconstruction, an external fixture opens the transport holder, grips the
+edge of a 25 × 0.5 mm bare aluminium disc, places it polished face down,
+releases it and returns it to the holder. The rim profile, staging location
+and thin jaws are estimates. The holder stays off the port.
+
+![Aluminium witness seated on the PIKE top port; static inspection view](../../docs/instruments/cooling-integratir.png)
+
+```sh
+python assets/cooling_scene_assets_v2/integratir_aluminum.py --exercise-port
+```
+
+In the local dry test the rim supported 6.496 mN after release. The nearest
+rim contact was 9.103 mm from the disc centre. See
+`evidence/integratir_aluminum.json` for the contact history. The same rim
+could touch a painted annulus, and framed films would sit 0.5 mm above
+the seating plane. Coatings, films, optical performance and robot access
+remain unverified.
 
 ![Five labeled boxes for seven uncut witness sheets](../../docs/instruments/cooling-stock.png)
 

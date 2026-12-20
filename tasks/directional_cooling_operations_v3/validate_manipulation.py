@@ -201,6 +201,10 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
     check(optics['holders']=={'HOLDER_'+w:witness_parts(w) for w in planner.WITNESS_LOTS}
           and optics['sphere_ports']==SPHERE_PORTS and optics['instrument_fit_verified'] is False
           and optics['angular_port'] is None, 'witness holder identity or port scope changed')
+    ref=byid['optical_reference']['pike']
+    check(ref['standard']==planner.PIKE_GOLD and ref['protective_cap']==planner.PIKE_CAP
+          and ref['selector']==planner.PIKE+'selector' and all(ref[k] in partbyid for k in ('standard','protective_cap','selector')),
+          'PIKE standard, protective cap or selector is missing')
     tray=byid['carrier']
     check({p for v in tray['asset_variants'] for p in v['part_ids']}==tray_part_ids()
           and tray['rail_pairs']==COOLER_RAILS and tray['full_load_qualified'] is False,
@@ -308,6 +312,10 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             check(binding['steps']==[o['id']+'.'+step for step in steps]
                   and binding['selector']=='witness_holder' and binding['port_by_station_when']==
                   ('OPT_HEMISPHERICAL' if o['id'] in ('OPT_MOUNT','OPT_UNLOAD') else None), 'incorrect witness handoff or port')
+        if 'optical_reference' in ids:
+            expected.difference_update(p for v in byid['optical_reference']['asset_variants'] for p in v['part_ids'])
+            check(byop[o['id']]['reference_by_station_when']==('OPT_HEMISPHERICAL' if o['id']!='ANGLE_REFERENCE' else None),
+                  'sphere reference bound to angular setup')
         if 'optical_sample' in ids:
             expected.difference_update(SPHERE_PORTS.values())
         if 'carrier' in ids:
