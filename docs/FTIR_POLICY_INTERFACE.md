@@ -1,10 +1,27 @@
 # Record and score a G1 FTIR policy
 
-Run from `simulation/g1_cooling_demo` with MuJoCo 3.16.0, NumPy and SciPy. The host owns one G1 29DoF plant with two Dex3 hands for the whole episode. It sends the policy only permitted observations such as encoders, IMU and head RGB-D. Keep simulation state, contact forces and scoring inputs private.
+The host owns one G1 29DoF plant with two Dex3 hands for the whole episode. It sends the policy only permitted observations such as encoders, IMU and head RGB-D. Keep simulation state, contact forces and scoring inputs private.
+
+## Install the public recording and replay tools
+
+Use Linux x86-64 and CPython 3.12. The [NumPy 2.5.2 wheel](https://pypi.org/project/numpy/2.5.2/) requires Python 3.12 or later. The commands below install the three direct dependencies with the repository pins, including MuJoCo 3.16.0 and SciPy 1.16.2. Start at the repository root.
+
+```sh
+cd simulation/g1_cooling_demo
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -c requirements.txt mujoco numpy scipy
+python -B run_ftir_policy.py --help
+python -B native_chain_replay.py --help
+```
+
+Recording requires [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap` on PATH), permission to create unprivileged namespaces and a working EGL driver for head RGB-D. On a headless host, set `export MUJOCO_GL=egl` before recording. The policy runs under the same Python environment, so install its additional dependencies there. Keep the episode and model cache outside that environment and both actor mounts. Native replay of a recorded archive requires neither a policy process nor camera rendering.
 
 ## Inputs
 
 Use a fresh writable episode directory `ROOT` for each attempt. Provide the same prepared inputs and simulation time limit for every policy.
+
+Obtain the private episode inputs and matching public robot bundle from the experiment provider. A clean checkout supports the CLI and interface tests but does not include the prepared FTIR scene. [Unitree's G1 description](https://github.com/unitreerobotics/unitree_ros/tree/master/robots/g1_description) provides the upstream [29DoF hand model](https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf) and meshes. The recorder needs a 44-channel laboratory scene and a separate 43-motor public model with a matching isolation receipt.
 
 | File | Purpose |
 | --- | --- |
