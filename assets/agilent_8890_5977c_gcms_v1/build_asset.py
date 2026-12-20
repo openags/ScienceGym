@@ -1,11 +1,12 @@
 """Agilent 8890 + 5977C with optional 7693A G4513A standalone injector.
 Individual envelopes from site preparation guides. Local dimensions estimated.
-Oven access and vial supports are static geometry, not powered behavior.
+Free capped vial in parked standalone injector. Oven fixed closed in operation.
 """
 from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -149,7 +150,7 @@ ROOT_OBJ["device_type"] = "gc_ms"
 
 
 groups={}
-for name in ["gc","ms","als","oven","turret"]:
+for name in ["gc","ms","als","oven","turret","vial"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -568,6 +569,17 @@ for j in range(19):
         t+=math.radians(8)
         x,y=X+.069*math.sin(t),Y+.069*math.cos(t)
         contacts[g].append(make_cbox(f"rib{j}",x-.001,x+.001,y-.001,y+.001,-.015,.009))
+# G4513-90010 Fig. 44: one dry capped vial in unobstructed position 10.
+vial_base = positions["10"]
+vial_profile = [
+    ("body",.00585,0,.025,glass),
+    ("shoulder",.005,.025,.027,glass),
+    ("neck",.0041,.027,.029,glass),
+    ("cap",.00585,.029,.0335,navy),
+]
+for key,radius,low,high,material in vial_profile:
+    cyl(key,radius,high-low,(*vial_base[:2],vial_base[2]+(low+high)/2),
+        material,48,.0001,group="vial")
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
 bpy.context.view_layer.update()
@@ -681,24 +693,99 @@ def _export_group_objs(
 
 submeshes={}
 for name,objs in parts.items():
-    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
+    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(vial_base if name=="vial" else HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
 
 
+
+def export_operation_model():
+    """One free vial in the open, stopped standalone turret."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="gc_ms")
+    add(model,"compiler",angle="radian")
+    add(model,"option",timestep=".0002",cone="elliptic",integrator="implicitfast")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    frame = add(world,"body",name="chassis")
+    vial = add(world,"body",name="vial",pos=vec(vial_base))
+    add(vial,"freejoint",name="vial_free")
+    # Nominal 3 g empty vial. Inertia approximated as a uniform cylinder.
+    add(vial,"inertial",pos="0 0 .01675",mass=".003",diaginertia="3.062e-7 3.062e-7 5.133e-8")
+    style = dict(group="3",rgba="0 0 0 0",friction=".36 .0002 .00001",solref=".002 1")
+    for key,radius,low,high,_ in vial_profile:
+        add(vial,"geom",name="vial_"+key,type="cylinder",pos=vec((0,0,(low+high)/2)),
+            size=vec((radius,(high-low)/2)),**style)
+    add(vial,"site",name="cap_grip",pos="0 0 .03125",size=".001",rgba="0 0 0 0")
+    for group,items in submeshes.items():
+        parent = vial if group=="vial" else frame
+        origin = HINGES.get(group,(0,0,0))
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            add(parent,"geom",type="mesh",mesh=obj.stem,pos=vec(origin),
+                density="0",group="2",contype="0",conaffinity="0",rgba=vec(item["rgba"]))
+        if group not in ("vial","turret"):
+            for i,b in enumerate(contacts[group]):
+                pos = [x+y for x,y in zip(b["pos"],origin)]
+                add(frame,"geom",name=f"{group}_{i}",type="box",pos=vec(pos),size=vec(b["half_size"]),**style)
+
+    # Reuse a sector of solid material around each well. The central hole is
+    # open down to the seat. Only the outside of the parked tower is active.
+    def polar(r,deg):
+        a = math.radians(deg)
+        return r*math.cos(a),r*math.sin(a)
+
+    def prism(name,points,z0,z1):
+        add(assets,"mesh",name=name,vertex=vec(v for z in (z0,z1) for x,y in points for v in (x,y,z)))
+
+    # Local +X points radially outwards. Bounds meet at +/-8 degrees.
+    half = [(.0825,0),(.0825,4),(.0825,8),(.074,8),(.069,8),(.064,8),(.056,8),(.056,4),(.056,0)]
+    outer = [polar(r,t) for r,t in half + [(r,-t) for r,t in half[-2:0:-1]]]
+    inner = [(.069+x,y) for x,y in (polar(.0078,22.5*i) for i in range(16))]
+    for i in range(16):
+        j = (i+1)%16
+        prism(f"wall{i}",[outer[i],outer[j],inner[j],inner[i]],-.015,.009)
+    prism("seat",[(0,0)]+[polar(.0825,t) for t in range(-8,9,4)],-.023,-.015)
+    prism("core",[(0,0)]+[polar(.056,t) for t in range(-8,9,4)],-.015,.009)
+    prism("end",[(0,0),polar(.0825,-1),polar(.0825,1)],-.023,.009)
+    for i,(slot,pos) in enumerate(positions.items()):
+        yaw = math.radians(90-(36+16*i))
+        for mesh in ["seat","core"]+[f"wall{k}" for k in range(16)]:
+            add(frame,"geom",name=f"{slot}_{mesh}",type="mesh",mesh=mesh,
+                pos=vec((X,Y,0)),quat=vec((math.cos(yaw/2),0,0,math.sin(yaw/2))),**style)
+        add(frame,"site",name="seat_"+slot,pos=vec(pos),size=".001",rgba="0 0 0 0")
+    for yaw in (63,117):
+        add(frame,"geom",type="mesh",mesh="end",pos=vec((X,Y,0)),quat=vec((math.cos(math.radians(yaw)/2),0,0,math.sin(math.radians(yaw)/2))),**style)
+    for key,radius,z0,z1 in [("rim",.054,.0075,.0125),("hub",.039,.0125,.0295),("shaft",.024,.0295,.080)]:
+        add(frame,"geom",name=key,type="cylinder",pos=vec((X,Y,(z0+z1)/2)),
+            size=vec((radius,(z1-z0)/2)),**style)
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR/"gc_ms.xml",encoding="utf-8")
+    return dict(mjcf="gc_ms.xml",vial_joint="vial_free",grip_site="cap_grip",
+                support_site="seat_10",target_site="seat_11",sample_port_local_m=positions["11"],
+                sample_sites=["seat_"+str(i) for i in range(1,17)],controls={},
+                scope="Stationary turret. External vertical vial exchange only. Oven closed.")
 
 contract={
-    "schema":"sciencegym.gc_ms.geometry_study.v1","device_type":"gc_ms",
+    "schema":"sciencegym.gc_ms.v2","device_type":"gc_ms",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "manual_source":"assets/agilent_8890_5977c_gcms_v1/equipment_research.json",
     "module_wdh_m":{"gc":[.59,.54,.50],"ms":[.30,.54,.41],"als":[.165,.165,.51]},
     "estimated_assembly_dimensions_m":[.89,.54,.90],
     "front_axis":[0,-1,0],"up_axis":[0,0,1],"bottom_z_local_m":Z_BOTTOM,
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
+    "submeshes_by_group":dict(submeshes,housing=submeshes["gc"]),"collision_boxes_by_group_local":contacts,
     "buttons_local_m":controls,"control_outward_normal":[0,-1,0],
     "touchscreen":{"center_m":[.3495,-.270,-.0085],"width_m":.161,"height_m":.081},
     "service_hinge":{"origin_m":HINGES["oven"],"axis":[0,0,-1],"open_rad":math.radians(97)},
     "turret":{"center_m":[X,Y,0],"slots_m":positions,"sample_ids":list(positions)[:16],
               "auxiliary":["W","B","A"],"pose":"fixed_index"},
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "real_dimensions_m":[.89,.54,.90],"normalized_size_m":[.89,.54,.90],
+    "static_submeshes":[item for name,items in submeshes.items() if name!="vial" for item in items],
+    "sample_port_local_m":positions["11"], "operation_model":export_operation_model(),
 }
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
@@ -755,6 +842,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width

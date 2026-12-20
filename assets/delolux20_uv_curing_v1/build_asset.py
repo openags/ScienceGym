@@ -1,7 +1,8 @@
-"""DELO DELOLUX 20 A1. Closed shell and static sample access geometry in metres."""
+"""DELO DELOLUX 20 A1. Fixed head and removable module stack in metres."""
 from __future__ import annotations
 import json
 import math
+import sys
 import os
 from pathlib import Path
 
@@ -145,7 +146,7 @@ ROOT_OBJ["device_type"] = "uv_curing_lamp"
 
 
 groups={}
-for name in ["lamp","sample"]:
+for name in ["housing","lamp","sample","cover","carrier"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -437,7 +438,7 @@ def R(name,o,ri,ro,l,m,k=g,rot=(0,0,0)):
 def L(txt,o,size,m=white,k=g,rot=F):
     return label("mark",txt,mm(o),size*.001,m,rot,extrude=.0001,group=k)
 
-# A1 lamp head only. The small coupon illustrates the external exposure plane.
+# A1 lamp head at the documented 2 mm intensity reference distance.
 body=B("aluminium shell",(0,0,70),(112,112,116),silver,h,1,False)
 profile=[(-56,12.5),(56,12.5),(56,118),(39,131),(-39,131),(-56,118)]
 body.data.clear_geometry()
@@ -468,7 +469,24 @@ L("DELO",(27,-55.84,31),10,white,h)
 L("DELOLUX 20",(27,-55.84,42),4,white,h)
 for i in (-1,1):
     C("screw",(i*29,-55.8,67),1.3,.4,grey,h,F)
-B("coupon",(0,0,1),(40,40,2),ivory,t)
+# A simple laboratory support bears on the side margins outside the exit.
+B("base",(0,-65,2),(150,300,4),brushed,g,.25)
+for sign in (-1,1):
+    B("foot",(sign*59,0,7),(14,94,6),dark,g,.1)
+    B("lip",(sign*54,0,11),(4,94,2),dark,g,.1)
+    B("upright",(sign*61,0,36),(10,94,52),grey,g,.2)
+
+# The module and its cover start stacked under gravity, without adhesive.
+stage_y = -125
+moving = {
+    "carrier": ((0,stage_y,5.5),(88,148,3),.1054944),
+    "sample": ((0,stage_y,8),(65,70,2),.02275),
+    "cover": ((0,stage_y,9.5),(60,65,1),.00975),
+}
+for key,material in [("carrier",stone),("sample",panel),("cover",poly)]:
+    pos,size,_ = moving[key]
+    B(key,pos,size,material,key,.08)
+
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -587,18 +605,68 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Unpowered, fixed light head over a loose plate and two independent glass bodies."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="uv_curing_lamp")
+    add(model, "compiler", angle="radian")
+    add(model, "option", timestep=".0002", cone="elliptic", integrator="implicitfast")
+    assets = add(model, "asset")
+    world = add(model, "worldbody")
+    stand = add(world, "body", name="stand")
+
+    style = dict(group="3", rgba="0 0 0 0", friction=".45 .001 .0001", solref=".002 1")
+    for group, items in submeshes.items():
+        body = stand
+        origin = (0,0,0)
+        if group in moving:
+            pos, size, mass = moving[group]
+            origin = mm(pos)
+            body = add(world, "body", name=group, pos=vec(origin))
+            add(body, "freejoint", name=group+"_free")
+            w,l,z = mm(size)
+            inertia = [mass*(l*l+z*z)/12, mass*(w*w+z*z)/12, mass*(w*w+l*l)/12]
+            add(body, "inertial", pos="0 0 0", mass=str(mass), diaginertia=vec(inertia))
+            add(body, "geom", type="box", name=group+"_shell", size=vec([w/2,l/2,z/2]), **style)
+            add(body, "site", name=group+"_top", pos=vec([0,0,z/2]), size=".001", rgba="0 0 0 0")
+        else:
+            for i, b in enumerate(contacts[group]):
+                add(body, "geom", name=f"{group}_{i}", type="box", pos=vec(b["pos"]),
+                    size=vec(b["half_size"]), **style)
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets, "mesh", name=obj.stem, file=obj.name, inertia="shell")
+            add(body, "geom", type="mesh", mesh=obj.stem, pos=vec(-v for v in origin),
+                density="0", group="2", contype="0", conaffinity="0", rgba=vec(item["rgba"]))
+
+    for name, xyz in [("aperture", (0,0,12)), ("working_plane", (0,0,10)),
+                      ("support", (0,0,4)), ("stage", (0,stage_y,4))]:
+        add(stand,"site",name=name,pos=vec(mm(xyz)),size=".001",rgba="0 0 0 0")
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR / "uv_curing_lamp.xml",encoding="utf-8")
+    return dict(mjcf="uv_curing_lamp.xml", carrier_joint="carrier_free", sample_joint="sample_free",
+                cover_joint="cover_free", support_site="support", target_site="working_plane",
+                aperture_site="aperture", sample_site="sample_top", cover_site="cover_top",
+                sample_port_local_m=[0,0,.010], controls={},
+                scope="External loose carrier under a stationary unpowered lamp. No adhesive or UV.")
+
 contract={
-    "schema":"sciencegym.delolux20_uv_curing.geometry_study.v1","device_type":"uv_curing_lamp",
+    "schema":"sciencegym.delolux20_uv_curing.v2","device_type":"uv_curing_lamp",
     "commercial_model":ROOT_OBJ["commercial_model"],
-    "real_dimensions_m":[0.112,0.112,0.121],
-    "dimension_scope":"Lamp head only per DELO A1 data sheet. Head origin raised 12 mm above a reference coupon.",
-    "dimension_status":"official_head_only",
-    "motions":{"lamp":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,0,0]}},
-    "lamp_group":"lamp","exit_size_m":[.1,.1],"estimated_assembly_dimensions_m":[.112,.112,.133],
-    "access_scope":"Open lamp module. No door. Open render views underside only.",
+    "real_dimensions_m":[.150,.300,.133], "head_dimensions_m":[.112,.112,.121],
+    "dimension_scope":"Lab mount and staging base included. Origin directly below exit, base extends from y=-215 to +85 mm.",
+    "bottom_z_local_m":0, "normalization_scale":1, "support_surface":"bench",
+    "motions":{}, "lamp_group":"lamp", "exit_size_m":[.1,.1],
     "manual_source":"assets/delolux20_uv_curing_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "static_submeshes":submeshes[g]+submeshes[h], "submeshes_by_group":submeshes,
+    "collision_boxes_by_group_local":contacts, "sample_port_local_m":[0,0,.010],
+    "buttons_local_m":[], "control_faces":[], "door_mechanism":None,
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
@@ -654,6 +722,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width
@@ -667,13 +737,12 @@ def render(name,pos,target,width):
 
 fl_obj.hide_render=True
 scene.render.film_transparent=True
-render("front",(-.17,-.34,.198),(0,0,.07),.257)
+render("front",(-.17,-.34,.198),(0,-.065,.05),.378)
 fl_obj.hide_render=False
 scene.render.film_transparent=False
-render("closed",(-.17,-.34,.198),(0,0,.07),.257)
+render("closed",(-.17,-.34,.198),(0,-.065,.05),.378)
 bpy.ops.wm.save_as_mainfile(filepath=str(GEOM_DIR/"delolux20_uv_curing.blend"),compress=True)
-for key,motion in contract["motions"].items():
-    groups[key].location+=Vector(motion["translation_m"])
-    groups[key].rotation_euler=tuple(math.radians(x) for x in motion["rotation_deg"])
+for key in moving:
+    groups[key].location.y -= stage_y*.001
 fl_obj.hide_render=True
-render("open",(.14,-.28,-.16),(0,0,.082),.281)
+render("open",(.08,-.36,.045),(0,-.065,.05),.378)

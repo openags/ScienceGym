@@ -22,10 +22,20 @@
     {
       "url": "https://www.delo-adhesives.com/products/devices/detail/delolux-20-series/",
       "evidence": "Manufacturer product page, lamp head variants."
+    },
+    {
+      "path": "tasks/perovskite_operations_v2/material_cards.json",
+      "evidence": "MODULE, SPIN_MODULE and PACKAGE. DELOLUX 20, 65 x 70 mm substrate and 60 x 65 mm cover. The task does not identify a lamp variant or mounting kit."
     }
   ],
   "limitations": [
-    "Head only. No integral curing chamber or display. Holder and controller omitted. Sample plane illustrative. No irradiation or shielding model."
+    "Unpowered loading geometry only. No controller, sealant, irradiation, shielding, glovebox or curing process. The support and carrier are authored laboratory equipment, not identified DELO accessories."
   ],
-  "schema": "sciencegym.equipment_research.v1"
+  "schema": "sciencegym.equipment_research.v1",
+  "mechanical_setup": {
+    "lamp": "Stationary A1 representative. A 2 mm nominal exit-to-cover separation copies the datasheet intensity reference distance, not a reported procedure setting.",
+    "authored_mount_mm": "150 x 300 x 4 base with side supports outside the 100 mm exit. No integral chamber, rail, latch or built-in sample transport.",
+    "loading": "Loose 88 x 148 x 3 mm plate starts at y=-125 mm. Translate along +Y until centred. The two loose glass layers above it are separate free bodies, with a dry contact interface.",
+    "estimates": "Laboratory support geometry, carrier dimensions and 2700 kg/m^3 density, 2 mm substrate and 1 mm cover with density 2500 kg/m^3, sliding friction 0.45 and contact dynamics are modelling estimates."
+  }
 }

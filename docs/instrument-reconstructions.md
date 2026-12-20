@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Forty-two builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Forty-four builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -102,6 +102,8 @@ Forty-two builders export MuJoCo manipulation models alongside `articulation.jso
 | Trotec SpeedMarker 300 fiber 8037 (`laser_scriber`) | Passive lifting hood with a handle, fixed T-slotted table and removable workpiece. The operator supports the hood; the marking head remains parked. |
 | Thermo Scientific K-Alpha (`xps_spectrometer`) | The automatic lid stays open on the vented load lock. The empty sample tray and its stage move together as one free body. Three pins locate the assembly with A facing the analysis chamber. |
 | Newport Oriel Sol3A 94023A (`solar_simulator`) | Fixed head above a common working plane. The KG3 reference cell, loose 14 mm spacer and 2 mm coupon are three free bodies. |
+| DELO DELOLUX 20 A1 (`uv_curing_lamp`) | Stationary lamp over a laboratory support. The loose carrier, module substrate and cover glass move independently. |
+| Agilent 8890 GC and 5977C MSD with G4513A (`gc_ms`) | Capped vial in the stationary 16-sample turret. The model separates sample wells from the three auxiliary positions. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -206,6 +208,12 @@ The K-Alpha test applied external forces and torques at the tray assembly's cent
 The [Sol3A manual](https://www.newport.com/medias/sys_master/software/software/h5a/h26/9342467440670/m940x3A.pdf) specifies a 300 mm working distance for the 94023A. The [reference cell manual](https://www.newport.com/medias/sys_master/software/software/he1/h84/9795564470302/M91150V-REV-A.pdf) places the reference and specimen in the same plane. The exact simulator and reference models are reconstruction choices. The support and spacer are laboratory fixtures with estimated dimensions.
 
 In the first exchange, applying force at the centre of the spacer let it tilt and left the coupon 41.1 mm off centre. With a limited levelling torque, the fixture moved the reference aside and carried the coupon 108 mm on the spacer. The coupon received no external guidance. It slipped at most 5.32 micrometres and rested 300.002 mm below the aperture after release. The scene loaded with G1 and both Dex3 hands. The test covered mechanical placement only. Robot grasping, electrical measurements and irradiance calibration remain untested.
+
+The [DELO data sheet](https://www.delo-adhesives.com/fileadmin/user_upload/Downloads/LED_Curing_Lamps_DELOLUX_20_202-en.pdf) gives a 100 × 100 mm exit for the DELOLUX 20 A1. The perovskite task specifies a 65 × 70 mm substrate and a 60 × 65 mm cover. The variant, support and loose carrier are reconstruction choices. The nominal 2 mm separation comes from the manufacturer's intensity reference distance.
+
+A guided pusher moved the carrier 124.82 mm. Both glass pieces moved by friction alone. After withdrawal the cover rested 2.005 mm below the lamp and 2.315 mm off the carrier centre. Its centre differed from the substrate centre by 0.016 mm. The test omitted adhesive, irradiation and curing.
+
+The [Agilent 7693A manual](https://www.agilent.com/Library/usermanuals/Public/G4513-90010.pdf) defines the capped vial dimensions in Figure 44 and the standalone turret positions in Figure 53 and Table 12. The model uses an estimated 3 g empty vial and estimated well geometry. An external force and torque at the cap lifted the vial from position 10 and placed it in position 11. The vial cleared the rim by 11.0 mm during transfer. The well supported 29.44 mN after release. The turret stayed parked throughout. Both instruments loaded alongside G1 with two Dex3 hands. These tests did not exercise robot grasping, injector motion or chemical analysis.
 
 ## Builders and sources
 
