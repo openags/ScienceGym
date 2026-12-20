@@ -2619,9 +2619,6 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 
 ### Immutable source JSON
 
-- [EXPORT_ALLOWLIST.json](../../../tasks/qha_operations_v2/EXPORT_ALLOWLIST.json)
-- [STATUS.json](../../../tasks/qha_operations_v2/STATUS.json)
-- [VERIFICATION.json](../../../tasks/qha_operations_v2/VERIFICATION.json)
 - [agent_visible.json](../../../tasks/qha_operations_v2/agent_visible.json)
 - [analysis_holds.json](../../../tasks/qha_operations_v2/analysis_holds.json)
 - [asset_requirements.json](../../../tasks/qha_operations_v2/asset_requirements.json)
@@ -2632,6 +2629,7 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 - [cross_device_measurements.json](../../../tasks/qha_operations_v2/cross_device_measurements.json)
 - [device_lease_contract.json](../../../tasks/qha_operations_v2/device_lease_contract.json)
 - [evaluator_reference.json](../../../tasks/qha_operations_v2/evaluator_reference.json)
+- [EXPORT_ALLOWLIST.json](../../../tasks/qha_operations_v2/EXPORT_ALLOWLIST.json)
 - [failure_and_closeout.json](../../../tasks/qha_operations_v2/failure_and_closeout.json)
 - [identity_contract.json](../../../tasks/qha_operations_v2/identity_contract.json)
 - [lineage_contract.json](../../../tasks/qha_operations_v2/lineage_contract.json)
@@ -2656,12 +2654,14 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 - [source_table_inventory.json](../../../tasks/qha_operations_v2/source_table_inventory.json)
 - [source_update_status.json](../../../tasks/qha_operations_v2/source_update_status.json)
 - [station_contracts.json](../../../tasks/qha_operations_v2/station_contracts.json)
+- [STATUS.json](../../../tasks/qha_operations_v2/STATUS.json)
 - [task_semantic_core_manifest.json](../../../tasks/qha_operations_v2/task_semantic_core_manifest.json)
 - [unknown_inputs.json](../../../tasks/qha_operations_v2/unknown_inputs.json)
+- [VERIFICATION.json](../../../tasks/qha_operations_v2/VERIFICATION.json)
 - [workflow.json](../../../tasks/qha_operations_v2/workflow.json)
-- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/qha_scene_assets_v1/EXPORT_ALLOWLIST.json)
 - [static_assets/asset_inventory.json](../../../assets/qha_scene_assets_v1/asset_inventory.json)
 - [static_assets/asset_requirements_snapshot.json](../../../assets/qha_scene_assets_v1/asset_requirements_snapshot.json)
+- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/qha_scene_assets_v1/EXPORT_ALLOWLIST.json)
 - [static_assets/paired_task_core_manifest.json](../../../assets/qha_scene_assets_v1/paired_task_core_manifest.json)
 - [static_assets/paired_task_reference.json](../../../assets/qha_scene_assets_v1/paired_task_reference.json)
 - [static_assets/provenance.json](../../../assets/qha_scene_assets_v1/provenance.json)
@@ -2688,4 +2688,4 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 - [static_assets/station_contracts_snapshot.json](../../../assets/qha_scene_assets_v1/station_contracts_snapshot.json)
 - [static_assets/unknown_inputs_snapshot.json](../../../assets/qha_scene_assets_v1/unknown_inputs_snapshot.json)
 
-Source links are repository-relative. The recorded archive SHA-256 and file hashes do not assert remote publication.
+Source links are repository-relative. Current source revision 9de425d0b5694832bd7a4b6188d3b2db3134657e and per-file hashes identify this projection. The two archive hashes identify the historical baseline.

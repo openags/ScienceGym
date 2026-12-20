@@ -1,4 +1,4 @@
-"""Independent QHA viewer audit using frozen release bytes as its only oracle.
+"""Independent QHA viewer audit against historical release pins and eight published source revisions.
 
 The companion qha_frozen_oracle.json was extracted from the two supplied ZIPs,
 not from viewer code. No adapter, generator, package validator, or projection
@@ -20,6 +20,18 @@ ROOT = Path(os.environ.get('SCIENCEGYM_ROOT', str(HERE.parents[2]))).resolve()
 VIEW = ROOT / 'viewer/task_explorer_v1'
 MANIFEST = json.loads((HERE / 'qha_frozen_oracle.json').read_text())
 PACKAGES = MANIFEST['packages']
+REVISION = '9de425d0b5694832bd7a4b6188d3b2db3134657e'
+REVISION_FILES = {
+    ('asset', 'paired_task_core_manifest.json'): (7091, '664b6fd27a1ed6baaa9077976776066ad4d98d42a4f0189a9820918e9f73f7cc'),
+    ('asset', 'paired_task_reference.json'): (873, '1fc5f55c101a111691a6f90158fd1b39b5773db160ad311ff4fe0d98ef736e0c'),
+    ('task', 'EXPORT_ALLOWLIST.json'): (8446, 'db9cc4e1c00421b164f914f5e90db746f06625d52756148ed0411dd2605498a8'),
+    ('task', 'measurement_contract.json'): (3974, '6404e5227fef769af9b83d0652b67d75738ac8408f8122f6aadbf0d5bdbddf42'),
+    ('task', 'paired_asset_reference.json'): (1661, 'ddbc9aff02c0fa62dd5242ec521c0169e380370345dbc80710e6f54ad8fca6b5'),
+    ('task', 'task_semantic_core_manifest.json'): (7091, '664b6fd27a1ed6baaa9077976776066ad4d98d42a4f0189a9820918e9f73f7cc'),
+    ('task', 'tests/contract.py'): (29749, 'b6c0d2ad90e37bc519ee27ca1d193ed9788cf763ac2c158438d42071699a1eda'),
+    ('task', 'tests/test_contract.py'): (17671, 'b9fe4ad51a943f6865adf833df54f67f8fe2457f1b3e454d09f7fec5457cd0ad'),
+}
+
 ALIASES = {'evaluator_reference.json': 'acceptance', 'lineage_contract.json': 'lineage'}
 OP_IDS = [f'R{i:02}' for i in range(15)]
 BRANCH_IDS = ['PREP', 'CHAR', 'DIRECT', 'TRANSFER_HB', 'TRANSFER_ARRAYS',
@@ -98,13 +110,23 @@ def get_route(family, route_id):
     return next(route for route in family['routes'] if route['id'] == route_id)
 
 
+def checkout_bytes(path):
+    data = path.read_bytes()
+    if path.suffix in {'.md', '.py', '.json', '.txt', '.sha256'}:
+        return data.replace(b'\r\n', b'\n')
+    return data
+
+
 def audit_raw(raw):
+    assert len(REVISION_FILES) == 8
+    assert all(name in PACKAGES[kind]['files'] for kind, name in REVISION_FILES)
     for kind, package in PACKAGES.items():
         assert set(raw[kind]) == set(package['files']), kind + ' exact package membership'
         for name, expected in package['files'].items():
             value = raw[kind][name]
-            assert len(value) == expected['bytes'], kind + '/' + name + ' byte count'
-            assert digest(value) == expected['sha256'], kind + '/' + name + ' SHA256'
+            size, sha = REVISION_FILES.get((kind, name), (expected['bytes'], expected['sha256']))
+            assert len(value) == size, kind + '/' + name + ' byte count'
+            assert digest(value) == sha, kind + '/' + name + ' SHA256'
 
 
 def audit_core_bindings(task, assets, raw):
@@ -168,14 +190,22 @@ def audit_sanitized_lineage(task, assets, raw):
     original_task_core = 'cb8d06d71946eeacfdb9e5284c52eeff17d937fcdc7f37ed7a1f8311ba14a9f0'
     original_manifest = '1732ecbab50f883bd6ebc82cceb03aaf6e2d459e2ee2fa6b830e3aea20f19af9'
     original_binding = 'd86dc8699ca1bf8fe2c552d318e5e5eac8a6b613a27ed87d4cab56b2f8d7b86d'
-    assert task['task_semantic_core_manifest.json']['semantic_core_sha256'] == original_task_core
-    assert digest(raw['task']['task_semantic_core_manifest.json']) == original_manifest
+    # Reconstruct the historical core from the frozen ZIP pins, independently
+    # of the current measurement schema, evaluator and regression test bytes.
+    current = task['task_semantic_core_manifest.json']
+    historical = [dict(path=item['path'], **PACKAGES['task']['files'][item['path']]) for item in current['files']]
+    assert canonical_digest(historical) == original_task_core
+    assert PACKAGES['task']['files']['task_semantic_core_manifest.json']['sha256'] == original_manifest
+    assert current['semantic_core_sha256'] == 'f9426760de4520579a7ccb2980990673ae62864ad20e523de0be27dfeaaf78e2'
+    assert digest(raw['task']['task_semantic_core_manifest.json']) == REVISION_FILES['task', 'task_semantic_core_manifest.json'][1]
     assert digest(raw['task']['shared_binding_contract.json']) == original_binding
     preserved = MANIFEST['original_revision_preserved_files']
     assert len(preserved['task']) == 47 and len(preserved['asset']) == 14
     for kind, files in preserved.items():
         for name, pin in files.items():
-            assert len(raw[kind][name]) == pin['bytes'] and digest(raw[kind][name]) == pin['sha256'], name
+            assert PACKAGES[kind]['files'][name] == pin
+            size, sha = REVISION_FILES.get((kind, name), (pin['bytes'], pin['sha256']))
+            assert len(raw[kind][name]) == size and digest(raw[kind][name]) == sha, name
     lineage = task['review/SANITIZED_REPIN_LINEAGE.json']
     assert lineage['protected_task_core_sha256'] == original_task_core
     assert lineage['protected_task_core_manifest_sha256'] == original_manifest
@@ -256,12 +286,12 @@ def audit(family, task, assets, raw):
     assert family['title'] == task['source_packet_reference.json']['scientific_record']['title']
     assert family['visibility'] == 'author_evaluator_reference_only'
     assert family['actor_projection_implemented'] is False
-    assert family['source_commit'] is None
+    assert family['source_commit'] == REVISION
     assert family['source_archive_sha256'] == PACKAGES['task']['archive_sha256']
     assert family['asset_archive_sha256'] == PACKAGES['asset']['archive_sha256']
     assert family['source_folder'] == '../../tasks/qha_operations_v2/'
     assert family['source_link_mode'] == 'repository_relative_frozen_local_snapshot'
-    assert 'remote publication is not asserted' in family['source_publication']
+    assert REVISION in family['source_publication'] and 'historical baseline' in family['source_publication']
     assert family['summary_counts'] == COUNTS
     assert family['default_route'] == 'HOLD_QUALIFICATION'
     assert 'metadata-only' in family['default_route_basis']
@@ -383,7 +413,7 @@ def audit(family, task, assets, raw):
 class FrozenQHAOracle(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = {kind: {name: (ROOT / package['folder'] / name).read_bytes()
+        cls.raw = {kind: {name: checkout_bytes(ROOT / package['folder'] / name)
                           for name in package['files']} for kind, package in PACKAGES.items()}
         audit_raw(cls.raw)  # Never bless altered source bytes by deriving expectations from them.
         cls.task = {name: json.loads(b) for name, b in cls.raw['task'].items() if name.endswith('.json')}
@@ -419,8 +449,10 @@ class FrozenQHAOracle(unittest.TestCase):
                 self.assertEqual(len(names), len(set(names)))
                 expected = {package['archive_prefix'] + name for name in package['files']}
                 self.assertEqual(set(names), expected)
-                for name, raw in self.raw[kind].items():
-                    self.assertEqual(archive.read(package['archive_prefix'] + name), raw)
+                for name, pin in package['files'].items():
+                    member = archive.read(package['archive_prefix'] + name)
+                    self.assertEqual(len(member), pin['bytes'])
+                    self.assertEqual(digest(member), pin['sha256'])
 
     def test_03_all_source_json_and_projection_fidelity(self):
         self.assertTrue(audit(self.family, self.task, self.assets, self.raw))

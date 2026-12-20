@@ -13,7 +13,7 @@ from recent_paper_adapters import adapt_lockable_origami, adapt_varactor, SOURCE
 from frictional_adapters import adapt_frictional, SOURCE_COMMIT as FRICTIONAL_COMMIT, PACKAGES as FRICTIONAL_PACKAGES, ASSET_PACKAGE as FRICTIONAL_ASSETS
 from microsphere_adapters import adapt_microsphere, SOURCE_COMMIT as MICROSPHERE_COMMIT, PACKAGES as MICROSPHERE_PACKAGES, ASSET_PACKAGE as MICROSPHERE_ASSETS
 from thermalmeta_adapters import adapt_thermalmeta, SOURCE_COMMIT as THERMALMETA_COMMIT, PACKAGES as THERMALMETA_PACKAGES
-from qha_adapters import adapt_qha, SOURCE_COMMIT as QHA_COMMIT, PACKAGES as QHA_PACKAGES
+from qha_adapters import adapt_qha, SOURCE_COMMIT as QHA_COMMIT, PACKAGES as QHA_PACKAGES, ASSET_PACKAGE as QHA_ASSETS
 from scattering_adapters import adapt_scattering, SOURCE_COMMIT as SCATTERING_COMMIT, PACKAGES as SCATTERING_PACKAGES, ASSET_PACKAGE as SCATTERING_ASSETS
 from conformal_adapters import adapt_conformal, SOURCE_COMMIT as CONFORMAL_COMMIT, PACKAGES as CONFORMAL_PACKAGES
 from midinfrared_adapters import adapt_midinfrared, SOURCE_COMMIT as MIDINFRARED_COMMIT, PACKAGES as MIDINFRARED_PACKAGES
@@ -21,7 +21,7 @@ from arcmorph_adapters import adapt_arcmorph, SOURCE_COMMIT as ARCMORPH_COMMIT, 
 from wetting_adapters import adapt_wetting, SOURCE_COMMIT as WETTING_COMMIT, PACKAGES as WETTING_PACKAGES
 from woven_adapters import adapt_woven, WOVEN_COMMIT, PACKAGES as WOVEN_PACKAGES
 ROOT=pathlib.Path(__file__).resolve().parent
-PAIRED_ASSET_PACKAGES={'frictional':FRICTIONAL_ASSETS,'scattering':SCATTERING_ASSETS,'microsphere':MICROSPHERE_ASSETS}
+PAIRED_ASSET_PACKAGES={'frictional':FRICTIONAL_ASSETS,'scattering':SCATTERING_ASSETS,'microsphere':MICROSPHERE_ASSETS,'qha':QHA_ASSETS}
 COMMIT='293e32da790303c1a17131e036235f69a5f342e0'
 BASE=f'https://github.com/openags/ScienceGym/blob/{COMMIT}/tasks/'
 COOLING_COMMIT='9a9472b996145ff7f7a4c138c7477b4e734d8835'

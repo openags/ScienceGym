@@ -4,7 +4,7 @@ import json
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'qha': 'qha_operations_v2'}
-SOURCE_COMMIT = None
+SOURCE_COMMIT = '9de425d0b5694832bd7a4b6188d3b2db3134657e'
 TASK_ARCHIVE_SHA256 = '511c17d13242c9b063157a927559fbeb049b0830234ec5dd83fa3cd3a8406d31'
 ASSET_ARCHIVE_SHA256 = 'f9aad46761b8f422fccf19009038b282d3aefd5f11b6905d7502ca7a06e87b9a'
 ASSET_PACKAGE = 'qha_scene_assets_v1'
@@ -30,6 +30,12 @@ WARNINGS = ('Fifteen authored stages R00–R14 and eleven coverage branches desc
     'Raw data, source code, CAD and optional peer review remain unread. No video was listed in the inspected technical inventory. '
     'This integration does not reread publications, recompute source results or resolve scientific inconsistencies. '
     'No physical execution, hardware control, electrical or physics simulation, qualified motion, new scientific measurements or scientific reproduction is supplied.')
+
+
+def source_bytes(path):
+    """Use repository text bytes on CRLF checkouts. Binary assets stay exact."""
+    data = path.read_bytes()
+    return data.replace(b'\r\n', b'\n') if path.suffix in {'.md', '.py', '.json', '.txt'} else data
 
 
 def occurrence(identifier, filename, pointer):
@@ -70,7 +76,7 @@ def projection(p):
          'family_scope': 'paper_level_design', 'family_scope_label': 'WHOLE-PAPER DESIGN',
          'source_commit': SOURCE_COMMIT, 'source_archive_sha256': TASK_ARCHIVE_SHA256, 'asset_archive_sha256': ASSET_ARCHIVE_SHA256,
          'source_folder': folder, 'source_link_mode': 'repository_relative_frozen_local_snapshot',
-         'source_publication': 'Archive and per-file hashes identify provenance; remote publication is not asserted by these identifiers. The repository commit establishes publication status.',
+         'source_publication': f'Current source revision {SOURCE_COMMIT} and per-file hashes identify this projection. The two archive hashes identify the historical baseline.',
          'status': BOUNDARY + ' ' + WARNINGS, 'source_warnings': WARNINGS,
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': operations, 'routes': [], 'evidence': {e['id']: clone(e) for e in docs['source_facts.json']['facts']},
@@ -78,12 +84,12 @@ def projection(p):
          'dependencies': {'display_rule': BOUNDARY, **{name: clone(docs[name + '.json']) for name in
              ('workflow', 'material_and_sample_dependencies', 'lineage_contract', 'measurement_contract', 'failure_and_closeout', 'station_contracts', 'identity_contract', 'device_lease_contract')}},
          'source_files': {name: {'url': folder + name, 'repository_path': 'tasks/' + p.name + '/' + name,
-             'sha256': hashlib.sha256((p / name).read_bytes()).hexdigest()} for name in docs},
+             'sha256': hashlib.sha256(source_bytes(p / name)).hexdigest()} for name in docs},
          'default_route': docs['release_boundary.json']['physical_default'],
          'default_route_basis': 'Exact real-world default rendered as a metadata-only qualification hold; no operation or qualification is invented.',
          'asset_links': [], 'asset_boundary': 'Original editable static scene and rendered illustrations only. Geometry, anchors, dimensions and interfaces are illustrative and unqualified. No source-exact CAD, robot motion, electrical or physics simulation, instrument operation or scientific measurement is supplied.'}
     f['source_files'].update({'static_assets/' + name: {'url': afolder + name, 'repository_path': 'assets/' + ASSET_PACKAGE + '/' + name,
-        'sha256': hashlib.sha256((ap / name).read_bytes()).hexdigest()} for name in assets})
+        'sha256': hashlib.sha256(source_bytes(ap / name)).hexdigest()} for name in assets})
     for i, b in enumerate(docs['branches.json']['branches']):
         pointer = '/branches/' + str(i)
         f['routes'].append(route(b['id'], b['id'] + ' · ' + b['purpose'].replace('_', ' '),
@@ -109,7 +115,7 @@ def projection(p):
         'task_core_files': len(docs['task_semantic_core_manifest.json']['files']), 'asset_core_files': len(assets['scene_core_manifest.json']['files'])}
     for name in ['README.md', 'previews/preview_01_overview.png', 'previews/preview_02_specimen.png', 'previews/preview_03_services.png']:
         f['asset_links'].append({'label': 'Original editable static 3D guide' if name == 'README.md' else 'Static render: ' + name.split('/')[-1].removesuffix('.png'),
-            'path': 'assets/' + ASSET_PACKAGE + '/' + name, 'url': afolder + name, 'sha256': hashlib.sha256((ap / name).read_bytes()).hexdigest()})
+            'path': 'assets/' + ASSET_PACKAGE + '/' + name, 'url': afolder + name, 'sha256': hashlib.sha256(source_bytes(ap / name)).hexdigest()})
     return f
 
 
@@ -127,12 +133,12 @@ def validate_projection(f, p):
         if digest != core.get('core_sha256', core.get('semantic_core_sha256')) or digest != pair[pin] or digest != ref[pin]:
             raise ValueError('Reciprocal semantic core digest changed')
         for item in core['files']:
-            name = item.get('path', item.get('file')); data = (base / name).read_bytes()
+            name = item.get('path', item.get('file')); data = source_bytes(base / name)
             if len(data) != item['bytes'] or hashlib.sha256(data).hexdigest() != item['sha256']: raise ValueError('Paired core file changed: ' + name)
     for name, aname in [('shared_binding_contract.json', 'shared_binding_contract.json'), ('task_semantic_core_manifest.json', 'paired_task_core_manifest.json')]:
-        if (p / name).read_bytes() != (ap / aname).read_bytes(): raise ValueError('Shared bytes differ: ' + name)
+        if source_bytes(p / name) != source_bytes(ap / aname): raise ValueError('Shared bytes differ: ' + name)
     for key, name in [('task_core_manifest_sha256', 'task_semantic_core_manifest.json'), ('shared_contract_sha256', 'shared_binding_contract.json')]:
-        if hashlib.sha256((p / name).read_bytes()).hexdigest() != pair[key] or pair[key] != ref[key]: raise ValueError('Shared pin mismatch')
+        if hashlib.sha256(source_bytes(p / name)).hexdigest() != pair[key] or pair[key] != ref[key]: raise ValueError('Shared pin mismatch')
     return True
 
 
