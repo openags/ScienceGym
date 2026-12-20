@@ -10,6 +10,11 @@ def fixture():
     r=dict(record_id='test-record-1',run_id='test-run-1',attempt_id='test-attempt-1',synthetic_fixture=True,record_role='specimen_measurement',data_class='measurement_raw',branch_id='NORMAL_INCIDENCE',condition_key='high-0deg-3000',sample_id='test-array-1',assembly_revision='rev-1',gradient_multiple_2pi_rad_per_m=6.7,gradient_reference_frequency_hz=3000,angle_deg=0,frequency_hz=3000,setup_signature='test-setup-A',calibration_id='test-cal-1',calibration_signature='test-setup-A',reference_id='test-ref-1',reference_signature='test-setup-A',grid_id='test-grid-far',point_key='x0-y0-pulse1',position=[0.0,0.4],environment_id='test-env-1',timestamp_utc='2026-10-03T00:00:00Z',raw_sha256='a'*64,quality='accepted',acquisition_receipt='test-acq-1',transport_receipt_ids=['test-move-1'])
     c=dict(objects={'test-array-1':'rev-1'},calibrations={'test-cal-1':'test-setup-A'},references={'test-ref-1':'test-setup-A'},environments=['test-env-1'],acquisitions={'test-acq-1':dict(r,outputs_within_limits=True,actual_position_verified=True)},transports=['test-move-1'],previous_records={},angle_schedules={'OBLIQUE_SWEEP':[10,20]},expected_trace_keys=[['NORMAL_INCIDENCE','high-0deg-3000','x0-y0-pulse1']])
     c['condition_manifest']=[{k:r[k] for k in ['branch_id','condition_key','angle_deg','frequency_hz','gradient_multiple_2pi_rad_per_m','gradient_reference_frequency_hz','sample_id','assembly_revision','grid_id']}]
+    r.update(position_units='m',coordinate_frame_id='test-waveguide-frame')
+    # Synthetic choices, not the paper's historical grid or tolerance.
+    c['grids']={r['grid_id']:dict(units='m',coordinate_frame_id=r['coordinate_frame_id'],
+        position_tolerance=0.0001,points={r['point_key']:r['position'].copy()})}
+    sync(r,c)
     return r,c
 
 def sync(r,c):
@@ -61,6 +66,23 @@ class RecordTests(unittest.TestCase):
         with self.assertRaises(ContractError): validate_record(r,c,allow_synthetic=True)
     def test_synthetic_positive(self):
         r,c=fixture();self.assertTrue(validate_record(r,c,allow_synthetic=True))
+    def test_actual_position_must_match_the_declared_point(self):
+        self.bad(lambda r,c:r.update(position=[30.,40.]),sync_receipt=True)
+    def test_position_tolerance_allows_readback_error(self):
+        r,c=fixture();r['position'][0]=0.00005;sync(r,c)
+        self.assertTrue(validate_record(r,c,allow_synthetic=True))
+    def test_grid_and_position_tolerance_cannot_be_omitted(self):
+        self.bad(lambda r,c:c.pop('grids'))
+        self.bad(lambda r,c:c['grids'][r['grid_id']].pop('position_tolerance'))
+    def test_unknown_point_and_nonfinite_tolerance_rejected(self):
+        self.bad(lambda r,c:c['grids'][r['grid_id']]['points'].clear())
+        self.bad(lambda r,c:c['grids'][r['grid_id']].update(position_tolerance=float('inf')))
+    def test_coordinate_units_and_frame_are_bound(self):
+        self.bad(lambda r,c:r.update(position_units='mm'),sync_receipt=True)
+        self.bad(lambda r,c:r.update(coordinate_frame_id='other-frame'),sync_receipt=True)
+    def test_failed_position_attempt_can_be_retained(self):
+        r,c=fixture();r.update(position=[30.,40.],quality='rejected');sync(r,c)
+        self.assertTrue(validate_record(r,c,allow_synthetic=True))
     def test_synthetic_rejected_as_real(self):
         r,c=fixture()
         with self.assertRaises(ContractError):validate_record(r,c)
@@ -127,6 +149,21 @@ class CoverageTests(unittest.TestCase):
     def test_unresolved_geometry(self):self.bad(lambda a:a[3].update(U_ASSEMBLY=False))
     def test_missing_condition(self):self.bad(lambda a:a[1]['NORMAL_INCIDENCE'].append('low-0deg-3000'))
     def test_duplicate_record(self):self.bad(lambda a:a[2].append(copy.deepcopy(a[2][0])))
+    def test_same_point_cannot_count_twice_with_new_record_ids(self):
+        def change(a):
+            r=copy.deepcopy(a[2][0]);r.update(record_id='second',attempt_id='second',acquisition_receipt='second')
+            sync(r,a[5]);a[2].append(r)
+        self.bad(change)
+    def test_coordinate_plan_allows_different_scan_order_and_pulse_repeats(self):
+        a=self.setup_args();r=a[2][0];c=a[5];grid=c['grids'][r['grid_id']]
+        for key,position in [('x1-y0-pulse1',[0.01,0.4]),('x0-y0-pulse2',[0.,0.4])]:
+            q=copy.deepcopy(r);q.update(record_id=key,attempt_id=key,acquisition_receipt=key,
+                                       point_key=key,position=position)
+            grid['points'][key]=position.copy()
+            c['expected_trace_keys'].append([q['branch_id'],q['condition_key'],key])
+            sync(q,c);a[2].append(q)
+        a[2].reverse()
+        self.assertTrue(validate_coverage(*a,allow_synthetic=True))
     def test_rejected_trace_not_completed(self):
         def change(a):a[2][0]['quality']='rejected';sync(a[2][0],a[5])
         self.bad(change)

@@ -129,6 +129,27 @@ def validate_package(d):
     require(all(s['sha256']==expected_hashes[s['id']] for s in source_files),'source hash drift')
     return {'operations':len(ops),'physical_routes':len(bs),'numerical_routes':len(numbers),'gates':len(unknowns),'loops':len(loops),'transport_routes':len(d['transport_routes.json']['routes'])}
 
+def validate_scan_point(r, context):
+    """Bind a measurement to a supplied grid; no historical grid is invented."""
+    grids = context.get('grids', {})
+    grid = grids.get(r['grid_id']) if isinstance(grids, dict) else None
+    require(isinstance(grid, dict), 'missing declared scan grid')
+    for field, record_field in [('units', 'position_units'), ('coordinate_frame_id', 'coordinate_frame_id')]:
+        require(nonempty(grid.get(field)) and r.get(record_field) == grid[field],
+                'scan coordinate mismatch: ' + field)
+    tolerance = grid.get('position_tolerance')
+    require(type(tolerance) in (int, float) and math.isfinite(tolerance) and tolerance > 0,
+            'missing or invalid position tolerance')
+    points = grid.get('points', {})
+    target = points.get(r['point_key']) if isinstance(points, dict) else None
+    require(isinstance(target, list) and len(target) == 2
+            and all(type(v) in (int, float) and math.isfinite(v) for v in target),
+            'missing scheduled point coordinates')
+    if r['quality'] == 'accepted':
+        require(math.dist(r['position'], target) <= tolerance,
+                'actual position outside scheduled point tolerance')
+
+
 def validate_record(r, context, allow_synthetic=False):
     """Checks supplied receipts; does not authenticate devices or read hardware."""
     require(allow_synthetic or not r.get('synthetic_fixture'), 'synthetic record is not live evidence')
@@ -156,6 +177,8 @@ def validate_record(r, context, allow_synthetic=False):
         require(nonempty(r.get('sample_id')) and nonempty(r.get('assembly_revision')), 'missing physical sample/revision')
         require(context['objects'].get(r['sample_id']) == r['assembly_revision'], 'stale or invented assembly')
     require(isinstance(r.get('position'),list) and len(r['position'])==2 and all(type(x) in (int,float) and math.isfinite(x) for x in r['position']), 'actual position missing')
+    if r['branch_id'] in MEASUREMENT_BRANCHES:
+        validate_scan_point(r, context)
     require(context['calibrations'].get(r['calibration_id']) == r['setup_signature'] == r['calibration_signature'], 'calibration scope mismatch')
     require(r.get('record_role') in {'baseline','specimen_measurement'}, 'missing record role')
     if r['record_role']=='baseline':
@@ -167,7 +190,7 @@ def validate_record(r, context, allow_synthetic=False):
     require(r['environment_id'] in context['environments'], 'missing ambient record')
     receipt=context['acquisitions'].get(r['acquisition_receipt'])
     require(isinstance(receipt,dict), 'missing acquisition receipt')
-    for key in ['gradient_multiple_2pi_rad_per_m','gradient_reference_frequency_hz','record_role','reference_id','reference_signature','calibration_id','calibration_signature','environment_id','raw_sha256','sample_id','assembly_revision','setup_signature','point_key','angle_deg','frequency_hz','branch_id','condition_key','run_id','attempt_id','quality','grid_id','position']:
+    for key in ['gradient_multiple_2pi_rad_per_m','gradient_reference_frequency_hz','record_role','reference_id','reference_signature','calibration_id','calibration_signature','environment_id','raw_sha256','sample_id','assembly_revision','setup_signature','point_key','angle_deg','frequency_hz','branch_id','condition_key','run_id','attempt_id','quality','grid_id','position','position_units','coordinate_frame_id']:
         require(receipt.get(key)==r.get(key), 'receipt mismatch: '+key)
     require(receipt.get('outputs_within_limits') is True and receipt.get('actual_position_verified') is True, 'unsafe or unverified acquisition')
     require(r.get('transport_receipt_ids') and set(r['transport_receipt_ids']) <= set(context['transports']), 'missing physical movement provenance')
@@ -207,6 +230,7 @@ def validate_coverage(selected, schedules, records, resolved_gates, package, con
     planned_points={tuple(x) for x in context.get('expected_trace_keys',[]) if x[0] in selected}
     require(planned_points and {(b,k) for b,k,p in planned_points}==expected,'missing declared grid/repeat plan')
     actual_points={(r['branch_id'],r['condition_key'],r['point_key']) for r in records}
+    require(len(actual_points)==len(records),'multiple accepted traces for the same scheduled pulse')
     require(actual_points==planned_points,'incomplete or extra grid/repeat coverage')
     return True
 

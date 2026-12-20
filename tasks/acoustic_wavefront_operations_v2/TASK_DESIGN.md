@@ -67,6 +67,8 @@ The main far-map caption gives source coordinate y=40 cm and an exit offset of 3
 
 After checking current environment, waveform/gain/DAQ settings and scope-compatible reference, the operator arms bounded acquisition. The stage moves autonomously to the scheduled point, demonstrates the required settled position, and the source/DAQ emits and records the identified pulse. The raw trace includes actual position, angle, trigger, gain and clipping/dropout status. Quality checks classify it without editing the original bytes. Each attempt receives an immutable hash/receipt and the loop advances only through scheduled points and pulse repeats.
 
+The bookkeeping validator binds each `grid_id` and `point_key` to the supplied grid's coordinates, units, coordinate frame and positive position tolerance. Accepted readback must lie within that tolerance, measured as Euclidean distance in the declared units. Coordinate conversion precedes validation; matching point labels alone cannot establish coverage. Scan order remains free. Repeated pulses may share coordinates but need distinct planned point keys, with one accepted trace per key and condition. Rejected position attempts can remain in the record history.
+
 A scan can close as partial with every attempted trace retained, but FFT in the source-route path requires an accepted complete scheduled grid. Partial-field processing would be a separately labeled extension. A fault always permits MUTE, independently of scan completion. Retrying creates fresh attempt/record IDs and a predecessor link. It does not erase failures, change the result label or create a new independent specimen.
 
 ## Scientific processing and comparisons

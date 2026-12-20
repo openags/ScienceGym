@@ -137,12 +137,21 @@
         "far_grid",
         "near_grid",
         "units",
+        "coordinate_frame_id",
         "paths",
         "clearance",
         "position_tolerance",
         "settling_predicate",
         "scan_order"
       ],
+      "validator_projection": {
+        "context_key": "grids",
+        "key": "grid_id",
+        "fields": ["units", "coordinate_frame_id", "position_tolerance", "points"],
+        "points": "Map each declared point/pulse key to two coordinates. Distinct pulse keys may share coordinates.",
+        "record_fields": ["grid_id", "point_key", "position", "position_units", "coordinate_frame_id"],
+        "position_tolerance": "Positive Euclidean distance in the declared units, supplied for the episode; no historical value is inferred."
+      },
       "defaults": null
     },
     {
