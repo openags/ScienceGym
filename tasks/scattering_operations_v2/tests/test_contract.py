@@ -90,6 +90,21 @@ class AuthorContractTests(unittest.TestCase):
   self.reject('R09',lambda f,a:receipt(f,'baseline')['payload'].update(raw_parent_id='raw_source_synthetic'))
  def test_flip_needs_distinct_mount_and_calibration(self):
   self.reject('R09',lambda f,a:receipt(f,'analysis')['payload']['orientation_pair'].update(mount_epochs=['same','same']),'B03')
+ def test_flip_comparison_accepts_either_acquisition_order(self):
+  f=C.fixture('B03','R09')
+  swap={'original':'flipped','flipped':'original'}
+  for binding in f['plan']['repeat_bindings']:
+   binding['orientation']=swap[binding['orientation']]
+  receipt(f,'plan')['payload']=copy.deepcopy(f['plan'])
+  for stream in receipt(f,'measurement')['payload']['streams']:
+   if stream['kind']=='camera_pixels':stream['orientation']=swap[stream['orientation']]
+  analysis=receipt(f,'analysis')['payload']
+  for repeat in analysis['repeat_records']:repeat['orientation']=swap[repeat['orientation']]
+  analysis['orientation_pair']['orientations']=['flipped','original']
+  self.assertEqual(C.check(C.action_for('R09',f),f)['status'],'SYNTHETIC_ACCEPT')
+  # Reordering the comparison labels alone must not relabel the raw acquisitions.
+  analysis['orientation_pair']['orientations']=['original','flipped']
+  with self.assertRaises(C.ContractError):C.check(C.action_for('R09',f),f)
  def test_every_safety_domain_is_independent_observed(self):
   for kind in C.SAFE:
    for key,val in [('observed_safe',False),('independent',False),('command_only',True),('safe_access_qualified',False)]:

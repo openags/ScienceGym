@@ -20,7 +20,7 @@ Every B branch instantiates R07 admission, R08 observed records, R09 control/ana
 
 - B01: retain distinct source-off baseline, source-on response and post-off recovery phases. Independently observed emission events establish phase transitions. A return toward initial image coordinates is not a safe-access release.
 - B02: preserve every prospective source-condition label, condition result, nonresponse, failed attempt and exclusion. Supplied electrical conditions cannot substitute for measured acoustic output or safety qualification.
-- B03: pair the same specimen's opposite orientations through separate mounts and calibrations. Require actual orientation records and an approved signed comparison transform. A flip invalidates affected qualification. No flat unpatterned physical control is invented.
+- B03: pair the same specimen's opposite orientations through separate mounts and calibrations. Either acquisition order is allowed; orientation, raw records and calibration must stay paired. Require actual orientation records and an approved signed comparison transform. A flip invalidates affected qualification. No flat unpatterned physical control is invented.
 - B04: pair actual source-position readback with camera-derived response using separate units and coordinate signs. Commands and movies cannot supply position, clock alignment, physical time, lag or tracking accuracy. Preserve the one-axis and suspended-object scope.
 - B05: retain the complete approved source-angle inventory with observed pose and uncertainty. Do not reward a transition at the paper's reported angle, choose only nearby samples, or rename normalized numerical force as measured newtons.
 

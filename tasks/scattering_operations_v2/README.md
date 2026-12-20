@@ -4,7 +4,7 @@ Based on Stein et al., *Shaping contactless radiation forces through anomalous a
 
 One original paper-level design: 14 symbolic operations, three preparation branches, five source-reported experimental branches, four separately typed numerical-review branches, and one custody/evidence closeout. The paired static scene uses 11 original asset groups. These are design and finite synthetic bookkeeping artifacts; no hardware, physical simulation or scientific reproduction was performed.
 
-Physical execution remains disabled and HOLD_QUALIFICATION. Qualified fabrication, acoustic/electrical, optical/torsion, source-motion and containment services remain closed and unimplemented. Only supported protected specimen interfaces are described. No powered settings, exposure recipes, trajectories or manufacturing-ready geometry are supplied.
+Physical execution remains unimplemented. Reported dimensions, instrument model and experimental conditions are retained in source_evidence.json with their source scope. They are literature metadata; executable hardware settings, trajectories and manufacturing-ready geometry are not supplied.
 
 The source reviewer read and visually checked all eight main and eight supplement pages, including 152 table entries. Movies were fully decoded and visually sampled, not continuously watched or used as calibrated timing. Raw supporting data and full publication-update status have the explicit state recorded in provenance and source-update receipts.
 
@@ -18,4 +18,4 @@ Offline checks:
 
 The release receipt names exact task and scene hashes after review. No publisher document, image, video, raw data, source CAD or source code is included. All local tests are bounded checks, not proof of physical safety.
 
-Final task checks: 43 author methods, 70 independent methods and 84 structural assertions passed. The exact reviewed scene archive is pinned in paired_asset_reference.json. Archive and pair checks are recorded in detached release receipts.
+The orientation comparison accepts either acquisition order while retaining sample identity, separate mounting/calibration records and raw-data associations. The paired scene remains a static illustration; its archived reference is recorded in paired_asset_reference.json.

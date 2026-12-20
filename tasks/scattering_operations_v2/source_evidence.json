@@ -14,7 +14,7 @@
     "doi": "10.1038/s41467-022-34207-7",
     "official_record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9626492/"
   },
-  "parameter_policy": "Original source paraphrases and locators only; no powered settings, exposure recipe, physical acceptance constants or source-derived success thresholds.",
+  "parameter_policy": "Reported values retain their source scope; runtime settings and pass criteria require an explicit task configuration.",
   "facts": [
     {
       "id": "F01",
@@ -43,7 +43,23 @@
       "evidence_kind": "reported_experiment",
       "claim": "Metasurface 1 has 30 cells and a separately reported outer envelope. Metasurface 2 has 30 cells; Metasurface 3 deliberately has 20. Do not assign the first envelope to every design.",
       "locator": "MAIN p2 and p6; SI p5",
-      "numeric_values_policy": "Historical values remain in the separately reviewed source packet; not actor inputs or operating defaults."
+      "numeric_values_policy": "The M1 envelope does not specify M2 or M3.",
+      "reported_parameters": {
+        "unit_cells": {
+          "M1": 30,
+          "M2": 30,
+          "M3": 20
+        },
+        "outer_dimensions_mm": {
+          "M1": [
+            77.7,
+            20.2,
+            11.1
+          ],
+          "M2": null,
+          "M3": null
+        }
+      }
     },
     {
       "id": "F05",
@@ -51,7 +67,13 @@
       "evidence_kind": "reported_experiment",
       "claim": "The reported groove unit-cell dimensions and limit belong to the paper geometry, not a qualified fabrication or robot interface.",
       "locator": "MAIN p6; SI p4 Fig S4",
-      "numeric_values_policy": "Historical values remain in the separately reviewed source packet; not actor inputs or operating defaults."
+      "numeric_values_policy": "Unit-cell dimensions do not supply complete design-specific depth profiles.",
+      "reported_parameters": {
+        "u_mm": 0.45,
+        "v_mm": 0.407,
+        "cell_pitch_mm": 2.571,
+        "maximum_depth_mm": 9
+      }
     },
     {
       "id": "F06",
@@ -59,7 +81,15 @@
       "evidence_kind": "reported_experiment",
       "claim": "The pendulum uses a tungsten fiber, aluminum rod, counterweight, central mirror and screen camera. The reported sensitivity is not an independently verified calibration.",
       "locator": "MAIN p3 and p6; SI p2 Fig S1",
-      "numeric_values_policy": "Historical values remain in the separately reviewed source packet; not actor inputs or operating defaults."
+      "numeric_values_policy": "Reported apparatus values; the effective lever remains unresolved (C05).",
+      "reported_parameters": {
+        "tungsten_diameter_um": 75,
+        "tungsten_length_cm": 34,
+        "shear_modulus_GPa": 160,
+        "aluminum_rod_length_cm": 18,
+        "reported_sensitivity_N_per_rad": 1.63e-05,
+        "effective_lever_arm_m": null
+      }
     },
     {
       "id": "F07",
@@ -74,15 +104,34 @@
       "evidence_kind": "reported_experiment",
       "claim": "Reported acoustic actuation uses piezoelectric transducers and design-dependent source arrays. Nonuniform output and temporal changes motivated down-selection.",
       "locator": "MAIN p6 Methods",
-      "numeric_values_policy": "Historical values remain in the separately reviewed source packet; not actor inputs or operating defaults."
+      "numeric_values_policy": "Per-element selection and calibration remain unspecified.",
+      "reported_parameters": {
+        "transducer_model": "Manorshi MSO-A1620H",
+        "frequency_Hz": 20000,
+        "connection": "parallel"
+      }
     },
     {
       "id": "F09",
       "classification": "source_fact",
       "evidence_kind": "reported_experiment",
-      "claim": "Source conditions differ by experimental branch. These historical observations do not authorize or specify powered operation.",
+      "claim": "Experimental branches have different reported source conditions. Keep them separate from numerical configurations.",
       "locator": "MAIN p6 Methods",
-      "numeric_values_policy": "Historical values remain in the separately reviewed source packet; not actor inputs or operating defaults."
+      "numeric_values_policy": "Experimental and simulated separations differ for M2; voltage convention is unspecified.",
+      "reported_parameters": {
+        "supplied_voltage_V": {
+          "Fig2e": 12,
+          "Fig3d": 20,
+          "Fig4d": 20
+        },
+        "experimental_separation_m": 0.08,
+        "simulation_separation_m": {
+          "M1": 0.08,
+          "M2": 0.12,
+          "M3": 0.08
+        },
+        "voltage_convention": null
+      }
     },
     {
       "id": "F10",
@@ -209,5 +258,11 @@
       "claim": "Biology, medicine and robotic surgery occur as cited or prospective applications. The actual reported specimens in this paper are inert fabricated structures.",
       "locator": "MAIN pp1,5"
     }
-  ]
+  ],
+  "parameter_source": {
+    "url": "https://iliclab.org/assets/papers/2022_NatComms_Metasurface-Acoustic-Forces.pdf",
+    "locator": "MAIN pp2,6; Methods",
+    "kind": "author_hosted_published_article",
+    "runtime_defaults": false
+  }
 }
