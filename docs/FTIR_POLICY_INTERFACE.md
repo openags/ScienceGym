@@ -64,7 +64,7 @@ The runner processes policies sequentially. Each `episodes/LABEL/` contains link
 
 `summary.json` counts a pass only for exact native replay with a complete passing `physical.task_outcome`. It records failed checks or the error for each episode. A zero exit code means all episodes were scored. Read `passed` for task success. Missing evidence and recording errors earn no credit.
 
-Repeat the command to skip fully scored episodes and score completed recordings awaiting replay. The runner refuses changed comparison inputs and never resumes interrupted motion. Start a new output directory after a recording failure or when changing policies. The comparison records paths and entry-point hashes. Give changed weights, imported policy code or configuration a new label and directory because the runner does not hash entire model trees.
+Repeat the command to skip fully scored episodes and score completed recordings awaiting replay. The runner refuses changed comparison inputs and never resumes interrupted motion. Start a new output directory after a recording failure or when changing policies. The comparison records paths, entry-point hashes and the `native_chain_replay.py` source digest. Changing this replay implementation requires a new output directory. Give changed weights, imported policy code or configuration a new label and directory because the runner does not hash entire model trees.
 
 ## Embed the host loop
 

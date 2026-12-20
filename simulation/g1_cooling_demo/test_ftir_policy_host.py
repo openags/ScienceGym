@@ -17,7 +17,7 @@ import evaluate_ftir_policies as batch
 
 
 class ComparisonTest(unittest.TestCase):
-    def test_shared_inputs_failures_and_changed_budget(self):
+    def test_shared_inputs_failures_and_changed_budget_or_scorer(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             public = root/'actor_bundle/model'
@@ -42,6 +42,12 @@ class ComparisonTest(unittest.TestCase):
                 self.assertEqual((summary['processed'],summary['scored'],summary['passed']),(2,1,0))
                 self.assertIn('late response',summary['policies']['a']['failure'])
                 self.assertEqual([c.args[1] for c in attempt.call_args_list],list(policies.values()))
+                scorer = root/'scorer.py'
+                scorer.write_text('# different scoring rules')
+                with patch.object(batch.native_chain_replay,'__file__',str(scorer)):
+                    with self.assertRaisesRegex(ValueError,'Inputs changed'):
+                        batch.compare(args,policies)
+                self.assertEqual(attempt.call_count,2)
                 args.budget_s=.003
                 with self.assertRaisesRegex(ValueError,'Inputs changed'):
                     batch.compare(args,policies)

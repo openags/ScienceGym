@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+import native_chain_replay
 from native_chain_replay import episode_budget_steps, replay, sha
 from run_ftir_policy import private_cache, run
 
@@ -88,6 +89,7 @@ def compare(args, policies):
                   laboratory=sha(args.prepared/'laboratory_import.json'), instrument=sha(stage),
                   setup=sha(setup), public=str(args.public), public_xml=sha(args.public/'world.xml'),
                   isolation=sha(args.public.parents[1]/'actor_isolation.json'),
+                  replay_source=sha(Path(native_chain_replay.__file__)),
                   policies={k: [str(v), sha(v/'main.py')] for k,v in policies.items()})
     path = args.output/'comparison.json'
     if path.exists():
