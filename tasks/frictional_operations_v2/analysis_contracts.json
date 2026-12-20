@@ -1,6 +1,33 @@
 {
   "implemented_analysis": "Validation of IDs, hashes and metrology-reference associations only",
   "numerical_morphometry_implemented": false,
+  "figure_2_comparison": {
+    "branch_id": "B02",
+    "source_locator": "MAIN p3 Fig. 2a-e and caption, F07; normalized filling fraction per F05",
+    "shared_source_conditions": {
+      "air_reservoir_ml": 30,
+      "pump_rate_ml_per_min": 0.02
+    },
+    "roles": {
+      "low_filling_comparison": {
+        "normalized_phi": 0.23,
+        "panels": {"2a": "morphology"}
+      },
+      "high_filling_comparison": {
+        "normalized_phi": 0.58,
+        "panels": {
+          "2b": "morphology",
+          "2c": "gas_pressure",
+          "2d": "invaded_volume",
+          "2e": "invaded_volume_time_derivative"
+        }
+      }
+    },
+    "source_event_scope": "Panels 2c-e describe bubbles labelled 1 through 7 in panel 2b. Their numbers identify events in the published example. A new run may have any event count.",
+    "handoff": "R08 links panel targets by R05 run ID and the R01 condition role. Compare pressure and image-derived quantities on that run's clock. The source values are references only. Figure 3a uses a separate B03 sweep at 0.03 ml/min.",
+    "unknown_refs": ["U08", "U09", "U10", "U11"],
+    "unreported": "Raw frame and DAQ sample IDs, exact clock alignment, event boundaries and derivative estimator settings remain unresolved."
+  },
   "required_future_metadata": [
     "pixel/cell transform",
     "scale/perspective/exposure/cadence/dropped-frame record",

@@ -60,6 +60,7 @@ class EvidenceLedger:
     """
     def __init__(self,root,campaign_id,epoch,plan,trusted_receipts):
         token(campaign_id);token(epoch);self._ops,self._semantic=load_contract(root)
+        self._figure2=json.loads((Path(root)/'analysis_contracts.json').read_text())['figure_2_comparison']['roles']
         self._plan=json.loads(canonical(plan));self._validate_plan();self._campaign=campaign_id;self._epoch=epoch
         require(type(trusted_receipts) is dict,'Evaluator receipt map required');self._receipts=json.loads(canonical(trusted_receipts))
         for key,row in self._receipts.items():token(key);require(type(row) is dict and row.get('receipt_id')==key,'Receipt identity mismatch')
@@ -187,6 +188,11 @@ class EvidenceLedger:
         exact(p,('runs',));nonempty(p['runs']);unique(p['runs'],'condition_id');unique(p['runs'],'run_id');preps={x['condition_id']:x for x in self._accepted('R03')['preparations']};instruments=self._accepted('R04')
         expected={x['condition_id'] for x in self._plan['condition_plan'] if x['branch_id'] in branches};require({x['condition_id'] for x in p['runs']}==expected,'Run scope must match frozen condition plan')
         previous=[x for stage in ['R05','R06','R07'] if stage in self._done and self._done[stage]['digital_status']=='ACCEPTED' for x in self._done[stage]['receipt']['payload']['runs']]
+        combined=previous+p['runs']
+        unique(combined,'observed_condition_receipt_id')
+        observations={run['observed_condition_receipt_id'] for run in combined}
+        require(all(run['requested_condition_receipt_id'] not in observations for run in combined),
+                'Requested and independently observed condition receipts must be distinct')
         seen_raw={x[f]['raw_evidence_id'] for x in previous for f in ('pressure_raw','image_raw')};seen_states={x['spent_state_id'] for x in previous}|{prep[k] for prep in preps.values() for k in ('loaded_state_id','settled_state_id','aliquot_id','independent_preparation_id')};seen_hashes={x[f]['sha256'] for x in previous for f in ('pressure_raw','image_raw')};seen_run={x['run_id'] for stage in ['R05','R06','R07'] if stage in self._done and self._done[stage]['digital_status']=='ACCEPTED' for x in self._done[stage]['receipt']['payload']['runs']}
         for row in p['runs']:
             exact(row,('run_id','condition_id','branch_id','settled_state_id','spent_state_id','cell_id','instrument_config_id','calibration_id','clock_map_id','service_job_id','requested_condition_receipt_id','observed_condition_receipt_id','pressure_raw','image_raw','quality_receipt_id','conflict_disposition_id','scientific_outcome'))
@@ -194,7 +200,6 @@ class EvidenceLedger:
             require(row['branch_id']==prep['branch_id'] and row['settled_state_id']==prep['settled_state_id'] and row['cell_id']==prep['cell_id'],'Run state/condition lineage mismatch')
             require(row['spent_state_id']!=row['settled_state_id'],'Displacement needs new state');require(row['run_id'] not in seen_run,'Run identity replay');require(row['spent_state_id'] not in seen_states,'Spent state replay');seen_states.add(row['spent_state_id'])
             for key in ('instrument_config_id','calibration_id','clock_map_id'):require(row[key]==instruments[key],'Cross-device configuration mismatch')
-            require(row['requested_condition_receipt_id']!=row['observed_condition_receipt_id'],'Requested and independently observed condition receipts must be distinct')
             require(row['scientific_outcome']=='not_assessed','Contract does not certify morphology or scientific outcome')
             for field,modality in [('pressure_raw','pressure'),('image_raw','image')]:
                 raw=row[field];exact(raw,('raw_evidence_id','sha256','modality','run_id','clock_map_id','origin','raw_acquisition','units','record_kind'));ids(raw,('raw_evidence_id','run_id','clock_map_id'));sha(raw['sha256'])
@@ -209,7 +214,11 @@ class EvidenceLedger:
     def _R07(self,p,r):self._run_route(p,r,('B06','B07'))
     def _runs(self):return [x for s in ('R05','R06','R07') for x in self._accepted(s)['runs']]
     def _R08(self,p,r):
-        exact(p,('derived_records',));nonempty(p['derived_records']);unique(p['derived_records'],'run_id');unique(p['derived_records'],'derived_evidence_id');runs={x['run_id']:x for x in self._runs()};require({x['run_id'] for x in p['derived_records']}==set(runs),'Derived scope mismatch')
+        exact(p,('derived_records','figure_2_links'));nonempty(p['derived_records']);unique(p['derived_records'],'run_id');unique(p['derived_records'],'derived_evidence_id');runs={x['run_id']:x for x in self._runs()};require({x['run_id'] for x in p['derived_records']}==set(runs),'Derived scope mismatch')
+        roles={c['condition_id']:c['condition_role'] for c in self._plan['condition_plan'] if c['branch_id']=='B02'}
+        targets={rid:self._figure2[roles[run['condition_id']]]['panels']
+                 for rid,run in runs.items() if run['branch_id']=='B02'}
+        require(p['figure_2_links']==targets,'Figure 2 references must follow the low/high run lineage')
         for row in p['derived_records']:
             exact(row,('derived_evidence_id','run_id','raw_hashes','analysis_policy_id','analysis_version_id','segmentation_receipt_id','area_perimeter_definition_id','geometry_model_id','derivative_estimator_id','uncertainty_receipt_id','clock_map_id','metrics_generated','source_plot_used_as_raw'))
             ids(row,tuple(k for k in row if k not in ('raw_hashes','metrics_generated','source_plot_used_as_raw')));run=runs[row['run_id']]

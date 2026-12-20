@@ -55,7 +55,9 @@ def make_fixture(held=()):
     derived=[]
     for rr in allruns:
         n=rr['run_id'];derived.append({'derived_evidence_id':'DERIVED_'+n,'run_id':n,'raw_hashes':{f:rr[f]['sha256'] for f in ('pressure_raw','image_raw')},'analysis_policy_id':plan['analysis_policy_id'],'analysis_version_id':'ANALYSIS_V1','segmentation_receipt_id':'SEG_'+n,'area_perimeter_definition_id':'AS_DEFINITION','geometry_model_id':'AREA_VOLUME_QUALIFICATION','derivative_estimator_id':'DERIVATIVE_QUALIFICATION','uncertainty_receipt_id':'UNCERT_'+n,'clock_map_id':instr['clock_map_id'],'metrics_generated':False,'source_plot_used_as_raw':False})
-    add('R08',{'derived_records':derived})
+    links={'RUN_CON_LOW':{'2a':'morphology'},
+           'RUN_CON_HIGH':{'2b':'morphology','2c':'gas_pressure','2d':'invaded_volume','2e':'invaded_volume_time_derivative'}}
+    add('R08',{'derived_records':derived,'figure_2_links':links})
     scopes={'CR01':['B02'],'CR02':['B03'],'CR03':['B05'],'CR04':['B06'],'CR05':['B02','B03','B05','B06','B07'],'CR06':[],'CR07':[],'CR08':[],'CR09':[]}
     evidence={'CR01':'matched_low_rate_conditions','CR02':'sparse_sweep_conditions','CR03':'rate_sweep_conditions','CR04':'paired_viscosity_conditions','CR05':'cell_compliance_qualification','CR06':'replicate_sd_n_unknown','CR07':'within_pattern_width_samples','CR08':'within_run_bubble_events','CR09':'parameter_sensitivity'}
     links={cid:{'review_receipt_id':'REVIEW_'+cid,'condition_ids':sorted(x['condition_id'] for x in conditions if x['branch_id'] in scopes[cid]),'evidence_kind':evidence[cid],'new_measurement':False} for cid in scopes}

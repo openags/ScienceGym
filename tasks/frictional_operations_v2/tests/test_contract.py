@@ -58,6 +58,23 @@ class ContractTests(unittest.TestCase):
     def test_cross_route_raw_id_reuse(self):self.reject('REC_R06',lambda r:r['payload']['runs'][0]['image_raw'].update(raw_evidence_id=self.receipts['REC_R05']['payload']['runs'][0]['image_raw']['raw_evidence_id']))
     def test_changed_analysis_policy(self):self.reject('REC_R08',lambda r:r['payload']['derived_records'][0].update(analysis_policy_id='OTHER_POLICY'))
     def test_raw_lineage(self):self.reject('REC_R08',lambda r:r['payload']['derived_records'][0]['raw_hashes'].update(image_raw='0'*64))
+    def test_low_and_high_cannot_share_observation(self):
+        def reuse(receipt):
+            low,high,_=receipt['payload']['runs']
+            high['observed_condition_receipt_id']=low['observed_condition_receipt_id']
+        self.reject('REC_R05',reuse)
+    def test_sweep_cannot_reuse_low_rate_request_as_observation(self):
+        request=self.receipts['REC_R05']['payload']['runs'][0]['requested_condition_receipt_id']
+        self.reject('REC_R06',lambda r:r['payload']['runs'][0].update(observed_condition_receipt_id=request))
+    def test_event_series_cannot_move_to_low_filling(self):
+        def swap(receipt):
+            links=receipt['payload']['figure_2_links']
+            links['RUN_CON_LOW']['2c']=links['RUN_CON_HIGH'].pop('2c')
+        self.reject('REC_R08',swap)
+    def test_panel_linkage_independent_of_analysis_order(self):
+        self.receipts['REC_R08']['payload']['derived_records'].reverse()
+        ledger,action=self.before('REC_R08')
+        ledger.propose(action)
     def test_pseudoreplication(self):self.reject('REC_R09',lambda r:r['payload'].update(within_image_samples_are_repeats=True))
     def test_sparse_negative(self):self.reject('REC_R09',lambda r:r['payload'].update(missing_grid_cells_are_negative=True))
     def test_sensitivity_not_ci(self):self.reject('REC_R09',lambda r:r['payload'].update(parameter_sensitivity_is_confidence_interval=True))
