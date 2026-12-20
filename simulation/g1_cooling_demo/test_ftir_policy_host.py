@@ -13,6 +13,105 @@ import mujoco
 import numpy as np
 
 import run_ftir_policy as host
+import evaluate_ftir_policies as batch
+
+
+class ComparisonTest(unittest.TestCase):
+    def test_shared_inputs_failures_and_changed_budget(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            public = root/'actor_bundle/model'
+            public.mkdir(parents=True)
+            stage = root/'placement/stage78'
+            stage.mkdir(parents=True)
+            for path in (root/'contract.json', root/'world.xml', root/'laboratory_import.json',
+                         stage/'contract.json', stage/'prepared_setup_review.json',
+                         public/'world.xml', root/'actor_isolation.json'):
+                path.write_text('{}')
+            policies = {name: root/name for name in ('a','b')}
+            for folder in policies.values():
+                folder.mkdir()
+                (folder/'main.py').write_text('# fixture')
+            args = SimpleNamespace(prepared=root, public=public, output=root, model_cache=root/'models',
+                                   budget_s=.002, response_timeout_s=1., instrument_contract=None, setup=None)
+            with patch.object(batch,'episode',side_effect=[TimeoutError('late response'),
+                    dict(scored=True,passed=False,failure='not withdrawn')]) as attempt:
+                with patch('sys.stdout',io.StringIO()):
+                    batch.compare(args,policies)
+                summary = json.loads((root/'summary.json').read_bytes())
+                self.assertEqual((summary['processed'],summary['scored'],summary['passed']),(2,1,0))
+                self.assertIn('late response',summary['policies']['a']['failure'])
+                self.assertEqual([c.args[1] for c in attempt.call_args_list],list(policies.values()))
+                args.budget_s=.003
+                with self.assertRaisesRegex(ValueError,'Inputs changed'):
+                    batch.compare(args,policies)
+                self.assertEqual(attempt.call_count,2)
+
+    def test_stopped_native_episode_without_task_evidence_fails(self):
+        from test_ftir_process import PolicyRecordingTest
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            policy = root/'actor'
+            policy.mkdir()
+            (policy/'main.py').write_text('# fixture')
+            args = SimpleNamespace(prepared=root, model_cache=root/'models', budget_s=.002,
+                                   instrument_contract=None, setup=None)
+            recorder = PolicyRecordingTest().recorder(root)
+            recorder.meta['policy_interface'] = dict(entry_sha256=batch.sha(policy/'main.py'),
+                                                      public_xml_sha256='fixture')
+            recorder.policy_step(np.zeros(43))
+            recorder.finish(model_cache=args.model_cache)
+            batch.save(root/'policy_record.json', dict(recorded=True, termination='policy_stop',
+                       native_steps=80, mjb_sha256=recorder.meta['mjb_sha256']))
+            config = dict(contract=batch.sha(root/'contract.json'), world=batch.sha(root/'world.xml'),
+                          public_xml='fixture', steps=160)
+            outcome = batch.episode(root, policy, args, config)
+            self.assertTrue(json.loads((root/'result.json').read_bytes())['native_replay_exact'])
+            self.assertEqual(outcome['native_steps'], 80)
+            self.assertEqual(outcome['termination'], 'policy_stop')
+            self.assertFalse(outcome['passed'])
+            self.assertFalse(outcome['scored'])
+            self.assertIn('missing_task_evidence', outcome['failure'])
+
+    def test_only_task_outcome_scores_and_finished_replay_is_reused(self):
+        with TemporaryDirectory() as tmp:
+            from zipfile import ZipFile
+            root = Path(tmp)
+            (root/'main.py').write_text('# fixture')
+            config = dict(contract='contract', world='scene', public_xml='public', steps=160)
+            archive = root/'native_chain.zip'
+            with ZipFile(archive,'w') as z:
+                z.writestr('metadata.json', json.dumps(dict(steps=80, episode_budget_steps=160,
+                    contract_sha256='contract', world_sha256='scene', mjb_sha256='model',
+                    policy_interface=dict(entry_sha256=batch.sha(root/'main.py'), public_xml_sha256='public'))))
+            batch.save(root/'policy_record.json',dict(recorded=True, native_steps=80,
+                       termination='policy_stop', mjb_sha256='model'))
+            task = dict(native_steps=80, incomplete=False, passed=False, failure=None,
+                        checks=dict(linked_measurement=False))
+            report = dict(steps=80, device_updates=80, source_sha256=batch.sha(archive),
+                          native_replay_exact=True, physical=dict(task_outcome=task, reference_demo=dict(passed=True)))
+            batch.save(root/'result.json',report)
+            with patch.object(batch,'run') as run, patch.object(batch,'replay') as replay:
+                result = batch.episode(root,root,None,config)
+                self.assertTrue(result['scored'])
+                self.assertEqual(result['failure'],'linked_measurement')
+                self.assertFalse(result['passed'])
+                run.assert_not_called()
+                replay.assert_not_called()
+            task.update(passed=True,checks=dict(linked_measurement=True))
+            report['physical'].pop('reference_demo')
+            self.assertTrue(batch.score(report,batch.sha(archive),80)['passed'])
+            with self.assertRaises(ValueError):
+                batch.episode(root,root,None,dict(config,steps=240))
+            (root/'main.py').write_text('# changed')
+            with self.assertRaises(ValueError):
+                batch.episode(root,root,None,config)
+
+    def test_existing_interrupted_directory_is_not_restarted(self):
+        with TemporaryDirectory() as tmp, patch.object(batch,'run') as run:
+            with self.assertRaisesRegex(ValueError, 'Interrupted recording'):
+                batch.episode(Path(tmp),None,None,None)
+            run.assert_not_called()
 
 
 class CacheTest(unittest.TestCase):

@@ -126,7 +126,8 @@ def run(root, policy, public, budget_s, response_timeout_s, *, model_cache=None)
     ticks = episode_budget_steps(contract,budget_s)//80
     if ticks<1 or sha(root/'world.xml')!=contract['model_sha256']:
         raise ValueError('Missing control interval or mismatched plant')
-    model = mujoco.MjModel.from_xml_path(str(root/'world.xml'))
+    # In a comparison, resolve mesh paths against the shared prepared XML.
+    model = mujoco.MjModel.from_xml_path(str((root/'world.xml').resolve()))
     sensors = Sensors(model)
     command = actor_command(policy,public,contract,sensors)
     data = mujoco.MjData(model)

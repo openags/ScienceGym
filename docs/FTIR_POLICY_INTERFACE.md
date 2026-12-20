@@ -50,6 +50,22 @@ The host defaults to `ROOT/../native_models`. Keep this private directory outsid
 
 `policy_record.json` gives the recording status, cache path and model digest. Run the scoring command below after recording. Use the same simulation budget, response timeout, prepared public model and sensor schedule for each compared policy.
 
+## Compare external policies
+
+On Linux, use a private external output directory and a unique label for each policy version. Each policy receives one fresh episode with the same prepared scene, public model, sensor schedule, simulated time budget and response timeout. Policies choose their own actions and stopping time.
+
+```sh
+python -B evaluate_ftir_policies.py "$ROOT" "$PUBLIC_MODEL_DIR" "$OUTPUT_DIR" \
+  --policy baseline-v1 "$BASELINE_DIR" --policy candidate-v2 "$CANDIDATE_DIR" \
+  --budget-s "$BUDGET_S" --response-timeout-s 10 --model-cache "$MODEL_CACHE"
+```
+
+The runner processes policies sequentially. Each `episodes/LABEL/` contains links to the prepared XML and contract, a recording receipt and, after successful recording and replay, `native_chain.zip` and `result.json`. Keep the prepared inputs and shared model cache available. The optional `--instrument-contract` and `--setup` apply to every policy.
+
+`summary.json` counts a pass only for exact native replay with a complete passing `physical.task_outcome`. It records failed checks or the error for each episode. A zero exit code means all episodes were scored. Read `passed` for task success. Missing evidence and recording errors earn no credit.
+
+Repeat the command to skip fully scored episodes and score completed recordings awaiting replay. The runner refuses changed comparison inputs and never resumes interrupted motion. Start a new output directory after a recording failure or when changing policies. The comparison records paths and entry-point hashes. Give changed weights, imported policy code or configuration a new label and directory because the runner does not hash entire model trees.
+
 ## Embed the host loop
 
 The host sets `budget_s` in whole milliseconds before recording. Use the same value for replay. If the task contract already defines `episode_budget_s`, both calls can use that default. The reference controller's initial segment limit `duration_limit_s` applies only to that segment.
