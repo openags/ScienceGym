@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Scientific papers describe experiments at a level that presumes human expertise in handling specimens, selecting fixtures and operating instruments. ScienceGym turns these descriptions into structured tasks and simulated laboratories through two cooperating groups of agents. Experiment builders reconstruct source-linked procedures, mechanical interfaces and acceptance conditions. Research agents develop and execute policies, returning task and model defects to the builders. The benchmark is therefore an output of the construction process as well as a setting for policy evaluation. The collection comprises 44 static task families and 49 commercial instrument reconstructions. Of these instruments, 40 have mechanical models that can be loaded into a robot scene. A continuous 12-stage FTIR procedure, motivated by Bhatia et al.~\cite{bhatia2018cooling}, provides the embodied evaluation case for a Unitree G1 with two Dex3 hands. It combines tool use, specimen turnover, reference exchange, acquisition requests and apparatus restoration in one evolving physical state. We distinguish source fidelity, mechanical function and complete execution, with two independent starts and dynamics replay required for the final endpoint.
+Scientific papers describe experiments at a level that presumes human expertise in handling specimens, selecting fixtures and operating instruments. ScienceGym turns these descriptions into structured tasks and simulated laboratories through two cooperating groups of agents. Experiment builders reconstruct source-linked procedures, mechanical interfaces and acceptance conditions. Research agents develop and execute policies, returning task and model defects to the builders. The benchmark is therefore an output of the construction process as well as a setting for policy evaluation. The collection comprises 44 static task families and 49 commercial instrument reconstructions. Of these instruments, 41 have mechanical models that can be loaded into a robot scene. A continuous 12-stage FTIR procedure, motivated by Bhatia et al.~\cite{bhatia2018cooling}, provides the embodied evaluation case for a Unitree G1 with two Dex3 hands. It combines tool use, specimen turnover, reference exchange, acquisition requests and apparatus restoration in one evolving physical state. We distinguish source fidelity, mechanical function and complete execution, with two independent starts and dynamics replay required for the final endpoint.
 \end{abstract}
 
 \section{Introduction}
@@ -65,7 +65,7 @@ Paired human review is pending. The protocol calls for two reviewers to identify
 We also examine implicit handling and control requirements separately, measure the fraction of unknowns explicitly preserved, and divide unsupported additions by the total number of assessed items. We compare variants within paper so a long operation inventory cannot dominate the estimate. The scoring protocol uses paper-level bootstrap intervals and an exact paired sign-flip test. With eight pairs, we treat uncertainty and individual disagreements as important parts of the comparison.
 
 \section{Commercial instrument interfaces}
-The library contains 49 exterior reconstructions of named commercial instruments. For 40 of them, a shared scene loader imports an instrument-specific mechanical model. We count an instrument once, regardless of the number of joints, sample positions or removable parts. This count measures implemented mechanical interfaces. Task completion requires a separate execution test.
+The library contains 49 exterior reconstructions of named commercial instruments. For 41 of them, a shared scene loader imports an instrument-specific mechanical model. We count an instrument once, regardless of the number of joints, sample positions or removable parts. This count measures implemented mechanical interfaces. Task completion requires a separate execution test.
 
 We tie each reconstruction to a model and configuration. Manufacturer dimensions establish scale, photographs locate visible controls, and operating instructions determine which parts a user moves and which the instrument drives. For missing dimensions we record estimates separately. We use a common metric coordinate system with the instrument facing negative $y$ and height along positive $z$. Rendering and collision geometry serve different purposes. A labelled panel can help identify a switch, while a separate contact surface defines where force can act.
 
@@ -77,6 +77,8 @@ The scene compiler uses the local height of the instrument base to align it with
 A specimen record can select a specific vessel, such as a Malvern DTS0012 cuvette or a Magritek Spinsolve tube and holder. The compiler loads the vessel as a separate rigid body with its own contact geometry, empty mass, centre of mass and inertia. This allows a test to distinguish a vessel supported by its seat from one held above it by a gripper.
 
 \paragraph{Examples of mechanical interfaces.} In the MTI MSK-AFA-III reconstruction~\cite{mti}, a guided bar pushes a removable applicator across a fixed table. Retraction should separate the bar from the applicator. A shared translation joint would force both parts to return together. In the BioTek Synergy H1 reconstruction, the robotic interface drawing defines the orientation and exposed position of the microplate nest~\cite{h1}. The carrier is held at the ejected endpoint for tests of plate seating and removal. This test covers the load-bearing perimeter and available clearance. The powered ejection sequence requires a separate drive model.
+
+In the Thermo Scientific K-Alpha model, the automatic lid remains open above the vented load lock~\cite{kalpha}. The empty sample tray and stage form one free body. In a component test, we applied bounded forces and torques to lift the assembly, withdraw it by 170\,mm and return it against three locating pins. The seat supported 2.207\,N after release. We verified that the scene loads with G1 and both Dex3 hands. The robot has yet to perform this exchange.
 
 \section{Continuous FTIR evaluation}
 \paragraph{Scope and provenance.}
@@ -130,11 +132,12 @@ The primary endpoint requires two independently started, complete executions wit
 \end{table}
 }{}
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem{bhatia2018cooling} B. Bhatia et al. Passive directional sub-ambient daytime radiative cooling. \emph{Nature Communications} \textbf{9}, 5001 (2018). \href{https://doi.org/10.1038/s41467-018-07293-9}{doi:10.1038/s41467-018-07293-9}.
 \bibitem{todorov2012mujoco} E. Todorov, T. Erez and Y. Tassa. MuJoCo: A physics engine for model-based control. \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems}, 5026--5033 (2012).
 \bibitem{mti} MTI Corporation. \href{https://mtixtl.com/products/msk-afa-iii}{MSK-AFA-III}, top-heater configuration, product dimensions and open-hood photograph.
 \bibitem{h1} BioTek Instruments. \href{https://tzabam-lifesciences.huji.ac.il/sites/default/files/tzabam_lifesciences/files/synergy_h1_user_manual_sd-xb000426.pdf}{\emph{Synergy H1 User Manual}}, Appendix C, Figs. C-1 and C-3.
+\bibitem{kalpha} Thermo Scientific. \href{https://assets.thermofisher.com/TFS-Assets/CAD/Application-Notes/D16110~.pdf}{\emph{K-Alpha: A New Concept in XPS}}, p. 2. Princeton University. \href{https://iac.princeton.edu/manuals/Thermo\%20K-alpha\%20XPS_2017_03.pdf}{\emph{Thermo K-Alpha XPS Standard Operating Procedure}}, pp. 1, 3--4.
 \bibitem{nicolet} Thermo Fisher Scientific. \href{https://knowledge1.thermofisher.com/@api/deki/files/4426/269-155800_-_Nicolet_FT-IR_User_Guide.pdf?revision=1}{\emph{Nicolet FT-IR User Guide}}, pp. 52--53.
 \bibitem{pike} PIKE Technologies. \href{https://www.piketech.com/files/user-manuals/MidIntegratIRwDTGSManual.pdf}{\emph{Mid-IR IntegratIR with DTGS Detector}}, pp. 4--5.
 \end{thebibliography}

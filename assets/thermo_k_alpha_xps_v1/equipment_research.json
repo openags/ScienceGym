@@ -23,13 +23,13 @@
       "url": "https://assets.thermofisher.com/TFS-Assets/CAD/Application-Notes/D16110~.pdf",
       "sha256": "8aaf15813c75101acb9859ddf85031b0facb2fab18ef52e2a4a3acb761c50e5d",
       "pages": "1-2",
-      "evidence": "Fig. 1 cabinet and loader. Fig. 4-5 holder and clips. Sample limits, automatic closure and transfer."
+      "evidence": "Fig. 1 cabinet and loader. Figs. 4–5 show the indexed 3 by 3 plate, stepped stage and copper-coloured clips. Sample limits apply to the sample only. Closure, pumping and transfer are automatic."
     },
     {
       "url": "https://iac.princeton.edu/manuals/Thermo%20K-alpha%20XPS_2017_03.pdf",
       "sha256": "a14a3afb9a9a5288b6785303f4980748e7d085a806733d16d75fe00ea0a35e33",
       "pages": "1, 3-4",
-      "evidence": "Pins, status lights, software controls, holder and open lid photo."
+      "evidence": "Quick guide, steps 2–4 and 9–10. Load the assembled stage level against the locating pins. Section 3 and the p.4 photograph show A toward the analysis chamber. Status lights, software controls and open lid."
     },
     {
       "url": "https://www.thermofisher.com/us/en/home/electron-microscopy/products/xps-instruments/instruments/k-alpha.html",
@@ -43,11 +43,51 @@
       "pump",
       "transfer"
     ],
-    "sample_port": "Empty estimated holder rest. Load from front, then descend locally.",
-    "lid": "Automatic, no manual grasp target."
+    "sample_port": "Start vented and open, holder seated. Lift past pins, then withdraw horizontally toward the front below the canopy. Reverse to reload. Seat level against rear and right pins with A toward the column (+X).",
+    "lid": "Automatic lid parked open in the operation model. Static GLB shows the closed state.",
+    "holder": "One six-degree-of-freedom rigid body including stage, empty indexed plate and stationary clips. No magnetic attraction, springs or latching constraints.",
+    "installation": "Floor-standing cabinet. The loader uses the estimated envelope as its physical scene size. Manufacturer overall dimensions are unverified."
   },
   "limitations": [
     "Chassis, hinges, 92 degree travel, disc finish, indicator layout, seal outline, pin positions and holder support are approximations.",
-    "Removable holder, sample clips and actuator dynamics omitted. No radiation, vacuum or interlock simulation."
-  ]
+    "Only exchange of the empty holder assembly in an open load lock is modeled. Recess markings and clips are fixed details. No separate plate fastening, clip operation, chamber transfer, radiation, vacuum or interlock simulation."
+  ],
+  "support_surface": "floor",
+  "mechanical_estimates": {
+    "base_mm": [
+      67,
+      67,
+      5
+    ],
+    "plate_mm": [
+      66,
+      66,
+      2
+    ],
+    "stage_and_plate_height_mm": 15,
+    "pins_xy_mm": [
+      [
+        -19,
+        35
+      ],
+      [
+        19,
+        35
+      ],
+      [
+        35,
+        -13
+      ]
+    ],
+    "pin_diameter_mm": 3,
+    "pin_height_above_seat_mm": 5,
+    "empty_carrier_mass_kg": 0.225,
+    "inertia_diagonal_kg_m2": [
+      8.9e-05,
+      8.9e-05,
+      0.00017
+    ],
+    "sliding_friction": 0.35,
+    "open_angle_deg": 92
+  }
 }

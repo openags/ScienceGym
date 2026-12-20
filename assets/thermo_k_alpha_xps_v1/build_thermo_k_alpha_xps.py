@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -448,7 +449,7 @@ label("model","K-Alpha",(-.074,-.2705,.541),.028,blue)
 for i in range(4):
     cyl(f"status_lens_{i}",.003,.001,(X-.018+.012*i,-.2704,.307),green,rot=F,role="indicator")
 
-# Removable holder absent. Rest, locating pins and seal on the fixed deck.
+# Locating pins and the seal stay on the fixed deck.
 cyl("load_lock_base",.080,.006,(X,Y,.072),silver,64)
 make_ring("seal",.071,.075,.001,(X,Y,.0755),black,64)
 box("holder_rest",(.067,.067,.004),(X,Y,.077),seat,.0006)
@@ -470,6 +471,46 @@ box("lid_bridge",(.025,.094,.012),(X+.069,Y,.103),steel,group="door")
 cyl("cover",.076,.007,(X,Y,.1055),steel,72,group="door")
 cyl("inspection_disc",.043,.001,(X,Y,.1095),charcoal,64,group="door")
 make_ring("bezel",.043,.046,.002,(X,Y,.110),silver,64,group="door")
+
+# The stage and plate travel together here. Thermo Fig. 4 shows a 3x3
+# indexed platen, a stepped lower body and strip clips on opposite edges.
+# The SOP p.4 photo places A at the back right, facing the column (+X).
+brass = make_material("carrier_base", (.69,.51,.29), metallic=.77, roughness=.35)
+copper = make_material("carrier_straps", (.81,.53,.33), metallic=.77, roughness=.3)
+carrier_parts = []
+def carrier_box(name, size, center, mat, bevel=.0002):
+    pos = SAMPLE_PORT + Vector(center)
+    obj = box(name, size, pos, mat, bevel=bevel, group="holder")
+    carrier_parts.append((name, size, center))
+    return obj
+
+carrier_box("carrier_foot", (.067,.067,.005), (0,0,.0025), brass)
+carrier_box("carrier_web", (.043,.065,.004), (0,0,.007), brass)
+carrier_box("stage_block", (.066,.062,.004), (0,0,.011), seat)
+carrier_box("indexed_plate", (.066,.066,.002), (0,0,.014), silver)
+for sign in (-1,1):
+    carrier_box(f"rail_{sign}",(.009,.067,.002),(.027*sign,0,.006),brass)
+    for axis in (0,1):
+        size = [.066,.066,.00002]
+        size[axis] = .00013
+        point = [X,Y,.09402]
+        point[axis] += .011*sign
+        box("division",size,point,seat,0,group="holder")
+    for end in (-1,1):
+        carrier_box(f"clip_{sign}_{end}",(.002,.017,.0007),
+                    (.032*sign,.012*end,.01535),copper,.00008)
+        cyl("strap_head",.00072,.00016,(X+.032*sign,Y+.012*end,.09478),steel,16,group="holder")
+for row in range(3):
+    for col in range(3):
+        x,y = X+.022*(1-row), Y+.022*(1-col)
+        letter = "ABCDEFGHI"[3*row+col]
+        label("index_"+letter,letter,(x+.006,y+.006,.09404),.0027,black,
+              rot=(0,0,-math.pi/2),extrude=.000018,group="holder")
+        box("index_x",(.012,.00016,.00002),(x,y,.09402),seat,0,group="holder")
+        box("index_y",(.00016,.012,.00002),(x,y,.09402),seat,0,group="holder")
+        for dx,dy in [(-1,-1),(-1,1),(1,-1),(1,1)]:
+            cyl("recess_mark",.00087,.00003,(x+.008*dx,y+.008*dy,.09402),
+                black,16,0,group="holder")
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -589,7 +630,10 @@ def _export_group_objs(
 
 
 static_subs, s_min, s_max = _export_group_objs(
-    STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
+    [o for o in STATIC_PARTS if o["part_group"] != "holder"], "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
+)
+holder_subs, _, _ = _export_group_objs(
+    [o for o in STATIC_PARTS if o["part_group"] == "holder"], "holder", SAMPLE_PORT, 1., HUB_EXPORT_DIR
 )
 # CRITICAL: door_m*.obj vertices authored strictly in lid_body local frame relative to HINGE_ORIGIN!
 door_subs, d_min, d_max = _export_group_objs(
@@ -643,12 +687,75 @@ for i,length in enumerate(TARGET_SIZE):
     extrema=[s_min[i], s_max[i], d_min[i]+HINGE_ORIGIN[i],d_max[i]+HINGE_ORIGIN[i]]
     if abs(max(extrema)-min(extrema)-length)>2e-6:
         raise ValueError(f"Assembly bounds mismatch: {extrema}")
+def export_operation_model():
+    """Vented loading state. Only the complete carrier is moved by hand."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="xps_spectrometer")
+    add(model,"compiler",angle="radian")
+    add(model,"option",integrator="implicitfast",timestep=".0002",cone="elliptic")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    housing = add(world,"body",name="instrument")
+    lid = add(housing,"body",name="automatic_lid_open",pos=vec(HINGE_ORIGIN),
+              axisangle=vec([*HINGE_AXIS,HINGE_OPEN_RAD]))
+    holder = add(world,"body",name="holder",pos=vec((X,Y,.079)))
+    add(holder,"freejoint",name="holder_free")
+    add(holder,"inertial",mass=".225",pos="0 0 .007",diaginertia=".000089 .000089 .00017")
+    for body, items in [(housing,static_subs),(lid,door_subs),(holder,holder_subs)]:
+        for item in items:
+            path = Path(item["obj"])
+            add(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=path.stem,rgba=vec(item["rgba"]),
+                density="0",group="2",contype="0",conaffinity="0")
+
+    contact = dict(group="3",rgba="0 0 0 0",solref=".002 1",friction=".35 .001 .0001")
+    for item in collision_boxes:
+        name = item["name"]
+        if name.startswith("pin_") or name == "base":
+            continue
+        add(housing,"geom",name=name,type="box",pos=vec(item["pos"]),size=vec(item["half_size"]),**contact)
+    add(housing,"geom",name="load_lock_base",type="cylinder",pos=vec((X,Y,.072)),size=".08 .003",**contact)
+    for i,(u,v) in enumerate(pins):
+        add(housing,"geom",name=f"pin_{i}",type="cylinder",pos=vec((X+u,Y+v,.0795)),size=".0015 .0045",**contact)
+    for i in range(24):
+        angle = i*math.tau/24
+        c,s = math.cos(angle), math.sin(angle)
+        add(housing,"geom",name=f"seal_{i}",type="box",pos=vec((X+.073*c,Y+.073*s,.0755)),
+            size=".002 .0099 .0005",euler=vec((0,0,angle)),**contact)
+        add(lid,"geom",name=f"skirt_{i}",type="box",pos=vec((-.081+.066*c,.066*s,-.005)),
+            size=".012 .01025 .013",euler=vec((0,0,angle)),**contact)
+    add(lid,"geom",name="cover",type="cylinder",pos="-.081 0 .0125",size=".076 .0045",**contact)
+    add(lid,"geom",name="bridge",type="box",pos="-.012 0 .009",size=".0125 .047 .006",**contact)
+    for name,size,pos in carrier_parts:
+        add(holder,"geom",name=name,type="box",pos=vec(pos),size=vec(v/2 for v in size),**contact)
+    for body,name,pos in [(housing,"seat",(X,Y,.079)),(holder,"bottom",(0,0,0)),
+                          (holder,"A",(.028,.028,.015)),(holder,"platen",(0,0,.015)),
+                          (holder,"left_edge",(-.033,0,.012)),(holder,"right_edge",(.033,0,.012))]:
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR/"xps_spectrometer.xml",encoding="utf-8")
+    return dict(mjcf="xps_spectrometer.xml",holder_joint="holder_free",
+                support_site="seat",carrier_base_site="bottom",orientation_site="A",
+                grip_sites=["left_edge","right_edge"],sample_site="platen",controls={},
+                scope="Vented automatic load lock held open. Empty carrier and stage moved together. "
+                      "Only whole-carrier loading and removal. Clips, pump and transfer inactive.")
+
+
 articulation = {
+    "operation_model": export_operation_model(),
+    "support_surface": "floor",
+    "removable_submeshes": {"holder": holder_subs},
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "xps_spectrometer",
     "commercial_model": "Thermo Scientific K-Alpha",
     "manual_source": "assets/thermo_k_alpha_xps_v1/equipment_research.json",
-    "real_dimensions_m": None,
+    "real_dimensions_m": list(TARGET_SIZE),
+    "dimension_status": "photo_estimate_only",
     "estimated_dimensions_m": list(TARGET_SIZE),
     "target_size_m": list(TARGET_SIZE),
     "normalization_scale": round(NORM_SCALE, 6),
@@ -669,8 +776,8 @@ articulation = {
     "sample_port_local_m": norm_pt(SAMPLE_PORT),
 
     "buttons_local_m": {},
-    "registration_status":"geometry_study_only_do_not_deploy",
-    "limitations":"Estimated envelope and loader. Automatic lid needs backend support. No X-ray, vacuum or safety simulation.",
+    "control_faces": {},
+    "limitations":"Photo-estimated equipment envelope. Automatic lid parked open. No clips, X-rays, pumping or transfer actuation.",
     "collision_boxes_local":collision_boxes,
 }
 art_path = HUB_EXPORT_DIR / "articulation.json"
@@ -735,6 +842,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width
