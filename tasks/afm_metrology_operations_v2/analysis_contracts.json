@@ -56,7 +56,9 @@
         "matched force/displacement/images"
       ],
       "stages": [
-        "Preserve original intensity sign and filtering definition",
+        "Subtract the matched out-of-contact image from each fixed-displacement frame and retain the signed differences.",
+        "Center a 15 micrometer diameter region of interest on the probe. Apply the Note 5 low-pass filter with the stated cutoff of 65 percent of the maximum pixel value in that region. Record the filter implementation and pixel calibration under U_ANALYSIS.",
+        "Sum the filtered pixels in the region per frame. Keep the darkening sign convention explicit and the main array brightness calibration separate.",
         "Evaluate fitted response and residuals within declared range"
       ],
       "unimplemented": true
@@ -83,11 +85,13 @@
         "E_SI7"
       ],
       "requires": [
-        "offset and force lineage",
+        "offset and normal force lineage for the 3 micrometer radius cylinder",
+        "current out-of-contact image under CTRL_BASELINE",
         "anisotropic image metric"
       ],
       "stages": [
-        "Compare asymmetric optical patterns across normal-load offsets",
+        "Preserve spatially resolved baseline-subtracted images and compare asymmetric profiles across normal-load offsets. A single intensity sum loses the directional information.",
+        "Distinguish any inferred torque at the backing interface from a measured lateral force. Convert micronewton micrometers to newton meters with a factor of 1e-12.",
         "Report only observed proxy response, not direct gradient map"
       ],
       "unimplemented": true

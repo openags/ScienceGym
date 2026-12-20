@@ -658,7 +658,7 @@
       "title": "Acquire synchronized force and optics",
       "kind": "closed_acquisition",
       "robot_actions": [
-        "Retain paired force-distance and fixed-displacement brightfield records, baseline ID and SI metric definition."
+        "Acquire force-distance records at multiple qualified force set points. At each fixed displacement, retain the paired brightfield frame, force, displacement and current baseline ID for SINGLE_OPTICAL_METRIC."
       ],
       "source_evidence_ids": [
         "E_SI5"
@@ -696,12 +696,13 @@
       "title": "Acquire off-center normal-loading series",
       "kind": "closed_acquisition",
       "robot_actions": [
-        "Between normal-loading measurements, retract and verify release before repositioning; bind each offset, force record and image to its condition."
+        "Register the center of the 3 micrometer radius cylinder and bind the current baseline. At each qualified offset apply normal loading and retain the offset, force and spatial image for OFF_AXIS_PROFILE. Retract and verify release before repositioning."
       ],
       "source_evidence_ids": [
-        "E_SI7"
+        "E_SI7",
+        "E_SI5"
       ],
-      "source_vs_authored": "Scientific role follows cited evidence where present; robot custody, fixtures, action interface and safety receipts are authored bridges.",
+      "source_vs_authored": "Note 7 identifies the cylinder and offset normal loading. This design applies the Note 5 baseline to this branch under CTRL_BASELINE and requires release before repositioning. Offset order is unspecified.",
       "control_thresholds": null,
       "preconditions": [
         "route_specific_qualified_cards",
