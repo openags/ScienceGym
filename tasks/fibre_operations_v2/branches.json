@@ -448,7 +448,7 @@
         "f.ed4",
         "f.si2"
       ],
-      "task_material_identity": null,
+      "task_material_identity": "silica with semiconductor core (species unspecified)",
       "preparation_route": "neck",
       "full_operation_sequence": [
         "STOCK",
@@ -465,7 +465,10 @@
       "source_reported_parameters": {
         "cladding": "silica",
         "core_present": true,
-        "core_identity_if_unresolved": null
+        "core_identity_if_unresolved": null,
+        "draw_temperature_C": 1950,
+        "preform_feed_cm_s": 0.001,
+        "fibre_draw_cm_s": 14.4
       },
       "control_peer_ids": [
         "NECK_NO_CORE"
@@ -489,7 +492,7 @@
         "f.ed4",
         "f.si2"
       ],
-      "task_material_identity": null,
+      "task_material_identity": "silica without core",
       "preparation_route": "neck",
       "full_operation_sequence": [
         "STOCK",
@@ -505,7 +508,10 @@
       "initial_state": "raw_stock_and_empty_equipment",
       "source_reported_parameters": {
         "cladding": "silica",
-        "core_present": false
+        "core_present": false,
+        "draw_temperature_C": 1950,
+        "preform_feed_cm_s": 0.001,
+        "fibre_draw_cm_s": 14.4
       },
       "control_peer_ids": [
         "NECK_WITH_CORE"
@@ -947,7 +953,7 @@
         "f.ed3",
         "f.si_tables"
       ],
-      "task_material_identity": null,
+      "task_material_identity": "Si",
       "preparation_route": "raw",
       "full_operation_sequence": [
         "STOCK",
@@ -1098,7 +1104,7 @@
         "f.ed3",
         "f.si_tables"
       ],
-      "task_material_identity": null,
+      "task_material_identity": "Ge",
       "preparation_route": "raw",
       "full_operation_sequence": [
         "STOCK",
@@ -1167,17 +1173,15 @@
         "sample": "Ge/silica polished",
         "excitation_nm": 532,
         "measurement_modes": [
-          "spectrum",
-          "cross_section_map",
-          "centre_line_scan"
+          "spectrum"
         ]
       },
       "control_peer_ids": [
-        "RAMAN_RAW_SI",
-        "RAMAN_CLAD_SI",
-        "RAMAN_REL_SI"
+        "RAMAN_RAW_GE",
+        "RAMAN_CLAD_GE_ASG",
+        "RAMAN_REL_GE"
       ],
-      "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements",
+      "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements Extended Data Fig. 3e–h separates the two clad Ge spectra but displays only one Ge map and line scan. Preserve that spatial comparison once with cladding assignment unresolved.",
       "expected_mock_observations": [
         "mock_spectrum"
       ],
@@ -1224,9 +1228,7 @@
         "sample": "Ge/ASG polished",
         "excitation_nm": 532,
         "measurement_modes": [
-          "spectrum",
-          "cross_section_map",
-          "centre_line_scan"
+          "spectrum"
         ]
       },
       "control_peer_ids": [
@@ -1234,7 +1236,7 @@
         "RAMAN_CLAD_GE_SILICA",
         "RAMAN_REL_GE"
       ],
-      "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements",
+      "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements Extended Data Fig. 3e–h separates the two clad Ge spectra but displays only one Ge map and line scan. Preserve that spatial comparison once with cladding assignment unresolved.",
       "expected_mock_observations": [
         "mock_spectrum"
       ],
@@ -1857,11 +1859,11 @@
         "CONVERGE_RUN",
         "DEVICE_ALLOCATE",
         "STRIP",
+        "TEXTILE_MOUNT",
         "CONTACT",
         "OPTICAL_MOUNT",
         "DARK_LIGHT",
         "POWER_DOWN",
-        "TEXTILE_MOUNT",
         "WASH",
         "POWER_DOWN",
         "ARCHIVE",
@@ -2584,11 +2586,11 @@
         "CONVERGE_RUN",
         "DEVICE_ALLOCATE",
         "STRIP",
+        "TEXTILE_MOUNT",
         "CONTACT",
         "OPTICAL_MOUNT",
         "DARK_LIGHT",
         "POWER_DOWN",
-        "TEXTILE_MOUNT",
         "WASH",
         "POWER_DOWN",
         "ARCHIVE",

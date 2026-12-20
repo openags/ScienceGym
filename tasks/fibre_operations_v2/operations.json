@@ -21,8 +21,8 @@
         "Transport slots are empty and equipment is not running"
       ],
       "actions": [
-        "Read the Si, Ge, p-Si, n-Si, and cladding labels; grasp the original-rod packaging/tube racks and place them separately in the compartmentalized transport cart",
-        "Also retrieve PC, CPC, and Cu or W wire reels according to the single-core/dual-core recipe, keeping doping and metal-wire identities separate"
+        "Load only the labelled stock for the current route. For neck controls, separate the empty silica tube from the cored condition and leave the semiconductor species unspecified. For raw Raman references, retain the untreated rod.",
+        "For CHAR_SI or CHAR_GE reserve a separate matching raw rod for XRD before oxide removal. For device routes also collect PC, CPC and the specified wire reels, keeping p/n rods and Cu/W lots distinct."
       ],
       "postconditions": [
         "stock_lots_bound",
@@ -32,7 +32,11 @@
         "Keep ambiguously labeled materials in their original packaging and isolate them; return incorrect materials before loading without changing their labels"
       ],
       "evidence_ids": [
-        "f.materials"
+        "f.materials",
+        "f.ed3",
+        "f.ed4",
+        "f.ed5",
+        "f.si2"
       ],
       "provenance": {
         "source_supported_macro_operation": "The source lists original rods, silica/ASG tubes, PC/CPC, Cu/W materials, and p/n-Si feedstock",
@@ -173,7 +177,7 @@
         "f.materials"
       ],
       "provenance": {
-        "source_supported_macro_operation": "PC and CPC are pre-dried before convergence drawing",
+        "source_supported_macro_operation": "Both PC and CPC underwent vacuum pre-drying at 80 °C for 48 h before use, distinct from later preform consolidation.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Real operating conditions must come from reviewed SOPs; this task does not issue thermal-processing recipes"
@@ -269,7 +273,7 @@
         "cold_load_release"
       ],
       "actions": [
-        "Place the large-diameter ASG tubes and rods separately in the diameter-reduction loading rack according to the work order",
+        "Reserve the stock 2.1/3.6 mm ID/OD sleeve unchanged. Load the two larger tube sizes and the 3.75 mm rod separately with parent lot IDs.",
         "Select a separate child work order for each target dimension, close the outer cover, and trigger mock diameter reduction"
       ],
       "postconditions": [
@@ -282,7 +286,7 @@
         "f.materials"
       ],
       "provenance": {
-        "source_supported_macro_operation": "Large ASG tubes are drawn into the tubing needed for the five-size sleeve combination, and ASG rods are drawn into sealing rods",
+        "source_supported_macro_operation": "ASG tube ID/OD in mm at 1,190 °C: 13.2/16 yields 8.9/11.1; separate 9.1/11.3 stock yields 6.7/8.8, 4.9/6.6 and 3.7/4.8. The sealing rod is reduced from 3.75 to 2 mm diameter.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Real geometry and controls of the diameter-reduction equipment",
@@ -306,7 +310,7 @@
       ],
       "actions": [
         "Remove ASG tubes/rods one by one from the release rack, read their dimension cards, and place them in the specified size compartments",
-        "Record the five sleeve-size families and sealing-rod identities; place cracked pieces separately in enclosed fragment cassettes"
+        "Match four reduced tube sizes with the reserved inner sleeve and keep the 2 mm sealing rod separate. Isolate cracked parts in closed fragment cassettes."
       ],
       "postconditions": [
         "five_tube_sizes_and_seal_rod_available"
@@ -542,7 +546,7 @@
         "f.main"
       ],
       "provenance": {
-        "source_supported_macro_operation": "The three molten-core stages and main material choices are source-supported; the mock does not compute stress or instability",
+        "source_supported_macro_operation": "Main undoped Si/silica and Ge/ASG draws use 1,950 °C and 1,150 °C respectively, both at 0.002 cm/s feed and 3.2 cm/s draw. These values do not specify Ge controls, neck trials or separate doped-rod conditions.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Hot-zone recipes, control curves, and missing control parameters"
@@ -591,21 +595,22 @@
     },
     {
       "id": "CLAD_INSPECT",
-      "title": "Deploy the glass-clad fibre on supports for morphology inspection",
+      "title": "Inspect the clad fibre or retained neck on its own support",
       "kind": "hands_on",
       "location_id": "WS_METROLOGY",
       "target_asset_roles": [
         "spool",
         "inspection_carrier",
-        "optical_microscope"
+        "optical_microscope",
+        "neck_profile_carrier"
       ],
       "preconditions": [
-        "cooled_clad_fibre",
+        "cooled_clad_fibre_or_preserved_neck_profile",
         "scope_load_ready"
       ],
       "actions": [
-        "Feed a fibre segment from the reel edge into a continuous support trough and secure both ends",
-        "Place the carrier on the optical-observation stage, switch between side-view/cross-section samples, record mock images of cracks, perturbations, spheroidization, or intact morphology, then retrieve the carrier"
+        "For a retained neck, seat the profile carrier directly, record the outline and label any quench cracks. For a drawn fibre, support the segment from the reel in the trough and secure both ends.",
+        "Capture mock images under the current parent and condition. Keep neck profiles separate from as-drawn fibre defects and return each carrier to its own slot."
       ],
       "postconditions": [
         "morphology_with_parent_and_condition"
@@ -617,7 +622,8 @@
         "f.main",
         "f.ed1",
         "f.ed4",
-        "f.ed5"
+        "f.ed5",
+        "f.si2"
       ],
       "provenance": {
         "source_supported_macro_operation": "Optical images show intact-core, cracking, or capillary-instability morphologies",
@@ -901,12 +907,13 @@
         "neck_profile_carrier"
       ],
       "preconditions": [
-        "core_present_absent_pair_ready",
-        "guard_closed"
+        "control_preform_ready",
+        "with_or_without_core_condition_bound",
+        "service_safe_to_load"
       ],
       "actions": [
-        "Load the corresponding preform into the neck-retention service and select the mock formation/retention work order",
-        "After completion and safe release, remove the carrier holding the neck region, place it in the profile-observation slot, and record quench_history"
+        "Load one labelled silica preform. Close the guard and select the mock neck-profile draw for this condition. Record withdrawal followed immediately by quenching as enclosed service events.",
+        "After safe release, transfer the retained neck to its profile carrier. Keep its parent ID, core-presence flag and quench history for comparison with the other control."
       ],
       "postconditions": [
         "preserved_neck_profile",
@@ -920,7 +927,7 @@
         "f.si2"
       ],
       "provenance": {
-        "source_supported_macro_operation": "After drawing, with-/without-core preforms are quenched to preserve neck profiles for comparison with calculations",
+        "source_supported_macro_operation": "Supplementary Note 2 p. 14 links the silica neck comparison in Extended Data Fig. 4c to the 1,950 °C draw with feed 0.001 cm/s and draw speed 14.4 cm/s, followed by immediate quenching on withdrawal.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Quenching media, thermal-operation details, and real instrument safety"
@@ -959,7 +966,7 @@
         "f.ed5"
       ],
       "provenance": {
-        "source_supported_macro_operation": "Epoxy embedding and graded SiC grinding are used for cross-sections; polishing changes residual stress",
+        "source_supported_macro_operation": "Cross-sections are epoxy embedded and polished in order with SiC grits 600, 1200, 2500 and 4000. Polishing can alter the residual stress.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Mixing, curing, pressure, and polishing safety SOPs"
@@ -975,18 +982,19 @@
       "target_asset_roles": [
         "Raman_stage",
         "section_holder",
-        "raw_rod_holder"
+        "raw_rod_holder",
+        "segment_carrier"
       ],
       "preconditions": [
-        "correct_reference_and_sections",
-        "optical_enclosure_closed_before_measurement"
+        "one_raw_rod_or_polished_clad_section_or_released_core_bound",
+        "stage_safe_to_load"
       ],
       "actions": [
-        "Load the original-rod reference, clad cross-section, and released-core carriers onto the Raman stage one at a time and align their locating marks",
-        "Close the cover and select a single-spectrum, cross-section map, or through-center line-scan work order; safely unload after acquiring mock feedback"
+        "Mount only the carrier assigned to this branch. Keep the untreated reference, polished clad section and released core under separate IDs.",
+        "Close the cover and acquire a mock spectrum at 532 nm. Use mapping and centre-line scanning only on assigned cross-sections. Save the material, cladding and preparation state with each record, then unload after safe release."
       ],
       "postconditions": [
-        "spectra_and_maps_bound_to_sample_state"
+        "spectrum_and_any_spatial_records_bound_to_sample_state"
       ],
       "recovery": [
         "Reacquire if spectra and sample labels disagree; do not infer unpolished original stress or independent contributions from the two stages from Raman"
@@ -1034,7 +1042,7 @@
         "f.ed5"
       ],
       "provenance": {
-        "source_supported_macro_operation": "SEM/EDX are used for cross-sectional material characterization of Si/silica and Ge/ASG",
+        "source_supported_macro_operation": "The JEOL JSM-7800F measurements used 20 kV and a 10 mm working distance. Extended Data Fig. 5b,d pairs cross-sectional SEM with EDX line scans.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Sample conductive treatment, field-of-view allocation, and original elemental calibration"
@@ -1056,8 +1064,8 @@
         "fibre_and_raw_rod_reference_allocated"
       ],
       "actions": [
-        "Secure the original rod or fibre to its corresponding numbered sample holder and close the instrument's protective door",
-        "Trigger the mock two-dimensional WAXS/rotation work order, save diffraction records, and return the sample to its original slot when finished"
+        "Load the reserved raw rod and the matching fibre in separate turns using their labelled holders. Close the guard before each mock acquisition and unload after safe release.",
+        "For each ID retain the two-dimensional WAXS data and azimuthally integrated pattern. Pair the two records by semiconductor without substituting a polished section or a reference database trace for the stock rod."
       ],
       "postconditions": [
         "raw_and_fibre_diffraction_pair"
@@ -1070,7 +1078,7 @@
         "f.ed5"
       ],
       "provenance": {
-        "source_supported_macro_operation": "Azimuthal integration of two-dimensional WAXS data yields XRD for comparison of feedstock and fibre crystallinity",
+        "source_supported_macro_operation": "Xenocs Nanoinxider WAXS used 79.84 mm sample–detector distance, 1.54189 Å wavelength, 200 µm beam, 60 s exposure and 18° steps in Psi. Extended Data Fig. 5b,d compares the integrated patterns for fibres and raw rods.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Sample support, background subtraction, and peak criteria"
@@ -1143,7 +1151,7 @@
         "f.ed5"
       ],
       "provenance": {
-        "source_supported_macro_operation": "HRTEM, SAED, and the double-tilt holder are source-supported",
+        "source_supported_macro_operation": "FIB lamellae were imaged by HRTEM and SAED in a JEOL 2100F 200 kV microscope with a double-tilt holder.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Real grid-assembly dimensions, tilt angles/beam current, and selected regions"
@@ -1180,7 +1188,7 @@
         "f.materials"
       ],
       "provenance": {
-        "source_supported_macro_operation": "Each of the two PC plates receives three semicircular slots and machined spaces between the slots",
+        "source_supported_macro_operation": "Two 24 × 8 × 300 mm PC slabs receive three longitudinal channels of radius 2 mm each. The 1 mm webs between neighbouring channels are removed for CPC.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Real tool paths, clamping forces, chip handling, and tolerances"
@@ -1251,7 +1259,7 @@
         "f.materials"
       ],
       "provenance": {
-        "source_supported_macro_operation": "The preform is used for convergence drawing after vacuum thermal consolidation",
+        "source_supported_macro_operation": "The assembled PC/CPC preform was consolidated in a vacuum oven for 3 h at 170 °C before convergence drawing.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Real consolidation pressure/contact state/tolerances"
@@ -1371,7 +1379,7 @@
         "f.ed6"
       ],
       "provenance": {
-        "source_supported_macro_operation": "Convergence forms PC/CPC/semiconductor/metal interfaces, with different single-core and dual-core structures",
+        "source_supported_macro_operation": "At 300 °C, feed 0.002 cm/s and draw 3.2 cm/s, the side channels carry Cu for single-core or W for dual-core devices. The centre channel carries one or two semiconductor fibres respectively.",
         "authored_interface": "Transport paths, grasp positions, locating seats, carriers, door locks, buttons, service units, discrete feedback, and recovery sequences are task-authored; no claim is made that the original authors used these robotic interfaces",
         "unknown_source_parameters": [
           "Material bridge between continuous core feeding and long reels, and interface geometry",
@@ -1551,11 +1559,12 @@
       ],
       "actions": [
         "First keep the light source off and trigger a mock dark-current reading, then enable the specified illumination condition and acquire synchronously with power",
-        "Save dark and light as separate conditions, then switch off illumination and disconnect bias after measurement; do not omit dark current by setting it to zero"
+        "Save separate dark and illuminated records. On wash routes bind the baseline to the mounted textile, device and optical settings. Switch off illumination and bias."
       ],
       "postconditions": [
         "paired_dark_light_record",
-        "power_normalization_inputs"
+        "power_normalization_inputs",
+        "fabric_baseline_saved_if_wash_route"
       ],
       "recovery": [
         "Responsivity is not valid when power is missing, though raw current may be archived; remeasurement must retain run history"
@@ -1705,7 +1714,7 @@
         "prior_history_known"
       ],
       "actions": [
-        "Take the selected test fixture from the fixture rack and install it in the keyed slot; remove the fixture left from the previous condition",
+        "With the tester stopped and unloaded, remove any previous fixture before fitting the selected fixture in the keyed slot.",
         "Position the fibre together with its carrier, clamp both ends or support the middle, then retract the transport support; record gauge length, cross-section, or contact-area fields without forcing values into unknown fields"
       ],
       "postconditions": [
@@ -2049,7 +2058,7 @@
       ],
       "actions": [
         "Place the textile in the frame and thread each supported end/round-ended guide through the task's reserved channels",
-        "Route fibres to the selected grid, beanie, or watchband positions and secure the end supports, preserving routing and electrode accessibility"
+        "For washing, mount the device in its labelled functional textile before baseline acquisition. For wearable applications follow the selected routing card. Keep the electrodes accessible and preserve device IDs."
       ],
       "postconditions": [
         "textile_integrated_fibre_mapping"
@@ -2059,7 +2068,8 @@
       ],
       "evidence_ids": [
         "f.main",
-        "f.wireless"
+        "f.wireless",
+        "f.ed6"
       ],
       "provenance": {
         "source_supported_macro_operation": "The source incorporates/weaves fibres into garments; reserved channels and the robotic threading method are authored",
@@ -2087,7 +2097,8 @@
       ],
       "actions": [
         "Place the functional textile with its numbered label in the washing-machine proxy and close the door",
-        "Select the source ISO6330 ten-cycle mock label; after completion, wait for a stable stop and retrieve into the drying/inspection carrier; reconnect electrical measurement only after a safe-dry-state event"
+        "Run the ISO 6330 mock ten-cycle work order. After a stable stop, transfer the same labelled textile to the drying carrier and wait for safe dry release.",
+        "Reconnect the same terminals with output off, restore the baseline optical settings and collect paired dark and illuminated readings. Bind both records to the original textile and device IDs before shutdown."
       ],
       "postconditions": [
         "ten_wash_cycles_record",
@@ -2480,7 +2491,8 @@
       ],
       "postconditions": [
         "sources_off",
-        "cables_stowed"
+        "cables_stowed",
+        "external_electronics_disconnected"
       ],
       "recovery": [
         "If output states disagree, keep the cover closed and mark blocked; do not directly unplug exposed connectors"
