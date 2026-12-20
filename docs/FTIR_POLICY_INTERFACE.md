@@ -8,7 +8,7 @@ Use a fresh writable episode directory `ROOT` for each attempt. Provide the same
 
 | File | Purpose |
 | --- | --- |
-| `ROOT/world.xml` and its referenced assets | Compile the 44-channel scene for recording. The recorder embeds the compiled plant for replay. |
+| `ROOT/world.xml` and its referenced assets | Compile the 44-channel scene for recording. The policy host caches each distinct compiled plant once. |
 | `ROOT/contract.json` | Initial positions and velocities, model and import hashes, handling limits and specimen support geometry. |
 | `ROOT/laboratory_import.json` | Map laboratory parts to contact geometry. |
 | `ROOT/placement/stage78/contract.json` | Instrument configuration, contact surfaces and setup hash. Override with `--instrument-contract FILE`. |
@@ -19,8 +19,9 @@ Use a fresh writable episode directory `ROOT` for each attempt. Provide the same
 On Linux, use the existing prepared `actor_bundle/model` directory and its `../../actor_isolation.json` receipt. Its source model must match the task contract's public equipment map. The policy sees this public robot model, its own directory and sensor packets. It cannot read the private episode inputs.
 
 ```sh
+MODEL_CACHE="$ROOT/../native_models"
 python run_ftir_policy.py "$ROOT" "$POLICY_DIR" "$PUBLIC_MODEL_DIR" \
-  --budget-s "$BUDGET_S" --response-timeout-s 10 \
+  --budget-s "$BUDGET_S" --response-timeout-s 10 --model-cache "$MODEL_CACHE" \
   2>"$ROOT/policy_stderr.log"
 ```
 
@@ -28,7 +29,9 @@ Place the policy entry point at `POLICY_DIR/main.py`. Read one JSON line from st
 
 Every packet contains `time_s`, joint position/velocity, IMU quaternion/gyro and `head_rgb`/`head_depth`. All arrays use `{dtype, shape, data}`, where `data` is base64 of contiguous array bytes. Decode with `np.frombuffer(base64.b64decode(a["data"]), dtype=a["dtype"]).reshape(a["shape"])`. Joint and IMU observations arrive each millisecond; 640×480 RGB-D arrives every 200 ms, with `null` camera fields between exposures. First-packet `metadata` declares joint and motor ordering, control ranges and sensor periods. No object poses, contact forces or reference stages are transmitted.
 
-`policy_record.json` reports recording status only. Run the scoring command below after recording. Use the same simulation budget, response timeout, prepared public model and sensor schedule for each compared policy.
+The host defaults to `ROOT/../native_models`. Keep this private directory outside the policy and public model mounts. Each small `native_chain.zip` contains episode data and a model digest. The corresponding `<sha256>.mjb` lives in the shared cache and counts toward the temporary storage quota. When moving a run, transfer the matching MJB alongside the ZIP and task inputs. Pass the destination cache directory to replay.
+
+`policy_record.json` gives the recording status, cache path and model digest. Run the scoring command below after recording. Use the same simulation budget, response timeout, prepared public model and sensor schedule for each compared policy.
 
 ## Embed the host loop
 
@@ -57,18 +60,18 @@ def record(root, budget_s, observe, policy):
         run.policy_step(torques)
         if done:
             break
-    run.finish()
+    run.finish(model_cache=root.parent / "native_models")
 ```
 
 Supply a host observation adapter and a policy returning 43 finite motor torques in `ftir_motor_ids(m)` order and a stop flag for **after** this command. Each `policy_step` advances 1 ms in 80 native steps of 12.5 µs. Button travel and cup contact gate suction at every native step. The host records this device channel separately. No stage labels or waypoints are needed.
 
 ## Replay and interpret
 
-Set `ROOT` and `BUDGET_S` to the episode directory and host time limit. To use the contract's `episode_budget_s`, pass `None` to `record` for the budget and omit `--budget-s` on replay.
+Set `ROOT`, `BUDGET_S` and `MODEL_CACHE` to the episode directory, host time limit and private model cache. For a self-contained milestone archive, the low-level `NativeChain.finish()` default embeds the model and replay needs no cache. To use the contract's `episode_budget_s`, pass `None` to `record` for the budget and omit `--budget-s` on replay.
 
 ```sh
 python native_chain_replay.py "$ROOT/native_chain.zip" "$ROOT/result.json" \
-  --evidence "$ROOT" --budget-s "$BUDGET_S"
+  --evidence "$ROOT" --budget-s "$BUDGET_S" --model-cache "$MODEL_CACHE"
 ```
 
 - `native_replay_exact` checks continuous numerical replay. Inspect `physical` for the following separate judgments.
@@ -76,4 +79,4 @@ python native_chain_replay.py "$ROOT/native_chain.zip" "$ROOT/result.json" \
 - `task_outcome` also requires safe handling, release onto stable supports, coating up, closure and withdrawal. Missing evidence cannot earn a pass.
 - `reference_demo.evaluated` stays false for independent policies. The separate `--reference-dir` path requires demonstration-specific code and inputs outside this release.
 
-Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for 32 process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.
+Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for the process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.

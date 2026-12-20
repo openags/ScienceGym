@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 
@@ -75,13 +76,19 @@ def drive(process, recorder, sensors, cameras, ticks, timeout_s):
     return 'budget_exhausted'
 
 
-def actor_command(root, policy, public, contract, sensors):
+def private_cache(root, policy, public, model_cache=None):
+    cache = (model_cache or root.parent/'native_models').resolve()
+    for mount in (policy,public,Path(sys.prefix),Path(sys.base_prefix),Path('/usr'),Path('/lib'),Path('/lib64')):
+        mount = mount.resolve()
+        if root.is_relative_to(mount) or cache.is_relative_to(mount):
+            raise ValueError('Actor mount would expose the private episode or model cache')
+    return cache
+
+
+def actor_command(policy, public, contract, sensors):
     """Bind an already prepared public model. No copying or binding of the plant."""
     if not (policy/'main.py').is_file():
         raise FileNotFoundError(policy/'main.py')
-    for mount in (policy,public,Path(sys.prefix),Path(sys.base_prefix)):
-        if root.is_relative_to(mount):
-            raise ValueError('Actor mount would expose the private episode directory')
     if policy.is_relative_to(public) or public.is_relative_to(policy):
         raise ValueError('Supply separate policy and public model directories')
     world = public/'world.xml'
@@ -108,7 +115,9 @@ def actor_command(root, policy, public, contract, sensors):
     return command+[sys.executable,'-B','-u','/actor/main.py']
 
 
-def run(root, policy, public, budget_s, response_timeout_s):
+def run(root, policy, public, budget_s, response_timeout_s, *, model_cache=None):
+    root,policy,public = root.resolve(),policy.resolve(),public.resolve()
+    cache = private_cache(root,policy,public,model_cache)
     if not np.isfinite(response_timeout_s) or response_timeout_s<=0:
         raise ValueError('Expected a finite positive reply timeout')
     if (root/'native_chain.zip').exists():
@@ -119,7 +128,7 @@ def run(root, policy, public, budget_s, response_timeout_s):
         raise ValueError('Missing control interval or mismatched plant')
     model = mujoco.MjModel.from_xml_path(str(root/'world.xml'))
     sensors = Sensors(model)
-    command = actor_command(root,policy,public,contract,sensors)
+    command = actor_command(policy,public,contract,sensors)
     data = mujoco.MjData(model)
     workers = contract['physics_worker_threads']
     if workers:
@@ -132,7 +141,7 @@ def run(root, policy, public, budget_s, response_timeout_s):
                        PYTHONNOUSERSITE='1',TMPDIR='/tmp')
     with closing(ToolCameras(model)) as cameras:
         recorder = NativeChain(root,model,data,workers,before,budget_s=budget_s)
-        recorder.meta['policy_interface'] = dict(sensors.metadata,entry_sha256=sha(policy/'main.py'),
+        recorder.meta['policy_interface'] = dict(sensors.metadata,task_scored=False,entry_sha256=sha(policy/'main.py'),
                                                 public_xml_sha256=sha(public/'world.xml'))
         with closing(recorder.stream), closing(recorder.archive):
             with subprocess.Popen(command,env=environment,stdin=subprocess.PIPE,
@@ -145,9 +154,10 @@ def run(root, policy, public, budget_s, response_timeout_s):
                         process.wait(timeout=1.)
                     except subprocess.TimeoutExpired:
                         process.kill()
-            recorder.finish()
+            recorder.finish(model_cache=cache)
         return dict(recorded=True,termination=reason,native_steps=recorder.steps,
-                    budget_s=budget_s,task_scored=False,archive='native_chain.zip')
+                    budget_s=budget_s,task_scored=False,archive='native_chain.zip',
+                    model_cache=str(cache),mjb_sha256=recorder.meta['mjb_sha256'])
 
 
 def main():
@@ -157,21 +167,23 @@ def main():
     parser.add_argument('public_model_dir',type=Path,help='Prepared actor_bundle/model with sibling root actor_isolation.json')
     parser.add_argument('--budget-s',type=float,required=True)
     parser.add_argument('--response-timeout-s',type=float,default=10.)
+    parser.add_argument('--model-cache',type=Path,help='Private shared MJB directory (default ROOT/../native_models)')
     args = parser.parse_args()
     root = args.root.resolve()
     if not root.is_dir():
         parser.error('Expected a prepared episode directory')
     try:
-        result = run(root,args.policy_dir.resolve(),args.public_model_dir.resolve(),
-                     args.budget_s,args.response_timeout_s)
+        result = run(root,args.policy_dir,args.public_model_dir,args.budget_s,args.response_timeout_s,
+                     model_cache=args.model_cache)
     except Exception as exc:
         result = dict(recorded=False,task_scored=False,error=type(exc).__name__,detail=str(exc)[:512])
     (root/'policy_record.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
     if not result['recorded']:
         print(json.dumps(result),file=sys.stderr)
         raise SystemExit(1)
-    print(f'Unscored. Replay: python native_chain_replay.py "{root}/native_chain.zip" '
-          f'"{root}/result.json" --evidence "{root}" --budget-s {args.budget_s}')
+    print('Unscored. Replay:',shlex.join(['python','native_chain_replay.py',str(root/'native_chain.zip'),
+          str(root/'result.json'),'--evidence',str(root),'--budget-s',str(args.budget_s),
+          '--model-cache',result['model_cache']]))
 
 
 if __name__=='__main__':

@@ -1,5 +1,10 @@
 """Interface checks only. No plant stepping or FTIR qualification."""
 import base64
+import io
+import json
+from pathlib import Path
+import shlex
+from tempfile import TemporaryDirectory
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -8,6 +13,31 @@ import mujoco
 import numpy as np
 
 import run_ftir_policy as host
+
+
+class CacheTest(unittest.TestCase):
+    def test_private_default_and_mounts(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            paths = (base/'episode',base/'policy',base/'public')
+            self.assertEqual(host.private_cache(*paths),base/'native_models')
+            for mount in paths[1:]:
+                with self.assertRaises(ValueError):
+                    host.private_cache(*paths,model_cache=mount/'models')
+
+    def test_custom_cache_printed_for_replay(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            cache = root/'shared models'
+            argv = ['run_ftir_policy.py',str(root),'policy','public','--budget-s','1',
+                    '--model-cache',str(cache)]
+            output = io.StringIO()
+            with patch.object(host,'run') as run, patch('sys.argv',argv), patch('sys.stdout',output):
+                run.return_value = dict(recorded=True,task_scored=False,model_cache=str(cache))
+                host.main()
+            self.assertEqual(run.call_args.kwargs['model_cache'],cache)
+            self.assertEqual(shlex.split(output.getvalue())[-2:],['--model-cache',str(cache)])
+            self.assertFalse(json.loads((root/'policy_record.json').read_text())['task_scored'])
 
 
 class HostTest(unittest.TestCase):

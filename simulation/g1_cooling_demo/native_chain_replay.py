@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
 from tempfile import TemporaryFile, TemporaryDirectory
 import shutil
 import zipfile
@@ -31,6 +33,28 @@ def sha(path):
         for block in iter(lambda: f.read(1 << 20), b''):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _cache_model(model, directory):
+    """Publish a completed MJB once, even when episodes finish concurrently."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    raw = np.empty(mujoco.mj_sizeModel(model), dtype=np.uint8)
+    mujoco.mj_saveModel(model, buffer=raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    target = directory / (digest + '.mjb')
+    if not target.exists():
+        with TemporaryDirectory(dir=directory) as tmp:
+            staged = Path(tmp) / 'plant.mjb'
+            staged.write_bytes(raw)
+            try:
+                os.link(staged, target)
+                return digest
+            except FileExistsError:
+                pass  # A different writer published this digest first.
+    if sha(target) != digest:
+        raise ValueError('Compiled model mismatch')
+    return digest
 
 
 def episode_budget_steps(contract, budget_s=None):
@@ -156,16 +180,17 @@ class NativeChain:
                 self._flush()
         self.steps += 1
 
-    def finish(self):
+    def finish(self, *, model_cache=None):
         self._flush()
         self.meta.update(steps=self.steps, blocks=self.blocks, terminal=integration_digest(self.model, self.data))
-        # Embed the actual compiled assets once. No historic XML path or run tree
-        # is needed on the replay machine.
-        with TemporaryDirectory(dir=self.directory) as tmp:
-            mjb = Path(tmp)/'plant.mjb'
-            mujoco.mj_saveModel(self.model, str(mjb))
-            self.meta['mjb_sha256'] = sha(mjb)
-            self.archive.write(mjb, 'plant.mjb')
+        if model_cache is None:
+            with TemporaryDirectory(dir=self.directory) as tmp:
+                mjb = Path(tmp)/'plant.mjb'
+                mujoco.mj_saveModel(self.model, str(mjb))
+                self.meta['mjb_sha256'] = sha(mjb)
+                self.archive.write(mjb, 'plant.mjb')
+        else:
+            self.meta.update(model_storage='cache', mjb_sha256=_cache_model(self.model, model_cache))
         self.archive.writestr('metadata.json', json.dumps(self.meta))
         self.archive.close()
         self.stream.seek(0)
@@ -1115,17 +1140,26 @@ class PhysicalChain:
                     policy_causality=dict(replayed=False,indexed_captures=self.captures))
 
 
-def replay(path, output, *, evidence=None, reference=None, instrument_contract=None, setup=None, budget_s=None):
+def replay(path, output, *, evidence=None, reference=None, instrument_contract=None, setup=None, budget_s=None,
+           model_cache=None):
     from vacuum_pen_interface import NativeVacuumPen
     with zipfile.ZipFile(path) as archive:
         meta = json.loads(archive.read('metadata.json'))
         if meta['mujoco'] != mujoco.__version__ or meta['dt'] != PERIOD:
             raise ValueError('Replay requires matching MuJoCo version and timestep')
-        with TemporaryDirectory(dir=output.parent) as tmp:
-            mjb = Path(archive.extract('plant.mjb', tmp))
-            if sha(mjb) != meta['mjb_sha256']:
+        digest = meta['mjb_sha256']
+        if not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError('Invalid compiled model digest')
+        def load_model(mjb):
+            if sha(mjb) != digest:
                 raise ValueError('Compiled model mismatch')
-            m = mujoco.MjModel.from_binary_path(str(mjb))
+            return mujoco.MjModel.from_binary_path(str(mjb))
+        if meta.get('model_storage') == 'cache':
+            directory = Path(model_cache) if model_cache is not None else Path(path).parent.parent/'native_models'
+            m = load_model(directory / (digest + '.mjb'))
+        else:
+            with TemporaryDirectory(dir=output.parent) as tmp:
+                m = load_model(Path(archive.extract('plant.mjb', tmp)))
         if m.nu != 44 or m.opt.timestep != PERIOD:
             raise ValueError('Invalid native plant')
         valve = m.actuator('vacuum_pen_suction').id
@@ -1265,6 +1299,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--model-cache',type=Path,help='Shared MJB directory (default: native_models beside episode directories)')
     parser.add_argument('--evidence',type=Path,help='Task outcome from the initial plant contract and instrument setup')
     parser.add_argument('--reference-dir',type=Path,help='Additionally score the reference demonstration using its gold-reference contracts')
     parser.add_argument('--instrument-contract',type=Path,help='Existing FTIR contact and configuration contract')
@@ -1274,4 +1309,5 @@ if __name__ == '__main__':
     if (args.reference_dir or args.instrument_contract or args.setup or args.budget_s is not None) and not args.evidence:
         parser.error('Physical inputs require --evidence')
     replay(args.archive, args.output,evidence=args.evidence,reference=args.reference_dir,
-           instrument_contract=args.instrument_contract,setup=args.setup,budget_s=args.budget_s)
+           instrument_contract=args.instrument_contract,setup=args.setup,budget_s=args.budget_s,
+           model_cache=args.model_cache)

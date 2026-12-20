@@ -237,15 +237,8 @@ class ProcessTest(unittest.TestCase):
 
 
 class PolicyRecordingTest(unittest.TestCase):
-    def test_unlabelled_recording_replays_but_cannot_score_without_instrument_evidence(self):
-        import json
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        from zipfile import ZipFile
-        import mujoco
-        import numpy as np
-        from native_chain_replay import NativeChain, replay, sha, state
-
+    @staticmethod
+    def model_xml():
         # Only the 43:1 interface is exercised. No reference, FTIR or task receipt.
         links = ''.join(f'<body pos="{i} 0 0"><joint name="j{i}"/><geom type="sphere" size=".01"/></body>'
                         for i in range(43))
@@ -256,7 +249,7 @@ class PolicyRecordingTest(unittest.TestCase):
                   + '<motor joint="j42" ctrllimited="true" ctrlrange="-.00001 .00002"/>')
         lips = ''.join(f'<geom name="lip{i}" type="sphere" pos="{i*.002} 0 0" size=".0005"/>'
                       for i in range(8))
-        xml = f"""<mujoco>
+        return f"""<mujoco>
           <option timestep=".0000125"/>
           <asset><mesh name="copper" vertex="-.01 -.01 0  .01 -.01 0  0 .01 0  0 0 .001"/></asset>
           <worldbody>
@@ -272,17 +265,69 @@ class PolicyRecordingTest(unittest.TestCase):
           <actuator><adhesion name="vacuum_pen_suction" body="vacuum_pen_lip" gain=".08" ctrlrange="0 1"/>
           {motors}</actuator>
         </mujoco>"""
+
+    def recorder(self, root):
+        import json
+        import mujoco
+        from native_chain_replay import NativeChain, sha, state
+        world = root/'world.xml'
+        world.write_text(self.model_xml())
+        m = mujoco.MjModel.from_xml_path(str(world))
+        d = mujoco.MjData(m)
+        before = state(m,d)
+        mujoco.mj_forward(m,d)
+        (root/'contract.json').write_text(json.dumps(dict(model_sha256=sha(world),
+            initial_qpos=d.qpos.tolist(),initial_qvel=d.qvel.tolist(),episode_budget_s=.002)))
+        return NativeChain(root,m,d,0,before)
+
+    def test_shared_model_cache_replays_identical_plant_and_rejects_corruption(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        import numpy as np
+        from native_chain_replay import replay, sha
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp)/'native_models'
+            for i in range(2):
+                root = Path(tmp)/str(i)
+                root.mkdir()
+                recorder = self.recorder(root)
+                recorder.policy_step(np.full(43, i*.00001))
+                recorder.finish(model_cache=cache)
+                archive, output = root/'native_chain.zip', root/'result.json'
+                with ZipFile(archive) as z:
+                    self.assertNotIn('plant.mjb', z.namelist())
+                    meta = json.loads(z.read('metadata.json'))
+                    self.assertEqual(meta['model_storage'], 'cache')
+                    self.assertNotIn(str(cache), meta.values())
+                model = cache/(meta['mjb_sha256']+'.mjb')
+                self.assertEqual(list(cache.iterdir()), [model])
+                self.assertEqual(sha(model), meta['mjb_sha256'])
+                if i == 0:
+                    first = model.stat()
+                else:
+                    self.assertEqual(model.stat().st_ino, first.st_ino)
+                    self.assertEqual(model.stat().st_mtime_ns, first.st_mtime_ns)
+                replay(archive,output,model_cache=cache if i else None)
+                self.assertTrue(json.loads(output.read_text())['native_replay_exact'])
+            with self.assertRaises(FileNotFoundError):
+                replay(archive,output,model_cache=root)
+            model.write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError,'Compiled model mismatch'):
+                replay(archive,output)
+
+    def test_unlabelled_recording_replays_but_cannot_score_without_instrument_evidence(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        import numpy as np
+        from native_chain_replay import replay, state
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            world = root/'world.xml'
-            world.write_text(xml)
-            m = mujoco.MjModel.from_xml_path(str(world))
-            d = mujoco.MjData(m)
-            before = state(m,d)
-            mujoco.mj_forward(m,d)
-            (root/'contract.json').write_text(json.dumps(dict(model_sha256=sha(world),
-                initial_qpos=d.qpos.tolist(),initial_qvel=d.qvel.tolist(),episode_budget_s=.002)))
-            recorder = NativeChain(root,m,d,0,before)
+            recorder = self.recorder(root)
+            m, d = recorder.model, recorder.data
             with self.assertRaises(ValueError):
                 recorder.policy_step(np.ones(44))
             for sign in (-1,1):
@@ -305,6 +350,7 @@ class PolicyRecordingTest(unittest.TestCase):
             recorder.finish()
             archive,output = root/'native_chain.zip',root/'result.json'
             with ZipFile(archive) as z:
+                self.assertIn('plant.mjb',z.namelist())
                 meta = json.loads(z.read('metadata.json'))
                 self.assertEqual(meta['phases'],[])
                 self.assertEqual(meta['episode_budget_steps'],160)
