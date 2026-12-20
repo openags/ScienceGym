@@ -8,13 +8,13 @@ Task-design reference; no task execution or scientific reproduction. Counts desc
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/) · [Interactive inspector](../index.html)
 
 ## GLASS_SI — Complete manufacture of Si/silica glass-clad fibre
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -25,7 +25,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
 - `CLEAN` Return fixtures, remainders, and enclosed waste cassettes and reset
@@ -77,7 +77,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -90,7 +90,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
 - `CLEAN` Return fixtures, remainders, and enclosed waste cassettes and reset
@@ -165,7 +165,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -176,7 +176,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -228,7 +228,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -239,7 +239,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
 - `CLEAN` Return fixtures, remainders, and enclosed waste cassettes and reset
@@ -286,12 +286,12 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `CONTROL_PREFORM` Assemble Ge/silica, Ge/BSG, or with-/without-core neck-region control preforms
 - `QUENCH` Retain the control neck region in an enclosed service and retrieve it for observation
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
 - `CLEAN` Return fixtures, remainders, and enclosed waste cassettes and reset
@@ -308,7 +308,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "f.ed4",
     "f.si2"
   ],
-  "task_material_identity": null,
+  "task_material_identity": "silica with semiconductor core (species unspecified)",
   "preparation_route": "neck",
   "transport_binding": "Insert MOVE wherever location_id changes between adjacent operations; different carriers at the same location must retain their corresponding slots and object labels. The sequence is one linearization of the reference partial order, not the only trajectory.",
   "object_id": "obj.NECK_WITH_CORE",
@@ -316,7 +316,10 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
   "source_reported_parameters": {
     "cladding": "silica",
     "core_present": true,
-    "core_identity_if_unresolved": null
+    "core_identity_if_unresolved": null,
+    "draw_temperature_C": 1950,
+    "preform_feed_cm_s": 0.001,
+    "fibre_draw_cm_s": 14.4
   },
   "control_peer_ids": [
     "NECK_NO_CORE"
@@ -337,12 +340,12 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `CONTROL_PREFORM` Assemble Ge/silica, Ge/BSG, or with-/without-core neck-region control preforms
 - `QUENCH` Retain the control neck region in an enclosed service and retrieve it for observation
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
 - `CLEAN` Return fixtures, remainders, and enclosed waste cassettes and reset
@@ -359,14 +362,17 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "f.ed4",
     "f.si2"
   ],
-  "task_material_identity": null,
+  "task_material_identity": "silica without core",
   "preparation_route": "neck",
   "transport_binding": "Insert MOVE wherever location_id changes between adjacent operations; different carriers at the same location must retain their corresponding slots and object labels. The sequence is one linearization of the reference partial order, not the only trajectory.",
   "object_id": "obj.NECK_NO_CORE",
   "initial_state": "raw_stock_and_empty_equipment",
   "source_reported_parameters": {
     "cladding": "silica",
-    "core_present": false
+    "core_present": false,
+    "draw_temperature_C": 1950,
+    "preform_feed_cm_s": 0.001,
+    "fibre_draw_cm_s": 14.4
   },
   "control_peer_ids": [
     "NECK_WITH_CORE"
@@ -386,7 +392,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -397,7 +403,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -443,7 +449,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -454,7 +460,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -506,7 +512,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -517,7 +523,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -566,7 +572,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -577,7 +583,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SECTION` Take dedicated sibling samples and prepare transverse/longitudinal cross-sections
 - `SEM_EDX` Load the section holder and acquire microscopic morphology/elemental line scans
 - `XRD` Load samples and acquire diffraction references and fibre data
@@ -630,7 +636,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -643,7 +649,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -691,7 +697,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -704,7 +710,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -756,7 +762,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -769,7 +775,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -818,7 +824,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -831,7 +837,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SECTION` Take dedicated sibling samples and prepare transverse/longitudinal cross-sections
 - `SEM_EDX` Load the section holder and acquire microscopic morphology/elemental line scans
 - `XRD` Load samples and acquire diffraction references and fibre data
@@ -884,7 +890,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `RAMAN` Load the material sequence and acquire spectra/maps/centerline scans
@@ -905,7 +911,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "f.ed3",
     "f.si_tables"
   ],
-  "task_material_identity": null,
+  "task_material_identity": "Si",
   "preparation_route": "raw",
   "transport_binding": "Insert MOVE wherever location_id changes between adjacent operations; different carriers at the same location must retain their corresponding slots and object labels. The sequence is one linearization of the reference partial order, not the only trajectory.",
   "object_id": "obj.RAMAN_RAW_SI",
@@ -936,7 +942,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/15/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/15/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -947,7 +953,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SECTION` Take dedicated sibling samples and prepare transverse/longitudinal cross-sections
 - `RAMAN` Load the material sequence and acquire spectra/maps/centerline scans
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
@@ -1000,7 +1006,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/16/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/16/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1011,7 +1017,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1065,7 +1071,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/17/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/17/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `RAMAN` Load the material sequence and acquire spectra/maps/centerline scans
@@ -1086,7 +1092,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "f.ed3",
     "f.si_tables"
   ],
-  "task_material_identity": null,
+  "task_material_identity": "Ge",
   "preparation_route": "raw",
   "transport_binding": "Insert MOVE wherever location_id changes between adjacent operations; different carriers at the same location must retain their corresponding slots and object labels. The sequence is one linearization of the reference partial order, not the only trajectory.",
   "object_id": "obj.RAMAN_RAW_GE",
@@ -1118,7 +1124,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/18/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/18/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1129,7 +1135,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SECTION` Take dedicated sibling samples and prepare transverse/longitudinal cross-sections
 - `RAMAN` Load the material sequence and acquire spectra/maps/centerline scans
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
@@ -1158,17 +1164,15 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "sample": "Ge/silica polished",
     "excitation_nm": 532,
     "measurement_modes": [
-      "spectrum",
-      "cross_section_map",
-      "centre_line_scan"
+      "spectrum"
     ]
   },
   "control_peer_ids": [
-    "RAMAN_RAW_SI",
-    "RAMAN_CLAD_SI",
-    "RAMAN_REL_SI"
+    "RAMAN_RAW_GE",
+    "RAMAN_CLAD_GE_ASG",
+    "RAMAN_REL_GE"
   ],
-  "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements",
+  "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements Extended Data Fig. 3e–h separates the two clad Ge spectra but displays only one Ge map and line scan. Preserve that spatial comparison once with cladding assignment unresolved.",
   "expected_mock_observations": [
     "mock_spectrum"
   ],
@@ -1183,7 +1187,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/19/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/19/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1196,7 +1200,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SECTION` Take dedicated sibling samples and prepare transverse/longitudinal cross-sections
 - `RAMAN` Load the material sequence and acquire spectra/maps/centerline scans
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
@@ -1225,9 +1229,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "sample": "Ge/ASG polished",
     "excitation_nm": 532,
     "measurement_modes": [
-      "spectrum",
-      "cross_section_map",
-      "centre_line_scan"
+      "spectrum"
     ]
   },
   "control_peer_ids": [
@@ -1235,7 +1237,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
     "RAMAN_CLAD_GE_SILICA",
     "RAMAN_REL_GE"
   ],
-  "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements",
+  "object_history_policy": "Retain the stock-rod, clad, released, and polished states separately; polishing and existing cracks mean that pristine residual stress cannot be directly recovered from these measurements Extended Data Fig. 3e–h separates the two clad Ge spectra but displays only one Ge map and line scan. Preserve that spatial comparison once with cladding assignment unresolved.",
   "expected_mock_observations": [
     "mock_spectrum"
   ],
@@ -1250,7 +1252,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/20/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/20/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1263,7 +1265,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1318,7 +1320,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/21/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/21/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1329,7 +1331,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1393,7 +1395,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/22/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/22/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1404,7 +1406,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1473,7 +1475,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/23/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/23/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1484,7 +1486,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1543,7 +1545,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/24/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/24/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1554,7 +1556,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1612,7 +1614,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/25/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/25/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1623,7 +1625,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1682,7 +1684,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/26/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/26/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1693,7 +1695,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1757,7 +1759,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/27/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/27/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1768,7 +1770,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1839,7 +1841,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/28/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/28/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1850,7 +1852,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1918,7 +1920,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/29/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/29/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -1929,7 +1931,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -1944,11 +1946,11 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `CONVERGE_RUN` Close the cover, start convergence drawing, and retrieve the device segment
 - `DEVICE_ALLOCATE` Inspect device cross-sections and allocate sibling samples of shared provenance
 - `STRIP` Secure the device end and strip it to expose the metal electrodes
+- `TEXTILE_MOUNT` Thread the device into the selected textile locating frame
 - `CONTACT` Connect the electrodes and check channels/polarity
 - `OPTICAL_MOUNT` Place the device and power detector in the enclosed optical path
 - `DARK_LIGHT` Acquire dark-state and illuminated photoresponses and save power records
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
-- `TEXTILE_MOUNT` Thread the device into the selected textile locating frame
 - `WASH` Wash the functional textile and retain the ten-cycle record
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
@@ -1994,7 +1996,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/30/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/30/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2005,7 +2007,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2063,7 +2065,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/31/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/31/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2074,7 +2076,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2137,7 +2139,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/32/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/32/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2150,7 +2152,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2214,7 +2216,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/33/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/33/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2227,7 +2229,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2296,7 +2298,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/34/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/34/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2309,7 +2311,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2368,7 +2370,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/35/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/35/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2381,7 +2383,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2439,7 +2441,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/36/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/36/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2452,7 +2454,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2511,7 +2513,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/37/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/37/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2524,7 +2526,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2588,7 +2590,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/38/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/38/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2601,7 +2603,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2672,7 +2674,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/39/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/39/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2685,7 +2687,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2753,7 +2755,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/40/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/40/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2766,7 +2768,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2781,11 +2783,11 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `CONVERGE_RUN` Close the cover, start convergence drawing, and retrieve the device segment
 - `DEVICE_ALLOCATE` Inspect device cross-sections and allocate sibling samples of shared provenance
 - `STRIP` Secure the device end and strip it to expose the metal electrodes
+- `TEXTILE_MOUNT` Thread the device into the selected textile locating frame
 - `CONTACT` Connect the electrodes and check channels/polarity
 - `OPTICAL_MOUNT` Place the device and power detector in the enclosed optical path
 - `DARK_LIGHT` Acquire dark-state and illuminated photoresponses and save power records
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
-- `TEXTILE_MOUNT` Thread the device into the selected textile locating frame
 - `WASH` Wash the functional textile and retain the ten-cycle record
 - `POWER_DOWN` Switch off all signal sources and disconnect external cables
 - `ARCHIVE` Archive intact, cycled, recovered, or damaged samples
@@ -2831,7 +2833,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/41/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/41/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2844,7 +2846,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2902,7 +2904,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/42/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/42/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2915,7 +2917,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -2978,7 +2980,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/43/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/43/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -2989,7 +2991,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3049,7 +3051,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/44/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/44/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -3060,7 +3062,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3073,7 +3075,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3141,7 +3143,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/45/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/45/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -3154,7 +3156,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3219,7 +3221,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/46/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/46/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -3230,7 +3232,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3297,7 +3299,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/47/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/47/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -3308,7 +3310,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier
@@ -3371,7 +3373,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 
 Authored reference linearization; repeated IDs are separate occurrences and remain in order
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/48/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/fibre_operations_v2/branches.json) · JSON pointer: `/branches/48/full_operation_sequence`
 
 - `STOCK` Retrieve the raw materials for this material route and load the cart
 - `OXIDE_IN` Hand off the original-rod cassette to the enclosed surface-pretreatment unit
@@ -3382,7 +3384,7 @@ Authored reference linearization; repeated IDs are separate occurrences and rema
 - `GLASS_LOAD` Load the preform and an empty reel onto the glass-drawing proxy
 - `GLASS_RUN` Close the cover, start molten-core drawing, and retain the three-stage record
 - `GLASS_UNLOAD` Stop winding and remove the cooled glass-clad fibre
-- `CLAD_INSPECT` Deploy the glass-clad fibre on supports for morphology inspection
+- `CLAD_INSPECT` Inspect the clad fibre or retained neck on its own support
 - `SEGMENT` Cut segments in the support trough and record positions on the parent reel
 - `RELEASE_IN` Send glass-clad segments into the enclosed de-cladding service
 - `RELEASE_OUT` Retrieve the bare-core or control-fragment carrier

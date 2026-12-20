@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic, standard-library-only adapters for 44 public task schemas (41 paper-level designs and three bounded subsets)."""
-import argparse, json, pathlib, hashlib, html, textwrap, sys
+import argparse, json, pathlib, hashlib, html, textwrap, sys, subprocess, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from acoustic_adapters import adapt_wavefront, adapt_bianisotropic, adapt_edge, ACOUSTIC_COMMIT, PACKAGES as ACOUSTIC_PACKAGES
 from mechanical_adapters import adapt_origami_memory, adapt_ring_origami, adapt_mechanical_backprop, MECHANICAL_COMMIT, PACKAGES as MECHANICAL_PACKAGES
@@ -25,14 +25,18 @@ COMMIT='293e32da790303c1a17131e036235f69a5f342e0'
 BASE=f'https://github.com/openags/ScienceGym/blob/{COMMIT}/tasks/'
 COOLING_COMMIT='9a9472b996145ff7f7a4c138c7477b4e734d8835'
 SOURCE_COMMITS={'frictional':FRICTIONAL_COMMIT, 'microsphere':MICROSPHERE_COMMIT, 'thermalmeta':THERMALMETA_COMMIT, 'qha':QHA_COMMIT, 'scattering':SCATTERING_COMMIT, 'conformal':CONFORMAL_COMMIT, 'midinfrared':MIDINFRARED_COMMIT, 'arcmorph':ARCMORPH_COMMIT, 'wetting':WETTING_COMMIT, **RECENT_SOURCE_COMMITS, 'woven':WOVEN_COMMIT, **{key:PAIRED_COMMIT for key in PAIRED_PACKAGES}, **{key:CROSSDISCIPLINARY_COMMIT for key in CROSSDISCIPLINARY_PACKAGES}, **{key:NATURE_MATERIALS_COMMIT for key in NATURE_MATERIALS_PACKAGES}, **{key:FINAL_MATERIALS_COMMIT for key in FINAL_MATERIALS_PACKAGES}, **{key:ASSEMBLY_COMMIT for key in ASSEMBLY_PACKAGES}, **{key:MECHANICAL_COMMIT for key in MECHANICAL_PACKAGES}, 'cooling':COOLING_COMMIT, **{key:ACOUSTIC_COMMIT for key in ACOUSTIC_PACKAGES}}
+REVISED_FAMILIES=('chiral','acoustic','fibre','perovskite','thermoelectric','dispim')
+SOURCE_COMMITS.update(dict.fromkeys(REVISED_FAMILIES,'b9cad2496f25610bf9066e8376b611b676692d5c'))
 def source_commit(key): return SOURCE_COMMITS.get(key,COMMIT)
 def source_base(key): return f'https://github.com/openags/ScienceGym/blob/{source_commit(key)}/tasks/'
 NAMES={'cooling':'Directional radiative cooling','emvp':'Embedded extrusion-volumetric printing','prismatic':'Prismatic metamaterials','perovskite':'Perovskite solar modules','chiral':'Chiral metamaterials','microscopy':'Deconwolf microscopy','fibre':'Semiconductor fibres','thermoelectric':'Thermoelectric devices','dispim':'diSPIM microscopy','acoustic':'Helical acoustic metamaterials'}
 COLORS={'cooling':'#68bfc7','emvp':'#e5a36e','prismatic':'#4db7ad','perovskite':'#ca7188','chiral':'#8d6bce','microscopy':'#268e96','fibre':'#dc8654','thermoelectric':'#d7aa36','dispim':'#598bd1','acoustic':'#8aaf58'}
 
-def read(p,name): return json.loads((p/name).read_text())
+def read(p,name): return json.loads((p/name).read_text(encoding='utf-8'))
 def optional(p,name): return read(p,name) if (p/name).exists() else None
-def source(p,name): return (source_base('cooling') if p.name=='directional_cooling_operations_v2' else BASE)+p.name+'/'+name
+def source(p,name):
+    key='cooling' if p.name=='directional_cooling_operations_v2' else p.name.removesuffix('_operations_v2')
+    return source_base(key)+p.name+'/'+name
 
 def without(d,keys): return {k:v for k,v in d.items() if k not in keys}
 def refs(items): return list(items)
@@ -167,8 +171,8 @@ def adapt_acoustic(p):
 
 def adapt_dispim(p):
     raw=read(p,'OPERATIONS.json'); prov=raw['provenance']; b=read(p,'BRANCHES.json')
-    f={'id':'dispim','label':NAMES['dispim'],'title':prov['title'],'doi':prov['doi'],'color':COLORS['dispim'],'source_commit':COMMIT,
-       'source_folder':BASE+p.name+'/','status':'Static authored task design; no hardware, physics or execution', 'operations':[],'routes':[],
+    f={'id':'dispim','label':NAMES['dispim'],'title':prov['title'],'doi':prov['doi'],'color':COLORS['dispim'],'source_commit':source_commit('dispim'),
+       'source_folder':source_base('dispim')+p.name+'/','status':'Static authored task design; no hardware, physics or execution', 'operations':[],'routes':[],
        'source_files':{fn.name:{'url':source(p,fn.name),'sha256':hashlib.sha256(fn.read_bytes()).hexdigest()} for fn in sorted(p.glob('*.json'))},
        'evidence':{'main':prov['main'],'supplement':prov['supplement']},'context':{'global_unknowns':raw['global_unknowns'],'global_rules':raw['global_rules'],'source_version':prov['main_version'],'design_gaps':read(p,'DESIGN_GAPS.json')},
        'dependencies':{'branch_contracts':b['branches'],'source_issues':b['source_issues']}}
@@ -816,24 +820,79 @@ def write_release_manifest():
     (ROOT/'release_manifest.json').write_text(json.dumps({'source_commit':COMMIT,'source_commits':{key:source_commit(key) for key in ADAPTERS},
         'repository_destination':'viewer/task_explorer_v1/','files':files},indent=2)+'\n')
 
+def public_family(key, package, commit):
+    """Compare a JSON package with published Git blobs before generating any output."""
+    git=['git','-C',str(ROOT.parent.parent)]
+    if not re.fullmatch('[0-9a-f]{40}',commit) or subprocess.run(
+            git+['merge-base','--is-ancestor',commit,'refs/remotes/origin/main']).returncode:
+        raise ValueError(f'Expected a full commit on origin/main: {commit}')
+    path=f'tasks/{package.name}/'
+    listing=subprocess.check_output(git+['ls-tree','-r','-z','--name-only',commit+':'+path.rstrip('/')])
+    published={s for s in listing.decode().split('\0') if s.endswith('.json')}
+    local={p.relative_to(package).as_posix() for p in package.rglob('*.json')}
+    hashes={}
+    for name in sorted(published | local):
+        if name not in published or name not in local:
+            raise ValueError(f'{path}{name} missing from {commit if name not in published else "working tree"}')
+        blob=subprocess.check_output(git+['cat-file','blob',commit+':'+path+name])
+        work=(package/name).read_bytes()
+        if work!=blob and work.replace(b'\r\n',b'\n')!=blob.replace(b'\r\n',b'\n'):
+            raise ValueError(f'{path}{name} differs from {commit}')
+        hashes[name]=hashlib.sha256(blob).hexdigest()
+
+    f=ADAPTERS[key](package)
+    folder=f'https://github.com/openags/ScienceGym/blob/{commit}/{path}'
+    f.update(source_commit=commit,source_folder=folder)
+    for name,entry in f['source_files'].items():
+        if name not in hashes:
+            raise ValueError(f'{key} references a source outside the checked JSON package: {name}')
+        entry.update(url=folder+name,sha256=hashes[name])
+    if key=='chiral':
+        f['dependencies']['explicit_edge_source']=folder+'dependencies.json'
+        for route in f['routes']:
+            route['reported_result_fixture_source']=folder+'branches.json#L1'
+    return f
+
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--tasks',type=pathlib.Path,default=ROOT.parent.parent/'tasks');parser.add_argument('--only',choices=list(ADAPTERS));args=parser.parse_args()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--tasks',type=pathlib.Path,default=ROOT.parent.parent/'tasks')
+    parser.add_argument('--only',choices=list(ADAPTERS))
+    parser.add_argument('--source-commit',help='Full public origin/main commit for one JSON family')
+    parser.add_argument('--output',type=pathlib.Path,help='External staging directory for the selected family, without manifests')
+    args=parser.parse_args()
+    if args.output is not None or args.source_commit is not None:
+        if not (args.only and args.source_commit and args.output):
+            parser.error('Use --only, --source-commit and --output together for an isolated build')
+        if args.output.resolve().is_relative_to(ROOT.parent.parent):
+            parser.error('--output must be outside the repository')
+    out=args.output or ROOT
     keys=[args.only] if args.only else list(ADAPTERS);manifest=[]
     for key in keys:
-        f=unique_shared(ADAPTERS[key](args.tasks/package_name(key)))
+        package=args.tasks/package_name(key)
+        try:
+            pin=args.source_commit or (source_commit(key) if key in REVISED_FAMILIES else None)
+            f=unique_shared(public_family(key,package,pin) if pin else ADAPTERS[key](package))
+        except (ValueError,subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
         encoded=json.dumps(f,ensure_ascii=False,separators=(',',':'))
-        (ROOT/'data'/f'{key}.json').write_text(encoded+'\n');(ROOT/'data'/f'{key}.js').write_text('window.SCIENCEGYM_DATA=window.SCIENCEGYM_DATA||{};window.SCIENCEGYM_DATA['+json.dumps(key)+']='+encoded+';\n')
-        (ROOT/'diagrams'/f'{key}.svg').write_text(svg(f));(ROOT/'docs'/f'{key}.md').write_text(md(f))
+        artifacts={f'data/{key}.json':encoded+'\n',
+                   f'data/{key}.js':'window.SCIENCEGYM_DATA=window.SCIENCEGYM_DATA||{};window.SCIENCEGYM_DATA['+json.dumps(key)+']='+encoded+';\n',
+                   f'diagrams/{key}.svg':svg(f),f'docs/{key}.md':md(f)}
+        for name,text in artifacts.items():
+            (out/name).parent.mkdir(parents=True,exist_ok=True)
+            (out/name).write_bytes(text.encode('utf-8'))
         manifest.append({'id':key,'operations':len(f['operations']),'routes':len(f['routes']),'bytes':len(encoded.encode())})
         print(manifest[-1])
+    if args.output:
+        return
     if args.only:
         manifest=[]
         for key in ADAPTERS:
             data_path=ROOT/'data'/f'{key}.json'
             if not data_path.exists():raise ValueError('Build all families before using --only')
-            f=json.loads(data_path.read_text())
+            f=json.loads(data_path.read_text(encoding='utf-8'))
             manifest.append({'id':key,'operations':len(f['operations']),'routes':len(f['routes']),
-                             'bytes':len(data_path.read_bytes().rstrip(b'\n'))})
+                             'bytes':len(data_path.read_bytes().rstrip(b'\r\n'))})
     (ROOT/'manifest.json').write_text(json.dumps({'commit':COMMIT,'source_commits':{key:source_commit(key) for key in ADAPTERS},'scope_counts':{'paper_level_design':sum(key not in ('solar_water','sucrose_metrology','actuator_metrology') for key in ADAPTERS),'bounded_subset':3},'family_scopes':{key:('bounded_subset' if key in ('solar_water','sucrose_metrology','actuator_metrology') else 'paper_level_design') for key in ADAPTERS},'families':manifest},indent=2)+'\n')
     write_release_manifest()
 if __name__=='__main__':main()

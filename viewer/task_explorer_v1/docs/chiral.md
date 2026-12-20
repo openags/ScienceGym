@@ -8,13 +8,13 @@ Task-design reference; no task execution or scientific reproduction. Counts desc
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/) · [Interactive inspector](../index.html)
 
 ## R01 — rubber chiral rod / table row1
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/0/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/0/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -117,7 +117,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "Fig. 4e counterpart only",
+      "Es_approx_MPa": 5.5,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -129,7 +134,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/1/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/1/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -180,7 +185,8 @@ Authored within-branch reference order; not recovered author chronology
     "Nbk": 160,
     "whole_density_kg_m3": 222.46,
     "prism_theta_deg": 40,
-    "parallel_rod_spacing_mm": 10
+    "parallel_rod_spacing_mm": 10,
+    "L0_mm": 30
   },
   "boundary": "lateral_box",
   "assembly": "printed_single_object",
@@ -194,7 +200,8 @@ Authored within-branch reference order; not recovered author chronology
   "design_cycles": 2,
   "expected_observation_fixture": "in_plane_bending",
   "special_rules": [
-    "The two-layer in-plane curve is associated with the main figure, but whether R_PRISM_L2 and the row2 object are identical is unconfirmed; task instances are separate by default"
+    "The two-layer in-plane curve is associated with the main figure, but whether R_PRISM_L2 and the row2 object are identical is unconfirmed; task instances are separate by default",
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -220,7 +227,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "Fig. 4e counterpart only",
+      "Es_approx_MPa": 5.5,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -232,7 +244,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/2/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/2/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -281,7 +293,9 @@ Authored within-branch reference order; not recovered author chronology
     ],
     "reported_comparison_strain": 0.25,
     "Nbk": 216,
-    "whole_density_kg_m3": 85.05
+    "whole_density_kg_m3": 85.05,
+    "L0_mm": 30,
+    "equal_rod_lengths": true
   },
   "boundary": "no_added_box_authored",
   "assembly": "printed_single_object",
@@ -296,7 +310,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "sequential_layer_buckling",
   "special_rules": [
     "Preserve layer-by-layer asynchronous buckling as an observation category; do not correct actual instability into synchronous motion",
-    "Video6 gives no radius; do not claim the video separately shows both r1.5 and r2 specimens"
+    "Video6 gives no radius; do not claim the video separately shows both r1.5 and r2 specimens",
+    "Use equal useful rod lengths within this lattice (Methods, Samples, p9). Keep joint dimensions unspecified."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -322,7 +337,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -334,7 +354,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/3/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/3/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -383,7 +403,9 @@ Authored within-branch reference order; not recovered author chronology
     ],
     "reported_comparison_strain": 0.25,
     "Nbk": 216,
-    "whole_density_kg_m3": 111.38
+    "whole_density_kg_m3": 111.38,
+    "L0_mm": 30,
+    "equal_rod_lengths": true
   },
   "boundary": "no_added_box_authored",
   "assembly": "printed_single_object",
@@ -398,7 +420,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "sequential_layer_buckling",
   "special_rules": [
     "Preserve layer-by-layer asynchronous buckling as an observation category; do not correct actual instability into synchronous motion",
-    "Video6 gives no radius; do not claim the video separately shows both r1.5 and r2 specimens"
+    "Video6 gives no radius; do not claim the video separately shows both r1.5 and r2 specimens",
+    "Use equal useful rod lengths within this lattice (Methods, Samples, p9). Keep joint dimensions unspecified."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -424,7 +447,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -436,7 +464,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/4/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/4/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -485,7 +513,9 @@ Authored within-branch reference order; not recovered author chronology
     ],
     "reported_comparison_strain": 0.25,
     "Nbk": 176,
-    "whole_density_kg_m3": 10.6
+    "whole_density_kg_m3": 10.6,
+    "L0_mm": 30,
+    "equal_rod_lengths": true
   },
   "boundary": "no_added_box_authored",
   "assembly": "printed_single_object",
@@ -500,7 +530,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "low_response_nonideal_kelvin",
   "special_rules": [
     "Perform the full fabrication, mounting, and removal sequence even when the energy is extremely small; do not classify a low response as an omission/failure",
-    "Do not impose an ideal first-order bending mode"
+    "Do not impose an ideal first-order bending mode",
+    "Use equal useful rod lengths within this lattice (Methods, Samples, p9). Keep joint dimensions unspecified."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -526,7 +557,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -538,7 +574,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/5/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/5/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -587,7 +623,9 @@ Authored within-branch reference order; not recovered author chronology
     ],
     "reported_comparison_strain": 0.25,
     "Nbk": 176,
-    "whole_density_kg_m3": 17.55
+    "whole_density_kg_m3": 17.55,
+    "L0_mm": 30,
+    "equal_rod_lengths": true
   },
   "boundary": "no_added_box_authored",
   "assembly": "printed_single_object",
@@ -602,7 +640,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "low_response_nonideal_kelvin",
   "special_rules": [
     "Perform the full fabrication, mounting, and removal sequence even when the energy is extremely small; do not classify a low response as an omission/failure",
-    "Do not impose an ideal first-order bending mode"
+    "Do not impose an ideal first-order bending mode",
+    "Use equal useful rod lengths within this lattice (Methods, Samples, p9). Keep joint dimensions unspecified."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -628,7 +667,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -640,7 +684,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/6/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/6/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -704,7 +748,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "in_plane_bending",
   "special_rules": [
     "The lateral-box boundary for the plate-based prism is not separately specified; no added lateral box is the default task choice and can be replaced if an actual recipe is supplied, but does not establish that the original authors used no box",
-    "Do not conflate this with the rod-based prism geometry"
+    "Do not conflate this with the rod-based prism geometry",
+    "Use t=3.2 mm for Table 1 row 7. The nominal 3 mm comparison in Experiments (p5) differs. Keep these two references separate."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -730,7 +775,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "Fig. 4e counterpart only",
+      "Es_approx_MPa": 5.5,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -742,7 +792,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/7/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/7/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -832,7 +882,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -844,7 +899,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/8/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/8/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -934,7 +989,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -946,7 +1006,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/9/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/9/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1036,7 +1096,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -1048,7 +1113,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/10/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/10/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1138,7 +1203,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -1150,7 +1220,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/11/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/11/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1261,7 +1331,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/12/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/12/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1368,7 +1438,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/13/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/13/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1419,7 +1489,8 @@ Authored within-branch reference order; not recovered author chronology
     "Nbk": 64,
     "whole_density_kg_m3": 456.3,
     "prism_theta_deg": 40,
-    "parallel_rod_spacing_mm": 3
+    "parallel_rod_spacing_mm": 3,
+    "L0_mm": 30
   },
   "boundary": "lateral_box",
   "assembly": "printed_single_object",
@@ -1432,7 +1503,9 @@ Authored within-branch reference order; not recovered author chronology
   "source_total_cycles": null,
   "design_cycles": 2,
   "expected_observation_fixture": "in_plane_bending",
-  "special_rules": [],
+  "special_rules": [
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry."
+  ],
   "location_binding": {
     "material_printer": "WS_TC4_PRINT"
   },
@@ -1469,7 +1542,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/14/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/14/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1571,7 +1644,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/15/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/15/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1678,7 +1751,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/16/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/16/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1785,7 +1858,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/17/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/17/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1829,7 +1902,8 @@ Authored within-branch reference order; not recovered author chronology
     "R_mm": 5.5,
     "rod_diameter_mm": 1.8,
     "h0_mm": 20,
-    "force_axis": "4 × F1rod (N)"
+    "force_axis": "4 × F1rod (N)",
+    "Es_approx_MPa": 15
   },
   "boundary": "free_internal_rotation",
   "assembly": "printed_single_object",
@@ -1843,7 +1917,8 @@ Authored within-branch reference order; not recovered author chronology
   "design_cycles": 2,
   "expected_observation_fixture": "small_cell_twist",
   "special_rules": [
-    "Not the 30mm main specimen; this mock selects 0.25 only as a task endpoint; the authors' complete protocol is unknown"
+    "Not the 30mm main specimen; this mock selects 0.25 only as a task endpoint; the authors' complete protocol is unknown",
+    "Use the other-rubber group in Methods, Samples (p9), for this Fig. 4c geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -1869,7 +1944,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "Fig. 4c",
+      "Es_approx_MPa": 15,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -1881,7 +1961,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/18/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/18/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -1926,7 +2006,8 @@ Authored within-branch reference order; not recovered author chronology
     "rod_diameter_mm": 1.7,
     "h0_mm": 20,
     "force_axis": "4 × F1rod (N)",
-    "reported_contact_above_strain": 0.3
+    "reported_contact_above_strain": 0.3,
+    "Es_approx_MPa": 15
   },
   "boundary": "free_internal_rotation",
   "assembly": "printed_single_object",
@@ -1941,7 +2022,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "interrod_contact",
   "special_rules": [
     "The mock selects 0.35 to include the ε>0.3 contact state; this endpoint is authored, not a reported maximum from the authors",
-    "Contact is a research phenomenon rather than a failure requiring repair; do not extrapolate post-contact results as validation of a no-contact model"
+    "Contact is a research phenomenon rather than a failure requiring repair; do not extrapolate post-contact results as validation of a no-contact model",
+    "Use the other-rubber group in Methods, Samples (p9), for this Fig. 4c geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -1967,7 +2049,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "Fig. 4c",
+      "Es_approx_MPa": 15,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -1979,7 +2066,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/19/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/19/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2019,7 +2106,10 @@ Authored within-branch reference order; not recovered author chronology
   "paper_specimen_identity": "unknown; independent task object is an authored choice",
   "source_parameters": {
     "layers": 1,
-    "one_layer_structure": "two half metacells"
+    "one_layer_structure": "two half metacells",
+    "L0_mm": 30,
+    "prism_theta_deg": 40,
+    "parallel_rod_spacing_mm": 10
   },
   "boundary": "no_added_box_authored",
   "assembly": "printed_single_object",
@@ -2033,7 +2123,8 @@ Authored within-branch reference order; not recovered author chronology
   "design_cycles": 2,
   "expected_observation_fixture": "in_plane_bending",
   "special_rules": [
-    "Retain the geometry of one layer and two half-cells; the exact lateral fixture is unknown, and the single-layer default without a box is a design choice"
+    "Retain the geometry of one layer and two half-cells; the exact lateral fixture is unknown, and the single-layer default without a box is a design choice",
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -2059,7 +2150,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -2071,7 +2167,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/20/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/20/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2110,7 +2206,11 @@ Authored within-branch reference order; not recovered author chronology
   "condition_id": "cond.R_PRISM_L2",
   "paper_specimen_identity": "unknown; independent task object is an authored choice",
   "source_parameters": {
-    "layers": 2
+    "layers": 2,
+    "L0_mm": 30,
+    "prism_theta_deg": 40,
+    "parallel_rod_spacing_mm": 10,
+    "Es_approx_MPa": 5.5
   },
   "boundary": "lateral_box",
   "assembly": "printed_single_object",
@@ -2124,7 +2224,9 @@ Authored within-branch reference order; not recovered author chronology
   "design_cycles": 2,
   "expected_observation_fixture": "in_plane_bending",
   "special_rules": [
-    "Retain the condition association with row2; use a separate task object by default without fabricating evidence of object reuse"
+    "Retain the condition association with row2; use a separate task object by default without fabricating evidence of object reuse",
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry.",
+    "ED9i links this two-layer in-plane curve to Fig. 4e (Methods, Samples, p9). This does not identify the unboxed specimen or its batch."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -2150,7 +2252,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": "ED9i two-layer in-plane curve / Fig. 4e",
+      "Es_approx_MPa": 5.5,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -2162,7 +2269,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/21/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/21/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2202,7 +2309,10 @@ Authored within-branch reference order; not recovered author chronology
   "condition_id": "cond.R_PRISM_L4",
   "paper_specimen_identity": "unknown; independent task object is an authored choice",
   "source_parameters": {
-    "layers": 4
+    "layers": 4,
+    "L0_mm": 30,
+    "prism_theta_deg": 40,
+    "parallel_rod_spacing_mm": 10
   },
   "boundary": "lateral_box",
   "assembly": "printed_single_object",
@@ -2216,7 +2326,8 @@ Authored within-branch reference order; not recovered author chronology
   "design_cycles": 2,
   "expected_observation_fixture": "in_plane_bending",
   "special_rules": [
-    "ED9c explicitly shows four layers in a box; do not implement only the final two-layer control"
+    "ED9c explicitly shows four layers in a box; do not implement only the final two-layer control",
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -2242,7 +2353,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -2254,7 +2370,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/22/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/22/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2294,7 +2410,10 @@ Authored within-branch reference order; not recovered author chronology
   "condition_id": "cond.R_PRISM_UNBOXED",
   "paper_specimen_identity": "unknown; independent task object is an authored choice",
   "source_parameters": {
-    "layers": 2
+    "layers": 2,
+    "L0_mm": 30,
+    "prism_theta_deg": 40,
+    "parallel_rod_spacing_mm": 10
   },
   "boundary": "unboxed_control",
   "assembly": "printed_single_object",
@@ -2309,7 +2428,8 @@ Authored within-branch reference order; not recovered author chronology
   "expected_observation_fixture": "lateral_bulge_out",
   "special_rules": [
     "Move the lateral-box walls back to the rack before testing, preserving lateral free space",
-    "Do not reconfine a bulging specimen to improve its apparent performance; keep unboxed and boxed curves separate"
+    "Do not reconfine a bulging specimen to improve its apparent performance; keep unboxed and boxed curves separate",
+    "Use the rod-prism family dimensions in Methods, Samples (p9). L0 is the useful length. Node-to-node spacing L0r needs the joint geometry."
   ],
   "location_binding": {
     "material_printer": "WS_RUBBER_PRINT"
@@ -2335,7 +2455,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -2347,7 +2472,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/23/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/23/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2426,7 +2551,12 @@ Authored within-branch reference order; not recovered author chronology
     "surrogate": "closed material-specific printer + removable build cassette + nonphysical completion event",
     "source_process": "3D printing only",
     "supports_enabled_default": false,
-    "real_postprocessing_recipe": null
+    "real_postprocessing_recipe": null,
+    "rubber_reference": {
+      "comparison": null,
+      "Es_approx_MPa": null,
+      "lot_id": null
+    }
   },
   "design_status": "complete operation route / not executed"
 }
@@ -2438,7 +2568,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/24/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/24/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2537,7 +2667,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/25/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/25/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2636,7 +2766,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/26/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/26/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge
@@ -2735,7 +2865,7 @@ Authored within-branch reference order; not recovered author chronology
 
 Authored within-branch reference order; not recovered author chronology
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/27/operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/chiral_operations_v2/branches.json) · JSON pointer: `/branches/27/operation_sequence`
 
 - `FAB01` Retrieve material-specific feedstock and an empty build tray
 - `FAB02` Open the printer chamber and load the cartridge

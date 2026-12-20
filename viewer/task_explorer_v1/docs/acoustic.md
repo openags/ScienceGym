@@ -8,13 +8,13 @@ Task-design reference; no task execution or scientific reproduction. Counts desc
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/) · [Interactive inspector](../index.html)
 
 ## FAB_FIG1 — Fig1 example-cell manufacture and archiving
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/0`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -103,7 +103,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/1`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -140,7 +140,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
     - `TUBE_SECURE` Secure the sample and record mounting state
     - `TUBE_CLOSE` Close the sample interface
     - **LOOP: For each frequency_hz**
-      - Binding: {"loop_variable":"frequency_hz","values":"condition_card.frequency_grid_hz.value","completion_rule":"At least eight condition-consistent valid records per frequency, or explicit incomplete status"}
+      - Binding: {"loop_variable":"frequency_hz","values":"condition_cards.frequency_grid_hz.value","completion_rule":"At least eight condition-consistent valid records per frequency, or explicit incomplete status"}
       - `SIGNAL_SET` Set frequency and waveform using the keypad
       - `CHECK_CHANNEL` Check channel and phase reference
       - **LOOP: For each load**
@@ -225,7 +225,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/2`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -334,7 +334,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/3`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -496,7 +496,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/4`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/4`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -669,7 +669,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/5`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/5`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -753,16 +753,16 @@ Authored phase order with unexpanded nested loops; values and completion rules r
   - `PROBE_MOUNT` Mount the field probe on the scanner from outside the plates
   - `PROBE_ROUTE` Route probe entry and moving cable
   - `UPPER_CLOSE` Place the upper plate using its support proxy
-  - `ACCESS_CHECK` Check reachability inside the closed plate gap
   - `FRAME_REGISTER` Register the source-to-scene coordinate transform
-  - `SCAN_PLAN` Bind this run's point table and measured mask
 - **GROUP: Obstacle-free scan over the limited main lobe**
   - Binding: {"phase_id":"field_baseline","requires_outputs":["assembled_field_station"],"produces_outputs":["baseline_raw"]}
   - **CONDITION: Verify no_obstacle**
-    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed"}
+    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed","produces_outputs":["field_condition_verified","obstacle_condition_clear"]}
+  - `ACCESS_CHECK` Check reachability inside the closed plate gap
+  - `SCAN_PLAN` Bind this run's point table and measured mask
   - `FIELD_SOURCE` Start the continuous array-source proxy
   - **LOOP: For each scan_point_id**
-    - Binding: {"loop_variable":"scan_point_id","values":"condition_card.scan_point_ids","completion_rule":"Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"}
+    - Binding: {"loop_variable":"scan_point_id","values":"condition_cards.scan_point_ids","completion_rule":"For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."}
     - `SCAN_MOVE` Move the probe stage pointwise from external controls
     - `SCAN_SAMPLE` Acquire local pressure at the current point
     - `SCAN_SAVE` Commit this point's record and mask
@@ -881,7 +881,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/6`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/6`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -965,16 +965,16 @@ Authored phase order with unexpanded nested loops; values and completion rules r
   - `PROBE_MOUNT` Mount the field probe on the scanner from outside the plates
   - `PROBE_ROUTE` Route probe entry and moving cable
   - `UPPER_CLOSE` Place the upper plate using its support proxy
-  - `ACCESS_CHECK` Check reachability inside the closed plate gap
   - `FRAME_REGISTER` Register the source-to-scene coordinate transform
-  - `SCAN_PLAN` Bind this run's point table and measured mask
 - **GROUP: Obstacle-free scan over the limited main lobe**
   - Binding: {"phase_id":"field_baseline","requires_outputs":["assembled_field_station"],"produces_outputs":["baseline_raw"]}
   - **CONDITION: Verify no_obstacle**
-    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed"}
+    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed","produces_outputs":["field_condition_verified","obstacle_condition_clear"]}
+  - `ACCESS_CHECK` Check reachability inside the closed plate gap
+  - `SCAN_PLAN` Bind this run's point table and measured mask
   - `FIELD_SOURCE` Start the continuous array-source proxy
   - **LOOP: For each scan_point_id**
-    - Binding: {"loop_variable":"scan_point_id","values":"condition_card.scan_point_ids","completion_rule":"Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"}
+    - Binding: {"loop_variable":"scan_point_id","values":"condition_cards.scan_point_ids","completion_rule":"For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."}
     - `SCAN_MOVE` Move the probe stage pointwise from external controls
     - `SCAN_SAMPLE` Acquire local pressure at the current point
     - `SCAN_SAVE` Commit this point's record and mask
@@ -983,9 +983,11 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 - **GROUP: Obstacle scan and paired comparison**
   - Binding: {"phase_id":"field_obstacle","requires_outputs":["assembled_field_station","baseline_raw"],"produces_outputs":["paired_field_results"]}
   - `OBSTACLE_INSTALL` Place the numbered aluminum-alloy cylinder condition
+  - `ACCESS_CHECK` Check reachability inside the closed plate gap
+  - `SCAN_PLAN` Bind this run's point table and measured mask
   - `FIELD_SOURCE` Start the continuous array-source proxy
   - **LOOP: For each scan_point_id**
-    - Binding: {"loop_variable":"scan_point_id","values":"condition_card.scan_point_ids","completion_rule":"Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"}
+    - Binding: {"loop_variable":"scan_point_id","values":"condition_cards.scan_point_ids","completion_rule":"For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."}
     - `SCAN_MOVE` Move the probe stage pointwise from external controls
     - `SCAN_SAMPLE` Acquire local pressure at the current point
     - `SCAN_SAVE` Commit this point's record and mask
@@ -1108,7 +1110,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 
 Authored phase order with unexpanded nested loops; values and completion rules retained verbatim
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/7`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/acoustic_operations_v2/branches.json) · JSON pointer: `/branches/7`
 
 - `PRECHECK` Receive the task and check public states
 - **GROUP: Generate numbered task samples from raw stock**
@@ -1145,7 +1147,7 @@ Authored phase order with unexpanded nested loops; values and completion rules r
     - `TUBE_SECURE` Secure the sample and record mounting state
     - `TUBE_CLOSE` Close the sample interface
     - **LOOP: For each frequency_hz**
-      - Binding: {"loop_variable":"frequency_hz","values":"condition_card.frequency_grid_hz.value","completion_rule":"At least eight condition-consistent valid records per frequency, or explicit incomplete status"}
+      - Binding: {"loop_variable":"frequency_hz","values":"condition_cards.frequency_grid_hz.value","completion_rule":"At least eight condition-consistent valid records per frequency, or explicit incomplete status"}
       - `SIGNAL_SET` Set frequency and waveform using the keypad
       - `CHECK_CHANNEL` Check channel and phase reference
       - **LOOP: For each load**
@@ -1243,16 +1245,16 @@ Authored phase order with unexpanded nested loops; values and completion rules r
   - `PROBE_MOUNT` Mount the field probe on the scanner from outside the plates
   - `PROBE_ROUTE` Route probe entry and moving cable
   - `UPPER_CLOSE` Place the upper plate using its support proxy
-  - `ACCESS_CHECK` Check reachability inside the closed plate gap
   - `FRAME_REGISTER` Register the source-to-scene coordinate transform
-  - `SCAN_PLAN` Bind this run's point table and measured mask
 - **GROUP: Obstacle-free scan over the limited main lobe**
   - Binding: {"phase_id":"field_baseline","requires_outputs":["assembled_field_station"],"produces_outputs":["baseline_raw"]}
   - **CONDITION: Verify no_obstacle**
-    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed"}
+    - Binding: {"verify_condition":"no_obstacle","evidence":"obstacle physically in carrier; lens and source installed","produces_outputs":["field_condition_verified","obstacle_condition_clear"]}
+  - `ACCESS_CHECK` Check reachability inside the closed plate gap
+  - `SCAN_PLAN` Bind this run's point table and measured mask
   - `FIELD_SOURCE` Start the continuous array-source proxy
   - **LOOP: For each scan_point_id**
-    - Binding: {"loop_variable":"scan_point_id","values":"condition_card.scan_point_ids","completion_rule":"Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"}
+    - Binding: {"loop_variable":"scan_point_id","values":"condition_cards.scan_point_ids","completion_rule":"For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."}
     - `SCAN_MOVE` Move the probe stage pointwise from external controls
     - `SCAN_SAMPLE` Acquire local pressure at the current point
     - `SCAN_SAVE` Commit this point's record and mask
@@ -1261,9 +1263,11 @@ Authored phase order with unexpanded nested loops; values and completion rules r
 - **GROUP: Obstacle scan and paired comparison**
   - Binding: {"phase_id":"field_obstacle","requires_outputs":["assembled_field_station","baseline_raw"],"produces_outputs":["paired_field_results"]}
   - `OBSTACLE_INSTALL` Place the numbered aluminum-alloy cylinder condition
+  - `ACCESS_CHECK` Check reachability inside the closed plate gap
+  - `SCAN_PLAN` Bind this run's point table and measured mask
   - `FIELD_SOURCE` Start the continuous array-source proxy
   - **LOOP: For each scan_point_id**
-    - Binding: {"loop_variable":"scan_point_id","values":"condition_card.scan_point_ids","completion_rule":"Acquire each reachable point independently for this condition; retain masks for unreachable/invalid points without fabricated values"}
+    - Binding: {"loop_variable":"scan_point_id","values":"condition_cards.scan_point_ids","completion_rule":"For each requested ID, execute the body only if this condition’s path is reachable. Otherwise retain the exclusion and its reason in the mask without moving, sampling or fabricating values."}
     - `SCAN_MOVE` Move the probe stage pointwise from external controls
     - `SCAN_SAMPLE` Acquire local pressure at the current point
     - `SCAN_SAVE` Commit this point's record and mask

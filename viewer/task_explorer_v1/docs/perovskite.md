@@ -8,13 +8,13 @@ Task-design reference; no task execution or scientific reproduction. Counts desc
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/) · [Interactive inspector](../index.html)
 
 ## ADDITIVE_INTAKE — Receive externally prepared additive families
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -81,7 +81,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -194,7 +194,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -357,7 +357,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -711,7 +711,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -1009,7 +1009,6 @@ Authored reference order; condition and replicate obligations are not silently e
   ],
   "condition_package": {
     "MACl_mol_percent": 20,
-    "ionic_liquid_mol_percent": 0.6,
     "ionic_liquids": [
       "none (control)",
       "[Im]Cl",
@@ -1018,7 +1017,16 @@ Authored reference order; condition and replicate obligations are not silently e
       "[Bmim]Cl",
       "[Cmmim]Cl",
       "[Bcmim]Cl"
-    ]
+    ],
+    "ionic_liquid_mol_percent_by_identity": {
+      "none (control)": 0,
+      "[Im]Cl": 0.6,
+      "[Dmim]Cl": 0.6,
+      "[C1SCNmim]Cl": 0.6,
+      "[Bmim]Cl": 0.6,
+      "[Cmmim]Cl": 0.6,
+      "[Bcmim]Cl": 0.6
+    }
   },
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
@@ -1061,7 +1069,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -1359,14 +1367,20 @@ Authored reference order; condition and replicate obligations are not silently e
   ],
   "condition_package": {
     "MACl_mol_percent": 20,
-    "ionic_liquid_mol_percent": 0.6,
     "ionic_liquids": [
       "none (control)",
       "[Bcmim]BF4",
       "[Bcmim]PF6",
       "[Bcmim]I",
       "[Bcmim]SCN"
-    ]
+    ],
+    "ionic_liquid_mol_percent_by_identity": {
+      "none (control)": 0,
+      "[Bcmim]BF4": 0.6,
+      "[Bcmim]PF6": 0.6,
+      "[Bcmim]I": 0.6,
+      "[Bcmim]SCN": 0.6
+    }
   },
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
@@ -1409,7 +1423,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -1758,7 +1772,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -2115,7 +2129,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -2487,7 +2501,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -2867,7 +2881,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -3257,7 +3271,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -3645,7 +3659,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -3739,8 +3753,7 @@ Authored reference order; condition and replicate obligations are not silently e
   },
   "condition_loop": "Independent control and target tubes. Within each tube, register ordered temperature steps and individual acquisitions; cannot reset degradation between temperatures.",
   "condition_card_ids": [
-    "NMR_OPERANDO",
-    "NMR_MODEL"
+    "NMR_OPERANDO"
   ],
   "unknown_ids": [
     "Q08"
@@ -3766,7 +3779,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -3850,8 +3863,7 @@ Authored reference order; condition and replicate obligations are not silently e
   },
   "condition_loop": "Four separate group-temperature tubes by authored allocation. Acquire 1H time grid plus linked baseline/end 207Pb records. Preserve all missing intervals.",
   "condition_card_ids": [
-    "NMR_OPERANDO",
-    "NMR_MODEL"
+    "NMR_OPERANDO"
   ],
   "unknown_ids": [
     "Q05",
@@ -3880,7 +3892,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -4629,7 +4641,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/15/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/15/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -4717,8 +4729,6 @@ Authored reference order; condition and replicate obligations are not silently e
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
     "NMR_MODEL",
-    "NMR_CONTROLS",
-    "NMR_OPERANDO",
     "NMR_GENERAL"
   ],
   "unknown_ids": [
@@ -4744,7 +4754,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/16/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/16/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -4811,13 +4821,19 @@ Authored reference order; condition and replicate obligations are not silently e
       "[Dmim]Cl",
       "[Bcmim]Cl"
     ],
-    "ratio_domain": "0–100% reported; exact SI S14 grid retained as unresolved unless explicitly issued"
+    "ratio_domain": "Methods give 0–100% for the parent interaction series. The complete MAI ratio grid is unresolved.",
+    "S14a_trace_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
   },
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
     "NMR_MODEL",
-    "NMR_CONTROLS",
-    "NMR_OPERANDO",
     "NMR_GENERAL"
   ],
   "unknown_ids": [
@@ -4844,7 +4860,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/17/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/17/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -4915,8 +4931,6 @@ Authored reference order; condition and replicate obligations are not silently e
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
     "NMR_MODEL",
-    "NMR_CONTROLS",
-    "NMR_OPERANDO",
     "NMR_GENERAL"
   ],
   "unknown_ids": [
@@ -4942,7 +4956,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/18/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/18/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5016,9 +5030,7 @@ Authored reference order; condition and replicate obligations are not silently e
   },
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
-    "NMR_MODEL",
     "NMR_CONTROLS",
-    "NMR_OPERANDO",
     "NMR_GENERAL"
   ],
   "unknown_ids": [
@@ -5044,7 +5056,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/19/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/19/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5105,8 +5117,7 @@ Authored reference order; condition and replicate obligations are not silently e
   "condition_loop": "Repeat the complete specimen route for each condition and authored independent replicate; do not relabel an existing specimen.",
   "condition_card_ids": [
     "HBA",
-    "NMR_GENERAL",
-    "NMR_MODEL"
+    "NMR_GENERAL"
   ],
   "unknown_ids": [],
   "source_vs_task_note": "PPA shifts support a relative comparison only.",
@@ -5128,7 +5139,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/20/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/20/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5347,7 +5358,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/21/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/21/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5456,7 +5467,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/22/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/22/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5734,7 +5745,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/23/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/23/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -5820,7 +5831,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/24/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/24/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -6973,7 +6984,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/25/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/25/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -7240,7 +7251,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/26/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/26/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -7927,7 +7938,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/27/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/27/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -8184,7 +8195,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/28/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/28/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -8450,7 +8461,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/29/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/29/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -9443,7 +9454,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/30/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/30/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -9682,7 +9693,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/31/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/31/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -9947,7 +9958,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/32/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/32/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -10513,7 +10524,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/33/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/33/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -10657,7 +10668,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/34/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/34/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -10753,7 +10764,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/35/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/35/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -10887,7 +10898,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/36/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/36/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -11201,7 +11212,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/37/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/37/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -11633,7 +11644,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/38/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/38/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages
@@ -11968,7 +11979,7 @@ Authored reference order; condition and replicate obligations are not silently e
 
 Authored reference order; condition and replicate obligations are not silently expanded
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/39/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/perovskite_operations_v2/branches.json) · JSON pointer: `/branches/39/full_operation_sequence`
 
 - `STOCK` Inspect stock and reserve episode inventory
 - `LABEL` Label and split independent lineages

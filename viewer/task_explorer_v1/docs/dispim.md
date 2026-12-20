@@ -8,13 +8,13 @@ Static authored task design; no hardware, physics or execution. Counts describe 
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/) · [Interactive inspector](../index.html)
 
 ## D-R01 — Complete route from initial assembly through embryos
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/0`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/0`
 
 - `O001` Inventory identities and static safety states
 - `O002` Check the externally installed optical table
@@ -46,8 +46,8 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O026` Bounded lowering and F-reference recording
 - `P002` Prepare a bead layer
 - `P003` Prepare the dye reference
-- `O027` Withdraw the module and exchange the bead chamber
-- `O028` Add the dye reference
+- `O027` Replace the marked coverslip with a bead sample
+- `O028` Add dye to the alignment chamber
 - `O029` Coarse spot overlap and size adjustment
 - `O030` Install spacer tubes and mirror cubes · **repeat contract**
 - `O031` Install camera tube lenses and supports · **repeat contract**
@@ -59,18 +59,18 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O037` Make both focal planes confocal with the sheets · **repeat contract**
 - `O038` Center the rolling-shutter ROI
 - `O039` Save complete calibration and the bottom-view reference
-- `O040` Mount beads and localize safely
+- `O040` Mount the bead layer in water for calibration
 - `O041` Configure scouting and inspect both stacks
-- `O042` Focus diagnosis with a stationary sheet
-- `O043` Diagnose synchronization and conversion-factor mismatch
+- `O042` Inspect both views and diagnose blur if present
+- `O043` Diagnose synchronization and conversion-factor mismatch · **repeat contract**
 - `O044` Acquire the dual-view bead reference
 - `O045` Acquire dark backgrounds with identical parameters
-- `O046` Select single beads and subtract background
+- `O046` Subtract matching backgrounds before selecting beads
 - `O047` Voxel scaling and reslicing
 - `O048` Read lateral and axial PSF evidence
 - `O049` Scan sheet thickness with a fixed collection plane
 - `O050` Check thickness profiles and units
-- `O051` Repeat across the field and in the other arm
+- `O051` Repeat across the field and in the other arm · **repeat contract**
 - `P005` Prepare routine buffers and coating materials
 - `P006` Handle pick and capillary provenance
 - `E001` Set up the routine worm observation dish
@@ -114,7 +114,7 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/1`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/1`
 
 - `P005` Prepare routine buffers and coating materials
 - `P006` Handle pick and capillary provenance
@@ -166,7 +166,7 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/2`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/2`
 
 - `O001` Inventory identities and static safety states
 - `O002` Check the externally installed optical table
@@ -198,8 +198,8 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O026` Bounded lowering and F-reference recording
 - `P002` Prepare a bead layer
 - `P003` Prepare the dye reference
-- `O027` Withdraw the module and exchange the bead chamber
-- `O028` Add the dye reference
+- `O027` Replace the marked coverslip with a bead sample
+- `O028` Add dye to the alignment chamber
 - `O029` Coarse spot overlap and size adjustment
 - `O030` Install spacer tubes and mirror cubes · **repeat contract**
 - `O031` Install camera tube lenses and supports · **repeat contract**
@@ -211,18 +211,18 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O037` Make both focal planes confocal with the sheets · **repeat contract**
 - `O038` Center the rolling-shutter ROI
 - `O039` Save complete calibration and the bottom-view reference
-- `O040` Mount beads and localize safely
+- `O040` Mount the bead layer in water for calibration
 - `O041` Configure scouting and inspect both stacks
-- `O042` Focus diagnosis with a stationary sheet
-- `O043` Diagnose synchronization and conversion-factor mismatch
+- `O042` Inspect both views and diagnose blur if present
+- `O043` Diagnose synchronization and conversion-factor mismatch · **repeat contract**
 - `O044` Acquire the dual-view bead reference
 - `O045` Acquire dark backgrounds with identical parameters
-- `O046` Select single beads and subtract background
+- `O046` Subtract matching backgrounds before selecting beads
 - `O047` Voxel scaling and reslicing
 - `O048` Read lateral and axial PSF evidence
 - `O049` Scan sheet thickness with a fixed collection plane
 - `O050` Check thickness profiles and units
-- `O051` Repeat across the field and in the other arm
+- `O051` Repeat across the field and in the other arm · **repeat contract**
 - `C001` Record coverslip-cleaning stages
 - `C002` Record coverslip placement and routine cell seeding
 - `C003` Record readiness checks and medium replacement
@@ -261,7 +261,7 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/3`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/3`
 
 - `O001` Inventory identities and static safety states
 - `O002` Check the externally installed optical table
@@ -293,8 +293,8 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O026` Bounded lowering and F-reference recording
 - `P002` Prepare a bead layer
 - `P003` Prepare the dye reference
-- `O027` Withdraw the module and exchange the bead chamber
-- `O028` Add the dye reference
+- `O027` Replace the marked coverslip with a bead sample
+- `O028` Add dye to the alignment chamber
 - `O029` Coarse spot overlap and size adjustment
 - `O030` Install spacer tubes and mirror cubes · **repeat contract**
 - `O031` Install camera tube lenses and supports · **repeat contract**
@@ -306,18 +306,18 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 - `O037` Make both focal planes confocal with the sheets · **repeat contract**
 - `O038` Center the rolling-shutter ROI
 - `O039` Save complete calibration and the bottom-view reference
-- `O040` Mount beads and localize safely
+- `O040` Mount the bead layer in water for calibration
 - `O041` Configure scouting and inspect both stacks
-- `O042` Focus diagnosis with a stationary sheet
-- `O043` Diagnose synchronization and conversion-factor mismatch
+- `O042` Inspect both views and diagnose blur if present
+- `O043` Diagnose synchronization and conversion-factor mismatch · **repeat contract**
 - `O044` Acquire the dual-view bead reference
 - `O045` Acquire dark backgrounds with identical parameters
-- `O046` Select single beads and subtract background
+- `O046` Subtract matching backgrounds before selecting beads
 - `O047` Voxel scaling and reslicing
 - `O048` Read lateral and axial PSF evidence
 - `O049` Scan sheet thickness with a fixed collection plane
 - `O050` Check thickness profiles and units
-- `O051` Repeat across the field and in the other arm
+- `O051` Repeat across the field and in the other arm · **repeat contract**
 - `O052` Hand off bead data for processing
 - `D001` Convert formats and organize dual-view directories
 - `D002` Crop and subtract matching dark backgrounds
@@ -348,20 +348,20 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/4`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/4`
 
-- `O040` Mount beads and localize safely
+- `O040` Mount the bead layer in water for calibration
 - `O041` Configure scouting and inspect both stacks
-- `O042` Focus diagnosis with a stationary sheet
-- `O043` Diagnose synchronization and conversion-factor mismatch
+- `O042` Inspect both views and diagnose blur if present
+- `O043` Diagnose synchronization and conversion-factor mismatch · **repeat contract**
 - `O044` Acquire the dual-view bead reference
 - `O045` Acquire dark backgrounds with identical parameters
-- `O046` Select single beads and subtract background
+- `O046` Subtract matching backgrounds before selecting beads
 - `O047` Voxel scaling and reslicing
 - `O048` Read lateral and axial PSF evidence
 - `O049` Scan sheet thickness with a fixed collection plane
 - `O050` Check thickness profiles and units
-- `O051` Repeat across the field and in the other arm
+- `O051` Repeat across the field and in the other arm · **repeat contract**
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
@@ -382,7 +382,7 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/5`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/5`
 
 - `D001` Convert formats and organize dual-view directories
 - `D002` Crop and subtract matching dark backgrounds
@@ -413,7 +413,7 @@ Authored reference route with source-step mappings; repeated P001/P004 occurrenc
 
 Authored reference route with source-step mappings; repeated P001/P004 occurrences intentionally retained
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/6`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/dispim_operations_v2/BRANCHES.json) · JSON pointer: `/route_templates/6`
 
 - `L001` Custom-launch component topology
 - `L002` Functional polarization and beam-splitting checks

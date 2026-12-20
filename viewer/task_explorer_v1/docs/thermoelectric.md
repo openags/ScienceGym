@@ -8,13 +8,13 @@ Task-design reference; no task execution or scientific reproduction. Counts desc
 
 **Reading rule:** numbered rows preserve reference-list occurrences. A loop body is shown once and must be repeated under its original binding, not treated as executed. An unordered obligation group has no inferred chronological edges. Source-reported scientific facts and authored handling are distinct.
 
-[Immutable source task package](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/) · [Interactive inspector](../index.html)
+[Immutable source task package](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/) · [Interactive inspector](../index.html)
 
 ## POWDER_P — P-type powder manufacture with full identity
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/0/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -72,7 +72,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -85,7 +85,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/1/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -165,7 +165,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -178,7 +178,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/2/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -236,7 +236,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -249,7 +249,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/3/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -329,7 +329,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -342,7 +342,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/4/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -402,7 +402,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -415,7 +415,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/5/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -497,7 +497,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
   "source_vs_task_note": "",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -510,7 +510,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/6/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -589,9 +589,11 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
-    "t.measure"
+    "t.measure",
+    "t.setup"
   ],
   "initial_state": "raw_stock_and_empty_stopped_equipment",
   "phases": [
@@ -731,7 +733,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -744,7 +746,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/7/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -795,6 +797,7 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
     "t.measure"
@@ -885,7 +888,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -898,7 +901,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/8/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -950,6 +953,7 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
     "t.measure"
@@ -1041,7 +1045,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1054,7 +1058,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/9/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -1133,9 +1137,11 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
-    "t.measure"
+    "t.measure",
+    "t.setup"
   ],
   "initial_state": "raw_stock_and_empty_stopped_equipment",
   "phases": [
@@ -1275,7 +1281,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1288,7 +1294,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/10/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -1339,6 +1345,7 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
     "t.measure"
@@ -1429,7 +1436,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1442,7 +1449,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/11/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -1494,6 +1501,7 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
     "t.measure"
@@ -1585,7 +1593,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   ],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+  "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
   "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1598,7 +1606,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/12/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -1656,7 +1664,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 - `CONTACT_PROBE` Align the probe and contact the first point
 - `CONTACT_SCAN` Measure and save each position
 - `CONTACT_UNLOAD` Stop measurement, withdraw the probe, disconnect leads, and retrieve the sample
-- `CONTACT_ANALYSE` Identify both interfaces and process resistivity
+- `CONTACT_ANALYSE` Assess whether the two contact contributions can be resolved
 - `ARCHIVE` Archive samples/remaining material/data
 - `CLEAN` Physically reset the tools and work surface
 
@@ -1670,6 +1678,7 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B04"
   ],
   "evidence_ids": [
+    "t.synthesis",
     "t.segment",
     "t.fabrication",
     "t.setup"
@@ -1808,8 +1817,8 @@ Authored reference sequence; independent material phases may be reordered subjec
   "control_peer_ids": [],
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-  "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-  "source_vs_task_note": "Reference values are not supplied as new measurements or grading targets. Coordinate grid and fixture geometry are authored, no exact raw source points are claimed.",
+  "condition_loop": "Scan the ordered position grid on one segmented specimen, renewing probe contact for each point. Record each retry separately. No Mini-PEM thermal or load-current sweep applies.",
+  "source_vs_task_note": "The mock 4 mm components share a logical interface at x = 4 mm. The grid alone cannot distinguish the two contact jumps in Fig. 3h. Keep unresolved contributions unknown.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
 }
@@ -1821,7 +1830,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/13/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -1900,6 +1909,8 @@ Authored reference sequence; independent material phases may be reordered subjec
     "T-B05"
   ],
   "evidence_ids": [
+    "t.synthesis",
+    "t.fabrication",
     "t.segment",
     "t.measure",
     "t.setup"
@@ -2040,7 +2051,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
   "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-  "source_vs_task_note": "Fig.3j specimen dimensions and relationship to Fig.3i specimens are unknown. Task uses an independent mock sibling, not an invented author replicate or inherited geometry.",
+  "source_vs_task_note": "Fig.3j specimen dimensions and relationship to Fig.3i specimens are unknown. Task uses an independent mock sibling, not an invented author replicate or inherited geometry. The efficiency reference belongs to the 593 K hot-side condition with 293 K cold side only.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
 }
@@ -2052,7 +2063,7 @@ Authored reference sequence; independent material phases may be reordered subjec
 
 Authored reference sequence; independent material phases may be reordered subject to stated constraints
 
-[Exact route source](https://github.com/openags/ScienceGym/blob/293e32da790303c1a17131e036235f69a5f342e0/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
+[Exact route source](https://github.com/openags/ScienceGym/blob/b9cad2496f25610bf9066e8376b611b676692d5c/tasks/thermoelectric_operations_v2/branches.json) · JSON pointer: `/branches/14/full_operation_sequence`
 
 - `STOCK` Check materials and retrieve individually packaged items
 - `PREP_NEST` Load the weighing tray and empty containers
@@ -2278,7 +2289,7 @@ Authored reference sequence; independent material phases may be reordered subjec
   "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
   "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
   "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-  "source_vs_task_note": "Source dimensions kept distinct. Same module across boundaries is authored condition-scan identity; source fabrication replicate counts unreported.",
+  "source_vs_task_note": "Source dimensions kept distinct. Same module across boundaries is authored condition-scan identity; source fabrication replicate counts unreported. The efficiency reference belongs to the 593 K hot-side condition with 293 K cold side only.",
   "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
   "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
 }
