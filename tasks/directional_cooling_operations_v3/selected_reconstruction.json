@@ -519,14 +519,14 @@
           "shield_alignment_pin_radius_m": 0.0805,
           "shield_alignment_radial_clearance_m": 0.0025,
           "heater_overhang_radial_m": 0.0004,
-          "heater_policy": "retain full 50.8 mm commercial outline; support the 50 mm bonded area and keep the overhang free",
-          "thermocouple_policy": "0.3 mm deep local foam recess retains the rear-centre bead beneath the heater; no heater cutting",
+          "heater_policy": "Block attachment. The 50 mm disk alone cannot support the full 50.8 mm outline required by Omega M1249 p. 3. No trimming or punching.",
+          "thermocouple_policy": "Rear bead and lead clearance remain unresolved. No qualified recess or inactive heater margin is specified.",
           "historical_cover_attachment": "unknown; selected permanent annular bond",
           "shield_shim_selection": "9 mm inferred supports provide clearance above the deformed upper membrane; the earlier 6.9 mm selection let the film carry 0.103 N of aperture weight",
           "aperture_film_contact_N_max": 0.001
         },
         "origin": "inferred_selection",
-        "rationale": "Preserve source dimensions instead of silently resizing incompatible components; attachment and recess details are inferred.",
+        "rationale": "Preserve source dimensions instead of silently resizing incompatible components; actual support and recess geometry require independent qualification.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false
@@ -683,7 +683,7 @@
             ],
             "TC_B": [
               0.015556349186104046,
-              0.015556349186104042
+              0.015556349186104046
             ],
             "TC_MAP_1": [
               1.3471114790620884e-18,
@@ -1099,16 +1099,17 @@
       "mount_receipt": {
         "value": {
           "requires": [
-            "full 50.8 mm outline inspected",
-            "0.4 mm radial overhang recorded",
-            "rear-centre probe retained",
+            "full-face heat sink contact without air pockets",
+            "intact 50.8 mm outline",
+            "rear-centre probe retained without interference",
             "lead strain relief",
             "released attachment support"
           ],
-          "receipt": "runtime-generated"
+          "fit": false,
+          "receipt": null
         },
         "origin": "inferred_selection",
-        "rationale": "A selected mount specification is not a successful attachment receipt.",
+        "rationale": "Omega M1249 p. 3 requires full contact. The selected pair is staged separately pending resolution at HEATER_ATTACH.07.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false

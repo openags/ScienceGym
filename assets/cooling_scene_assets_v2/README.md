@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 945 named parts across 17 assemblies.
+The current Blender build contains 955 named parts across 19 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -20,7 +20,8 @@ beside the repository. To change the parent folder, set
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
-`geometry/baseline_lids.xml`, `geometry/ambient_probe.xml` and `geometry/hobo_u30.xml`.
+`geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`
+and `geometry/khr_heaters.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -30,6 +31,28 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Two unmounted KHR heaters with exposed handling edges and radial leads](../../docs/instruments/cooling-heater-edges.png)
+
+The two Omega KHR-2/2-P heaters are unpowered stock. The
+[catalogue example](https://www.acomee.com.mx/catalogos/catalogoso/OMEGA-ENGINEERING%20CONTROLCAT.pdf#page=76)
+names this part with pressure-sensitive adhesive, but the table omits
+the corresponding power rating. The reconstruction uses 50.8 mm nominal
+diameter, the 0.254 mm thickness ceiling outside the lead exit, and two
+304.8 mm radial leads. The [Omega instructions](https://assets.omega.com/manuals/M1249.pdf#page=3)
+require full contact and prohibit trimming. Centring the sheet over the
+50 mm copper disc leaves **0.4 mm radial overhang and 63.33 mm² unsupported**.
+Both `heater_checks` report `fit=false`.
+
+```sh
+python assets/cooling_scene_assets_v2/khr_heaters.py --exercise-edges
+```
+
+The fixture lifts each sheet by two exposed edges and returns it to its
+stand. `evidence/heater_edges.json` records grip loads and release.
+Sheet rigidity, stand dimensions, wire gauge, bend joints and masses are
+mechanical approximations. The test covers handling only. Attachment,
+four-wire termination and thermal performance remain unresolved.
 
 ![HOBO U30-NRC reconstruction with a hinged door and two latches](../../docs/instruments/cooling-hobo-u30.png)
 

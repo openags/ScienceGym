@@ -1365,7 +1365,7 @@ Evidence: E_STAG: Experimental results, Figure 3 caption; E_FIXED: Note 6, pp18-
 
 Station: `WS_ASSEMBLY`. Prerequisites: TC_ATTACH.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **HEATER_ATTACH.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
@@ -1407,20 +1407,20 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
   Recovery: Reseat in the jig and inspect coating, probe and support.
 - **HEATER_ATTACH.07 · perception** — Check actual heater outline, thickness, lead exit and sensor clearance against the disk and insulation
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
-  Completion observation: Nominal 50.8 mm heater versus 50 mm disk fit is explicitly resolved before attachment
-- **HEATER_ATTACH.08 · manipulation** — Prepare the underside attachment region and apply the selected attachment layer
+  Completion observation: Stop before attachment unless the entire heater is supported. The 50.8 mm outline overhangs the 50 mm disk by 0.4 mm radially
+- **HEATER_ATTACH.08 · manipulation** — Only after fit qualification, prepare the underside and verify the selected attachment layer
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
-  Completion observation: Contact footprint excludes the thermocouple junction and respects the qualified removal method
-  Contact: heater nonactive edge, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
+  Completion observation: The rear thermocouple and leads do not interrupt full-face contact
+  Contact: qualified film grip, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
   Support: emitter remains in reversible jig throughout attachment/removal.
-  Preserve: Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact.
+  Preserve: Require full-face contact without trapped air or cutting. Preserve the rear probe.
   Recovery: Retain emitter, stop removal on damage and qualify repair or allocate replacement.
-- **HEATER_ATTACH.09 · manipulation** — Grip the heater at its allowed edge, align its lead exit and seat it against the supported disk
+- **HEATER_ATTACH.09 · manipulation** — Use a qualified film grip, align the radial leads and seat the intact heater against the supported contact surface
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
-  Completion observation: Heater contact, overlap and probe clearance are observed while the jig retains the emitter
-  Contact: heater nonactive edge, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
+  Completion observation: The full face contacts the heat sink without air pockets and the probe remains clear
+  Contact: qualified film grip, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
   Support: emitter remains in reversible jig throughout attachment/removal.
-  Preserve: Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact.
+  Preserve: Require full-face contact without trapped air or cutting. Preserve the rear probe.
   Recovery: Retain emitter, stop removal on damage and qualify repair or allocate replacement.
 - **HEATER_ATTACH.10 · device_process_or_wait** — Maintain attachment retention until the supplied setting criterion is satisfied
   Basis: `reconstruction_inference` · `INF_HEATER_ATTACH`.
@@ -1476,7 +1476,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 - `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
-- `heater`: Heater attachment and 50.8/50 mm fit conflict are unresolved; no fitted heater mesh.
+- `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
 - `heater_wiring`: Four-wire nodes/terminations and second independently controlled instrument instance require binding.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
 - `shield`: Lead clearance and fasteners are not metrology qualified.
@@ -1487,7 +1487,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_OUTDOOR`. Prerequisites: HEATER_ATTACH, SYNC.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **POWER_CHECK.01 · perception** — Read output-off state, selected terminals and four-wire mode on each Keithley 2425
   Basis: `reconstruction_inference` · `INF_POWER_CHECK`.
@@ -1505,7 +1505,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_OUTDOOR`. Prerequisites: POWER_CHECK.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **PID_CONFIG.01 · planning** — Bind the supplied nonempty temperature-target list, gains and independent limits
   Basis: `reconstruction_inference` · `INF_PID_CONFIG`.
@@ -1531,7 +1531,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_OUTDOOR`. Prerequisites: PID_CONFIG, LID_REMOVE.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **POWER_BASELINE.01 · perception** — Verify both heaters are off while temperature and environment streams run
   Basis: `reconstruction_inference` · `INF_POWER_BASELINE`.
@@ -1549,7 +1549,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_OUTDOOR`. Prerequisites: POWER_BASELINE.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **PID_STEP.01 · manipulation** — Command one bound temperature target and verify feedback selection
   Basis: `reconstruction_inference` · `INF_PID_STEP`.
@@ -1575,7 +1575,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_RECORDS`. Prerequisites: PID_STEP.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **STEP_SUMMARY.01 · analysis** — Select the last 120 seconds of a valid 300-second plateau using timestamps
   Basis: `reconstruction_inference` · `INF_STEP_SUMMARY`.
@@ -1596,7 +1596,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 
 Station: `WS_OUTDOOR`. Prerequisites: PID_CONFIG.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15.
 
 - **HEATER_OFF.01 · manipulation** — Command both heater outputs off and read back their actual state
   Basis: `reconstruction_inference` · `INF_HEATER_OFF`.
@@ -2434,7 +2434,7 @@ Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 
 Station: `WS_ASSEMBLY`. Prerequisites: STOP_SAFE.
 
-Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling power measurement; E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure 5, p6.
+Evidence: E_POWER: Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15; E_FIXED: Note 6, pp18-19; Figure 6, p7; E_MAP: Note 5, pp16-17; Figure 5, p6.
 
 - **HEATER_REMOVE.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
@@ -2484,16 +2484,16 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 - **HEATER_REMOVE.08 · manipulation** — Use the selected release tool to separate the heater while retaining it and the emitter independently
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Heater is returned to its support; probe contact and copper disk are inspected for damage
-  Contact: heater nonactive edge, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
+  Contact: qualified film grip, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
   Support: emitter remains in reversible jig throughout attachment/removal.
-  Preserve: Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact.
+  Preserve: Require full-face contact without trapped air or cutting. Preserve the rear probe.
   Recovery: Retain emitter, stop removal on damage and qualify repair or allocate replacement.
 - **HEATER_REMOVE.09 · manipulation** — Remove the attachment residue with the qualified compatible method and collect the residue
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
   Completion observation: Backside contact surface is inspected; a damaged emitter is assigned repair or replacement
-  Contact: heater nonactive edge, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
+  Contact: qualified film grip, backside contact patch and retained lead tails. Tool: emitter jig, thin-part gripper and qualified attachment/release tool.
   Support: emitter remains in reversible jig throughout attachment/removal.
-  Preserve: Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact.
+  Preserve: Require full-face contact without trapped air or cutting. Preserve the rear probe.
   Recovery: Retain emitter, stop removal on damage and qualify repair or allocate replacement.
 - **HEATER_REMOVE.10 · manipulation** — Reseat the emitter on inspected insulation and restore its PE support tube
   Basis: `reconstruction_inference` · `INF_HEATER_REMOVE`.
@@ -2532,7 +2532,7 @@ Evidence: E_POWER: Experimental results; Figure 4 caption; Methods: Cooling powe
 - `carrier`: Carrier handles, retention latches and station docks have no modeled fixture.
 - `emitter`: Edge gripper and reversible jig have not been fitted to the 0.5 mm copper disk.
 - `film`: Ring jig, attachment tooling and membrane load-bearing qualification are absent.
-- `heater`: Heater attachment and 50.8/50 mm fit conflict are unresolved; no fitted heater mesh.
+- `heater`: Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.
 - `heater_wiring`: Four-wire nodes/terminations and second independently controlled instrument instance require binding.
 - `reflector`: Site/date track, actual locking mechanism and fastener fit remain unresolved.
 - `shield`: Lead clearance and fasteners are not metrology qualified.

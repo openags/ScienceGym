@@ -41,6 +41,10 @@ class ManipulationTests(unittest.TestCase):
         result=self.validate()
         self.assertGreater(result['manipulation_steps'],0)
         self.assertGreater(result['interfaces_without_geometry'],0)
+    def test_heater_pair_cannot_share_a_single_emitter(self):
+        mount=next(i for i in self.interfaces['interfaces'] if i['id']=='heater')['attachment']
+        mount['pairs']['black']['emitter']=mount['pairs']['white']['emitter']
+        self.rejects()
     def test_weather_socket_cannot_supply_missing_probe_wiring(self):
         logger=next(i for i in self.interfaces['interfaces'] if i['id']=='weather_mount')['logger']
         logger['sensor_to_port_map']={'AMB_RTD':'HOBO_U30_NRC__rj12_1'}

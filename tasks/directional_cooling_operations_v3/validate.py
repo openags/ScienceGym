@@ -130,6 +130,19 @@ def validate():
           and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
           and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
           'air probe identity or mechanical support differs from the selected fixture')
+    mount=next(i['attachment'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='heater')
+    heaters=ray_receipt['heater_checks']
+    pairs={p['root']:p['emitter'] for p in mount['pairs'].values()}
+    check(len(heaters)==2 and {h['root']:h['emitter'] for h in heaters}==pairs
+          and set(pairs)==set(probes['HEATER']['scene_roots']), 'incomplete heater pair')
+    for h in heaters:
+        for key,field in [('diameter_m','diameter_m'),('thickness_m','max_film_thickness_m'),
+                          ('copper_diameter_m','copper_diameter_m'),('radial_overhang_m','radial_overhang_m')]:
+            check(abs(h[key]-mount[field])<1e-6, 'heater geometry mismatch '+key)
+        unsupported=math.pi*(h['diameter_m']**2-h['copper_diameter_m']**2)/4
+        check(h['fit'] is False and unsupported>0 and abs(h['unsupported_area_m2']-unsupported)<1e-9
+              and len(h['lead_lengths_m'])==2 and all(abs(x-mount['lead_length_m'])<1e-6 for x in h['lead_lengths_m']),
+              'invalid heater support or radial lead geometry')
     logger=next(i['logger'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='weather_mount')
     wx=ray_receipt['weather_logger_check']
     check(wx['root']==logger['root'] and [wx['root']]==probes['WEATHER']['scene_roots']

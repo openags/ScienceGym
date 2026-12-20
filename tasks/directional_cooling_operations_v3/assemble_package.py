@@ -22,7 +22,7 @@ EQUIPMENT=[
  ('TC','Omega 5TC-TT-K-36-36','Main Methods: temperature','CALIBRATE','inferred_map_contact_geometry',['COOLER_THERMAL_MAP']),
  ('REF_RTD','Omega P-M-A-1/4-3-1/2-PS-12','Main Methods: temperature','CALIBRATE','probe_envelope_only',[]),
  ('AMB_RTD','Omega P-L-A-1/4-6-1/4-T-6','SI Note 4','ENVIRONMENT','partial_probe_shield_and_reconstructed_fork',['AMBIENT_RTD', 'AMBIENT_SHIELD', 'AMBIENT_FIXTURE']),
- ('HEATER','Omega KHR-2/2-P','Main Methods: cooling power','PID_POWER','unbuilt_pending_fit',[]),
+ ('HEATER','Omega KHR-2/2-P','Main Methods: cooling power','PID_POWER','standalone_parts_blocked_full_face_fit',['KHR_2_2_P_WHITE','KHR_2_2_P_BLACK']),
  ('UVVIS','Agilent Cary 5000 with DRA-2500','Main Methods: optical properties','OPT_HEMISPHERICAL','manual_photo_reconstruction_with_inferred_accessory_details',['AGILENT_CARY_5000']),
  ('FTIR','Thermo Nicolet 6700 with PIKE Mid-IR IntegratIR','Main Methods: optical properties','OPT_HEMISPHERICAL','photo_reconstruction_with_inferred_envelope_and_DTGS_variant',['THERMO_NICOLET_6700']),
  ('ANGLE_12','Harrick Scientific 12 degree specular reflection accessory','SI Note 3','OPT_ANGULAR','exact_accessory_variant_unresolved',[]),
@@ -48,7 +48,8 @@ URL={
  'UVVIS_BROCHURE':'https://www.agilent.com/cs/library/brochures/5990-7786EN_Cary-4000-5000-6000i-UV-Vis-NIR_Brochure.pdf',
  'FTIR_MANUAL':'https://knowledge1.thermofisher.com/@api/deki/files/4426/269-155800_-_Nicolet_FT-IR_User_Guide.pdf?revision=1',
  'TRACKER_MANUAL':'https://eko-instruments.com/wp-content/uploads/2024/08/str-series-manual.pdf',
- 'HEATER_CATALOG':'https://in.omega.com/pptst/KHR_KHLV_KH.html',
+ 'HEATER_MANUAL':'https://assets.omega.com/manuals/M1249.pdf',
+ 'HEATER_CATALOG':'https://www.acomee.com.mx/catalogos/catalogoso/OMEGA-ENGINEERING%20CONTROLCAT.pdf',
  'PIKE_DTGS_MANUAL':'https://www.piketech.com/files/user-manuals/MidIntegratIRwDTGSManual.pdf',
  'FTIR_BROCHURE':'https://mmrc.caltech.edu/FTIR/Nicolet/Nicolet%206700%20brochure.pdf',
  'DMM_MANUAL':'https://download.tek.com/manual/2000-900_J-Aug2010_User.pdf',
@@ -70,6 +71,8 @@ def main():
         ]})
     provenance=get('provenance');provenance['review_date']='2026-10-17'
     provenance['source_ids'].update(URL)
+    provenance['evidence']['E_POWER'].update(locator='Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15',
+        facts='Both copper emitters had rear thermocouples and Kapton heaters. The paper identifies Omega KHR-2/2-P and a four-wire Keithley 2425 connection per heater, LabVIEW PID, five-minute plateaus, final two-minute averaging and output-off intervals. It does not resolve the attachment footprint or lead exit clearance.')
     provenance['evidence']['E_ENV']['facts']='SI Note 4 places the shielded ambient RTD sensing element approximately five feet above ground. This is not the mast height. The DAQ has a protective enclosure. SI Note 7 p. 20 reports HOBO U30 GHI, air temperature, dew point and relative humidity every five minutes. The P-L readout and its cadence are unspecified.'
     provenance['evidence']['E_STAG']['facts']='White and black devices were measured simultaneously during a four-hour solar-noon window. Aluminum lids covered the apertures for the first five minutes and were then removed.'
     provenance['evidence']['E_FIXED']['facts']='Fixed 60 mm band and two approximately 50 micrometre LDPE layers. SI Note 6 reuses the Figure 3 procedure for the paired stagnation measurement on another day.'
@@ -100,7 +103,14 @@ def main():
         {'id':'CARY_DIMENSIONS','url':URL['CARY_DIMENSIONS'],'access':'web_tool_text','sha256':None,'review':'Cary5000 envelope W1020 D710 H380 mm; newer site guide, not proof of every historical exterior detail','redistributed':False},
         {'id':'USB_TC_MANUAL','url':URL['USB_TC_MANUAL'],'access':'retrieved','retrieved_file_name':'usb-tc-user.pdf','sha256':'fc835290f37dcfee8af0b9669a0f3aa4ac01c72703c99588e4a267d1797c5637','pages':19,'review_date':'2026-10-17','review':'Configuration p7; Figure2 p8 visually inspected; Table14 p17, terminal wire gauge and dimensions p16. Numbered diagram/table used over contradictory row-count prose. Direct download now succeeded.','redistributed':False},
         {'id':'TC_DATASHEET','url':URL['TC_DATASHEET'],'access':'retrieved','retrieved_file_name':'omega-5tc.pdf','sha256':'07983d32ae59b48c16a5a4c444546ec9ffd552106a263f28736f2ba5783a8fff','pages':1,'review_date':'2026-10-17','review':'5TC-TT-36 ordering-table wire gauge and stripped lead termination; exact transition part is not selected','redistributed':False},
-        {'id':'HEATER_CATALOG','url':URL['HEATER_CATALOG'],'access':'web_tool_text','sha256':None,'review':'KHR-2 diameter 2 inches; exact historical watt-density/part ordering needs confirmation','redistributed':False},
+        {'id':'HEATER_CATALOG','url':URL['HEATER_CATALOG'],'access':'retrieved','pages':164,
+         'sha256':'f60566e84df16e984f6db251a93f11bab82cb23d608b5fa27a58c62a1f2eaa87',
+         'review':'Omega catalog mirror p. 76. Ordering example KHR-2/2-P specifies 115 V, PSA and 2.5 W/in^2. The same 5 cm (2 in) row lists total watts only at 10 W/in^2 and limits availability to populated cells. The pictured KHR-2/10 is a different variant. Historical supply and rating remain unresolved.',
+         'review_date':'2026-12-20','redistributed':False},
+        {'id':'HEATER_MANUAL','url':URL['HEATER_MANUAL'],'access':'retrieved','retrieved_file_name':'M1249.pdf',
+         'sha256':'fa76321e0594cb91edbd213ec33bfbb80bf1766aa22b8f0d89ee596b5b8f8d09','pages':4,
+         'review':'Omega M1249 pp. 2–3. Round KHR, radial 12 inch leads and 0.010 inch film except at the exit. Installation 3, 8 and 9 prohibit cutting or punching and require full surface contact without air pockets on a suitable heat sink.',
+         'review_date':'2026-12-20','redistributed':False},
         {'id':'SMU_CAD','url':URL['SMU_CAD'],'sha256':'0265ca4b56b7170296f9855139bc74dccb33c50260351f2bb22f7bf356e02119','access':'retrieved_zip_directory_inspected','review':'Contains 2400/2410 STEP files, not 2425; rejected as exact-model CAD','redistributed':False},
     ]
     source += [
@@ -124,7 +134,7 @@ def main():
         'denominators':{'major_physical_branch_definitions':11,'reviewed_figure_obligations':13,'additional_method_or_note_obligations':3,'operation_definitions':len(ops),'reference_substeps':sum(len(o['reference_steps']) for o in ops),'physically_executed_branches':0},
         'whole_paper_scientific_replication':False,'coverage_rule':'All physical families and nonphysical source obligations are mapped. This is design coverage, not execution or complete quantitative reproducibility.'})
     equipment=[{'id':i,'identity':n,'paper_locator':loc,'used_by_branch':b,'geometry_status':s,'scene_roots':r,'exact_serial_and_configuration_known':False,'physics_validated':False} for i,n,loc,b,s,r in EQUIPMENT]
-    source_map={'WEATHER':['U30_NRC_MANUAL'],'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
+    source_map={'WEATHER':['U30_NRC_MANUAL'],'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG','HEATER_MANUAL'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
     for e in equipment:e['researched_source_ids']=source_map.get(e['id'],[])
     put('resources',{'schema_version':SCHEMA,'equipment':equipment,'material_cards':'material_cards.json',
         'tools':[{'id':i,'purpose':p,'identity_basis':'selected_reconstruction','execution_requires_qualified_selection':True} for i,p in [('caliper','dimensions and layer inspection'),('film_jig','support fragile film edges and establish gap'),('supported_carrier','transport without touching optical surfaces'),('cutting_fixture','retain copper, PE, foam and acrylic blanks'),('fastener_driver','frame and accessory fasteners'),('wire_stripper_and_driver','retain, terminate and inspect sensor wiring'),('coating_station','support, mask, coat and cure disks'),('storage_supports','retain distinct accepted and rejected samples')]],
@@ -141,7 +151,7 @@ def main():
     dims += [('Cary5000_envelope',[1.020,.710,.380],'m','Agilent site preparation guide p13','manufacturer'),('Nicolet6700_envelope',[.69,.655,.25],'m','Selected approximate envelope; manufacturer brochure photos support shape but no dimensional verification','inference'),('IntegratIR_sample_port',.018,'m','PIKE DTGS manual p1','manufacturer_selected_variant'),('STR32G_flange_span',.302,'m','EKO manual Figure 9-2 main-body flange span; appended sun sensor excluded','manufacturer')]
     put('dimensions',{'unit':'m','dimensions':[{'id':i,'value':v,'unit':u,'source_locator':s,'basis':b} for i,v,u,s,b in dims],
         'global_inference_rule':'Every dimension not explicitly source/manufacturer listed is a selected visual reconstruction: fasteners, port placement, track curve, frame supports, accessory offsets and wire routes. They are not metrology-ready.',
-        'known_geometry_gaps':['Track shown is illustrative, not generated for a site/date; solar_geometry.py checks qualified samples separately','Fixed-band model uses two nominal 50 micrometre LDPE layers; optical material values and attachment mechanics remain unqualified','Heater and underside mounting/lead fit are not modeled','Full rooftop support, foil DAQ box and shielded ambient mast not yet modeled','Seven source-related map contact locations now have explicit target parts; exact coordinates, two internal insulation recesses and lead routes remain inferred and unqualified','The 107 mm spacer bore exceeds the 102 mm PE support outside diameter: the cover attachment/load path is not specified by the source and needs qualification, not invisible support geometry','Cary DRA accessory shape/ports inferred from photos; Nicolet envelope and selected DTGS variant require dimensional and historical verification'],
+        'known_geometry_gaps':['Track shown is illustrative, not generated for a site/date; solar_geometry.py checks qualified samples separately','Fixed-band model uses two nominal 50 micrometre LDPE layers; optical material values and attachment mechanics remain unqualified','Standalone heater pair only. Full-face support and rear thermocouple clearance remain unresolved','Full rooftop support, foil DAQ box and shielded ambient mast not yet modeled','Seven source-related map contact locations now have explicit target parts; exact coordinates, two internal insulation recesses and lead routes remain inferred and unqualified','The 107 mm spacer bore exceeds the 102 mm PE support outside diameter: the cover attachment/load path is not specified by the source and needs qualification, not invisible support geometry','Cary DRA accessory shape/ports inferred from photos; Nicolet envelope and selected DTGS variant require dimensional and historical verification'],
         'physics':'No mass, friction, contact, deformable-film, heat transfer or spectral-material validation'},asset_directory())
     initial={'schema_version':SCHEMA,'objects':[
         {'id':'white','location':'WS_STOCK','supported':True,'configuration':'raw','assembly_revision':0,'qc_revision':None,'film_layers':0,'heater_output':False,'probe_calibration':None},

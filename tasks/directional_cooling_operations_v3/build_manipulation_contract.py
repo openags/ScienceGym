@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS
 import json
 import sys
 from pathlib import Path
@@ -45,6 +45,7 @@ SELECT = {
     'optical_reference': [(['AGILENT_CARY_5000'], ['DRA2500_port_plug']), (['THERMO_NICOLET_6700'], ['IntegratIR_gold_reference','IntegratIR_reference_cap','IntegratIR_selector'])],
     'optical_sample': [(['AGILENT_CARY_5000'], ['DRA2500_sample_port']), (['THERMO_NICOLET_6700'], ['IntegratIR_18mm_sample_port'])],
     'solar_mount': [(['EKO_STR_32G'], ['selected_mount_plate','azimuth_mount','elevation_flange_-0.145','elevation_flange_0.145'])],
+    'heater': [(HEATER_ROOTS, HEATER_PARTS)],
     'heater_wiring': [(['KEITHLEY_2425'], ['sense','sense.001','force','force.001'])],
     'smu_ui': [(['KEITHLEY_2425'], ['output_button','power'])],
     'daq_box': [(['MCC_USB_TC'], ['case','USB_B'])],
@@ -80,7 +81,7 @@ MISSING = {
     'solar_mount': 'MS-56/MS-402 sensor bodies, mounts and qualified tracker joints are absent.',
     'daq_box': 'Reflective enclosure, cable exits, mounting and strain relief are absent.',
     'metal_lids': 'Aluminum lids cover the apertures, not the PE films. Diameter, thickness, rim grasp and stands are reconstruction choices. Fit on other configurations, cable clearance and thermal effects remain unverified.',
-    'heater': 'Heater attachment and 50.8/50 mm fit conflict are unresolved; no fitted heater mesh.',
+    'heater': 'Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.',
     'heater_wiring': 'Four-wire nodes/terminations and second independently controlled instrument instance require binding.',
     'smu_ui': 'Exact 2425 panel/actuation and per-channel controller interfaces are not qualified.',
     'storage': 'Storage supports, material containers and tool racks are absent.',
@@ -108,6 +109,14 @@ def build():
         diameter_m=.00635, probe_length_m=.1524, source_ids=['OMEGA_PL','OMEGA_PL_ORDER'],
         support='AMBIENT_FIXTURE__support_fork', grip='AMBIENT_RTD__tail_grip',
         mounting_basis='inferred_selection', thread_engaged=False, readout=None, cadence_s=None)
+    byid['heater']['attachment']=dict(
+        pairs={color:dict(root='KHR_2_2_P_'+color.upper(),emitter='COOLER_'+color.upper()+'__emitter_copper')
+               for color in ('white','black')},
+        source_ids=['HEATER_CATALOG','HEATER_MANUAL'], basis='two-inch catalog outline and maximum film thickness',
+        diameter_m=.0508, max_film_thickness_m=.000254, lead_length_m=.3048, lead_direction='radial',
+        copper_diameter_m=.05, radial_overhang_m=.0004, fit=False, requires_full_contact=True,
+        cutting_allowed=False, rating_resolved=False, inactive_margin_m=None, exit_thickness_m=None,
+        blocked_at='HEATER_ATTACH.07')
     byid['weather_mount']['logger']=dict(
         equipment_id='WEATHER', paper_model='HOBO U30', source_id='U30_NRC_MANUAL',
         root=WEATHER_ROOT, basis='inferred_selection', smart_sensor_jacks=5,

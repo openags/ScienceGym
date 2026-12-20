@@ -4489,8 +4489,8 @@
         "Engage the cover-ring jig before lifting the complete two-film cover onto its support",
         "Lift the PE tube clear, support the emitter by its edge and seat it backside-up in the reversible jig",
         "Check actual heater outline, thickness, lead exit and sensor clearance against the disk and insulation",
-        "Prepare the underside attachment region and apply the selected attachment layer",
-        "Grip the heater at its allowed edge, align its lead exit and seat it against the supported disk",
+        "Only after fit qualification, prepare the underside and verify the selected attachment layer",
+        "Use a qualified film grip, align the radial leads and seat the intact heater against the supported contact surface",
         "Maintain attachment retention until the supplied setting criterion is satisfied",
         "Identify the two heater nodes and connect distinct force and sense leads at each node",
         "Strain-relieve the leads and connect them to the selected source meter's FORCE/SENSE terminals with output off",
@@ -4647,47 +4647,47 @@
         {
           "capability": "perception",
           "action": "Check actual heater outline, thickness, lead exit and sensor clearance against the disk and insulation",
-          "completion_observation": "Nominal 50.8 mm heater versus 50 mm disk fit is explicitly resolved before attachment",
+          "completion_observation": "Stop before attachment unless the entire heater is supported. The 50.8 mm outline overhangs the 50 mm disk by 0.4 mm radially",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.07",
           "inference_id": "INF_HEATER_ATTACH"
         },
         {
           "capability": "manipulation",
-          "action": "Prepare the underside attachment region and apply the selected attachment layer",
-          "completion_observation": "Contact footprint excludes the thermocouple junction and respects the qualified removal method",
+          "action": "Only after fit qualification, prepare the underside and verify the selected attachment layer",
+          "completion_observation": "The rear thermocouple and leads do not interrupt full-face contact",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.08",
           "inference_id": "INF_HEATER_ATTACH",
           "interaction": {
             "interface_id": "heater",
             "target_role": "heater, emitter underside and attachment layer",
-            "contact_region": "heater nonactive edge, backside contact patch and retained lead tails",
+            "contact_region": "qualified film grip, backside contact patch and retained lead tails",
             "tool_role": "emitter jig, thin-part gripper and qualified attachment/release tool",
             "support_transition": "emitter remains in reversible jig throughout attachment/removal",
-            "preserve": "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact",
+            "preserve": "Require full-face contact without trapped air or cutting. Preserve the rear probe",
             "recovery": "Retain emitter, stop removal on damage and qualify repair or allocate replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Contact footprint excludes the thermocouple junction and respects the qualified removal method"
+            "completion_evidence": "The rear thermocouple and leads do not interrupt full-face contact"
           }
         },
         {
           "capability": "manipulation",
-          "action": "Grip the heater at its allowed edge, align its lead exit and seat it against the supported disk",
-          "completion_observation": "Heater contact, overlap and probe clearance are observed while the jig retains the emitter",
+          "action": "Use a qualified film grip, align the radial leads and seat the intact heater against the supported contact surface",
+          "completion_observation": "The full face contacts the heat sink without air pockets and the probe remains clear",
           "basis": "reconstruction_inference",
           "id": "HEATER_ATTACH.09",
           "inference_id": "INF_HEATER_ATTACH",
           "interaction": {
             "interface_id": "heater",
             "target_role": "heater, emitter underside and attachment layer",
-            "contact_region": "heater nonactive edge, backside contact patch and retained lead tails",
+            "contact_region": "qualified film grip, backside contact patch and retained lead tails",
             "tool_role": "emitter jig, thin-part gripper and qualified attachment/release tool",
             "support_transition": "emitter remains in reversible jig throughout attachment/removal",
-            "preserve": "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact",
+            "preserve": "Require full-face contact without trapped air or cutting. Preserve the rear probe",
             "recovery": "Retain emitter, stop removal on damage and qualify repair or allocate replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Heater contact, overlap and probe clearance are observed while the jig retains the emitter"
+            "completion_evidence": "The full face contacts the heat sink without air pockets and the probe remains clear"
           }
         },
         {
@@ -8282,10 +8282,10 @@
           "interaction": {
             "interface_id": "heater",
             "target_role": "heater, emitter underside and attachment layer",
-            "contact_region": "heater nonactive edge, backside contact patch and retained lead tails",
+            "contact_region": "qualified film grip, backside contact patch and retained lead tails",
             "tool_role": "emitter jig, thin-part gripper and qualified attachment/release tool",
             "support_transition": "emitter remains in reversible jig throughout attachment/removal",
-            "preserve": "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact",
+            "preserve": "Require full-face contact without trapped air or cutting. Preserve the rear probe",
             "recovery": "Retain emitter, stop removal on damage and qualify repair or allocate replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "Heater is returned to its support; probe contact and copper disk are inspected for damage"
@@ -8301,10 +8301,10 @@
           "interaction": {
             "interface_id": "heater",
             "target_role": "heater, emitter underside and attachment layer",
-            "contact_region": "heater nonactive edge, backside contact patch and retained lead tails",
+            "contact_region": "qualified film grip, backside contact patch and retained lead tails",
             "tool_role": "emitter jig, thin-part gripper and qualified attachment/release tool",
             "support_transition": "emitter remains in reversible jig throughout attachment/removal",
-            "preserve": "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact",
+            "preserve": "Require full-face contact without trapped air or cutting. Preserve the rear probe",
             "recovery": "Retain emitter, stop removal on damage and qualify repair or allocate replacement",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
             "completion_evidence": "Backside contact surface is inspected; a damaged emitter is assigned repair or replacement"

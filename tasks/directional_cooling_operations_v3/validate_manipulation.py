@@ -16,6 +16,8 @@ RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
 LID_PARTS = ('baseline_lid','aperture_plate','lid_stand')
+HEATER_ROOTS = ('KHR_2_2_P_WHITE','KHR_2_2_P_BLACK')
+HEATER_PARTS = ('foil','lead_exit','lead_a','lead_b','support')
 WEATHER_ROOT = 'HOBO_U30_NRC'
 WEATHER_PORTS = tuple(f'rj12_{i}' for i in range(1,6))
 WEATHER_PARTS = ('back','door','primary_entry','secondary_entry',*WEATHER_PORTS,
@@ -69,6 +71,7 @@ def checked_scene_parts():
     required.update('KEITHLEY_2000__'+part for part in RTD_PARTS)
     required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
+    required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
     required.update(air_part_ids())
     required.update(WEATHER_ROOT+'__'+name for name in WEATHER_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
@@ -115,6 +118,16 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    heater=byid['heater']
+    check({p for v in heater['asset_variants'] for p in v['part_ids']}==
+          {root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS},
+          'missing standalone heater or lead/support binding')
+    mount=heater['attachment']
+    check(mount['fit'] is False and mount['requires_full_contact'] and not mount['cutting_allowed']
+          and mount['rating_resolved'] is False, 'unsupported heater mounting or rating claim')
+    for color in ('white','black'):
+        check(mount['pairs'][color]==dict(root='KHR_2_2_P_'+color.upper(),
+              emitter='COOLER_'+color.upper()+'__emitter_copper'), 'wrong heater or copper emitter')
     weather=byid['weather_mount']
     check({p for v in weather['asset_variants'] for p in v['part_ids']}==
           {WEATHER_ROOT+'__'+name for name in WEATHER_PARTS} and

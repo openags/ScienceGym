@@ -54,6 +54,10 @@ def validate(profile):
     geometry=values['fabrication_card']['actual_dimensions']
     require(geometry['RTD_bore_mm']>6.35,'Commercial RTD cannot fit the selected bore')
     require(abs(geometry['heater_diameter_mm']-50.8)<1e-8,'Commercial heater was silently resized')
+    unresolved=values['geometry_card']['selected_geometry_and_unresolved_conflict_record']
+    mount=values['heater_card']['mount_receipt']
+    require(unresolved['heater_overhang_radial_m']==.0004 and mount.get('fit') is False
+            and mount.get('receipt') is None,'Unsupported heater rim cannot supply an installation receipt')
     bath=values['calibration_card']['bath_fluid_and_fill_range']
     require(bath.get('fill_reference')=='selected reservoir floor','Bath fill depth needs a physical datum')
     depth=bath['selected_reservoir_depth_m'];below=bath['manufacturer_below_rim_m'];water=bath['fill_depth_m']

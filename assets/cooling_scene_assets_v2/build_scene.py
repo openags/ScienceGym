@@ -19,6 +19,7 @@ from manual_polarizer import build_polarizer
 from baseline_lids import PAIR, add_cover, export_lids
 from ambient_probe import build_ambient
 from hobo_u30 import build_logger
+from khr_heaters import build_heaters
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -402,6 +403,7 @@ build_meter(globals(),(.92,.85,0))
 build_polarizer(globals(),(1.20,1.70,0))
 build_ambient(globals(),(1.92,1.54))
 build_logger(globals(),(2.48,1.54,.30))
+build_heaters(globals(),(1.74,.68))
 usb_tc((.08,.74,0))
 bath((.53,1.03,0))
 exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())

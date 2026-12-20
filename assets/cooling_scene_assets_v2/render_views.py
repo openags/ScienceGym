@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from interaction_geometry import BUILD
 from hobo_u30 import LOGGER, open_for_render
+from khr_heaters import HEATERS
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
@@ -20,6 +21,7 @@ VIEWS=[
  ('ambient_probe',['AMBIENT_RTD','AMBIENT_FIXTURE'],(2.15,1.08,1.44),(1.925,1.54,1.43),.31),
  ('hobo_u30',[LOGGER],(2.79,.85,.58),(2.48,1.54,.394),.32),
  ('hobo_ports',[LOGGER],(2.535,.98,.062),(2.432,1.49,.39),.39),
+ ('heater_edges',list(HEATERS),(1.65,.50,.34),(1.777,.68,.008),.234),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
  ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),

@@ -953,15 +953,68 @@
     {
       "id": "heater",
       "target_role": "heater, emitter underside and attachment layer",
-      "contact_region": "heater nonactive edge, backside contact patch and retained lead tails",
+      "contact_region": "qualified film grip, backside contact patch and retained lead tails",
       "tool_role": "emitter jig, thin-part gripper and qualified attachment/release tool",
       "support_transition": "emitter remains in reversible jig throughout attachment/removal",
-      "preserve": "Resolve 50.8 mm catalog heater versus 50 mm disk fit; protect probe contact",
+      "preserve": "Require full-face contact without trapped air or cutting. Preserve the rear probe",
       "recovery": "Retain emitter, stop removal on damage and qualify repair or allocate replacement",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Heater attachment and 50.8/50 mm fit conflict are unresolved; no fitted heater mesh.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "KHR_2_2_P_WHITE",
+          "part_ids": [
+            "KHR_2_2_P_WHITE__foil",
+            "KHR_2_2_P_WHITE__lead_exit",
+            "KHR_2_2_P_WHITE__lead_a",
+            "KHR_2_2_P_WHITE__lead_b",
+            "KHR_2_2_P_WHITE__support"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "KHR_2_2_P_BLACK",
+          "part_ids": [
+            "KHR_2_2_P_BLACK__foil",
+            "KHR_2_2_P_BLACK__lead_exit",
+            "KHR_2_2_P_BLACK__lead_a",
+            "KHR_2_2_P_BLACK__lead_b",
+            "KHR_2_2_P_BLACK__support"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "Standalone heaters only. A centered 50.8 mm outline leaves a 0.4 mm unsupported rim on 50 mm copper. Full contact, rear probe clearance, exit thickness, inactive margin and film grip remain unresolved. The catalog example and availability table conflict.",
+      "execution_qualified": false,
+      "attachment": {
+        "pairs": {
+          "white": {
+            "root": "KHR_2_2_P_WHITE",
+            "emitter": "COOLER_WHITE__emitter_copper"
+          },
+          "black": {
+            "root": "KHR_2_2_P_BLACK",
+            "emitter": "COOLER_BLACK__emitter_copper"
+          }
+        },
+        "source_ids": [
+          "HEATER_CATALOG",
+          "HEATER_MANUAL"
+        ],
+        "basis": "two-inch catalog outline and maximum film thickness",
+        "diameter_m": 0.0508,
+        "max_film_thickness_m": 0.000254,
+        "lead_length_m": 0.3048,
+        "lead_direction": "radial",
+        "copper_diameter_m": 0.05,
+        "radial_overhang_m": 0.0004,
+        "fit": false,
+        "requires_full_contact": true,
+        "cutting_allowed": false,
+        "rating_resolved": false,
+        "inactive_margin_m": null,
+        "exit_thickness_m": null,
+        "blocked_at": "HEATER_ATTACH.07"
+      }
     },
     {
       "id": "heater_wiring",
