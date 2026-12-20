@@ -46,7 +46,18 @@
   "articulation": {
     "source": "S1 two-point compression door, S2 orientation, S3 fig. 13 lateral handle movement",
     "description": "Right hinge, left handle. Opening requires sideways handle release, then swing. Closing requires relatching.",
-    "limitations": "Estimated right pivot at [279,-216,-66] mm and 100 degree test opening. The v1 door joint only models the swing. Handle is fixed to the door for this test. No unlock or compression dynamics."
+    "operation_model": "D33363 section 5.2 and fig. 13 show a rightward swing of the left grip before opening and the reverse after closing. The grip pivots on two short lever arms. Its joint and the door hinge are passive, each with an angle readout. The cabinet and one broad-object shelf support are fixed.",
+    "estimates": {
+      "door_pivot_mm": [279, -216, -66],
+      "door_open_test_limit_deg": 100,
+      "door_mass_kg": 7,
+      "grip_pivot_mm": [-196, -237.5, -66],
+      "grip_open_test_limit_rad": 0.7,
+      "grip_mass_kg": 0.45,
+      "door_and_grip_damping_Nm_s_per_rad": [0.8, 0.025],
+      "door_and_grip_friction_Nm": [0.35, 0.09]
+    },
+    "limitations": "Pivot locations, travel, inertia and friction are estimates. The unlocked model allows independent handle and door motion. It omits the internal two-point locking linkage and seal compression. Neither angle sensor establishes lock status."
   },
   "chamber": {
     "source": "S1 and S3 figs. 2, 6",

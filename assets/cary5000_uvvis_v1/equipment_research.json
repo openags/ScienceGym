@@ -40,7 +40,7 @@
   "articulation": {
     "documented": "Open the sample compartment lid for access. S3 does not specify travel or axis.",
     "hypothesis": "Rearward slide on +Y, 344 mm stroke. The recessed panel, front lip and thumb grip are approximate photo fits. Verify the mechanism, handle and stroke on hardware before physical certification.",
-    "verification": "Visual open and closed poses only. No measured actuation forces or robot cycle."
+    "verification": "Lid motion is an estimate. No measured actuation forces or robot cycle."
   },
   "control_panel_and_ui": {
     "physical_controls": [
@@ -98,6 +98,23 @@
       "title": "EMERGE Cary 5000 laboratory photograph",
       "url": "https://emerge-infrastructure.eu/wp-content/uploads/2022/06/Agilent-Cary-5000.jpg",
       "notes": "Supplementary front and top view. Lab-specific stickers excluded."
+    },
+    {
+      "id": "S5",
+      "title": "Cary 4000/5000/6000i Internal Diffuse Reflectance Accessory instructions, hosted by Caltech",
+      "url": "https://mmrc.caltech.edu/Cary%20UV-Vis%20Int.Sphere/manuals/Cary%20manuals/4000_5000_6000i_Internal%20DRA.pdf",
+      "notes": "Pages 10–14, 34–35. 16 mm reflectance aperture, front measurement port, standard spring clip and ledge (Fig. 16), 140 x 340 x 200 mm unpacked accessory."
+    },
+    {
+      "id": "S6",
+      "title": "Agilent Cary accessories selection guide, p. 8",
+      "url": "https://www.agilent.com/cs/library/selectionguide/public/selection-guide-uv-vis-nir-accessories-5994-8626en-agilent.pdf#page=8",
+      "notes": "Internal DRA 110 mm sphere and external DRA 150 mm sphere are distinct configurations."
     }
-  ]
+  ],
+  "operation_model": {
+    "selection": "Internal DRA-2500 for Cary 5000. Bhatia reconstruction specifies DRA-2500 but does not establish the internal or external variant. Standard GLB and single-slide JSON retain the dual-cell kit. Installed DRA in MJCF replaces that kit.",
+    "mechanism": "S5 and S6. A front-facing reflectance port, sample ledge and spring clamp. Orient the sample face toward +Y. No internal optical elements, spectral measurement or automated scan.",
+    "estimates": "Accessory registration, port center, housing profile, clip linkage and ledge position estimated. Assumed +Z hinge, 0.55 rad travel, 0.10 N m/rad stiffness, 0.15 rad preload, damping 0.012 N m s/rad. Lid slide as above, assumed 0.95 kg, damping 2 N s/m and friction loss 0.6 N. Contact dimensions are estimates."
+  }
 }

@@ -38,6 +38,9 @@ def _operation_manifest(art: dict[str, Any], folder: Path) -> None:
         raise ValueError(f'Invalid instrument MJCF: {path}')
     art['_operation_path'] = str(path)
     art.setdefault('normalized_size_m', art['real_dimensions_m'])
+    # A fitted accessory may replace the static instrument's sample holder.
+    if 'sample_port_local_m' in art['operation_model']:
+        art['sample_port_local_m'] = art['operation_model']['sample_port_local_m']
     # Early turntable and plasma-cleaner builders use grouped OBJ exports.
     groups = art.get('submeshes_by_group', {})
     if groups:

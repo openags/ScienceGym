@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -501,6 +502,10 @@ grip = make_cylinder("finger_grip",.045,.014,(.18,-.273,.158),charcoal,
                      bevel=.003,group="door",role="handle")
 grip.scale.y = .64
 
+# Mark the removable dual-cell kit so an internal DRA can replace it.
+enclosure_parts=len(STATIC_PARTS)
+enclosure_count=len(collision_boxes)
+
 # Two open holders. The beam spacing and Z-height are specified. Block dimensions
 # are an estimated fixture for a nominal 12.5 mm square cell.
 solid("lockdown_plate",(.121,.239,-.280,.006,-.080,-.066),HOLDER_ANODIZED)
@@ -633,9 +638,13 @@ def _export_group_objs(
         })
     return submeshes, bmin, bmax
 
-static_subs, s_min, s_max = _export_group_objs(
-    STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
+enclosure_subs, s_min, s_max = _export_group_objs(
+    STATIC_PARTS[:enclosure_parts], "static", Vector((0,0,0)), NORM_SCALE, HUB_EXPORT_DIR
 )
+cell_subs, _, _ = _export_group_objs(
+    STATIC_PARTS[enclosure_parts:], "cells", Vector((0,0,0)), NORM_SCALE, HUB_EXPORT_DIR
+)
+static_subs=enclosure_subs+cell_subs
 door_subs, d_min, d_max = _export_group_objs(
     DOOR_PARTS, "door", SLIDE_ORIGIN, NORM_SCALE, HUB_EXPORT_DIR
 )
@@ -644,7 +653,91 @@ print(f"[BOUNDS] Static normalized min={tuple(round(x, 5) for x in s_min)}, max=
 print(f"[BOUNDS] Door slide-local min={tuple(round(x, 5) for x in d_min)}, max={tuple(round(x, 5) for x in d_max)}")
 
 assert max(abs((s_max[i]-s_min[i])-TARGET_SIZE[i]) for i in range(3)) < 1e-5
+def export_dra_model():
+    """Manual loading of flat coupons in the internal DRA configuration."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco",model="cary5000_internal_dra2500")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    base=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="cary")
+    lid=ET.SubElement(base,"body",name="sample_lid",pos=vec(SLIDE_ORIGIN))
+    ET.SubElement(lid,"joint",name="lid_slide",type="slide",axis=vec(SLIDE_AXIS),
+                  range=vec((0,TRAVEL_M)),damping="2",frictionloss=".6",solreflimit=".001 1")
+    ET.SubElement(lid,"inertial",mass=".95",pos="0 0 .003",diaginertia=".009 .0036 .0125")
+    for body,parts in ((base,enclosure_subs),(lid,door_subs)):
+        for part in parts:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",contype="0",conaffinity="0",mass="0")
+
+    def contact(body,name,pos,half=None,kind="box",color=None,**attrs):
+        if half is not None:
+            attrs["size"]=vec(half)
+        ET.SubElement(body,"geom",name=name,pos=vec(pos),type=kind,group="0" if color else "3",
+                      rgba=color or "0 0 0 0",solref=".001 1",solimp=".999 .9999 .00001",**attrs)
+
+    def site(body,name,pos):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".001",group="4")
+
+    for item in collision_boxes[:enclosure_count]:
+        contact(base,item["name"],item["pos"],item["half_size"])
+    for obj in DOOR_PARTS:
+        contact(lid,obj.name,obj.location,obj.dimensions*.5)
+    site(lid,"open_lip",(-.065,-.166,.008))
+    site(lid,"close_lip",(-.065,-.146,.008))
+
+    dark=".12 .14 .16 1"
+    metal=".55 .57 .6 1"
+    # Envelope of the installed accessory. Only its exposed shell, mounting
+    # hardware and 16 mm reflectance aperture are represented.
+    contact(base,"dra_plate",(.180,-.080,-.076),(.070,.170,.004),color=dark)
+    contact(base,"dra_housing",(.180,-.042,.024),(.066,.130,.096),color=dark)
+    contact(base,"sphere_case",(.180,-.182,.012),(.064,.010,.064),color=dark)
+    angle=math.tau/24
+    points=[(r*math.cos(a),dy,r*math.sin(a)) for r in (.008/math.cos(angle/2),.061)
+            for a in (0,angle) for dy in (0,.012)]
+    ET.SubElement(assets,"mesh",name="cap_sector",vertex=vec(v for p in points for v in p))
+    port=(.180,-.204,.012)
+    site(base,"reflectance_port",port)
+    for i in range(24):
+        contact(base,f"cap_{i}",port,kind="mesh",mesh="cap_sector",color=".78 .79 .76 1",
+                euler=vec((0,i*angle,0)))
+    contact(base,"mount_ledge",(.180,-.211,-.0095),(.043,.007,.0015),color=metal)
+    site(base,"ledge_top",(.180,-.211,-.008))
+    for sign in (-1,1):
+        contact(base,f"ledge_bracket_{sign}",(.180+sign*.042,-.211,-.003),
+                (.001,.007,.005),color=metal)
+    contact(base,"clamp_post",(.232,-.20875,.012),(.004,.00475),kind="cylinder",
+            euler=vec((math.pi/2,0,0)),color=metal)
+    # The fixed pivot pin runs inside the moving arm.
+    ET.SubElement(base,"geom",type="cylinder",pos=".232 -.21675 .012",size=".002 .00325",
+                  euler=vec((math.pi/2,0,0)),rgba=metal,contype="0",conaffinity="0",mass="0",group="2")
+    # A spring clip applies pressure toward +Y. Its lever geometry, spring
+    # and travel are estimates, independent of the spectrometer lid.
+    clip=ET.SubElement(base,"body",name="sample_clip",pos=".232 -.220 .012")
+    ET.SubElement(clip,"joint",name="clip_angle",axis="0 0 1",type="hinge",range="0 .55",
+                  stiffness=".10",springref="-.15",damping=".012",solreflimit=".001 1",solimplimit=".999 .9999 .00001")
+    contact(clip,"clip_arm",(-.017,0,0),(.039,.003,.004),color=metal)
+    contact(clip,"backing_pad",(-.052,.009,0),(.012,.0069,.010),color=dark)
+    contact(clip,"thumb_tab",(.018,-.003,0),(.005,.003,.009),color=dark)
+    site(clip,"press_clip",(.018,-.006,0))
+    site(clip,"pad_face",(-.052,.0159,0))
+    path=HUB_EXPORT_DIR/"uv_vis_spectrometer.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,configuration="Internal DRA-2500, flat reflectance specimen",
+                lid_joint="lid_slide",lid_sites=["open_lip","close_lip"],
+                clip_joint="clip_angle",clip_site="press_clip",support_site="ledge_top",
+                aperture_site="reflectance_port",aperture_diameter_m=.016,sample_port_local_m=list(port),
+                specimen_facing_axis=[0,1,0],legacy_static_configuration="dual cuvette")
+
+
 articulation = {
+    "operation_model": export_dra_model(),
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "uv_vis_spectrometer",
     "commercial_model": "Agilent Cary 5000 UV-Vis-NIR Spectrophotometer",

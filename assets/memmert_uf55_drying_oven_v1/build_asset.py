@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -689,14 +690,13 @@ BUTTONS_1TO1["CONFIRM"] = Vector((0,-.226,.281))
 control_faces["CONFIRM"] = dict(radius_m=.0175,depth_m=.016)
 control_types["CONFIRM"] = "turn_control_center_key"
 
-# Right hinge and two-point lock. The handle is a separate visual part on
-# the door. Mechanical handle release is not implemented by the v1 hinge joint.
+# D33363 fig. 13 shows a rightward handle swing before the door opens.
 make_box("door",(.575,.048,.574),(0,-.205,-.066),MAT_DOOR_BRUSHED_SS,
          bevel=.003,segments=5,group="door")
 make_box("inner_skin",(.436,.001,.436),(0,-.1805,-.066),liner,.0004,group="door")
 for z in (-.337,.205):
     make_box("lock_plate",(.128,.010,.031),(-.220,-.234,z),black,.002,group="door")
-    make_box("lever_arm",(.030,.045,.032),(-.196,-.260,z),black,.004,group="door")
+    make_box("lever_arm",(.030,.045,.032),(-.196,-.260,z),black,.004,group="door",role="handle")
     make_cylinder("pivot",.009,.038,(.279,-.216,z),MAT_CHROME,group="door")
 make_box("grip",(.029,.019,.518),HANDLE_CLOSED_1TO1,MAT_DOOR_BRUSHED_SS,
          bevel=.005,segments=6,group="door",role="handle")
@@ -816,9 +816,15 @@ def _export_group_objs(
 static_subs, s_min, s_max = _export_group_objs(
     STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
 )
-door_subs, d_min, d_max = _export_group_objs(
-    DOOR_PARTS, "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
-)
+# Keep both groups hinge-local for existing closed-door mesh consumers.
+door_subs = []
+d_min, d_max = Vector((1.,)*3), Vector((-1.,)*3)
+for prefix, moving in (("door", False), ("grip", True)):
+    parts = [o for o in DOOR_PARTS if (o["role"] == "handle") == moving]
+    subs, low, high = _export_group_objs(parts, prefix, HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR)
+    door_subs.extend(subs)
+    for i in range(3):
+        d_min[i], d_max[i] = min(d_min[i], low[i]), max(d_max[i], high[i])
 
 # Verify full combined 1:1 and normalized bounds in closed pose
 hinge_norm = HINGE_ORIGIN_1TO1 * NORM_SCALE
@@ -832,6 +838,65 @@ print(f"[BOUNDS] Combined closed normalized ext={tuple(round(x, 5) for x in comb
 
 assert max(abs(comb_ext[i]-TARGET_SIZE[i]) for i in range(3)) < 1e-5
 sample_port_norm = norm_pt(SAMPLE_PORT_1TO1)
+
+
+def export_operation_model():
+    """Exterior of an unlocked UF55, including lateral grip rotation."""
+    def vec(v):
+        return " ".join(f"{n:.9g}" for n in v)
+
+    def box(parent, name, pos, half):
+        ET.SubElement(parent, "geom", name=name, type="box", pos=vec(pos), size=vec(half),
+                      rgba="0 0 0 0", group="3", mass="0", friction=".55 .005 .0001",
+                      solref=".003 1", solimp=".98 .99 .0001")
+
+    def site(body, name, pos):
+        ET.SubElement(body, "site", name=name, pos=vec(pos), size=".002", rgba="0 0 0 0")
+
+    model = ET.Element("mujoco", model="Memmert_UF55")
+    ET.SubElement(model, "compiler", angle="radian")
+    ET.SubElement(model, "option", timestep=".0002", integrator="implicitfast")
+    assets = ET.SubElement(model, "asset")
+    world = ET.SubElement(model, "worldbody")
+    oven = ET.SubElement(world, "body", name="cabinet")
+    for cb in collision_boxes:
+        box(oven, cb["name"], cb["pos"], cb["half_size"])
+    site(oven, "shelf_support", sample_port_norm)
+    site(oven, "mouth", (0., -.180, -.066))
+    door = ET.SubElement(oven, "body", name="door", pos=vec(hinge_norm))
+    ET.SubElement(door, "joint", name="door_angle", type="hinge", axis="0 0 1",
+                  range=vec((0., HINGE_OPEN_RAD)), damping=".8", frictionloss=".35", solreflimit=".003 1")
+    ET.SubElement(door, "inertial", pos="-.279 .011 0", mass="7", diaginertia=".194 .195 .385")
+    box(door, "outer_door", (-.279,.011,0), (.2875,.024,.287))
+    box(door, "inner_skin", (-.279,.0355,0), (.218,.0005,.218))
+    grip = ET.SubElement(door, "body", name="handle")
+    ET.SubElement(grip, "joint", name="handle_angle", type="hinge", axis="0 0 1",
+                  pos="-.475 -.0215 0", range="0 .70", damping=".025", frictionloss=".09",
+                  solreflimit=".003 1")
+    center = HANDLE_CLOSED_1TO1 - hinge_norm
+    ET.SubElement(grip, "inertial", pos=vec(center), mass=".45", diaginertia=".011 .011 .00008")
+    box(grip, "grip_bar", center, (.0145,.0095,.259))
+    for end, z in (("bottom", -.271), ("top", .271)):
+        box(door, end+"_lock_plate", (-.499,-.018,z), (.064,.005,.0155))
+        box(grip, end+"_lever", (-.475,-.044,z), (.015,.0225,.016))
+    site(grip, "grasp", center)
+    for part in static_subs + door_subs:
+        path = Path(part["obj"])
+        body = {"static": oven, "door": door, "grip": grip}[path.stem.split("_")[0]]
+        ET.SubElement(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+        ET.SubElement(body, "geom", type="mesh", mesh=path.stem, rgba=vec(part["rgba"]),
+                      contype="0", conaffinity="0", mass="0", group="2")
+    sensors = ET.SubElement(model, "sensor")
+    for j in ("door_angle", "handle_angle"):
+        ET.SubElement(sensors, "jointpos", name=j+"_rad", joint=j)
+    path = HUB_EXPORT_DIR / "drying_oven.xml"
+    ET.indent(model)
+    ET.ElementTree(model).write(path, encoding="utf-8")
+    return dict(mjcf=path.name, lid_joint="door_angle", handle_joint="handle_angle",
+                handle_site="grasp", support_site="shelf_support", mouth_site="mouth",
+                state="Unlocked. Handle swing is independent of the door. Fixed grid for broad specimens.")
+
+
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "drying_oven",
@@ -848,7 +913,7 @@ articulation = {
     "door_mechanism": {
         "kind": "hinge",
         "range_status": "estimated test pose",
-        "prerequisite": "sideways handle release per D33363 fig. 13, not simulated",
+        "prerequisite": "swing handle to the right per D33363 fig. 13, latch disengagement assumed",
         "entry_side": "front",
         "joint_axis": list(HINGE_AXIS),
         "joint_range": [0.0, HINGE_OPEN_RAD],
@@ -868,6 +933,7 @@ articulation = {
     "chamber_size_m": [.4,.33,.4],
     "fan_obstruction_m": .039,
     "collision_boxes_local": collision_boxes,
+    "operation_model": export_operation_model(),
 }
 
 art_path = HUB_EXPORT_DIR / "articulation.json"

@@ -12,7 +12,7 @@ By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repos
 
 ## Load contact-driven instruments in MuJoCo
 
-Seven builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Nine builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -23,6 +23,8 @@ Seven builders export a passive MuJoCo model alongside `articulation.json`. The 
 | Laurell WS-650 | Passive lid and sample chuck; front-loading access without suction |
 | Harrick PDC-32G-2 | Graspable hinged door and removable Pyrex sample tray |
 | Branson CPX2800H | Loose cover and suspended insert with two grips and a sample support in a dry tank |
+| Agilent Cary 5000 with internal DRA-2500 | Chamber cover, spring clamp, 16 mm reflectance port and sample ledge |
+| Memmert UF55 | Independent rotary handle, right-hinged door and load-bearing shelf; unlocked configuration |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -53,6 +55,8 @@ PY
 ```
 
 The catalog lists `passive_joints` and `interaction_sites` for built instruments. For an existing paper task, use `build_lab_scene_ir(spec, bench_layout="standard", real_scale=True)` to preserve the authored dimensions. Passive lids require external contact. The assisted opening command returns `passive_joint_requires_contact`.
+
+The Cary operation model selects the internal DRA-2500 accessory. Its loading coordinate overrides the static cuvette configuration when loaded. The manufacturer manual specifies the reflectance port, spring clamp and sample ledge; cover travel and clamp mechanics are estimates. The UF55 model represents an unlocked door without a latch or compressed seal.
 
 **Measured scope.** All seven instruments compiled together with a Unitree G1 and dual Dex3 hands, yielding 59 joints, 43 robot actuators and 12 sensors. In a separate two-instrument check, external pushers moved the XPR205 top window 60.25 mm and depressed the IKA heat knob 0.384 mm over 3,500 steps at 0.2 ms. The example above loads the scene and lists sensors. Autonomous robot operation, powered processes, locks and metrology remain unverified.
 
