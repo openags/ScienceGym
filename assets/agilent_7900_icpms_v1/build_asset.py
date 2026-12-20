@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -147,7 +148,7 @@ ROOT_OBJ["device_type"] = "icp_ms"
 
 
 groups={}
-for name in ["body","collar","rear","pump","tray","lines"]:
+for name in ["body","collar","rear","pump","tray","lines","cup"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -364,14 +365,14 @@ def make_cbox(name: str, x0: float, x1: float, y0: float, y1: float, z0: float, 
     return {
         "name": name,
         "pos": [
-            round((x0 + x1) * 0.5 * NORM_SCALE, 4),
-            round((y0 + y1) * 0.5 * NORM_SCALE, 4),
-            round((z0 + z1) * 0.5 * NORM_SCALE, 4),
+            round((x0 + x1) * 0.5 * NORM_SCALE, 6),
+            round((y0 + y1) * 0.5 * NORM_SCALE, 6),
+            round((z0 + z1) * 0.5 * NORM_SCALE, 6),
         ],
         "half_size": [
-            round((x1 - x0) * 0.5 * NORM_SCALE, 4),
-            round((y1 - y0) * 0.5 * NORM_SCALE, 4),
-            round((z1 - z0) * 0.5 * NORM_SCALE, 4),
+            round((x1 - x0) * 0.5 * NORM_SCALE, 6),
+            round((y1 - y0) * 0.5 * NORM_SCALE, 6),
+            round((z1 - z0) * 0.5 * NORM_SCALE, 6),
         ],
     }
 
@@ -585,10 +586,16 @@ make_tube_path("umbilical",[(-.402,-.115,.049),(-.412,-.067,.027),(-.415,-.036,-
     (-.366,.117,-.256)],.012,black,18,group=g)
 make_tube_path("nebulizer_line",[(-.402,-.270,.121),(-.405,-.263,.126),(-.410,-.243,.126),
     (-.431,-.211,.113),(-.449,-.177,.077),(-.448,-.177,.041),(-.432,-.206,.011)],.0016,glass,group=g)
-make_tube_path("sample_tube",[(-.432,-.240,.010),(-.447,-.254,.014),(-.456,-.257,-.004),
+tube_path=[(-.432,-.240,.010),(-.447,-.254,.014),(-.456,-.257,-.004),
     (-.461,-.244,-.038),(-.463,-.223,-.075),(-.466,-.175,-.112),(-.467,-.133,-.148),
-    (-.466,-.106,-.184),(-.466,-.101,-.228),(-.466,-.101,-.26)],.0015,glass,group=g)
+    (-.466,-.106,-.184),(-.466,-.101,-.228),(-.466,-.101,-.26)]
+make_tube_path("sample_tube",tube_path,.0015,glass,group=g)
 cyl("tube_tip",.0017,.015,(-.466,-.101,-.2675),stone,group=g)
+# Generic empty labware. No indexed positions or receptacles in this tray.
+cup_origin=(-.435,-.225,deck)
+target=(-.426,-.154,deck)
+cyl("cup_base",.019,.002,(*cup_origin[:2],deck+.001),ivory,48,.00025,group="cup")
+make_ring("cup_wall",.0175,.019,.053,(*cup_origin[:2],deck+.0285),ivory,48,bevel=.00018,group="cup")
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
 bpy.context.view_layer.update()
@@ -702,11 +709,81 @@ def _export_group_objs(
 
 submeshes={}
 for name,objs in parts.items():
-    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
+    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(cup_origin if name=="cup" else (0,0,0)),1.,HUB_EXPORT_DIR)
 
+
+def export_operation_model():
+    """Loading the open tray with a loose, dry laboratory vessel."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="icp_ms")
+    add(model,"compiler",angle="radian")
+    add(model,"option",timestep=".0002",cone="elliptic",integrator="implicitfast")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    frame = add(world,"body",name="chassis")
+    style = dict(group="3",rgba="0 0 0 0",friction=".42 .0003 .00001",solref=".002 1")
+    def ring(body,name,r1,r2,z1,z2,n=24):
+        # A repeated convex trapezoid leaves the bore open to physical contact.
+        a = math.pi/n
+        add(assets,"mesh",name=name,vertex=vec(v for z in (z1,z2)
+            for r in (r1,r2) for sign in (-1,1)
+            for v in (r*math.cos(a),sign*r*math.sin(a),z)))
+        for i in range(n):
+            t = a*(i+.5)
+            add(body,"geom",name=f"{name}_{i}",type="mesh",mesh=name,
+                quat=vec((math.cos(t),0,0,math.sin(t))),**style)
+
+    def cylinder(body,name,r,z1,z2):
+        add(body,"geom",name=name,type="cylinder",pos=vec((0,0,(z1+z2)/2)),
+            size=vec((r,(z2-z1)/2)),**style)
+
+    def visual(body,items):
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=obj.stem,group="2",density="0",
+                contype="0",conaffinity="0",rgba=vec(item["rgba"]))
+
+    def site(body,name,pos):
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+
+    for group,items in submeshes.items():
+        if group=="cup":
+            continue
+        visual(frame,items)
+        for i,b in enumerate(contacts[group]):
+            add(frame,"geom",name=f"{group}_{i}",type="box",pos=vec(b["pos"]),
+                size=vec(b["half_size"]),**style)
+    for i,(a,b) in enumerate(zip(tube_path,tube_path[1:])):
+        add(frame,"geom",name=f"uptake_{i}",type="capsule",size=".0015",
+            fromto=vec((*a,*b)),**style)
+    add(frame,"geom",name="tip",type="cylinder",size=".0017 .0075",pos="-.466 -.101 -.2675",**style)
+    cup = add(world,"body",name="cup",pos=vec(cup_origin))
+    add(cup,"freejoint",name="cup_free")
+    visual(cup,submeshes["cup"])
+    cylinder(cup,"base",.019,0,.002)
+    ring(cup,"wall",.0175,.019,.002,.055)
+    # The tray and cup are dry. Density approximates unfilled polypropylene.
+    for geom in cup.findall("geom"):
+        if geom.get("group")=="3":
+            geom.set("density","900")
+    site(cup,"grip",(0,0,.042))
+    site(cup,"mouth",(0,0,.055))
+    site(frame,"support",cup_origin)
+    site(frame,"target",target)
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR/"icp_ms.xml",encoding="utf-8")
+    return dict(mjcf="icp_ms.xml",cup_joint="cup_free",grip_site="grip",mouth_site="mouth",
+                target_site="target",support_site="support",sample_port_local_m=target,
+                controls={},scope="Loose dry cup on the spill tray. Fixed uptake line and pump. No fluid transfer.")
 
 contract={
-    "schema":"sciencegym.icp_ms.geometry_study.v1",
+    "schema":"sciencegym.icp_ms.v2",
     "device_type":"icp_ms",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "manual_source":"assets/agilent_7900_icpms_v1/equipment_research.json",
@@ -715,13 +792,15 @@ contract={
     "estimated_assembly_dimensions_m":[.866,.725,.655],
     "front_axis":[0,-1,0],"up_axis":[0,0,1],
     "bottom_z_local_m":Z_BOTTOM,
-    "submeshes_by_group":submeshes,
+    "submeshes_by_group":dict(submeshes,housing=submeshes["body"]),
     "collision_boxes_by_group_local":contacts,
     "buttons_local_m":{"main":[-.0755,-.300,-.312]},
     "control_outward_normal":[0,-1,0],
     "tray_rest_m":[-.435,-.225,deck],
     "estimated_sample_tube_tip_m":[-.466,-.101,-.275],
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "real_dimensions_m":[.866,.725,.655],"normalized_size_m":[.866,.725,.655],
+    "static_submeshes":[item for name,items in submeshes.items() if name!="cup" for item in items],
+    "sample_port_local_m":target,"operation_model":export_operation_model(),
 }
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
@@ -778,6 +857,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width

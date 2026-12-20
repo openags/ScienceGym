@@ -1,8 +1,9 @@
-"""Montana Instruments Cryostation s50 (4106-5000-00). Closed shell and static sample access geometry in metres."""
+"""Montana Instruments Cryostation s50 (4106-5000-00). Vented chamber and removable sample access geometry in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -461,7 +462,32 @@ C("sample platform",(X,0,56),26,8,gold,contact=True)
 C("coupon",(X,0,61),10,2,ivory,t)
 R("radiation shield",(X,0,91.5),26.5,29.5,63,brushed,"shield")
 C("shield cap",(X,0,125),30,4,silver,"cap",contact=True)
-make_ring("window housing",.059,.074,.098,mm((X,0,95)),shellmat,8,group="windows")
+# HC-4 p.37: the housing can rest on a flattened corner. Partition the
+# clipped square around its clear bore for both the visuals and contact.
+def panels(radius):
+    for i in range(24):
+        def edge(j):
+            a = math.radians((j//6)*90 + (0,15,math.degrees(math.atan2(49,74)),45,math.degrees(math.atan2(74,49)),75)[j%6])
+            c,s = math.cos(a),math.sin(a)
+            r = min(74/max(abs(c),abs(s)),123/(abs(c)+abs(s)))
+            return (radius*c,radius*s),(r*c,r*s)
+        a,b = edge(i)
+        d,c = edge(i+1)
+        yield [a,b,c,d]
+
+
+def enclosure(key,radius,z1,z2):
+    for i,xy in enumerate(panels(radius)):
+        vertices=[mm((X+x,y,z)) for z in (z1,z2) for x,y in xy]
+        faces=[(3,2,1,0),(4,5,6,7)]+[(j,(j+1)%4,(j+1)%4+4,j+4) for j in range(4)]
+        mesh=bpy.data.meshes.new(key+"_wall")
+        mesh.from_pydata(vertices,[],faces)
+        mesh.update()
+        _register_part(bpy.data.objects.new(key,mesh),key+str(i),shellmat,key)
+        scene.collection.objects.link(parts[key][-1])
+
+
+enclosure("windows",59,46,144)
 for i in range(4):
     a=math.pi*i/2
     axis=F if i%2==0 else A
@@ -473,7 +499,10 @@ for i in range(4):
         x,y,_=radial(r)
         w,d=(th,1.2*r) if i%2 else (1.2*r,th)
         contacts[key].append(make_cbox(key+str(i),(x-w/2)*.001,(x+w/2)*.001,(y-d/2)*.001,(y+d/2)*.001,(z-height/2)*.001,(z+height/2)*.001))
-R("vacuum lid",(X,0,149),22,75,10,shellmat,h)
+enclosure("lid",22,144,154)
+for sign in (-1,1):
+    B("boss",(X+48*sign,0,143),(6,42,2),dark,h,.2)
+    B("boss",(X,48*sign,143),(42,6,2),dark,h,.2)
 C("top window",(X,0,149),22,7,poly,h,contact=True)
 R("top bezel",(X,0,155),21,26,2,dark,h)
 
@@ -588,24 +617,122 @@ def _export_group_objs(
 
 
 
+origins = {name:mm((X,0,z)) for name,z in dict(lid=149,windows=95,cap=125,shield=91.5,sample=61).items()}
 submeshes={}
 for name,objs in parts.items():
-    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
+    submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(origins.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
 
 
+
+def export_operation_model():
+    """Vented chamber with the shield fasteners already out."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="cryostat_stage")
+    add(model,"compiler",angle="radian")
+    add(model,"option",timestep=".0002",cone="elliptic",integrator="implicitfast")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    frame = add(world,"body",name="chassis")
+    style = dict(group="3",rgba="0 0 0 0",friction=".42 .0003 .00001",solref=".002 1")
+    def ring(body,name,r1,r2,z1,z2,n=24):
+        # A repeated convex trapezoid leaves the bore open to physical contact.
+        a = math.pi/n
+        add(assets,"mesh",name=name,vertex=vec(v for z in (z1,z2)
+            for r in (r1,r2) for sign in (-1,1)
+            for v in (r*math.cos(a),sign*r*math.sin(a),z)))
+        for i in range(n):
+            t = a*(i+.5)
+            add(body,"geom",name=f"{name}_{i}",type="mesh",mesh=name,
+                quat=vec((math.cos(t),0,0,math.sin(t))),**style)
+
+    def cylinder(body,name,r,z1,z2):
+        add(body,"geom",name=name,type="cylinder",pos=vec((0,0,(z1+z2)/2)),
+            size=vec((r,(z2-z1)/2)),**style)
+
+    def visual(body,items):
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=obj.stem,group="2",density="0",
+                contype="0",conaffinity="0",rgba=vec(item["rgba"]))
+
+    def site(body,name,pos):
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+
+    bodies = {}
+    visual(frame,submeshes["housing"])
+    for name,xyz in origins.items():
+        body = add(world,"body",name=name,pos=vec(xyz))
+        add(body,"freejoint",name=name+"_free")
+        visual(body,submeshes[name])
+        bodies[name] = body
+    for box in contacts["housing"]:
+        if box["name"] in ("vacuum base","sample platform"):
+            continue
+        add(frame,"geom",type="box",pos=vec(box["pos"]),size=vec(box["half_size"]),**style)
+    for key,x,r,z1,z2 in [("drum",12,109,274,474),("tower_cap",12,90,474,490),("column",-19,49,16,274),
+                         ("seat",X,49,46,52),
+                         ("platform",X,31,52,60)]:
+        add(frame,"geom",name=key,type="cylinder",pos=vec(mm((x,0,(z1+z2)/2))),
+            size=vec(mm((r,(z2-z1)/2))),**style)
+    for key,r,z1,z2 in [("foot",90.5,0,12),("vacuum_base",79,12,46)]:
+        add(assets,"mesh",name=key,vertex=vec(v for z in (z1,z2) for i in range(8)
+            for v in mm((X+r*math.cos(i*math.pi/4),r*math.sin(i*math.pi/4),z))))
+        add(frame,"geom",type="mesh",mesh=key,name=key,**style)
+    for key,radius,height in [("windows",59,98),("lid",22,10)]:
+        for i,xy in enumerate(panels(radius)):
+            name = f"{key}_wall_{i}"
+            add(assets,"mesh",name=name,vertex=vec(v for z in (-height/2,height/2)
+                for x,y in xy for v in mm((x,y,z))))
+            add(bodies[key],"geom",type="mesh",mesh=name,name=name,**style)
+    for i in range(4):
+        a=math.pi*i/2
+        axis=(math.sin(a),math.cos(a))
+        add(bodies["windows"],"geom",name=f"viewport_{i}",type="cylinder",
+            fromto=vec(v for r in (.074,.0805) for v in (r*axis[0],r*axis[1],-.0051)),size=".026",**style)
+        add(bodies["lid"],"geom",name=f"boss_{i}",type="box",pos=vec((.048*axis[0],.048*axis[1],-.006)),
+            size=vec((.021,.003,.001) if i%2==0 else (.003,.021,.001)),**style)
+    cylinder(bodies["lid"],"top_window",.022,-.0035,.0035)
+    ring(bodies["lid"],"bezel",.021,.026,.005,.007,12)
+    ring(bodies["shield"],"shield_wall",.0265,.0295,-.0315,.0315)
+    cylinder(bodies["cap"],"shield_cap",.030,-.002,.002)
+    cylinder(bodies["sample"],"coupon",.010,-.001,.001)
+    # Density proxies include unmodelled cavities and window hardware.
+    for key,density in dict(lid=2400,windows=1250,shield=2700,cap=2700,sample=2500).items():
+        for geom in bodies[key].findall("geom"):
+            if geom.get("group")=="3":
+                geom.set("density",str(density))
+    for key,x in [("lid",.071),("windows",.073),("cap",.029),("shield",.029),("sample",.009)]:
+        for side in (-1,1):
+            site(bodies[key],key+("_left" if side<0 else "_right"),(side*x,.035 if key=="windows" else 0,0))
+    site(frame,"platform_top",(.191,0,.060))
+    site(frame,"mouth",(.191,0,.144))
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR/"cryostat_stage.xml",encoding="utf-8")
+    return dict(mjcf="cryostat_stage.xml",lid_joint="lid_free",housing_joint="windows_free",
+                cap_joint="cap_free",shield_joint="shield_free",sample_joint="sample_free",
+                support_site="platform_top",mouth_site="mouth",sample_port_local_m=[.191,0,.060],
+                controls={},scope="Vented at room temperature. Fasteners removed. Dry coupon on an illustrative flat mount.")
 
 contract={
-    "schema":"sciencegym.montana_cryostation_s50.geometry_study.v1","device_type":"cryostat_stage",
+    "schema":"sciencegym.montana_cryostation_s50.v2","device_type":"cryostat_stage",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.563,0.232,0.49],
     "dimension_scope":"HC-4 manual p.14. Cryostat only with long axis along X. No compressor or hoses.",
     "dimension_status":"official_envelope_only",
     "motions":{"lid":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.19,0,0.375]},"windows":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.19,0,0.225]},"cap":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.19,0,0.166]},"shield":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.19,0,0.095]}},
     "sample_space_diameter_height_m":[.053,.063],"beam_height_m":.0899,
-    "removal_order":["lid","windows","cap","shield"],"motions_scope":"Exploded poses only. Lift and park trajectories not modeled.",
+    "removal_order":["lid","windows","cap","shield"],"motions_scope":"Exploded render offsets only. Dynamics use separate free bodies.",
     "manual_source":"assets/montana_cryostation_s50_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "bottom_z_local_m":0, "normalized_size_m":[.563,.232,.490],
+    "part_origins_local_m":origins,"static_submeshes":submeshes["housing"],
+    "sample_port_local_m":[.191,0,.060],"operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
@@ -661,6 +788,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width

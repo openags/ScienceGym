@@ -21,12 +21,24 @@
     },
     {
       "url": "https://assets.website-files.com/6118466f5c775b56d53d49e9/632dd3e429ac0b67b9d53b9d_4100-DOC002_1.1%20%28User%20Manual%20-%20Cryostation%20s-series%20-%20HC-4%20Configuration%29.pdf",
-      "evidence": "HC-4 manual pp. 12, 14, 37. Cryostat diagram, overall size and removal sequence."
+      "evidence": "HC-4 manual pp. 12, 14, 37, 39. Cryostat diagram and envelope, chamber access, system-specific sample mounting."
     }
   ],
   "limitations": [
-    "Cooling tower, windows, connectors, case panels and mount estimated from the HC-4 diagram. Ports shown externally only.",
-    "Open render separates covers for visibility. No fastener release, handling trajectory, optics, vacuum or cryogenic simulation."
+    "Manual p.39 refers to a configuration-specific mount and addendum. This model tests dry access, not thermal attachment, grease or fastener handling.",
+    "Window and seal protection, corner storage, vacuum, optics and cryogenics are outside the test. Exploded render offsets are illustrative. No two-hand grasp demonstrated."
   ],
-  "schema": "sciencegym.equipment_research.v1"
+  "schema": "sciencegym.equipment_research.v1",
+  "mechanical_configuration": {
+    "initial_state": "At room temperature, vented and all shield screws removed in advance. Top lid rests on window housing. Inner cap and radiation shield are independent parts. A loose dry coupon rests on a flat platform.",
+    "sequence": "Lift top lid without touching the glass. The window housing requires two hands and must be stored on a flattened corner. Remove cap and shield vertically. Lift clear of sample. The lid has underside bosses. No bosses on the s50 window housing.",
+    "model_choices": "Chamber outer contour, bosses, viewport geometry, shield thickness, flat mount, and 20 x 2 mm circular inert coupon are estimates. The paper does not establish a specific mount or coupon here.",
+    "effective_densities_kg_m3": {
+      "lid": 2400,
+      "window_housing": 1250,
+      "cap_and_shield": 2700,
+      "coupon": 2500
+    },
+    "sliding_friction_estimate": 0.42
+  }
 }

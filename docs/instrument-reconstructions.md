@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Forty-four builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Forty-six builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -104,6 +104,8 @@ Forty-four builders export MuJoCo manipulation models alongside `articulation.js
 | Newport Oriel Sol3A 94023A (`solar_simulator`) | Fixed head above a common working plane. The KG3 reference cell, loose 14 mm spacer and 2 mm coupon are three free bodies. |
 | DELO DELOLUX 20 A1 (`uv_curing_lamp`) | Stationary lamp over a laboratory support. The loose carrier, module substrate and cover glass move independently. |
 | Agilent 8890 GC and 5977C MSD with G4513A (`gc_ms`) | Capped vial in the stationary 16-sample turret. The model separates sample wells from the three auxiliary positions. |
+| Agilent 7900 ICP-MS (`icp_ms`) | An empty cup moves freely on the open side tray. The fixed pump and exposed uptake line limit access. |
+| Montana Instruments Cryostation s50 (`cryostat_stage`) | Separate lid, window housing, radiation shield cap, shield and dry coupon. The chamber is vented and screws are already out. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -214,6 +216,10 @@ The [DELO data sheet](https://www.delo-adhesives.com/fileadmin/user_upload/Downl
 A guided pusher moved the carrier 124.82 mm. Both glass pieces moved by friction alone. After withdrawal the cover rested 2.005 mm below the lamp and 2.315 mm off the carrier centre. Its centre differed from the substrate centre by 0.016 mm. The test omitted adhesive, irradiation and curing.
 
 The [Agilent 7693A manual](https://www.agilent.com/Library/usermanuals/Public/G4513-90010.pdf) defines the capped vial dimensions in Figure 44 and the standalone turret positions in Figure 53 and Table 12. The model uses an estimated 3 g empty vial and estimated well geometry. An external force and torque at the cap lifted the vial from position 10 and placed it in position 11. The vial cleared the rim by 11.0 mm during transfer. The well supported 29.44 mN after release. The turret stayed parked throughout. Both instruments loaded alongside G1 with two Dex3 hands. These tests did not exercise robot grasping, injector motion or chemical analysis.
+
+The [7900 site drawing](https://www.agilent.com/cs/library/sitepreparationchecklists/G8400-90020_SitePrepChecklist7900EN.pdf) and [Agilent brochure](https://www.prodkhym.com/pdf/5991-3719EN_7900_ICP-MS_Bro_LR.pdf) show the chassis and side tray. The model uses an estimated tray size and a generic 38 mm diameter cup. An external fixture moved it over the front lip and back to a different point on the tray. The cup cleared the lip by 20.0 mm and rested on the tray with 0.0996 N of support after release. The fixture left the uptake line untouched. No liquid was transferred.
+
+The [Cryostation HC-4 manual](https://assets.website-files.com/6118466f5c775b56d53d49e9/632dd3e429ac0b67b9d53b9d_4100-DOC002_1.1%20%28User%20Manual%20-%20Cryostation%20s-series%20-%20HC-4%20Configuration%29.pdf) specifies the removal order on page 37. In the room-temperature test, bounded external forces and torques lifted the lid, window housing, inner cap and shield in sequence and held them clear. A dry coupon moved off its estimated flat mount and back. After reassembly and release the platform supported 0.0154 N. The test bypassed screw removal, storage of the window housing on its flattened corner and thermal attachment. Both models loaded with G1 and two Dex3 hands. Neither test used a robot grasp.
 
 ## Builders and sources
 
