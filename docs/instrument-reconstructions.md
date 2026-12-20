@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Thirty-seven builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Forty builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -97,6 +97,9 @@ Thirty-seven builders export MuJoCo manipulation models alongside `articulation.
 | Agilent 1260 Infinity II LC with G7129A Vialsampler | Independent front doors, two freely removable 66-position G7129-60010 drawers and one empty 2 mL vial. The sampler stays idle. |
 | ZEISS LSM 900 on Axio Observer 7 (`confocal_microscope`) | Rearward-tilting illumination carrier and a free 76 × 26 mm slide. Mechanical stage 432016-9902-000 and mounting frame K 451341-0000-000 are already installed. The slide retainers stay parked. |
 | Opentrons OT-2 (`pipetting_station`) | Lift-up window, 11 deck slots with spring contacts and a removable Corning 3596 plate. The gantry is parked at the rear right. |
+| Keithley 2450 (`sourcemeter_smu`) | Nine front-panel keys, terminal-selection key and a navigation wheel with independent press and turn joints. POWER stays fixed in OFF; firmware and electrical switching are absent. |
+| Micromeritics ASAP 2020 Plus (`bet_surface_analyzer`) | Thread-coupled nut, captive ferrule and native deformable O-ring, with a free glass tube, empty Dewar and loose cover. The tube initially rests on the deck; the nut is already threaded onto the analysis port. |
+| Trotec SpeedMarker 300 fiber 8037 (`laser_scriber`) | Passive lifting hood with a handle, fixed T-slotted table and removable workpiece. The operator supports the hood; the marking head remains parked. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -180,6 +183,21 @@ For example, set these fields on an optical-cuvette specimen:
 `build_lab_scene_ir` carries the selection into `DynamicObjectIR.labware_variant`. The MuJoCo compiler uses the exported geometry, centre of mass and inertia without resizing the part or adding the generic tube stabilizer. Build the corresponding instrument first and set `SCIENCEGYM_ASSET_BUILD_ROOT` as above. Tasks that omit the variant keep their existing labware.
 
 These are dry mechanical assemblies with fixed empty masses. The parent capacity checks remain 3,500 µL for the cuvette and 800 µL for the NMR tube; liquid flow and added liquid mass are not modelled. In a 2,500-step G1 scene check, the cell seat and tube-holder ring supported 0.02139 N and 0.12263 N, respectively, with no activated grasp weld. This was a seating check, not a robot insertion trial.
+
+The Keithley input model separates moving keycaps from the housing and printed legends. Force-limited probes depressed the ten keys by 0.294 mm and the navigation wheel by 0.141 mm, then released them. Rim contact rotated the wheel 0.146 rad. Travel, spring rates and terminal-key return are estimates. Neither power-switch latching nor electrical measurements are implemented.
+
+The ASAP cold connector uses MuJoCo 3.16 volumetric elasticity with a 1.4 microsecond discrete integration step. The scene loader preserves its thread constraint and solver settings; scenes without a deformable seal keep their existing integrator. In the isolated connector, a 31 g glass tube moved down 9.46 micrometres during 100 ms without external support. Reversing the nut allowed the tube to withdraw 21.05 mm and clear the nut. These short tests establish load transfer and release, with measurable creep. They do not establish long-term retention or a gas-tight seal. The assembled instrument starts with unloaded hardware and passed a 10 ms gravity-settling check; G1 pickup and insertion remain untested.
+
+![ASAP cold-loading model rendered in MuJoCo: uninserted glass tube on the right deck, empty Dewar and loose cover below the analysis port](instruments/asap-loading.png)
+
+The connector tests run directly under Python after installing the instrument dependencies:
+
+```sh
+python assets/micromeritics_asap2020_bet_v1/build_asset.py --connector-hold-ms 100
+python assets/micromeritics_asap2020_bet_v1/build_asset.py --connector-hold-ms 10 --withdraw
+```
+
+The SpeedMarker test used an independent contact fixture to lift the hood to 43.71 degrees, withdraw a 68 g workpiece beyond the front edge, return it to the table and close the hood. The fixture torque was limited to 22 Nm and each specimen finger to 2 N. Maximum contact penetration was 60.18 micrometres, with no unintended contacts or solver warnings. The hood inertia and travel are estimates; gas springs, powered marking, interlocks and autonomous G1 operation are not covered.
 
 ## Builders and sources
 

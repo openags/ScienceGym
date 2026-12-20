@@ -1,6 +1,6 @@
 {
   "schema": "sciencegym.equipment_research.v1",
-  "research_date": "2026-12-19",
+  "research_date": "2026-12-20",
   "device_type": "sourcemeter_smu",
   "commercial_model": "Keithley 2450 SourceMeter SMU",
   "manufacturer": "Tektronix / Keithley Instruments (Solon, OH, USA)",
@@ -115,16 +115,14 @@
         -0.1949,
         0.02885
       ],
-      "POWER": [
-        -0.0879,
-        -0.1949,
-        -0.03115
-      ],
       "TERMINALS": [
         0.0681,
         -0.1949,
         -0.03115
       ]
+    },
+    "fixed_switches_local_m": {
+      "POWER": [-0.0879, -0.1949, -0.03115]
     },
     "nonbutton_controls_local_m": {
       "navigation_wheel": [
@@ -152,13 +150,26 @@
       "id": "KEITHLEY_2450_MANUAL",
       "title": "Model 2450 SourceMeter Instrument Reference Manual, 2450-901-01E, September 2019",
       "url": "https://download.tek.com/manual/2450-901-01E_Sept_2019_Ref.pdf",
-      "basis": "Section 3, Front-panel overview, Figure 26 and following tables. Distinguishes chassis connection from guard and explains terminal selection."
+      "sha256": "1a26f435103b309ad9c20e792ee6cf44965c07a2a397a0dfa2b3cdb0fee50eec",
+      "basis": "Figure 26 and pp. 3-1 to 3-3 identify the keys, POWER positions, press/turn navigation and front/rear indicators. Pages 4-7 and 12-42 describe both manual TERMINALS selection and remote selection through :ROUTe:TERMinals. No mechanical stroke or force measurements are specified."
     }
   ],
   "illustrative_model_assumptions": {
-    "controls": "Static keycaps and illustrative display. Centers and rotary dimensions estimated from the front photograph. No calibrated travel, forces or firmware.",
+    "controls": "HOME, MENU, QUICKSET, HELP, ENTER, EXIT, FUNCTION, TRIGGER and OUTPUT have independent press travel. TERMINALS is a separate press input whose spring return is estimated. The F/R legends and display remain static. POWER is a fixed OFF surface because the internal latch and release mechanism is unknown.",
+    "estimated_mechanics": {
+      "basis": "Dimensions estimated from the front photograph. Mechanical parameters model passive contact only. No electrical, firmware or touch-screen responses.",
+      "key_and_terminals_stroke_m": 0.0007,
+      "navigation_stroke_m": 0.0004,
+      "spring_n_per_m": 1700,
+      "key_mass_kg": 0.002,
+      "navigation_mass_kg": 0.01,
+      "key_damping_ns_per_m": 3,
+      "navigation_damping_ns_per_m": 6,
+      "navigation_rotational_damping_nm_s_per_rad": 0.00012,
+      "navigation_friction_torque_nm": 0.00045
+    },
     "geometry": "Bumper details, side vents, handle angle, feet and rear panel are visual approximations. The overall sizes use the manufacturer specifications.",
     "sample_interface": "Wired external fixture required. No integrated holder, direct sample loading, Kelvin module, leads, riser or baseplate.",
-    "collisions": "Coarse chassis, trim, feet and navigation wheel only. Button targets are supplied separately. No robot contact certification."
+    "collisions": "Chassis, bumpers, feet, glass, USB surround, jack faces and POWER are fixed. Keycaps and the navigation wheel move through passive contacts. Socket interiors and electrical connections are outside the model."
   }
 }

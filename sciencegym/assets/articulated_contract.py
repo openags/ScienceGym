@@ -64,7 +64,8 @@ def operation_mjcf(art: dict[str, Any], device_id: str, position_m) -> tuple[ET.
     """Namespace a passive SI instrument for insertion at the scene world level."""
     path = Path(art['_operation_path'])
     model = ET.parse(path).getroot()
-    unexpected = {s.tag for s in model} - {'compiler', 'option', 'asset', 'worldbody', 'sensor', 'contact'}
+    unexpected = {s.tag for s in model} - {'compiler', 'option', 'asset', 'worldbody', 'sensor', 'contact', 'equality'}
+    unexpected.update(f'equality/{s.tag}' for s in model.findall('equality/*') if s.tag != 'joint')
     if unexpected:
         raise ValueError(f'{path}: unsupported instrument sections {sorted(unexpected)}')
     prefix = f'{device_id}__'
@@ -83,14 +84,21 @@ def operation_mjcf(art: dict[str, Any], device_id: str, position_m) -> tuple[ET.
         if name:
             new = controls.get(name, prefix + name) if node.tag == 'geom' else prefix + name
             node.set('name', new)
-            if node.tag in ('joint', 'freejoint'):
+            if node.tag in ('joint', 'freejoint') and 'joint1' not in node.attrib:
                 info['joints'][name] = new
             elif node.tag == 'site':
                 info['sites'][name] = new
-        for key in ('mesh', 'material', 'texture', 'joint', 'body1', 'body2', 'site', 'objname', 'geom1', 'geom2'):
+        for key in ('mesh', 'material', 'texture', 'joint', 'joint1', 'joint2',
+                    'body1', 'body2', 'site', 'objname', 'geom1', 'geom2'):
             if key in node.attrib:
                 ref = node.get(key)
                 node.set(key, controls.get(ref, prefix + ref) if key.startswith('geom') else prefix + ref)
+        if node.tag == 'flexcomp':
+            contact = node.find('contact')
+            if contact is None:
+                contact = ET.SubElement(node, 'contact')
+            if int(contact.get('contype', '1')) or int(contact.get('conaffinity', '1')):
+                contact.attrib.update(contype='4', conaffinity='7')
         if node.tag == 'geom' and (int(node.get('contype', '1')) or int(node.get('conaffinity', '1'))):
             # Scene bit 4 is an obstacle. Include 4 in the receiving mask to
             # keep tray-to-wall and free wafer-to-chuck contacts inside the asset.

@@ -1,9 +1,10 @@
-"""Trotec SpeedMarker 300 fiber 8037. Closed shell and static sample access geometry in metres."""
+"""Trotec SpeedMarker 300 fiber 8037: manual hood and cold workpiece loading."""
 from __future__ import annotations
 import json
 import math
 import os
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import bmesh
 import bpy
@@ -603,22 +604,89 @@ def _export_group_objs(
 
 
 submeshes={}
+bounds=[]
 for name,objs in parts.items():
     submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
+    origin=Vector(HINGES.get(name,(0,0,0)))
+    bounds.append((lo+origin,hi+origin))
+
+
+def export_operation_model():
+    """Passive hood, fixed parked head and freely removable workpiece.
+
+    The test operator must support the hood. No undocumented gas-spring force
+    or powered door motion is inferred from the manufacturer's outline.
+    """
+    xml=ET.Element('mujoco',model='speedmarker_300_cold_loading')
+    ET.SubElement(xml,'compiler',angle='radian')
+    ET.SubElement(xml,'option',timestep='.0002',integrator='implicitfast')
+    asset=ET.SubElement(xml,'asset')
+    world=ET.SubElement(xml,'worldbody')
+    housing=ET.SubElement(world,'body',name='housing')
+    hood=ET.SubElement(housing,'body',name='hood',pos='0 -.053 .29')
+    ET.SubElement(hood,'joint',name='hood_angle',type='hinge',axis='-1 0 0',
+                  limited='true',range=f'0 {angle}',damping='1.2',frictionloss='.2',
+                  solreflimit='.004 1')
+    piece_center=contacts['sample'][0]['pos']
+    sample=ET.SubElement(world,'body',name='workpiece',pos=' '.join(map(str,piece_center)))
+    ET.SubElement(sample,'freejoint',name='workpiece_free')
+
+    def vec(v):return ' '.join(f'{x:.10g}' for x in v)
+
+    # Each thin cheek extends to the lower front corner. Follow its outline
+    # through the entire sweep instead of filling the opening with a box.
+    cheek_area=.5e-6*abs(sum(y*w-z*v for (y,z),(v,w) in zip(profile,profile[1:]+profile[:1])))
+    cheek_vertices=[(x,y*.001+.053,z*.001-.29) for x in (-.0045,.0045) for y,z in profile]
+    ET.SubElement(asset,'mesh',name='cheek_profile',vertex=vec(v for pt in cheek_vertices for v in pt))
+    for group,parent in [('housing',housing),('hood',hood),('sample',sample)]:
+        shift=piece_center if group=='sample' else (0,0,0)
+        for part in submeshes[group]:
+            path=Path(part['obj'])
+            ET.SubElement(asset,'mesh',name=path.stem,file=path.name,inertia='shell')
+            ET.SubElement(parent,'geom',type='mesh',mesh=path.stem,pos=vec(-v for v in shift),rgba=vec(part['rgba']),
+                          contype='0',conaffinity='0',mass='0',group='2')
+        volume=sum(.009*cheek_area if c['name']=='side cheek' else 8*math.prod(c['half_size'])
+                   for c in contacts[group])
+        density={'housing':0.,'hood':4./volume,'sample':.068/volume}[group]
+        for i,c in enumerate(contacts[group]):
+            shape=(dict(type='mesh',mesh='cheek_profile',pos=vec((c['pos'][0],0,0)))
+                   if c['name']=='side cheek' else
+                   dict(type='box',pos=vec(v-s for v,s in zip(c['pos'],shift)),size=vec(c['half_size'])))
+            ET.SubElement(parent,'geom',name=f'{group}_{i}',**shape,density=str(density),
+                          friction='.65 .005 .0001',solref='.002 1',
+                          solimp='.99 .999 .0001',rgba='0 0 0 0',group='3')
+    ET.SubElement(housing,'geom',name='exhaust_tube',type='cylinder',size='.04 .105',
+                  pos='-.120 -.103 .254',zaxis='0 -1 0',rgba='0 0 0 0',group='3')
+    handle=[0,(front-52)*.001+.053,.158-.29]
+    ET.SubElement(hood,'site',name='hood_handle',pos=vec(handle),size='.003')
+    ET.SubElement(housing,'site',name='sample_port',pos='0 -.202 .086',size='.002')
+    ET.SubElement(sample,'site',name='workpiece_center',size='.002')
+    ET.SubElement(ET.SubElement(xml,'sensor'),'jointpos',name='hood_position',joint='hood_angle')
+    ET.indent(xml)
+    path=HUB_EXPORT_DIR/'laser_scriber.xml'
+    ET.ElementTree(xml).write(path,encoding='utf-8')
+    return dict(mjcf=path.name,passive=True,lid_joint='hood_angle',
+                controls={},sample_port_local_m=[0,-.202,.086],
+                workpiece_joint='workpiece_free',hood_handle_site='hood_handle',
+                scope='Cold loading, parked Z axis; operator supports the hood. No laser, interlock or powered process.')
 
 
 
 contract={
-    "schema":"sciencegym.benchtop_fiber_laser_scriber.geometry_study.v1","device_type":"laser_scriber",
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"laser_scriber",
     "commercial_model":ROOT_OBJ["commercial_model"],
-    "real_dimensions_m":[0.445,0.851,0.938],
-    "dimension_scope":"8037 technical drawing p.72 shown with safety door OPEN. Closed size not specified.",
-    "dimension_status":"official_open_envelope",
+    "real_dimensions_m":[round(max(b[1][i] for b in bounds)-min(b[0][i] for b in bounds),6) for i in range(3)],
+    "official_open_dimensions_m":[0.445,0.851,0.938],
+    "dimension_scope":"Closed modeled envelope; official open outline from manual p.72. Local closed geometry is estimated.",
+    "bottom_z_local_m":0.,"uniform_scale_factor":1.,
+    "actual_mesh_bounds_local_m":{"min":[round(min(b[0][i] for b in bounds),6) for i in range(3)],
+                                  "max":[round(max(b[1][i] for b in bounds),6) for i in range(3)]},
     "motions":{"hood":{"origin_m":[0,-0.053,0.29],"rotation_deg":[-44,0,0],"translation_m":[0,0,0]}},
     "table_wd_m":[.35,.4],"nominal_open_clearance_m":.382,
     "manual_source":"assets/benchtop_fiber_laser_scriber_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "sample_port_local_m":[0,-.202,.086],
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

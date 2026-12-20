@@ -21,17 +21,52 @@
     },
     {
       "url": "https://downloads.micromeritics.com/Guides/ASAP-2020-Operator-Manual-Rev-C.pdf",
-      "evidence": "202-42800-01 Rev C, pp.1-1 to 1-5, 1-9, 6-4, 6-15, 6-19. Front indicator, underside ports, shield hangers, side power switch, standard stem and Dewar elevator."
+      "evidence": "202-42800-01 Rev C, pp.1-1 to 1-5, 1-9, 6-4, 6-15, 6-19. Front indicator, underside ports, shield hangers, side power switch, standard stem and Dewar elevator. Physical sample installation pp. 6-15 to 6-16 and seal replacement pp. 12-19 to 12-21. Raise the tube to the fitting and bring the nut, ferrule and O-ring up before hand tightening. Ring placed about 6.35 mm from the stem end."
+    },
+    {
+      "url": "https://micromeritics.com/support/asap-2020-plus/",
+      "evidence": "Physisorption parts. Nut 300-25824-00, ferrule 260-25843-00, 1/2 in tube seal 004-25044-00 (size 013 Buna-N), analysis Dewar 202-25850-00."
+    },
+    {
+      "url": "https://www.lesker.com/flanges/buna-n-nitrile-o-rings/part/o-b013",
+      "evidence": "Size 013 Buna-N nominal unmounted ID 10.82 mm and cross-section 1.78 mm. Size reference only."
+    },
+    {
+      "url": "https://mujoco.readthedocs.io/en/3.16.0/XMLreference.html#flex-elasticity",
+      "evidence": "Native elasticity is a Saint Venant-Kirchhoff approximation. This proof of concept does not resolve measured NBR properties or sealing pressure."
     }
   ],
   "estimates_mm": {
     "bore_diameter": 14,
     "elevator_travel": 232,
-    "stem_engagement": 32,
-    "bulb_diameter": 28
+    "bulb_diameter": 28,
+    "entry_to_stop": 17.32
   },
   "limitations": [
     "Open display geometry with the bracket-mounted safety shield removed. No hinge, touch screen or furnace. Ports, jackets, bulbs, cover aperture, power module and lifting geometry estimated.",
-    "Sample position only. No seals, threads, shield handling, gas routing, vacuum, cryogen or adsorption operation modeled."
-  ]
+    "The dedicated contact model omits shield handling, gas routing, vacuum, cryogen, heating and adsorption. Seal deformations are approximate."
+  ],
+  "connector_prototype": {
+    "configuration": "The isolated contact test begins with the stem inserted and the nut engaged but no compression. The assembled instrument starts with an uninserted tube on the deck. The glass and ring have no attachment to the frame. Axial and angular guides represent a captive ferrule. Only nut rotation and axial travel are coupled.",
+    "load_path": "Nut shoulder contacts the ferrule which compresses an unpinned tetrahedral ring against the socket shoulder. Friction between the deformed ring and glass supplies the vertical load.",
+    "estimated_parameters": {
+      "lead_mm_per_turn": 1.5,
+      "thread_friction_loss_Nm": 0.003,
+      "tube_mass_g": 31,
+      "ring_mass_g": 0.108,
+      "ferrule_mass_g": 1.6,
+      "nut_mass_g": 21,
+      "ring_Young_Pa": 2200000,
+      "ring_Poisson": 0.43,
+      "ring_Rayleigh_s": 1.8e-06,
+      "glass_ring_friction": 0.68
+    },
+    "limits": "Fitting, ferrule and nut dimensions and inertias are estimates. The polygonal ring starts with a 6 micrometre radial clearance and no stored stretch energy. The mounted shape approximates a stretched size 013 ring. No torque specification, leak rate or long-term seal retention is inferred. The test checks short-duration gravity support and withdrawal under axial guidance. Glass creep and release motion remain measurable. Neither a static hold indefinitely nor a robotic pickup from the deck has been established."
+  },
+  "cold_assembly": {
+    "initial_pose": "The movable tube rests on the right metal deck supported by the bulb and open lip. No hidden holder, force or preload is applied. The threaded nut, captive ferrule and unloaded ring are pre-positioned on the analysis port. The empty Dewar and loose cover rest on the lowered elevator. Display GLB shows the assembled pose.",
+    "manual_boundary": "Rev C pp. 6-15 to 6-16 specifies shifting the P0 tube clear and installing the nut, ferrule and ring onto the stem. Here neighbouring tubes remain stationary outside the axial path. The threaded starting configuration isolates insertion, final compression and withdrawal while omitting loose hardware transfer, thread pickup, and P0 manipulation. This is an authored component task, not evidence of complete installation.",
+    "loading_path": "Remove the empty Dewar and cover to keep the bay clear. Align the bare tube upright at the underside of the socket. Travel upward to the internal shoulder. The assembly uses a 17.32 mm insertion depth, replacing the old visual overlap estimate. Positive nut rotation raises the ferrule. The tube remains free during and after compression.",
+    "dewar": "Empty 3 L class vessel with estimated dimensions, mass and separate loose cover. No bath, automatic elevator drive or cover sealing model. The real cover position at about 19 mm below the connector nut is outside the cold connector test."
+  }
 }

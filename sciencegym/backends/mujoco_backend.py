@@ -168,6 +168,13 @@ def control_faces_xml(device_id: str, art: dict, scale: float) -> dict[str, str]
     return result
 
 
+def _contact_ids(contact) -> tuple[int, int]:
+    """Reserve negative obstacle IDs for flexes, whose native geom entry is -1."""
+    a, b = int(contact.geom1), int(contact.geom2)
+    return (a if a >= 0 else -1 - int(contact.flex[0]),
+            b if b >= 0 else -1 - int(contact.flex[1]))
+
+
 def collect_control_loads(model, data, controls, hands, loads):
     """Record force-bearing key contacts from the selected hand during this move."""
     import mujoco
@@ -410,10 +417,17 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         variants[obj.object_id] = art
         dt = min(dt, art['timestep_s'])
     operations, operation_meta = {}, {}
+    flex_options = {}
     for dev in scene_ir.devices:
         art = load_articulated_instrument(dev.device_type)
         if art and art.get('operation_model'):
             model, meta = operation_mjcf(art, dev.device_id, dev.position_m)
+            # Native volumetric seals need their authored discrete integrator.
+            if model.find('.//flexcomp') is not None:
+                for key in ('integrator', 'cone', 'impratio', 'solver', 'iterations', 'tolerance'):
+                    value = model.find('option').get(key)
+                    if value is not None and flex_options.setdefault(key, value) != value:
+                        raise ValueError(f'Conflicting flex solver option {key} on {dev.device_id}')
             # Keep the explicitly surveyed membrane faces that were supplied
             # separately from the loading mechanism. Never duplicate a moving cap.
             for surface, body in ((art, model.find('worldbody/frame/body')),
@@ -491,10 +505,15 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         all_act_lines.extend(rm.get('actuator_xml', []))
         all_col_geoms.extend(rm.get('col_geoms', []))
 
+    option = f'  <option timestep="{dt:.12g}" gravity="0 0 -9.81" integrator="implicitfast"/>'
+    if flex_options:
+        node = ET.fromstring(option)
+        node.attrib.update(flex_options)
+        option = '  ' + ET.tostring(node, encoding='unicode')
     lines = [
         f'<mujoco model="{scene_ir.scene_id}_{embodiment.spec.embodiment_id}">',
         '  <compiler angle="radian"/>',
-        f'  <option timestep="{dt:.12g}" gravity="0 0 -9.81" integrator="implicitfast"/>',
+        option,
         '  <visual>',
         '    <global offwidth="1280" offheight="960"/>',
         '    <headlight ambient="0.32 0.34 0.36" diffuse="0.55 0.56 0.58" specular="0.18 0.18 0.20"/>',
@@ -953,6 +972,7 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
 
     lines.append('  </worldbody>')
     for model in operations.values():
+        equalities.extend(ET.tostring(node, encoding='unicode') for node in model.findall('equality/joint'))
         for section in ('contact', 'sensor'):
             lines.extend(ET.tostring(node, encoding='unicode') for node in model.findall(section))
     if equalities:
@@ -1190,6 +1210,10 @@ class MuJoCoBackend(SimBackend):
                     self._control_geom_ids[int(gid)] = gname
                 self._geom_names_by_id[int(gid)] = gname
 
+        for fid in range(self.m.nflex):
+            self._obstacle_geom_ids.add(-1 - fid)
+            self._geom_names_by_id[-1 - fid] = mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_FLEX, fid)
+
         self.reset()
 
     def _sim_step(self, *, check_collisions: bool = True, check_teleports: bool = True) -> None:
@@ -1221,7 +1245,7 @@ class MuJoCoBackend(SimBackend):
             return
         for idx in range(int(self.d.ncon)):
             c = self.d.contact[idx]
-            g1, g2 = int(c.geom1), int(c.geom2)
+            g1, g2 = _contact_ids(c)
             pen = -float(c.dist)
             if pen <= 0.0:
                 continue
@@ -1321,7 +1345,7 @@ class MuJoCoBackend(SimBackend):
                 worst_v = 0.0
                 for i in range(int(self._d_ik.ncon)):
                     con = self._d_ik.contact[i]
-                    g1, g2 = int(con.geom1), int(con.geom2)
+                    g1, g2 = _contact_ids(con)
                     if g1 in r_cols and g2 in self._obstacle_geom_ids:
                         rg, og = g1, g2
                         n_out = -np.asarray(con.frame[:3], dtype=float)
@@ -1388,7 +1412,7 @@ class MuJoCoBackend(SimBackend):
                 mujoco.mj_collision(self.m, self._d_ik)
                 for i in range(int(self._d_ik.ncon)):
                     con = self._d_ik.contact[i]
-                    g1, g2 = int(con.geom1), int(con.geom2)
+                    g1, g2 = _contact_ids(con)
                     if g1 in r_cols and g2 in self._obstacle_geom_ids:
                         rg = g1
                     elif g2 in r_cols and g1 in self._obstacle_geom_ids:
@@ -1466,8 +1490,8 @@ class MuJoCoBackend(SimBackend):
         import mujoco
 
         assert self.scene_ir is not None and self.m is not None
+        # Model defaults disable grasp welds while keeping mechanical threads active.
         mujoco.mj_resetData(self.m, self.d)
-        self.d.eq_active[:] = 0
         self._collision_events = []
         self._max_penetration_m = 0.0
         self._raw_max_penetration_m = 0.0
@@ -1503,7 +1527,7 @@ class MuJoCoBackend(SimBackend):
             con = self._d_ik.contact[i]
             if con.dist >= 0.0:
                 continue
-            g1, g2 = int(con.geom1), int(con.geom2)
+            g1, g2 = _contact_ids(con)
             if (g1 in self._robot_col_geom_ids and g2 in self._obstacle_geom_ids) or (
                 g2 in self._robot_col_geom_ids and g1 in self._obstacle_geom_ids
             ):

@@ -9,6 +9,7 @@ import math
 import struct
 import zlib
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -1044,12 +1045,15 @@ def export_subtree_to_mujoco_objs(
     subtree_root: bpy.types.Object,
     prefix: str,
     scale_factor: float,
+    pivot=(0., 0., 0.),
 ) -> tuple[list[dict], Vector, Vector]:
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    inv_root = ROOT_OBJ.matrix_world.inverted()
+    inv_root = Matrix.Translation(-Vector(pivot)) @ ROOT_OBJ.matrix_world.inverted()
     mat_buckets: dict[str, dict] = {}
 
     for obj in collect_subtree_objects(subtree_root):
+        if moving_parts.get(obj.name, "static") != prefix:
+            continue
         if obj.type not in ("MESH", "CURVE", "FONT"):
             continue
         eval_obj = obj.evaluated_get(depsgraph)
@@ -1162,6 +1166,11 @@ def export_subtree_to_mujoco_objs(
     return submesh_entries, bbox_min, bbox_max
 
 
+# Separate only the travelling geometry. POWER and the printed TERMINALS
+# legend stay on the housing. The wheel ribs and dimple rotate with its cap.
+moving_parts = {"btn_cap_"+key: key for key in (*KEYS, "TERMINALS")}
+moving_parts.update({"legend_"+key: key for key in KEYS})
+moving_parts.update({obj.name: "NAVIGATION" for obj in BARE_ROOT.children if obj.name.startswith("rotary_")})
 static_submeshes, overall_min, overall_max = export_subtree_to_mujoco_objs(STATIC_ROOT, "static", 1.0)
 
 
@@ -1203,8 +1212,72 @@ for side in (-1,1):
                           pos=[0,side*.1955,round(.003+edge*.0465,6)],half_size=[.104,.017,.0035]))
         boxes.append(dict(name=f"foot_{side}_{edge}",pos=[edge*.090,side*.1955,-.050],
                           half_size=[.011,.014,.003]))
-boxes.append(dict(name="navigation_wheel",pos=local((-.030,FACE_Y-.0058,.044)),
-                  half_size=[.0102,.0058,.0102]))
+def operation_model():
+    root = ET.Element("mujoco", model="keithley_2450")
+    ET.SubElement(root, "compiler", angle="radian")
+    ET.SubElement(root, "option", timestep=".0001", integrator="implicitfast")
+    assets = ET.SubElement(root, "asset")
+    panel = ET.SubElement(ET.SubElement(root, "worldbody"), "body", name="housing")
+    sensors = ET.SubElement(root, "sensor")
+
+    def vec(v):
+        return " ".join(f"{x:.10g}" for x in v)
+
+    def visual(body, meshes):
+        for part in meshes:
+            file = Path(part["obj"])
+            ET.SubElement(assets, "mesh", file=file.name, name=file.stem, inertia="shell")
+            ET.SubElement(body, "geom", type="mesh", mesh=file.stem, rgba=vec(part["rgba"]),
+                          contype="0", conaffinity="0", mass="0", group="2")
+
+    def surface(body, name, pos, size, **attrs):
+        if len(size) == 2:
+            attrs["zaxis"] = "0 -1 0"
+        ET.SubElement(body, "geom", name=name, type="cylinder" if len(size)==2 else "box",
+                      pos=vec(pos), size=vec(size), rgba="0 0 0 0", group="3",
+                      solref=".001 1", solimp=".999 .9999 .00001", **attrs)
+
+    visual(panel, static_submeshes)
+    for box in boxes:
+        surface(panel, box["name"], box["pos"], box["half_size"])
+    surface(panel, "power_off", local((-.164, FACE_Y-.003, -.011)), (.00445,.002))
+    surface(panel, "glass", local((-.100, FACE_Y-.001075, .0165)), (.053,.001075,.032))
+    surface(panel, "usb", local((-.164, FACE_Y-.00125, .006)), (.00375,.00125,.00825))
+    for jack, (x,z) in dict(JACK_CENTRES, chassis_ground=(.0105,-.011)).items():
+        surface(panel, jack, local((x, FACE_Y-.0025, z)), (.0054,.0025))
+
+    controls = {}
+    for key in (*KEYS, "TERMINALS", "NAVIGATION"):
+        wheel = key == "NAVIGATION"
+        pivot = local((-.030,FACE_Y,.044)) if wheel else local(BUTTONS_1TO1[key])
+        moving = ET.SubElement(panel, "body", name="moving_"+key, pos=vec(pivot))
+        visual(moving, export_subtree_to_mujoco_objs(STATIC_ROOT, key, 1., pivot)[0])
+        press = key.lower()+"_press"
+        stroke = .0004 if wheel else .0007
+        ET.SubElement(moving, "joint", name=press, type="slide", axis="0 1 0",
+                      range=vec((0,stroke)), limited="true", stiffness="1700",
+                      damping="6" if wheel else "3", solreflimit=".0006 1")
+        controls[key] = dict(press_joint=press, cap_site=key, estimated_stroke_m=stroke)
+        if wheel:
+            turn = "navigation_turn"
+            ET.SubElement(moving, "joint", name=turn, type="hinge", axis="0 -1 0",
+                          limited="false", frictionloss=".00045", damping=".00012")
+            surface(moving, "knurled_grip", (0,-.0052,0), (.0105,.00475), mass=".008", friction="1 .0001 .00001")
+            surface(moving, press+"_cap", (0,-.010575,0), (.0074,.000625), mass=".002")
+            controls[key]["turn_joint"] = turn
+            ET.SubElement(sensors, "jointpos", name=turn+"_position", joint=turn)
+        else:
+            size = (.00445,.002) if key=="TERMINALS" else (.00635,.002,.00415 if key=="OUTPUT" else .00335)
+            surface(moving, press+"_cap", (0,.002,0), size, mass=".002")
+        ET.SubElement(moving, "site", name=key, pos="0 -.0112 0" if wheel else "0 0 0", size=".0005", rgba="0 0 0 0")
+        ET.SubElement(sensors, "jointpos", name=press+"_position", joint=press)
+    ET.indent(root)
+    path = MUJOCO_DIR / "sourcemeter_smu.xml"
+    ET.ElementTree(root).write(path, encoding="utf-8")
+    return dict(mjcf=path.name, passive=True, controls=controls,
+                scope="Estimated mechanical travel and return, including TERMINALS. POWER fixed OFF. No routing, firmware, lead insertion or measurement.")
+
+
 articulation_doc = {
     "schema":"sciencegym.articulated_instrument.v1",
     "device_type":"sourcemeter_smu",
@@ -1222,7 +1295,8 @@ articulation_doc = {
     "sample_port_local_m":None,
     "sample_holder_size_local_m":None,
     "sample_interface":"External wiring and separate test fixture required",
-    "front_panel_scope":"Estimated stationary controls, no firmware or force calibration",
+    "operation_model":operation_model(),
+    "fixed_switches_local_m":{"POWER":local(BUTTONS_1TO1["POWER"])},
     "control_outward_normal":[0,-1,0],
     "nonbutton_controls_local_m":{
         "navigation_wheel":local((-.030,FACE_Y-.0112,.044)),
@@ -1231,9 +1305,9 @@ articulation_doc = {
     "control_faces": {
         k: ({"radius_m": .00445, "depth_m": .004} if k in ("POWER", "TERMINALS")
             else {"width_m": .0127, "height_m": .0083 if k == "OUTPUT" else .0067, "depth_m": .004})
-        for k in BUTTONS_1TO1
+        for k in BUTTONS_1TO1 if k != "POWER"
     },
-    "buttons_local_m":{k:local(v) for k,v in BUTTONS_1TO1.items()},
+    "buttons_local_m":{k:local(v) for k,v in BUTTONS_1TO1.items() if k != "POWER"},
     "collision_boxes_local":boxes,
 }
 

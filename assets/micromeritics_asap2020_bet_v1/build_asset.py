@@ -5,15 +5,198 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
+
+DEFAULT_BUILD_ROOT = Path(__file__).resolve().parents[2].parent / "ScienceGym_hub" / "asset_builds"
+BUILD_ROOT = Path(os.environ.get("SCIENCEGYM_ASSET_BUILD_ROOT", DEFAULT_BUILD_ROOT))
+ASSET_ROOT = BUILD_ROOT / Path(__file__).resolve().parent.name
+
+
+def connector_model():
+    """Cold joint, with nut engaged on the thread but no seal compression."""
+    import xml.etree.ElementTree as ET
+    import numpy as np
+
+    def vec(values):
+        return " ".join(f"{x:.12g}" for x in values)
+
+    add = ET.SubElement
+    segments = 12
+    tube_radius = .00635
+    model = ET.Element("mujoco", model="asap_seal")
+    add(model, "compiler", angle="radian")
+    add(model, "option", timestep="1.4e-06", integrator="discrete", cone="elliptic",
+        impratio="100", solver="Newton", iterations="18", tolerance="1e-9")
+    world = add(model, "worldbody")
+    contact = dict(solref=".000025 1", solimp=".95 .99 .000035",
+                   friction=".45 .00004 .00001", density="0")
+
+    def ring(body, name, inner, outer, z0, z1, n=segments, mu=.4):
+        # No convex collision geometry may bridge the central bore.
+        radius = (inner + outer) / 2
+        size = vec([(outer - inner) / 2, outer * math.tan(math.pi / n), (z1 - z0) / 2])
+        opts = dict(contact, friction=f"{mu} .00004 .00001")
+        for i in range(n):
+            angle = math.tau * i / n
+            pos = vec([radius * math.cos(angle), radius * math.sin(angle), (z0 + z1) / 2])
+            add(body, "geom", type="box", name=f"{name}_{i}", size=size,
+                pos=pos, euler=vec([0, 0, angle]), **opts)
+
+    # O-ring center z=0. Rev C p.12-20 positions it 1/4 inch below the tube end.
+    tube = add(world, "body", name="tube")
+    add(tube, "freejoint", name="tube_free")
+    add(tube, "inertial", mass=".031", pos="0 0 -.138", diaginertia=".00018 .00018 .00000188")
+    add(tube, "geom", name="glass", type="cylinder", size=".00635 .113", pos="0 0 -.10665",
+        rgba=".65 .8 .85 .4", **dict(contact, friction=".68 .00004 .00001"))
+    add(tube, "geom", name="bulb", type="sphere", size=".014", pos="0 0 -.23165",
+        rgba=".65 .8 .85 .4", **contact)
+    ring(world, "seat", .00652, .0090, .000855, .0067)
+    ring(world, "gland", .00858, .009, -.0025, .000855)
+
+    # Turning the nut moves its shoulder. Load passes by contact to the
+    # independently rotating and translating ferrule, then to the ring.
+    nut = add(world, "body", name="nut")
+    add(nut, "joint", name="nut_spin", type="hinge", axis="0 0 1", frictionloss=".003",
+        solreffriction=".00004 1", solimpfriction=".999 .9999 .0001")
+    add(nut, "joint", name="nut_lift", type="slide", axis="0 0 1")
+    add(nut, "inertial", mass=".021", pos="0 0 -.004", diaginertia=".000002 .000002 .000003")
+    ring(nut, "nutbase", .00675, .013, -.01087, -.00887, n=8, mu=.04)
+    ring(nut, "knurl", .011, .013, -.00887, .005, n=8)
+    ferrule = add(world, "body", name="ferrule")
+    add(ferrule, "joint", name="ferrule_lift", type="slide", axis="0 0 1")
+    add(ferrule, "joint", name="ferrule_turn", type="hinge", axis="0 0 1")
+    add(ferrule, "inertial", mass=".0016", pos="0 0 -.005", diaginertia="6e-8 6e-8 9e-8")
+    ring(ferrule, "nose", .00649, .0081, -.00685, -.000855, mu=.23)
+    ring(ferrule, "heel", .00649, .009, -.008855, -.00685, n=8, mu=.04)
+
+    # Approximate the mounted cross-section with six vertices. Its relaxed
+    # polygon has a 6 um gap to the glass after the 40 um contact margin.
+    # This deliberately omits the unmeasured prestress of the stretched ring.
+    points = []
+    for i in range(segments):
+        angle = math.tau * (i + .5) / segments
+        for j in range(6):
+            phase = math.tau * j / 6
+            radius = (tube_radius + .000046) / math.cos(math.pi / segments) + .00091 * (1 + math.cos(phase))
+            points.append([radius * math.cos(angle), radius * math.sin(angle), .00091 * math.sin(phase)])
+
+    # Four triangular prisms per sector, each split into three positively
+    # oriented tetrahedra. Share nodes across every sector including the seam.
+    elements = []
+    for i in range(segments):
+        for face in [(0, 1, 5), (1, 2, 5), (2, 4, 5), (2, 3, 4)]:
+            a, b, c = [6 * i + j for j in face]
+            u, v, h = [6 * ((i + 1) % segments) + j for j in face]
+            for tet in [[a, b, c, h], [a, b, v, h], [a, u, v, h]]:
+                q = np.array([points[j] for j in tet])
+                if np.linalg.det(q[1:] - q[0]) < 0:
+                    tet[0], tet[1] = tet[1], tet[0]
+                elements.extend(tet)
+    flex = add(add(world, "body", name="seal_frame"), "flexcomp", type="direct", dim="3",
+               mass=".000108", name="seal", radius=".00004", point=vec(np.ravel(points)),
+               element=vec(elements), rgba=".13 .14 .18 1")
+    add(flex, "elasticity", young="2200000", poisson=".43", damping=".0000018")
+    add(flex, "contact", selfcollide="none", friction=".68 .00004 .00001",
+        solref=".00002 1", solimp=".97 .999 .00003")
+    add(add(model, "equality"), "joint", name="thread", joint1="nut_lift", joint2="nut_spin",
+        polycoef=vec([0, .0015 / math.tau, 0, 0, 0]), solref=".00003 1", solimp=".999 .9999 .00001")
+    ET.indent(model)
+    return ET.ElementTree(model)
+
+
+def run_connector_test(path, hold_ms, withdraw=False):
+    """Apply torque and hand support only to the connector test, never to scene XML."""
+    import time
+    import mujoco as mj
+    import numpy as np
+
+    model = mj.MjModel.from_xml_path(str(path))
+    data = mj.MjData(model)
+    mj.mj_forward(model, data)
+    start = time.monotonic()
+    tube = model.body("tube").id
+    spin = model.joint("nut_spin")
+    weight = model.body_mass[tube] * 9.81
+    release = .018
+    pitch = .0015
+    dt = model.opt.timestep
+    reverse_at = release + hold_ms / 1000
+    pull_at = reverse_at + .022
+    steps = math.ceil((pull_at + .095 if withdraw else reverse_at) / dt) + 1
+    out = dict(mujoco=mj.__version__, dt=dt, hold_target_ms=hold_ms, tube_weight_N=weight,
+               control="nut torque clipped to +/-45 mNm until 16 ms, tube weight supported until 18 ms",
+               contact_columns=["normal_N", "vertical_on_second_N", "peak_penetration_m"],
+               state_time="post-step poses and velocities, solver forces one native step earlier",
+               rows=[])
+    force = np.zeros(6)
+    first_free = None
+    if withdraw:
+        out.update(reverse_at=reverse_at, pull_at=pull_at, pull_limit_N=.9,
+                   motion="Support the tube against gravity. Turn nut back, then draw tube down 21 mm.")
+    for step in range(steps):
+        t = data.time
+        tau = .26 * (.72 - data.qpos[spin.qposadr[0]]) - .0015 * data.qvel[spin.dofadr[0]]
+        data.qfrc_applied[spin.dofadr[0]] = np.clip(tau, -.045, .045) if t < .016 else 0.
+        data.xfrc_applied[tube, 2] = weight if t < release else 0.
+        reversing = withdraw and t >= reverse_at
+        if reversing:
+            # Hand guidance is a torque on the nut and a limited axial force on
+            # the glass. No applied forces act on the elastomer or ferrule.
+            tau = .26 * (-.45 - data.qpos[spin.qposadr[0]]) - .0015 * data.qvel[spin.dofadr[0]]
+            data.qfrc_applied[spin.dofadr[0]] = np.clip(tau, -.045, .045) if t < pull_at else 0.
+            vz_target = 0. if t < pull_at else np.clip(250 * (-.021 - data.qpos[2]), -.35, .35)
+            data.xfrc_applied[tube, 2] = np.clip(weight + 14. * (vz_target - data.qvel[2]), -.9, .9)
+        if t >= release and first_free is None:
+            first_free = dict(time=t, z=data.qpos[2], vz=data.qvel[2], min_z=data.qpos[2], max_z=data.qpos[2])
+            out["release"] = first_free
+        mj.mj_step(model, data)
+        if first_free and not reversing:
+            first_free["min_z"] = min(first_free["min_z"], data.qpos[2])
+            first_free["max_z"] = max(first_free["max_z"], data.qpos[2])
+        if step % 2500 and step != steps - 1 and not any(data.warning.number):
+            continue
+        loads = {}
+        for i, contact in enumerate(data.contact):
+            key = "/".join("seal" if j < 0 else model.geom(j).name.split("_")[0] for j in contact.geom)
+            mj.mj_contactForce(model, data, i, force)
+            values = loads.setdefault(key, [0., 0., 0.])
+            values[0] += force[0]
+            values[1] += (force[:3] @ contact.frame.reshape(3, 3))[2]
+            values[2] = max(values[2], -contact.dist)
+        theta = data.qpos[7]
+        row = dict(t=data.time, theta=theta, nut_z=data.qpos[8], ferrule_z=data.qpos[9],
+                   thread_error_m=data.qpos[8]-theta*pitch/math.tau,
+                   tube_z=data.qpos[2], tube_vz=data.qvel[2], tube_xy=np.linalg.norm(data.qpos[:2]),
+                   ncon=data.ncon, force=loads)
+        out["rows"].append(row)
+        out.update(elapsed_s=time.monotonic()-start, steps=step+1, warnings=data.warning.number.tolist())
+        if reversing:
+            out["withdrawal"] = dict(tube_top=data.qpos[2] + .00635,
+                                      nut_bottom=data.qpos[8] - .01087,
+                                      clearance_m=data.qpos[8] - .01087 - data.qpos[2] - .00635)
+        elif first_free:
+            duration = data.time-first_free["time"]
+            # Impulse balance is exact for the free tube and includes all native steps.
+            out.update(free_s=duration, drift_m=data.qpos[2]-first_free["z"],
+                       mean_contact_z_N=weight+model.body_mass[tube]*(data.qvel[2]-first_free["vz"])/duration)
+        path.with_name("connector_withdraw.json" if withdraw else "connector_test.json").write_text(json.dumps(out, indent=2, default=float)+"\n")
+        if any(data.warning.number) or abs(data.qpos[2]) > (.025 if reversing else .001) or out["elapsed_s"] > 1800:
+            break
+
+
+if __name__ == "__main__" and "--connector-hold-ms" in sys.argv:
+    output = ASSET_ROOT / "connector.xml"
+    ASSET_ROOT.mkdir(parents=True, exist_ok=True)
+    connector_model().write(output, encoding="utf-8")
+    run_connector_test(output, float(sys.argv[sys.argv.index("--connector-hold-ms")+1]), "--withdraw" in sys.argv)
+    raise SystemExit
+
 
 import bmesh
 import bpy
 from mathutils import Vector
 
-DEFAULT_BUILD_ROOT = Path(__file__).resolve().parents[2].parent / "ScienceGym_hub" / "asset_builds"
-BUILD_ROOT = Path(os.environ.get("SCIENCEGYM_ASSET_BUILD_ROOT", DEFAULT_BUILD_ROOT))
-ASSET_ROOT = BUILD_ROOT / Path(__file__).resolve().parent.name
 GEOM_DIR = ASSET_ROOT / "geometry"
 EVIDENCE_DIR = ASSET_ROOT / "evidence"
 HUB_EXPORT_DIR = ASSET_ROOT / "lab_meshes_extracted" / "bet_surface_analyzer"
@@ -147,7 +330,7 @@ ROOT_OBJ["device_type"] = "bet_surface_analyzer"
 
 
 groups={}
-for name in ["housing","elevator","dewar","sample","degas1","degas2","saturation"]:
+for name in ["housing","elevator","dewar","cover","sample","sample_nut","sample_ferrule","degas1","degas2","saturation"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -463,6 +646,19 @@ ports={"degas1":(-.321,Y,.226),"degas2":(-.237,Y,.226),
        "sample":(.14,Y,.226),"saturation":(.108,Y,.226)}
 annuli=[]
 for k,(x,y,z) in ports.items():
+    if k == "sample":
+        # The analysis connector is separate from the sealed auxiliary ports.
+        make_ring("socket", .0051, .011, .0327, (x,y,.27465), steel, 36, group=g)
+        make_ring("threaded_shank", .00858, .009, .0092, (x,y,.25375), steel, 36, group=g)
+        make_ring("nut", .011, .013, .01387, (x,y,.249715), steel, 36, group="sample_nut")
+        make_ring("shoulder", .00675, .013, .002, (x,y,.24178), steel, 36, group="sample_nut")
+        for i in range(24):
+            a=math.tau*i/24
+            cyl("knurl", .00045, .012, (x+.013*math.cos(a),y+.013*math.sin(a),.249715),
+                grey, 8,.00008,group="sample_nut")
+        make_ring("ferrule",.00649,.0081,.005995,(x,y,.2477975),white,36,group="sample_ferrule")
+        make_ring("ferrule_heel",.00649,.009,.002005,(x,y,.2437975),white,36,group="sample_ferrule")
+        continue
     make_ring("socket",.007,.011,.05,(x,y,.266),steel,36,group=g)
     make_ring("nut",.007,.014,.017,(x,y,.2345),steel,36,group=g)
     annuli.append([x,y,.2585,.007,.014,.065])
@@ -482,15 +678,20 @@ for k,(x,y,z) in ports.items():
     for face in bulb.data.polygons:
         face.use_smooth=True
     _register_part(bulb,"bulb",poly,k)
-    if k=="sample":
-        make_ring("jacket",.0064,.009,.125,(x,y,.095),white,44,group=k)
+
+make_ring("analysis_stem",.0051,.00635,.226,(.14,Y,.145),poly,44,bevel=.0002,group="sample")
+bpy.ops.mesh.primitive_uv_sphere_add(segments=36, ring_count=20, radius=.014, location=(.14,Y,.020))
+sample_bulb=bpy.context.object
+for face in sample_bulb.data.polygons:
+    face.use_smooth=True
+_register_part(sample_bulb,"analysis_bulb",poly,"sample")
 
 # Moving elevator and separate hollow Dewar. Opening shown concentric to two ports.
 shell(t,"platform",(X-.1,Y-.1,-.347),(X+.1,Y+.1,-.333),silver,.006)
 shell(t,"lift_link",(X-.035,-.068,-.347),(X+.035,-.031,-.333),steel)
 make_ring("vacuum_vessel",.074,.091,.278,(X,Y,-.185),white,96,bevel=.002,group=d)
 cyl("bottom",.091,.009,(X,Y,-.3285),white,96,.001,group=d)
-make_ring("dewar_lid",.041,.091,.010,(X,Y,-.041),dark,96,group=d)
+make_ring("dewar_lid",.041,.091,.010,(X,Y,-.041),dark,96,group="cover")
 make_ring("liner",.074,.075,.266,(X,Y,-.191),steel,96,group=d)
 for z in (-.309,-.063):
     make_ring("band",.090,.0915,.004,(X,Y,z),stone,96,group=d)
@@ -616,23 +817,142 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Build the unloaded analysis bay around the tested cold joint."""
+    import xml.etree.ElementTree as ET
+
+    tree = connector_model()
+    root = tree.getroot()
+    root.set("model", "bet_surface_analyzer")
+    world = root.find("worldbody")
+    add = ET.SubElement
+    assets = ET.Element("asset")
+    root.insert(2, assets)
+
+    def vec(values):
+        return " ".join(f"{x:.12g}" for x in values)
+
+    def visual(body, group, origin=(0, 0, 0)):
+        for item in submeshes[group]:
+            path = Path(item["obj"])
+            add(assets, "mesh", name=path.stem, file=path.name, inertia="shell")
+            add(body, "geom", type="mesh", mesh=path.stem, pos=vec(-x for x in origin),
+                rgba=vec(item["rgba"]), density="0", contype="0", conaffinity="0", group="2")
+
+    invisible = dict(group="3", rgba="0 0 0 0")
+    def annulus(body, name, x, y, z, inner, outer, height, count=24):
+        for i in range(count):
+            angle = math.tau * i / count
+            radius = (inner + outer) / 2
+            pos = (x + radius * math.cos(angle), y + radius * math.sin(angle), z)
+            add(body, "geom", type="box", name=f"{name}_{i}", pos=vec(pos), euler=vec([0,0,angle]),
+                size=vec([(outer-inner)/2, outer*math.tan(math.pi/count), height/2]), **invisible)
+
+    def site(body, name, point):
+        add(body, "site", name=name, pos=vec(point), size=".001", rgba="0 0 0 0")
+
+    # Keep all moving bodies at world level. The dynamically generated flex
+    # nodes follow their static parent through the scene loader's placement.
+    center = (.14, Y, .25165)
+    x, y, z = center
+    socket = add(world, "body", name="sample_fitting", pos=vec(center))
+    for geom in world.findall("geom"):
+        world.remove(geom)
+        socket.append(geom)
+    for name in ("nut", "ferrule", "seal_frame"):
+        world.find(f"body[@name='{name}']").set("pos", vec(center))
+    nut = world.find("body[@name='nut']")
+    annulus(socket, "tube_stop", 0, 0, .006525, .0051, .0089, .00015, count=12)
+    annulus(socket, "neck", 0, 0, .023, .0051, .011, .0327, count=12)
+    site(socket, "entry", (0, 0, -.01087))
+    site(socket, "stem_stop", (0, 0, .00645))
+    site(nut, "nut_grip", (0, -.013, -.002))
+    # Hide overlapping contact sectors behind the matching turned parts.
+    for body, key in [(nut, "sample_nut"), (world.find("body[@name='ferrule']"), "sample_ferrule")]:
+        for geom in body.findall("geom"):
+            geom.attrib.update(invisible)
+        visual(body, key, center)
+
+    housing = add(world, "body", name="housing")
+    for group in (g, t, "degas1", "degas2", "saturation"):
+        visual(housing, group)
+    for group in (g,t):
+        for i, b in enumerate(contacts[group]):
+            add(housing, "geom", type="box", name=f"{group}_{i}_{b['name']}", pos=vec(b["pos"]),
+                size=vec(b["half_size"]), **invisible)
+    for key, (px,py,pz) in ports.items():
+        if key == "sample":
+            continue
+        # Neighbouring occupied ports are clearance obstacles only.
+        add(housing, "geom", name=key+"_connector", type="cylinder",
+            pos=vec([px,py,.2585]), size=".014 .0325", **invisible)
+        if key == "saturation":
+            add(housing, "geom", name="P0_parked", type="cylinder",
+                pos=vec([px,py,.136]), size=".005 .124", **invisible)
+        else:
+            add(housing, "geom", name=key+"_stem", type="cylinder",
+                pos=vec([px,py,.145]), size=".00635 .113", **invisible)
+            add(housing, "geom", name=key+"_bulb", type="sphere",
+                pos=vec([px,py,.020]), size=".014", **invisible)
+
+    # The existing horizontal deck supports the bulb and lip. Solve for
+    # the angle between their unequal radii, with no welded storage fixture.
+    tube = world.find("body[@name='tube']")
+    span = .238
+    slope = math.asin(.014 / math.hypot(span, .00635)) - math.atan2(.00635, span)
+    tube.set("euler", vec([-math.pi/2-slope,0,0]))
+    tube.set("pos", vec([.325, -.272+.23165*math.cos(slope), -.347+.014-.23165*math.sin(slope)]))
+    for geom in tube.findall("geom"):
+        geom.attrib.update(invisible)
+    visual(tube, "sample", center)
+    site(tube, "tube_lip", (0,0,.00635))
+    site(tube, "tube_grip", (0,0,-.12))
+
+    # Empty Dewar, cover loose on the rim, motorized lift parked at bottom.
+    vessel = add(world, "body", name="dewar", pos=vec([X,Y,-.333]))
+    add(vessel, "freejoint", name="dewar_free")
+    add(vessel, "inertial", pos="0 0 .132", mass="1.42", diaginertia=".014 .014 .009")
+    visual(vessel, d, (X,Y,-.333))
+    add(vessel, "geom", name="dewar_base", type="cylinder", size=".091 .0045",
+        pos="0 0 .0045", **invisible)
+    annulus(vessel, "wall", 0,0,.148,.074,.091,.278)
+    site(vessel, "dewar_rim", (0,0,.287))
+    cover = add(world, "body", name="cover", pos=vec([X,Y,-.041]))
+    add(cover, "freejoint", name="cover_free")
+    add(cover, "inertial", pos="0 0 0", mass=".11", diaginertia=".00028 .00028 .00055")
+    visual(cover, "cover", (X,Y,-.041))
+    annulus(cover, "cover", 0,0,0,.041,.091,.010)
+    site(cover, "cover_edge", (0,-.091,0))
+    ET.indent(tree)
+    tree.write(HUB_EXPORT_DIR/"bet_surface_analyzer.xml", encoding="utf-8")
+    return dict(mjcf="bet_surface_analyzer.xml", nut_joint="nut_spin", nut_grip_site="nut_grip",
+                thread_joint="nut_lift", tube_joint="tube_free", aperture_site="entry",
+                support_site="stem_stop", tube_site="tube_grip", cover_joint="cover_free",
+                dewar_joint="dewar_free", sample_port_local_m=[x,y,z-.01087],
+                scope="Cold analysis port with captive threaded nut. Bare tube initially rests on the deck. "
+                      "Dewar and cover removable. No heating, pressure control, probe or elevator motion.")
+
+
 contract={
-    "schema":"sciencegym.asap.geometry_study.v1","device_type":"bet_surface_analyzer",
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"bet_surface_analyzer",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.85,.61,.99],
     "dimension_scope":"ASAP 2020 Plus physical adsorption configuration, instrument only. 202-42800-01 Rev C p.1-9.",
     "dimension_status":"official_envelope_only",
     "estimated_features":"Ports, collars, tube length and bulb, panel cutouts, elevator stroke, Dewar profile and cover",
+    "geometry_pose":"Display meshes are in the installed position. Operation XML starts with the free tube on the deck and an unloaded, threaded connector.",
     "manual_source":"assets/micromeritics_asap2020_bet_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
     "annulus_format":"x y z inner_radius outer_radius full_height",
-    "annulus_contacts_m":{"housing":annuli,"dewar":[[X,Y,-.185,.074,.091,.278],[X,Y,-.041,.041,.091,.01]]},
+    "annulus_contacts_m":{"housing":annuli,"dewar":[[X,Y,-.185,.074,.091,.278]], "cover":[[X,Y,-.041,.041,.091,.01]]},
     "cylinder_format":"x y z radius full_height",
     "cylinder_contacts_m":{"dewar":[[X,Y,-.3285,.091,.009]],
         "saturation":[[.108,Y,.1355,.005,.245]],
         **{k:[[x,y,.145,.00635,.226],[x,y,.02,.014,.028]] for k,(x,y,z) in ports.items() if k!="saturation"}},
-    "tube_ports_m":ports,"standard_stem_od_m":.0127,"elevator_offset_m":[0,0,.232],
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "tube_ports_m":{**ports, "sample":(.14,Y,.24078)},"standard_stem_od_m":.0127,"elevator_offset_m":[0,0,.232],
+    "normalized_size_m":[.85,.61,.99],"bottom_z_local_m":Z_BOTTOM,
+    "buttons_local_m":{}, "control_faces":{},
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
@@ -688,6 +1008,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width
@@ -707,6 +1029,6 @@ scene.render.film_transparent=False
 render("lowered",(0,-3,.24),(0,0,0),1.50)
 bpy.ops.wm.save_as_mainfile(filepath=str(GEOM_DIR/"micromeritics_asap2020_bet.blend"),compress=True)
 render("ports",(.47,-2,-.82),(-.08,-.166,.209),.718)
-for group in (t,d):
+for group in (t,d,"cover"):
     groups[group].location.z=.232
 render("raised",(.96,-3,.41),(0,0,0),1.56)

@@ -17,11 +17,41 @@
   "sources": [
     {
       "url": "https://www.troteclaser.com/static/pdf/speedmarker-300/8037_OM-SpeedMarker300-FL-en_V2.0_01.pdf",
-      "evidence": "8037 manual pp.32,55,70,72. Window, hood and keypad."
+      "sha256": "4b16f2214aaf553b583930d1fbc7fb384b6a15701249e72c6571be42f084e4e5",
+      "evidence": "8037 manual, p.32 for the pull handle, door, protective window, exhaust tube and T-grooved plate. Page 55 identifies four keypad inputs and a status indicator. Pages 70 and 72 give the open dimensions and outline, including 86 mm deck height and 382 mm entry clearance."
     }
   ],
+  "operation_model": {
+    "reference_frame": "Metres, bench surface at Z=0, front toward -Y.",
+    "estimated_closed_wdh_m": [0.445, 0.877417, 0.823944],
+    "estimated_hinge_origin_m": [0, -0.053, 0.29],
+    "hinge_axis": [-1, 0, 0],
+    "estimated_range_deg": [0, 44],
+    "estimated_hood_mass_kg": 4,
+    "estimated_hinge_damping_Nm_s_per_rad": 1.2,
+    "estimated_hinge_friction_Nm": 0.2,
+    "sample_port_m": [0, -0.202, 0.086],
+    "example_workpiece_wdh_m": [0.096, 0.074, 0.008],
+    "example_workpiece_mass_kg": 0.068,
+    "contact_scope": "Passive hood with two profiled cheeks and a pull bar. A loose rectangular workpiece rests on the table. The head, exhaust tube and panel remain fixed."
+  },
+  "cold_fixture_check": {
+    "mujoco_version": "3.16.0",
+    "timestep_s": 0.0002,
+    "steps": 39500,
+    "method": "Independent coaxial lever with opposed handle pads and a 22 Nm torque limit. Two 2 N side pads on 20 N translation axes removed and replaced the workpiece. All forces reached the door and workpiece through contact.",
+    "peak_hood_angle_deg": 43.70802,
+    "final_hood_angle_deg": -0.001263,
+    "peak_workpiece_lift_mm": 27.4875,
+    "frontmost_workpiece_center_y_m": -0.640003,
+    "final_workpiece_center_error_mm": 0.000032,
+    "peak_pad_penetration_mm": 0.06019,
+    "warnings": 0,
+    "robot_check": "G1 with dual Dex3 compiled and loaded with 43 actuators. Only the independent fixture performed the motion."
+  },
   "limitations": [
-    "Open drawing dimensions. Hinge, 44 degree angle, keypad symbols and closed housing estimated. Protective glass shown as amber for visual identification only. No laser or safety simulation."
+    "The external fixture supports the open hood. Any gas spring or counterbalance is uncharacterized. Joint limits are compliant.",
+    "Keypad symbols and the closed housing are estimates. The amber window is illustrative. Laser emission, interlocks, processing, Z-axis motion and electronic inputs are outside this model."
   ],
   "schema": "sciencegym.equipment_research.v1"
 }
