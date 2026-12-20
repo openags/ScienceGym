@@ -625,20 +625,91 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Cold access only. The platen is parked and the door catches are released."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{x:.11g}" for x in values)
+
+    root=ET.Element("mujoco", model="nexdep_cold_access")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="frame")
+    hinge=Vector(HINGES[h])
+    door=ET.SubElement(base,"body",name="door",pos=vec(hinge))
+    ET.SubElement(door,"joint",name="door_angle",type="hinge",axis="0 0 -1",
+                  range=vec((0,math.radians(105))),limited="true",damping=".42",
+                  frictionloss=".24",solreflimit=".003 1")
+    ET.SubElement(door,"inertial",mass="10",pos=".216 -.001 -.005",
+                  diaginertia=".218 .142 .356")
+
+    def contact(body,name,pos,size,kind="box",**kw):
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),size=vec(size),
+                      group="3",rgba="0 0 0 0",friction=".5 .001 .0001",
+                      solref=".002 1",solimp=".98 .999 .0001",**kw)
+
+    # The coupon drawn in the static study has no documented retention mechanism.
+    # Omit it entirely here rather than weld it to the underside of the platen.
+    for group,body in ((g,base),(c,base),(h,door)):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          mass="0",contype="0",conaffinity="0",group="2")
+        for i,item in enumerate(contacts[group]):
+            if item["name"]=="rear":
+                continue
+            contact(body,f"{group}_{item['name']}_{i}",item["pos"],item["half_size"])
+
+    # Front floor and roof plus the round end of the D chamber.
+    for i,z in enumerate((.033,.517)):
+        contact(base,f"cap_front_{i}",(0,(-.228+Y)/2,z),(W,(Y+.228)/2,.012))
+        contact(base,f"cap_back_{i}",(0,Y,z),(W,.012),"cylinder")
+    for i in range(10):
+        a=(i+.5)*math.pi/10
+        contact(base,f"rear_{i}",(.1985*math.cos(a),Y+.1985*math.sin(a),.275),
+                (.0045,.032,.23),quat=vec((math.cos(a/2),0,0,math.sin(a/2))))
+    contact(base,"platen",(0,Y,.401),(.079,.0045),"cylinder")
+    contact(base,"shaft",(0,Y,.457),(.011,.054),"cylinder")
+    for i in range(12):
+        a=i*math.pi/6
+        centre=(.036*math.cos(a),-.281,.275+.036*math.sin(a))
+        contact(door,f"rim_{i}",Vector(centre)-hinge,(.005,.0145,.0105),
+                quat=vec((math.cos(a/2),0,-math.sin(a/2),0)))
+    contact(door,"sealed_viewport",Vector((0,-.266,.275))-hinge,(.062,.015),
+            "cylinder",quat=".70710678 .70710678 0 0")
+    ET.SubElement(door,"site",name="handle_grip",pos=vec(Vector((.1525,-.318,.277))-hinge),
+                  size=".003",group="4")
+    ET.SubElement(base,"site",name="platen_underside",pos=vec((0,Y,.3965)),size=".002",group="4")
+    path=HUB_EXPORT_DIR/"thermal_evaporator.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="door_angle",handle_site="handle_grip",
+                sample_port_local_m=None,platen_landmark="platen_underside",
+                initial_state="Cold vented chamber, catches released, door closed, parked empty platen.",
+                scope="Manual door access only. No documented sample retainer for this configuration.")
+
+
 contract={
     "schema":"sciencegym.nexdep.geometry_study.v1","device_type":"thermal_evaporator",
     "commercial_model":ROOT_OBJ["commercial_model"],
-    "real_dimensions_m":None,
+    "real_dimensions_m":[.60,.8725,1.861],
+    "support_surface":"floor","bottom_z_local_m":Z_BOTTOM,
     "estimated_assembly_dimensions_m":[.60,.8725,1.861],
-    "dimension_scope":"Only nominal D-chamber width and height and 19-inch rack are published.",
+    "dimension_scope":"Scene dimensions use the estimated model envelope. Only nominal D-chamber width and height and 19-inch rack are published.",
     "dimension_status":"estimated_assembly",
     "nominal_chamber_wh_m":[.4064,.508],
     "manual_source":"assets/angstrom_thermal_evaporator_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
+    "normalized_size_m":[.60,.8725,1.861],
+    "submeshes_by_group":dict(submeshes,housing=submeshes[g]+submeshes[c]),"collision_boxes_by_group_local":contacts,
     "cylinder_contacts_m":{"chamber":[[0,Y,.401,.079,.009]],"sample":[[0,Y,.396,.025,.001]]},
     "cylinder_format":"x y z radius full_height",
     "hinge":{"origin_m":HINGES[h],"axis":[0,0,-1],"open_rad":math.radians(105)},
-    "platen_underside_m":[0,Y,.3965],"registration_status":"geometry_study_only_do_not_deploy"}
+    "platen_underside_m":[0,Y,.3965],"operation_model":export_operation(),
+    "registration_status":"cold_door_access_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

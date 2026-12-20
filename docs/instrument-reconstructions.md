@@ -50,7 +50,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Thirty-two builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Thirty-three builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -86,6 +86,7 @@ Thirty-two builders export MuJoCo manipulation models alongside `articulation.js
 | Veeco Savannah S200 | Manual top lid and recessed 200 mm wafer seat; service doors fixed, cold configuration |
 | TA Instruments Discovery DSC 2500 | Removable 54-position tray, sample pan and reference pan; automatic mechanisms parked |
 | TA Instruments Discovery TGA 5500 | Removable transparent cover and hanging pan, with 25 tray positions; furnace and balance arm parked |
+| Angstrom Engineering Nexdep Series | Hinged front door and pull handle only. The chamber is cold, vented and empty with catches released. The optional platen is parked. Sample loading is unsupported because the retention mechanism is unverified. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 

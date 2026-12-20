@@ -12,7 +12,7 @@
   "sources": [
     {
       "url": "https://www.uottawa.ca/research-innovation/sites/g/files/bhrskd326/files/2022-03/angstrom_nexdep_series_brochure%20Copy.pdf",
-      "evidence": "Angstrom Nexdep Series. Front access, rotating substrate platen and viewport options."
+      "evidence": "Angstrom Nexdep Series, p. 1. Base system has a hinged front door. The open configuration drawing shows the left hinge, pull handle and suspended circular platen. The viewport, continuous rotation stage and mask support plate are options. The drawing does not show how a specimen is retained."
     },
     {
       "url": "https://angstromengineering.com/products/nexdep/",
@@ -25,11 +25,17 @@
       872.5,
       1861
     ],
-    "opening_deg": 105
+    "opening_deg": 105,
+    "platen_diameter_mm": 158,
+    "door_mass_kg": 10,
+    "door_principal_inertia_kg_m2": [0.218, 0.142, 0.356],
+    "hinge_damping_Nm_s_per_rad": 0.42,
+    "hinge_friction_Nm": 0.24
   },
   "limitations": [
     "Historic brochure configuration. Solid front door with optional small viewport, no cutaway or MBRAUN components.",
-    "Cabinet, fittings, actuator, platen, grip and opening angles estimated. No sample fixation, process source, vacuum or deposition simulation."
+    "Cabinet, fittings, drive, platen, handle, hinge travel and passive mechanics are estimates. The cold access model starts vented with released catches and a stationary empty platen. Closing the door does not establish a latch or a vacuum seal.",
+    "The 50 mm coupon in the static illustration is omitted from MJCF. A mounting or mask mechanism for this configuration has not been verified. The underside landmark is not a sample port. No sample transfer, rotation, heating, vacuum or deposition is simulated."
   ],
   "schema": "sciencegym.equipment_research.v1"
 }
