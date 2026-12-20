@@ -78,10 +78,11 @@
       "target_asset_roles": [
         "prep_nest",
         "portion_tray",
-        "mill_vial"
+        "mill_vial",
+        "tube_cradle"
       ],
       "preconditions": [
-        "lot_known",
+        "lots_bound",
         "inert_mock_station_ready"
       ],
       "actions": [
@@ -89,7 +90,9 @@
         "At the B raw-material stage, provide only a portioning tray and quartz-tube support; its empty ball-milling jar is used after ingot retrieval"
       ],
       "postconditions": [
-        "open_vial_supported"
+        "portion_tray_ready",
+        "open_vial_supported_if_P_or_N",
+        "tube_supported_if_B"
       ],
       "recovery": [
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
@@ -118,7 +121,8 @@
         "stock_bins"
       ],
       "preconditions": [
-        "open_vial_supported",
+        "portion_tray_ready",
+        "open_vial_supported_if_P_or_N",
         "manifest_portions_bound"
       ],
       "actions": [
@@ -127,7 +131,9 @@
       ],
       "postconditions": [
         "portion_events_bound",
-        "stock_remainder_preserved"
+        "stock_remainder_preserved",
+        "P_or_N_vial_portions_complete_if_P_or_N",
+        "B_tray_portions_complete_if_B"
       ],
       "recovery": [
         "Before addition, a wrong bottle can be returned and the correct one retrieved; after mixing, isolate that jar and start another batch; do not delete labels from a mixture"
@@ -156,7 +162,7 @@
         "handoff_box"
       ],
       "preconditions": [
-        "portions_complete",
+        "P_or_N_vial_portions_complete_if_P_or_N",
         "P_or_N_raw_route"
       ],
       "actions": [
@@ -164,7 +170,8 @@
         "Place the jar and its identity card in the lidded handoff box and close the box"
       ],
       "postconditions": [
-        "vial_closed_proxy"
+        "vial_closed_proxy",
+        "closed_box"
       ],
       "recovery": [
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
@@ -226,12 +233,14 @@
         "sealed_carrier"
       ],
       "preconditions": [
+        "atmosphere_job_submitted",
         "service_done",
         "safe_release"
       ],
       "actions": [
         "Open the outer drawer and support the jar box with the same ID as you remove it",
-        "Observe the task sealing status and link the certification reference to the batch number rather than setting it to Ar yourself"
+        "Observe the task sealing status and link the certification reference to the batch number rather than setting it to Ar yourself",
+        "After confirming release, open the handoff box, keep the certified vial closed and transfer it to the mill support under the same batch ID."
       ],
       "postconditions": [
         "Ar_mock_certificate_bound"
@@ -263,7 +272,8 @@
       ],
       "preconditions": [
         "B_route",
-        "tube_supported"
+        "tube_supported_if_B",
+        "B_tray_portions_complete_if_B"
       ],
       "actions": [
         "Place the quartz tube in the V-groove and transfer each simulated raw-material portion for the B route from the tray into the funnel proxy at the tube end",
@@ -377,7 +387,8 @@
         "Take the simulated ingot with the same ID from the output tray, place it in the B-specific ball-milling jar, and close the lid; place the waste tube in a closed box"
       ],
       "postconditions": [
-        "B_ingot_in_vial"
+        "B_ingot_in_vial",
+        "B_vial_closed"
       ],
       "recovery": [
         "Do not retrieve before release; isolate broken tubes together with the tray; do not additionally claim that the source specifies crushing/quenching steps"
@@ -443,7 +454,8 @@
       ],
       "preconditions": [
         "mill_open",
-        "correct_route_vial"
+        "closed_route_vial",
+        "Ar_mock_certificate_bound_for_P_or_N_or_post_melt_ingot_for_B"
       ],
       "actions": [
         "Grasp the jar carrier, support the jar body, and insert it into the designated clamping position along the guide axis",
@@ -544,10 +556,11 @@
       ],
       "preconditions": [
         "mill_guard_ready",
-        "route_duration_bound"
+        "route_duration_bound",
+        "vial_batch_matches_route_and_process_history"
       ],
       "actions": [
-        "Check the 5 h work order for P/N or the 1 h post-ingot work order for B",
+        "Match P/N to the Ar certificate and 5 h SPEX 8000D work order. For B require the recovered quartz-melt ingot and 1 h milling card. Keep its milling atmosphere unspecified.",
         "Select the batch number and press start; wait fully for the preset processing-completion event"
       ],
       "postconditions": [
@@ -1046,7 +1059,7 @@
         "guard_closed"
       ],
       "actions": [
-        "Press start and wait for the child-piece event for the specified shape",
+        "Run the mock cut for each assigned child. For the two-pair module, reserve two distinct cuts per material. Stop if the remaining parent cannot supply the next cut.",
         "Wait for the cutting tool to stop/release, retaining the remaining material's association with its parent billet"
       ],
       "postconditions": [
@@ -1085,7 +1098,8 @@
         "Place offcuts/damaged pieces in the lidded remnant box, preserving parent-billet position, orientation, and child ID"
       ],
       "postconditions": [
-        "distinct_leg_children"
+        "distinct_leg_children",
+        "phase_output_count_met_or_shortfall_recorded"
       ],
       "recovery": [
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
@@ -1377,7 +1391,8 @@
       ],
       "evidence_ids": [
         "t.segment",
-        "t.setup"
+        "t.setup",
+        "t.fabrication"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1415,7 +1430,8 @@
       ],
       "evidence_ids": [
         "t.segment",
-        "t.setup"
+        "t.setup",
+        "t.fabrication"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1442,17 +1458,19 @@
         "mock_acquisition_ready"
       ],
       "actions": [
-        "Trigger acquisition at the current point and save x/R/units/sample/termination/run number",
-        "Raise the probe, move to the next task coordinate, lower it, and repeat, preserving order across both interfaces"
+        "With contact confirmed, request a mock S1331 reading. Save measured position and resistance with units, specimen ID, run, point, contact status and termination.",
+        "Disable output, retract, move to the next coordinate and re-establish contact before each acquisition. Preserve failed attempts. Record scan completion or abort before unloading."
       ],
       "postconditions": [
-        "position_resistance_records"
+        "position_resistance_records",
+        "scan_complete_or_aborted"
       ],
       "recovery": [
         "Mark a point invalid after loss of contact/misalignment; stop the source and raise the probe before resetting; add a remeasurement event without overwriting the old point"
       ],
       "evidence_ids": [
-        "t.segment"
+        "t.segment",
+        "t.fabrication"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1497,7 +1515,7 @@
     },
     {
       "id": "CONTACT_ANALYSE",
-      "title": "Identify both interfaces and process resistivity",
+      "title": "Assess whether the two contact contributions can be resolved",
       "kind": "nonmanual_analysis",
       "location_id": "WS_DATA",
       "target_asset_roles": [
@@ -1507,8 +1525,8 @@
         "position_resistance_records"
       ],
       "actions": [
-        "Reference the valid curve segments and both interface jumps back to the raw records",
-        "Derive contact resistivity only when there is evidence for the area and processing method; otherwise save R(x) and flag insufficient information"
+        "Keep B/Ga–In/Sb and Sb/P on the same specimen. Trace each supported resistance jump to valid positions. The mock stack gives the interlayer no separate axial thickness, so a combined step cannot by itself resolve two jumps.",
+        "Require separate jump estimates, an applicable interface area and a documented fit for each resistivity. Otherwise return R(x) with unresolved contacts, without assigning the paper values to either jump."
       ],
       "postconditions": [
         "contact_analysis_with_validity"
@@ -1517,7 +1535,8 @@
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
       ],
       "evidence_ids": [
-        "t.segment"
+        "t.segment",
+        "t.fabrication"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1556,7 +1575,8 @@
       ],
       "evidence_ids": [
         "t.measure",
-        "t.setup"
+        "t.setup",
+        "t.paired"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1584,7 +1604,7 @@
       ],
       "actions": [
         "Support the object with the sidewall fixture and place it at the center of the lower support",
-        "For a segmented sample, orient the P/MgAgSb end toward the upper hot end and the B end toward the lower cold end; lower the upper-contact proxy and read its ready status"
+        "Use the MgAgSb hot end and Bi0.4Sb1.6Te3 cold end only for segmented legs. Seat single controls in the matched fixture or support the assembled two-pair module by its plate. Lower the upper contact and check readiness."
       ],
       "postconditions": [
         "sample_between_contacts"
@@ -1594,7 +1614,8 @@
       ],
       "evidence_ids": [
         "t.setup",
-        "t.measure"
+        "t.measure",
+        "t.paired"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1760,14 +1781,17 @@
       ],
       "preconditions": [
         "current_point_ready",
-        "calibration_state_visible"
+        "calibration_state_visible",
+        "thermal_condition_stable",
+        "vacuum_ready"
       ],
       "actions": [
-        "Press acquire and save I/V/Qc or the raw heat-flow voltage channel",
+        "Save measured I and signed V0 together with cold-side Q0 or its raw sensor signal at the same point. The positive-voltage transformation for COMSOL training data does not apply to these readings.",
         "Bind the object, Th/Tc, vacuum, current, units, time, calibration, and mock labels, preserving missing fields"
       ],
       "postconditions": [
-        "raw_triplet_event_recorded"
+        "raw_triplet_event_recorded",
+        "point_saved_or_invalid"
       ],
       "recovery": [
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
@@ -1799,7 +1823,8 @@
         "After changing Th, wait again for stability; preserve the same object ID and use a new condition ID; do not recreate a pristine sample"
       ],
       "postconditions": [
-        "condition_scan_history"
+        "condition_scan_history",
+        "scan_complete_or_aborted_on_exit"
       ],
       "recovery": [
         "If the conditions are not met, stop this step and retain the original object/invalid event; do not rewrite equipment ground truth yourself"
@@ -1907,7 +1932,8 @@
       ],
       "evidence_ids": [
         "t.measure",
-        "t.setup"
+        "t.setup",
+        "t.paired"
       ],
       "provenance": {
         "macro": "source-supported where evidence_ids present; otherwise authored workflow closure",
@@ -1925,11 +1951,14 @@
         "data_terminal"
       ],
       "preconditions": [
-        "raw_triplet_event_recorded"
+        "scan_complete_or_aborted",
+        "measured_object_unloaded",
+        "raw_records_or_documented_missing_points"
       ],
       "actions": [
-        "Calculate P=I×V with appropriate units; calculate η=P/(P+Qc) only when evidence establishes Qc in W",
-        "Extract the sampled maximum P/η for each condition; calculate P/area only when the area is known; save calculation references and limitations"
+        "Group by object and observed thermal condition. Compute P from each valid signed I,V0 pair. Derive η only with calibrated cold-side Q0 from that same point in matching power units and a nonzero P + Q0.",
+        "Extract sampled Pmax and ηmax independently, retaining each maximizing current and the scan coverage. Flag incomplete sweeps. Never combine points from separate modules, boundaries or legs.",
+        "For Fig. 3i controls divide sampled Pmax in W by the matched leg cross-section in cm². A 4 × 4 mm mock section is 0.16 cm². Keep this proxy density separate from source data, with the experimental area unknown."
       ],
       "postconditions": [
         "derived_records_or_explicit_unknown"

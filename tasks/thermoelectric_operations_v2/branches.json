@@ -60,7 +60,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -143,7 +143,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -204,7 +204,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -287,7 +287,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -350,7 +350,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -435,7 +435,7 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Manufacture the assigned batch or billet, then archive and reset. No measurement sweep applies.",
       "source_vs_task_note": "",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -449,9 +449,11 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
-        "t.measure"
+        "t.measure",
+        "t.setup"
       ],
       "initial_state": "raw_stock_and_empty_stopped_equipment",
       "phases": [
@@ -659,7 +661,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -673,6 +675,7 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
         "t.measure"
@@ -803,7 +806,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -817,6 +820,7 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
         "t.measure"
@@ -949,7 +953,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -963,9 +967,11 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
-        "t.measure"
+        "t.measure",
+        "t.setup"
       ],
       "initial_state": "raw_stock_and_empty_stopped_equipment",
       "phases": [
@@ -1173,7 +1179,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1187,6 +1193,7 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
         "t.measure"
@@ -1317,7 +1324,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1331,6 +1338,7 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
         "t.measure"
@@ -1463,7 +1471,7 @@
       ],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
+      "condition_loop": "Sweep the common mock current grid once at the authored 473/293 K boundary on this object. Compare Pmax per cross-section with the other material architectures at the same total length.",
       "source_vs_task_note": "Fig.3i gives two total lengths for all three categories. Cross-section and boundary are not stated; mock equal-area/equal-boundary fixture is an authored matched comparison. 3.5×3.5 mm and 7–10 mm in Fig.3d/e are computational, not this specimen.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
@@ -1477,6 +1485,7 @@
         "T-B04"
       ],
       "evidence_ids": [
+        "t.synthesis",
         "t.segment",
         "t.fabrication",
         "t.setup"
@@ -1676,8 +1685,8 @@
       "control_peer_ids": [],
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
-      "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-      "source_vs_task_note": "Reference values are not supplied as new measurements or grading targets. Coordinate grid and fixture geometry are authored, no exact raw source points are claimed.",
+      "condition_loop": "Scan the ordered position grid on one segmented specimen, renewing probe contact for each point. Record each retry separately. No Mini-PEM thermal or load-current sweep applies.",
+      "source_vs_task_note": "The mock 4 mm components share a logical interface at x = 4 mm. The grid alone cannot distinguish the two contact jumps in Fig. 3h. Keep unresolved contributions unknown.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
     },
@@ -1690,6 +1699,8 @@
         "T-B05"
       ],
       "evidence_ids": [
+        "t.synthesis",
+        "t.fabrication",
         "t.segment",
         "t.measure",
         "t.setup"
@@ -1898,7 +1909,7 @@
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
       "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-      "source_vs_task_note": "Fig.3j specimen dimensions and relationship to Fig.3i specimens are unknown. Task uses an independent mock sibling, not an invented author replicate or inherited geometry.",
+      "source_vs_task_note": "Fig.3j specimen dimensions and relationship to Fig.3i specimens are unknown. Task uses an independent mock sibling, not an invented author replicate or inherited geometry. The efficiency reference belongs to the 593 K hot-side condition with 293 K cold side only.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
     },
@@ -2126,7 +2137,7 @@
       "physical_item_identity": "Each phase binds distinct material/object IDs; merge creates a new ID with all component parents.",
       "transport_binding": "Insert MOVE at every changed location; carry supported object, never teleport.",
       "condition_loop": "PEM_CURRENT/PEM_ACQUIRE repeat over current grid; PEM_BOUNDARY repeated for each thermal condition. Each repeat has unique run/point ID; PEM_NEXT is a branching template, not a one-click complete scan.",
-      "source_vs_task_note": "Source dimensions kept distinct. Same module across boundaries is authored condition-scan identity; source fabrication replicate counts unreported.",
+      "source_vs_task_note": "Source dimensions kept distinct. Same module across boundaries is authored condition-scan identity; source fabrication replicate counts unreported. The efficiency reference belongs to the 593 K hot-side condition with 293 K cold side only.",
       "success": "Complete physical operations, lineage, conditions/raw readings, and reset; mock values need not match literature performance",
       "not_claimed": "not author replicate count, not physical execution, not a recovered human microtrajectory"
     }

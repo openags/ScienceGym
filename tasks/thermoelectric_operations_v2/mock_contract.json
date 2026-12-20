@@ -12,20 +12,15 @@
     "parent_history_hash",
     "condition",
     "acquisition_event",
-    "I_value_unit",
-    "V_value_unit",
-    "Qc_value_unit_or_raw_sensor_value_unit",
     "calibration_id_or_unknown",
-    "vacuum_state",
-    "Th_Tc_set_and_observed",
     "timestamp",
     "validity"
   ],
   "units": {
     "P": "I[A] × V[V] → W; I[A] × V[mV] → mW; convert before eta",
     "eta": "P/(P+Qc), both powers same unit; eta×100 for percent",
-    "density": "P divided by registered cross-sectional area, not arbitrary footprint",
-    "contact": "R[ohm] times interface area after appropriate jump/fit model; source4.0/4.9 microohm cm² kept as references only"
+    "density": "Fig. 3i uses sampled Pmax in W divided by the leg cross-section in cm². Preserve the area origin and group by total length.",
+    "contact": "Each resolved interfacial resistance jump in ohms times its applicable area in cm² gives Ω cm². Multiply by 10^6 for µΩ cm². Total R(x) includes bulk contributions."
   },
   "source_unit_issue": {
     "locator": "Main Fig.2a Q0 labelled mV; Fig.2b Q0 labelled W; Methods heat flow",
@@ -60,7 +55,7 @@
     "process_complete and safe_release are different trusted events",
     "guard/pressure/temperature/atmosphere states are environment-owned, never writable agent success bits",
     "external button action only logs request; no automatic object fabrication",
-    "probe contact/current/thermal stability gates precede acquisition",
+    "S1331 acquisition requires valid probe contact at the requested position. Mini-PEM acquisition requires vacuum, thermal stability and a ready current point.",
     "readout belongs to physical object/position/condition that triggered it"
   ],
   "faults": [
@@ -83,5 +78,22 @@
     "TEGNet/COMSOL execution",
     "manufacturer interlock implementation",
     "robot rollouts"
-  ]
+  ],
+  "required_fields_by_acquisition": {
+    "PEM_ACQUIRE": [
+      "I_value_unit",
+      "V_value_unit",
+      "Qc_value_unit_or_raw_sensor_value_unit",
+      "vacuum_state",
+      "Th_Tc_set_and_observed"
+    ],
+    "CONTACT_SCAN": [
+      "probe_position_value_unit",
+      "resistance_value_unit",
+      "probe_contact_status",
+      "termination",
+      "run_id",
+      "point_id"
+    ]
+  }
 }

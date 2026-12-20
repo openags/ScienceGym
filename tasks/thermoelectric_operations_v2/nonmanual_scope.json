@@ -9,7 +9,7 @@
         "t.compute"
       ],
       "locator": "Main Fig.1; Methods p8",
-      "disposition": "Normal mesh, steady-state; a/b/c 1–12 mm; Sobol dimensions/temperatures; dynamic current bounds; positive-voltage normalization is computational convention, not permission to flip experimental sign.",
+      "disposition": "Steady-state COMSOL with normal mesh. Sobol sampling covers a,b,c (1–12 mm) and temperatures with Th > Tc. Sample current uniformly between zero and the case-specific bound. The MgAgSb training range of 283–593 K and positive V0 convention apply to synthetic records only.",
       "hands_on_credit": 0,
       "executed": false
     },
@@ -17,10 +17,11 @@
       "id": "TRAIN",
       "label": "TEGNet architecture and partitioned training",
       "evidence_ids": [
-        "t.compute"
+        "t.compute",
+        "t.si_compute"
       ],
-      "locator": "Main Fig.1; SI1–2",
-      "disposition": "6 inputs, 3×128 hidden SiLU, 2 outputs; 300/600/1200/1800/2400 cases; 80/10/10 parameter split, 80/20 assessment, five splits, whole-data final fit; no physical micro-actions or fabricated training run.",
+      "locator": "Main Fig. 1 and Methods p. 8, Supplementary Figs. 1–2",
+      "disposition": "Six inputs, three 128-unit SiLU hidden layers and two outputs. The MgAgSb size study selected 1,200 simulated records per material. SI 1–2 show the other sizes (300, 600, 1,800, 2,400). Parameter selection used 80/10/10, performance assessment 80/20, each over five splits. The final fit used all records.",
       "hands_on_credit": 0,
       "executed": false
     },
@@ -28,6 +29,7 @@
       "id": "SINGLE_MODELS",
       "label": "Single-material prediction and cross-material generalization",
       "evidence_ids": [
+        "t.compute",
         "t.si_compute"
       ],
       "locator": "Main Fig.2; SI3,5–18",
@@ -50,7 +52,8 @@
       "id": "SEG_OPT",
       "label": "Computational optimization of segmented geometry",
       "evidence_ids": [
-        "t.compute"
+        "t.compute",
+        "t.si_compute"
       ],
       "locator": "Main Fig.3a–g; SI20",
       "disposition": "Cross-section 3.5×3.5 mm, total c 7/8/9/10 mm, Th573/Tc293 K; equal current and interface heat balance; these dimensions do not define experimental controls.",
@@ -72,7 +75,8 @@
       "id": "ELECTRICAL_PARASITIC",
       "label": "Electrical contact resistivity calculations",
       "evidence_ids": [
-        "t.compute"
+        "t.compute",
+        "t.si_compute"
       ],
       "locator": "ED2; SI24",
       "disposition": "Model rho_c sweeps remain separate from S1331 experimentally acquired R(x).",
@@ -94,7 +98,8 @@
       "id": "PAIR_GEOMETRY",
       "label": "n–p area/height optimization",
       "evidence_ids": [
-        "t.compute"
+        "t.compute",
+        "t.si_compute"
       ],
       "locator": "Main Fig.4a–f; SI23",
       "disposition": "Ap/An, H/(Ap+An), total area scans; physical module is only the separately bound two-pair case.",
@@ -116,6 +121,7 @@
       "id": "COMPOSITION",
       "label": "Multiple segments/new-material combinations",
       "evidence_ids": [
+        "t.compute",
         "t.si_compute"
       ],
       "locator": "Main Fig.4k–l; SI25–26",
@@ -127,9 +133,10 @@
       "id": "LITERATURE",
       "label": "Literature and performance references",
       "evidence_ids": [
+        "t.paired",
         "t.credits"
       ],
-      "locator": "Main Fig.4j references; main/SI reference lists",
+      "locator": "Main Fig. 4j and main references pp. 6–7",
       "disposition": "External reported devices/property curves are reference records, never new specimens made by this paper or this task.",
       "hands_on_credit": 0,
       "executed": false
