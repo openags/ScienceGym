@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -21,7 +22,7 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=0
-HINGES={"head":[0,0.132,0.257]}
+HINGES={"head":[0,0.1397,0.257]}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -462,12 +463,12 @@ for side,k in [(-1,g),(1,h)]:
     for x in (-1,1):
         for i in range(6):
             ang=math.pi*(i+.5)/6
-            box("insulator",mm((50.8,10,9)),mm((x*177.8,4.5+18.7*math.cos(ang),257+side*18.7*math.sin(ang))),
+            box("insulator",mm((50.8,10,9)),mm((x*177.8,4.5+18*math.cos(ang),257+side*18*math.sin(ang))),
                 white,.0004,rot=(side*ang,0,0),group=k)
-B("latch",(0,-135,264),(36,9.4,52),brushed,h)
+B("latch",(0,-135.3,264),(36,8.8,52),brushed,h)
 B("handle well",(0,-131,322),(147,2,34),dark,h)
 B("recess",(0,-132.5,323),(140,1,27),black,h)
-B("finger lip",(0,-134,312),(136,5,6),silver,h)
+B("finger lip",(0,-135.5,312),(136,8,6),silver,h)
 L("Thermo",(-132,-131,363),22,red,h)
 L("SCIENTIFIC",(-132,-131,350),10,dark,h)
 L("LINDBERG BLUE M",(133,-131,274),10,blue,h)
@@ -476,7 +477,7 @@ for z in [155,168,181]:
     B("stripe",(-148,-132,z),(63,1,9),warning,b=0,contact=False)
     L("CAUTION",(-148,-133,z),8,black)
 L("!",(-148,-132,210),30,red)
-R("one inch tube",(0,4.5,257),10.7,12.7,406.4,poly,t,A)
+R("one inch tube",(0,4.5,257),10.7,12.7,508,poly,t,A)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -595,17 +596,109 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Cold split housing with released latch, separate tube and ceramic boat."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco",model="tf55035a_1")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="furnace",pos="0 0 -.1905")
+    head=ET.SubElement(base,"body",name="head",pos=vec(HINGES[h]))
+    ET.SubElement(head,"joint",name="head_angle",type="hinge",axis="-1 0 0",
+                  range=vec((0,math.radians(100))),damping=".42",frictionloss=".23",
+                  solreflimit=".001 1")
+    ET.SubElement(head,"inertial",pos="0 -.135 .062",mass="3.4",diaginertia=".025 .051 .067")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="head_rad",joint="head_angle")
+    tube=ET.SubElement(world,"body",name="process_tube",pos="0 .0045 .0665")
+    ET.SubElement(tube,"freejoint",name="tube_free")
+    ET.SubElement(tube,"inertial",pos="0 0 0",mass=".164",diaginertia=".0000226 .00354 .00354")
+    boat=ET.SubElement(world,"body",name="sample_boat",pos="0 .0045 .0585")
+    ET.SubElement(boat,"freejoint",name="boat_free")
+    ET.SubElement(boat,"inertial",pos="0 0 .002",mass=".009",diaginertia=".00000017 .000002 .0000021")
+
+    def contact(body,name,pos,size,**extra):
+        extra.setdefault("rgba","0 0 0 0")
+        ET.SubElement(body,"geom",name=name,type="box",pos=vec(pos),size=vec(size),
+                      group="3" if body is not boat else "2",solref=".001 1",
+                      solimp=".999 .9999 .00001",**extra)
+
+    for group,body in ((g,base),(h,head),(t,tube)):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          pos="0 -.0045 -.257" if body is tube else "0 0 0",
+                          group="2",contype="0",conaffinity="0",mass="0")
+        for i,item in enumerate(contacts[group]):
+            key=item["name"]
+            if key in ("membrane","power well","power rocker","recess"):
+                continue
+            name="lip" if key=="finger lip" else f"{group}_{key.replace(' ','_')}_{i}"
+            contact(body,name,item["pos"],item["half_size"])
+
+    # Split bearing faces at each end. Preserve a clear vertical escape path
+    # for the tube when the head lifts away from the lower cradle.
+    for side,body in ((-1,base),(1,head)):
+        y,z=(.0045,.257) if body is base else (-.1352,0)
+        for sign in (-1,1):
+            for i in range(6):
+                angle=side*math.pi*(i+.5)/6
+                pos=(sign*.1778,y+.018*math.cos(angle),z+.018*math.sin(angle))
+                # Trim the two pads at the split so they do not cross it.
+                width=.00346 if i in (0,5) else .0045
+                contact(body,f"seat_{side}_{sign}_{i}",pos,(.0254,.005,width),
+                        quat=vec((math.cos(angle/2),math.sin(angle/2),0,0)))
+                if sign==1:
+                    contact(body,f"groove_{side}_{i}",
+                            (0,y+.01875*math.cos(angle),z+.01875*math.sin(angle)),
+                            (.1524,.00525,width),quat=vec((math.cos(angle/2),math.sin(angle/2),0,0)))
+
+    # Tangential segments leave both axial mouths and the full bore open.
+    outer=.0127*math.cos(math.pi/24)
+    radius=(outer+.0107)/2
+    for i in range(24):
+        angle=i*math.tau/24
+        contact(tube,f"wall_{i}",(0,radius*math.cos(angle),radius*math.sin(angle)),
+                (.254,outer-radius,.0127*math.sin(math.pi/24)),
+                quat=vec((math.cos(angle/2),math.sin(angle/2),0,0)))
+    ceramic=".91 .89 .83 1"
+    contact(boat,"boat_floor",(0,0,0),(.025,.0055,.00075),rgba=ceramic)
+    for sign in (-1,1):
+        contact(boat,f"side_{sign}",(0,sign*.0049,.003),(.025,.0006,.00225),rgba=ceramic)
+        contact(boat,f"end_{sign}",(sign*.0244,0,.003),(.0006,.0043,.00225),rgba=ceramic)
+    for body,name,pos in ((head,"grip",(.045,-.2752,.055)),(tube,"mouth_right",(.254,0,0)),
+                          (tube,"mouth_left",(-.254,0,0)),(boat,"boat_top",(0,0,.00075)),
+                          (base,"tube_axis",(0,.0045,.257))):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),group="4",size=".0005")
+    path=HUB_EXPORT_DIR/"tube_furnace.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="head_angle",handle_sites=["grip"],
+                tube_joint="tube_free",boat_joint="boat_free",support_site="boat_top",
+                sample_port_local_m=[.254,.0045,.0665],sample_port_state="right tube mouth at initial pose",
+                mouth_sites=["mouth_right","mouth_left"],tube_length_m=.508,bore_m=.0214,
+                boat_size_m=[.05,.011,.006],latch_state="released")
+
+
 contract={
     "schema":"sciencegym.lindberg_tubefurnace.geometry_study.v1","device_type":"tube_furnace",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.4064,0.2794,0.381],
-    "dimension_scope":"Furnace only, 16 x 11 x 15 in per Thermo brochure p.15. Tube spans case for illustration.",
+    "dimension_scope":"Furnace only, 16 x 11 x 15 in per Thermo brochure p.15. Separate 508 mm tube excluded.",
     "dimension_status":"official_envelope_only",
-    "motions":{"head":{"origin_m":[0,0.132,0.257],"rotation_deg":[-100,0,0],"translation_m":[0,0,0]}},
+    "motions":{"head":{"origin_m":HINGES[h],"rotation_deg":[-100,0,0],"translation_m":[0,0,0]}},
     "tube_outer_diameter_m":.0254,"heated_zone_m":.3048,
     "manual_source":"assets/lindberg_tubefurnace_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "door_mechanism":{"kind":"hinge","entry_side":"top","joint_axis":[-1,0,0],
+                      "origin_local_m":[0,.1397,.0665],"joint_range":[0,math.radians(100)],
+                      "submeshes":submeshes[h]},
+    "operation_model":export_operation(),
+    "registration_status":"cold_passive_loading_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

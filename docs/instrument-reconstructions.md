@@ -10,9 +10,18 @@ blender --background --factory-startup --python-exit-code 1 --python assets/ika_
 
 By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 and Bruker ESR5000 builders place their mesh contracts directly under `lab_meshes_extracted/` in the build root.
 
+The batch command uses the published builder list below:
+
+```sh
+python scripts/build_instrument_assets.py --list
+python scripts/build_instrument_assets.py --all
+```
+
+Pass instrument directory names instead of `--all` to select individual builds. Use `--blender PATH` if Blender is not on the command path, and `--output-root PATH` to choose external storage. Build logs and temporary caches stay under that output root. `--dry-run` prints the selected commands without running Blender.
+
 ## Load contact-driven instruments in MuJoCo
 
-Seventeen builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Nineteen builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -33,6 +42,8 @@ Seventeen builders export MuJoCo manipulation models alongside `articulation.jso
 | Labconco Protector XStream 110410000 | Vertical sash, separate lift and lowering surfaces, and an accessible worktop; equivalent counterbalance |
 | Magritek Spinsolve 80 Carbon | Vertical entry and load-bearing ring for a removable 5 mm tube-and-holder assembly |
 | Thermo Scientific HERACELL 150i | Independent outer and inner glass doors, both unlocked, and three sample shelves |
+| Quorum Q150T ES Plus | Rear-hinged cover, separate free specimen table and hollow glass cylinder; unlocked loading configuration |
+| Thermo Scientific Mini-Mite TF55035A-1 | Split furnace hood, hollow process tube, end supports and removable sample boat; cold, unlatched configuration |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -71,6 +82,8 @@ The Cary operation model selects the internal DRA-2500 accessory. Its loading co
 The S220, Zetasizer and H1 also loaded together with G1 and both Dex3 hands: 47 joints, 43 robot actuators and three instrument sensors. Their loading sites match the declared sample ports. In component tests, an external pusher raised the S220 holder 75 mm, and the removable electrode returned to a seat carrying 0.343 N. The Zetasizer fixture opened the lid to 98°, inserted and seated a cell for 4.1 s, closed the latch, reopened the lid and gripped the cell clear of the port. Its spring and latch mechanics are uncalibrated equivalents. The H1 model holds its carrier at the ejected endpoint: a 55 g plate rested on four ledges carrying 0.540 N in total. EJECT-driven travel and Gen5 acquisition are not implemented.
 
 The Labconco, Spinsolve and HERACELL models also loaded together with G1: 46 joints, 43 robot actuators and three sensors. A force-limited fixture raised the Labconco sash 452.75 mm and closed it, with handle-contact peaks of 12.02 N upward and 12.18 N downward. The Spinsolve holder supported its 12.5 g tube assembly for 1.75 s after the jaws released it. Separate probes opened the HERACELL outer and glass doors to 109.39° and 87.74°, and its middle shelf supported a 90 g specimen. These measurements use estimated mechanics and external fixtures. Airflow, NMR acquisition and incubation processes are outside the mechanical models.
+
+The open Quorum chamber accepted a 10 g specimen; the table supported 0.0981 N after the fixture withdrew. In the Mini-Mite test, a torque-limited fixture opened the hood to 97.42° and closed it, while a fork removed and returned the sample boat through the tube mouth. The hood remained under fixture control. Unlocking, hands-free hood retention, vacuum deposition and heating were not tested.
 
 ## Builders and sources
 

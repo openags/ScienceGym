@@ -1,10 +1,11 @@
-"""Quorum Q150T ES Plus. Static sample access under the hinged top assembly.
+"""Quorum Q150T ES Plus. Passive sample access under the hinged top assembly.
 Case dimensions, chamber ID and height, stage and active screen from product page.
 """
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -147,7 +148,7 @@ ROOT_OBJ["device_type"] = "sputter_evaporator"
 
 
 groups={}
-for name in ["housing","head","sample","glass_chamber"]:
+for name in ["housing","head","sample","glass_chamber","stage"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -487,16 +488,23 @@ contacts[g].append(make_cbox("rear_console",.058,.272,-.032,.221,.011,.1269))
 
 # The chamber wall is a through ring, never a solid collision cylinder.
 cyl("flange",.098,.017,(X,Y,-.0545),brushed,96,.001,group=g)
-make_ring("base_gasket",.075,.088,.014,(X,Y,-.047),black,96,group=g)
+make_ring("base_gasket",.081,.088,.010,(X,Y,-.041),black,96,group=c)
 make_ring("borosilicate",.075,.081,.127,(X,Y,.0175),poly,128,bevel=.0006,group=c)
-make_ring("upper_gasket",.075,.086,.013,(X,Y,.0775),black,96,group=c)
-cyl("spindle",.008,.034,(X,Y,-.029),steel,group=g)
-cyl("stage",.025,.006,(X,Y,-.009),brushed,72,.0004,group=g)
-cyl("coupon",.0175,.001,(X,Y,-.0055),stone,60,.00012,group=t)
+make_ring("upper_gasket",.081,.086,.010,(X,Y,.076),black,96,group=c)
+make_ring("lip",.075,.086,.003,(X,Y,.0825),black,96,group=c)
+# Standard stage 10067, collar adjusted for a 60 mm working height.
+make_ring("drive_spigot",.0045,.008,.034,(X,Y,-.029),steel,64,bevel=.0002,group=g)
+cyl("shaft",.004,.045,(X,Y,-.0145),steel,48,.00015,group="stage")
+cyl("collar",.010,.008,(X,Y,-.008),steel,48,.00015,group="stage")
+cyl("stage",.025,.006,(X,Y,.011),brushed,72,.0004,group="stage")
+cyl("coupon",.0175,.001,(X,Y,.0145),stone,60,.00012,group=t)
 # Top assembly. The exterior latch is distinct from the logo and LED.
 shell(g,"hinge_post",(-.154,.17,-.063),(-.068,.24,.127),brushed,.01)
 cyl("pivot",.015,.102,(X,.212,.127),steel,36,.002,A,group=h)
-shell(h,"link",(X-.052,.052,.113),(X+.052,.212,.155),grey,.005)
+shell(h,"link",(X-.052,.052,.113),(X+.052,.164,.155),grey,.005)
+for side in (-1,1):
+    x=X+side*.048
+    shell(h,f"fork_{side}",(x-.004,.164,.113),(x+.004,.212,.155),grey,.001)
 cyl("head_seal",.089,.014,(X,Y,.091),steel,96,.001,group=h)
 rounded("head_housing",[
     (.098,X-.082,X+.082,-.092,.124,.019),
@@ -626,7 +634,7 @@ for name,objs in parts.items():
 
 
 contract={
-    "schema":"sciencegym.q150.geometry_study.v1","device_type":"sputter_evaporator",
+    "schema":"sciencegym.q150.articulation.v1","device_type":"sputter_evaporator",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.585,.535,.410],
     "dimension_scope":"Q150T ES Plus closed case per Quorum product page. External pump excluded.",
@@ -636,12 +644,95 @@ contract={
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
     "hinge":{"origin_m":HINGES[h],"axis":[-1,0,0],"open_rad":math.pi/2},
     "annulus_format":"x y z inner_radius outer_radius full_height",
-    "annulus_contacts_m":{"glass_chamber":[[X,Y,.0175,.075,.081,.127],[X,Y,.0775,.075,.086,.013]]},
+    "annulus_contacts_m":{"glass_chamber":[[X,Y,-.041,.075,.088,.010],
+        [X,Y,.0175,.075,.081,.107],[X,Y,.0775,.075,.086,.013]],
+        "housing":[[X,Y,-.029,.0045,.008,.034]]},
     "cylinder_format":"x y z radius full_height",
-    "cylinder_contacts_m":{"housing":[[X,Y,-.009,.025,.006],[X,Y,-.0545,.098,.017],[X,Y,-.029,.008,.034]],
-        "sample":[[X,Y,-.0055,.0175,.001]],"head":[[0,-.222,-.036,.089,.014]]},
+    "cylinder_contacts_m":{"housing":[[X,Y,-.0545,.098,.017]],
+        "stage":[[X,Y,-.0145,.004,.045],[X,Y,-.008,.010,.008],[X,Y,.011,.025,.006]],
+        "sample":[[X,Y,.0145,.0175,.001]],"head":[[0,-.222,-.036,.089,.014]]},
     "touch_surface":{"center_m":list(on_screen(0,0,.0095)),"normal":list(N),"active_wh_m":[.1155,.0864]},
-    "stage_center_m":[X,Y,-.006],"registration_status":"geometry_study_only_do_not_deploy"}
+    "stage_center_m":[X,Y,.014],"sample_port_local_m":[X,Y,.014],
+    "door_mechanism":dict(kind="hinge",origin_local_m=HINGES[h],joint_axis=[-1,0,0],
+                          joint_range=[0.,math.pi/2],entry_side="top",submeshes=submeshes[h])}
+
+
+def export_operation_model():
+    """Start at the open stop, with the chamber and stage seated under gravity."""
+    add=ET.SubElement
+    def vec(values):
+        return " ".join(f"{v:.12g}" for v in values)
+
+    root=ET.Element("mujoco",model="Q150T_ES_Plus")
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    response=dict(rgba="0 0 0 0",mass="0",solref=".002 1",friction=".55 .004 .0001")
+
+    def ring(body,name,pos,inner,outer,length,count=20):
+        # Each prism covers a single sector. A single concave mesh would
+        # close both the chamber and the shaft socket during convexification.
+        half=math.pi/count
+        vertices=[v for z in (-length/2,length/2)
+                  for r in (inner,outer*math.cos(half)) for side in (-1,1)
+                  for v in (r,side*r*math.tan(half),z)]
+        add(asset,"mesh",name=name,vertex=vec(vertices))
+        for i in range(count):
+            add(body,"geom",name=f"{name}_{i}",type="mesh",mesh=name,pos=vec(pos),
+                quat=vec((math.cos(i*half),0,0,math.sin(i*half))),**response)
+
+    def site(body,name,pos):
+        add(body,"site",name=name,pos=vec(pos),size=".002",rgba="0 0 0 0")
+
+    for group in (g,h,c,"stage"):
+        # Only head OBJs were exported in a hinge-local frame.
+        offset=Vector({"stage":(X,Y,.014),c:(X,Y,.0175)}.get(group,(0.,0.,0.)))
+        body=add(world,"body",name=group,pos=vec(HINGES.get(group,offset)))
+        if group==h:
+            body.set("quat","0.707106781187 -0.707106781187 0 0")
+            add(body,"joint",name="cover_angle",type="hinge",axis="-1 0 0",
+                ref=str(math.pi/2),range=vec((0,math.pi/2)),damping=".65",frictionloss=".18")
+            add(body,"inertial",mass="3",pos="0 -.18 .012",diaginertia=".017 .008 .022")
+            site(body,"cover_grip",(0,-.318,-.028))
+        elif group in (c,"stage"):
+            add(body,"freejoint",name=group+"_free")
+            if group==c:
+                add(body,"inertial",mass=".85",pos="0 0 0",diaginertia=".0038 .0038 .0052")
+                site(body,"mouth",(0,0,.0665))
+            else:
+                add(body,"inertial",mass=".13",pos="0 0 -.010",diaginertia=".00003 .00003 .00004")
+                site(body,"stage_surface",(0,0,0))
+        else:
+            site(body,"socket",(X,Y,-.012))
+            add(body,"geom",name="screen",type="box",pos=vec(on_screen(0,0,.009)),
+                size=".05775 .0432 .0005",euler=vec(R),**response)
+        for item in submeshes[group]:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,pos=vec(-offset),rgba=vec(item["rgba"]),
+                contype="0",conaffinity="0",mass="0")
+        for box in contacts[group]:
+            add(body,"geom",name=box["name"],type="box",size=vec(box["half_size"]),
+                pos=vec(Vector(box["pos"])-offset),**response)
+        for i,(x,y,z,ri,ro,l) in enumerate(contract["annulus_contacts_m"].get(group,[])):
+            ring(body,f"{group}_ring_{i}",Vector((x,y,z))-offset,ri,ro,l)
+        for label,(x,y,z,r,l) in zip({g:["flange"],h:["seal"],c:[],
+                "stage":["shaft","collar","platform"]}[group],
+                contract["cylinder_contacts_m"].get(group,[]),strict=True):
+            add(body,"geom",name=label,type="cylinder",pos=vec(Vector((x,y,z))-offset),
+                size=vec((r,l/2)),**response)
+    add(add(root,"sensor"),"jointpos",name="cover_position",joint="cover_angle")
+    path=HUB_EXPORT_DIR/"sputter_evaporator.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="cover_angle",lid_site="cover_grip",
+                chamber_joint="glass_chamber_free",mouth_site="mouth",stage_joint="stage_free",
+                support_site="stage_surface",socket_site="socket",initial_state="open_unlatched",
+                scope="Passive loading only. Collar fixed on shaft. Mechanical parameters estimated.")
+
+
+contract["operation_model"]=export_operation_model()
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
