@@ -24,7 +24,8 @@ def build_scene(device_type: str, with_g1: bool) -> str:
     rear = depth / 2 + .1
     bench_width = max(.8, width + .3)
     bench_y = (rear - front) / 2
-    top = .78 if with_g1 else .06
+    floor_mounted = art.get('support_surface') == 'floor'
+    top = 0. if floor_mounted else (.78 if with_g1 else .06)
     pos = (0., 0., top - art.get('bottom_z_local_m', -height / 2))
     if with_g1:
         from sciencegym.backends.mujoco_backend import compile_scene_to_mjcf
@@ -34,27 +35,33 @@ def build_scene(device_type: str, with_g1: bool) -> str:
 
         if find_menagerie_root() is None:
             raise SystemExit('Set SCIENCEGYM_ROBOT_ASSETS to the local MuJoCo Menagerie directory.')
-        bench = BenchIR('bench', (0., bench_y, top / 2), (bench_width, front + rear, top))
-        device = DeviceIR('instrument', device_type, 'bench', pos, size, (.8, .8, .8, 1.),
+        benches = [] if floor_mounted else [
+            BenchIR('bench', (0., bench_y, top / 2), (bench_width, front + rear, top))]
+        device = DeviceIR('instrument', device_type, 'floor' if floor_mounted else 'bench',
+                          pos, size, (.8, .8, .8, 1.),
                           has_lid=bool(art['operation_model'].get('lid_joint')),
                           port_local_offset_m=art.get('sample_port_local_m'), real_dimensions_m=size)
-        scene = LabSceneIR('instrument_view', benches=[bench], devices=[device],
+        scene = LabSceneIR('instrument_view', benches=benches, devices=[device],
                            robot_spawn_xy=(0., -front - .46))
         xml, meta = compile_scene_to_mjcf(scene, create_embodiment('legged_humanoid'))
         if meta['robots'][meta['primary_robot_id']].get('cad_model') != 'unitree_g1_29dof_dex3':
             raise SystemExit('The configured robot pack did not provide G1 29DoF with dual Dex3.')
         model = ET.fromstring(xml)
-        focus = (0., -front / 2, top)
-        extent = max(1.8, width, height + top)
+        focus = (0., -front / 2, max(.78, height / 2) if floor_mounted else top)
+        extent = 1.15 * max(2.1, width, height + top)
     else:
         model, _ = operation_mjcf(art, 'instrument', pos)
         world = model.find('worldbody')
-        ET.SubElement(world, 'geom', type='box', name='bench', contype='4', conaffinity='7',
-                      pos=f'0 {bench_y} {top / 2}', rgba='.75 .78 .81 1',
-                      size=f'{bench_width / 2} {(front + rear) / 2} {top / 2}')
+        if floor_mounted:
+            ET.SubElement(world, 'geom', type='plane', name='floor', contype='4', conaffinity='7',
+                          size='3 3 .02', rgba='.75 .78 .81 1')
+        else:
+            ET.SubElement(world, 'geom', type='box', name='bench', contype='4', conaffinity='7',
+                          pos=f'0 {bench_y} {top / 2}', rgba='.75 .78 .81 1',
+                          size=f'{bench_width / 2} {(front + rear) / 2} {top / 2}')
         ET.SubElement(world, 'light', pos='0 -1 2', dir='0 .5 -1')
-        focus = pos
-        extent = max(.75, width, depth, height)
+        ET.SubElement(model.find('asset'), 'texture', type='skybox', builtin='gradient',
+                      rgb1='.94 .95 .97', rgb2='.94 .95 .97', width='256', height='1536')
 
     visual = model.find('visual')
     if visual is None:
@@ -64,7 +71,8 @@ def build_scene(device_type: str, with_g1: bool) -> str:
         camera = ET.SubElement(visual, 'global')
     camera.set('azimuth', '126' if with_g1 else '110')
     camera.set('elevation', '-22')
-    ET.SubElement(model, 'statistic', center=' '.join(map(str, focus)), extent=str(extent))
+    if with_g1:
+        ET.SubElement(model, 'statistic', center=' '.join(map(str, focus)), extent=str(extent))
     ET.indent(model)
     return ET.tostring(model, encoding='unicode')
 
@@ -76,8 +84,11 @@ def main() -> None:
     parser.add_argument('--build-root', type=Path, default=Path(os.environ.get(
         'SCIENCEGYM_ASSET_BUILD_ROOT', ROOT.parent / 'ScienceGym_hub/asset_builds')))
     parser.add_argument('--with-g1', action='store_true', help='Include the local G1 with dual Dex3')
-    parser.add_argument('--export', type=Path, metavar='PATH',
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument('--export', type=Path, metavar='PATH',
                         help='Compile and save XML referencing local meshes without opening a window')
+    output.add_argument('--render', type=Path, metavar='PATH',
+                        help='Render the initial scene to a PNG without opening the viewer')
     args = parser.parse_args()
     root = args.build_root.resolve()
     built = {}
@@ -100,12 +111,25 @@ def main() -> None:
     os.environ.pop('SCIENCEGYM_LAB_ASSETS', None)
     xml = build_scene(args.device_type, args.with_g1)
     model = mujoco.MjModel.from_xml_string(xml)
-    if args.export:
-        path = args.export.resolve()
-        if path.is_relative_to(ROOT) or path.suffix.lower() != '.xml':
-            parser.error('Export to an .xml file outside the source repository.')
+    if args.export or args.render:
+        path = (args.export or args.render).resolve()
+        suffix = '.xml' if args.export else '.png'
+        if path.is_relative_to(ROOT) or path.suffix.lower() != suffix:
+            parser.error(f'Write to a {suffix} file outside the source repository.')
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(xml + '\n', encoding='utf-8')
+        if args.export:
+            path.write_text(xml + '\n', encoding='utf-8')
+        else:
+            from PIL import Image
+
+            data = mujoco.MjData(model)
+            mujoco.mj_forward(model, data)
+            camera = mujoco.MjvCamera()
+            mujoco.mjv_defaultFreeCamera(model, camera)
+            model.vis.global_.offwidth, model.vis.global_.offheight = 900, 600
+            with mujoco.Renderer(model, height=600, width=900) as renderer:
+                renderer.update_scene(data, camera=camera)
+                Image.fromarray(renderer.render()).save(path)
         print(path)
         return
     # Native Simulate saves snapshots and model dumps in its working directory.

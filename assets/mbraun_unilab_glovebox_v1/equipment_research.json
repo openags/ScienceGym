@@ -2,6 +2,7 @@
   "device_type": "glovebox",
   "commercial_model": "MBRAUN UNIlab pro sp 1250",
   "manufacturer": "MBRAUN",
+  "installation": "Floor-standing cabinet on integral stand and feet. The purifier also rests on the floor. Local z=0 is the common floor datum.",
   "official_specifications": {
     "wdh_mm": [
       2089,
@@ -21,16 +22,42 @@
       575,
       290
     ],
-    "port_diameter_mm": 220
+    "port_diameter_mm": 220,
+    "door_thickness_mm": 10,
+    "door_material": "Anodized aluminum",
+    "tray_material": "Stainless steel",
+    "lock_type": "Spindle handle"
   },
   "sources": [
     {
       "url": "https://cdn.ninolab.se/wp-content/uploads/ProductDoc/JRI/Handskbox/MBraun/MBraun_Unilab-Pro.pdf",
-      "evidence": "UNIlab pro sp/dp brochure pp.1,2,4. Single sided 1250."
+      "evidence": "UNIlab pro sp/dp brochure pp. 1, 2, 4. Single-sided 1250 cabinet. Main chamber and sliding tray dimensions, door plate thickness, photographs of spindle closure."
+    },
+    {
+      "url": "https://www.ncnr.nist.gov/equipment/msnew/ncnr/manual/glovebox_mbraun_labmaster_130.pdf#page=71",
+      "evidence": "MBRAUN Labmaster 130 operating instructions, section 9.4, pp. 9-4 to 9-6. Related large round chamber photographs show the lifting arm, raised gate and pull-out tray. Used for the direction of motion only."
+    },
+    {
+      "url": "https://commons.lbl.gov/download/attachments/123536269/MBraun%20Labmaster%20Manual.pdf?api=v2&modificationDate=1678146998833&version=1#page=236",
+      "evidence": "MBRAUN Labmaster manual section 9.3.4 describes a swivel and gas spring on round doors. Spring characteristics for this UNIlab are unavailable."
     }
   ],
+  "mechanical_model": {
+    "configuration": "Main round chamber. Both doors start lowered and their spindles released. Fixed bridge and handwheel shapes. Each door rotates in its end plane about an estimated offset pin. Tray guided along X from either end.",
+    "estimated_dimensions_mm": {
+      "bore_center_height": 1216,
+      "pivot_offset_yz": [104, 201],
+      "door_radius": 205,
+      "wall_sleeve": 63,
+      "tray_travel_each_way": 340,
+      "tray_section_height": 9
+    },
+    "estimated_mass_kg": {"each_gate_and_bridge": 5.5, "tray": 3.1},
+    "estimates": "End plate lift limit inferred from pivot offset. Inner arm configuration, shelving, housing details, friction, damping and inertia are estimates."
+  },
   "limitations": [
-    "Closed shell. Purifier and valve details estimated. Pump not included. Outer gate and tray extensions illustrative only, inner gate fixed. No glove deformation, gas purification or interlocks."
+    "External support required for lifting and holding a door. No gas spring assistance, screw travel, clamping, seals, pressure behavior or interlocks.",
+    "The chamber sleeve and flange use convex sectors. No deformable gloves, purification, pump or optional mini antechamber."
   ],
   "schema": "sciencegym.equipment_research.v1"
 }

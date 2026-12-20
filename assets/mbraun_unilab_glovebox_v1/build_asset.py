@@ -1,8 +1,9 @@
-"""MBRAUN UNIlab pro sp 1250. Closed shell and static sample access geometry in metres."""
+"""MBRAUN UNIlab pro sp 1250. Passive access to the main transfer chamber in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -21,7 +22,14 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=0
-HINGES={"outer_gate":[0.942,0.238,1.29],"tray":[0,0,0],"sample":[0,0,0]}
+# The 600 mm shell connects to the cabinet through an estimated wall sleeve.
+CENTER_Z=1.216
+PIVOT_DY,PIVOT_DZ=.104,.201
+OPEN_ANGLE=2*math.atan2(PIVOT_DZ,PIVOT_DY)
+TRAVEL=.34
+HINGES={name:[x,.018+PIVOT_DY,CENTER_Z+PIVOT_DZ]
+        for name,x in (("outer_gate",.962),("inner_gate",.212))}
+HINGES["tray"]=[.613,.018,CENTER_Z-.117]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -145,7 +153,7 @@ ROOT_OBJ["device_type"] = "glovebox"
 
 
 groups={}
-for name in ["housing","outer_gate","tray","sample"]:
+for name in ["housing","outer_gate","inner_gate","tray","sample"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -443,7 +451,13 @@ for i in (-1,1):
     for j in (-1,1):
         B("stand",(X+i*592,j*359,483),(53,53,868),white,b=4)
         C("foot",(X+i*592,j*359,25),34,50,dark)
-    B("frame",(X+i*646,0,1410),(42,780,985),ivory)
+    if i<0:
+        B("frame",(X+i*646,0,1410),(42,780,985),ivory)
+    else:
+        # No solid panel behind the inner door. The collars fill the cutout.
+        for y0,y1,z0,z1 in [(-390,390,918,1000),(-390,390,1432,1902),
+                            (-390,-198,1000,1432),(234,390,1000,1432)]:
+            B("side panel",(271,(y0+y1)/2,(z0+z1)/2),(42,y1-y0,z1-z0),ivory)
     B("front flange",(X+i*646,-409,1410),(42,40,985),ivory)
     for j in range(13):
         C("fastener",(X+i*646,-432,971+70*j),6,6,brushed,g,F)
@@ -461,7 +475,7 @@ for i in (-1,1):
     R("retainer",(x,-481,1197),93,121,37,black,g,F)
     C("glove cuff",(x,-500,1197),93,37,black,g,F,contact=True)
     B("fold",(x,-531,1171),(124,52,78),black,b=25)
-    B("shelf",(X,285,1438+i*126),(1202,200,10),steel)
+    B("shelf",(-438,285,1438+i*126),(1076,200,10),steel)
 B("controller arm",(343,-205,1630),(188,61,57),grey)
 B("HMI",(471,-245,1700),(259,75,200),white)
 B("bezel",(471,-284,1700),(207,5,151),panel)
@@ -472,21 +486,36 @@ L("MBRAUN",(831,-268,772),47,blue)
 for i in (-1,1):
     for j in (-1,1):
         C("caster",(650+i*335,151+350*j,31),27,62,grey)
-# Outside loading only. The inner transfer gate stays closed.
-R("antechamber",(613,18,1290),195,206,600,ivory,g,A)
-C("inner gate",(303,18,1290),206,20,brushed,g,A,contact=True)
-R("flange",(913,18,1290),195,216,23,steel,g,A)
-C("outer gate",(942,18,1290),213,35,white,h,A,contact=True)
-B("locking bridge",(967,18,1290),(24,44,437),steel,h)
-C("hub",(1004,18,1290),33,81,dark,h,A,contact=True)
-for j in range(6):
-    box("wheel spoke",mm((13,214,13)),mm((1034,18,1290)),brushed,.005,rot=(j*math.pi/6,0,0),group=h)
-B("gate hinge",(934,232,1290),(38,46,225),steel)
-B("sliding tray",(613,18,1173),(575,290,9),silver,"tray")
-B("coupon",(613,18,1180),(90,90,5),ivory,t)
-C("gauge stem",(630,18,1523),9,64,steel)
-C("gauge",(630,18,1570),35,19,steel,g,F)
-C("gauge face",(630,7,1570),31,4,white,g,F)
+# Main antechamber, released clamp configuration. Both doors lift in their
+# end plane. Rotary spindle handles are rigidly attached in this configuration.
+rings=[("tube",.613,.206,.600),("sleeve",.2815,.216,.063),("flange",.913,.216,.023)]
+for name,x,radius,length in rings:
+    R(name,(x*1000,18,CENTER_Z*1000),195,radius*1000,length*1000,ivory if name=="tube" else steel,g,A)
+gate_parts={}
+for group,side in ((h,1),("inner_gate",-1)):
+    pivot=Vector(HINGES[group])
+    center=Vector((pivot.x,.018,CENTER_Z))
+    gate_parts[group]=[]
+    def gate_cylinder(name,p,radius,length,mat):
+        C(name,1000*p,1000*radius,1000*length,mat,group,A)
+        gate_parts[group].append((name,p-pivot,radius,length))
+    gate_cylinder("plate",center-Vector((side*.030,0,0)),.205,.010,brushed)
+    gate_cylinder("spindle",center+Vector((side*.010,0,0)),.016,.072,steel)
+    gate_cylinder("hub",center+Vector((side*.048,0,0)),.023,.025,dark)
+    C("pivot pin",1000*(pivot-Vector((side*.024,0,0))),11,78,steel,g,A)
+    axis=Vector((0,PIVOT_DY,PIVOT_DZ)).normalized()
+    box("bridge",(.022,.035,.473),center,silver,.002,rot=(OPEN_ANGLE/2-math.pi/2,0,0),group=group)
+    for i in range(6):
+        angle=i*math.pi/3
+        v=Vector((0,math.cos(angle),math.sin(angle)))
+        box("spoke",(.010,.074,.010),center+Vector((side*.049,0,0))+v*.054,
+            brushed,.002,rot=(angle,0,0),group=group)
+        gate_cylinder("knob_"+str(i),center+Vector((side*.064,0,0))+v*.09,.012,.037,dark)
+B("sliding tray",(613,18,1099),(575,290,9),silver,"tray")
+B("coupon",(613,18,1106),(90,90,5),ivory,t)
+C("gauge stem",(630,18,1449),9,64,steel)
+C("gauge",(630,18,1496),35,19,steel,g,F)
+C("gauge face",(630,7,1496),31,4,white,g,F)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -605,18 +634,92 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    root=ET.Element("mujoco",model="UNIlab_pro_sp_1250")
+    add=ET.SubElement
+    def vec(v):
+        return " ".join(f"{x:.12g}" for x in v)
+
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    sensors=add(root,"sensor")
+    contact=dict(mass="0",rgba="0 0 0 0",solref=".002 1",friction=".52 .003 .0001")
+    for group in (g,h,"inner_gate","tray"):
+        body=add(world,"body",name=group,pos=vec(HINGES.get(group,(0,0,0))))
+        if group in gate_parts:
+            add(body,"joint",name=group+"_angle",type="hinge",axis="-1 0 0",
+                range=vec((0,OPEN_ANGLE)),damping="2.2",frictionloss="1")
+            add(body,"inertial",pos=vec((-.014 if group==h else .014,-PIVOT_DY,-PIVOT_DZ)),
+                mass="5.5",diaginertia=".106 .064 .054")
+            for name,pos,r,length in gate_parts[group]:
+                add(body,"geom",name=group+"_"+name,type="cylinder",size=vec((r,length/2)),
+                    euler=vec(A),pos=vec(pos),**contact)
+            hub=gate_parts[group][2][1]
+            add(body,"geom",name=group+"_bridge",type="box",size=".011 .0175 .2365",
+                pos=vec((0,-PIVOT_DY,-PIVOT_DZ)),euler=vec((OPEN_ANGLE/2-math.pi/2,0,0)),**contact)
+            for i in range(3):
+                angle=i*math.pi/3
+                add(body,"geom",name=f"{group}_spokes_{i}",type="box",size=".005 .091 .005",
+                    pos=vec(hub),euler=vec((angle,0,0)),**contact)
+            add(body,"site",name=group+"_grip",pos=vec(hub),size=".003",rgba="0 0 0 0")
+            add(sensors,"jointpos",joint=group+"_angle",name=group+"_position")
+        elif group=="tray":
+            add(body,"joint",name="tray_slide",type="slide",axis="1 0 0",range=vec((-TRAVEL,TRAVEL)),
+                damping="6",frictionloss="2.5")
+            add(body,"inertial",mass="3.1",pos="0 0 0",diaginertia=".022 .086 .107")
+            for name,x in (("tray_top",0),("outer_edge",.2875),("inner_edge",-.2875)):
+                add(body,"site",name=name,pos=vec((x,0,.0045)),size=".002",rgba="0 0 0 0")
+            add(sensors,"jointpos",joint="tray_slide",name="tray_position")
+        else:
+            # Each ring stays hollow under convex collision processing.
+            n=32
+            for name,x,radius,length in rings:
+                vertices=[v for dx in (-length/2,length/2)
+                          for r in (.195,radius*math.cos(math.pi/n)) for sign in (-1,1)
+                          for v in (dx,r,sign*r*math.tan(math.pi/n))]
+                add(asset,"mesh",name=name,vertex=vec(vertices))
+                for k in range(n):
+                    add(body,"geom",name=f"{name}_{k}",type="mesh",mesh=name,
+                        pos=vec((x,.018,CENTER_Z)),euler=vec((k*math.tau/n,0,0)),**contact)
+        for item in submeshes[group]:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                mass="0",contype="0",conaffinity="0")
+        for i,item in enumerate(contacts[group]):
+            add(body,"geom",type="box",name=f"{group}_{i}",size=vec(item["half_size"]),
+                pos=vec(item["pos"]),**contact)
+    path=HUB_EXPORT_DIR/"glovebox.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="outer_gate_angle",lid_site="outer_gate_grip",
+                inner_joint="inner_gate_angle",inner_site="inner_gate_grip",tray_joint="tray_slide",
+                support_site="tray_top",tray_sites=["outer_edge","inner_edge"],
+                initial_state="gates_lowered_spindles_released_tray_centered",
+                scope="Passive mechanical access only. External hold required. No pressure, interlock or clamp actuation.")
+
+
+gate_motion=lambda group:dict(origin_m=HINGES[group],rotation_deg=[-math.degrees(OPEN_ANGLE),0,0],
+                              translation_m=[0,0,0])
+tray_motion=dict(rotation_deg=[0,0,0],translation_m=[TRAVEL,0,0])
 contract={
-    "schema":"sciencegym.mbraun_unilab_glovebox.geometry_study.v1","device_type":"glovebox",
+    "schema":"sciencegym.mbraun_unilab_glovebox.articulation.v1","device_type":"glovebox",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[2.089,1.114,1.928],
+    "support_surface":"floor","bottom_z_local_m":Z_BOTTOM,
     "dimension_scope":"UNIlab pro sp single-sided 1250 x 780 box. Brochure p.4, standalone pump excluded.",
     "dimension_status":"official_envelope_only",
-    "motions":{"outer_gate":{"origin_m":[0.942,0.238,1.29],"rotation_deg":[0,0,95],"translation_m":[0,0,0]},"tray":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.54,0,0]},"sample":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0.54,0,0]}},
+    "motions":{"outer_gate":gate_motion(h),"tray":tray_motion,"sample":tray_motion},
     "antechamber_id_length_m":[.390,.6],"tray_length_width_m":[.575,.290],"glove_port_diameter_m":.220,
-    "access_scope":"Outside transfer tray only. Inner door fixed closed.",
+    "door_mechanism":dict(kind="hinge",origin_local_m=HINGES[h],joint_axis=[-1,0,0],
+                         joint_range=[0,OPEN_ANGLE],entry_side="right",submeshes=submeshes[h],
+                         handle_closed_local_m=[1.01,.018,CENTER_Z]),
+    "sample_port_local_m":[.613,.018,CENTER_Z-.1125],
     "manual_source":"assets/mbraun_unilab_glovebox_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

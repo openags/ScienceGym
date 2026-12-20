@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -453,7 +454,7 @@ cyl("cover",.147,.014,(0,0,.476),brushed,96,.002,group=h)
 make_ring("polished edge",.145,.1475,.007,(0,0,.474),steel,96,group=h)
 for i in (-1,1):
     x=.062*i
-    shell(g,"bracket",(x-.011,.137,.429),(x+.011,.163,.47),steel)
+    shell(g,"bracket",(x-.011,.141,.429),(x+.011,.163,.47),steel)
     cyl("pivot",.015,.024,(x,.15,.475),silver,rot=(0,math.pi/2,0),group=h)
     shell(h,"arm",(x-.009,.122,.472),(x+.009,.15,.483),steel)
     shell(h,"standoff",(i*.058-.005,-.171,.47),(i*.058+.005,-.13,.481),steel)
@@ -580,6 +581,62 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Dry loading only. The locked cabinet and controls stay fixed."""
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    root=ET.Element("mujoco",model="savannah_g2_s200")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    base=ET.SubElement(ET.SubElement(root,"worldbody"),"body",name="cabinet")
+    lid=ET.SubElement(base,"body",name="lid",pos=vec(HINGES[h]))
+    ET.SubElement(lid,"joint",name="lid_angle",type="hinge",axis="-1 0 0",
+                  range=vec((0,math.radians(95))),frictionloss=".22",damping=".45",
+                  solreflimit=".001 1")
+    ET.SubElement(lid,"inertial",mass="2.8",pos="0 -.157 .001",diaginertia=".017 .017 .033")
+    ET.SubElement(ET.SubElement(root,"sensor"),"jointpos",name="lid_rad",joint="lid_angle")
+
+    def contact(body,name,pos,size,kind="box",**kw):
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),size=vec(size),
+                      group="3",rgba="0 0 0 0",solref=".0007 1",solimp=".999 .9999 .00001",**kw)
+
+    for group,body in ((g,base),(h,lid)):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          mass="0",group="2",contype="0",conaffinity="0")
+        for i,item in enumerate(contacts[group]):
+            name=item["name"]
+            if name in {"rim","rim segment","stage","lid"}:
+                continue
+            key="grip" if name=="grip" else name.replace(" ","_")+f"_{i}"
+            contact(body,key,item["pos"],item["half_size"])
+
+    contact(base,"pedestal",(0,0,.435),(.125,.006),"cylinder")
+    contact(base,"wafer_seat",(0,0,.447),(.106,.006),"cylinder",friction=".4 .002 .0001")
+    # The central seat is recessed 16 mm below the perimeter sealing face.
+    for i in range(32):
+        a=math.tau*i/32
+        contact(base,f"rim_{i}",(.127*math.cos(a),.127*math.sin(a),.455),
+                (.020,.147*math.tan(math.pi/32),.014),
+                quat=vec((math.cos(a/2),0,0,math.sin(a/2))))
+    contact(lid,"cover",(0,-.15,.001),(.147,.007),"cylinder")
+    for body,name,pos in ((base,"stage_top",(0,0,.453)),(base,"rim_top",(0,-.127,.469)),
+                          (lid,"handle",(0,-.3215,0)),(lid,"lift",(0,-.3215,-.006)),
+                          (lid,"lower",(0,-.3215,.006))):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".001",group="4")
+    path=HUB_EXPORT_DIR/"ald_reactor.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="lid_angle",lid_site="handle",handle_sites=["lift","lower"],
+                support_site="stage_top",sample_port_local_m=[0,0,.453],insertion_axis=[0,0,-1],
+                initial_state="closed empty chamber; service bay locked",
+                nominal_substrate_diameter_m=.200,estimated_seat_diameter_m=.212)
+
+
 contract={
     "schema":"sciencegym.veeco_savannah_ald.geometry_study.v1","device_type":"ald_reactor",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -591,7 +648,8 @@ contract={
     "hinge":{"origin_m":HINGES[h],"axis":[-1,0,0],"open_rad":math.radians(95)},
     "manual_source":"assets/veeco_savannah_ald_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation(),
+    "registration_status":"dry_lid_and_wafer_loading_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

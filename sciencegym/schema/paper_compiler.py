@@ -159,8 +159,8 @@ def build_lab_scene_ir(
     bench_layout:
       - 'compact': places all devices on a single 1.45 m tabletop bench so fixed-base
         tabletop arms can reach every station natively.
-      - 'standard': places stations across separated laboratory benches so multi-station
-        navigation differentiates mobile/wheeled/legged robots from fixed-base arms.
+      - 'standard': places stations across separate benches. Floor-standing equipment
+        requires this layout with real_scale=True and sits beside its station bench.
     real_scale:
       - True: places commercial instruments at exact 1:1 `real_dimensions_m`
         (`scale_factors_xyz == (1.0, 1.0, 1.0)`) on dynamically sized benches without
@@ -176,6 +176,22 @@ def build_lab_scene_ir(
         if real_scale is not None
         else bool(spec.metadata.get('real_scale', False) or spec.scope == 'cns_v2_fulltext_si')
     )
+
+    def instrument(device_type: str):
+        art = load_articulated_instrument(device_type)
+        if art and art.get('support_surface') == 'floor' and (
+            bench_layout != 'standard' or not use_real_scale
+        ):
+            raise ValueError(
+                f"{device_type} requires bench_layout='standard', real_scale=True for floor installation"
+            )
+        return art
+
+    def bottom_offset(art, height, scale):
+        if art is not None and 'bottom_z_local_m' in art:
+            return float(art['bottom_z_local_m']) * scale
+        return -height * 0.5
+
     benches: list[BenchIR] = []
     devices: list[DeviceIR] = []
     objects: list[DynamicObjectIR] = []
@@ -184,6 +200,7 @@ def build_lab_scene_ir(
     bench_height = 0.78
     station_ids = list(spec.stations)
     dev_ids = list(spec.device_types.keys())
+    floor_span = 0.0
 
     if bench_layout == 'compact':
         b = BenchIR(
@@ -202,7 +219,7 @@ def build_lab_scene_ir(
             sx = min(dspec.size_m[0], 0.26)
             sy = min(dspec.size_m[1], 0.24)
             sz = min(dspec.size_m[2], 0.20)
-            art = load_articulated_instrument(dspec.device_type)
+            art = instrument(dspec.device_type)
             port_off = (0., 0., sz * .5 + .015)
             if art is not None:
                 base = art['normalized_size_m']
@@ -234,34 +251,46 @@ def build_lab_scene_ir(
 
         bench_pos_map: dict[str, tuple[float, float]] = {}
         if use_real_scale:
-            # 1:1 true commercial instrument scale: size every bench dynamically to hold its
-            # real-scale instruments + unobstructed 0.30 m right-side Handoff Bay corridor!
-            station_dims: dict[str, tuple[float, float, list[tuple[str, Any, Any, tuple[float, float, float]]]]] = {}
+            # Floor equipment occupies the left of its station. Only tabletop
+            # instruments determine the height and depth of the staging bench.
+            floor_devices = set()
+            gap_x = 0.28
+            station_dims = {}
             for st_id in station_ids:
                 st_devs = per_station.get(st_id, [])
                 entries = []
                 total_w = 0.0
+                floor_w = 0.0
                 max_d = 0.66
                 for dev_id in st_devs:
                     dspec = get_device_spec(spec.device_types[dev_id])
-                    art = load_articulated_instrument(dspec.device_type)
+                    art = instrument(dspec.device_type)
                     if art is not None and art.get('real_dimensions_m'):
                         rdim = tuple(float(v) for v in art['real_dimensions_m'])
                     else:
                         rdim = tuple(float(v) for v in dspec.size_m)
                     entries.append((dev_id, dspec, art, rdim))
+                    if art and art.get('support_surface') == 'floor':
+                        floor_devices.add(dev_id)
+                        floor_w += rdim[0] + gap_x
+                        continue
                     total_w += rdim[0] + 0.14
                     max_d = max(max_d, rdim[1] + 0.24)
                 bw = max(1.24, total_w + 0.52)  # +0.52 m leaves clean right Staging & Handoff Bay along front strip!
                 bd = min(1.05, max(0.76, max_d))
-                station_dims[st_id] = (bw, bd, entries)
+                if floor_w and not total_w:
+                    bw = 0.72
+                station_dims[st_id] = (floor_w, bw, bd, entries)
 
             # Lay benches cleanly along +X with 0.28 m aisle clearance between benches
-            gap_x = 0.28
-            total_span = sum(station_dims[s][0] for s in station_ids) + gap_x * max(0, len(station_ids) - 1)
+            total_span = sum(fw + bw for fw, bw, _, _ in station_dims.values()) + gap_x * max(0, len(station_ids) - 1)
+            if floor_devices:
+                floor_span = total_span
             cur_x = -0.5 * total_span
             for st_id in station_ids:
-                bw, bd, entries = station_dims[st_id]
+                floor_w, bw, bd, entries = station_dims[st_id]
+                floor_cursor_x = cur_x
+                cur_x += floor_w
                 bx = cur_x + 0.5 * bw
                 cur_x += bw + gap_x
                 by = 0.25 + 0.5 * bd  # Front edge fixed at y = 0.25 m so mobile robots always reach front!
@@ -271,7 +300,9 @@ def build_lab_scene_ir(
                 # (top-loading bores/chucks/lids vs front-access ports on tall cabinets like XRD/HPLC/Instron/Raman/SEM),
                 # and ALWAYS keep bench top >= 0.56 m so flat wafers stay inside every embodiment's work_height_min_m (0.55 m)!
                 eff_top_need = 0.20
-                for _, dspec, art, rdim in entries:
+                for dev_id, dspec, art, rdim in entries:
+                    if dev_id in floor_devices:
+                        continue
                     dt_i = dspec.device_type
                     if dt_i == 'nmr_spectrometer':
                         need_i = rdim[2] + 0.20
@@ -290,7 +321,7 @@ def build_lab_scene_ir(
                     ):
                         asz = art['normalized_size_m']
                         sc_r = rdim[0] / max(1e-4, float(asz[0]))
-                        sp_z = rdim[2] * 0.5 + float(art['sample_port_local_m'][2]) * sc_r
+                        sp_z = float(art['sample_port_local_m'][2]) * sc_r - bottom_offset(art, rdim[2], sc_r)
                         need_i = min(rdim[2], max(0.32, sp_z + 0.20))
                     else:
                         need_i = rdim[2]
@@ -310,10 +341,16 @@ def build_lab_scene_ir(
                 dev_cursor_x = bx - 0.5 * bw + 0.10
                 for dev_id, dspec, art, rdim in entries:
                     sx, sy, sz = rdim
-                    dx = dev_cursor_x + 0.5 * sx
-                    dev_cursor_x += sx + 0.14
+                    on_floor = dev_id in floor_devices
+                    if on_floor:
+                        dx = floor_cursor_x + 0.5 * sx
+                        floor_cursor_x += sx + gap_x
+                    else:
+                        dx = dev_cursor_x + 0.5 * sx
+                        dev_cursor_x += sx + 0.14
                     front_lip = 0.025 if (sy >= 0.45 or dspec.device_type == 'sputter_evaporator') else 0.055
                     dy = 0.25 + front_lip + 0.5 * sy  # Deep 1:1 instruments sit flush near front bench lip for real reachability
+                    sc_to_real = 1.0
                     if art is not None:
                         asz = art['normalized_size_m']
                         # Uniform ratio from normalized_size_m -> exact 1:1 real_dimensions_m
@@ -330,7 +367,7 @@ def build_lab_scene_ir(
                         device_id=dev_id,
                         device_type=dspec.device_type,
                         bench_id=st_id,
-                        position_m=(dx, dy, st_bench_h + sz * 0.5),
+                        position_m=(dx, dy, (0.0 if on_floor else st_bench_h) - bottom_offset(art, sz, sc_to_real)),
                         size_m=(sx, sy, sz),
                         color_rgba=dspec.color_rgba,
                         has_lid=bool(art.get('door_mechanism')) if art is not None else dspec.has_lid,
@@ -374,7 +411,7 @@ def build_lab_scene_ir(
                     max_sx, max_sy, max_sz = 0.22, 0.28, 0.22
                 for i, dev_id in enumerate(st_devs):
                     dspec = get_device_spec(spec.device_types[dev_id])
-                    art = load_articulated_instrument(dspec.device_type)
+                    art = instrument(dspec.device_type)
                     if art is not None:
                         asz = art['normalized_size_m']
                         rdim = tuple(float(v) for v in art.get('real_dimensions_m', asz))
@@ -524,6 +561,7 @@ def build_lab_scene_ir(
         - min(b.position_m[0] - b.size_m[0] * 0.5 for b in benches)
     ) if benches else 4.0
     span_x = max(4.2, len(benches) * 1.65 + 2.0, bench_span_x + 2.4)
+    span_x = max(span_x, floor_span + 2.4)
     cameras = [
         CameraIR('overview_cam', (0.0, -2.25, 2.30), (0.0, 0.58, 0.86), width=320, height=240, fov_deg=56.0),
         CameraIR('front_cam', (spawn_xy[0], -1.35, 1.48), (spawn_xy[0], 0.62, 0.88), width=320, height=240, fov_deg=52.0),

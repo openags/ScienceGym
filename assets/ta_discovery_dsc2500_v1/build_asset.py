@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -677,6 +678,80 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Dry pan exchange on a removable tray, autosampler parked over the cell."""
+    def vec(values):
+        return " ".join(f"{x:.11g}" for x in values)
+
+    root=ET.Element("mujoco",model="discovery_dsc_2500")
+    ET.SubElement(root,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="cabinet")
+
+    def free(name,pos,mass,inertia):
+        body=ET.SubElement(world,"body",name=name,pos=vec(pos))
+        ET.SubElement(body,"freejoint",name=name+"_free")
+        ET.SubElement(body,"inertial",mass=str(mass),pos="0 0 0",diaginertia=vec(inertia))
+        return body
+
+    def contact(body,name,pos,size,kind="box",**kw):
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),size=vec(size),
+                      group="3",rgba="0 0 0 0",solref=".0006 1",
+                      solimp=".999 .9999 .00001",friction=".35 .0002 .00001",**kw)
+
+    def visuals(group,body,origin):
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          pos=vec(-Vector(origin)),mass="0",contype="0",conaffinity="0",group="2")
+
+    for group in (g,h):
+        visuals(group,base,(0,0,0))
+        for i,item in enumerate(contacts[group]):
+            if item["name"]=="pan_support":
+                continue
+            contact(base,group+"_"+str(i),item["pos"],item["half_size"])
+    contact(base,"closed_autolid",(X,Y,.029),(.039,.012),"cylinder")
+    contact(base,"touch_glass",face,(.077,.0425,.0002),
+            quat=vec((math.cos(rot[0]/2),math.sin(rot[0]/2),0,0)))
+
+    centre=Vector((.1345,Y,.0075))
+    tray=free("tray",centre,.145,(.000166,.00034,.000506))
+    visuals(t,tray,centre)
+    for i,item in enumerate(contacts[t]):
+        contact(tray,item["name"]+"_"+str(i),Vector(item["pos"])-centre,item["half_size"])
+    # One diagonal block at each grid junction rounds the four adjoining
+    # openings to octagons with a 13 mm minimum width. Trim the perimeter.
+    for c in range(10):
+        for row in range(7):
+            x,y=.016*(c-4.5),.017*(row-3)
+            dx=.003 if c in (0,9) else 0.
+            dy=.0025 if row in (0,6) else 0.
+            a=(.0165-dx-dy)/math.sqrt(2)-.0065
+            pos=(x-math.copysign(dx,x),y-math.copysign(dy,y),.00325)
+            contact(tray,f"corner_{c}_{row}",pos,(a,a,.00075),
+                    quat=".92387953 0 0 .38268343")
+    for i,well in enumerate(wells):
+        ET.SubElement(tray,"site",name=f"well_{i:02d}",pos=vec(Vector(well)-centre),
+                      size=".0003",group="4")
+    for name,(x,y,z) in zip(("sample","reference"),wells):
+        origin=(x,y,z+.00125)
+        pan=free(name,origin,.00005,(1.62e-10,1.62e-10,2.7e-10))
+        visuals(name,pan,origin)
+        contact(pan,name+"_cup",(0,0,-.00015),(.00325,.0011),"cylinder")
+        contact(pan,name+"_lid",(0,0,.0011),(.0034,.00015),"cylinder")
+        ET.SubElement(pan,"site",name=name+"_top",pos="0 0 .00125",size=".0003",group="4")
+    path=HUB_EXPORT_DIR/"dsc_calorimeter.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,tray_joint="tray_free",pan_joints=["sample_free","reference_free"],
+                support_site="well_02",sample_port_local_m=wells[2],insertion_axis=[0,0,-1],
+                well_sites=[f"well_{i:02d}" for i in range(len(wells))],
+                initial_state="well_00 sample, well_01 reference, other 52 empty. AutoLid closed.")
+
+
 contract={
     "schema":"sciencegym.dsc.geometry_study.v1","device_type":"dsc_calorimeter",
     "commercial_model":ROOT_OBJ["commercial_model"],
@@ -685,14 +760,15 @@ contract={
     "dimension_status":"official_envelope_only",
     "estimated_features":"Tray pitch and openings, pan and cell seats, head offsets, panel profiles",
     "manual_source":"assets/ta_discovery_dsc2500_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
+    "submeshes_by_group":dict(submeshes,housing=submeshes[g]),"collision_boxes_by_group_local":contacts,
     "cylinder_contacts_m":{"head":[[X,Y,.029,.039,.024]],
                            **{n:[[x,y,z+.00125,.0034,.0025]] for n,(x,y,z) in zip(("sample","reference"),wells)}},
     "cylinder_format":"x y z radius full_height",
     "touch_surface":{"center_m":list(face+.0002*normal),"normal":list(normal),"width_height_m":[.154,.085]},
     "tray_seats_m":wells,"occupied_zero_based":{"sample":0,"reference":1},
     "cell_seats_m":seats,"illustrative_head_offset_m":[.105,0,.018],
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation(),
+    "registration_status":"manual_pan_and_tray_loading_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

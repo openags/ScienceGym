@@ -39,9 +39,18 @@ python scripts/view_instrument.py dls_zetasizer --with-g1 \
 
 Exported XML references the original mesh files by absolute path. Keep the instrument build and robot assets available at those paths.
 
+Render a PNG directly with MuJoCo and Pillow. On headless Linux, select EGL with `MUJOCO_GL=egl` before running:
+
+```sh
+python scripts/view_instrument.py glovebox --with-g1 \
+  --render ../ScienceGym_hub/asset_builds/viewer/glovebox.png
+```
+
+![G1 with dual Dex3 beside the floor-mounted UNIlab model, rendered in MuJoCo](instruments/glovebox-g1.png)
+
 ## Load contact-driven instruments in MuJoCo
 
-Twenty-seven builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Thirty-one builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -72,6 +81,10 @@ Twenty-seven builders export MuJoCo manipulation models alongside `articulation.
 | Thermo Scientific Phenom ProX G6 | Vertical shutter, removable cup-shaped carrier and two support rails; manual loading configuration |
 | Rigaku MiniFlex600, sixth generation | Hinged door, removable recessed glass holder and single-sample dock; unlocked, no ASC-8 changer |
 | Bruker Magnettech ESR5000 with E8000140 | Optional front standard-tube holder with an end stop and removable 3 mm tube; standard top entry retained |
+| BÜCHI Rotavapor R-300 V with B-305 | Removable receiving flask and spring-loaded double-fork clamp; evaporating flask fixed, raised dry configuration |
+| MBRAUN UNIlab pro sp 1250 | Floor-mounted cabinet, two upward-turning transfer-chamber doors and bidirectional sample tray; compression screws released |
+| Veeco Savannah S200 | Manual top lid and recessed 200 mm wafer seat; service doors fixed, cold configuration |
+| TA Instruments Discovery DSC 2500 | Removable 54-position tray, sample pan and reference pan; automatic mechanisms parked |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -103,6 +116,8 @@ PY
 
 The catalog lists `passive_joints` and `interaction_sites` for built instruments. For an existing paper task, use `build_lab_scene_ir(spec, bench_layout="standard", real_scale=True)` to preserve the authored dimensions. Passive lids require external contact. The assisted opening command returns `passive_joint_requires_contact`.
 
+Floor-standing assets declare `support_surface="floor"` and their local bottom coordinate. The standard real-scale compiler places them beside the station's workbench, preserving a separate sample-staging surface. UNIlab uses this configuration; compact and scaled bench layouts do not support it.
+
 The Cary operation model selects the internal DRA-2500 accessory. Its loading coordinate overrides the static cuvette configuration when loaded. The manufacturer manual specifies the reflectance port, spring clamp and sample ledge; cover travel and clamp mechanics are estimates. The UF55 model represents an unlocked door without a latch or compressed seal.
 
 **Measured scope.** A seven-instrument scene compiled with a Unitree G1 and dual Dex3 hands, yielding 59 joints, 43 robot actuators and 12 sensors. In a separate two-instrument check, external pushers moved the XPR205 top window 60.25 mm and depressed the IKA heat knob 0.384 mm over 3,500 steps at 0.2 ms. The example above loads the scene and lists sensors. These component checks do not establish autonomous G1 operation or instrument metrology.
@@ -118,6 +133,8 @@ The Form 4 platform slides off its mounting arm with the latch released. A force
 External fixtures loaded the Woollam, DektakXT and OCA 35 sample tables. After release, their support loads were 0.448 N, 0.0981 N and 0.04415 N, respectively. The Woollam lower finger withdrew through the front recess. The DektakXT cover opened to 83.19° under a 10.93 N peak handle force and remained held by the fixture. These models provide loading contacts; powered scanning, vacuum retention and optical or stylus measurements are not implemented.
 
 The inVia fixture opened the guard and placed a slide under the objective; the stage carried 0.07449 N after finger withdrawal. The Phenom carrier and MiniFlex glass holder were inserted, released and enclosed, with final support loads of 1.5696 N and 0.063765 N. The ESR5000 test used the E8000140 front accessory: its removable tube cleared the holder by 17.25 mm and was returned to a 0.02438 N support load. These fixture tests do not implement safety interlocks, powered sample exchange or instrument acquisition. Phenom G6 rail dimensions rely on photographs; no G6 mechanical manual was available.
+
+The Rotavapor receiving flask and fork clamp were removed and refitted by external fixtures; final flask support was 2.362 N. The UNIlab fixture held the outer door open and moved its tray 317 mm before returning a 50 g specimen. Its model omits the gas spring and required a 78.33 N peak door force. The Savannah lid opened to 93.81° and returned; its wafer seat carried 0.53955 N after release. The DSC fixture moved a 50 mg pan from position 00 to 02 while the reference pan remained in its original seat. These are cold mechanical tests; G1 manipulation, vacuum or gas processes and calorimetry remain separate work.
 
 ## Select matching labware in a task
 

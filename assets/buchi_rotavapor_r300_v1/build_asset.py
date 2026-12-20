@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -145,7 +146,7 @@ ROOT_OBJ["device_type"] = "rotary_evaporator"
 
 
 groups={}
-for name in ["housing","lift","sample"]:
+for name in ["housing","lift","sample","clip","receiver","fork","jaw"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -478,7 +479,7 @@ def shaft(s):
     return (X-math.cos(math.pi/6)*s,Y,185+.5*s)
 bulb("flask",(X,Y,185),70,t)
 R("neck",shaft(105),14,17,76,poly,t,rot)
-C("joint",shaft(153),29,20,green,h,rot)
+R("Combi-Clip",shaft(153),17.5,29,20,green,"clip",rot)
 C("spindle",shaft(190),31,54,dark,h,rot)
 C("drive",shaft(255),66,100,white,h,rot)
 box("motor",mm((133,135,105)),mm(shaft(258)),ivory,.011,rot=(0,math.pi/6,0),group=h)
@@ -491,10 +492,25 @@ C("condenser",(-211,Y,687),56,456,poly,h)
 for z in (473,724,901):
     R("collar",(-211,Y,z),54,59,14,white,h)
 C("stopper",(-211,Y,931),23,32,grey,h,contact=True)
-C("junction",(-211,Y,397),16,128,poly,h)
+C("junction",(-211,Y,406),12,110,poly,h)
 C("joint",(-191,Y,381),16,54,poly,h,A)
-R("receiver clamp",(-211,Y,345),15,24,19,green,h)
-bulb("receiver",(-211,Y,274),66,h)
+# BJ35/20. The upper ball is stationary and the socket withdraws downwards.
+R("upper flange",(-211,Y,348),10,20.5,6,poly,h)
+R("lower flange",(-211,Y,332.5),10,20.5,5,poly,"receiver")
+for i in range(5):
+    radius=math.sqrt(17.5**2-(13-2*i)**2)
+    R("ball",(-211,Y,336+2*i),10,radius,2,poly,h)
+    R("socket",(-211,Y,336+2*i),radius+.4,20.5,2,poly,"receiver")
+R("receiver neck",(-211,Y,318),10,12,26,poly,"receiver")
+bulb("receiver",(-211,Y,244),63,"receiver")
+# Two open forks straddle the neck. The left handles squeeze together.
+for group,z in (("fork",353),("jaw",328)):
+    for sign in (-1,1):
+        B("prong",(-216,Y+sign*16,z),(44,6,4),brushed,group,b=.7)
+    B("bridge",(-241,Y,z),(7,38,4),brushed,group)
+    B("handle",(-271,Y,z),(54,18,4),steel,group)
+    B("pivot link",(-244,Y,(z+340)/2),(6,10,13),steel,group)
+C("pin",(-244,Y,340),3,15,brushed,"fork",F)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -613,18 +629,123 @@ for name,objs in parts.items():
 
 
 
+def export_operation():
+    """Raised drive, dry glassware, and a removable spring fork."""
+    def vec(values):
+        return " ".join(f"{x:.10g}" for x in values)
+
+    root=ET.Element("mujoco",model="r300_v_b305")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",timestep=".0001",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    height=.170-.947/2
+    base=ET.SubElement(world,"body",name="base",pos="0 0 -.4735")
+    lift=ET.SubElement(world,"body",name="raised_drive",pos=vec((0,0,height)))
+    clip=ET.SubElement(lift,"body",name="combi_clip")
+    ET.SubElement(clip,"joint",name="clip_turn",type="hinge",axis="-.866025404 0 .5",
+                  pos=vec(mm(shaft(153))),frictionloss=".08",damping=".012")
+    ET.SubElement(clip,"inertial",pos=vec(mm(shaft(153))),mass=".034",
+                  diaginertia=".000015 .000011 .000014")
+    receiver_pos=(-.211,-.077,.244)
+    pivot=(-.244,-.077,.340)
+    def placed(origin):
+        return vec((origin[0],origin[1],origin[2]+height))
+
+    receiver=ET.SubElement(world,"body",name="receiver",pos=placed(receiver_pos))
+    ET.SubElement(receiver,"freejoint",name="receiver_free")
+    ET.SubElement(receiver,"inertial",mass=".240",pos="0 0 .012",diaginertia=".00082 .00082 .00056")
+    fork=ET.SubElement(world,"body",name="ball_clamp",pos=placed(pivot))
+    ET.SubElement(fork,"freejoint",name="clamp_free")
+    jaw=ET.SubElement(fork,"body",name="lower_jaw")
+    ET.SubElement(jaw,"joint",name="jaw_open",type="hinge",axis="0 1 0",range="0 .18",
+                  stiffness="2.2",springref="-.075",damping=".013",solreflimit=".001 1")
+    for body in (fork,jaw):
+        ET.SubElement(body,"inertial",pos="0 0 .01" if body is fork else "0 0 -.01",
+                      mass=".032",diaginertia=".000005 .000034 .000037")
+
+    def contact(body,name,pos,size,kind="box",**kw):
+        if size is not None:
+            kw["size"]=vec(size)
+        ET.SubElement(body,"geom",name=name,type=kind,pos=vec(pos),group="3",rgba="0 0 0 0",
+                      friction=".48 .001 .0001",solref=".0006 1",solimp=".999 .9999 .00001",**kw)
+
+    for group,body in ((g,base),(h,lift),(t,lift),("clip",clip),("receiver",receiver),
+                       ("fork",fork),("jaw",jaw)):
+        offset=Vector(receiver_pos if body is receiver else pivot if body in (fork,jaw) else (0,0,0))
+        for part in submeshes[group]:
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          pos=vec(-offset),mass="0",contype="0",conaffinity="0",group="2")
+        for i,item in enumerate(contacts[group]):
+            if item["name"] in ("bath lip","bath floor","bath dial","stopper"):
+                continue
+            key=group+"_"+item["name"].replace(" ","_")+f"_{i}"
+            contact(body,key,Vector(item["pos"])-offset,item["half_size"])
+
+    contact(base,"bath_floor",(.150,-.077,.078),(.135,.004),"cylinder")
+    for i in range(24):
+        a=i*math.tau/24
+        contact(base,f"bath_rim_{i}",(.15+.1285*math.cos(a),-.077+.1285*math.sin(a),.158),
+                (.0075,.018,.076),quat=vec((math.cos(a/2),0,0,math.sin(a/2))))
+    contact(lift,"evaporating_flask",(.15,-.077,.185),(.070,),"sphere")
+    for name,s,r,l in (("neck",105,17,76),("spindle",190,31,54),("motor",255,68,110),
+                       ("return",345,22,94),("clip_ring",153,29,19)):
+        contact(clip if name=="clip_ring" else lift,name,mm(shaft(s)),mm((r,l/2)),
+                "cylinder",quat=".866025404 0 -.5 0")
+    for name,x,y,z,r,l in (("rod",-170,39,597,7,614),("condenser",-211,Y,687,56,456),
+                            ("stopper",-211,Y,931,23,32),("joint_neck",-211,Y,406,12,110),
+                            ("upper_flange",-211,Y,348,20.5,6)):
+        contact(lift,name,mm((x,y,z)),mm((r,l/2)),"cylinder")
+    contact(receiver,"receiver_bulb",(0,0,0),(.063,),"sphere")
+    contact(receiver,"receiver_neck",(0,0,.074),(.012,.013),"cylinder")
+    contact(receiver,"lower_flange",(0,0,.0885),(.0205,.0025),"cylinder")
+    # Faceted ball and socket contact envelope. Keep the approach open
+    # from below and leave both flange shoulders exposed to the fork.
+    for i in range(16):
+        for body,name,inner,outer,z0,z1 in (
+            (lift,"ball",(.010,.010),(.0105,.01675),.336,.345),
+            (receiver,"socket",(.011,.01725),(.0205,.0205),.091,.101)):
+            key=f"{name}_{i}"
+            verts=[]
+            for z,ri,ro in zip((z0,z1),inner,outer):
+                for r in (ri,ro):
+                    for j in (i,i+1):
+                        a=math.tau*j/16
+                        verts.extend((r*math.cos(a),r*math.sin(a),z))
+            ET.SubElement(assets,"mesh",name=key,vertex=vec(verts))
+            contact(body,key,(-.211,-.077,0) if body is lift else (0,0,0),None,"mesh",mesh=key)
+    for body,name,xyz in ((lift,"ball_seat",(-.211,-.077,.345)),
+                          (receiver,"socket_face",(0,0,.101)),(receiver,"globe",(0,0,0)),
+                          (fork,"upper_grip",(-.04,0,.013)),(jaw,"lower_grip",(-.04,0,-.012)),
+                          (clip,"clip_face",mm(shaft(153)))):
+        ET.SubElement(body,"site",name=name,pos=vec(xyz),group="4",size=".001")
+    path=HUB_EXPORT_DIR/"rotary_evaporator.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,receiver_joint="receiver_free",clamp_joint="clamp_free",
+                jaw_joint="jaw_open",clip_joint="clip_turn",handle_sites=["upper_grip","lower_grip","clip_face"],
+                support_site="ball_seat",receiver_site="socket_face",sample_port_local_m=[-.211,-.077,.0415],
+                insertion_axis=[0,0,1],clamp_removal_axis=[-1,0,0],
+                initial_state="BJ35/20 receiver installed, drive parked 170 mm up, rotation stopped",
+                scope="Combi-Clip rotation only. SJ29/32 flask fixed. No simulated locking mechanism.")
+
+
 contract={
     "schema":"sciencegym.buchi_rotavapor_r300.geometry_study.v1","device_type":"rotary_evaporator",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.607,0.429,0.947],
     "dimension_scope":"TDS 11595198 p.7, assembly V as modeled in lowered pose. Raised height estimated.",
     "dimension_status":"official_envelope_only",
-    "motions":{"lift":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,0,0.17]},"sample":{"origin_m":[0,0,0],"rotation_deg":[0,0,0],"translation_m":[0,0,0.17]}},
+    "motions":{key:dict(origin_m=[0,0,0],rotation_deg=[0,0,0],translation_m=[0,0,.17])
+               for key in (h,t,"clip","receiver","fork","jaw")},
     "bath_dimensions_m":[.307,.275,.202],"lift_range_m":.220,"estimated_motion_m":.170,
-    "access_scope":"Flask body relative to bath rim only. No clip release or neck withdrawal.",
+    "access_scope":"Raised stationary drive. BJ35/20 receiver and fork removable. SJ29/32 flask remains installed.",
     "manual_source":"assets/buchi_rotavapor_r300_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation(),
+    "registration_status":"dry_receiver_loading_only"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
