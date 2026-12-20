@@ -9,6 +9,32 @@ import mujoco
 import numpy as np
 
 
+def ftir_motor_ids(model):
+    """Return the 43 robot motor slots in plant order, excluding cup adhesion."""
+    motor_ids = np.flatnonzero(model.actuator_trntype == mujoco.mjtTrn.mjTRN_JOINT)
+    if motor_ids.size != 43 or model.nu not in (43, 44):
+        raise ValueError('Expected 43 G1/Dex3 motors and at most one device')
+    joints = model.actuator_trnid[motor_ids, 0]
+    pelvis = model.body('pelvis').id
+    if len(set(joints)) != 43:
+        raise ValueError('Duplicate G1/Dex3 motor joint')
+    for joint in joints:
+        body = model.jnt_bodyid[joint]
+        while body and body != pelvis:
+            body = model.body_parentid[body]
+        if body != pelvis or model.jnt_type[joint] != mujoco.mjtJoint.mjJNT_HINGE:
+            raise ValueError('Non-robot joint in G1/Dex3 motor set')
+    if model.nu == 44:
+        slot = int(np.flatnonzero(model.actuator_trntype != mujoco.mjtTrn.mjTRN_JOINT)[0])
+        if (model.actuator(slot).name != 'vacuum_pen_suction' or
+                model.actuator_trntype[slot] != mujoco.mjtTrn.mjTRN_BODY or
+                model.body(model.actuator_trnid[slot, 0]).name != 'vacuum_pen_lip' or
+                not np.array_equal(model.actuator_ctrlrange[slot], [0., 1.]) or
+                not np.isclose(model.actuator_gainprm[slot, 0], .08, rtol=0., atol=1e-12)):
+            raise ValueError('Unrecognized FTIR device channel')
+    return motor_ids
+
+
 class LaboratoryActuation:
     def __init__(self,plant,robot,*,vacuum_contact=False):
         self.plant=plant;self.robot=robot

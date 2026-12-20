@@ -5,8 +5,21 @@ are needed only for contacts used by the force/holding predicates; passive
 port support is separately checked by NativeMountAudit. Independent replay
 keeps its separate contact implementation.
 """
+import hashlib
 import mujoco
 import numpy as np
+
+
+def integration_digest(model, data):
+    """Bind a segment boundary to all native integration fields and sensor inputs."""
+    spec = mujoco.mjtState.mjSTATE_INTEGRATION
+    values = np.empty(mujoco.mj_stateSize(model, spec))
+    mujoco.mj_getState(model, data, values, spec)
+    if not (np.isfinite(values).all() and np.isfinite(data.sensordata).all()):
+        raise ValueError("Non-finite handoff state")
+    digest = hashlib.sha256(values.tobytes())
+    digest.update(data.sensordata.tobytes())
+    return digest.hexdigest()
 
 
 class ContinuousContactAudit:

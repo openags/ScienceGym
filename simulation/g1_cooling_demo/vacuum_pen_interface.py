@@ -28,7 +28,9 @@ class VacuumValve:
         if depression_m>=self.press_threshold_m:self.pressed=True
         elif depression_m<=self.release_threshold_m:self.pressed=False
         if self.pressed:
-            self.primed=True
+            # A seal first detected on the release tick is too late. Loss of
+            # contact while pressed also cancels the previous arming event.
+            self.primed=bool(sealed)
             self.active=False
         elif was_pressed:
             self.active=bool(self.primed and sealed)
@@ -100,7 +102,9 @@ class NativeVacuumPen:
             aligned=float(data.xmat[self.lip].reshape(3,3)[:,2]@R[:,2])>=np.cos(np.deg2rad(5.))
             inside=bool(np.all(self.copper_outline[:,:2]@local[:2]+self.copper_outline[:,2]<=-.00325))
             actual_ready=bool(len(contacts)>0 and not invalid and aligned and inside)
-            if actual_ready and (self.valve.pressed or -float(data.qpos[self.button_q])>=self.valve.press_threshold_m):
+            depression = -float(data.qpos[self.button_q])
+            if actual_ready and (depression >= self.valve.press_threshold_m or
+                                 (self.valve.pressed and depression > self.valve.release_threshold_m)):
                 self.contact_seen_during_press=True
             qualifying_contacts=contacts
             # Native adhesion needs a finite release layer for suction. An

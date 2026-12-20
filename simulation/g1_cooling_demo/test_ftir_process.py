@@ -147,5 +147,163 @@ class ProcessTest(unittest.TestCase):
         self.assertTrue(good.receipts[-1]['physical_procedure_valid'])
         self.assertFalse(bad.receipts[-1]['physical_procedure_valid'])
 
+    def measurement(self, *, repeat=False, reference='pike_reference', witness='optical_witness_white',
+                    configuration='configuration-1', contact=True, invalid_background=False,
+                    truncate=False):
+        from native_chain_replay import MeasurementComponent
+        component=MeasurementComponent('configuration-1')
+        self.audit=component.procedure
+        self.device=self.audit.console
+        self.o=replace(self.o,mounted_id=reference,configuration_id=configuration)
+        self.audit.update(self.o)
+        for n in range(1+int(repeat)):
+            self.press(1); self.press(2)
+            for i in range(2400):
+                self.tick(mount_valid=not (invalid_background and n==int(repeat) and i==1200))
+        self.tick(cover_closed=False,mounted_id=None,mounted_kind=None,mount_valid=False)
+        self.tick(cover_closed=True,mounted_id=witness,mounted_kind='white_witness',mount_valid=True)
+        if repeat:
+            self.press(0)  # Safe re-arm before ENTER.
+        self.press(0,contact=contact); self.press(2)
+        for _ in range(1200 if truncate else 2400):
+            self.tick()
+        return component.report()
+
+    def test_measurement_accepts_repeated_reference_and_rearmed_request(self):
+        for repeat in (False,True):
+            with self.subTest(repeat=repeat):
+                self.setUp()
+                result=self.measurement(repeat=repeat)
+                self.assertTrue(result['passed'])
+                self.assertEqual(result['sample']['qualified_background_sequence'],int(repeat))
+                self.assertFalse(result['includes_cleanup'] or result['scientific_spectrum_generated'])
+
+    def test_measurement_rejects_wrong_or_missing_evidence(self):
+        for changes in (dict(witness='another_white'),dict(reference='another_gold'),
+                        dict(configuration='wrong_setup'),dict(repeat=True,invalid_background=True),
+                        dict(contact=False),dict(truncate=True)):
+            with self.subTest(changes=changes):
+                self.setUp()
+                self.assertFalse(self.measurement(**changes)['passed'])
+
+
+    def outcome(self, measurement, *, delay=0, defect=None):
+        """Synthetic contact history at the console clock. No robot credit."""
+        from native_chain_replay import OutcomeHistory
+        h=OutcomeHistory(0.,.005)
+        end=measurement['sample']['finished_s']
+        total=round(end/.005)+delay+240
+        for i in range(1,total+1):
+            if defect=='gap' and i==42:
+                continue
+            t=.005*i
+            n=i-(total-240)
+            unloaded=n>=10 and defect!='still_mounted'
+            held=dict.fromkeys(h.tail,False)
+            supported=dict.fromkeys(h.tail,True)
+            settled=dict.fromkeys(h.tail,True)
+            settled['face_up']=unloaded and n>=21 and defect!='paint_down'
+            if 10<=n<21:
+                held['face_up']=True
+                supported['face_up']=False
+            if defect=='holding' and n>50:
+                held['tweezers']=True
+            if defect=='drop' and 11<=n<17:
+                held['pen']=n<16
+                supported['pen']=False
+            h.observe(t,sample=end if t>=end else None,held=held,supported=supported,settled=settled,
+                cover=-1. if 0<n<110 or defect=='open' else 0.,slide=0.,
+                distance=.3+.25*min(1,max(0,n-120)/100) if defect!='no_exit' else .3,
+                clear=not any(held.values()),empty=unloaded,
+                failure=defect if i==60 and defect in ('coating_contact','penetration') else None)
+        return h.report(measurement,total)
+
+    def test_task_outcome_accepts_variable_timing_and_retry(self):
+        for repeat,delay in ((False,0),(True,650)):
+            self.setUp()
+            result=self.outcome(self.measurement(repeat=repeat),delay=delay)
+            self.assertTrue(result['passed'],result)
+
+    def test_task_outcome_requires_identity_and_independent_release(self):
+        self.assertFalse(self.outcome(self.measurement(witness='other'))['passed'])
+        self.setUp()
+        receipt=self.measurement()
+        for defect in ('still_mounted','paint_down','holding','drop','open','no_exit',
+                       'gap','coating_contact','penetration'):
+            with self.subTest(defect=defect):
+                result=self.outcome(receipt,defect=defect)
+                self.assertFalse(result['passed'],result)
+                self.assertEqual(result['incomplete'],defect=='gap')
+
+
+class PolicyRecordingTest(unittest.TestCase):
+    def test_unlabelled_recording_replays_but_cannot_score_without_instrument_evidence(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        import mujoco
+        import numpy as np
+        from native_chain_replay import NativeChain, replay, sha, state
+
+        # Only the 43:1 interface is exercised. No reference, FTIR or task receipt.
+        links = ''.join(f'<body pos="{i} 0 0"><joint name="j{i}"/><geom type="sphere" size=".01"/></body>'
+                        for i in range(43))
+        motors = ''.join(f'<motor joint="j{i}"/>' for i in range(43))
+        lips = ''.join(f'<geom name="lip{i}" type="sphere" pos="{i*.002} 0 0" size=".0005"/>'
+                      for i in range(8))
+        xml = f"""<mujoco>
+          <option timestep=".0000125"/>
+          <asset><mesh name="copper" vertex="-.01 -.01 0  .01 -.01 0  0 .01 0  0 0 .001"/></asset>
+          <worldbody>
+            <body name="pelvis">{links}</body>
+            <body name="optical_witness_white" pos="0 1 0">
+              <geom name="optical_copper_witness" type="mesh" mesh="copper"/>
+              <geom name="paint" type="sphere" size=".001"/>
+            </body>
+            <body name="vacuum_pen_lip" pos="0 2 0">{lips}</body>
+            <body pos="0 3 0"><joint name="vacuum_pen_button_slide" type="slide" axis="1 0 0"/>
+              <geom type="sphere" size=".005"/></body>
+          </worldbody>
+          <actuator><adhesion name="vacuum_pen_suction" body="vacuum_pen_lip" gain=".08" ctrlrange="0 1"/>
+          {motors}</actuator>
+        </mujoco>"""
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            world = root/'world.xml'
+            world.write_text(xml)
+            m = mujoco.MjModel.from_xml_path(str(world))
+            d = mujoco.MjData(m)
+            before = state(m,d)
+            mujoco.mj_forward(m,d)
+            (root/'contract.json').write_text(json.dumps(dict(model_sha256=sha(world),
+                initial_qpos=d.qpos.tolist(),initial_qvel=d.qvel.tolist(),episode_budget_s=.002)))
+            recorder = NativeChain(root,m,d,0,before)
+            with self.assertRaises(ValueError):
+                recorder.policy_step(np.ones(44))
+            recorder.policy_step(np.full(43,.00001))
+            recorder.policy_step(np.zeros(43))
+            with self.assertRaises(TimeoutError):
+                recorder.policy_step(np.zeros(43))
+            recorder.finish()
+            archive,output = root/'native_chain.zip',root/'result.json'
+            with ZipFile(archive) as z:
+                meta = json.loads(z.read('metadata.json'))
+                self.assertEqual(meta['phases'],[])
+                self.assertEqual(meta['episode_budget_steps'],160)
+            with self.assertRaises(ValueError):
+                replay(archive,output,evidence=root,budget_s=.003)
+            with self.assertRaises(SystemExit) as rejected:
+                replay(archive,output,evidence=root)
+            self.assertEqual(rejected.exception.code,1)
+            result = json.loads(output.read_text())
+            self.assertTrue(result['native_replay_exact'])
+            self.assertEqual(result['steps'],160)
+            self.assertEqual(result['device_updates'],160)
+            self.assertEqual(result['segments'],[])
+            self.assertTrue(result['physical']['task_outcome']['incomplete'])
+            self.assertFalse(result['physical']['task_outcome']['passed'])
+            self.assertFalse(result['physical']['reference_demo']['passed'])
+
 
 if __name__ == '__main__':unittest.main()

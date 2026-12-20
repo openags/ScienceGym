@@ -11,7 +11,7 @@ from scipy.spatial.transform import Rotation
 
 
 class SupportPlacementAudit:
-    def __init__(self,model,tool_bodies,recipe):
+    def __init__(self,model,tool_bodies,recipe,*,back_down=False):
         self.m=model;self.tool=set(tool_bodies);self.coupon=model.body('optical_witness_white').id
         self.supports={model.geom(name).id for name in ['staging_a_materials_glass_slide_contact','staging_b_materials_glass_slide_contact']}
         self.support_names={g:model.geom(g).name for g in self.supports}
@@ -25,7 +25,9 @@ class SupportPlacementAudit:
         if int(model.geom_type[gid])!=int(mujoco.mjtGeom.mjGEOM_MESH):raise ValueError('Original copper mesh required')
         vertices=model.mesh_vert[model.mesh_vertadr[mid]:model.mesh_vertadr[mid]+model.mesh_vertnum[mid]]
         vertices=vertices@Rotation.from_quat(model.geom_quat[gid],scalar_first=True).as_matrix().T+model.geom_pos[gid]
-        self.face=vertices.mean(0);self.face[2]=vertices[:,2].min()
+        self.face=vertices.mean(0)
+        self.face[2]=vertices[:,2].max() if back_down else vertices[:,2].min()
+        self.expected_axis=-self.normal if back_down else self.normal
         self.weight=float(model.body_mass[self.coupon]*(-model.opt.gravity@self.normal))
         self.last_time=None;self.steps=0;self.open_time=None;self.open_checked=False
         self.open_support_verified=False;self.preopen_supported_s=0.;self.final_supported_s=0.
@@ -77,7 +79,7 @@ class SupportPlacementAudit:
                 elif self.reaction[0]>.001:foreign.append(self.geom_names[other])
         xpos=current.xpos[self.coupon];R=current.xmat[self.coupon].reshape(3,3)
         face=xpos+R@self.face;position_error=float(np.linalg.norm(face-self.center))
-        angle=float(np.arccos(np.clip(R[:,2]@self.normal,-1.,1.)))
+        angle=float(np.arccos(np.clip(R[:,2]@self.expected_axis,-1.,1.)))
         v0=self.coupon_vadr;velocity=current.qvel[v0:v0+6]
         intended=sum(load.values());actual_support=intended>=.25*self.weight and not foreign and not paint and depth<=.00002
         if self.open_time is None:
