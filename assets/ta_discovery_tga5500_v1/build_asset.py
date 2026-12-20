@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -701,25 +702,126 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Manual on-instrument pan loading, with the carousel and furnace parked."""
+    add=ET.SubElement
+    def vec(v):
+        return " ".join(f"{x:.12g}" for x in v)
+
+    root=ET.Element("mujoco",model="Discovery_TGA5500")
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    fixed=add(world,"body",name="instrument")
+    cover=add(world,"body",name="cover",pos=vec((U,V,.055)))
+    add(cover,"freejoint",name="cover_free")
+    add(cover,"inertial",mass=".05",pos="0 0 .007",diaginertia=".000075 .000075 .00013")
+    # The separate pan is seated at the front well by default.
+    x,y,z=wells[0]
+    pan=add(world,"body",name="pan",pos=vec((x,y,z)))
+    add(pan,"freejoint",name="pan_free")
+    add(pan,"inertial",mass=".00020",pos="0 0 .002",diaginertia="1.6e-9 1.6e-9 2e-9")
+    response=dict(mass="0",rgba="0 0 0 0",solref=".002 1",friction=".42 .0003 .00001")
+
+    for group,body,offset in [(g,fixed,(0,0,0)),(f,fixed,(0,0,0)),(t,fixed,(0,0,0)),
+                              (h,cover,(U,V,.055)),("pan",pan,(x,y,z))]:
+        for item in submeshes[group]:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                pos=vec(-Vector(offset)),mass="0",contype="0",conaffinity="0")
+        for i,item in enumerate(contacts[group]):
+            add(body,"geom",name=f"{group}_{i}",type="box",size=vec(item["half_size"]),
+                pos=vec(item["pos"]),**response)
+
+    def disc(body,name,pos,radius,height):
+        add(body,"geom",name=name,type="cylinder",pos=vec(pos),size=vec((radius,height/2)),**response)
+
+    def capsule(body,name,p,q,radius):
+        add(body,"geom",name=name,type="capsule",fromto=vec((*p,*q)),size=str(radius),**response)
+
+    def prism(name,points,z0,z1):
+        vertices=[v for level in (z0,z1) for px,py in points for v in (px,py,level)]
+        add(asset,"mesh",name=name,vertex=vec(vertices))
+
+    def repeat(body,name,n,pos):
+        for i in range(n):
+            add(body,"geom",name=f"{name}_{i}",type="mesh",mesh=name,
+                pos=vec(pos),euler=vec((0,0,math.tau*i/n)),**response)
+
+    # Separate lid roof and hollow skirt allow the actual cover to lift clear
+    # of the knob and bails before withdrawal through the front opening.
+    disc(cover,"lid",(0,0,.013),.061,.002)
+    capsule(cover,"grip",(-.015,0,.016),(.015,0,.016),.0025)
+    for body,name,n,inner,outer,z0,z1 in [
+            (cover,"skirt",24,.059,.061,-.014,.012),
+            (pan,"wall",12,.00355,.0039,.00045,.00375)]:
+        angle=math.pi/n
+        prism(name,[(r,sign*r*math.tan(angle)) for r in (inner,outer*math.cos(angle))
+                    for sign in (-1,1)],z0,z1)
+        repeat(body,name,n,(0,0,0))
+    disc(pan,"pan_base",(0,0,.000225),.0039,.00045)
+    wire=[(-.0038,0,.003),(-.0038,0,.009),(0,0,.013),(.0038,0,.009),(.0038,0,.003)]
+    for i,(p,q) in enumerate(zip(wire,wire[1:])):
+        capsule(pan,f"bail_{i}",p,q,.00025)
+
+    disc(fixed,"spindle",(U,V,.0275),.028,.017)
+    disc(fixed,"holder",(U,V,.0385),.065,.005)
+    disc(fixed,"well_floor",(U,V,.042),.055,.002)
+    disc(fixed,"tray_core",(U,V,.0445),.040,.003)
+    disc(fixed,"knob",(U,V,.0535),.014,.015)
+    # Split one 14.4-degree sector around its pan hole; replicate around the
+    # disk. A single convex tray mesh would block all 25 pockets.
+    slope=math.tan(math.pi/25)
+    profile=[(.040,0.)]+[(.047-.0051*math.cos(i*math.pi/6),.0051*math.sin(i*math.pi/6))
+                         for i in range(7)]+[(.055*math.cos(math.pi/25),0.)]
+    for i,((r0,w0),(r1,w1)) in enumerate(zip(profile,profile[1:])):
+        for side in (-1,1):
+            name=f"rim_{i}_{side}"
+            prism(name,[(side*w0,-r0),(side*slope*r0,-r0),
+                        (side*slope*r1,-r1),(side*w1,-r1)],0,.003)
+            repeat(fixed,name,25,(U,V,.043))
+    for i,pos in enumerate(wells):
+        add(fixed,"site",name=f"well_{i}",pos=vec(pos),size=".0005",rgba="0 0 0 0")
+    for body,name,pos in [(pan,"bail_top",(0,0,.013)),(cover,"cover_grip",(0,0,.016))]:
+        add(body,"site",name=name,pos=vec(pos),size=".0005",rgba="0 0 0 0")
+    capsule(fixed,"hanger",(X,Y,.079),(X,Y,.103),.00055)
+    disc(fixed,"hanger_tube",(X,Y,.114),.0034,.022)
+    add(fixed,"geom",name="display",type="box",pos=vec(face),size=".077 .0425 .0002",
+        euler=vec(rot),**response)
+    path=HUB_EXPORT_DIR/"tga_analyzer.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,cover_joint="cover_free",cover_site="cover_grip",
+                pan_joint="pan_free",pan_site="bail_top",support_site="well_0",
+                tray_sites=[f"well_{i}" for i in range(25)],
+                initial_state="covered_pan_in_front_well_furnace_lowered",
+                scope="Cold loading only. Carousel fixed at installed index. No punch, heating or weighing.")
+
+
 contract={
-    "schema":"sciencegym.tga.geometry_study.v1","device_type":"tga_analyzer",
+    "schema":"sciencegym.tga.articulation.v1","device_type":"tga_analyzer",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[.56,.56,.61],
     "dimension_scope":"Main instrument only. External heat exchanger excluded. TA TGA55XX Rev L p.6.",
     "dimension_status":"official_envelope_only",
     "estimated_features":"Cover and tray clearances, pan and bail, furnace mouth, travel, panel profiles",
     "manual_source":"assets/ta_discovery_tga5500_v1/equipment_research.json",
-    "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
+    "static_submeshes":submeshes[g]+submeshes[t]+submeshes[f],
+    "removable_submeshes":{"pan":submeshes["pan"],"cover":submeshes[h]},
+    "door_mechanism":None,"sample_port_local_m":wells[0],
+    "collision_boxes_by_group_local":contacts,
     "touch_surface":{"center_m":list(face+.0002*normal),"normal":list(normal),"width_height_m":[.154,.085]},
-    "cylinder_contacts_m":{"tray":[[U,V,.042,.055,.002],[U,V,.053,.014,.016]],
-        "cover":[[U,V,.055,.061,.028]],"pan":[[x,y,z+.001875,.0039,.00375]],
+    "cylinder_contacts_m":{"tray":[[U,V,.042,.055,.002],[U,V,.0535,.014,.015]],
+        "cover":[[U,V,.068,.061,.002]],"pan":[[x,y,z+.000225,.0039,.00045]],
         "body":[[U,V,.0385,.065,.005],[X,Y,.102,.0034,.046]]},
     "cylinder_format":"x y z radius full_height",
-    "annulus_contacts_m":{"tray":[[a,b,.0445,.0051,.0058,.003] for a,b,_ in wells]},
+    "annulus_contacts_m":{"cover":[[U,V,.054,.059,.061,.026]],"pan":[[x,y,z+.0021,.00355,.0039,.0033]]},
     "annulus_format":"x y z inner_radius outer_radius full_height",
     "tray_seats_m":wells,"occupied_zero_based":{"pan":0},
     "hanger_pan_base_m":[X,Y,.066],"furnace_vertical_travel_m":.091,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "operation_model":export_operation_model()}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

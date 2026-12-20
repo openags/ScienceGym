@@ -50,7 +50,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Thirty-one builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Thirty-two builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -85,6 +85,7 @@ Thirty-one builders export MuJoCo manipulation models alongside `articulation.js
 | MBRAUN UNIlab pro sp 1250 | Floor-mounted cabinet, two upward-turning transfer-chamber doors and bidirectional sample tray; compression screws released |
 | Veeco Savannah S200 | Manual top lid and recessed 200 mm wafer seat; service doors fixed, cold configuration |
 | TA Instruments Discovery DSC 2500 | Removable 54-position tray, sample pan and reference pan; automatic mechanisms parked |
+| TA Instruments Discovery TGA 5500 | Removable transparent cover and hanging pan, with 25 tray positions; furnace and balance arm parked |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -135,6 +136,8 @@ External fixtures loaded the Woollam, DektakXT and OCA 35 sample tables. After r
 The inVia fixture opened the guard and placed a slide under the objective; the stage carried 0.07449 N after finger withdrawal. The Phenom carrier and MiniFlex glass holder were inserted, released and enclosed, with final support loads of 1.5696 N and 0.063765 N. The ESR5000 test used the E8000140 front accessory: its removable tube cleared the holder by 17.25 mm and was returned to a 0.02438 N support load. These fixture tests do not implement safety interlocks, powered sample exchange or instrument acquisition. Phenom G6 rail dimensions rely on photographs; no G6 mechanical manual was available.
 
 The Rotavapor receiving flask and fork clamp were removed and refitted by external fixtures; final flask support was 2.362 N. The UNIlab fixture held the outer door open and moved its tray 317 mm before returning a 50 g specimen. Its model omits the gas spring and required a 78.33 N peak door force. The Savannah lid opened to 93.81° and returned; its wafer seat carried 0.53955 N after release. The DSC fixture moved a 50 mg pan from position 00 to 02 while the reference pan remained in its original seat. These are cold mechanical tests; G1 manipulation, vacuum or gas processes and calorimetry remain separate work.
+
+The TGA fixture lifted and withdrew the cover, removed an empty pan, returned it to its original slot and replaced the cover. The slot supported 1.962 mN after release, with no contact against the punch or other obstacles. The test did not use robot-held tweezers or operate the balance and furnace.
 
 ## Select matching labware in a task
 
