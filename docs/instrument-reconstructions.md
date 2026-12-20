@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Thirty-six builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Thirty-seven builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -96,6 +96,7 @@ Thirty-six builders export MuJoCo manipulation models alongside `articulation.js
 | Agilent 5900 ICP-OES with SPS 4 | Removable leftmost 60-position rack and one free 16 mm tube. The feet fit recesses in the location mat. The probe stays parked over the rinse station and the spectrometer stays closed. |
 | Agilent 1260 Infinity II LC with G7129A Vialsampler | Independent front doors, two freely removable 66-position G7129-60010 drawers and one empty 2 mL vial. The sampler stays idle. |
 | ZEISS LSM 900 on Axio Observer 7 (`confocal_microscope`) | Rearward-tilting illumination carrier and a free 76 × 26 mm slide. Mechanical stage 432016-9902-000 and mounting frame K 451341-0000-000 are already installed. The slide retainers stay parked. |
+| Opentrons OT-2 (`pipetting_station`) | Lift-up window, 11 deck slots with spring contacts and a removable Corning 3596 plate. The gantry is parked at the rear right. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -154,6 +155,8 @@ The SPS 4 loading test lowered the rack onto the mat, then lowered the tube thro
 The [G7129A manual, pp. 63–66](https://www.agilent.com/cs/library/usermanuals/public/G7129ABUser.pdf) shows drawer exchange by pulling out, lifting the front and lifting the drawer clear. The rear enters first on refitting. A force-limited test opened only the left door and extended P1 by 67.6 mm. After release into P1-A1 and push-back, the vial remained seated, with 0.63 mm of drawer travel and 0.79° of door opening remaining. Full drawer removal, latching and robot grasping were untested.
 
 The [ZEISS system diagram, p. 21](https://asset-downloads.zeiss.com/catalogs/download/mic/3a8e2b42-6dc6-45f5-9dbe-ae81a7f245b8/EN_product-info_Axio-Observer_Bio.pdf#page=21) identifies the stage and frame. In the loading test, a contact fixture held the carrier tilted back by about 31°. A separate external force lifted the slide 90 mm and returned it to the frame. Each side supported 0.0242 N after release. Frame insertion, slide clamping, G1 grasping and image acquisition were outside the test.
+
+The OT-2 test used limited external forces to hold the window open and move the [Corning 96-well plate](https://labware.opentrons.com/corning_96_wellplate_360ul_flat) from slot 1 through the front opening, then back into slot 2. After release, the deck supported 0.3924 N. The right and front contacts deflected 0.21 and 0.27 mm respectively, seating the plate against the left and rear edges. Spring mechanics are estimates. The test covered manual loading only, without G1 grasping or pipetting.
 
 ## Select matching labware in a task
 

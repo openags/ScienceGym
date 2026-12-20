@@ -4,7 +4,7 @@
   "manufacturer": "Opentrons",
   "commercial_model": "Opentrons OT-2",
   "device_type": "pipetting_station",
-  "category": "Enclosed liquid handler, appearance reference",
+  "category": "Enclosed liquid handler, manual deck loading",
   "outer_dimensions_mm": {
     "width_x": 630,
     "depth_y": 570,
@@ -26,6 +26,26 @@
     {
       "url": "https://insights.opentrons.com/hubfs/Brochures%20and%20flyers/OT-2%20Brochure%20%281%29.pdf#page=5",
       "evidence": "Manufacturer product view with open lower window, dimensions in cm."
+    },
+    {
+      "url": "https://insights.opentrons.com/hubfs/Products/OT-2/OT-2R%20User%20Manual.pdf#page=122",
+      "evidence": "Home gantry places the carriage at the back right. Offsets and parked tool envelopes are estimates."
+    },
+    {
+      "url": "https://docs.opentrons.com/ot-2/images/ot2-deck-working-area.png",
+      "evidence": "Eleven numbered deck slots with dividers, front and right registration points and a separate rear-right trash location."
+    },
+    {
+      "url": "https://pypi.org/project/opentrons-shared-data/10.2.0/",
+      "file": "opentrons_shared_data/data/deck/definitions/5/ot2_standard.json",
+      "sha256": "fb14c9de584e6eda4196daf1640c7e417638730c63bfa49858e40cfa97a7326c",
+      "evidence": "128 × 86 mm slots at 132.5 × 90.5 mm pitch, corner offset [-115.65,-68.03,0] mm. Springs register labware against the back, left and bottom faces."
+    },
+    {
+      "url": "https://labware.opentrons.com/corning_96_wellplate_360ul_flat",
+      "file": "opentrons_shared_data/data/labware/definitions/2/corning_96_wellplate_360ul_flat/1.json",
+      "sha256": "c13f112e52893e781c59ced9e6418ff10a5e2cc4b4877fd9559045f2f475558d",
+      "evidence": "Opentrons shared data 10.2.0 lists Corning 3596. Plate 127.76 × 85.47 × 14.22 mm, nominal well diameter 6.86 mm, depth 10.67 mm, pitch 9 mm and A1 centre at 14.38 × 74.24 mm."
     }
   ],
   "control_panel_and_ui": {
@@ -33,9 +53,20 @@
     "front_indicator": "Circular blue light, no assigned button action",
     "power": "Side switch represented in outline only"
   },
+  "estimated_mechanics": {
+    "window_mass_kg": 0.75,
+    "hinge_friction_Nm": 0.14,
+    "hinge_damping_Nm_s_per_rad": 0.09,
+    "plate_mass_kg": 0.04,
+    "deck_sliding_friction": 0.23,
+    "spring_equivalent_stiffness_N_per_m": 260,
+    "spring_pad_mass_kg": 0.0009,
+    "spring_travel_mm": 0.8,
+    "spring_damping_N_s_per_m": 0.95
+  },
   "limitations": [
     "Frame radii, hinge location, opening angle, upper housing and glazing thickness are visual estimates.",
-    "Interior silhouettes for appearance only. No motion controller, validated sample interface or functional liquid handling.",
-    "Exterior dimensions checked in closed pose. Isolated preview only."
+    "Divider profiles, deck height and spring-pad geometry are estimated. Two compliant contacts per slot approximate the specified registration direction. The door has no simulated latch.",
+    "The installed deck, rear-right trash and homed gantry remain stationary. The plate is free to move. Collision uses its handling envelope, with well locations for geometric reference only. No cleaning disassembly, powered axes, liquid handling or pipetting."
   ]
 }

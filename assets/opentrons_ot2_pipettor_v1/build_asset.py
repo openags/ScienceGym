@@ -1,4 +1,4 @@
-"""Build the OT-2 enclosure as an isolated, metre-scale visual reference in Blender."""
+"""Build the OT-2 enclosure and passive deck interfaces in metres."""
 from __future__ import annotations
 
 import json
@@ -356,33 +356,46 @@ for i in range(5):
 for i, z in enumerate((-.111,-.140,-.174)):
     box("connection_outline",(.003,.015,.014),(-.308,.274,z),DARK)
 
-# Passive visual silhouettes only. No calibrated instrument motion, dosing or sample handling.
+# OT-2 Standard Deck v5 (mm converted to m). Axes point right and back.
+# The defined corner offset is relative to slot 1, not the machine centre.
+DECK_Z=-.260
+slots={str(j*3+i+1):(-.1965+.1325*i+.064,-.21457+.0905*j+.043,DECK_Z)
+       for j in range(4) for i in range(3)}
+seats=[]
+def seat(name,pos,size):
+    seats.append((name,pos,size))
+    box(name,size,pos,SLATE,.00025)
+
 box("work_surface",(.495,.455,.010),(0,-.008,-.265),SHELL)
-for j in range(4):
-    for i in range(3):
-        x, y = (i-1)*.148, (j-1.5)*.104
-        if (i,j)==(2,3):
-            box("bin_shell",(.14,.10,.096),(x,y,-.211),SHELL,.007)
-            box("bin_lip",(.15,.11,.012),(x,y,-.161),INSET,.003)
-            box("bin_shadow",(.136,.096,.001),(x,y,-.154),DARK)
-            continue
-        box("deck_outline",(.136,.092,.003),(x,y,-.259),SLATE)
-        box("deck_recess",(.128,.085,.001),(x,y,-.257),SHELL)
-        for sx in (-1,1):
-            for sy in (-1,1):
-                box("corner_tab",(.013,.004,.004),(x+sx*.058,y+sy*.045,-.255),SLATE)
+for name,(x,y,z) in slots.items():
+    if name=="12":
+        box("bin_shell",(.126,.085,.096),(x,y,z+.048),SHELL,.007)
+        box("bin_lip",(.131,.089,.012),(x,y,z+.099),INSET,.003)
+        box("bin_shadow",(.118,.079,.001),(x,y,z+.1055),DARK)
+        continue
+    # Shared boundaries separate adjacent slots. The front and right
+    # registration contacts are compliant in MJCF.
+    seat(name+"_left",(x-.06625,y+.005,z+.002),(.0045,.056,.004))
+    seat(name+"_back",(x-.006,y+.04525,z+.002),(.100,.0045,.004))
+    if name in ("3","6","9","11"):
+        seat(name+"_right",(x+.06625,y+.005,z+.002),(.0045,.056,.004))
+    if name in ("1","2","3"):
+        seat(name+"_front",(x-.006,y-.04525,z+.002),(.100,.0045,.004))
+    add_label("slot_number",name,(x,y,z+.00003),.024,SLATE,STATIC_ROOT,rot=(0,0,0),extrude=.00001)
+
+# Home gantry is at the rear right. Tool envelopes and offsets are estimates.
 for x in (-.224,.224):
     box("overhead_track",(.040,.47,.066),(x,0,.216),SLATE,.004)
     box("track_inset",(.017,.465,.005),(x,0,.183),INSET)
-box("cross_beam",(.465,.092,.110),(0,-.022,.204),SHELL,.006)
-box("beam_reveal",(.456,.006,.020),(0,-.070,.220),INSET)
-box("carriage_casing",(.122,.103,.310),(.027,-.118,.123),SHELL,.008)
-box("carriage_cap",(.109,.007,.288),(.027,-.171,.128),SHELL,.003)
-for x in (-.002,.056):
-    box("tool_silhouette",(.041,.043,.039),(x,-.130,-.049),INSET,.005)
-    add_cyl("tool_lower",.008,.032,(x,-.130,-.081),DARK,STATIC_ROOT)
-for radius, y, mat in [(.034,-.175,INSET),(.026,-.1758,SHELL),(.011,-.1766,BLUE)]:
-    add_cyl("roundel",radius,.001,(.027,y,.027),mat,STATIC_ROOT,rot=FRONT)
+box("cross_beam",(.465,.092,.110),(0,.201,.204),SHELL,.006)
+box("beam_reveal",(.456,.006,.020),(0,.153,.220),INSET)
+box("carriage_casing",(.122,.103,.310),(.143,.103,.123),SHELL,.008)
+box("carriage_cap",(.109,.007,.288),(.143,.05,.128),SHELL,.003)
+for x in (.114,.172):
+    box("tool_silhouette",(.041,.043,.039),(x,.091,-.049),INSET,.005)
+    add_cyl("tool_lower",.008,.032,(x,.091,-.081),DARK,STATIC_ROOT)
+for radius, y, mat in [(.034,.046,INSET),(.026,.0452,SHELL),(.011,.0444,BLUE)]:
+    add_cyl("roundel",radius,.001,(.143,y,.027),mat,STATIC_ROOT,rot=FRONT)
 bpy.context.view_layer.update()
 
 def collect_subtree_objects(parent_obj: bpy.types.Object) -> list[bpy.types.Object]:
@@ -519,7 +532,7 @@ def barrier(name, center, dims):
     boxes.append(dict(name=name,pos=center,half_size=[v/2 for v in dims]))
 
 
-barrier('floor',(0,0,-.288),(.526,.546,.055))
+barrier('floor',(0,0,-.293),(.526,.546,.044))
 barrier('rear',(0,.270,.012),(.526,.004,.565))
 barrier('roof',(0,0,.323),(.530,.47,.004))
 barrier('fixed_front',(0,-.274,.151),(.525,.004,.252))
@@ -527,13 +540,129 @@ barrier('header',(0,-.246,.301),(.533,.054,.053))
 for x in (-.289,.289):
     barrier(f'wall_{x}',(x,0,.005),(.052,.564,.650))
 
+# Corning 3596, Opentrons labware definition v1. Positions are measured
+# from the lower left of the footprint. The contact shape is its outer skirt.
+plate_size=(.12776,.08547,.01422)
+well_positions={f"{chr(65+r)}{col+1}":(.01438+.009*col-.06388,.07424-.009*r-.042735)
+                for r in range(8) for col in range(12)}
+sx,sy,sz=slots["1"]
+plate_origin=(sx-.00012,sy+.000265,sz+.00711)
+plate_root=make_empty("Corning_3596",plate_origin,parent=ROOT_OBJ)
+plate_mat=make_material("polystyrene",(.78,.84,.88),alpha=.73,roughness=.24)
+plate=box("flat_bottom_96",plate_size,(0,0,0),plate_mat,bevel=0,parent=plate_root)
+holes=bmesh.new()
+from mathutils import Matrix
+for x,y in well_positions.values():
+    bmesh.ops.create_cone(holes,cap_ends=True,segments=24,radius1=.00343,radius2=.00343,
+                          depth=.012,matrix=Matrix.Translation((x,y,.00244)))
+mesh=bpy.data.meshes.new("well_cutters")
+holes.to_mesh(mesh)
+holes.free()
+cutter=_bind("well_cutters",mesh,(0,0,0),plate_mat,plate_root)
+mod=plate.modifiers.new("Wells","BOOLEAN")
+mod.operation="DIFFERENCE"
+mod.object=cutter
+bpy.context.view_layer.objects.active=plate
+bpy.ops.object.modifier_apply(modifier=mod.name)
+bpy.data.objects.remove(cutter,do_unlink=True)
+bpy.data.meshes.remove(mesh)
+bpy.context.view_layer.update()
+plate_meshes,_,_=export_subtree_to_mujoco_objs(plate_root,"corning_3596",1.0)
+
+
+def export_operation():
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{x:.11g}" for x in values)
+
+    root=ET.Element("mujoco",model="ot2")
+    ET.SubElement(root,"compiler",angle="radian")
+    ET.SubElement(root,"option",integrator="implicitfast",timestep=".0002")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    base=ET.SubElement(world,"body",name="enclosure")
+
+    def visual(body,meshes):
+        for part in meshes:
+            p=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=p.stem,file=p.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=p.stem,rgba=vec(part["rgba"]),
+                          group="2",mass="0",contype="0",conaffinity="0")
+
+    def contact(body,name,pos,half):
+        ET.SubElement(body,"geom",name=name,type="box",size=vec(half),pos=vec(pos),
+                      group="3",rgba="0 0 0 0",friction=".23 .0002 .00001",
+                      solref=".001 1",solimp=".995 .999 .00005")
+
+    visual(base,static)
+    for block in boxes:
+        contact(base,block["name"],block["pos"],block["half_size"])
+    for name,pos,dims in seats:
+        contact(base,name,pos,[x/2 for x in dims])
+    contact(base,"deck",(0,-.008,DECK_Z-.005),(.2475,.2275,.005))
+    x,y,z=slots["12"]
+    contact(base,"trash_body",(x,y,z+.048),(.063,.0425,.048))
+    contact(base,"trash_lip",(x,y,z+.099),(.0655,.0445,.006))
+    contact(base,"parked_head",(.143,.103,.123),(.061,.052,.155))
+    for i,x in enumerate((.114,.172)):
+        contact(base,f"parked_tool_{i}",(x,.091,-.0645),(.0205,.0215,.0325))
+    panel=ET.SubElement(base,"body",name="window",pos=vec(DOOR_ZERO))
+    ET.SubElement(panel,"joint",name="door_angle",type="hinge",axis="-1 0 0",
+                  limited="true",range=vec((0,math.pi/2)),damping=".09",frictionloss=".14")
+    ET.SubElement(panel,"inertial",mass=".75",pos="0 .005 -.148",
+                  diaginertia=".0054 .0226 .0173")
+    visual(panel,moving)
+    contact(panel,"window_panel",(0,.005,-.148),(.2625,.002,.1455))
+    contact(panel,"window_lip",(0,.0005,-.286),(.033,.0045,.006))
+    ET.SubElement(panel,"site",name="pull_edge",pos="0 -.004 -.286",size=".002",group="4")
+
+    for name,(x,y,z) in slots.items():
+        if name=="12":
+            continue
+        ET.SubElement(base,"site",name="slot_"+name,pos=vec((x,y,z)),size=".001",group="4")
+        # Deck v5 specifies back-left-bottom registration. These two rounded
+        # contact patches approximate the front and right spring contacts.
+        for edge,axis,pos in (("right",(1,0,0),(x+.06555,y-.030,z+.002)),
+                              ("front",(0,-1,0),(x+.051,y-.0442,z+.002))):
+            # Slot 1 starts populated. Preload the contacts against the
+            # actual Corning footprint registered to the rear left corner.
+            shift=(.00021 if edge=="right" else .00027) if name=="1" else 0.
+            pos=tuple(q+shift*a for q,a in zip(pos,axis))
+            key=f"slot_{name}_{edge}_spring"
+            tab=ET.SubElement(base,"body",name=key,pos=vec(pos))
+            ET.SubElement(tab,"joint",type="slide",axis=vec(axis),name=key+"_slide",
+                          range=vec((-shift,.0008-shift)),limited="true",
+                          springref=str(-shift),stiffness="260",damping=".95")
+            ET.SubElement(tab,"geom",name=key+"_pad",type="sphere",size=".002",mass=".0009",
+                          rgba=".33 .35 .38 1",friction=".16 .0002 .00001",solref=".001 1",
+                          solimp=".995 .999 .00005")
+
+    body=ET.SubElement(world,"body",name="corning_3596",pos=vec(plate_origin))
+    ET.SubElement(body,"freejoint",name="plate_free")
+    ET.SubElement(body,"inertial",mass=".04",pos="0 0 0",diaginertia=".000025 .000055 .000079")
+    visual(body,plate_meshes)
+    contact(body,"plate_skirt",(0,0,0),[x/2 for x in plate_size])
+    for name,(x,y) in well_positions.items():
+        ET.SubElement(body,"site",name="well_"+name,pos=vec((x,y,.00711)),size=".0004",group="4")
+    path=MUJOCO_DIR/"pipetting_station.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,lid_joint="door_angle",plate_joint="plate_free",
+                labware="corning_96_wellplate_360ul_flat/1",well_sites=["well_"+k for k in well_positions],
+                slot_sites=[f"slot_{n}" for n in range(1,12)],sample_port_local_m=slots["2"],
+                support_site="slot_2",insertion_axis=[0,0,-1],
+                initial_state="Window closed. Corning 3596 seated in slot 1. Gantry parked rear right.",
+                scope="Manual plate handling on an installed deck. Well landmarks only. No pipetting.")
+
+
 doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='pipetting_station',
            commercial_model='Opentrons OT-2',manual_source='assets/opentrons_ot2_pipettor_v1/equipment_research.json',
            coordinate_frame='metres, Z up, front -Y',real_dimensions_m=DIMS,
            target_size_m=DIMS,normalized_size_m=DIMS,normalization_scale=1.0,
            closed_mesh_extents_m=size,front_axis=[0,-1,0],up_axis=[0,0,1],bottom_z_local_m=-.330,
            static_submeshes=static,collision_boxes_local=boxes,buttons_local_m={},
-           scope='Exterior appearance and hinged window only. No functional instrument or sample port.',
+           operation_model=export_operation(),scope='Installed deck, manual door and labware handling only.',
            door_mechanism=dict(kind='hinge',joint_axis=[-1,0,0],joint_range=[0,math.pi/2],
                                origin_local_m=DOOR_ZERO,handle_closed_local_m=[0,-.283,-.263],
                                contact_type='lower window edge',submeshes=moving))
