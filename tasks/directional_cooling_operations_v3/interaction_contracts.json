@@ -743,16 +743,73 @@
     },
     {
       "id": "ambient_mount",
-      "target_role": "ambient RTD, shield and mast",
-      "contact_region": "RTD sheath/support and shield/mast clamps",
-      "tool_role": "probe gripper and clamp driver",
-      "support_transition": "probe stand -> ventilated shield on retained mast",
+      "target_role": "Omega P-L air probe, ventilated shield and mast",
+      "contact_region": "tail grip, hex shoulder and sliding support fork",
+      "tool_role": "probe gripper and fork pusher",
+      "support_transition": "held tail -> fork under hex shoulder -> held tail on retrieval",
       "preserve": "Exposed element remains shaded with airflow; support and height are observed",
-      "recovery": "Retain probe, correct mast/shield attachment and recheck exposure",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Ambient RTD, ventilated shield and mast/fixture are absent.",
-      "execution_qualified": false
+      "recovery": "Retain probe, correct fork seating and recheck vent clearance",
+      "asset_variants": [
+        {
+          "root_id": "AMBIENT_RTD",
+          "part_ids": [
+            "AMBIENT_RTD__sheath",
+            "AMBIENT_RTD__vented_tip",
+            "AMBIENT_RTD__tip_end",
+            "AMBIENT_RTD__thread_envelope",
+            "AMBIENT_RTD__hex_shoulder",
+            "AMBIENT_RTD__tail_grip"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "AMBIENT_SHIELD",
+          "part_ids": [
+            "AMBIENT_SHIELD__mast",
+            "AMBIENT_SHIELD__shield_clamp",
+            "AMBIENT_SHIELD__lower_plate",
+            "AMBIENT_SHIELD__roof",
+            "AMBIENT_SHIELD__rod_0",
+            "AMBIENT_SHIELD__rod_1",
+            "AMBIENT_SHIELD__rod_2",
+            "AMBIENT_SHIELD__louver_0",
+            "AMBIENT_SHIELD__louver_1",
+            "AMBIENT_SHIELD__louver_2",
+            "AMBIENT_SHIELD__louver_3",
+            "AMBIENT_SHIELD__louver_4",
+            "AMBIENT_SHIELD__louver_5"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "AMBIENT_FIXTURE",
+          "part_ids": [
+            "AMBIENT_FIXTURE__support_fork",
+            "AMBIENT_FIXTURE__guide",
+            "AMBIENT_FIXTURE__guide_post_-1",
+            "AMBIENT_FIXTURE__guide_post_1"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.",
+      "execution_qualified": false,
+      "air_probe": {
+        "equipment_id": "AMB_RTD",
+        "sensing_height_m": 1.524,
+        "height_basis": "SI Note 4 p. 15, approximately five feet",
+        "diameter_m": 0.00635,
+        "probe_length_m": 0.1524,
+        "source_ids": [
+          "OMEGA_PL",
+          "OMEGA_PL_ORDER"
+        ],
+        "support": "AMBIENT_FIXTURE__support_fork",
+        "grip": "AMBIENT_RTD__tail_grip",
+        "mounting_basis": "inferred_selection",
+        "thread_engaged": false
+      }
     },
     {
       "id": "weather_mount",

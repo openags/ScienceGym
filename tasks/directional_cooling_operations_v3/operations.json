@@ -3793,7 +3793,7 @@
       "location_id": "WS_OUTDOOR",
       "kind": "hands_on",
       "operator_actions": [
-        "Mount the exposed-element ambient RTD inside the ventilated radiation shield",
+        "Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release",
         "Inspect and connect the HOBO U30 weather-station sensors and power",
         "Mount and level the EKO STR-32G and connect MS-56 and MS-402 on its sensor supports",
         "Check tracker location/time configuration and initiate its automatic sun tracking",
@@ -3846,20 +3846,20 @@
         {
           "id": "ENV_SETUP.01",
           "capability": "manipulation",
-          "action": "Mount the exposed-element ambient RTD inside the ventilated radiation shield",
-          "completion_observation": "The sensing element is shaded with airflow and positioned about five feet above ground",
+          "action": "Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release",
+          "completion_observation": "The supported P-L probe has an unobstructed vented tip inside the shield about five feet above ground",
           "basis": "reconstruction_inference",
           "inference_id": "INF_ENV_SETUP",
           "interaction": {
             "interface_id": "ambient_mount",
-            "target_role": "ambient RTD, shield and mast",
-            "contact_region": "RTD sheath/support and shield/mast clamps",
-            "tool_role": "probe gripper and clamp driver",
-            "support_transition": "probe stand -> ventilated shield on retained mast",
+            "target_role": "Omega P-L air probe, ventilated shield and mast",
+            "contact_region": "tail grip, hex shoulder and sliding support fork",
+            "tool_role": "probe gripper and fork pusher",
+            "support_transition": "held tail -> fork under hex shoulder -> held tail on retrieval",
             "preserve": "Exposed element remains shaded with airflow; support and height are observed",
-            "recovery": "Retain probe, correct mast/shield attachment and recheck exposure",
+            "recovery": "Retain probe, correct fork seating and recheck vent clearance",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "The sensing element is shaded with airflow and positioned about five feet above ground"
+            "completion_evidence": "The supported P-L probe has an unobstructed vented tip inside the shield about five feet above ground"
           }
         },
         {
@@ -6551,7 +6551,7 @@
       "kind": "hands_on",
       "operator_actions": [
         "Disconnect accessible isolated leads at the identified terminals and coil them",
-        "Support each sample or assembly before releasing its station retainers",
+        "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
         "Inspect the unloaded object and the vacated fixture"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -6612,8 +6612,8 @@
         {
           "id": "UNMOUNT.02",
           "capability": "manipulation",
-          "action": "Support each sample or assembly before releasing its station retainers",
-          "completion_observation": "The object transfers to a carrier rather than becoming unsupported",
+          "action": "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear",
+          "completion_observation": "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper",
           "basis": "reconstruction_inference",
           "inference_id": "INF_UNMOUNT",
           "interaction": {
@@ -6625,7 +6625,7 @@
             "preserve": "Do not lift by film, optical face, track or sensor lead",
             "recovery": "Reseat on last observed support before retrying the latch or grasp",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "The object transfers to a carrier rather than becoming unsupported"
+            "completion_evidence": "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper"
           }
         },
         {

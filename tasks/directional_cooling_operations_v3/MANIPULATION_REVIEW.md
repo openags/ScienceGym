@@ -1167,13 +1167,13 @@ Station: `WS_OUTDOOR`. Prerequisites: PLAN.
 
 Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8; E_SOLAR: Methods: Solar DNI and diffuse measurement.
 
-- **ENV_SETUP.01 · manipulation** — Mount the exposed-element ambient RTD inside the ventilated radiation shield
+- **ENV_SETUP.01 · manipulation** — Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release
   Basis: `reconstruction_inference` · `INF_ENV_SETUP`.
-  Completion observation: The sensing element is shaded with airflow and positioned about five feet above ground
-  Contact: RTD sheath/support and shield/mast clamps. Tool: probe gripper and clamp driver.
-  Support: probe stand -> ventilated shield on retained mast.
+  Completion observation: The supported P-L probe has an unobstructed vented tip inside the shield about five feet above ground
+  Contact: tail grip, hex shoulder and sliding support fork. Tool: probe gripper and fork pusher.
+  Support: held tail -> fork under hex shoulder -> held tail on retrieval.
   Preserve: Exposed element remains shaded with airflow; support and height are observed.
-  Recovery: Retain probe, correct mast/shield attachment and recheck exposure.
+  Recovery: Retain probe, correct fork seating and recheck vent clearance.
 - **ENV_SETUP.02 · manipulation** — Inspect and connect the HOBO U30 weather-station sensors and power
   Basis: `reconstruction_inference` · `INF_ENV_SETUP`.
   Completion observation: GHI, humidity and weather temperature channels have known identities
@@ -1212,7 +1212,7 @@ Evidence: E_ENV: Note 4, p15; Note 7, p20; Figure 7, p8; E_SOLAR: Methods: Solar
 **Unresolved interaction geometry:**
 
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
-- `ambient_mount`: Ambient RTD, ventilated shield and mast/fixture are absent.
+- `ambient_mount`: The bottom-entry fork is a reconstruction fixture. The 1/4 NPT envelope is not a threaded connection. Lead routing, radiation shielding, airflow and sensing performance remain unverified.
 - `daq_box`: Reflective enclosure, cable exits, mounting and strain relief are absent.
 - `solar_mount`: MS-56/MS-402 sensor bodies, mounts and qualified tracker joints are absent.
 - `weather_mount`: HOBO variant, sensor mounts and logger connectors are absent.
@@ -1976,9 +1976,9 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
   Support: outputs off; heater and leads independently supported.
   Preserve: Sense at heater nodes, not supply; keep white/black loops distinct.
   Recovery: Verify output off, identify and correct the affected node then repeat continuity checks.
-- **UNMOUNT.02 · manipulation** — Support each sample or assembly before releasing its station retainers
+- **UNMOUNT.02 · manipulation** — Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear
   Basis: `reconstruction_inference` · `INF_UNMOUNT`.
-  Completion observation: The object transfers to a carrier rather than becoming unsupported
+  Completion observation: Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper
   Contact: carrier structural handles and dock latch. Tool: parallel gripper and dock latch tool.
   Support: source support -> closed carrier -> destination support.
   Preserve: Do not lift by film, optical face, track or sensor lead.

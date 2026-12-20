@@ -15,6 +15,8 @@ VIEWS=[
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
  ('keithley_2000',['KEITHLEY_2000'],(1.04,.10,.38),(.92,.672,.035),.295),
  ('polarizer',['HARRICK_PWG_U1R'],(1.15,1.41,.113),(1.20,1.696,.042),.126),
+ ('ambient_mount',['AMBIENT_RTD','AMBIENT_SHIELD','AMBIENT_FIXTURE'],(2.45,.50,1.30),(1.962,1.54,1.465),.46),
+ ('ambient_probe',['AMBIENT_RTD','AMBIENT_FIXTURE'],(2.15,1.08,1.44),(1.925,1.54,1.43),.31),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
  ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),

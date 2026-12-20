@@ -124,6 +124,18 @@ def validate():
     check(polarizer['root']=='HARRICK_PWG_U1R' and polarizer['aperture_axis_open']
           and abs(polarizer['clear_aperture_m']-ring['clear_aperture_mm']/1000)<1e-5
           and 0<polarizer['ring_exposed_m']<math.inf, 'missing polarizer opening or ring exposure')
+    air=next(i['air_probe'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='ambient_mount')
+    probes={e['id']:e for e in planner.read('resources')['equipment']}
+    check(air['equipment_id']=='AMB_RTD' and probes['AMB_RTD']['identity']=='Omega P-L-A-1/4-6-1/4-T-6'
+          and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
+          and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
+          'air probe identity or mechanical support differs from the selected fixture')
+    probe=ray_receipt['ambient_probe_check']
+    check([probe[k] for k in ('root','shield','fixture')]==probes['AMB_RTD']['scene_roots']
+          and probe['open_core'] and probe['vent_count']>0 and probe['supported']
+          and abs(probe['shoulder_gap_m'])<1e-5, 'unsupported or obstructed ambient probe')
+    for key,target in [('sensing_height_m',1.524),('diameter_m',.00635),('probe_length_m',.1524)]:
+        check(air[key]==target and abs(probe[key]-target)<1e-5,'ambient probe geometry mismatch '+key)
     lids=ray_receipt['metal_lid_checks']
     check(len(lids)==2 and {r['root'] for r in lids}=={'COOLER_WHITE','COOLER_BLACK'},'missing paired lids')
     for r in lids:

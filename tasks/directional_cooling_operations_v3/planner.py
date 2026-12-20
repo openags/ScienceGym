@@ -18,6 +18,15 @@ def read(name):return json.loads((HERE/(name+'.json')).read_bytes())
 ANGLES_DEG=(12,30,40,50,60,70,80)
 ANGULAR_WITNESSES=('W_white','W_black')
 SPHERE_STATIONS={'WS_UVVIS':'UVVIS','WS_FTIR':'FTIR'}
+AIR_GRIP='AMBIENT_RTD__tail_grip'
+AIR_FORK='AMBIENT_FIXTURE__support_fork'
+
+
+def ambient_action(action):
+    record=dict(probe='AMB_RTD',action=action)
+    if action in ('install','remove'):
+        record['supports']=[AIR_GRIP,AIR_FORK] if action=='install' else [AIR_FORK,AIR_GRIP]
+    return record
 
 
 def required_steps(op,payload):
@@ -216,10 +225,14 @@ def compile_reference(order):
          angular_groups=[dict(witness_id=wid,angle_deg=angle)
                          for wid in ANGULAR_WITNESSES for angle in ANGLES_DEG])
     leaf='ENVIRONMENT';session='environment_setup'
-    emit('ENV_SETUP');emit('SYNC');emit('ENV_LOG',stream='weather_solar_ambient',weather_cadence_s=300,other_cadences='required_inputs')
+    emit('ENV_SETUP',ambient=ambient_action('install'));emit('SYNC')
+    emit('ENV_LOG',ambient=ambient_action('log'),stream='weather_solar_ambient',weather_cadence_s=300,other_cadences='required_inputs')
 
     def outdoor_start(ids,night=False,fixed=False):
-        for oid in ('SITE_SETUP','ENV_SETUP','SYNC','ENV_LOG'):emit(oid,ids)
+        emit('SITE_SETUP',ids)
+        emit('ENV_SETUP',ids,ambient=ambient_action('inspect'))
+        emit('SYNC',ids)
+        emit('ENV_LOG',ids,ambient=ambient_action('log'))
         if fixed:emit('BAND_CHECK',ids)
         emit('LID_BASELINE',ids,duration_s=300,within_session_interval=session,
              timing_basis=lid_basis(leaf),lid_transfers=[lid_transfer(i,False) for i in ids])
@@ -228,8 +241,12 @@ def compile_reference(order):
             emit('TRACK_ADJUST',ids,scope='within_acquisition',iterations=order['tracking_occurrences_per_day_session'],
                  timing='fixture count only; event-driven times require qualified solar schedule')
 
-    def close_session(ids):
-        emit('STOP_SAFE',ids,station='WS_OUTDOOR');emit('UNMOUNT',ids,station='WS_OUTDOOR')
+    def close_session(ids,end_ambient=False):
+        stop=emit('STOP_SAFE',ids,station='WS_OUTDOOR')
+        unload=emit('UNMOUNT',ids,station='WS_OUTDOOR')
+        if end_ambient:
+            stop['ambient']=ambient_action('stop')
+            unload['ambient']=ambient_action('remove')
 
     leaf='TRACKED_STAGNATION';session='tracked_stagnation'
     outdoor_start(['white','black']);emit('STAG_LOG',['white','black'],duration_s=14400,baseline_included=True);close_session(['white','black'])
@@ -251,7 +268,7 @@ def compile_reference(order):
         session=leaf.lower();outdoor_start(['white'],night=night)
         emit('MAP_CONDITION',['white'],condition=leaf)
         emit('MAP_LOG',['white'],duration_s=3600,baseline_included=True,sensor_ids=['TC_W']+['TC_MAP_%d'%i for i in range(1,7)])
-        emit('MAP_SUMMARY',condition=leaf);close_session(['white'])
+        emit('MAP_SUMMARY',condition=leaf);close_session(['white'],end_ambient=leaf=='MAP_HAZY_NOON')
     session='campaign_closeout'
     emit('COMPARE')
     for pid in list(states):
@@ -271,6 +288,8 @@ def verify_plan(plan):
     lid_roots=next(i['device_roots'] for i in read('interaction_contracts')['interfaces'] if i['id']=='metal_lids')
     lid_stands={r+'__baseline_lid':r+'__lid_stand' for r in lid_roots.values()}
     lid_supports=lid_stands.copy()
+    air_support=AIR_GRIP
+    ambient_active=False
     repeats=plan['input']['optical_repeats']
     require(type(repeats) is int and repeats>0,'empty or invalid optical repeat count')
     expected={
@@ -287,6 +306,31 @@ def verify_plan(plan):
         require(event.get('required_step_ids')==required_steps(ops[oid],event['payload_ids']), 'omitted, duplicated or reordered step obligations')
         require(event.get('required_iteration_contracts')==ops[oid].get('iteration_contracts',[]), 'missing or changed manual iteration scope')
         require(event.get('attempts')==[],'plan includes fabricated attempts')
+        # The air probe belongs to a separate stream. Ordinary sample shutdown
+        # and removal leave this stream and its support untouched.
+        if oid in ('ENV_SETUP','ENV_LOG') or 'ambient' in event:
+            air=event.get('ambient',{})
+            require(event['station_id']=='WS_OUTDOOR' and air.get('probe')=='AMB_RTD',
+                    'outdoor stream requires the P-L air probe')
+            action=air.get('action')
+            if oid=='ENV_SETUP' and action=='install':
+                require(not ambient_active and air_support==AIR_GRIP
+                        and air.get('supports')==[AIR_GRIP,AIR_FORK],'invalid air probe installation')
+                air_support=AIR_FORK
+            elif oid=='UNMOUNT' and action=='remove':
+                require(not ambient_active and air_support==AIR_FORK
+                        and air.get('supports')==[AIR_FORK,AIR_GRIP],'air probe still active or lacks handover')
+                air_support=AIR_GRIP
+            else:
+                require(air_support==AIR_FORK and 'supports' not in air,'air probe not retained on its fork')
+                if oid=='ENV_LOG' and action=='log':
+                    ambient_active=True
+                elif oid=='STOP_SAFE' and action=='stop' and ambient_active:
+                    ambient_active=False
+                else:
+                    require(oid=='ENV_SETUP' and action=='inspect','incorrect air probe operation')
+        if oid in ('LID_BASELINE','STAG_LOG','PID_STEP','MAP_LOG'):
+            require(ambient_active,'outdoor measurement lacks a live ambient stream')
         if oid in ('LID_BASELINE','LID_REMOVE','STAG_LOG','MAP_LOG','POWER_BASELINE'):
             session=(event['branch_id'],event['session_id'])
             devices={'white'} if session[0].startswith('MAP_') else {'white','black'}
@@ -383,6 +427,7 @@ def verify_plan(plan):
     require(seen=={o['id'] for o in read('operations')['operations']},'operation omitted from walkthrough')
     require(not mounted,'optical station still occupied')
     require(not covered and lid_supports==lid_stands,'lid left off its stand')
+    require(not ambient_active and air_support==AIR_GRIP,'ambient stream not stopped or air probe not retrieved')
     require(summaries==set(acquired),'missing optical summary')
     maps=[e['branch_id'] for e in plan['occurrences'] if e['operation_id']=='MAP_LOG']
     require(sorted(maps)==sorted(['MAP_CLEAR_DAY','MAP_CLEAR_NIGHT','MAP_HAZY_NOON']),'missing or duplicated map condition')

@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 852 named parts across 13 assemblies.
+The current Blender build contains 875 named parts across 16 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -19,8 +19,8 @@ beside the repository. To change the parent folder, set
 `SCIENCEGYM_ASSET_BUILD_ROOT` before building and validating the v3 task.
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
-MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`
-and `geometry/baseline_lids.xml`.
+MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
+`geometry/baseline_lids.xml` and `geometry/ambient_probe.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -30,6 +30,29 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Ambient air probe inside a ventilated radiation shield](../../docs/instruments/cooling-ambient-mount.png)
+
+[Bhatia et al.](https://www.nature.com/articles/s41467-018-07293-9),
+Supplementary Note 4, specifies an Omega P-L-A-1/4-6-1/4-T-6 inside a
+ventilated shield about five feet above ground. The [Omega drawing, C-85](https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/rtds/P-Ultra_RTD.pdf#page=3)
+shows the perforated sheath. The model uses its nominal 6.35 mm diameter
+and 152.4 mm length, with the vented region centred at 1.524 m.
+Bottom entry and shield geometry are estimates from Supplementary Figure 3.
+The independent U-shaped fork is a reconstruction fixture under the hex
+shoulder. The 1/4 NPT fitting remains unthreaded in this setup.
+The [probe and support detail](../../docs/instruments/cooling-ambient-probe.png)
+hides the shield to show the sensing openings and removable fork.
+
+```sh
+python assets/cooling_scene_assets_v2/ambient_probe.py --exercise-probe
+```
+
+Force-limited pads grip the free probe tail and slide the fork aside.
+They withdraw and reinstall the probe, return the fork and release both.
+`evidence/ambient_probe.json` records the sensing height, support loads
+and unintended contacts. The mast is stationary. Cable forces, airflow,
+radiative performance and temperature readings are outside the test.
 
 ![Paired cooling apparatus with removable aluminium lids parked on independent stands](../../docs/instruments/cooling-baseline-lids.png)
 

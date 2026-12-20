@@ -18,6 +18,33 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.plan['counts']['operation_definitions_used'],64)
     def test_missing_coat_rejected(self):
         self.event('COAT_RUN')['coat_iterations'].pop();self.rejects()
+    def test_ambient_support_survives_ordinary_sample_removal(self):
+        events=self.plan['occurrences']
+        actions=[e['ambient']['action'] for e in events if 'ambient' in e]
+        self.assertEqual(actions.count('install'),1)
+        self.assertEqual(actions.count('remove'),1)
+        self.assertNotIn('ambient',self.event('UNMOUNT'))
+        self.event('UNMOUNT')['ambient']=planner.ambient_action('remove')
+        self.rejects()
+    def test_stopped_ambient_stream_can_be_reinstalled_before_next_session(self):
+        events=self.plan['occurrences']
+        for op,action in [('STOP_SAFE','stop'),('UNMOUNT','remove')]:
+            event=next(e for e in events if e['branch_id']=='TRACKED_STAGNATION' and e['operation_id']==op)
+            event['ambient']=planner.ambient_action(action)
+        setup=next(e for e in events if e['branch_id']=='PID_POWER' and e['operation_id']=='ENV_SETUP')
+        setup['ambient']=planner.ambient_action('install')
+        planner.verify_plan(self.plan)
+        setup['ambient']=planner.ambient_action('inspect')
+        self.rejects()
+    def test_bath_reference_cannot_substitute_for_outdoor_probe(self):
+        self.event('ENV_LOG')['ambient']['probe']='REF_RTD'
+        self.rejects()
+    def test_shoulder_must_transfer_to_grip_at_stream_close(self):
+        removal=next(e for e in self.plan['occurrences'] if e.get('ambient',{}).get('action')=='remove')
+        removal['ambient']['supports'][-1]='AMBIENT_RTD__vented_tip'
+        self.rejects()
+        del removal['ambient']
+        self.rejects()
     def test_black_lid_may_be_removed_first_and_mapping_needs_one_lid(self):
         self.event('LID_REMOVE')['lid_transfers'].reverse()
         removals=[e for e in self.plan['occurrences'] if e['operation_id']=='LID_REMOVE' and e['branch_id'].startswith('MAP_')]

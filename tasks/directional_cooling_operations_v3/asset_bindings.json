@@ -616,6 +616,29 @@
         "weather_mount"
       ],
       "part_selection": [
+        "AMBIENT_FIXTURE__guide",
+        "AMBIENT_FIXTURE__guide_post_-1",
+        "AMBIENT_FIXTURE__guide_post_1",
+        "AMBIENT_FIXTURE__support_fork",
+        "AMBIENT_RTD__hex_shoulder",
+        "AMBIENT_RTD__sheath",
+        "AMBIENT_RTD__tail_grip",
+        "AMBIENT_RTD__thread_envelope",
+        "AMBIENT_RTD__tip_end",
+        "AMBIENT_RTD__vented_tip",
+        "AMBIENT_SHIELD__louver_0",
+        "AMBIENT_SHIELD__louver_1",
+        "AMBIENT_SHIELD__louver_2",
+        "AMBIENT_SHIELD__louver_3",
+        "AMBIENT_SHIELD__louver_4",
+        "AMBIENT_SHIELD__louver_5",
+        "AMBIENT_SHIELD__lower_plate",
+        "AMBIENT_SHIELD__mast",
+        "AMBIENT_SHIELD__rod_0",
+        "AMBIENT_SHIELD__rod_1",
+        "AMBIENT_SHIELD__rod_2",
+        "AMBIENT_SHIELD__roof",
+        "AMBIENT_SHIELD__shield_clamp",
         "EKO_STR_32G__azimuth_mount",
         "EKO_STR_32G__elevation_flange_-0.145",
         "EKO_STR_32G__elevation_flange_0.145",
@@ -626,7 +649,6 @@
       "binding_status": "partial_review_links",
       "unmodeled_interface_ids": [
         "acquisition_ui",
-        "ambient_mount",
         "weather_mount"
       ],
       "robot_controller_implemented": false,
@@ -1093,7 +1115,37 @@
         "carrier"
       ],
       "robot_controller_implemented": false,
-      "collision_and_reachability_validated": false
+      "collision_and_reachability_validated": false,
+      "conditional_interface": {
+        "step_id": "UNMOUNT.02",
+        "interface_id": "ambient_mount",
+        "when": "ambient.action == remove",
+        "part_selection": [
+          "AMBIENT_FIXTURE__guide",
+          "AMBIENT_FIXTURE__guide_post_-1",
+          "AMBIENT_FIXTURE__guide_post_1",
+          "AMBIENT_FIXTURE__support_fork",
+          "AMBIENT_RTD__hex_shoulder",
+          "AMBIENT_RTD__sheath",
+          "AMBIENT_RTD__tail_grip",
+          "AMBIENT_RTD__thread_envelope",
+          "AMBIENT_RTD__tip_end",
+          "AMBIENT_RTD__vented_tip",
+          "AMBIENT_SHIELD__louver_0",
+          "AMBIENT_SHIELD__louver_1",
+          "AMBIENT_SHIELD__louver_2",
+          "AMBIENT_SHIELD__louver_3",
+          "AMBIENT_SHIELD__louver_4",
+          "AMBIENT_SHIELD__louver_5",
+          "AMBIENT_SHIELD__lower_plate",
+          "AMBIENT_SHIELD__mast",
+          "AMBIENT_SHIELD__rod_0",
+          "AMBIENT_SHIELD__rod_1",
+          "AMBIENT_SHIELD__rod_2",
+          "AMBIENT_SHIELD__roof",
+          "AMBIENT_SHIELD__shield_clamp"
+        ]
+      }
     },
     {
       "operation_id": "ARCHIVE",

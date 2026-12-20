@@ -5566,6 +5566,14 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "install",
+        "supports": [
+          "AMBIENT_RTD__tail_grip",
+          "AMBIENT_FIXTURE__support_fork"
+        ]
+      },
       "required_iteration_contracts": []
     },
     {
@@ -5598,6 +5606,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "stream": "weather_solar_ambient",
       "weather_cadence_s": 300,
       "other_cadences": "required_inputs",
@@ -5693,6 +5705,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -5731,6 +5747,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -6125,6 +6145,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -6163,6 +6187,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -6797,6 +6825,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -6835,6 +6867,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7170,6 +7206,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7206,6 +7246,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7426,6 +7470,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7462,6 +7510,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7660,6 +7712,10 @@
         "ENV_SETUP.06",
         "ENV_SETUP.07"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "inspect"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7696,6 +7752,10 @@
         "ENV_LOG.02",
         "ENV_LOG.03"
       ],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "log"
+      },
       "required_iteration_contracts": []
     },
     {
@@ -7856,7 +7916,11 @@
         "STOP_SAFE.02",
         "STOP_SAFE.03"
       ],
-      "required_iteration_contracts": []
+      "required_iteration_contracts": [],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "stop"
+      }
     },
     {
       "id": "OCC-0334",
@@ -7874,7 +7938,15 @@
         "UNMOUNT.02",
         "UNMOUNT.03"
       ],
-      "required_iteration_contracts": []
+      "required_iteration_contracts": [],
+      "ambient": {
+        "probe": "AMB_RTD",
+        "action": "remove",
+        "supports": [
+          "AMBIENT_FIXTURE__support_fork",
+          "AMBIENT_RTD__tail_grip"
+        ]
+      }
     },
     {
       "id": "OCC-0335",

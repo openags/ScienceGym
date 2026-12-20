@@ -16,6 +16,16 @@ RTD_PARTS = ['inputs_front','ohm4'] + [
     port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 POLARIZER_PARTS = ('slide_plate','rotation_ring','scale','index')
 LID_PARTS = ('baseline_lid','aperture_plate','lid_stand')
+AIR_PARTS = {
+    'AMBIENT_RTD': ('sheath','vented_tip','tip_end','thread_envelope','hex_shoulder','tail_grip'),
+    'AMBIENT_SHIELD': ('mast','shield_clamp','lower_plate','roof',
+                       *(f'rod_{i}' for i in range(3)),*(f'louver_{i}' for i in range(6))),
+    'AMBIENT_FIXTURE': ('support_fork','guide','guide_post_-1','guide_post_1'),
+}
+
+
+def air_part_ids():
+    return {root+'__'+part for root,names in AIR_PARTS.items() for part in names}
 
 
 def asset_directory():
@@ -54,6 +64,7 @@ def checked_scene_parts():
     required.update('KEITHLEY_2000__'+part for part in RTD_PARTS)
     required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
+    required.update(air_part_ids())
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
     missing = required - ids
@@ -98,6 +109,14 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    air=byid['ambient_mount']
+    check({p for v in air['asset_variants'] for p in v['part_ids']}==air_part_ids()
+          and 'ambient_mount' in byop['ENV_SETUP']['interface_ids'], 'missing ambient installation hardware')
+    removal=byop['UNMOUNT']['conditional_interface']
+    check(removal['step_id']=='UNMOUNT.02' and removal['interface_id']=='ambient_mount'
+          and removal['when']=='ambient.action == remove' and set(removal['part_selection'])==air_part_ids()
+          and 'ambient_mount' not in byop['UNMOUNT']['interface_ids'],
+          'ambient retrieval must be independent of ordinary sample removal')
     lids=byid['metal_lids']
     check(lids['device_roots']=={'white':'COOLER_WHITE','black':'COOLER_BLACK'},'mismatched baseline device')
     for root in lids['device_roots'].values():

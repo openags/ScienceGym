@@ -210,7 +210,7 @@ DETAIL = {
         ("P", "Inspect final component membership, condition and current assembly revision", "Outdoor setup evidence refers to the actually installed versions"),
     ],
     "ENV_SETUP": [
-        ("M", "Mount the exposed-element ambient RTD inside the ventilated radiation shield", "The sensing element is shaded with airflow and positioned about five feet above ground"),
+        ("M", "Inspect the retained air RTD. If absent, grip the tail, insert from below, slide the fork under the hex shoulder, lower onto both arms and release", "The supported P-L probe has an unobstructed vented tip inside the shield about five feet above ground"),
         ("M", "Inspect and connect the HOBO U30 weather-station sensors and power", "GHI, humidity and weather temperature channels have known identities"),
         ("M", "Mount and level the EKO STR-32G and connect MS-56 and MS-402 on its sensor supports", "Both solar sensors have sun-normal orientation and unobstructed views"),
         ("M", "Check tracker location/time configuration and initiate its automatic sun tracking", "Tracker pointing feedback is distinct from manual cooler-reflector positioning"),
@@ -337,7 +337,7 @@ DETAIL = {
     ],
     "UNMOUNT": [
         ("M", "Disconnect accessible isolated leads at the identified terminals and coil them", "Lead identities and endpoints are preserved; no live tether is pulled"),
-        ("M", "Support each sample or assembly before releasing its station retainers", "The object transfers to a carrier rather than becoming unsupported"),
+        ("M", "Support each payload before releasing retainers. Only for an explicit ambient removal after stopping its stream, grip the P-L tail, raise the shoulder, withdraw the fork and lower the probe clear", "Each selected object is supported through handover. The ambient probe stays seated unless explicitly retrieved into the gripper"),
         ("P", "Inspect the unloaded object and the vacated fixture", "Damage, missing components and station occupancy are recorded"),
     ],
     "ARCHIVE": [
