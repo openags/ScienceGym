@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 1009 named parts across 23 assemblies.
+The current Blender build contains 1035 named parts across 24 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,7 +11,7 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000 polarizer baseline_lids ambient_mount ambient_probe hobo_u30 hobo_ports heater_edges pe_storage coating commercial_devices calibration
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
@@ -21,7 +21,8 @@ The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
 `geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
 MuJoCo models `geometry/keithley2000_rtd.xml`, `geometry/harrick_pwg_u1r.xml`,
 `geometry/baseline_lids.xml`, `geometry/ambient_probe.xml`, `geometry/hobo_u30.xml`,
-`geometry/khr_heaters.xml`, `geometry/pe_storage.xml` and `geometry/coating_station.xml`.
+`geometry/khr_heaters.xml`, `geometry/pe_storage.xml`, `geometry/coating_station.xml`
+and `geometry/calibration_bath.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -31,6 +32,37 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Calibration bath with raised Keithley and USB-TC instrument stands](../../docs/instruments/cooling-calibration-workstation.png)
+
+The selected calibration block is an 80 mm copper cube with a 6.6 × 78 mm
+blind RTD bore and eight 1 × 65 mm blind thermocouple bores on a 22 mm
+radius. At 8,960 kg/m³ the drilled stock weighs 4.56 kg. Two rails on four
+legs support it 80 mm above the floor. The rack and its fixed feet are
+reconstruction fixtures with no manufacturer load rating.
+
+![Inspection view of the drilled copper block, probe stop and support rack, with bath walls hidden](../../docs/instruments/cooling-calibration.png)
+
+The [Omega P-M drawing and ordering table, C-83](https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/rtds/P-Ultra_RTD.pdf)
+give the basis for a 6.35 mm sheath with a selected 76.2 mm length to the
+thread shoulder. The [supplier listing](https://sea.omega.com/ph/pptst/p-ultra_rtd.html)
+also describes P-M-A-1/4-3-1/2-PS-12 as 150 mm. Actual length remains
+unconfirmed. An 11.2 mm annular stop sets 65 mm insertion, leaving 13 mm
+to the bore floor. The smooth fitting, grip, mass and inertia are estimates.
+
+The nominal final water level is 165 mm from the floor after installation,
+5 mm above the block and 6.2 mm below the fitting. Two 500 mm stands put
+the lowest instrument terminal edge 50.64 mm above that waterline.
+This clearance applies to the selected level and instrument sockets only.
+
+```sh
+python assets/cooling_scene_assets_v2/calibration_bath.py --exercise-bath
+```
+
+The dry fixture grips the RTD hex, lifts clear of the stop, reinserts and
+releases. `evidence/calibration_bath.json` records contact and seating.
+The test excludes heavy block placement, TC insertion, cable routing,
+liquid displacement, thermal calibration and structural certification.
 
 ![Selected ColorMaster cans with removable loose caps and copper-backed coating supports](../../docs/instruments/cooling-coating.png)
 

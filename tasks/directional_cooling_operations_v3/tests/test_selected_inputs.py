@@ -49,6 +49,20 @@ class SelectedInputs(unittest.TestCase):
         mount['fit']=True
         with self.assertRaises(episode_inputs.InputError):
             episode_inputs.validate(self.profile)
+    def test_loaded_bath_requires_submerged_block_and_dry_shoulder(self):
+        for depth in (.143,.178):
+            p=copy.deepcopy(self.profile)
+            p['cards']['calibration_card']['bath_fluid_and_fill_range']['value']['selected_nominal_depth_m']=depth
+            with self.subTest(depth=depth),self.assertRaises(episode_inputs.InputError):
+                episode_inputs.validate(p)
+
+    def test_bore_is_not_insertion_depth(self):
+        for key,value in [('RTD_insert_m',.078),('RTD_sheath_m',.17),('block_m',[.04]*3)]:
+            p=copy.deepcopy(self.profile)
+            p['cards']['calibration_card']['copper_block_hole_drawing']['value'][key]=value
+            with self.subTest(key=key),self.assertRaises(episode_inputs.InputError):
+                episode_inputs.validate(p)
+
     def test_bath_underfill_and_ambiguous_datum_rejected(self):
         for mutation in ['old_underfill','wrong_datum','nominal_outside_range']:
             p=copy.deepcopy(self.profile);bath=p['cards']['calibration_card']['bath_fluid_and_fill_range']['value']

@@ -29,6 +29,11 @@ def coating_part_ids():
     return {root+'__'+p for roots,names in COATING_PARTS for root in roots for p in names}
 
 
+BATH_ROOT = 'THERMO_A25_AC150_HYPOTHESIS'
+BATH_PARTS = ('calibration_copper_block','basket_support_left','basket_support_right',
+              'basket_stop_front','basket_stop_back','basket_stop_left','basket_stop_right')
+PROBE_PARTS = ('immersion_RTD','immersion_spacer','immersion_NPT','immersion_hex','immersion_tail')
+TABLE_TOPS = ('bench_meter','bench_daq')
 HEATER_ROOTS = ('KHR_2_2_P_WHITE','KHR_2_2_P_BLACK')
 HEATER_PARTS = ('foil','lead_exit','lead_a','lead_b','support')
 WEATHER_ROOT = 'HOBO_U30_NRC'
@@ -85,6 +90,8 @@ def checked_scene_parts():
     required.update('HARRICK_PWG_U1R__'+part for part in POLARIZER_PARTS)
     required.update(root+'__'+part for root in ('COOLER_WHITE','COOLER_BLACK') for part in LID_PARTS)
     required.update(root+'__'+part for root in HEATER_ROOTS for part in HEATER_PARTS)
+    required.update(BATH_ROOT+'__'+s for s in BATH_PARTS+PROBE_PARTS)
+    required.update('CALIBRATION_TABLES__'+s for s in TABLE_TOPS)
     required.update(air_part_ids())
     required.update(coating_part_ids())
     for color in ('white','black'):
@@ -134,6 +141,14 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    probe=byid['cal_block']['immersion_probe']
+    check(probe['equipment_id']=='REF_RTD' and probe['diameter_m']==.00635
+          and probe['selected_sheath_m']==.0762 and probe['historical_sheath_m'] is None
+          and probe['mounting_thread']=='1/2 NPT' and not probe['thread_engaged']
+          and probe['cable']=='PS shielded PVC' and probe['cable_length_m']==3.6576,
+          'P-M sheath, thread and cable have separate ordering codes')
+    check({p for v in byid['cal_block']['asset_variants'] for p in v['part_ids']}
+          =={BATH_ROOT+'__'+s for s in BATH_PARTS+PROBE_PARTS},'incomplete calibration assembly')
     staging=interface_doc['pe_staging']
     check(staging['slots']=={c:planner.pe_slot(c) for c in ('white','black')}
           and all(pid in partbyid for slot in staging['slots'].values() for pid in slot.values()),

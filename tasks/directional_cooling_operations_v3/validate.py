@@ -13,6 +13,44 @@ HERE=Path(__file__).resolve().parent
 def check(ok,message):
     if not ok:raise ValueError(message)
 
+def validate_bath(card,probe,parts,row):
+    bath=card['bath_fluid_and_fill_range']
+    drawing=card['copper_block_hole_drawing']
+    root=row['root']+'__'
+    def near(a,b):
+        return abs(a-b)<1e-6
+    def size(name,target):
+        return all(near(a,b) for a,b in zip(parts[root+name]['bounds_m'],target,strict=True))
+    check(row['block']==root+'calibration_copper_block' and row['probe']==root+'immersion_RTD'
+          and size('calibration_copper_block',drawing['block_m'])
+          and size('immersion_RTD',[probe['diameter_m']]*2+[probe['selected_sheath_m']])
+          and near(parts[root+'immersion_spacer']['bounds_m'][2],drawing['RTD_spacer_m'])
+          and near(row['RTD_insert_m'],drawing['RTD_insert_m']),
+          'Calibration block, P-M envelope or insertion stop differs from the drawing')
+    holes=row['holes']
+    check(set(holes)==set(drawing['positions_xy_m']), 'Missing calibration bore')
+    for name,xy in drawing['positions_xy_m'].items():
+        h=holes[name]
+        kind='RTD' if name=='REF_RTD' else 'TC'
+        check(math.dist(xy,h['xy_m'])<1e-6 and near(h['depth_m'],drawing[kind+'_depth_m'])
+              and near(h['diameter_m'],drawing[kind+'_bore_m']), 'Incorrect bore '+name)
+    floor=row['bath_floor_z_m']
+    top=row['block_top_z_m']
+    level=row['water_z_m']
+    check(row['supported_geometry']
+          and set(row['basket_supports'])=={root+'basket_support_'+s for s in ('left','right')}
+          and near(row['basket_top_z_m']-floor,bath['basket_top_above_floor_m'])
+          and near(top-row['basket_top_z_m'],drawing['block_m'][2])
+          and near(row['bath_rim_z_m']-floor,bath['selected_reservoir_depth_m'])
+          and near(level-floor,bath['selected_nominal_depth_m']) and near(level-floor,row['water_depth_m'])
+          and top<level and row['thread_above_water_m']>0
+          and near(row['thread_above_water_m'],top+drawing['RTD_spacer_m']-level),
+          'Invalid basket, loaded water level or thread shoulder clearance')
+    check(row['terminal_fit'] and set(row['terminal_axis_clearance_m'])=={'KEITHLEY_2000','MCC_USB_TC'}
+          and bath['electrical_terminals_above_fluid_m_min']<=row['minimum_terminal_clearance_m']
+          <=min(row['terminal_axis_clearance_m'].values()), 'Insufficient dry calibration terminal clearance')
+
+
 def validate():
     selected=episode_inputs.load()['selected_parameter_cards']
     scene=asset_directory()
@@ -130,6 +168,10 @@ def validate():
           and probes['REF_RTD']['identity'].startswith('Omega P-M-') and not air['thread_engaged']
           and air['grip']==planner.AIR_GRIP and air['support']==planner.AIR_FORK,
           'air probe identity or mechanical support differs from the selected fixture')
+    immersion=next(i['immersion_probe'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='cal_block')
+    check(probes['REF_RTD']['identity']=='Omega '+immersion['model']
+          and immersion['source_ids']==probes['REF_RTD']['researched_source_ids'], 'Incorrect P-M reference')
+    validate_bath(selected['calibration_card'],immersion,bypart,ray_receipt['calibration_check'])
     paint=next(i['paint'] for i in planner.read('interaction_contracts')['interfaces'] if i['id']=='coating')
     stations=ray_receipt['coating_checks']
     check(len(stations)==2 and 'COLORMASTER_CATALOG' in probes['COATING']['researched_source_ids'],

@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS, POLARIZER_PARTS, AIR_PARTS, WEATHER_ROOT, WEATHER_PARTS, HEATER_ROOTS, HEATER_PARTS, COATING_PARTS, BATH_ROOT, BATH_PARTS, PROBE_PARTS, TABLE_TOPS
 import json
 import sys
 from pathlib import Path
@@ -31,8 +31,8 @@ SELECT = {
     'shield': [(COOLERS, ['radiation_shield', 'aperture_plate', 'mylar_base'])],
     'reflector': [(COOLERS, ['reflector_track', 'reflector_carriage', 'solar_reflector', 'fixed_reflector_band'])],
     'bath_lid': [(['THERMO_A25_AC150_HYPOTHESIS'], ['removable_lid', 'lid_handle'])],
-    'bath_fill': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block'])],
-    'cal_block': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block', 'immersion_RTD'])],
+    'bath_fill': [([BATH_ROOT], BATH_PARTS), (['CALIBRATION_TABLES'], TABLE_TOPS)],
+    'cal_block': [([BATH_ROOT], BATH_PARTS+PROBE_PARTS)],
     'bath_ui': [(['THERMO_A25_AC150_HYPOTHESIS'], ['controller_key', 'controller_key.001', 'controller_key.002', 'controller_key.003', 'controller_key.004'])],
     'angle_controls': [(['HARRICK_PWG_U1R'], POLARIZER_PARTS)],
     'metal_lids': [(['COOLER_WHITE','COOLER_BLACK'], ['baseline_lid','aperture_plate','lid_stand'])],
@@ -65,8 +65,8 @@ MISSING = {
     'shield': 'Lead clearance and fasteners are not metrology qualified.',
     'reflector': 'Site/date track, actual locking mechanism and fastener fit remain unresolved.',
     'bath_lid': 'Actual lid handling clearance needs checking against installed controller.',
-    'bath_fill': 'Drain, pouring vessel, liquid level and block cradle are not modeled.',
-    'cal_block': 'Probe holes, immersion depths and block cradle require a fabrication drawing.',
+    'bath_fill': 'Water height is a loaded design datum. Drain, pouring, displacement measurement and circulation are unverified.',
+    'cal_block': 'Selected basket, spacer and nine blind bores. Check the actual probe length, TC seating, fixture capacity, cable routing and thermal equilibrium before use.',
     'bath_ui': 'AC150 controller is a selected variant; installed head is not historically established.',
     'daq_terminals': 'Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.',
     'rtd_meter': 'DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.',
@@ -106,6 +106,12 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    byid['cal_block']['immersion_probe']=dict(
+        equipment_id='REF_RTD', model='P-M-A-1/4-3-1/2-PS-12', element='4-wire Pt100 Class A',
+        diameter_m=.00635, selected_sheath_m=.0762, historical_sheath_m=None,
+        length_basis='3 in by ordering code. Legacy exact SKU description gives 6 in (150 mm).',
+        mounting_thread='1/2 NPT', thread_engaged=False, cable='PS shielded PVC', cable_length_m=3.6576,
+        source_ids=['OMEGA_PL','OMEGA_PL_ORDER','OMEGA_PM_ORDER'])
     byid['ambient_mount']['air_probe']=dict(
         equipment_id='AMB_RTD', sensing_height_m=1.524, height_basis='SI Note 4 p. 15, approximately five feet',
         diameter_m=.00635, probe_length_m=.1524, source_ids=['OMEGA_PL','OMEGA_PL_ORDER'],

@@ -1781,11 +1781,11 @@
       "operator_actions": [
         "Identify all eight K probes, reference RTD, copper block and selected hole/immersion drawing",
         "Grasp the bath lid by its handle, lift it clear and seat it on its stand",
-        "Close the drain and secure the installed bath plumbing connections",
-        "Seat the copper block in its lifting cradle and lower it onto its bath support",
-        "Grasp the identified water vessel, pour into the reservoir and stop at the installed controller's fill range with the block present",
-        "For each probe, grip its sheath or retained junction support, align the assigned hole and insert to the declared immersion position",
-        "With acquisition stopped, connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance",
+        "With power isolated, empty the reservoir if needed, verify the initial level, close the drain and secure the plumbing",
+        "Check the empty bath, basket seating and load capacity, then lower the drilled block onto both rails under controlled support",
+        "Fill with the basket and block installed, allowing for probe displacement. Read and adjust the level before insertion",
+        "For each probe, grip its sheath or retained junction support, align the assigned hole and insert without forcing. Seat the selected P-M sheath against its spacer at 65 mm insertion in the 78 mm bore",
+        "Before power or connection, read the fully loaded level. Return to the fill step for adjustment unless it is at the selected 165 mm with block immersed, thread shoulder dry and meter and DAQ terminals at least 30 mm above water. Connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance",
         "Compare the 36 AWG probe leads with the USB-TC's 16-30 AWG terminal range",
         "Install the selected K-compatible transition/extension on each probe pair and retain its strain relief",
         "For each K-probe pair, identify CnH/CnL, loosen the two terminal screws with the selected driver and retain the conductors",
@@ -1867,7 +1867,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Close the drain and secure the installed bath plumbing connections",
+          "action": "With power isolated, empty the reservoir if needed, verify the initial level, close the drain and secure the plumbing",
           "completion_observation": "Drain closure and connection retention are inspected before filling",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.03",
@@ -1886,8 +1886,8 @@
         },
         {
           "capability": "manipulation",
-          "action": "Seat the copper block in its lifting cradle and lower it onto its bath support",
-          "completion_observation": "Block is restrained and clear of circulation hardware",
+          "action": "Check the empty bath, basket seating and load capacity, then lower the drilled block onto both rails under controlled support",
+          "completion_observation": "The block is restrained, clear of circulation hardware and supported after release",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.04",
           "inference_id": "INF_CAL_MOUNT",
@@ -1900,13 +1900,13 @@
             "preserve": "Grip probe body rather than wire; preserve probe-to-hole identity",
             "recovery": "Withdraw to labeled support, inspect hole fit and reinsert without forcing",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Block is restrained and clear of circulation hardware"
+            "completion_evidence": "The block is restrained, clear of circulation hardware and supported after release"
           }
         },
         {
           "capability": "manipulation",
-          "action": "Grasp the identified water vessel, pour into the reservoir and stop at the installed controller's fill range with the block present",
-          "completion_observation": "Actual level is observed with displacement; vessel returns upright to its support",
+          "action": "Fill with the basket and block installed, allowing for probe displacement. Read and adjust the level before insertion",
+          "completion_observation": "Block top submerged, predicted thread shoulder dry and level inside bath limits. Never prefill the empty bath to the loaded target",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.05",
           "inference_id": "INF_CAL_MOUNT",
@@ -1919,13 +1919,13 @@
             "preserve": "Use installed-controller fill limits with block displacement; do not assume an empty bath is ready",
             "recovery": "Stop pouring, retain vessel, correct level or drain connection and recheck",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Actual level is observed with displacement; vessel returns upright to its support"
+            "completion_evidence": "Block top submerged, predicted thread shoulder dry and level inside bath limits. Never prefill the empty bath to the loaded target"
           }
         },
         {
           "capability": "manipulation",
-          "action": "For each probe, grip its sheath or retained junction support, align the assigned hole and insert to the declared immersion position",
-          "completion_observation": "Every probe has a recorded hole and depth; neither wires nor probes support the block",
+          "action": "For each probe, grip its sheath or retained junction support, align the assigned hole and insert without forcing. Seat the selected P-M sheath against its spacer at 65 mm insertion in the 78 mm bore",
+          "completion_observation": "Record each actual depth and hole ID. The 65 mm TC drill depth does not set tip position. Neither wires nor probes support the block",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.06",
           "inference_id": "INF_CAL_MOUNT",
@@ -1938,12 +1938,12 @@
             "preserve": "Grip probe body rather than wire; preserve probe-to-hole identity",
             "recovery": "Withdraw to labeled support, inspect hole fit and reinsert without forcing",
             "pose_basis": "Bind to observed instance and qualified fixture; no numeric grasp pose asserted",
-            "completion_evidence": "Every probe has a recorded hole and depth; neither wires nor probes support the block"
+            "completion_evidence": "Record each actual depth and hole ID. The 65 mm TC drill depth does not set tip position. Neither wires nor probes support the block"
           }
         },
         {
           "capability": "manipulation",
-          "action": "With acquisition stopped, connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance",
+          "action": "Before power or connection, read the fully loaded level. Return to the fill step for adjustment unless it is at the selected 165 mm with block immersed, thread shoulder dry and meter and DAQ terminals at least 30 mm above water. Connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance",
           "completion_observation": "Both HI leads meet one RTD end and both LO leads the other. Front inputs and four-wire mode are confirmed before reading",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.07",
@@ -2074,7 +2074,7 @@
         {
           "capability": "perception",
           "action": "Compare live RTD and K-probe channels and inspect immersion and circulation clearance",
-          "completion_observation": "Open channels, swapped probes, misplaced tips and inadequate bath level block the sweep",
+          "completion_observation": "Recheck loaded level and dry terminal clearances. Reject open or swapped channels and misplaced tips",
           "basis": "reconstruction_inference",
           "id": "CAL_MOUNT.15",
           "inference_id": "INF_CAL_MOUNT"
@@ -6922,7 +6922,7 @@
         "Retain the block, withdraw each probe by its body and place it in its labeled drip/drying support",
         "After stopping acquisition, support each K wire, loosen its screw and withdraw the conductor",
         "After stopping acquisition, hold each insulated plug grip, withdraw all four plugs and coil the supported leads",
-        "Lift the block with its cradle, allow drainage over the reservoir and seat it in the drying tray",
+        "Lift the block off both fixed rails with the lifting fixture, allow drainage over the reservoir and seat it in the drying tray",
         "Retrieve and seat the bath lid without trapping leads"
       ],
       "device_process": "Only explicitly listed device_process_or_wait and analysis substeps are device/computation-owned; no hidden physical preparation is credited",
@@ -7046,7 +7046,7 @@
         },
         {
           "capability": "manipulation",
-          "action": "Lift the block with its cradle, allow drainage over the reservoir and seat it in the drying tray",
+          "action": "Lift the block off both fixed rails with the lifting fixture, allow drainage over the reservoir and seat it in the drying tray",
           "completion_observation": "No liquid is carried to the electrical workspace; block is supported",
           "basis": "reconstruction_inference",
           "id": "CAL_UNLOAD.05",
@@ -7745,7 +7745,7 @@
       "iteration_contracts": [
         {
           "id": "probe_holes",
-          "items": "calibration_card.copper_block_hole_drawing.holes",
+          "items": "calibration_card.copper_block_hole_drawing.positions_xy_m",
           "body_step_ids": [
             "CAL_BLOCK_PREP.03",
             "CAL_BLOCK_PREP.04",

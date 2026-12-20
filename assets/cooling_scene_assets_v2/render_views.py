@@ -10,14 +10,16 @@ from hobo_u30 import LOGGER, open_for_render
 from khr_heaters import HEATERS
 from pe_storage import RACK, tube_id
 from coating_station import CANS,STATION,BLANK_Y,SEAT,SUPPORT_TOP,can_id
+from calibration_bath import BATH,TABLES
 VIEWS=[
  ('paired_apparatus',['COOLER_WHITE','COOLER_BLACK'],(.74,-1.15,.85),(0,0,.13),.97),
  ('baseline_lids',['COOLER_WHITE','COOLER_BLACK'],(.15,-1.2,1.12),(0,-.095,.12),.89),
  ('exploded_stack',['COOLER_EXPLODED'],(1.78,-.78,.65),(1.15,0,.19),.60),
  ('fixed_band',['COOLER_FIXED_BAND'],(2.2,-.7,.6),(1.65,0,.16),.53),
- ('commercial_devices',['KEITHLEY_2425','MCC_USB_TC','THERMO_A25_AC150_HYPOTHESIS'],(.95,-.30,.91),(.13,.93,.32),1.28),
+ ('commercial_devices',['KEITHLEY_2000','MCC_USB_TC',BATH,TABLES],(1.12,-1.3,1.70),(.51,.90,.365),1.62),
+ ('calibration',[BATH],(.72,.56,.70),(.53,.94,.396),.389),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
- ('keithley_2000',['KEITHLEY_2000'],(1.04,.10,.38),(.92,.672,.035),.295),
+ ('keithley_2000',['KEITHLEY_2000',TABLES],(1.04,.10,.88),(.92,.672,.535),.295),
  ('polarizer',['HARRICK_PWG_U1R'],(1.15,1.41,.113),(1.20,1.696,.042),.126),
  ('ambient_mount',['AMBIENT_RTD','AMBIENT_SHIELD','AMBIENT_FIXTURE'],(2.45,.50,1.30),(1.962,1.54,1.465),.46),
  ('ambient_probe',['AMBIENT_RTD','AMBIENT_FIXTURE'],(2.15,1.08,1.44),(1.925,1.54,1.43),.31),
@@ -26,8 +28,8 @@ VIEWS=[
  ('heater_edges',list(HEATERS),(1.65,.50,.34),(1.777,.68,.008),.234),
  ('pe_storage',[RACK],(.71,-.10,.51),(.53,.38,.032),.405),
  ('coating',[can_id(c) for c in CANS]+[STATION],(.035,-.32,.417),(-.14,.37,.084),.411),
- ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
- ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
+ ('usb_tc',['MCC_USB_TC',TABLES],(.26,.40,.77),(.08,.74,.525),.19),
+ ('terminal_detail',['MCC_USB_TC',TABLES],(.093,.587,.607),(.049,.701,.530),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),
  ('optical_instruments',['AGILENT_CARY_5000','THERMO_NICOLET_6700'],(1.6,.65,1.20),(0,2.05,.18),2.10),
  ('solar_tracker',['EKO_STR_32G'],(1.70,.45,.47),(1.25,1,.14),.49),
@@ -83,11 +85,18 @@ def render(selected=()):
             if o.parent:o.hide_render=o.parent.name not in roots
         camera.location=pos;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
         temporary=thermal_section(scene) if name=='thermal_map' else []
-        if name=='coating':
-            # Inspection arrangement. The master scene keeps both original disks in place.
+        if name=='calibration':
+            # Expose the rails and blind-hole pattern without the outer cabinet.
+            for o in scene.objects:
+                if o.parent and o.parent.name==BATH:
+                    part=o.name.split('__',1)[-1]
+                    o.hide_render=not part.startswith(('basket_','immersion_','calibration_copper_block','bath_floor'))
+        if name in ('coating','commercial_devices'):
             floor=scene.objects['presentation_floor']
             closed=[(floor,floor.matrix_basis.copy())]
             floor.location.z=-floor.dimensions.z/2
+        if name=='coating':
+            # Inspection arrangement. The master scene keeps both original disks in place.
             for suffix in ('cap','cap_top'):
                 obj=scene.objects[can_id('black')+'__'+suffix]
                 closed.append((obj,obj.matrix_basis.copy()))
@@ -125,7 +134,7 @@ def render(selected=()):
             open_for_render(scene)
         scene.render.filepath=str(BUILD/'evidence'/(name+'.png'))
         bpy.ops.render.render(write_still=True)
-        if name in ('hobo_ports','coating'):
+        if name in ('hobo_ports','coating','commercial_devices'):
             for obj,transform in closed:
                 obj.matrix_basis=transform
         for obj in temporary:

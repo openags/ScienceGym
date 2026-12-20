@@ -597,7 +597,7 @@
       "reference_id": {
         "value": "SIM_OMEGA_PM_RTD_01",
         "origin": "inferred_selection",
-        "rationale": "Use the exact paper model represented by assets/omega_pm_rtd_v1.",
+        "rationale": "Omega P-M-A-1/4-3-1/2-PS-12 from Methods p. 7. The selected 3 inch probe follows the ordering code. The legacy 150 mm listing conflicts and the physical probe needs measurement.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false
@@ -712,11 +712,14 @@
           },
           "RTD_bore_m": 0.0066,
           "RTD_depth_m": 0.078,
+          "RTD_insert_m": 0.065,
+          "RTD_sheath_m": 0.0762,
+          "RTD_spacer_m": 0.0112,
           "TC_bore_m": 0.001,
           "TC_depth_m": 0.065
         },
         "origin": "inferred_selection",
-        "rationale": "Paper reports a drilled isothermal block; bore sizes and arrangement are selected.",
+        "rationale": "Paper reports a drilled isothermal block; bore sizes, arrangement and 65 mm RTD insertion with a separate stop are selected. Measure each TC insertion independently of its drill depth.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false
@@ -735,12 +738,18 @@
             0.057
           ],
           "selected_nominal_depth_m": 0.165,
+          "level_condition": "basket_block_and_probes_installed",
+          "basket_top_above_floor_m": 0.08,
+          "model_clear_span_m": [
+            0.172,
+            0.184
+          ],
           "manufacturer_source": "https://documents.thermofisher.com/TFS-Assets/LED/manuals/D00167~.pdf; printed 2-1 and 2-2",
           "block_support": "retained bath basket",
           "electrical_terminals_above_fluid_m_min": 0.03
         },
         "origin": "inferred_selection",
-        "rationale": "Water is reported. For selected A25/AC150, the manual specifies 22\u201357 mm below the rim; subtract from its 200 mm working depth. The product page lists 204 mm instead: retain that source conflict in the A25 asset. Basket geometry and 30 mm dry-terminal clearance are selected assumptions.",
+        "rationale": "Water is reported. For selected A25/AC150, the manual specifies 22\u201357 mm below the rim; subtract from its 200 mm working depth. The product page lists 204 mm instead: retain that source conflict in the A25 asset. The modeled clear span differs from the nominal 173 by 184 mm work area. The gross 80 mm cube alone displaces about 16.2 mm over the modeled span. Filling to 165 mm before loading could exceed 178 mm. Use actual loaded readings. The basket and 30 mm dry-terminal clearance are design choices.",
         "source_locator": null,
         "status": "selected_for_simulation",
         "hardware_qualified": false
@@ -1045,7 +1054,7 @@
       "sensor_geometry": {
         "value": {
           "source": "sensor_installation.json",
-          "RTD_asset": "assets/omega_pm_rtd_v1/interfaces.json"
+          "RTD_asset": "interaction_contracts.json#cal_block.immersion_probe"
         },
         "origin": "inferred_selection",
         "rationale": "Use named contact regions and model-specific insertion datums.",

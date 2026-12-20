@@ -22,6 +22,7 @@ from hobo_u30 import build_logger
 from khr_heaters import build_heaters
 from pe_storage import build_storage
 from coating_station import build_station
+from calibration_bath import TABLE_XY, TABLE_H, build_tables, build_calibration
 for sub in ['geometry', 'evidence']:
     (BUILD / sub).mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action='SELECT')
@@ -380,7 +381,7 @@ def bath(xyz):
     # Four walls around a real open bath well; no solid box over the loading port.
     for x in [-.115,.115]:box('rim_side',(.043,.228,.02),(x,-.09,.50),BRUSH)
     for y in [-.192,.012]:box('rim_end',(.173,.02,.02),(0,y,.50),BRUSH)
-    box('bath_floor',(.173,.184,.004),(0,-.09,.30),BRUSH)
+    box('bath_floor',(.173,.184,.004),(0,-.09,.308),BRUSH)
     for x in [-.087,.087]:box('bath_wall',(.002,.184,.20),(x,-.09,.40),BRUSH)
     for y in [-.183,.003]:box('bath_wall',(.173,.002,.20),(0,y,.40),BRUSH)
     box('controller_body',(.165,.199,.239),(0,.115,.6295),CASE,bevel=.007)
@@ -388,10 +389,9 @@ def bath(xyz):
     label('controller_label','AC150',(-.05,.010,.729),.011,DARK)
     for i in range(5):cylinder('controller_key',.007,.003,(-.048+i*.024,.010,.64),DARK,'push_button',(math.pi/2,0,0))
     label('bath_label','THERMO  A25',(-.105,-.251,.393),.014,WHITE)
-    box('removable_lid',(.195,.205,.004),(.25,-.09,.04),BRUSH,'removable_lid')
-    box('lid_handle',(.07,.018,.018),(.25,-.09,.051),DARK,'grasp_handle')
-    cylinder('immersion_RTD',.003175,.17,(.035,-.09,.45),BRUSH,'probe')
-    box('calibration_copper_block',(.04,.04,.04),(0,-.09,.36),COPPER,'calibration_fixture')
+    box('removable_lid',(.195,.205,.004),(0,-.375,.002),BRUSH,'removable_lid')
+    box('lid_handle',(.07,.018,.018),(0,-.375,.013),DARK,'grasp_handle')
+    build_calibration(globals())
 
 
 cooling('COOLER_WHITE',(-.23,0,0))
@@ -401,14 +401,15 @@ cooling('COOLER_EXPLODED',(1.15,0,0),exploded=True)
 cooling('COOLER_FIXED_BAND',(1.65,0,0),fixed=True)
 cooling('COOLER_THERMAL_MAP',(2.15,0,0),thermal=True)
 keithley('KEITHLEY_2425',(-.24,.85,0))
-build_meter(globals(),(.92,.85,0))
+build_tables(globals())
+build_meter(globals(),(*TABLE_XY['meter'],TABLE_H))
 build_polarizer(globals(),(1.20,1.70,0))
 build_ambient(globals(),(1.92,1.54))
 build_logger(globals(),(2.48,1.54,.30))
 build_heaters(globals(),(1.74,.68))
 build_storage(globals(),(.53,.38,0))
 build_station(globals(),(-.14,.42))
-usb_tc((.08,.74,0))
+usb_tc((*TABLE_XY['daq'],TABLE_H))
 bath((.53,1.03,0))
 exec(compile((SOURCE/'extra_devices.py').read_text(),str(SOURCE/'extra_devices.py'),'exec'),globals())
 current=None

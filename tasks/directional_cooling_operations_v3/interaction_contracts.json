@@ -446,13 +446,27 @@
         {
           "root_id": "THERMO_A25_AC150_HYPOTHESIS",
           "part_ids": [
-            "THERMO_A25_AC150_HYPOTHESIS__calibration_copper_block"
+            "THERMO_A25_AC150_HYPOTHESIS__calibration_copper_block",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_support_left",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_support_right",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_front",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_back",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_left",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_right"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        },
+        {
+          "root_id": "CALIBRATION_TABLES",
+          "part_ids": [
+            "CALIBRATION_TABLES__bench_meter",
+            "CALIBRATION_TABLES__bench_daq"
           ],
           "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Drain, pouring vessel, liquid level and block cradle are not modeled.",
+      "remaining": "Water height is a loaded design datum. Drain, pouring, displacement measurement and circulation are unverified.",
       "execution_qualified": false
     },
     {
@@ -468,14 +482,42 @@
           "root_id": "THERMO_A25_AC150_HYPOTHESIS",
           "part_ids": [
             "THERMO_A25_AC150_HYPOTHESIS__calibration_copper_block",
-            "THERMO_A25_AC150_HYPOTHESIS__immersion_RTD"
+            "THERMO_A25_AC150_HYPOTHESIS__basket_support_left",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_support_right",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_front",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_back",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_left",
+            "THERMO_A25_AC150_HYPOTHESIS__basket_stop_right",
+            "THERMO_A25_AC150_HYPOTHESIS__immersion_RTD",
+            "THERMO_A25_AC150_HYPOTHESIS__immersion_spacer",
+            "THERMO_A25_AC150_HYPOTHESIS__immersion_NPT",
+            "THERMO_A25_AC150_HYPOTHESIS__immersion_hex",
+            "THERMO_A25_AC150_HYPOTHESIS__immersion_tail"
           ],
           "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
         }
       ],
       "geometry_status": "partial_named_geometry",
-      "remaining": "Probe holes, immersion depths and block cradle require a fabrication drawing.",
-      "execution_qualified": false
+      "remaining": "Selected basket, spacer and nine blind bores. Check the actual probe length, TC seating, fixture capacity, cable routing and thermal equilibrium before use.",
+      "execution_qualified": false,
+      "immersion_probe": {
+        "equipment_id": "REF_RTD",
+        "model": "P-M-A-1/4-3-1/2-PS-12",
+        "element": "4-wire Pt100 Class A",
+        "diameter_m": 0.00635,
+        "selected_sheath_m": 0.0762,
+        "historical_sheath_m": null,
+        "length_basis": "3 in by ordering code. Legacy exact SKU description gives 6 in (150 mm).",
+        "mounting_thread": "1/2 NPT",
+        "thread_engaged": false,
+        "cable": "PS shielded PVC",
+        "cable_length_m": 3.6576,
+        "source_ids": [
+          "OMEGA_PL",
+          "OMEGA_PL_ORDER",
+          "OMEGA_PM_ORDER"
+        ]
+      }
     },
     {
       "id": "daq_terminals",

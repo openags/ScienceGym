@@ -536,7 +536,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 Station: `WS_CAL`. Prerequisites: CAL_BLOCK_PREP.
 
-Evidence: E_CAL: Methods: Temperature measurement; E_DAQ_MANUAL: p7 and p17; E_BATH_FILL: printed p3-15, Filling Requirements; E_TC_WIRE: p1 ordering table, 5TC-TT-(*)-36-(**).
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7; E_DAQ_MANUAL: p7 and p17; E_BATH_FILL: printed p3-15, Filling Requirements; E_TC_WIRE: p1 ordering table, 5TC-TT-(*)-36-(**).
 
 - **CAL_MOUNT.01 · perception** — Identify all eight K probes, reference RTD, copper block and selected hole/immersion drawing
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
@@ -548,35 +548,35 @@ Evidence: E_CAL: Methods: Temperature measurement; E_DAQ_MANUAL: p7 and p17; E_B
   Support: bath rim -> lid stand -> bath rim.
   Preserve: Keep liquid and probe leads clear of the handle and closing path.
   Recovery: Place lid on stand, inspect interference and retry without trapping leads.
-- **CAL_MOUNT.03 · manipulation** — Close the drain and secure the installed bath plumbing connections
+- **CAL_MOUNT.03 · manipulation** — With power isolated, empty the reservoir if needed, verify the initial level, close the drain and secure the plumbing
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
   Completion observation: Drain closure and connection retention are inspected before filling
   Contact: drain closure, vessel handle/spout and reservoir rim. Tool: drain tool and supported pouring gripper.
   Support: block supported in reservoir; vessel retained during pouring.
   Preserve: Use installed-controller fill limits with block displacement; do not assume an empty bath is ready.
   Recovery: Stop pouring, retain vessel, correct level or drain connection and recheck.
-- **CAL_MOUNT.04 · manipulation** — Seat the copper block in its lifting cradle and lower it onto its bath support
+- **CAL_MOUNT.04 · manipulation** — Check the empty bath, basket seating and load capacity, then lower the drilled block onto both rails under controlled support
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
-  Completion observation: Block is restrained and clear of circulation hardware
+  Completion observation: The block is restrained, clear of circulation hardware and supported after release
   Contact: block lifting fixture, drilled holes and probe sheaths. Tool: block support jig and probe gripper.
   Support: supported block and probe tray -> supported immersed block.
   Preserve: Grip probe body rather than wire; preserve probe-to-hole identity.
   Recovery: Withdraw to labeled support, inspect hole fit and reinsert without forcing.
-- **CAL_MOUNT.05 · manipulation** — Grasp the identified water vessel, pour into the reservoir and stop at the installed controller's fill range with the block present
+- **CAL_MOUNT.05 · manipulation** — Fill with the basket and block installed, allowing for probe displacement. Read and adjust the level before insertion
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
-  Completion observation: Actual level is observed with displacement; vessel returns upright to its support
+  Completion observation: Block top submerged, predicted thread shoulder dry and level inside bath limits. Never prefill the empty bath to the loaded target
   Contact: drain closure, vessel handle/spout and reservoir rim. Tool: drain tool and supported pouring gripper.
   Support: block supported in reservoir; vessel retained during pouring.
   Preserve: Use installed-controller fill limits with block displacement; do not assume an empty bath is ready.
   Recovery: Stop pouring, retain vessel, correct level or drain connection and recheck.
-- **CAL_MOUNT.06 · manipulation** — For each probe, grip its sheath or retained junction support, align the assigned hole and insert to the declared immersion position
+- **CAL_MOUNT.06 · manipulation** — For each probe, grip its sheath or retained junction support, align the assigned hole and insert without forcing. Seat the selected P-M sheath against its spacer at 65 mm insertion in the 78 mm bore
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
-  Completion observation: Every probe has a recorded hole and depth; neither wires nor probes support the block
+  Completion observation: Record each actual depth and hole ID. The 65 mm TC drill depth does not set tip position. Neither wires nor probes support the block
   Contact: block lifting fixture, drilled holes and probe sheaths. Tool: block support jig and probe gripper.
   Support: supported block and probe tray -> supported immersed block.
   Preserve: Grip probe body rather than wire; preserve probe-to-hole identity.
   Recovery: Withdraw to labeled support, inspect hole fit and reinsert without forcing.
-- **CAL_MOUNT.07 · manipulation** — With acquisition stopped, connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance
+- **CAL_MOUNT.07 · manipulation** — Before power or connection, read the fully loaded level. Return to the fill step for adjustment unless it is at the selected 165 mm with block immersed, thread shoulder dry and meter and DAQ terminals at least 30 mm above water. Connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
   Completion observation: Both HI leads meet one RTD end and both LO leads the other. Front inputs and four-wire mode are confirmed before reading
   Contact: four insulated plug grips, front INPUT and SENSE pairs, INPUTS selector and four-wire key. Tool: connector gripper and configured meter UI.
@@ -626,14 +626,14 @@ Evidence: E_CAL: Methods: Temperature measurement; E_DAQ_MANUAL: p7 and p17; E_B
   Completion observation: Thirty minutes since power-up are recorded; warm-up alone does not establish calibration
 - **CAL_MOUNT.15 · perception** — Compare live RTD and K-probe channels and inspect immersion and circulation clearance
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
-  Completion observation: Open channels, swapped probes, misplaced tips and inadequate bath level block the sweep
+  Completion observation: Recheck loaded level and dry terminal clearances. Reject open or swapped channels and misplaced tips
 
 **Unresolved interaction geometry:**
 
 - `acquisition_ui`: Per-instrument software/button interface and input tool are not implemented.
-- `bath_fill`: Drain, pouring vessel, liquid level and block cradle are not modeled.
+- `bath_fill`: Water height is a loaded design datum. Drain, pouring, displacement measurement and circulation are unverified.
 - `bath_lid`: Actual lid handling clearance needs checking against installed controller.
-- `cal_block`: Probe holes, immersion depths and block cradle require a fabrication drawing.
+- `cal_block`: Selected basket, spacer and nine blind bores. Check the actual probe length, TC seating, fixture capacity, cable routing and thermal equilibrium before use.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
 - `rtd_meter`: DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.
 
@@ -647,7 +647,7 @@ Iteration `thermocouple_terminations`: calibration_card.probe_to_channel_map. Bo
 
 Station: `WS_CAL`. Prerequisites: CAL_MOUNT.
 
-Evidence: E_CAL: Methods: Temperature measurement.
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 - **CAL_ACQUIRE.01 · manipulation** — Enter one supplied bath setpoint through the installed circulator controls
   Basis: `reconstruction_inference` · `INF_CAL_ACQUIRE`.
@@ -676,7 +676,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 
 Station: `WS_RECORDS`. Prerequisites: CAL_ACQUIRE.
 
-Evidence: E_CAL: Methods: Temperature measurement.
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 - **CAL_FIT.01 · analysis** — Fit each thermocouple against the paired immersion-reference observations using the declared method
   Basis: `reconstruction_inference` · `INF_CAL_FIT`.
@@ -694,7 +694,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 
 Station: `WS_ASSEMBLY`. Prerequisites: CAL_UNLOAD, ASSEMBLY_QC.
 
-Evidence: E_CAL: Methods: Temperature measurement.
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 - **TC_ATTACH.01 · perception** — Read output-off state, assembly identity and installed component membership
   Basis: `reconstruction_inference` · `INF_TC_ATTACH`.
@@ -2069,7 +2069,7 @@ Evidence: Authored enabling work; no direct paper procedure is claimed.
 
 Station: `WS_CAL`. Prerequisites: CAL_FIT.
 
-Evidence: E_CAL: Methods: Temperature measurement.
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 - **CAL_UNLOAD.01 · manipulation** — Stop the bath sweep and request the declared removal condition
   Basis: `reconstruction_inference` · `INF_CAL_UNLOAD`.
@@ -2099,7 +2099,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
   Support: support probe in block during connection and on drying support during disconnection, keeping strain off leads.
   Preserve: Lead count and resistance/temperature conversion must match the actual RTD configuration.
   Recovery: Return meter to the declared measurement-off state and resolve lead mapping.
-- **CAL_UNLOAD.05 · manipulation** — Lift the block with its cradle, allow drainage over the reservoir and seat it in the drying tray
+- **CAL_UNLOAD.05 · manipulation** — Lift the block off both fixed rails with the lifting fixture, allow drainage over the reservoir and seat it in the drying tray
   Basis: `reconstruction_inference` · `INF_CAL_UNLOAD`.
   Completion observation: No liquid is carried to the electrical workspace; block is supported
   Contact: block lifting fixture, drilled holes and probe sheaths. Tool: block support jig and probe gripper.
@@ -2118,7 +2118,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 
 - `bath_lid`: Actual lid handling clearance needs checking against installed controller.
 - `bath_ui`: AC150 controller is a selected variant; installed head is not historically established.
-- `cal_block`: Probe holes, immersion depths and block cradle require a fabrication drawing.
+- `cal_block`: Selected basket, spacer and nine blind bores. Check the actual probe length, TC seating, fixture capacity, cable routing and thermal equilibrium before use.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
 - `rtd_meter`: DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.
 
@@ -2255,7 +2255,7 @@ Evidence: E_FIXED: Note 6, pp18-19; Figure 6, p7.
 
 Station: `WS_FAB`. Prerequisites: STOCK.
 
-Evidence: E_CAL: Methods: Temperature measurement.
+Evidence: E_CAL: Methods, Temperature measurement pp. 6–7.
 
 - **CAL_BLOCK_PREP.01 · perception** — Identify copper block stock and the proposed hole layout for the reference RTD and eight K probes
   Basis: `reconstruction_inference` · `INF_CAL_BLOCK_PREP`.
@@ -2307,7 +2307,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 - `cutting`: Selected cutting machines, stock fixtures, cutting paths and finishing tools need geometry; map recesses are a thermal-path-changing hypothesis.
 - `machine_ui`: Water-jet model and actual control interface are unselected.
 
-Iteration `probe_holes`: calibration_card.copper_block_hole_drawing.holes. Body: CAL_BLOCK_PREP.03, CAL_BLOCK_PREP.04, CAL_BLOCK_PREP.05, CAL_BLOCK_PREP.06. Complete tool setup, start, stopped-state observation and finishing for each hole before advancing; no simultaneous drill cycles.
+Iteration `probe_holes`: calibration_card.copper_block_hole_drawing.positions_xy_m. Body: CAL_BLOCK_PREP.03, CAL_BLOCK_PREP.04, CAL_BLOCK_PREP.05, CAL_BLOCK_PREP.06. Complete tool setup, start, stopped-state observation and finishing for each hole before advancing; no simultaneous drill cycles.
 
 ## WITNESS CUT
 

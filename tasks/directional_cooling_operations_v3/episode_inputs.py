@@ -70,6 +70,24 @@ def validate(profile):
     require(len(water)==2 and all(abs(a-b)<1e-9 for a,b in zip(water,[depth-below[1],depth-below[0]])),
             'Bath fill range contradicts the manufacturer below-rim limits')
     require(water[0]<=bath['selected_nominal_depth_m']<=water[1],'Nominal bath level lies outside the selected operating range')
+    cal=values['calibration_card']
+    drawing=cal['copper_block_hole_drawing']
+    holes=drawing['positions_xy_m']
+    require(set(holes)=={'REF_RTD',*channel} and cal['probe_to_hole_map']=={p:p for p in holes},
+            'Each probe needs its own identified bore')
+    require(drawing['block_m']==[.08]*3 and geometry['copper_block_mm']==[80]*3
+            and drawing['RTD_bore_m']*1000==geometry['RTD_bore_mm']==6.6
+            and drawing['RTD_depth_m']*1000==geometry['RTD_bore_depth_mm']==78,
+            'Calibration stock and drilled block drawing disagree')
+    insert=drawing['RTD_insert_m']
+    require(drawing['RTD_sheath_m']==.0762 and 0<insert<drawing['RTD_depth_m']
+            and abs(insert+drawing['RTD_spacer_m']-drawing['RTD_sheath_m'])<1e-9,
+            'P-M insertion must clear the bore floor and match the selected stop')
+    top=bath['basket_top_above_floor_m']+drawing['block_m'][2]
+    require(bath['level_condition']=='basket_block_and_probes_installed'
+            and top<bath['selected_nominal_depth_m']<top+drawing['RTD_spacer_m']
+            and bath['electrical_terminals_above_fluid_m_min']>=.03,
+            'Check the loaded water level against block top, dry thread shoulder and separate terminal requirement')
     require(values['manipulation_card']['bounded_recovery_policy']['max_retries']>=0,'Negative retry limit')
     return values
 

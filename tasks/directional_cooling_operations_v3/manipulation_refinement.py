@@ -101,11 +101,11 @@ def replacements():
         "CAL_MOUNT": [
             p("Identify all eight K probes, reference RTD, copper block and selected hole/immersion drawing", "Probe IDs, hole IDs and insertion depths are distinct; fit is checked before loading"),
             m("bath_lid", "Grasp the bath lid by its handle, lift it clear and seat it on its stand", "Reservoir access is open and lid is supported"),
-            m("bath_fill", "Close the drain and secure the installed bath plumbing connections", "Drain closure and connection retention are inspected before filling"),
-            m("cal_block", "Seat the copper block in its lifting cradle and lower it onto its bath support", "Block is restrained and clear of circulation hardware"),
-            m("bath_fill", "Grasp the identified water vessel, pour into the reservoir and stop at the installed controller's fill range with the block present", "Actual level is observed with displacement; vessel returns upright to its support"),
-            m("cal_block", "For each probe, grip its sheath or retained junction support, align the assigned hole and insert to the declared immersion position", "Every probe has a recorded hole and depth; neither wires nor probes support the block"),
-            m("rtd_meter", "With acquisition stopped, connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance", "Both HI leads meet one RTD end and both LO leads the other. Front inputs and four-wire mode are confirmed before reading"),
+            m("bath_fill", "With power isolated, empty the reservoir if needed, verify the initial level, close the drain and secure the plumbing", "Drain closure and connection retention are inspected before filling"),
+            m("cal_block", "Check the empty bath, basket seating and load capacity, then lower the drilled block onto both rails under controlled support", "The block is restrained, clear of circulation hardware and supported after release"),
+            m("bath_fill", "Fill with the basket and block installed, allowing for probe displacement. Read and adjust the level before insertion", "Block top submerged, predicted thread shoulder dry and level inside bath limits. Never prefill the empty bath to the loaded target"),
+            m("cal_block", "For each probe, grip its sheath or retained junction support, align the assigned hole and insert without forcing. Seat the selected P-M sheath against its spacer at 65 mm insertion in the 78 mm bore", "Record each actual depth and hole ID. The 65 mm TC drill depth does not set tip position. Neither wires nor probes support the block"),
+            m("rtd_meter", "Before power or connection, read the fully loaded level. Return to the fill step for adjustment unless it is at the selected 165 mm with block immersed, thread shoulder dry and meter and DAQ terminals at least 30 mm above water. Connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance", "Both HI leads meet one RTD end and both LO leads the other. Front inputs and four-wire mode are confirmed before reading"),
             p("Compare the 36 AWG probe leads with the USB-TC's 16-30 AWG terminal range", "Direct clamping of the thinner probe wire is not presumed compatible"),
             m("daq_terminals", "Install the selected K-compatible transition/extension on each probe pair and retain its strain relief", "Transition accommodates the actual fine wire and presents qualified 16-30 AWG conductors to the DAQ; complete path participates in calibration"),
             m("daq_terminals", "For each K-probe pair, identify CnH/CnL, loosen the two terminal screws with the selected driver and retain the conductors", "Assigned wire entries are open; polarity and probe-to-channel map are read before insertion"),
@@ -113,14 +113,14 @@ def replacements():
             m("daq_terminals", "Apply the qualified retention check to each terminated wire and secure cable strain relief", "Wire stays seated under the declared check; terminal contact is not inferred from touching a screw"),
             m("acquisition_ui", "Connect the USB cable, select K-type channel-pair configuration in the installed software and enable open-channel checks", "Device identity, K-type configuration and all assigned channels read back correctly"),
             x("Allow the manufacturer-required powered warm-up before calibration", "Thirty minutes since power-up are recorded; warm-up alone does not establish calibration"),
-            p("Compare live RTD and K-probe channels and inspect immersion and circulation clearance", "Open channels, swapped probes, misplaced tips and inadequate bath level block the sweep"),
+            p("Compare live RTD and K-probe channels and inspect immersion and circulation clearance", "Recheck loaded level and dry terminal clearances. Reject open or swapped channels and misplaced tips"),
         ],
         "CAL_UNLOAD": [
             m("bath_ui", "Stop the bath sweep and request the declared removal condition", "Program is stopped; actual fluid and block conditions permit removal"),
             m("cal_block", "Retain the block, withdraw each probe by its body and place it in its labeled drip/drying support", "Every probe remains identified and its cable is unloaded"),
             m("daq_terminals", "After stopping acquisition, support each K wire, loosen its screw and withdraw the conductor", "Each released pair is retained and its channel/calibration association recorded"),
             m("rtd_meter", "After stopping acquisition, hold each insulated plug grip, withdraw all four plugs and coil the supported leads", "All four front jacks are clear and the identified reference probe remains on its drying support"),
-            m("cal_block", "Lift the block with its cradle, allow drainage over the reservoir and seat it in the drying tray", "No liquid is carried to the electrical workspace; block is supported"),
+            m("cal_block", "Lift the block off both fixed rails with the lifting fixture, allow drainage over the reservoir and seat it in the drying tray", "No liquid is carried to the electrical workspace; block is supported"),
             m("bath_lid", "Retrieve and seat the bath lid without trapping leads", "Bath is closed; water is retained in the stationary bath or assigned a separate drain procedure before storage/transport"),
         ],
         "TC_ATTACH": [
@@ -236,7 +236,7 @@ def refine(ops):
         op["operator_actions"] = [s["action"] for s in op["reference_steps"]]
         op["manipulation_interface_ids"] = sorted({s["interaction"]["interface_id"] for s in op["reference_steps"] if "interaction" in s})
         if ident=='CAL_BLOCK_PREP':
-            op['iteration_contracts']=[dict(id='probe_holes',items='calibration_card.copper_block_hole_drawing.holes',
+            op['iteration_contracts']=[dict(id='probe_holes',items='calibration_card.copper_block_hole_drawing.positions_xy_m',
                 body_step_ids=['CAL_BLOCK_PREP.03','CAL_BLOCK_PREP.04','CAL_BLOCK_PREP.05','CAL_BLOCK_PREP.06'],
                 rule='Complete tool setup, start, stopped-state observation and finishing for each hole before advancing; no simultaneous drill cycles',
                 cardinality='One reference-probe role and eight K-probe roles in the synthetic campaign; source did not specify this hole layout')]

@@ -20,7 +20,7 @@ EQUIPMENT=[
  ('BATH','Thermo Scientific ARCTIC A25','Main Methods: temperature','CALIBRATE','body_dimensions_with_AC150_head_hypothesis',['THERMO_A25_AC150_HYPOTHESIS']),
  ('DMM','Keithley 2000','Main Methods: temperature','CALIBRATE','partial_front_panel_and_plugs',['KEITHLEY_2000']),
  ('TC','Omega 5TC-TT-K-36-36','Main Methods: temperature','CALIBRATE','inferred_map_contact_geometry',['COOLER_THERMAL_MAP']),
- ('REF_RTD','Omega P-M-A-1/4-3-1/2-PS-12','Main Methods: temperature','CALIBRATE','probe_envelope_only',[]),
+ ('REF_RTD','Omega P-M-A-1/4-3-1/2-PS-12','Main Methods: temperature','CALIBRATE','partial_selected_3in_immersion_assembly',['THERMO_A25_AC150_HYPOTHESIS']),
  ('AMB_RTD','Omega P-L-A-1/4-6-1/4-T-6','SI Note 4','ENVIRONMENT','partial_probe_shield_and_reconstructed_fork',['AMBIENT_RTD', 'AMBIENT_SHIELD', 'AMBIENT_FIXTURE']),
  ('COATING','Krylon ColorMaster flat white and flat black','SI Note 2 p. 13','BUILD_PAIR','partial_selected_aerosol_and_inferred_fixture',['COLORMASTER_WHITE','COLORMASTER_BLACK','COATING_FIXTURE']),
  ('HEATER','Omega KHR-2/2-P','Main Methods: cooling power','PID_POWER','standalone_parts_blocked_full_face_fit',['KHR_2_2_P_WHITE','KHR_2_2_P_BLACK']),
@@ -36,6 +36,7 @@ EQUIPMENT=[
  ('WATERJET','Water-jet cutter; manufacturer not specified','Main Methods: solar-reflector tracking','BUILD_PAIR','qualified_machine_input_required',[]),
 ]
 URL={
+'OMEGA_PM_ORDER':'https://www.dwyeromega.com/en-ca/ultra-precise-rtd-sensors-for-industrial-applications/p/P-Ultra-RTD',
  'MAIN':'https://www.nature.com/articles/s41467-018-07293-9',
  'MAIN_PDF':'https://www.nature.com/articles/s41467-018-07293-9.pdf',
  'SI':'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-018-07293-9/MediaObjects/41467_2018_7293_MOESM1_ESM.pdf',
@@ -73,6 +74,8 @@ def main():
         ]})
     provenance=get('provenance');provenance['review_date']='2026-10-17'
     provenance['source_ids'].update(URL)
+    provenance['evidence']['E_CAL'].update(locator='Methods, Temperature measurement pp. 6–7',
+        facts='Thermocouples and Omega P-M-A-1/4-3-1/2-PS-12 in a drilled isothermal copper block in Thermo Scientific A25 water. Keithley 2000 reads the RTD and USB-TC reads thermocouples. Individual offset correction and propagation of slope error into uncertainty.')
     provenance['evidence']['E_BUILD']['facts']='SI Note 2 p. 13 specifies a 50 mm diameter, 0.5 mm thick copper emitter with three coats of Krylon ColorMaster flat white or flat black on top, and describes the surrounding layers, shielding and support. Figure 1 b1/b2 shows the finished emitters. Exact paint SKUs, fixtures and nozzle motion are unspecified.'
     provenance['evidence']['E_POWER'].update(locator='Main pp. 5, 7, Fig. 4 and Methods, Cooling power measurement. SI Note 4 p. 15',
         facts='Both copper emitters had rear thermocouples and Kapton heaters. The paper identifies Omega KHR-2/2-P and a four-wire Keithley 2425 connection per heater, LabVIEW PID, five-minute plateaus, final two-minute averaging and output-off intervals. It does not resolve the attachment footprint or lead exit clearance.')
@@ -126,12 +129,15 @@ def main():
         {'id': 'ERA_PRODUCT', 'url': 'https://harricksci.com/specular-reflection-accessory-12/', 'access': 'web_tool_text', 'sha256': None, 'review': 'ERA-12G title gives 12 degrees while the features list starts at 12.5 degrees.', 'review_date': '2026-12-20', 'redistributed': False},
     ]
     source += [
-        {'id': 'OMEGA_PL', 'url': 'https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/rtds/P-Ultra_RTD.pdf', 'retrieved_file_name': 'plrtd.pdf', 'sha256': '9042fb11cabbca5050f82e028564bd3db2b11d852df26091ac31b141ebc8b3e5', 'pages': 4, 'access': 'retrieved', 'review': 'P-L air sensor, catalog C-85 (PDF p. 3). Vented sheath, Pt100 four-wire construction and ordering options. This is distinct from the P-M immersion reference.', 'review_date': '2026-12-20', 'redistributed': False},
+        {'id':'OMEGA_PM_ORDER','url':URL['OMEGA_PM_ORDER'],'access':'web_tool_text','sha256':None,
+         'review':'P-Ultra-RTD configurator, Probe Length. Code 3 selects 3 inches. Read with C-83 of the PDF indexed by OMEGA_PL. The legacy exact SKU entry indexed by OMEGA_PL_ORDER instead lists 6 inches (150 mm). Verify the actual sheath before machining.',
+         'review_date':'2026-12-20','redistributed':False},
+        {'id': 'OMEGA_PL', 'url': 'https://assets.omega.com/pdf/test-and-measurement-equipment/temperature/sensors/rtds/P-Ultra_RTD.pdf', 'retrieved_file_name': 'plrtd.pdf', 'sha256': '9042fb11cabbca5050f82e028564bd3db2b11d852df26091ac31b141ebc8b3e5', 'pages': 4, 'access': 'retrieved', 'review': 'P-L air sensor, catalog C-85 (PDF p. 3). Vented sheath, Pt100 four-wire construction and ordering options. C-83 (PDF p. 1) separately defines P-M immersion probe length to the mounting shoulder, 1/2 NPT option, shielded PVC PS and cable length in feet.', 'review_date': '2026-12-20', 'redistributed': False},
         {'id': 'U30_NRC_MANUAL', 'url': 'https://www.hobodataloggers.com/content/files/resources-documents/11866-M-U30-NRC-Manual.pdf',
          'retrieved_file_name':'U30_NRC.pdf','sha256':'d70337d3d6d5a781671081ff8e863762afdbdeb52a6147badea8d49dc69f7ff1',
          'pages':12,'access':'retrieved','review_date':'2026-12-20','redistributed':False,
          'review':'Onset 11866-M pp. 1-5, 9. Hinged door, two latches, five built-in Smart Sensor RJ-12 sockets, primary cable slot and sealing channels. NRC is a mechanical selection. The paper specifies only the U30 series.'},
-        {'id': 'OMEGA_PL_ORDER', 'url': 'https://sea.omega.com/ph/pptst/p-ultra_rtd.html?ttID=g_lossPFA', 'access': 'web_tool_text', 'sha256': None, 'review': 'P-L-A-1/4-6-1/4-T-6. Class A, 1/4 inch diameter, six inch length, 1/4 NPT and six feet of PFA-insulated lead.', 'review_date': '2026-12-20', 'redistributed': False},
+        {'id': 'OMEGA_PL_ORDER', 'url': 'https://sea.omega.com/ph/pptst/p-ultra_rtd.html?ttID=g_lossPFA', 'access': 'web_tool_text', 'sha256': None, 'review': 'P-L-A-1/4-6-1/4-T-6. Class A, 1/4 inch diameter, six inch length, 1/4 NPT and six feet of PFA-insulated lead. Separate P-M-A-1/4-3-1/2-PS-12 entry lists a conflicting 6 inch (150 mm) sheath and shielded PVC cable.', 'review_date': '2026-12-20', 'redistributed': False},
     ]
     put('source_inventory',{'schema_version':SCHEMA,'sources':source,'main_text_and_SI_complete':True,
         'other_materials':{'peer_review':'Listed by publisher; no additional experimental procedure used','experimental_video':'No video listed in inspected article supplement list','raw_data':'Article says available on request; not requested or obtained','source_code':'No executable historical robot program supplied'},
@@ -141,7 +147,7 @@ def main():
         'denominators':{'major_physical_branch_definitions':11,'reviewed_figure_obligations':13,'additional_method_or_note_obligations':3,'operation_definitions':len(ops),'reference_substeps':sum(len(o['reference_steps']) for o in ops),'physically_executed_branches':0},
         'whole_paper_scientific_replication':False,'coverage_rule':'All physical families and nonphysical source obligations are mapped. This is design coverage, not execution or complete quantitative reproducibility.'})
     equipment=[{'id':i,'identity':n,'paper_locator':loc,'used_by_branch':b,'geometry_status':s,'scene_roots':r,'exact_serial_and_configuration_known':False,'physics_validated':False} for i,n,loc,b,s,r in EQUIPMENT]
-    source_map={'COATING':['COLORMASTER_CATALOG'],'WEATHER':['U30_NRC_MANUAL'],'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG','HEATER_MANUAL'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
+    source_map={'REF_RTD':['OMEGA_PL','OMEGA_PL_ORDER','OMEGA_PM_ORDER'],'COATING':['COLORMASTER_CATALOG'],'WEATHER':['U30_NRC_MANUAL'],'AMB_RTD':['OMEGA_PL','OMEGA_PL_ORDER'],'ANGLE_12':['ERA_SHEET','ERA_PRODUCT'],'POLARIZER':['PWG_U1R_SHEET'],'SMU':['SMU_SPEC','SMU_SERVICE','SMU_USER','SMU_CAD'],'DAQ':['USB_TC_MANUAL'],'BATH':['BATH_MANUAL'],'DMM':['DMM_MANUAL'],'UVVIS':['UVVIS_BROCHURE','CARY_DIMENSIONS'],'FTIR':['FTIR_MANUAL','FTIR_BROCHURE','PIKE_DTGS_MANUAL'],'SOLAR_TRACKER':['TRACKER_MANUAL'],'HEATER':['HEATER_CATALOG','HEATER_MANUAL'],'TC':['TC_DATASHEET'],'COOLER':['SI']}
     for e in equipment:e['researched_source_ids']=source_map.get(e['id'],[])
     put('resources',{'schema_version':SCHEMA,'equipment':equipment,'material_cards':'material_cards.json',
         'tools':[{'id':i,'purpose':p,'identity_basis':'selected_reconstruction','execution_requires_qualified_selection':True} for i,p in [('caliper','dimensions and layer inspection'),('film_jig','support fragile film edges and establish gap'),('supported_carrier','transport without touching optical surfaces'),('cutting_fixture','retain copper, PE, foam and acrylic blanks'),('fastener_driver','frame and accessory fasteners'),('wire_stripper_and_driver','retain, terminate and inspect sensor wiring'),('coating_station','support, mask, coat and cure disks'),('storage_supports','retain distinct accepted and rejected samples')]],

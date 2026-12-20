@@ -15,6 +15,7 @@ from hobo_u30 import LOGGER, check_logger
 from khr_heaters import check_heaters, RADIUS, THICKNESS, LEAD
 from pe_storage import check_storage
 from coating_station import check_station
+from calibration_bath import check_calibration
 from compact_glb import compact
 
 
@@ -72,9 +73,11 @@ def check_interfaces(native):
     heaters=check_heaters(scene.objects)
     storage=check_storage(scene.objects)
     coating=check_station(scene.objects)
+    calibration=check_calibration(scene.objects)
     nominal=all(abs(row['diameter_m']-2*RADIUS)<1e-6 and abs(row['thickness_m']-THICKNESS)<1e-6
                 and all(abs(d-LEAD)<1e-6 for d in row['lead_lengths_m']) for row in heaters)
     passed=(nominal and all(s['supported_geometry'] for s in storage)
+            and calibration['supported_geometry'] and calibration['terminal_fit']
             and all(s['supported_geometry'] for s in coating)
             and weather['primary_open'] and weather['secondary_open']
             and all(p['keyed_open'] for p in weather['ports'])
@@ -86,7 +89,7 @@ def check_interfaces(native):
                 usb_shell_open=shell_open,terminal_checks=checks,rtd_terminal_checks=rtd,
                 polarizer_check=polarizer,metal_lid_checks=lids,ambient_probe_check=ambient,
                 weather_logger_check=weather,heater_checks=heaters,pe_storage_checks=storage,
-                coating_checks=coating,passed=passed,
+                coating_checks=coating,calibration_check=calibration,passed=passed,
                 scope='Static dimensions and opening checks. Heater fit is reported separately. No electrical qualification.')
     (BUILD/'geometry/interaction_checks.json').write_text(json.dumps(result,indent=2)+'\n')
     if not passed:
