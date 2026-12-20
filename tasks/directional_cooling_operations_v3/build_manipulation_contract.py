@@ -1,5 +1,5 @@
 """Compile explicit action/interface/source links and a readable review guide."""
-from validate_manipulation import checked_scene_parts, review_digest
+from validate_manipulation import checked_scene_parts, review_digest, RTD_PARTS
 import json
 import sys
 from pathlib import Path
@@ -32,6 +32,7 @@ SELECT = {
     'bath_fill': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block'])],
     'cal_block': [(['THERMO_A25_AC150_HYPOTHESIS'], ['calibration_copper_block', 'immersion_RTD'])],
     'bath_ui': [(['THERMO_A25_AC150_HYPOTHESIS'], ['controller_key', 'controller_key.001', 'controller_key.002', 'controller_key.003', 'controller_key.004'])],
+    'rtd_meter': [(['KEITHLEY_2000'], RTD_PARTS)],
     'daq_terminals': [(['MCC_USB_TC'], ['pin_%02d'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_wire_entry'%n for pair in TC_CHANNEL_PINS for n in pair] + ['pin_%02d_screw'%n for pair in TC_CHANNEL_PINS for n in pair])],
     'probe_attachment': [(['COOLER_THERMAL_MAP'], ['probe_contact_'+s[0] for s in SENSOR_LAYOUT])],
     'optical_access': [(['AGILENT_CARY_5000'], ['sample_lid','sample_front_door']), (['THERMO_NICOLET_6700'], ['sample_bay_lid'])],
@@ -61,7 +62,7 @@ MISSING = {
     'cal_block': 'Probe holes, immersion depths and block cradle require a fabrication drawing.',
     'bath_ui': 'AC150 controller is a selected variant; installed head is not historically established.',
     'daq_terminals': 'Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.',
-    'rtd_meter': 'Keithley2000, probe terminal configuration and compatible connectors are unmodeled.',
+    'rtd_meter': 'DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.',
     'probe_attachment': 'Contact markers are inferred locations, not attachment/thermal qualification; insulation recesses and lead channels are not cut into the mesh.',
     'optical_access': 'Commercial cover hinge axes, travel limits and grasp regions require dimensional verification.',
     'optical_accessory': 'Exact holders/locators and all angular accessories remain unqualified or absent.',
@@ -98,6 +99,10 @@ def build():
             geometry_status='partial_named_geometry' if variants else 'unmodeled', remaining=MISSING[iid],
             execution_qualified=False))
     byid={i['id']:i for i in interfaces}
+    byid['rtd_meter']['four_wire'] = dict(
+        basis='inferred_selection', source_id='DMM_MANUAL', locator='Figures 2-1 and 2-6',
+        reference='calibration_card.reference_id', mode='front_four_wire_resistance',
+        ends=[['input_hi','sense_hi'],['input_lo','sense_lo']])
     write('interaction_contracts', dict(schema_version='sciencegym.cooling.manipulation.v1',
         visibility='trusted_author_evaluator', selection_semantics='Role templates must bind actual instance IDs. Reference actions are not observed outcomes.',
         interfaces=interfaces, parameter_card='manipulation_card', step_contract='operations.schema.json#/$defs/interaction'))

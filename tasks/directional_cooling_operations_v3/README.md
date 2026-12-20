@@ -52,8 +52,8 @@ USB-TC channel/polarity/transition requirements, and seven source-related therma
 map locations. It corrects angular-reference ordering and supplies block drilling,
 bath filling, reference/sample exchanges and supported underside access.
 
-`interaction_contracts.json` lists 33 interfaces: 20 have partial named geometry
-and 13 have no geometry. Neither category is interaction-qualified. See the
+`interaction_contracts.json` lists 33 interfaces: 21 have partial named geometry
+and 12 have no geometry. Neither category is interaction-qualified. See the
 per-interface gaps and `review.json` rather than treating step counts as acceptance.
 The previous published review is retained in `review_history/2026-10-15/`.
 Step IDs are scoped to the reconstruction revision and content hashes; earlier

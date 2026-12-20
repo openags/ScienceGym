@@ -576,11 +576,11 @@ Evidence: E_CAL: Methods: Temperature measurement; E_DAQ_MANUAL: p7 and p17; E_B
   Support: supported block and probe tray -> supported immersed block.
   Preserve: Grip probe body rather than wire; preserve probe-to-hole identity.
   Recovery: Withdraw to labeled support, inspect hole fit and reinsert without forcing.
-- **CAL_MOUNT.07 · manipulation** — Route and connect the reference RTD leads to the selected Keithley2000 input configuration
+- **CAL_MOUNT.07 · manipulation** — With acquisition stopped, connect four supported RTD leads to front INPUT HI/LO and SENSE HI/LO, select front terminals and four-wire resistance
   Basis: `reconstruction_inference` · `INF_CAL_MOUNT`.
-  Completion observation: Actual RTD wiring and meter mode agree with its measurement card
-  Contact: selected RTD lead connector and meter input terminals. Tool: connector gripper and configured meter UI.
-  Support: probe retained in block; cable strain relieved at meter.
+  Completion observation: Both HI leads meet one RTD end and both LO leads the other. Front inputs and four-wire mode are confirmed before reading
+  Contact: four insulated plug grips, front INPUT and SENSE pairs, INPUTS selector and four-wire key. Tool: connector gripper and configured meter UI.
+  Support: support probe in block during connection and on drying support during disconnection, keeping strain off leads.
   Preserve: Lead count and resistance/temperature conversion must match the actual RTD configuration.
   Recovery: Return meter to the declared measurement-off state and resolve lead mapping.
 - **CAL_MOUNT.08 · perception** — Compare the 36 AWG probe leads with the USB-TC's 16-30 AWG terminal range
@@ -635,7 +635,7 @@ Evidence: E_CAL: Methods: Temperature measurement; E_DAQ_MANUAL: p7 and p17; E_B
 - `bath_lid`: Actual lid handling clearance needs checking against installed controller.
 - `cal_block`: Probe holes, immersion depths and block cradle require a fabrication drawing.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
-- `rtd_meter`: Keithley2000, probe terminal configuration and compatible connectors are unmodeled.
+- `rtd_meter`: DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.
 
 Iteration `probe_insertions`: calibration_card.probe_to_hole_map. Body: CAL_MOUNT.06. Complete and inspect each insertion before selecting another probe.
 
@@ -1006,7 +1006,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c.
 
 Station: `WS_FTIR`. Prerequisites: WITNESS_CUT.
 
-Evidence: E_ANGLE: Note 3, p14; Figure 2, p3.
+Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 
 - **ANGLE_MOUNT.01 · manipulation** — Stop the previous scan and establish the instrument's accessory-access state
   Basis: `reconstruction_inference` · `INF_ANGLE_MOUNT`.
@@ -1076,7 +1076,7 @@ Evidence: E_ANGLE: Note 3, p14; Figure 2, p3.
 
 Station: `WS_FTIR`. Prerequisites: ANGLE_REFERENCE.
 
-Evidence: E_ANGLE: Note 3, p14; Figure 2, p3.
+Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 
 - **ANGLE_SCAN.01 · perception** — Read the bound angle and s/p setting without adjusting either
   Basis: `reconstruction_inference` · `INF_ANGLE_SCAN`.
@@ -1105,7 +1105,7 @@ Evidence: E_ANGLE: Note 3, p14; Figure 2, p3.
 
 Station: `WS_RECORDS`. Prerequisites: PLAN.
 
-Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Note 3, p14; Figure 2, p3; E_FIXED: Note 6, pp18-19; Figure 6, p7.
+Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3; E_FIXED: Note 6, pp18-19; Figure 6, p7.
 
 - **OPT_SUMMARY.01 · analysis** — Process accepted reference-linked spectra using the declared optical model
   Basis: `reconstruction_inference` · `INF_OPT_SUMMARY`.
@@ -2091,11 +2091,11 @@ Evidence: E_CAL: Methods: Temperature measurement.
   Support: DAQ retained; each conductor held until its clamp is secure.
   Preserve: Use verified polarity and terminal map; no bare conductor bridges adjacent terminals.
   Recovery: Stop acquisition, identify the affected pair, loosen and reseat it; recheck calibration validity.
-- **CAL_UNLOAD.04 · manipulation** — Disconnect the reference RTD at its connector and coil its supported lead
+- **CAL_UNLOAD.04 · manipulation** — After stopping acquisition, hold each insulated plug grip, withdraw all four plugs and coil the supported leads
   Basis: `reconstruction_inference` · `INF_CAL_UNLOAD`.
-  Completion observation: Reference probe is returned to its identified support
-  Contact: selected RTD lead connector and meter input terminals. Tool: connector gripper and configured meter UI.
-  Support: probe retained in block; cable strain relieved at meter.
+  Completion observation: All four front jacks are clear and the identified reference probe remains on its drying support
+  Contact: four insulated plug grips, front INPUT and SENSE pairs, INPUTS selector and four-wire key. Tool: connector gripper and configured meter UI.
+  Support: support probe in block during connection and on drying support during disconnection, keeping strain off leads.
   Preserve: Lead count and resistance/temperature conversion must match the actual RTD configuration.
   Recovery: Return meter to the declared measurement-off state and resolve lead mapping.
 - **CAL_UNLOAD.05 · manipulation** — Lift the block with its cradle, allow drainage over the reservoir and seat it in the drying tray
@@ -2119,7 +2119,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 - `bath_ui`: AC150 controller is a selected variant; installed head is not historically established.
 - `cal_block`: Probe holes, immersion depths and block cradle require a fabrication drawing.
 - `daq_terminals`: Terminal pitch is inferred; fine-wire transition and its retention/CJC effects require qualification.
-- `rtd_meter`: Keithley2000, probe terminal configuration and compatible connectors are unmodeled.
+- `rtd_meter`: DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.
 
 ## OPT UNLOAD
 
@@ -2127,7 +2127,7 @@ Evidence: E_CAL: Methods: Temperature measurement.
 
 Station: `WS_OPTICAL_ACTIVE`. Prerequisites: PLAN.
 
-Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Note 3, p14; Figure 2, p3.
+Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 
 - **OPT_UNLOAD.01 · manipulation** — Stop acquisition and confirm access is permitted
   Basis: `reconstruction_inference` · `INF_OPT_UNLOAD`.
@@ -2355,7 +2355,7 @@ Evidence: E_OPT: Methods: Optical property measurement; Fig 2c; E_FIXED: Note 6,
 
 Station: `WS_FTIR`. Prerequisites: ANGLE_MOUNT.
 
-Evidence: E_ANGLE: Note 3, p14; Figure 2, p3.
+Evidence: E_ANGLE: Supplementary Note 3, p14 and Supplementary Fig. 2a–d, p3.
 
 - **ANGLE_REFERENCE.01 · perception** — Read the installed accessory, angle and polarization without changing them
   Basis: `reconstruction_inference` · `INF_ANGLE_REFERENCE`.

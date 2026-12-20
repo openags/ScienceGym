@@ -12,6 +12,7 @@ VIEWS=[
  ('fixed_band',['COOLER_FIXED_BAND'],(2.2,-.7,.6),(1.65,0,.16),.53),
  ('commercial_devices',['KEITHLEY_2425','MCC_USB_TC','THERMO_A25_AC150_HYPOTHESIS'],(.95,-.30,.91),(.13,.93,.32),1.28),
  ('keithley_2425',['KEITHLEY_2425'],(.12,.22,.25),(-.24,.82,.055),.48),
+ ('keithley_2000',['KEITHLEY_2000'],(1.04,.10,.38),(.92,.672,.035),.295),
  ('usb_tc',['MCC_USB_TC'],(.26,.40,.27),(.08,.74,.025),.19),
  ('terminal_detail',['MCC_USB_TC'],(.093,.587,.107),(.049,.701,.030),.039),
  ('thermal_map',['COOLER_THERMAL_MAP'],(2.15,-.30,.104),(2.15,0,.104),.18),

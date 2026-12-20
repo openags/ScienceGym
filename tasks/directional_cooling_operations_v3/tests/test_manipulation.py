@@ -45,6 +45,21 @@ class ManipulationTests(unittest.TestCase):
         first, second = self.terminals['terminals'][:2]
         first['wire_entry_part_id'] = second['wire_entry_part_id']
         self.rejects()
+    def test_kelvin_pairs_allow_either_end_first_but_not_crossed_sense(self):
+        meter=next(i for i in self.interfaces['interfaces'] if i['id']=='rtd_meter')
+        ends=meter['four_wire']['ends']
+        ends.reverse()
+        self.validate()
+        ends[0][1],ends[1][1]=ends[1][1],ends[0][1]
+        self.rejects()
+    def test_missing_sense_plug_cannot_be_hidden_by_pruning_both_bindings(self):
+        meter=next(i for i in self.interfaces['interfaces'] if i['id']=='rtd_meter')
+        plug='KEITHLEY_2000__sense_lo_plug'
+        meter['asset_variants'][0]['part_ids'].remove(plug)
+        for op in self.bindings['bindings']:
+            if 'rtd_meter' in op['interface_ids']:
+                op['part_selection'].remove(plug)
+        self.rejects()
     def test_manual_action_requires_support_and_observation(self):
         s=next(s for o in self.ops for s in o['reference_steps'] if 'interaction' in s)
         s['interaction'].pop('support_transition');self.rejects()

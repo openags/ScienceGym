@@ -1,6 +1,6 @@
 # Cooling pilot geometry v2
 
-The current Blender build contains 719 named parts across 11 assemblies.
+The current Blender build contains 819 named parts across 12 assemblies.
 It includes the paired coolers, exploded stack, fixed reflector with 50 µm
 films, white-emitter temperature map and laboratory equipment. Coordinates
 are in metres. The layout separates variants for inspection.
@@ -11,14 +11,15 @@ Run from the repository root with Blender 5.3.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/build_scene.py
-blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map
+blender -b --factory-startup --python-exit-code 1 -P assets/cooling_scene_assets_v2/render_views.py -- usb_tc terminal_detail thermal_map keithley_2000
 ```
 
 The default output is `ScienceGym_hub/asset_builds/cooling_scene_assets_v2/`
 beside the repository. To change the parent folder, set
 `SCIENCEGYM_ASSET_BUILD_ROOT` before building and validating the v3 task.
 The first command writes `parts.json`, `geometry/cooling_pilot.blend`,
-`geometry/cooling_pilot.glb` and `geometry/interaction_checks.json`.
+`geometry/cooling_pilot.glb`, `geometry/interaction_checks.json` and the local
+MuJoCo model `geometry/keithley2000_rtd.xml`.
 The second renders selected PNGs under `evidence/`. Append `-- --render`
 to the first command to render all views.
 
@@ -28,6 +29,32 @@ the v3 terminal and sensor bindings. See the [base dimensions](dimensions.json)
 and [equipment sources](equipment_research.json) for the original reconstruction.
 
 ## Inspect the interfaces
+
+![Keithley 2000 with separate SENSE and INPUT ports and four removable plugs](../../docs/instruments/cooling-keithley-2000.png)
+
+The four-wire RTD configuration uses the front SENSE and INPUT pairs in
+[Keithley 2000 manual](https://download.tek.com/manual/2000-900_J-Aug2010_User.pdf)
+Figures 2-1 and 2-6. The [data sheet](https://download.tek.com/datasheet/2000-DMM-Data-Sheet-1KW612970.pdf)
+gives a 213 × 370 × 89 mm rack envelope. The 19 mm pitch, 4.1 mm bore,
+22 mm depth and plug mechanics are estimates. The inspection scene shows
+the plugs loose. The separate MuJoCo model starts with four free plugs
+seated by radial spring contacts. Each socket site faces an insertion path
+along +Y. Matching `_grasp` and `_tip` sites move with each plug.
+Cable routing, selector actuation and electrical measurements are outside
+the model.
+
+Run the local INPUT HI contact fixture with Python, NumPy and MuJoCo 3.16.
+This command also builds the standalone XML without Blender.
+
+```sh
+python assets/cooling_scene_assets_v2/keithley2000.py --exercise-input-hi
+```
+
+Two opposing pads withdraw and reinsert only INPUT HI. The three other
+plugs stay seated. `evidence/rtd_input_hi.json` records minimum insertion
+depths, peak normal loads, signed contact distances, warnings and the last
+0.35 s of retention after pad release. This tests the connector mechanics
+with a fixture. It does not exercise a robot policy.
 
 ![USB-TC with horizontal wire entries, two numbered banks and recessed screw heads](../../docs/instruments/cooling-usb-tc.png)
 

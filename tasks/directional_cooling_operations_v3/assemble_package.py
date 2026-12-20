@@ -18,7 +18,7 @@ EQUIPMENT=[
  ('SMU','Keithley 2425','Main Methods: cooling power','PID_POWER','manual_reconstruction',['KEITHLEY_2425']),
  ('DAQ','Measurement Computing USB-TC','Main Methods: temperature','CALIBRATE','manual_reconstruction',['MCC_USB_TC']),
  ('BATH','Thermo Scientific ARCTIC A25','Main Methods: temperature','CALIBRATE','body_dimensions_with_AC150_head_hypothesis',['THERMO_A25_AC150_HYPOTHESIS']),
- ('DMM','Keithley 2000','Main Methods: temperature','CALIBRATE','unbuilt',[]),
+ ('DMM','Keithley 2000','Main Methods: temperature','CALIBRATE','partial_front_panel_and_plugs',['KEITHLEY_2000']),
  ('TC','Omega 5TC-TT-K-36-36','Main Methods: temperature','CALIBRATE','inferred_map_contact_geometry',['COOLER_THERMAL_MAP']),
  ('REF_RTD','Omega P-M-A-1/4-3-1/2-PS-12','Main Methods: temperature','CALIBRATE','probe_envelope_only',[]),
  ('AMB_RTD','Omega P-L-A-1/4-6-1/4-T-6','SI Note 4','ENVIRONMENT','unbuilt',[]),
@@ -87,10 +87,10 @@ def main():
         'FTIR_MANUAL':('nicolet6700-user.pdf',170,'0bd488af3213c5d68261feee2b48cc00bff740f42890a919b45450740af17e57','Selected sample/holder, reference and accessory replacement sections'),
         'TRACKER_MANUAL':('eko-tracker-user.pdf',66,'b14e45e8b020dacbdb749f6e80fe5947fe2976bfc714336306b1bf0b3434b9ca','STR-32G dimensions Figure 9-2 inspected; not confused with STR-21G above it'),
         'FTIR_BROCHURE':('nicolet6700-brochure.pdf',12,'404878f7877b7ea1147623d4a0ad2a206b234fc5e438b081a14d69dd026b5ce2','Thermo-authored brochure hosted by Caltech MMRC; cover and p2 instrument photos inspected'),
-        'DMM_MANUAL':('keithley2000-user.pdf',256,'92f25c498ac86b9146944ea66796daf17dcaec153652c6ede27684050a9fe942','Front panel Figure 2-1 inspected; remainder not a full manual review'),
+        'DMM_MANUAL':('keithley2000-user.pdf',256,'92f25c498ac86b9146944ea66796daf17dcaec153652c6ede27684050a9fe942','Figures 2-1 and 2-6 and resistance connections (PDF p. 35). Four-wire resistance uses both INPUT and SENSE pairs. Front terminals are a reconstruction choice.'),
     }
     for ident,(file,pages,sha,review) in inspected.items():
-        source.append({'id':ident,'url':URL[ident],'retrieved_file_name':file,'sha256':sha,'pages':pages,'access':'retrieved','review':review,'review_date':'2026-10-15','redistributed':False})
+        source.append({'id':ident,'url':URL[ident],'retrieved_file_name':file,'sha256':sha,'pages':pages,'access':'retrieved','review':review,'review_date':'2026-12-20' if ident=='DMM_MANUAL' else '2026-10-15','redistributed':False})
     source += [
         {'id':'PIKE_DTGS_MANUAL','url':URL['PIKE_DTGS_MANUAL'],'access':'web_tool_full_text','sha256':None,'pages':11,'review':'18 mm upward sample port, 3 inch sphere, model-specific mount, isolated detector connection, gold reference cap and selector; DTGS variant is a reconstruction choice','redistributed':False},
         {'id':'CARY_DIMENSIONS','url':URL['CARY_DIMENSIONS'],'access':'web_tool_text','sha256':None,'review':'Cary5000 envelope W1020 D710 H380 mm; newer site guide, not proof of every historical exterior detail','redistributed':False},

@@ -69,7 +69,7 @@ def build():
         bath_setpoints=([5,15,25,35],'Selected temperature states exercise loading, controls and retrieval; they do not reproduce historical readings.'),
         equilibrium_predicate=({'window_s':120,'slope_C_min_max':.02,'spread_C_max':.05},'Explicit simulated process gate; independent of manipulation acceptance.'),
         sample_cadence=(1,'Selected one-second process sampling.'),
-        fit_method=('linear offset and slope regression against four-wire RTD','Source describes offset correction and propagation of slope error.','Main Methods: temperature measurement'),
+        fit_method=('linear offset and slope regression against four-wire RTD','The paper reports offset correction and propagation of slope error. Linear regression and the front four-wire setup in DMM_MANUAL Figures 2-1 and 2-6 are reconstruction choices.'),
         acceptance=({'synthetic_sensor_residual_C_max':.2,'physical_installation':'probe remains seated and cable retained after gripper release'},'Keep process checks separate from physical placement checks.'),
         validity=({'until':'sensor/connector path changes','identity':'sensor + extension + DAQ channel + calibration revision'},'Changing a lead or connector invalidates that path calibration.'),
         copper_block_hole_drawing=({'block_m':[.08,.08,.08],'positions_xy_m':holes,'RTD_bore_m':.0066,'RTD_depth_m':.078,'TC_bore_m':.001,'TC_depth_m':.065},'Paper reports a drilled isothermal block; bore sizes and arrangement are selected.'),

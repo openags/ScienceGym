@@ -448,15 +448,53 @@
     {
       "id": "rtd_meter",
       "target_role": "reference RTD and Keithley 2000",
-      "contact_region": "selected RTD lead connector and meter input terminals",
+      "contact_region": "four insulated plug grips, front INPUT and SENSE pairs, INPUTS selector and four-wire key",
       "tool_role": "connector gripper and configured meter UI",
-      "support_transition": "probe retained in block; cable strain relieved at meter",
+      "support_transition": "support probe in block during connection and on drying support during disconnection, keeping strain off leads",
       "preserve": "Lead count and resistance/temperature conversion must match the actual RTD configuration",
       "recovery": "Return meter to the declared measurement-off state and resolve lead mapping",
-      "asset_variants": [],
-      "geometry_status": "unmodeled",
-      "remaining": "Keithley2000, probe terminal configuration and compatible connectors are unmodeled.",
-      "execution_qualified": false
+      "asset_variants": [
+        {
+          "root_id": "KEITHLEY_2000",
+          "part_ids": [
+            "KEITHLEY_2000__inputs_front",
+            "KEITHLEY_2000__ohm4",
+            "KEITHLEY_2000__input_hi",
+            "KEITHLEY_2000__input_hi_plug",
+            "KEITHLEY_2000__input_hi_grip",
+            "KEITHLEY_2000__sense_hi",
+            "KEITHLEY_2000__sense_hi_plug",
+            "KEITHLEY_2000__sense_hi_grip",
+            "KEITHLEY_2000__input_lo",
+            "KEITHLEY_2000__input_lo_plug",
+            "KEITHLEY_2000__input_lo_grip",
+            "KEITHLEY_2000__sense_lo",
+            "KEITHLEY_2000__sense_lo_plug",
+            "KEITHLEY_2000__sense_lo_grip"
+          ],
+          "instance_selection": "Bind the current payload/instrument configuration; never choose all variants at once"
+        }
+      ],
+      "geometry_status": "partial_named_geometry",
+      "remaining": "DMM_MANUAL Figures 2-1 and 2-6 support the selected four-wire layout. Plug compatibility, flexible leads, strain relief, live mode selection and resistance conversion remain unqualified.",
+      "execution_qualified": false,
+      "four_wire": {
+        "basis": "inferred_selection",
+        "source_id": "DMM_MANUAL",
+        "locator": "Figures 2-1 and 2-6",
+        "reference": "calibration_card.reference_id",
+        "mode": "front_four_wire_resistance",
+        "ends": [
+          [
+            "input_hi",
+            "sense_hi"
+          ],
+          [
+            "input_lo",
+            "sense_lo"
+          ]
+        ]
+      }
     },
     {
       "id": "bath_ui",

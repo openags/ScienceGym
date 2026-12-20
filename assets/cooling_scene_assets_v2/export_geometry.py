@@ -7,6 +7,7 @@ from pathlib import Path
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from interaction_geometry import BUILD, PIN_SIGNALS
+from keithley2000 import ROOT_ID, PAIRS, FACE, DEPTH
 from compact_glb import compact
 
 
@@ -17,9 +18,9 @@ def check_interfaces(native):
     graph=bpy.context.evaluated_depsgraph_get()
     usb=scene.objects['MCC_USB_TC']
 
-    def hit(pos,axis):
-        pt=usb.matrix_world @ Vector(pos)
-        direction=usb.matrix_world.to_3x3() @ Vector(axis)
+    def hit(pos,axis,assembly=usb):
+        pt=assembly.matrix_world @ Vector(pos)
+        direction=assembly.matrix_world.to_3x3() @ Vector(axis)
         ok,xyz,_,_,obj,_=scene.ray_cast(graph,pt,direction,distance=.03)
         return (obj.name,(xyz-pt).length) if ok else (None,0.)
 
@@ -48,10 +49,19 @@ def check_interfaces(native):
         checks.append(dict(pin=pin,signal=signal,wire_entry_axis_open=wire_open,
                            wire_entry_depth_m=depth-max(d for _,d in liners),
                            driver_slot_recess_m=recess))
-    passed=shell_open and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>.0004
+    meter=scene.objects[ROOT_ID]
+    rtd=[]
+    for name,(x,z) in PAIRS.items():
+        back,depth=hit((x,FACE-.004,z),(0,1,0),meter)
+        rim=[hit((x+dx,FACE-.004,z),(0,1,0),meter) for dx in (-.003,.003)]
+        length=depth-max(d for _,d in rim)
+        opened=(back==ROOT_ID+'__housing' and all(obj==ROOT_ID+'__'+name for obj,_ in rim)
+                and abs(length-DEPTH)<1e-5)
+        rtd.append(dict(terminal=name,bore_axis_open=opened,bore_depth_m=length))
+    passed=shell_open and all(p['bore_axis_open'] for p in rtd) and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>.0004
                               for c in checks)
     result=dict(native_sha256=hashlib.sha256(native.read_bytes()).hexdigest(),
-                usb_shell_open=shell_open,terminal_checks=checks,passed=passed,
+                usb_shell_open=shell_open,terminal_checks=checks,rtd_terminal_checks=rtd,passed=passed,
                 scope='Static axis and lip rays in estimated geometry. No tool fit or electrical qualification.')
     (BUILD/'geometry/interaction_checks.json').write_text(json.dumps(result,indent=2)+'\n')
     if not passed:

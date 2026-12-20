@@ -11,6 +11,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ASSET_PACKAGE = Path('../../assets/cooling_scene_assets_v2')
+RTD_PORTS = ('input_hi','sense_hi','input_lo','sense_lo')
+RTD_PARTS = ['inputs_front','ohm4'] + [
+    port+suffix for port in RTD_PORTS for suffix in ('','_plug','_grip')]
 
 
 def asset_directory():
@@ -46,6 +49,7 @@ def checked_scene_parts():
     check(len(ids) == len(parts), 'duplicate part in ' + str(scene))
     interfaces = json.loads((HERE / 'interaction_contracts.json').read_bytes())['interfaces']
     required = {p for i in interfaces for v in i['asset_variants'] for p in v['part_ids']}
+    required.update('KEITHLEY_2000__'+part for part in RTD_PARTS)
     required.update('MCC_USB_TC__pin_%02d%s' % (pin, suffix)
                     for pin in range(1, 53) for suffix in ('', '_wire_entry', '_screw'))
     missing = required - ids
@@ -90,6 +94,20 @@ def validate_contract(ops, interface_doc, binding_doc, terminal_doc, sensor_doc,
             for pid in variant['part_ids']:
                 check(pid in partbyid, 'missing exact part '+pid)
                 check(partbyid[pid]['root']==variant['root_id'], 'cross-root part binding')
+    meter=byid['rtd_meter']
+    wiring=meter['four_wire']
+    check(wiring['basis']=='inferred_selection' and wiring['source_id']=='DMM_MANUAL'
+          and wiring['reference']=='calibration_card.reference_id'
+          and wiring['mode']=='front_four_wire_resistance', 'wrong reference RTD setup')
+    ends=wiring['ends']
+    check(len(ends)==2 and all(len(end)==2 for end in ends)
+          and {frozenset(end) for end in ends}=={frozenset(('input_hi','sense_hi')),frozenset(('input_lo','sense_lo'))},
+          'INPUT and SENSE must meet at the same RTD end')
+    meter_parts={'KEITHLEY_2000__'+part for part in RTD_PARTS}
+    check(any(v['root_id']=='KEITHLEY_2000' and set(v['part_ids'])==meter_parts
+              for v in meter['asset_variants']), 'incomplete meter or plug binding')
+    for op in ('CAL_MOUNT','CAL_UNLOAD'):
+        check('rtd_meter' in byop[op]['interface_ids'], 'missing reference RTD handling in '+op)
     manual=0
     for o in ops:
         ids=set()

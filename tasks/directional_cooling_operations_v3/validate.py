@@ -6,7 +6,7 @@ import struct
 import jsonschema
 from pathlib import Path
 import planner
-from validate_manipulation import artifact_path, asset_directory, checked_scene_parts, review_digest, validate_contract
+from validate_manipulation import artifact_path, asset_directory, checked_scene_parts, review_digest, validate_contract, RTD_PORTS
 
 HERE=Path(__file__).resolve().parent
 def check(ok,message):
@@ -73,6 +73,13 @@ def validate():
     parts=checked_scene_parts();partids={p['id'] for p in parts}
     manipulation=validate_contract(ops,planner.read('interaction_contracts'),planner.read('asset_bindings'),
         planner.read('daq_terminal_contract'),planner.read('sensor_installation'),parts,planner.read('manipulation_coverage'))
+    dmm=next(e for e in planner.read('resources')['equipment'] if e['id']=='DMM')
+    check('KEITHLEY_2000' in dmm['scene_roots'] and 'DMM_MANUAL' in dmm['researched_source_ids']
+          and any(s['id']=='DMM_MANUAL' and s.get('sha256') for s in planner.read('source_inventory')['sources']),
+          'RTD meter is missing its front panel or manual reference')
+    calibration=planner.read('selected_reconstruction')['cards']['calibration_card']
+    check(calibration['reference_id']['value'] and calibration['fit_method']['origin']=='inferred_selection',
+          'bind the reference RTD and distinguish the selected four-wire fit from reported methods')
     check(len(parts)==len(partids),'duplicate geometry part id')
     check(all(all(math.isfinite(v) for v in p['bounds_m']+p['local_position_m']) for p in parts),'nonfinite geometry')
     glb=(scene/'geometry/cooling_pilot.glb').read_bytes();magic,version,length=struct.unpack('<4sII',glb[:12])
@@ -105,6 +112,10 @@ def validate():
     ray_receipt=json.loads((scene/'geometry/interaction_checks.json').read_text())
     check(ray_receipt['native_sha256']==hashlib.sha256((scene/'geometry/cooling_pilot.blend').read_bytes()).hexdigest(),'geometry ray check belongs to another scene')
     check(ray_receipt['passed'] and ray_receipt['usb_shell_open'],'failed authored cavity checks')
+    jacks=ray_receipt['rtd_terminal_checks']
+    check(len(jacks)==4 and {j['terminal'] for j in jacks}==set(RTD_PORTS) and
+          all(j['bore_axis_open'] and 0<j['bore_depth_m']<math.inf for j in jacks),
+          'incomplete four-wire RTD jack checks')
     signals={t['pin']:t['signal'] for t in planner.read('daq_terminal_contract')['terminals']}
     check({c['pin']:c['signal'] for c in ray_receipt['terminal_checks']}==signals,'cavity receipt pin map mismatch')
     check(len(ray_receipt['terminal_checks'])==52 and all(c['wire_entry_axis_open'] and c['driver_slot_recess_m']>0 for c in ray_receipt['terminal_checks']),'incomplete authored terminal cavity checks')
