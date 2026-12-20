@@ -1,0 +1,103 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "analytical_balance",
+  "commercial_model": "Mettler Toledo XPR205",
+  "manufacturer": "Mettler-Toledo GmbH (Greifensee, Switzerland)",
+  "category": "Analytical / Semi-Micro Balance (0.01 mg / 220 g)",
+  "research_date": "2026-12-19",
+  "material_number": "30355411",
+  "verification_status": "reference-based reconstruction; offline geometry checks only",
+  "official_specifications": {
+    "metrology": {
+      "max_capacity_g": 220,
+      "readability_mg": 0.01,
+      "settling_time_s": 2
+    },
+    "outer_dimensions_mm": {
+      "width_x": 195,
+      "depth_y": 485,
+      "height_z": 292
+    },
+    "outer_dimensions_m": [
+      0.195,
+      0.485,
+      0.292
+    ],
+    "draft_shield_mm": [
+      160,
+      137,
+      235
+    ],
+    "pan_mm": [
+      78,
+      73
+    ]
+  },
+  "model_geometry": {
+    "uniform_scale": 1.0,
+    "front_axis": [
+      0,
+      -1,
+      0
+    ],
+    "pan_center_top_m": [
+      0,
+      -0.02,
+      -0.0805
+    ],
+    "pan_collision": "Solid support approximation to open suspended pan. No bore, loading tube or sample insertion.",
+    "draft_shield": "Manual slide approximation for top glass only. Side glazing fixed in this export. Motorized doors not simulated.",
+    "top_door_slide_m": 0.142,
+    "top_door_handle_closed_m": [
+      0,
+      0.0265,
+      0.14275
+    ],
+    "terminal_pitch_deg": 32
+  },
+  "control_panel_and_ui": {
+    "variant": "XPR terminal with touch-sensitive lower strip",
+    "touch_keys": [
+      "DOOR_LEFT",
+      "STANDBY",
+      "TARE",
+      "ZERO",
+      "HOME",
+      "DOOR_RIGHT"
+    ],
+    "mechanical_front_buttons": [],
+    "display": "Illustrative static weighing page. Add result is a context-sensitive screen action, not a hard button.",
+    "contact_semantics": "buttons_local_m holds touch locations only, not mechanical actuators."
+  },
+  "sources": [
+    {
+      "url": "https://ei.uk/wp-content/uploads/ei/product/documents/Mettler_XPR-Analytical_Datasheet.pdf#page=2",
+      "description": "Mettler Toledo XPR Analytical Balances data sheet hosted by EI, 06/2020. Page 2 column XPR205 (30355411) for pan, chamber, capacity and readability. Page 1 related family illustration only."
+    },
+    {
+      "url": "https://www.mt.com/dam/P5/labtec/02_Analytical_Balances/10_Excellence_Line/RM_XPR_Analytical_and_Comparators_EN.pdf#page=19",
+      "description": "Mettler Toledo Analytical Balances and Comparators reference manual section 3.4. Terminal lower strip functions."
+    },
+    {
+      "url": "https://www.mt.com/dam/P5/labtec/02_Analytical_Balances/10_Excellence_Line/RM_XPR_Analytical_and_Comparators_EN.pdf#page=34",
+      "description": "Section 4.6: door operation and soft Add result control."
+    },
+    {
+      "url": "https://www.mt.com/dam/P5/labtec/phased-out/1-documents/BR_XPR_Balances_EN.pdf#page=27",
+      "description": "Mettler Toledo XPR brochure with model number and family layout."
+    },
+    {
+      "url": "https://www.ste-mart.com/xpr-analytical-balances-xpr205-220g-range-0-01mg-readability-mettler-toledo-32411.htm",
+      "description": "Distributor listing for exact 30355411 with exterior dimensions and photograph."
+    },
+    {
+      "url": "https://img.ste-mart.com/productimages/STEM-AI-0598-Y.jpg",
+      "description": "Distributor image associated with XPR205 listing. Product-family photo may be shared with other XPR units."
+    }
+  ],
+  "limitations": [
+    "Enclosure and pan nominal dimensions checked. Lens distortion and physical scale of photo details are unknown.",
+    "Door travel, glass thickness, guide rails, support hardware, grid pitch, pan height, screen layout, icon positions and terminal angle are estimates.",
+    "No physical actuation, interlock, sensor response, precision weighing, or robot execution tests."
+  ]
+}

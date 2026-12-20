@@ -1,0 +1,48 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "commercial_model": "DataPhysics OCA 35 with E-MD/6",
+  "manufacturer": "TA Instruments (Waters)",
+  "device_type": "contact_angle_goniometer",
+  "category": "Video-based contact angle instrument",
+  "verification_status": "manufacturer_standard_envelope_and_table_only",
+  "official_specifications": {
+    "length_width_height_mm": [
+      620,
+      220,
+      550
+    ],
+    "stage_xy_mm": [
+      100,
+      100
+    ],
+    "total_travel_xyz_mm": [
+      100,
+      100,
+      50
+    ],
+    "configuration": "OCA 35 standard, motorized XYZ, 6x zoom and USB-CCIR. Not OCA 35L."
+  },
+  "sources": [
+    {
+      "url": "https://www.a2b-lab.ma/documents/657_DatOCA35_V1.4EN.pdf",
+      "sha256": "fa256a3a7e39738623ab1aed594b75080609f8aaaf73f02dcb0c19ee71745560",
+      "document": "DataPhysics Instruments GmbH DS/OCA 35-1004-1.4/E, 2010. NEURTEK distribution copy on A2B Lab mirror.",
+      "evidence": "Page 2 shows OCA 35/6 with E-MD/6, ETT/VAC and TBU 90E 35, and the longer OCA 35L/6. Page 3 lists separate dimensional specifications and mass for both chassis lengths. Local copy retrieved over HTTP and cross-checked against the indexed document."
+    }
+  ],
+  "interaction": {
+    "controls": "SCA software controls the motorized sample table and electronic syringe units. No evidence for an integral color panel. Separate controller and computer omitted.",
+    "loading": "Centered standard table, six tip estimates. Example coupon 30 x 30 x 2 mm. No enclosure or lid. Illustrative low and high table positions."
+  },
+  "estimates_mm": {
+    "tip_height_above_lowered_table": 57,
+    "center_tip_height_above_raised_table": 7,
+    "tip_pitch": 21,
+    "illustrative_needle_od": 0.9
+  },
+  "limitations": [
+    "The selected E-MD/6 dosing arrangement with the standard table is an illustration based on the accessory list. Excludes the optional vacuum turntable and tilting base shown in the reference. The overall envelope is a nominal target, not a separate specification for this accessory configuration.",
+    "Dimensions of the brackets, optics, cylinders, tubes, tip clearances and origin are estimated. Nominal table width includes the modeled 1 mm edge bevel. Model has no verified tolerances.",
+    "No physical stage control, gripping, fluid delivery or optical measurement simulation. Loading checks concern the centered position only."
+  ]
+}

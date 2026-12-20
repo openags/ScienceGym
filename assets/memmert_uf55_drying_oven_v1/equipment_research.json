@@ -1,0 +1,97 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "drying_oven",
+  "commercial_model": "Memmert UF55 Universal Forced-Convection Laboratory Drying Oven",
+  "manufacturer": "Memmert GmbH + Co. KG",
+  "variant": "UF55 SingleDISPLAY",
+  "specifications": {
+    "order": "width, depth, height",
+    "cabinet_dimensions_mm": [
+      585,
+      514,
+      784
+    ],
+    "handle_projection_mm": 56,
+    "closed_dimensions_mm": [
+      585,
+      570,
+      784
+    ],
+    "chamber_dimensions_mm": [
+      400,
+      330,
+      400
+    ],
+    "fan_projection_mm": 39,
+    "central_depth_mm": 291,
+    "volume_L": 53,
+    "source": "S1",
+    "revision_note": "The January 2020 D33363 table on p. 14 reports height 787 mm for size 55. The current model-specific datasheet S1 specifies 784 mm and takes precedence."
+  },
+  "control_panel_and_ui": {
+    "source": "S2 and S3 figs. 2, 12, 15",
+    "layout": "Horizontal black fascia above the door. Four capacitive function keys surround one TFT. MENU above the central turn control, On/Off below the display, confirmation key in the dial center. Red manufacturer marking at right.",
+    "physical_controls": [
+      "TEMP",
+      "TIMER",
+      "FAN",
+      "FLAP",
+      "MENU",
+      "POWER",
+      "CONFIRM"
+    ],
+    "limitations": "Estimated face dimensions and positions. Example TFT values are static graphics. The face map represents access geometry only. No capacitive sensing, encoder rotation, power state or controller logic."
+  },
+  "articulation": {
+    "source": "S1 two-point compression door, S2 orientation, S3 fig. 13 lateral handle movement",
+    "description": "Right hinge, left handle. Opening requires sideways handle release, then swing. Closing requires relatching.",
+    "limitations": "Estimated right pivot at [279,-216,-66] mm and 100 degree test opening. The v1 door joint only models the swing. Handle is fixed to the door for this test. No unlock or compression dynamics."
+  },
+  "chamber": {
+    "source": "S1 and S3 figs. 2, 6",
+    "layout": "One electropolished grid in four possible shelf levels. The current UF55 delivery specification determines grid count. A central guard reduces depth at the fan.",
+    "assumptions": "Shelf at z=-107 mm. Rail spacing, mesh pitch, rear guard width, heights, flange, liner and seal profiles estimated from drawings. The support plane approximates a broad sample on the wire grid. Narrow objects and thermal behavior are outside the test."
+  },
+  "mujoco_normalization": {
+    "uniform_scale": 1,
+    "normalized_size_m": [
+      0.585,
+      0.57,
+      0.784
+    ],
+    "bottom_z_local_m": -0.392,
+    "front_facing_axis": [
+      0,
+      -1,
+      0
+    ],
+    "up_axis": [
+      0,
+      0,
+      1
+    ],
+    "origin": "Center of closed bounds including handle."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Memmert Universal oven UF55",
+      "url": "https://www.memmert.com/en/products/heating-drying-ovens/universal-oven/uf55-2",
+      "datasheet_url": "https://www.memmert.com/en/products/heating-drying-ovens/universal-oven/uf55-2/pdf",
+      "notes": "SingleDISPLAY, cabinet, depth addition, working chamber, fan clearance, door and standard grid."
+    },
+    {
+      "id": "S2",
+      "title": "Memmert UF55 closed product image",
+      "url": "https://www.memmert.com/fileadmin/_processed_/1/0/csm_UF55-universal-oven-medical-device-closed-shadow_3317aeea67.png",
+      "notes": "Cabinet proportions, closed left grip, right hinge, control positions and finish. Feature dimensions, seams, colors and rear detail are approximate."
+    },
+    {
+      "id": "S3",
+      "title": "Memmert D33363 operating instructions, January 2020",
+      "url": "https://www.memmertusa.com/Content/files/Manuals/BA-UI-EN-D33363.pdf",
+      "notes": "Fig. 2 chamber and control architecture. Pages 14–15 data and drawing. Figs. 12–13 power switch and door sequence. Fig. 15 is the forced-air UF control panel."
+    }
+  ]
+}

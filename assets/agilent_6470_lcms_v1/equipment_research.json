@@ -1,0 +1,49 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "lc_ms",
+  "commercial_model": "Agilent 6470B Triple Quadrupole LC/MS with AJS",
+  "manufacturer": "Agilent Technologies",
+  "configuration": "6470B mass spectrometer only. Separate 1290 Infinity II LC stack and external pump excluded.",
+  "verification_status": "photo_based_axis_interpretation",
+  "real_dimensions_m": null,
+  "interpreted_dimensions_m": [
+    0.84,
+    0.773,
+    0.475
+  ],
+  "dimension_conflict": "Agilent G6470BA store labels 475 x 773 x 840 mm as W x D x H. The 6470B photographs show a horizontal case. The 6400 LC/TQ guide lists the same numbers as H x D x W for G6470A. Model uses that axis interpretation pending a 6470B drawing.",
+  "sources": [
+    {
+      "url": "https://www.agilent.com/store/en_US/Prod-G6470BA/G6470BA",
+      "evidence": "B series product listing, ambiguous dimensions."
+    },
+    {
+      "url": "https://www.soquimica.pt/files/Brochure_LC-MS_Triple_Quad_6470B_Agilent.pdf",
+      "document": "Agilent 5991-5872EN, May 2020, pp.1–5",
+      "sha256": "625270554a483509df429395ee48d2979e398f402589b275ece2e621f324bc21",
+      "evidence": "6470B paired with a separate LC unit. Front and side views, Tuning Mix, source housing, service access, AJS end view."
+    },
+    {
+      "url": "https://www.agilent.com/cs/library/sitepreparationchecklists/Agilent%206400%20Series%20Site%20Preperation%20Guide.pdf#page=3",
+      "evidence": "Family cross-check only: G6470A H/D/W convention and AJS source dimensions."
+    },
+    {
+      "url": "https://sites.cos.unt.edu/~verbeck/LIMS/Manuals/6460_Maintenance.pdf",
+      "document": "Agilent G2581-90017 Rev A pp.28,53",
+      "sha256": "065eca4baa38636df814936bca50062d919ded35809744ae7a7bef134f2277f0",
+      "evidence": "Family-level LC inlet, calibrant and nebulizer distinction. Service hinges. Not a B-series dimension drawing."
+    }
+  ],
+  "interaction": {
+    "sample": "Delivered through upstream LC plumbing. No vial rack, injection button, or sample tray.",
+    "service": "Estimated left-side AJS hinge and latch. Tuning mix cover fixed closed. No maintenance or operational safety qualification.",
+    "physical_controls": [
+      "Photo-estimated power switch at lower left"
+    ],
+    "software": "MassHunter on external computer"
+  },
+  "limitations": [
+    "Mount, hinge, 98 degree travel, switch, fitting and bottle positions estimated from imagery. Cables and fluid paths omitted.",
+    "Simplified sealed service face. Only external contact surfaces proxied. No ion optics, gas, high voltage, fluid handling, gripper or dynamic verification."
+  ]
+}

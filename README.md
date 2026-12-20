@@ -26,7 +26,7 @@ How can a robot measure the correct face of a cooling material? In a MuJoCo reco
 
 ![Seven by seven atlas of 49 ScienceGym CAD models for experimental science](docs/instrument-gallery.png)
 
-[Control panels](docs/instrument-panels.png) &nbsp; · &nbsp; [Agilent 5900 autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000 sample port](docs/instruments/bruker-sample-port.png)
+[Control panels](docs/instrument-panels.png) &nbsp; · &nbsp; [Agilent 5900 autosampler](docs/instruments/agilent-autosampler.png) &nbsp; · &nbsp; [Bruker ESR5000 sample port](docs/instruments/bruker-sample-port.png) &nbsp; · &nbsp; [Rebuild models](docs/instrument-reconstructions.md)
 
 ## Acknowledgements
 

@@ -1,0 +1,55 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "confocal_microscope",
+  "commercial_model": "ZEISS LSM 900 on Axio Observer 7 with optional Airyscan 2",
+  "manufacturer": "Carl Zeiss Microscopy GmbH",
+  "configuration": "Inverted stand with optional XY stage, binocular tube, right TFT and camera, left scanner. Airyscan 2 is a separate rack component. Workstation, rack chassis, laser, power unit, fiber and vibraplate excluded.",
+  "verification_status": "Nominal component dimensions only. Pose, assembled footprint, local features and access angle estimated. No physical or optical certification.",
+  "official_specifications": {
+    "source": "LSM 900 Product Information p.29, length / width / height in mm",
+    "observer7": [
+      610,
+      390,
+      650
+    ],
+    "scan_module": [
+      400,
+      255,
+      280
+    ],
+    "optional_airyscan2": [
+      400,
+      250,
+      145
+    ],
+    "size_scope": "Use the LSM-specific configuration. The general stand manual p.105 gives a different approximate unpacked specification (295 W x 805 L x max 707 H mm). Neither source specifies the full assembled envelope."
+  },
+  "geometry_estimates": {
+    "modeled_total_xyz_mm": [
+      800,
+      610,
+      650
+    ],
+    "orientation": "The scanner length lies along X. The stand length lies along Y. Relative placement estimated from the cover and system diagram.",
+    "stage": "Open insert with two short slide supports and one visible inverted objective below. Aperture, objective barrel, turret fit and accessory population illustrative.",
+    "carrier": "Transmitted illumination carrier hinged about -X. Rearward tilt documented. Pivot, 55 degree angle and handhold estimated. The generic door_mechanism export slot represents this carrier.",
+    "controls": "Bilateral focus knobs, right ring of five programmable keys, TL/RL, standby, intensity wheel, condenser adjusters and optional TFT. Assignment labels schematic. No physical acquisition shortcut bank.",
+    "software": "On-screen Load Position acts on the objective nosepiece. TFT image and ZEN workstation actions are not simulated.",
+    "unverified": [
+      "Stage and objective travel, specimen fit and collision sweep",
+      "Control locations, actuation forces, tilt stops and interlocks",
+      "Optical, detector and software performance"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://asset-downloads.zeiss.com/catalogs/download/mic/e13d1c86-1d24-4803-ae5a-cc7d84e67a8d/EN_product-info_LSM-900.pdf",
+      "evidence": "Product Information, cover and pp.27,29. Cover photograph, side-port arrangement, optional rack component and nominal dimensions."
+    },
+    {
+      "url": "https://asset-downloads.zeiss.com/catalogs/download/mic/85933b01-9d7e-4616-a07d-c502f5224d50/EN_IM_Axio_Observer_3-5-7_V02.pdf",
+      "evidence": "Axio Observer 3/5/7 instruction manual, Rev.2, pp.22-24,43,105,110,140-141. Stand controls, condenser carrier tilt, nosepiece and TFT."
+    }
+  ]
+}

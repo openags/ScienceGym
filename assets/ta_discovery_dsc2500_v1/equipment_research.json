@@ -1,0 +1,66 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "commercial_model": "TA Instruments Discovery DSC 2500",
+  "manufacturer": "TA Instruments (Waters)",
+  "device_type": "dsc_calorimeter",
+  "category": "Differential scanning calorimeter",
+  "verification_status": "manufacturer_envelope_and_feature_set_only",
+  "official_specifications": {
+    "width_depth_height_mm": [
+      530,
+      510,
+      610
+    ],
+    "configuration": "Autosampler, AutoLid, FACS envelope",
+    "linear_autosampler_positions": 54,
+    "standard": [
+      "54-position autosampler",
+      "Color app-style touch screen"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.tainstruments.com/wp-content/uploads/DSC25XX-site-prep.pdf",
+      "document": "DSC 25XX Site Preparation Guide, Rev J, August 2023, p.5",
+      "evidence": "Autosampler configuration dimensions. The 430 mm height for units without autosampler does not apply."
+    },
+    {
+      "url": "https://www.tainstruments.com.cn/pdf/brochure/TA-Instruments-Discovery-DSC-Brochure-EN.pdf",
+      "sha256": "90140d2b757f8d5955179f9ee22350fa6b61a34c1f7bca72748e3f8b20d15410",
+      "document": "Discovery DSC brochure, PDF pages 3, 13-16, 30 (printed page 31 for the feature matrix)",
+      "evidence": "Copper panel, transverse rail, integrated AutoLid, quick-change trays, interchangeable sample and reference positions. Autosampler included with DSC 2500 and optional on DSC 25 and DSC 250."
+    },
+    {
+      "url": "https://iac.sjtu.edu.cn/UpLoadFile/AppFileData/DSC2500%E6%93%8D%E4%BD%9C%E5%88%86%E6%9E%90%E6%89%8B%E5%86%8C.pdf",
+      "sha256": "b1149d2d9841438310ff78933ee02dfca5e4bc5d8ac81a01877a870a8f7aeb5a",
+      "document": "DSC25XX operating manual, Shanghai Jiao Tong University copy, p.5 Fig.1.1.1.1",
+      "evidence": "Cell, tray, autosampler and screen layout."
+    },
+    {
+      "url": "https://www.tainstruments.com/dsc-2500/",
+      "evidence": "Touch screen and linear autosampler features."
+    }
+  ],
+  "interaction": {
+    "controls": "Touch target plane with illustrative tray map only. No hard keys, front oven door, or virtual command targets.",
+    "loading": "Top tray with 54 openings, two example lidded pans and a twin cell seat. Unassigned sites. Local order does not define firmware indices."
+  },
+  "estimates_mm": {
+    "pan_diameter": 6.8,
+    "well_diameter": 13,
+    "well_pitch_xy": [
+      16,
+      17
+    ],
+    "cell_seat_spacing": 10,
+    "head_park_translation": [
+      105,
+      0,
+      18
+    ]
+  },
+  "limitations": [
+    "Only the outer dimensions are constrained by the installation drawing. Local profiles, clearances, 9 by 6 spacing, head pose, screen layout and contact proxies are visual estimates without measured tolerances. Round holes simplify the visible rim notches.",
+    "Single removable tray represented. Spare tray and cooling accessories omitted. The head and AutoLid are a single group. No powered transfer, gripper trajectory, hot-surface safety, software, thermal behavior or sensor simulation."
+  ]
+}

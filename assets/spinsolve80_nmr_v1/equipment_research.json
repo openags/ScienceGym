@@ -1,0 +1,69 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-19",
+  "commercial_model": "Magritek Spinsolve 80 Carbon",
+  "manufacturer": "Magritek",
+  "device_type": "nmr_spectrometer",
+  "verification_status": "nominal_envelope_verified_interface_estimated",
+  "sources": [
+    {
+      "url": "https://magritek.com/products/benchtop-nmr-spectrometer-spinsolve/spinsolve-80/",
+      "notes": "80 MHz variants and tube standard",
+      "sha256": "4f090501320238c92a71c5e4fe36e7b092754c962705b2f8a651ef3edbec89f7"
+    },
+    {
+      "url": "https://magritek.com/wp-content/uploads/2026/03/SP80_0003-HDR-Edited_3.0-1024x485.jpg",
+      "notes": "80 Carbon face, external shroud, three-fastener top plate and pillar indicator",
+      "sha256": "5133cec6690636b18144f084941d3c3f1fe56384812abbc92e6e6f46f40b7217"
+    },
+    {
+      "url": "https://magritek.com/wp-content/uploads/1450/06/Spinsolve-80-MHz.pdf",
+      "notes": "Spinsolve 80 brochure p.8 explicitly orders the dimensions as depth, width, height",
+      "sha256": "f8e78cbb274a44177072e4398400ec9a7c5c862c0d13cafec609ecf3a2e76cd0"
+    },
+    {
+      "url": "https://www.fsr.ecm.uwa.edu.au/wp-content/uploads/2020/02/Spinsolve_SOP.pdf",
+      "notes": "Magritek family operating manual, January 2016, printed pp.16-20. Holder, insertion, temperature status indicator and software controls. Not an 80 Carbon mechanical drawing.",
+      "sha256": "ec72f8b1def13842d5eca58d88254ac53071cfedc82250d56af185f70f6c83bb"
+    }
+  ],
+  "specifications": {
+    "outer_dimensions_mm": {
+      "width_x": 430,
+      "depth_y": 580,
+      "height_z": 400
+    },
+    "outer_dimensions_m": [
+      0.43,
+      0.58,
+      0.4
+    ],
+    "weight_kg": 72.5,
+    "operating_frequency_1h_mhz": 80
+  },
+  "sample_interface": {
+    "tube_outer_diameter_mm": 5.0,
+    "tube_length_mm": 177.8,
+    "depth_gauge_reference_mm": 145,
+    "depth_source": "family operating manual, not a bore depth",
+    "entry_m": [
+      0,
+      -0.086,
+      0.199
+    ],
+    "estimated_profile": {
+      "guide_radius": 0.008,
+      "shoulder_z": 0.146,
+      "lower_radius": 0.0035,
+      "floor_z": -0.01
+    },
+    "holder_required": true,
+    "holder_validated": false
+  },
+  "interaction": "Vertical loading through fixed top plate. Front aluminium pillar indicates temperature. Protocol selection and start in Spinsolve software. No physical scan keys or actuated lid.",
+  "assumptions": [
+    "Outer shell curvature, markings, rear, ventilation, bore radius, offset, guide and shoulder reconstructed from photographs or estimated.",
+    "Stepped collision boxes approximate the shell and cylindrical clearances. Legacy 28 mm square holder base cannot enter the guide.",
+    "Physical tube and holder assembly, force and measurement response not verified. No autosampler."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "electron_microscope",
+  "commercial_model": "Thermo Scientific Phenom ProX G6 Desktop SEM",
+  "manufacturer": "Thermo Fisher Scientific",
+  "configuration": "G6 imaging module only, excluding external computer, display, pump and power supply.",
+  "verification_status": "Nominal closed envelope and OBJ sight lines checked. No dynamic certification.",
+  "official_specifications": {
+    "imaging_module_dimensions_mm": {
+      "width_x": 286,
+      "depth_y": 566,
+      "height_z": 495
+    },
+    "real_dimensions_m": [
+      0.286,
+      0.566,
+      0.495
+    ],
+    "mass_kg": 50,
+    "detectors": "BSD and EDS standard, SED optional",
+    "optical_magnification": [
+      27,
+      160
+    ],
+    "electron_magnification": [
+      160,
+      350000
+    ]
+  },
+  "control_panel_and_ui": {
+    "front_buttons": [],
+    "front_indicators": "Lock and unlock symbols shown in an illustrative state, not simulated interlocks.",
+    "operator_interface": "External workstation using Phenom user interface. No physical align, capture or stop controls on the reconstructed front."
+  },
+  "reconstruction": {
+    "front_access": "Narrow vertical shutter behind fascia, metallic lower finger lip. No transparent viewport or side hinge.",
+    "joint_axis": [
+      0,
+      0,
+      1
+    ],
+    "estimated_travel_m": 0.186,
+    "entry_axis": [
+      0,
+      1,
+      0
+    ],
+    "estimated_carrier_support_m": [
+      0,
+      -0.182,
+      -0.145
+    ],
+    "loading": "Front insertion of removable cup carrier, not a bare sample. Visual carrier GLB separate from imaging module."
+  },
+  "sources": [
+    {
+      "url": "https://assets.thermofisher.com/TFS-Assets/MSD/Datasheets/phenom-prox-g6-desktop-sem-en-ds0340.pdf#page=2",
+      "description": "Thermo Fisher DS0340 G6, p. 2 imaging specifications, software control and detectors, p. 3 main imaging module dimensions and mass."
+    },
+    {
+      "url": "https://www.alfatest.it/wp-content/uploads/2025/05/desktop-sem-datasheet-prox-ds0300-1.pdf#page=1",
+      "description": "Thermo Scientific G6 product sheet hosted by Alfatest, p. 1 equipment and holder photograph. Generation checked from the title."
+    },
+    {
+      "url": "https://www.phenom-china.com/en/products/ProX.html",
+      "description": "Regional Phenom ProX G6 page, carrier and computer control."
+    },
+    {
+      "url": "https://www.phenom-china.com/en/upload/2023-06/168681873366196200.jpg",
+      "description": "Loading close-up on regional G6 page shows lift tab, lock indicators and front-mounted sample holder."
+    },
+    {
+      "url": "https://www.nanoscience.com/wp-content/uploads/2024/01/Phenom_User_Manual-P-series_Generation-5.pdf#page=26",
+      "description": "Generation 5 manual p. 26 used only as related-generation corroboration of vertical sliding motion. No G5 dimensions transferred."
+    }
+  ],
+  "limitations": [
+    "Exact G6 service drawing and user manual unavailable. Shape, aperture, slide stroke, rail depths, handle and carrier dimensions estimated from imagery.",
+    "Motion limits, force, interlock, evacuation, travel clearances and holder seating require empirical verification. No moving sample stage, detector simulation or software link."
+  ]
+}

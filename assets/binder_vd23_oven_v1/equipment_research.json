@@ -1,0 +1,117 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "vacuum_oven",
+  "commercial_model": "Binder VD 23",
+  "manufacturer": "BINDER GmbH",
+  "variant": "VD 23 E3.1 standard RD4, 230 V, one aluminum expansion rack, no pump module. VDL and optional MB2 excluded.",
+  "official_specifications": {
+    "order": "width, depth, height",
+    "outer_dimensions_mm": {
+      "width_x": 523,
+      "depth_y": 596,
+      "height_z": 720
+    },
+    "depth_net_mm": 490,
+    "clear_window_mm": [
+      265,
+      265
+    ],
+    "chamber_dimensions_mm": [
+      285,
+      295,
+      285
+    ],
+    "window_material": "ESG safety glass",
+    "max_door_opening_deg": 110,
+    "source": "M pp. 25, 162–163, 167 and P. The technical table specifies 490 mm net and 596 mm gross including connections. The side drawing shows 491 mm and 543 mm excluding rear fittings. This reconstruction uses 490 mm net, 543 mm to the handle and 596 mm gross. Internal depth uses the 295 mm table with the 287 mm section plus an estimated 8 mm throat."
+  },
+  "control_panel_and_ui": {
+    "source": "M figs. 5, 7 and pp. 37–38, photos F,C",
+    "controls": [
+      "UP",
+      "DOWN",
+      "OK",
+      "BACK",
+      "STANDBY"
+    ],
+    "description": "Five RD4 keys on the triangular door panel. Display readings are static examples. Only the door-local control faces move with the panel. Top-level button positions identify the closed pose. USB recess represented visually.",
+    "omissions": "No optional light switch, MB2 touch interface, VDL controls, pressure gauge or front valve knobs."
+  },
+  "rear_interfaces": {
+    "source": "M figs. 9–10 and pp. 24–25, 35, 167",
+    "ports": [
+      "Vacuum DN16",
+      "Measuring DN16",
+      "GAS/AIR with 8 mm hose olive",
+      "Emergency manual vent plug",
+      "Pump module socket",
+      "IEC and Ethernet"
+    ],
+    "notes": "Rear view orientation follows the regular VD 23. Solenoid valves are internal. GAS/AIR 2, analog output, object temperature and pump accessories excluded. Hose mating, plug removal, evacuation and ventilation are not simulated."
+  },
+  "articulation": {
+    "source": "M p. 167 and photos F,O",
+    "door": "Right hinge. Maximum 110 degrees. Left lever on the moving door. Hinge location derived from the 957 mm to rear wall at 90 degrees and the closed projection. Latch rotation, seal mechanics, pressure interlocks and key actuation are not simulated.",
+    "shelf": "One solid AlMg3 rack on the second of four levels. Nominal upper surface 137 mm above the chamber floor from the section drawing. Rail and deck collisions approximate external contact surfaces."
+  },
+  "photo_estimates": "Panel taper, key dimensions and centers, window mounting contours, glass thickness, tint, latch profile, hinge position, detailed support geometry, port offsets, casing seams, connector details and colors are visual fits. No OEM CAD tolerance claimed.",
+  "mujoco_normalization": {
+    "uniform_scale": 1,
+    "normalized_size_m": [
+      0.523,
+      0.596,
+      0.72
+    ],
+    "bottom_z_local_m": -0.36,
+    "front_facing_axis": [
+      0,
+      -1,
+      0
+    ],
+    "up_axis": [
+      0,
+      0,
+      1
+    ],
+    "origin": "Closed envelope center including feet, handle and fittings."
+  },
+  "sources": [
+    {
+      "id": "P",
+      "title": "BINDER Model VD 23 for non-flammable solvents",
+      "url": "https://www.binder-world.com/int-en/products/drying-ovens/vacuum-drying-chambers/product/vd-23"
+    },
+    {
+      "id": "M",
+      "title": "BINDER VD / VD-UL (E3.1) operating manual, July 2025",
+      "url": "https://www.binder-world.com/int-en/products/drying-ovens/vacuum-drying-chambers/product/asset/289429",
+      "notes": "Product page operating manual link. See sections 2, 5.1, 27.3, 27.6.1."
+    },
+    {
+      "id": "F",
+      "title": "VD 23 closed",
+      "url": "https://www.binder-world.com/contentserv/assets/en/1_main_image_GF/VD-023-GF_Web_670x515.jpg"
+    },
+    {
+      "id": "O",
+      "title": "VD 23 open",
+      "url": "https://www.binder-world.com/contentserv/assets/en/2_image_OF/VD-023-OF_Web_670x515.jpg"
+    },
+    {
+      "id": "D",
+      "title": "VD 23 exterior drawing",
+      "url": "https://www.binder-world.com/contentserv/assets/en/3_dimensions/Abmessungen-VD023_9030-0044_Web_670x515.jpg"
+    },
+    {
+      "id": "C",
+      "title": "RD4 controls close-up",
+      "url": "https://www.binder-world.com/contentserv/assets/en/5_detail%20images/VD-VDL-RD4-Regler-100-85_Web_670x515.jpg"
+    },
+    {
+      "id": "R",
+      "title": "Expansion rack detail with optional additional rack",
+      "url": "https://www.binder-world.com/contentserv/assets/en/5_detail%20images/VD-VDL_Spanneinschub-Detailbild_E3-100-85_Web_670x515.jpg"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "hplc_chromatograph",
+  "commercial_model": "Agilent 1260 Infinity II LC",
+  "manufacturer": "Agilent Technologies",
+  "configuration": "Quaternary pump, DAD WR, Vialsampler with integrated column compartment and sample cooler, solvent cabinet. Module order bottom to top.",
+  "verification_status": "nominal_module_envelopes_and_tray_layout_sourced_local_details_estimated",
+  "real_dimensions_m": [
+    0.396,
+    0.468,
+    0.732
+  ],
+  "dimension_scope": "Nominal stack with empty cabinet and aligned fronts, excluding bottles and lines.",
+  "official_specifications": {
+    "module_dimensions_WDH_mm": {
+      "G7111B": [
+        396,
+        436,
+        180
+      ],
+      "G7115A": [
+        396,
+        436,
+        140
+      ],
+      "G7129A": [
+        396,
+        468,
+        320
+      ],
+      "5067-6871": [
+        396,
+        436,
+        92
+      ]
+    },
+    "cabinet_floor_offset_mm": 25,
+    "vial_drawers": {
+      "part": "G7129-60010",
+      "count": 2,
+      "positions_each": 66,
+      "volume_mL": 2,
+      "rows": "A-F",
+      "columns": "1-11"
+    }
+  },
+  "sources": [
+    {
+      "document": "5991-6914EN p.2",
+      "url": "https://www.agilent.com/cs/library/applications/5991-6914EN.pdf",
+      "evidence": "Configuration G7111B + G7129A with integrated column compartment and sample cooler + G7115A. OpenLAB CDS."
+    },
+    {
+      "document": "5991-8031EN p.135, PDF p.139",
+      "url": "https://www.agilrom.ro/wp-content/uploads/2019/04/InfinityLab_5991-8031EN_Catalog_LR.pdf",
+      "sha256": "83e7e05c6b2fb6ae0b8bcdd491625a4da25397dc52694dbf4b44e9db3ede6b58",
+      "evidence": "Front photograph, stack order and module design. Image does not identify exact part numbers."
+    },
+    {
+      "document": "01200-90062 Rev. C (2018), Tables 7, 45, 81",
+      "url": "https://www.richmondscientific.com/wp-content/uploads/2024/11/1260-Infinity-II-Spec-list.pdf",
+      "sha256": "5737a8e065b8abc69c5fd3a4aa19a921b46c1c0283a79f5e32d59fbf17f90cbd",
+      "evidence": "Nominal pump, sampler and detector dimensions."
+    },
+    {
+      "document": "SD-29001837 Rev. B.01 p.5",
+      "url": "https://labrulez.com/pdf/Infinity_Lab_LC_Series_Site_Preperation_Checklist_633dd553d1_cbef3348e5/Infinity_Lab_LC_Series_Site_Preperation_Checklist_633dd553d1.pdf",
+      "evidence": "5067-6871 and solvent cabinet floor."
+    },
+    {
+      "document": "G7129-90010 Rev. E (2020) pp.10,56,59-65",
+      "url": "https://www.agilent.com/cs/library/usermanuals/public/G7129ABUser.pdf",
+      "mirror": "https://www.epfl.ch/labs/gr-cel/wp-content/uploads/2023/07/G7129ABUser.pdf",
+      "sha256": "bc1a2a9e6be24600c102cf29814e9a2d7368957b09e0e0c06d223f631149c2f4",
+      "evidence": "Power switch, independent doors, drawer grips, part numbers and slot indexing. Left door alone for P1."
+    }
+  ],
+  "interaction": {
+    "physical": [
+      "One power switch per active module",
+      "Left and right sampler doors",
+      "Two sliding vial drawers with notched front edges"
+    ],
+    "software": "OpenLAB CDS, no modeled method controls",
+    "fixed": "Pump and detector covers and integrated column compartment fascia remain closed. Status indicators are visual only.",
+    "estimated_geometry_mm": {
+      "well_diameter": 13.6,
+      "pitch": 16,
+      "drawer_stroke": 200
+    },
+    "estimated_door_open_deg": 104
+  },
+  "limitations": [
+    "Switch, tube, door, bottle and drawer details are photo estimates. Service components and hoses are simplified or omitted.",
+    "Collision boxes approximate exposed shells, hinges via panels, switch faces and tray ribs. The two display bottles and internal silhouettes are non-contact.",
+    "Static geometry study. No joint force, slide support, latch, interlock, injection or separation behavior validated."
+  ]
+}

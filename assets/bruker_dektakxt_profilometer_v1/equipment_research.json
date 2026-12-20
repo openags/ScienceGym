@@ -1,0 +1,62 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "commercial_model": "Bruker DektakXT enclosed, automated XY stage",
+  "manufacturer": "TA Instruments (Waters)",
+  "device_type": "stylus_profilometer",
+  "category": "Stylus profiler",
+  "verification_status": "selected_manufacturer_figure_dimensions_only",
+  "official_specifications": {
+    "enclosed_wdh_mm": [
+      594,
+      546,
+      445
+    ],
+    "bare_wdh_mm": [
+      549,
+      455,
+      372
+    ],
+    "raised_height_mm": 727,
+    "forward_sweep_mm": 124,
+    "selected": "Facility Specification Figs 1-3 and 5. Fig. 2 calls out 441 mm to the pivot region. Figure 1 gives 445 mm overall.",
+    "alternate_wdh_mm": [
+      585,
+      550,
+      445
+    ],
+    "conflict": "Brochure B516 Rev A0 p.8 does not agree with enclosure drawing. Not averaged."
+  },
+  "sources": [
+    {
+      "url": "https://mmrc.caltech.edu/DektakXT/Manuals/Facility_Specification%20DektakXT%202012-02-04-_.pdf",
+      "sha256": "4402b2b04221f12c5567c4f61906dc6ee9f0159293e03efece218cdc1d906a79",
+      "document": "Bruker DektakXT Facility Specification, Caltech archive, figures 1-3 and 5",
+      "evidence": "Front and side dimension callouts and opening sweep."
+    },
+    {
+      "url": "https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2020/06/DektakXT-User.pdf",
+      "sha256": "67f1c3c8898d48cea8728bcb737c7962e5f74221bb484fcf561bd2493eb9e314",
+      "document": "Bruker DektakXT User Manual, EPFL archive, Figs 2-3, 2-4, 2-9, 2-10",
+      "evidence": "Auto-stage with 203 mm dedicated wafer chuck option, sensor, acrylic lift door. EMO is separate."
+    },
+    {
+      "url": "https://www.alliance-concept.com/wp-content/uploads/2024/05/brochure-Dektak-XT-A.pdf",
+      "sha256": "a5c8717bf0ed01f7c589f1cea7ba671da0e77fe0caf9729b925a9751e2dc87f8",
+      "document": "Bruker B516 Rev A0, pp.1,8",
+      "evidence": "Arch and chuck, rated XY stage travel of 150 mm for motorized option, alternate dimensions."
+    }
+  ],
+  "interaction": {
+    "controls": "External EMO and host computer excluded. No integral physical command panel.",
+    "loading": "Lift front acrylic door by the handle. Geometry shows the raised head and centered example coupon."
+  },
+  "estimates_mm": {
+    "door_pivot_above_base": 439,
+    "assumed_open_degrees": 90,
+    "stage_height": 162.5
+  },
+  "limitations": [
+    "No calibrated hinge data. Sample and chuck heights, leveling knob, sensor clearance, door and shell curvature are estimated. The stylus is a visible proxy.",
+    "No certified stage actuation, grip or loading dynamics, vacuum, metrology or safety behavior. External controller and isolation table omitted."
+  ]
+}

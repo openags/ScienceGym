@@ -1,0 +1,76 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "gc_ms",
+  "commercial_model": "Agilent 8890 GC and 5977C MSD, optional G4513A",
+  "manufacturer": "Agilent Technologies",
+  "configuration": "Standalone 7693A injector on front inlet. 16-sample standalone turret selected, no G4514A transfer tray.",
+  "verification_status": "manufacturer_module_envelopes_with_estimated_local_geometry",
+  "module_dimensions_WDH_mm": {
+    "8890": [
+      590,
+      540,
+      500
+    ],
+    "5977C": [
+      300,
+      540,
+      410
+    ],
+    "G4513A": [
+      165,
+      165,
+      510
+    ]
+  },
+  "estimated_assembly_dimensions_m": [
+    0.89,
+    0.54,
+    0.9
+  ],
+  "dimension_scope": "Juxtaposed with aligned fronts. Injector seats 390 mm above work surface. No pumps, service clearances or cabling included.",
+  "sources": [
+    {
+      "url": "https://cos.unt.edu/chemistry/agilent_5977c_msd_operating_manual.pdf",
+      "document": "Agilent G7077-90046, pp.16-18, Fig.1",
+      "sha256": "7e9cfd15314e32c201939e1848f710104f81971b7cae5f2b031b28ebd41346dd",
+      "evidence": "Combined GC, MSD and ALS location, power switches, status and touchscreen."
+    },
+    {
+      "url": "https://www.wpi.edu/sites/default/files/2025-07/Agilent_usermanual-gc-operation-8890-g3540-90014-en.pdf",
+      "document": "Agilent G3540-90014, pp.12,18",
+      "sha256": "394f3638786495fc726ee69ebf087ad5260c9bb6aefaef2b5f9fa7d49e283b8a",
+      "evidence": "Oven door button, touchscreen, six column Smart ID keys, status indicator and GC power switch."
+    },
+    {
+      "url": "https://www.agilent.com/cs/library/usermanuals/public/usermanual-gc-siteprep-8890-g3540-90012-en-agilent.pdf",
+      "document": "Agilent G3540-90012, tables 4 and 5",
+      "evidence": "8890 dimensions without side mount and G4513A dimensions."
+    },
+    {
+      "url": "https://www.agilent.com/cs/library/sitepreparationchecklists/Agilent%205977C%20MSD%20Site%20Preparation%20Checklist.pdf",
+      "document": "5977C MSD site preparation checklist, p.5",
+      "evidence": "Dimensions of the mass spectrometer."
+    },
+    {
+      "url": "https://www.agilent.com/Library/usermanuals/Public/G4513-90010.pdf",
+      "mirror": "https://conquerscientific.com/wp-content/uploads/2022/11/agilent-7693a-als-installation-operation-and-maintenance_manual.pdf",
+      "local_revision": "Agilent G4513-90010 5th ed. (2010), pp.54,174-176, Fig.53 Table 12",
+      "sha256": "6939aff156f9a047a912167b30af99a7ea47ab645eb0835eba461dd991daf023",
+      "evidence": "16 sample wells, W waste, B and A solvents. Standalone turret incompatible with sample tray. Supplied transfer turret not modeled."
+    }
+  ],
+  "interaction": {
+    "physical": [
+      "MSD power",
+      "GC power",
+      "oven release"
+    ],
+    "touchscreen": "Blank touch surface, no virtual method targets.",
+    "oven": "Opaque front door, estimated left hinge and 97 degree open pose.",
+    "loading": "G4513A removable vials. Fixed index. Obstruction from tower must be considered separately from seat fit."
+  },
+  "limitations": [
+    "Local panel, door, turret and bore dimensions are photo estimates. Uniform 15.6 mm modeled holes only. Auxiliary bottles may differ.",
+    "Static geometry only. No actuator, release or indexing behavior, needle, gas path, heat, safety interlock, GC or MS simulation."
+  ]
+}

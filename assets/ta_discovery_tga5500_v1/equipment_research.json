@@ -1,0 +1,58 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "commercial_model": "TA Instruments Discovery TGA 5500",
+  "manufacturer": "TA Instruments (Waters)",
+  "device_type": "tga_analyzer",
+  "category": "Thermogravimetric analyzer",
+  "verification_status": "manufacturer_envelope_and_feature_set_only",
+  "official_specifications": {
+    "width_depth_height_mm": [
+      560,
+      560,
+      610
+    ],
+    "configuration": "Main instrument only, separate heat exchanger excluded",
+    "standard": [
+      "25-position autosampler",
+      "Sealed pan punch",
+      "Color app-style touch screen"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.tainstruments.com/wp-content/uploads/TGA55XX-site-prep.pdf",
+      "document": "Discovery TGA Site Preparation Guide Rev L, April 2023, p.6",
+      "evidence": "Main instrument dimensions"
+    },
+    {
+      "url": "https://www.tainstruments.com.cn/pdf/brochure/TA-Instruments-DiscoveryTGA-HP750-Brochure-EN.pdf",
+      "sha256": "ddaaa6b453b62d423ec8a29817bd6cd7ae82059515c3360f80552baad56efd46",
+      "document": "Discovery TGA brochure printed pp.5, 11, 12, 30",
+      "evidence": "TGA 5500 housing, pan bails and tray, touch screen. Model-specific table lists the pan punch as included."
+    },
+    {
+      "url": "https://studylib.net/doc/27689981/tga5500",
+      "document": "TA Discovery TGA Getting Started Guide, mirrored copy, pp.25, 47, 51, 53-54",
+      "evidence": "Vertical furnace motion around suspended sample, removable Autosampler cover, center knob, guide pin and slot."
+    },
+    {
+      "url": "https://www.tainstruments.com/tga-5500/",
+      "evidence": "Pan types and autosampler. Generic options wording on sealed pans, see model-specific brochure matrix for selected configuration."
+    }
+  ],
+  "interaction": {
+    "controls": "Illustrative tray map on a touch plane. No hard keys or simulated UI.",
+    "loading": "One example pan with a wire bail, clear removable cover and 25-position tray. Slot and pin keying omitted. Local numbering does not define controller indexing."
+  },
+  "estimates_mm": {
+    "outer_bail_span": 8.1,
+    "well_diameter": 10.2,
+    "pitch_circle_diameter": 94,
+    "furnace_mouth_diameter": 20,
+    "furnace_travel": 91
+  },
+  "limitations": [
+    "Only main envelope dimensions are manufacturer constrained. Panel profiles, tubing routes, punch location, clearances and all working dimensions are estimates.",
+    "Static geometry. Furnace hoses shown only in lowered pose. The tray and cover removal path, gripper clearance and powered motion are unverified. No operating punch, temperature, safety, gas or weighing simulation."
+  ]
+}

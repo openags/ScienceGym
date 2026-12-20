@@ -1,0 +1,60 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "icp_ms",
+  "commercial_model": "Agilent 7900 ICP-MS G8403A",
+  "manufacturer": "Agilent Technologies",
+  "configuration": "2020 brochure, closed covers, external sample tray and pump. No optional autosampler or foreline pump.",
+  "verification_status": "reference_chassis_dimensions_and_photo_estimated_accessory_geometry",
+  "nominal_chassis_dimensions_m": [
+    0.73,
+    0.6,
+    0.595
+  ],
+  "chassis_with_duct_and_rear_connector_m": [
+    0.73,
+    0.725,
+    0.655
+  ],
+  "estimated_assembly_dimensions_m": [
+    0.866,
+    0.725,
+    0.655
+  ],
+  "sources": [
+    {
+      "url": "https://www.agilent.com/cs/library/sitepreparationchecklists/G8400-90020_SitePrepChecklist7900EN.pdf",
+      "document": "Agilent G8400-90020, Table 2 and Fig. 2",
+      "drawing_mirror": "https://conquerscientific.com/product/agilent-7800-icp-ms/?attachment_id=26680&download_file=8ci0b4342r4yk",
+      "drawing_revision": "B (2015)",
+      "drawing_sha256": "af0eef82c325e6e7de44a4b1f1a45dd568be41b526357a25d87ae9e87f5b36d8",
+      "evidence": "Main chassis 730 W 600 D 595 H mm. Exhaust collar diameter 150 mm, total height 655 mm, total depth with rear connector 725 mm. Separate side accessories."
+    },
+    {
+      "url": "https://www.prodkhym.com/pdf/5991-3719EN_7900_ICP-MS_Bro_LR.pdf",
+      "document": "Agilent 5991-3719EN November 2020 cover and pp.2,4",
+      "sha256": "9d5f0bb82a20f94287e60cdb6adc0ba82c834653574dcb1228ca9c81aeb7010a",
+      "evidence": "Low side tray, curved covers, fascia, sample introduction. The p.4 cutaway is not a transparent front panel."
+    },
+    {
+      "url": "https://www.scribd.com/document/718352968/Dau-1",
+      "document": "Agilent 7800/7850/7900 ICP-MS Hardware Maintenance Manual, pp.13-14",
+      "evidence": "Main switch, status indicator, protective tinted window, peristaltic pump and sample tray roles."
+    },
+    {
+      "url": "https://icp-ms.help.agilent.com/en/Maintenance/Maintenance.htm",
+      "evidence": "G8403A designation."
+    }
+  ],
+  "interaction": {
+    "sample_support": "External spill tray beside the pump. No integral indexed vial rack.",
+    "physical_controls": [
+      "Front main switch only. Maintenance, vacuum and rear breaker omitted."
+    ],
+    "software": "MassHunter external computer",
+    "tube": "Static illustrative route and endpoint only. No tubing contact."
+  },
+  "limitations": [
+    "136 mm tray extension estimated by scaling the 2020 front image relative to 730 mm. Tray depth, pump detail, line shape and switch location estimated. No measured accessory tolerances.",
+    "Closed covers and coarse external contact only. Plasma, optics, internal fluidics, safety behavior, robotic motion and liquid uptake excluded."
+  ]
+}

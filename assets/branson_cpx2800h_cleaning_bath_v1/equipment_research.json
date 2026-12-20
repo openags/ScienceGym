@@ -1,0 +1,106 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "cleaning_bath",
+  "commercial_model": "Branson CPX2800H Ultrasonic Cleaner",
+  "manufacturer": "Branson Ultrasonics Corporation, Emerson",
+  "configuration": "CPX2800H 120 V, CPX-952-218R. Digital controls with heater. Dry empty tank and loose plastic cover.",
+  "official_specifications": {
+    "outer_dimensions_mm": {
+      "width_x": 337,
+      "depth_y": 304,
+      "height_z": 302
+    },
+    "tank_dimensions_mm": [
+      230,
+      140,
+      100
+    ],
+    "mass_kg": 4.5,
+    "nominal_volume_L": 2.8,
+    "drain": false,
+    "source": "A p. 2 and B table 4.2. The manufacturer's imperial and metric rows do not convert exactly. In particular 9.5 inches corresponds to 241.3 mm. Geometry follows the explicit metric table, including the 230 mm tank length. Confirm tank measurements on hardware before sizing accessories."
+  },
+  "control_panel_and_ui": {
+    "source": "B section 6.5.1, Fig. 6.4 and tables on pp. 41–43. Exact model photo C.",
+    "keys": [
+      "ON_STANDBY",
+      "UP",
+      "DOWN",
+      "HEAT",
+      "SONIC",
+      "DEGAS",
+      "AUTO",
+      "FN"
+    ],
+    "rear_switch": "Separate main power rocker beside cord receptacle. Estimated rear coordinates are outside the angled membrane plane.",
+    "description": "The SONIC key controls both start and stop. FN selects secondary settings. Membrane positions and 60 degree panel inclination above horizontal are photo fits. Inactive LCD. Printed glyphs and warning graphics simplified. No key travel, heating, cleaning or controller state simulated."
+  },
+  "sample_interface": {
+    "source": "B sections 2.2 and 2.2.1, pp. 9–10 and A p. 2",
+    "description": "Molded dip in left rim. No drain. Cover is included. Mesh baskets, trays, beaker holders and racks are accessories. Direct placement on the tank bottom is excluded by the manual. No sample port or fixture is defined for the bare unit.",
+    "limitations": "There is no liquid or immersion physics. A tank clearance check alone cannot certify sample placement."
+  },
+  "cover": {
+    "part": "100-032-517",
+    "source": "D, E and A p. 1 for the series-level cover style",
+    "footprint_mm": [
+      254,
+      152.4
+    ],
+    "description": "Loose plastic cover with central grip. Intrinsic body frame at center of underside. Quaternions are wxyz. Collision boxes and grasp point are relative to the cover. The parked pose is for display only. Mass, inertia, exact rim and grip profiles have not been measured."
+  },
+  "mujoco_normalization": {
+    "uniform_scale": 1,
+    "normalized_size_m": [
+      0.337,
+      0.304,
+      0.302
+    ],
+    "bottom_z_local_m": -0.151,
+    "front_facing_axis": [
+      0,
+      -1,
+      0
+    ],
+    "up_axis": [
+      0,
+      0,
+      1
+    ]
+  },
+  "photo_estimates": "Housing seams and taper, sloping panel, branding, tank radii and location, fill marking and pour dip, rear components, cover thickness and grip are inferred. No manufacturer mechanical drawing for these features was obtained.",
+  "sources": [
+    {
+      "id": "A",
+      "title": "Branson Bransonic CPXH ultrasonic baths, Emerson",
+      "url": "https://www.emerson.com/is/content/emerson/en/corporate/branson/documents/bransonic-cpxh.pdf",
+      "notes": "Model 2800 metric dimensions, options and ordering code on p. 2. The p. 1 photograph shows the narrower 1800."
+    },
+    {
+      "id": "B",
+      "title": "Branson Bransonic Ultrasonic Bath 100-214-294 Rev. 10 operating manual",
+      "url": "https://assets.testequity.com/te1/Documents/pdf/branson/Branson_Ultrasonic-Baths_Manual_0824.pdf",
+      "notes": "Branson original instructions distributed by TestEquity. Sections 2.2, 4.2 and 6.5.1."
+    },
+    {
+      "id": "C",
+      "title": "Sonic Cleaners distributor photograph of CPX2800H",
+      "url": "https://sonicleaners.net/cdn/shop/files/CPX2800H_34770fa4-c83e-4405-a29c-4d1a73fab37f.jpg?v=1743520695",
+      "notes": "2800 front label and HEAT key visible. Guides front mold, graphic placement, raised control panel and tank."
+    },
+    {
+      "id": "D",
+      "title": "Branson 100-032-517 cover for model 2800, Grainger",
+      "url": "https://www.grainger.com/product/BRANSON-Cover-Lid-3KWH7",
+      "notes": "10 by 6 inch plastic cover."
+    },
+    {
+      "id": "E",
+      "title": "Calcert Branson 100-032-517 tank cover",
+      "url": "https://www.calcert.com/product/branson-100-032-517-bath-tank-cover-plastic",
+      "image_url": "https://www.calcert.com/images/products/cache/branson-ultrasonics/100_032_517/main/branson-100-032-517-bath-tank-cover-plastic.jpg",
+      "notes": "Rim recess and grip."
+    }
+  ]
+}

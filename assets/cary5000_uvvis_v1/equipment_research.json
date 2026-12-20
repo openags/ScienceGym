@@ -1,0 +1,103 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "uv_vis_spectrometer",
+  "commercial_model": "Agilent Cary 5000 UV-Vis-NIR Spectrophotometer",
+  "manufacturer": "Agilent Technologies",
+  "category": "Dual-beam UV-Vis-NIR spectrophotometer",
+  "specifications": {
+    "dimensions_mm": [
+      1020,
+      710,
+      380
+    ],
+    "order": "width, depth, height",
+    "mass_kg": 91,
+    "source": "S1 p. 3"
+  },
+  "optical_chamber_and_sample_interface": {
+    "specified": {
+      "extended_compartment_internal_mm": [
+        160,
+        433,
+        221
+      ],
+      "access": [
+        "top",
+        "front",
+        "base"
+      ],
+      "beam_separation_mm": 190.5,
+      "z_height_mm": 20,
+      "sources": [
+        "S1 p. 3",
+        "S2"
+      ]
+    },
+    "documented_configuration": "S3 describes a removable front panel for installation, a LockDown base plate with locating pillars on the right and two single-cell holders. Normal sample beam at front, reference behind. Reverse mode swaps assignments.",
+    "model_assumptions": "Only top insertion is modeled. The front panel and base are fixed. The floor to closed lid is the nominal height. The lid pocket at the rear has additional clearance. Holder registration and their 14 mm square openings, 34 mm seat depth and 12.5 mm test cell are design estimates. Aperture center is 20 mm above the seat. No internal optical components or spectral response are simulated."
+  },
+  "articulation": {
+    "documented": "Open the sample compartment lid for access. S3 does not specify travel or axis.",
+    "hypothesis": "Rearward slide on +Y, 344 mm stroke. The recessed panel, front lip and thumb grip are approximate photo fits. Verify the mechanism, handle and stroke on hardware before physical certification.",
+    "verification": "Visual open and closed poses only. No measured actuation forces or robot cycle."
+  },
+  "control_panel_and_ui": {
+    "physical_controls": [
+      "POWER"
+    ],
+    "source": "S3 power instructions and S1, S4 photographs",
+    "description": "Lower left rocker with adjacent indicator, accessory cover and printed legends. POWER is a fixed contact face. State changes and the switch tilt are unmodeled. No display or scan keypad is visible in S1 or S4.",
+    "software": "Cary WinUV on an external computer. No panel targets for calibration, baseline, sample selection or starting scans."
+  },
+  "industrial_design_features": {
+    "photo_estimates": "S1 and S4 guide proportions of the stepped ivory casing, left raised top insert, offset graphite chamber front, scalloped shoulders, fascia gaps, power recess, feet, accessory cover, lettering and base. Positions, radii, colors, seams and switch dimensions are estimated. Rear details are simplified.",
+    "measurement_boundary": "Manufacturer envelope and listed compartment dimensions constrain the model. No calibrated multi-view measurements, CAD or mechanical drawings of the panels were available."
+  },
+  "mujoco_normalization": {
+    "uniform_scale": 1,
+    "normalized_size_m": [
+      1.02,
+      0.71,
+      0.38
+    ],
+    "bottom_z_local_m": -0.19,
+    "front_facing_axis": [
+      0,
+      -1,
+      0
+    ],
+    "up_axis": [
+      0,
+      0,
+      1
+    ],
+    "collision_scope": "Box approximations for exterior, fixed access covers, compartment walls, supports and holder jaws. Moving lid is a separate mesh. Verify downstream device scaling and collision behavior before deployment."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Agilent Cary 5000 UV-Vis-NIR specifications, 5990-8077EN",
+      "url": "https://cos.unt.edu/chemistry/system/files/agilent_cary_5000_uv-vis-nir_specifications.pdf",
+      "notes": "Agilent datasheet hosted at University of North Texas. Front photograph on p. 1 and mechanical specifications on p. 3."
+    },
+    {
+      "id": "S2",
+      "title": "Agilent Cary 5000 UV-Vis-NIR",
+      "url": "https://www.agilent.com/en/product/molecular-spectroscopy/uv-vis-uv-vis-nir-spectroscopy/uv-vis-uv-vis-nir-systems/cary-5000-uv-vis-nir",
+      "notes": "Product specifications and software."
+    },
+    {
+      "id": "S3",
+      "title": "Agilent Cary UV-Vis-NIR Spectrophotometers User’s Guide, 8510197200",
+      "url": "https://www.agilent.com/cs/library/usermanuals/public/8510197200%20Cary%20UV-Vis-NIR%20Users%20Guide.pdf",
+      "notes": "Power switch and accessory installation, pp. 16–20. See single cell holder and alignment procedures."
+    },
+    {
+      "id": "S4",
+      "title": "EMERGE Cary 5000 laboratory photograph",
+      "url": "https://emerge-infrastructure.eu/wp-content/uploads/2022/06/Agilent-Cary-5000.jpg",
+      "notes": "Supplementary front and top view. Lab-specific stickers excluded."
+    }
+  ]
+}

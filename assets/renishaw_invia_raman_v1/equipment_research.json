@@ -1,0 +1,66 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-19",
+  "commercial_model": "Renishaw inVia Qontor reference study (compact, enclosed)",
+  "manufacturer": "Renishaw",
+  "device_type": "raman_spectrometer",
+  "verification_status": "drawing_scaled_estimate_not_certified",
+  "sources": [
+    {
+      "url": "https://www.renishaw.com/en/invia-confocal-raman-microscope--6260",
+      "notes": "Renishaw product overview and PC control",
+      "sha256": "6b0b4a0c5f5756975505ed631c7160199fd30a8d9f8c371422480f4623b86319"
+    },
+    {
+      "url": "https://www.renishaw.com/media/img/gen/7e1f2450450c40f6a2bcb275f2c3755b.jpg",
+      "notes": "Renishaw open-bay photograph. Exterior and sample access.",
+      "sha256": "62ebc7ccc2621a321a4467ac4f1f553836c0e84d8d0638064de2e605961dc7e5"
+    },
+    {
+      "url": "https://info.renishaw.com/rs/822-DNR-415/images/BR010_EN_-03-A_Brochure_inVia_confocal_Raman_microscope.pdf",
+      "notes": "Renishaw BR010 pp.20-23 software, Qontor front view and p.25 compact depth. Dimension labels on p.23 apply to Basis.",
+      "sha256": "6f67b1f6e0d7deed68f4a304bccdde9978c472c8793b058a67db76ad62726d9b"
+    },
+    {
+      "url": "https://scitech.wwu.edu/files/2024-06/Raman_SOP.v2.pdf",
+      "notes": "WWU Qontor January 2024 SOP pp.2-4 and 7: door release, focus, PC control. Site-specific rather than factory documentation.",
+      "sha256": "8ea6f12591bf6db89690f943fa69cc34606fba8a17330044cbb539f8c660c502"
+    }
+  ],
+  "envelope_mm": {
+    "width": 1600,
+    "depth": 610,
+    "height": 610,
+    "deck_width": 1230
+  },
+  "basis": {
+    "depth": "Manufacturer compact system option. Other configurations have different depths.",
+    "width_height": "Estimates from Qontor elevation using the adjacent Basis dimensions as a shared scale. No verified Qontor installation drawing. Width includes extension."
+  },
+  "configuration": "Compact Qontor with optional microscope enclosure, approximate stage, upright eyepieces and side module.",
+  "physical_controls": {
+    "door_release": "Confirmed on the WWU system. Position estimated. No press target exported.",
+    "focus": "Coarse and fine wheel cues. Static only.",
+    "software": "WiRE software handles measurement, alignment and calibration. No general physical operation keys exported."
+  },
+  "contact_assumptions": {
+    "stage_m": [
+      -0.515,
+      -0.102,
+      -0.086
+    ],
+    "door_handle_center_m": [
+      -0.3193,
+      -0.2009,
+      -0.118
+    ],
+    "guard": "Assumed 96 degree rotation, no measured travel or confirmed mechanism. Segment the curved door and rear shell for collision before deployment.",
+    "interlock": "Not implemented or safety validated.",
+    "static_collision": "Approximate body and stage clearance only. No internal optics represented as independent collision objects."
+  },
+  "limitations": [
+    "No access, handle load, sample transfer or instrument response tested.",
+    "Real module depths, ports, rear surface, objective clearance, focus wheel, guard profile and release button placement require measurements.",
+    "Physical layout inferred from illustration, not a verified replica."
+  ]
+}

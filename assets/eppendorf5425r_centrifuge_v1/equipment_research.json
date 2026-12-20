@@ -1,0 +1,164 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-16",
+  "device_type": "centrifuge",
+  "commercial_model": "Eppendorf Centrifuge 5425 R",
+  "manufacturer": "Eppendorf SE (Hamburg, Germany)",
+  "category": "Benchtop Refrigerated Microcentrifuge (Keypad Version with FA-24x2 Rotor)",
+  "specifications": {
+    "max_speed_rpm": 15060,
+    "max_rcf_xg": 21300,
+    "temperature_range_c": [
+      -10.0,
+      40.0
+    ],
+    "maintains_4c_at_max_speed": true,
+    "fast_temp_precool_min": 8.0,
+    "timer_range": "10 s to 9 h 59 min, plus continuous run and single-press SHORT spin",
+    "noise_level_dba": 51.0,
+    "max_power_consumption_w": 360,
+    "power_supply": "120 V / 230 V AC, 50/60 Hz (rear IEC C14 mains inlet with main power rocker switch)",
+    "outer_dimensions_mm": {
+      "width_x": 290,
+      "depth_y": 480,
+      "height_z": 260
+    },
+    "outer_dimensions_open_height_mm": 510,
+    "outer_dimensions_m": [
+      0.29,
+      0.48,
+      0.26
+    ],
+    "non_refrigerated_sibling_note": "Standard non-refrigerated Centrifuge 5425 measures 240 x 390 x 240 mm (15.6 kg); the refrigerated Centrifuge 5425 R incorporates a rear refrigeration compressor & condenser bay, measuring 290 x 480 x 260 mm closed (510 mm lid open) and 21.0 kg net without rotor.",
+    "weight_without_rotor_kg": 21.0
+  },
+  "rotor_and_sample_interface": {
+    "rotor_model": "Eppendorf FA-24x2 (Fixed-Angle Aluminum Rotor, Aerosol-Tight QuickLock)",
+    "rotor_material": "Anodized aluminum with red-anodized QuickLock 1/4-turn central locking knob",
+    "rotor_capacity": "24 x 1.5 mL / 2.0 mL microcentrifuge tubes (0.2/0.5 mL via adapters)",
+    "rotor_fixed_angle_deg": 45.0,
+    "rotor_max_radius_mm": 84.0,
+    "rotor_outer_radius_mm": 87.0,
+    "rotor_weight_g": 797.5,
+    "tube_bore_diameter_mm": 11.6,
+    "bowl_architecture": "Approximate recessed bowl 197 mm ID, 92 mm deep.",
+    "rotor_center_1to1_m": [
+      0,
+      -0.044,
+      0.03
+    ],
+    "front_tube_slot_sample_port_1to1_m": [
+      0.0,
+      -0.106,
+      0.054
+    ]
+  },
+  "articulation": {
+    "movable_assembly": "Hinged white lid with a monitoring window and a smooth front edge. Liner, hinge and interlock geometry approximated.",
+    "joint_kind": "hinge",
+    "joint_axis": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "joint_range_rad": [
+      0.0,
+      1.45
+    ],
+    "joint_range_deg": [
+      0.0,
+      83.1
+    ],
+    "hinge_origin_1to1_m": [
+      0.0,
+      0.076,
+      0.116
+    ],
+    "handle_closed_1to1_m": [
+      0,
+      -0.145,
+      0.106
+    ],
+    "clear_vertical_loading_when_open": true,
+    "contact_type": "Smooth brow contact target. No projecting handle visible in the foil product photograph.",
+    "modeled_open_height_mm": 477.74,
+    "open_height_status": "At 1.45 rad the mesh reaches 477.74 mm, 32.26 mm below the inherited 510 mm nominal figure. Hinge and open envelope remain unverified."
+  },
+  "control_panel_and_ui": {
+    "variant": "5425 R foil keypad",
+    "buttons": [
+      "MENU_ENTER",
+      "MENU_DOWN",
+      "RPM_RCF",
+      "FAST_TEMP",
+      "TIME_UP",
+      "TIME_DOWN",
+      "TEMP_UP",
+      "TEMP_DOWN",
+      "SPEED_UP",
+      "SPEED_DOWN",
+      "OPEN",
+      "SHORT",
+      "START_STOP"
+    ],
+    "display": "Static illustration in time, temperature, speed order",
+    "evidence": "Operating manual figure 5-1 and foil product photo. Button positions, dimensions, material and angle estimated. No runtime functional claim."
+  },
+  "industrial_design_features": [
+    "Sleek contoured Eppendorf lab-white / cool-light-gray main housing with smooth forward-sloping front control fascia (~34 deg rake from vertical)",
+    "Dark blue legends and circular foil controls with a turquoise open key",
+    "Dark cool-charcoal lower refrigeration plinth with 4 circular vibration-damping elastomer feet (flush at Z = -0.130 m in 1:1 frame)",
+    "Smooth white safety lid with a monitoring window",
+    "Recessed stainless-steel OptiBowl refrigerated rotor chamber housing the 24-place FA-24x2 anodized aluminum rotor with 24 real 45-deg angled microtube bores and signature red-anodized QuickLock center locking knob",
+    "Left and right rear compressor cooling intake louver grilles, and rear service panel (exhaust fan grille, IEC C14 socket, main power rocker switch, USB service port)"
+  ],
+  "mujoco_normalization": {
+    "target_size_m": [
+      0.29,
+      0.48,
+      0.26
+    ],
+    "uniform_scale": 1.0,
+    "normalized_size_m": [
+      0.29,
+      0.48,
+      0.26
+    ],
+    "bottom_z_local_m": -0.13,
+    "front_facing_axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "up_axis": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "sources": [
+    {
+      "id": "EPPENDORF_5425R_DATASHEET",
+      "title": "Eppendorf Centrifuge 5425 R Official Technical Data & Product Brochure (eppendorf.com)",
+      "notes": "Legacy specification notes. Closed dimensions confirmed independently in the operating manual, page 48. Open height and exact hinge geometry unconfirmed."
+    },
+    {
+      "id": "EPPENDORF_5425R_OPERATING_MANUAL",
+      "title": "Eppendorf Centrifuge 5425 R operating manual, page 21, Figure 5-1",
+      "notes": "Keypad control layout: 13 physical keys, including combined start/stop and paired up/down keys for time, temperature and speed. Dimensions on p. 48. No projecting blue handle visible on the reference photo.",
+      "url": "https://www.eppendorf.com/product-media/doc/en/924635/Centrifugation_Operating-manual_Centrifuge-5425-R.pdf#page=21"
+    },
+    {
+      "id": "EPPENDORF_FA24X2_ROTOR_SPEC",
+      "title": "Eppendorf Rotor FA-24x2 Technical Datasheet (eppendorf.com / fishersci.com)",
+      "notes": "Verified 24 x 1.5/2.0 mL fixed-angle anodized aluminum rotor, 45 deg bore angle, 84 mm max radius, 797.5 g weight, aerosol-tight QuickLock lid/red cap interface, 15,060 rpm / 21,300 x g."
+    },
+    {
+      "id": "EPPENDORF_5425R_FOIL_PHOTO",
+      "url": "https://www.eppendorf.com/product-media/img/global/11658873/Eppendorf_Centrifugation_Centrifuge-5425-R_foil_product.jpg?imwidth=540",
+      "product_page": "https://www.eppendorf.com/us-en/Products/Centrifugation/Microcentrifuges/Centrifuge-5425-5425R-p-PF-934144",
+      "notes": "Manufacturer image 11658873. Foil control colors, shape and branding location."
+    }
+  ],
+  "panel_review_date": "2026-12-19"
+}

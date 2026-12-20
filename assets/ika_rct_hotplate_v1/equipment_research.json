@@ -1,0 +1,115 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-19",
+  "device_type": "hotplate_stirrer",
+  "commercial_model": "IKA RCT basic Safety Control Magnetic Hotplate Stirrer",
+  "manufacturer": "IKA-Werke GmbH & Co. KG (Staufen, Germany)",
+  "part_number_reference": "IKA RCT basic (IKAMAG Safety Control, Order No. 0003810000)",
+  "category": "Digital Magnetic Hotplate Stirrer with Integrated Safety Temperature Control",
+  "verification_status": "legacy_panel_reference_checked_geometry_estimated_no_dynamic_validation",
+  "official_specifications": {
+    "outer_dimensions_mm": {
+      "width_x": 160.0,
+      "depth_y": 270.0,
+      "height_z": 85.0,
+      "note": "Official IKA RCT basic Safety Control outer footprint (160 W x 270 D x 85 H mm from bottom of anti-slip EPDM rubber feet flush on bench to top surface of the 135 mm circular aluminum-alloy heating plate); mass ~2.5 kg; IP 42 enclosed die-cast aluminum housing."
+    },
+    "outer_dimensions_m": [
+      0.16,
+      0.27,
+      0.085
+    ],
+    "heating_plate": {
+      "material": "Machined brushed aluminum alloy (silumin) for rapid, uniform heat transfer and strong magnetic coupling",
+      "geometry": "Raised metal plate with dark surround",
+      "diameter_mm": 135.0,
+      "center_1to1_m": [
+        0.0,
+        0.0335,
+        0.0425
+      ],
+      "heat_output_w": 600,
+      "temperature_range_c": "Ambient to 310 C (+/- 1 K control accuracy with external PT 1000 sensor)",
+      "hot_top_indicator": "Residual heat indication documented. Static demonstration display only."
+    },
+    "magnetic_stirrer_drive": {
+      "stirring_positions": 1,
+      "max_stirring_quantity_h2o_l": 20.0,
+      "speed_range_rpm": "50 - 1500 rpm",
+      "motor_rating_input_w": 16,
+      "drive_axis": "Concentric with circular heating plate dead-center (sample_port_local_m)"
+    },
+    "safety_control_circuit": {
+      "adjustable_safety_temperature_c": "50 - 360 C independent secondary thermal cutoff circuit",
+      "adjustment_interface": "Side adjustment B, shown as a fixed recess. Position estimated."
+    },
+    "front_control_panel": {
+      "reference": "IKA RCT basic IKAMAG safety control 0003810000, pre-redesign",
+      "surface": "Blue fascia, white printed scale field, shared dark LED window",
+      "digital_displays": "Red illustrative 300 and 600 matching product photograph. Not a live measurement.",
+      "rotary_knobs": [
+        "C left heater rotary push",
+        "D right motor rotary push"
+      ],
+      "physical_buttons": [
+        "HEAT_PUSH",
+        "STIR_PUSH"
+      ],
+      "controls_not_simulated": "Rotation, axial stroke, feedback, thermal response and side controls",
+      "side": "A mains switch and B safety limit. J on fascia indicates external sensor.",
+      "geometry_basis": "Knob spacing, cap shape and depth approximated from product photo. No metrology or verified force profile."
+    },
+    "rear_hardware_and_io": {
+      "observed": "Rear threaded stand location M, power K and sensor socket L in Fig. 1. Thread, socket and housing geometry are estimates."
+    },
+    "door_mechanism": null,
+    "door_mechanism_rationale": "Open-top benchtop magnetic hotplate stirrer (has_lid = false, requires_closed_lid_to_run = false). Circular 135 mm aluminum heating plate is 100% unobstructed from above for collision-free beaker, Erlenmeyer flask, and reaction vial placement by external robotic manipulators."
+  },
+  "coordinate_and_normalization_contract": {
+    "coordinate_frame": "Right-handed Z-up, front facing -Y, centered in XY at (0, 0)",
+    "mujoco_target_size_m": [
+      0.16,
+      0.27,
+      0.085
+    ],
+    "normalized_size_m": [
+      0.16,
+      0.27,
+      0.085
+    ],
+    "uniform_scale_factor": 1.0,
+    "1to1_vertical_bounds_m": {
+      "bottom_feet_flush_z": -0.0425,
+      "upper_deck_z": 0.026,
+      "heating_plate_top_z": 0.0425
+    },
+    "scaled_vertical_bounds_m": {
+      "bottom_feet_flush_z": -0.0425,
+      "heating_plate_top_z": 0.0425,
+      "envelope_ceiling_z": 0.0425
+    },
+    "sample_port_contract": "Plate center in metres [0, 0.0335, 0.0425]",
+    "collision_envelope_note": "Three housing boxes only. Press targets follow knob cap centers. No clickable key surfaces or functional rotary joints have been validated."
+  },
+  "sources": [
+    {
+      "id": "IKA_CATALOG",
+      "url": "https://www.ika.com/ika/pdf/flyer-catalog/IKA_Flow%20Chemistry_Folder_21_03_IWS_EN.pdf#page=6",
+      "notes": "IKA catalog maps 0003810000 to RCT basic. Distinct from RCT digital."
+    },
+    {
+      "id": "data.pdf",
+      "publisher": "IKA, distributor-hosted copy",
+      "url": "https://labfriendcoredataprod.blob.core.windows.net/labfriendcore-data-prod/files/IKA%20RCT%20basic%20IKAMAG%20safety%20control%20Magnetic%20Stirrer%20Data%20Sheet.pdf",
+      "notes": "Photograph page 1 and dimensions page 3.",
+      "sha256": "96ee094993098d1eeb1e3045a12c5fed34c8803d17b1d98e75109c06cb3bece3"
+    },
+    {
+      "id": "ika.pdf",
+      "publisher": "IKA, distributor-hosted copy",
+      "url": "https://www.artisantg.com/info/ika_rct_basic_manual.pdf",
+      "notes": "March 2008 manual Fig. 1 RCT only, PDF pp. 4 and 18, A/B/C/D and press functions. Earlier family revision, used for operation only.",
+      "sha256": "02a1f5e9a799458632c84ae95d4a395c831c9eab6323a9d83f3b1fa2902b628c"
+    }
+  ]
+}

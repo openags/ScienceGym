@@ -1,0 +1,76 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "icp_oes",
+  "instrument_number": 63,
+  "phase": "Phase 3 Wave D #3",
+  "commercial_model": "Agilent 5900 ICP-OES (Synchronous Vertical Dual View, SVDV) with Agilent SPS 4 Autosampler",
+  "manufacturer": "Agilent Technologies, Inc. (Santa Clara, CA / Mulgrave, Victoria, Australia spectroscopy division)",
+  "sources": [
+    {
+      "title": "Agilent 5800 and 5900 ICP-OES Site Preparation Guide (Agilent user manual library; checklist p/n G8020-90901)",
+      "url": "https://www.agilent.com/cs/library/usermanuals/public/5800_5900_ICP-OES_Site_Prep_Guide.pdf",
+      "used_for": "Spectrometer W 625 x D 740 x H 887 mm, 90 kg; SPS 4 W 600 x D 363 x H 510 mm, 15 kg; SPS 4 trolley 800 x 490 x 960 mm; 400 mm side / 30 mm rear service clearance; power switch on LEFT side; mandatory exhaust; 870 W heat load; drain vessel to the right/below"
+    },
+    {
+      "title": "Agilent 5900 ICP-OES product page / brochure (SVDV, Dichroic Spectral Combiner, vertical torch, plug-and-play torch loader, IntelliQuant, EMF)",
+      "url": "https://www.agilent.com/en/product/atomic-spectroscopy/inductively-coupled-plasma-optical-emission-spectroscopy-icp-oes/icp-oes-instruments/5900-icp-oes",
+      "used_for": "Vertical torch in front torch compartment, plug-and-play torch loader that auto-aligns torch and auto-connects plasma/aux/nebulizer gases, axial + radial light combined by DSC, AVS valve, front peristaltic pump"
+    },
+    {
+      "title": "Agilent 5800/5900 ICP-OES User Guide - torch compartment safety (extinguish plasma, wait >= 5 min before opening the torch compartment door; door is RF/high-voltage interlocked)",
+      "url": "https://www.agilent.com/cs/library/usermanuals/public/5800_5900_ICP-OES_User_Guide.pdf",
+      "used_for": "Torch compartment DOOR is an interlocked, outward side-swinging (vertical-axis) front door giving access to torch loader handle, torch, spray chamber and nebulizer"
+    },
+    {
+      "title": "Agilent SPS 4 Autosampler product page / data sheet",
+      "url": "https://www.agilent.com/en/product/atomic-spectroscopy/atomic-spectroscopy-accessories/sample-introduction-automation/sps-4-autosampler",
+      "used_for": "4 sample racks (60-position rack for 16 mm OD tubes; 90 x 13 mm, 40 x 20 mm, 24 x 25 mm, 21 x 30 mm alternatives), up to 360 tubes, central standards rack (34 wells: 12 x 29 mm + 22 x 17 mm) + flowing rinse station, XYZ probe arm on rear tower; 600 W x 320 D (363 with pump) x 510 H mm"
+    },
+    {
+      "title": "LabCompare / distributor listing of Agilent SPS 4 specifications",
+      "url": "https://www.labcompare.com/10-Featured-Articles/ (Agilent SPS 4 Autosampler listing)",
+      "used_for": "Cross-check: 600 mm W, 320 mm D body (363 mm incl. built-in pump), 510 mm H, 13.5-15 kg"
+    }
+  ],
+  "real_dimensions": {
+    "spectrometer_mm": {"width": 625.0, "depth": 740.0, "height": 887.0, "mass_kg": 90.0},
+    "sps4_autosampler_mm": {"width": 600.0, "depth_body": 320.0, "depth_with_pump": 363.0, "height": 510.0, "mass_kg": 15.0},
+    "shipping_crate_mm": {"width": 836.0, "depth": 889.0, "height": 1172.0, "mass_kg": 113.5},
+    "modelled_assembly_layout": "SPS 4 placed on the bench to the LEFT of the spectrometer (sample introduction / peristaltic pump / torch compartment are on the instrument's front-left), 25 mm gap, fronts aligned within 2 mm.",
+    "assembly_envelope_mm": {"width": 1250.0, "depth": 740.0, "height": 887.0, "breakdown": "600 (SPS 4) + 25 gap + 625 (5900); depth governed by 5900 (740); height governed by 5900 (887)"}
+  },
+  "coordinate_frame": {
+    "units": "metres (1:1 in Blender, uniformly scaled for MuJoCo export)",
+    "axes": "right-handed, Z up, -Y = front (operator / robot side), X centred on assembly, bottom flush at -H/2",
+    "spectrometer_x_range_m": [0.0, 0.625],
+    "sps4_x_range_m": [-0.625, -0.025]
+  },
+  "torch_compartment_door": {
+    "real_mechanism": "Front-left, interlocked, side-hinged torch compartment door that swings OUTWARD about a vertical axis on its LEFT edge. Opening it trips the RF/HV interlock (plasma extinguished) and exposes the plug-and-play torch loader handle, vertical quartz torch inside the copper RF load coil, cooled-cone (CCI) interface above the plasma, double-pass/cyclonic glass spray chamber and concentric glass nebulizer.",
+    "modelled_kind": "hinge",
+    "joint_axis": [0.0, 0.0, -1.0],
+    "axis_note": "Right-hand rotation about -Z: the free (right) edge of the door swings toward -Y (outward, toward operator), then left past the hinge line.",
+    "hinge_line_1to1_m": {"x": 0.004, "y": -0.360, "z_range": [-0.1515, 0.3045]},
+    "opening_mm_1to1": {"width": 288.0, "height": 440.0, "depth_to_rear_liner": 272.0},
+    "door_panel_mm_1to1": {"width": 297.5, "height": 456.0, "thickness": 6.0, "viewing_window": "100 x 140 mm UV-attenuating smoked polycarbonate"},
+    "travel_rad": [0.0, 1.75],
+    "handle": "vertical brushed-aluminium pull bar on the free (right) edge of the door, 140 mm long"
+  },
+  "sps4_rack_geometry": {
+    "racks": "4 x 60-position racks (6 columns x 10 rows) for 16 mm OD tubes, plus centre standards (34-well) + rinse station module",
+    "rack_footprint_mm": {"width": 118.0, "depth": 250.0, "top_above_bench": 194.54},
+    "hole_pitch_mm": {"x": 18.5, "y": 23.0},
+    "hole_diameter_mm": 16.5,
+    "deck_top_above_bench_mm": 90.375,
+    "sample_tube": "16 mm OD x 125 mm polypropylene (10-15 mL)",
+    "sample_port": "Rack 1 (leftmost), row 1 (front), column 3 - left empty as the robot tube-drop position; probe arm parked over the central rinse station so the port is unobstructed from +Z"
+  },
+  "console_buttons_note": "The real 5900 is operated from ICP Expert software (PC) and has a front status indicator; the power switch is on the left side. For ScienceGym robot interaction, a 4-key proxy console (PLASMA / CAL / RUN / STOP mapped to ICP Expert Plasma On, Calibrate, Start Run, Stop/Plasma Off) plus an emissive status display are placed on the lower right front panel, proud at the frontmost -Y plane with zero overhead overhang. Key pitch 50 mm (1:1).",
+  "rear_io": "Argon and purge (N2/Ar) gas inlets, cooling water in/out (to Agilent recirculating chiller), IEC/hard-wired mains, Ethernet (instrument-PC LAN), accessory/SPS 4 comms, exhaust fan grilles; exhaust duct collar on top above torch compartment",
+  "materials": {
+    "body": "pearl-white powder-coated steel/ABS covers with charcoal-grey lower fascia, Agilent blue accents",
+    "door": "white cover with smoked viewing window",
+    "internals": "black anodized torch loader, quartz torch, copper RF load coil, nickel/copper cooled cone, borosilicate spray chamber & nebulizer, PVC pump tubing",
+    "sps4": "white housing, grey spill-tray deck, white polypropylene racks, PP sample tubes"
+  }
+}

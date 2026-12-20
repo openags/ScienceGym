@@ -1,0 +1,164 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-19",
+  "device_type": "sourcemeter_smu",
+  "commercial_model": "Keithley 2450 SourceMeter SMU",
+  "manufacturer": "Tektronix / Keithley Instruments (Solon, OH, USA)",
+  "category": "Standalone benchtop graphical SMU",
+  "verification_status": "datasheet_envelopes_measured_in_export_and_front_controls_photo_matched",
+  "official_specifications": {
+    "keithley_2450_smu": {
+      "model": "Keithley 2450 Graphical SourceMeter SMU (Touch, Test, Invent)",
+      "quadrant_operation": "Four-quadrant precision voltage/current source and sink (DC I-V characterization)",
+      "max_voltage_v": 200.0,
+      "max_current_a": 1.05,
+      "max_power_w": 20.0,
+      "voltage_ranges": "20 mV, 200 mV, 2 V, 20 V, 200 V (500 nV source / 10 nV measure resolution)",
+      "current_ranges": "10 nA to 1 A across 9 decades (500 fA source / 10 fA measure resolution)",
+      "basic_measure_accuracy_pct": 0.012,
+      "display_resolution_digits": "6.5-digit",
+      "wiring_modes": [
+        "2-wire local sense",
+        "4-wire Kelvin remote sense (eliminates test-lead & contact resistance)"
+      ],
+      "touchscreen": "5-inch (127 mm diagonal) 800 x 480 high-resolution color capacitive TFT touchscreen with icon GUI and live I-V sweep graphing",
+      "chassis_dimensions_mm": {
+        "datasheet_bare_2u_half_rack_no_bumpers": {
+          "width_x": 213.0,
+          "depth_y": 403.0,
+          "height_z": 88.0,
+          "mass_kg": 3.58
+        },
+        "datasheet_full_with_bumpers_and_handle": {
+          "width_x": 255.0,
+          "depth_y": 425.0,
+          "height_z": 106.0,
+          "mass_kg": 4.04
+        },
+        "note": "W × D × H. Both overall instrument envelopes include front and rear connector or control projections. The split of depth between panel and projections is estimated."
+      },
+      "front_panel_layout_left_to_right": [
+        "HOME, MENU, QUICKSET and HELP above a vertical USB-A socket and POWER switch.",
+        "Capacitive display. Staged artwork uses blank readings, not a measurement.",
+        "Navigation wheel above ENTER, EXIT, FUNCTION and TRIGGER.",
+        "OUTPUT ON/OFF key and REMOTE, LAN, 1588 and INTERLOCK indicator legends.",
+        "SENSE left and FORCE right, red HI above black LO. FRONT/REAR TERMINALS selector below SENSE, green chassis jack below FORCE."
+      ]
+    }
+  },
+  "coordinate_and_normalization_contract": {
+    "coordinate_frame": "Metres, +Z up, -Y front, origin at installed envelope centre",
+    "real_dimensions_m": [
+      0.255,
+      0.425,
+      0.106
+    ],
+    "bare_instrument_dimensions_m": [
+      0.213,
+      0.403,
+      0.088
+    ],
+    "uniform_scale_factor": 1.0,
+    "normalized_size_m": [
+      0.255,
+      0.425,
+      0.106
+    ],
+    "control_outward_normal": [
+      0,
+      -1,
+      0
+    ],
+    "buttons_local_m": {
+      "HOME": [
+        -0.0879,
+        -0.1949,
+        0.03085
+      ],
+      "MENU": [
+        -0.0879,
+        -0.1949,
+        0.02135
+      ],
+      "QUICKSET": [
+        -0.0879,
+        -0.1949,
+        0.01185
+      ],
+      "HELP": [
+        -0.0879,
+        -0.1949,
+        0.00235
+      ],
+      "ENTER": [
+        0.0451,
+        -0.1949,
+        -0.00265
+      ],
+      "EXIT": [
+        0.0451,
+        -0.1949,
+        -0.01215
+      ],
+      "FUNCTION": [
+        0.0451,
+        -0.1949,
+        -0.02165
+      ],
+      "TRIGGER": [
+        0.0451,
+        -0.1949,
+        -0.03115
+      ],
+      "OUTPUT": [
+        0.0736,
+        -0.1949,
+        0.02885
+      ],
+      "POWER": [
+        -0.0879,
+        -0.1949,
+        -0.03115
+      ],
+      "TERMINALS": [
+        0.0681,
+        -0.1949,
+        -0.03115
+      ]
+    },
+    "nonbutton_controls_local_m": {
+      "navigation_wheel": [
+        0.0461,
+        -0.2011,
+        0.02385
+      ],
+      "touchscreen": [
+        -0.0239,
+        -0.19205,
+        -0.00365
+      ]
+    },
+    "sample_port_local_m": null,
+    "sample_holder_size_local_m": null
+  },
+  "sources": [
+    {
+      "id": "KEITHLEY_2450_DATASHEET",
+      "title": "2450 SourceMeter SMU Instrument, 1KW-60904-01",
+      "url": "https://download.tek.com/datasheet/2450-Datasheet_1KW-60904-01.pdf",
+      "basis": "Page 1 product photograph for layout, relative centers, terminal colors and grouping. Mechanical specifications for complete and bare instrument envelopes."
+    },
+    {
+      "id": "KEITHLEY_2450_MANUAL",
+      "title": "Model 2450 SourceMeter Instrument Reference Manual, 2450-901-01E, September 2019",
+      "url": "https://download.tek.com/manual/2450-901-01E_Sept_2019_Ref.pdf",
+      "basis": "Section 3, Front-panel overview, Figure 26 and following tables. Distinguishes chassis connection from guard and explains terminal selection."
+    }
+  ],
+  "illustrative_model_assumptions": {
+    "controls": "Static keycaps and illustrative display. Centers and rotary dimensions estimated from the front photograph. No calibrated travel, forces or firmware.",
+    "geometry": "Bumper details, side vents, handle angle, feet and rear panel are visual approximations. The overall sizes use the manufacturer specifications.",
+    "sample_interface": "Wired external fixture required. No integrated holder, direct sample loading, Kelvin module, leads, riser or baseplate.",
+    "collisions": "Coarse chassis, trim, feet and navigation wheel only. Button targets are supplied separately. No robot contact certification."
+  }
+}

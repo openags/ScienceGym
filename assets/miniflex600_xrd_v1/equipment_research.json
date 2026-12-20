@@ -1,0 +1,90 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "commercial_model": "Rigaku MiniFlex600 (sixth generation, external chiller)",
+  "manufacturer": "Rigaku",
+  "device_type": "xrd_diffractometer",
+  "verification_status": "nominal_external_envelope_verified_control_positions_estimated",
+  "sources": [
+    {
+      "url": "https://rigaku.com/products/x-ray-diffraction-and-scattering/xrd/miniflex",
+      "notes": "Series page lists 460 mm depth, 80 kg and external PC control.",
+      "sha256": "37e8c800d54799260f2d2efb848e78035f16a3dd72b76f4a717cff1d42c97fac"
+    },
+    {
+      "url": "https://rigaku.com/hubfs/2024%20Rigaku%20Global%20Site/Resource%20Hub/Knowledge%20Library/Brochures/BR_23_MiniFlex_Rev0723_226325528_SinglePgs_low-res.pdf",
+      "notes": "BR_23 Rev0723 printed pages 10-11. MiniFlex600 external chiller, not 600-C. Drawing gives 456 mm depth including front handle and rear projection.",
+      "sha256": "a0add46fa01a9c952b7ddef476585bac62038e645009e9b4b6b7a692c11a33ae"
+    },
+    {
+      "url": "https://rigaku.com/hubfs/2024%20Rigaku%20Global%20Site/Products/X-ray%20diffraction%20and%20Scattering/XRD/MiniFlex/MiniFlex%20straight%20view.jpg",
+      "notes": "Manufacturer straight view, solid front, panel and indicator positions.",
+      "sha256": "de1b39c7ad783f81a8e19c17d1590b3ca385e32e8688ef5424b522897fe8259f"
+    },
+    {
+      "url": "https://rigaku.com/hubfs/2024%20Rigaku%20Global%20Site/Products/X-ray%20diffraction%20and%20Scattering/XRD/MiniFlex/MiniFlex%20angle%20view.jpg",
+      "notes": "Manufacturer oblique view, side covers and grasp handle.",
+      "sha256": "9a0366bb052f1a6499141e928ff5c4075050a71d7b6bc722dd2dc7e905f29f34"
+    },
+    {
+      "url": "https://cos.unt.edu/physics/resources/student-research-lab/operation_manual_rigaku_miniflex600.pdf",
+      "notes": "University of North Texas local operating manual pp. 1 and 3. Single stage photo and the documented lock / power controls. Not an installation or safety specification.",
+      "sha256": "c7064ded4421863c19e6b19ae51950f72814e3670f379669956d8add54768e95"
+    }
+  ],
+  "official_specifications": {
+    "outer_dimensions_mm": {
+      "width_x": 620,
+      "depth_y": 456,
+      "height_z": 722
+    },
+    "outer_dimensions_m": [
+      0.62,
+      0.456,
+      0.722
+    ],
+    "body_depth_mm": 395,
+    "mass_kg": 80,
+    "depth_conflict": "460 mm series page vs 456 mm version-specific drawing. Chose the latter."
+  },
+  "configuration": "Sixth-generation MiniFlex600 external chiller version. Single holder, no autosampler. Chiller excluded.",
+  "sample_interface": {
+    "stage_m": [
+      0.0,
+      -0.069,
+      0.091
+    ],
+    "stage_location_estimated": true
+  },
+  "controls": {
+    "estimated_cap_centres_m": {
+      "DOOR_LOCK": [
+        -0.151,
+        -0.208,
+        -0.117
+      ],
+      "POWER_OFF": [
+        0.015,
+        -0.208,
+        -0.117
+      ],
+      "POWER_ON": [
+        0.07,
+        -0.208,
+        -0.117
+      ]
+    },
+    "appearance_only": [
+      "operate indicator",
+      "key",
+      "red mushroom"
+    ],
+    "measurement": "External PC, SmartLab Studio II"
+  },
+  "assumptions": [
+    "Door pivot and 95 degree travel inferred, no direct confirmation.",
+    "Stage rails, clips, deck, service ports, underside and rear layout estimated.",
+    "Static path test uses an illustrative coupon, no robot transfer validated.",
+    "No X-rays, shielding, safety interlocks, emergency controls or device response simulated or certified."
+  ]
+}

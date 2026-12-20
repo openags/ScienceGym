@@ -1,0 +1,61 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "research_date": "2026-12-20",
+  "device_type": "tem_microscope",
+  "commercial_model": "Thermo Scientific Talos F200X G2",
+  "manufacturer": "Thermo Fisher Scientific",
+  "configuration": "Floor-standing G2 enclosure with on-system touchscreen and single-tilt holder interface. External workstation, service equipment and removable holder excluded.",
+  "verification_status": "Image-based dimensional estimates. No calibrated factory drawing or mechanical test.",
+  "official_specifications": {
+    "control": "Smart Enclosure touchscreen and separate workstation with TEM UI and Velox.",
+    "loading": "Acoustic door before the stage, white circular entry and alignment marks. Shaft insertion, evacuation and rotation are distinct from opening the sound-dampening door."
+  },
+  "model_estimates": {
+    "dimensions_m": [
+      1.38,
+      1.68,
+      2.32
+    ],
+    "basis": "Front view in BR52986 p.19 spans approximately 168 by 283 pixels in the local reference crop. Chosen height 2.32 m implies width near 1.38 m. Depth, relief and feature sizes approximated by eye from the three-quarter view. No factory dimensional confirmation.",
+    "port_m": [
+      -0.133,
+      -0.609,
+      0.057
+    ],
+    "bore_diameter_m": 0.02,
+    "blind_depth_m": 0.221,
+    "door": "Assumed left pivot about -Z through 90 degrees. Actual hinge, pull point and travel unknown.",
+    "control": "Illustrative static OSD state based on McGill Fig. 4. No physical acquisition button bank. Service latches are visual only."
+  },
+  "untested": [
+    "Calibrated envelope, door mechanism, hinge torque and clearances",
+    "Holder geometry, indexing and seal contact, insertion and withdrawal force, seating, valve interlocks and pumping",
+    "Touch inputs, UI transitions, imaging controls and software"
+  ],
+  "sources": [
+    {
+      "url": "https://assets.thermofisher.com/TFS-Assets/MSD/Datasheets/Talos-F200X-Datasheet-Materials-Science.pdf",
+      "evidence": "Manufacturer G2 datasheet p.1. Smart Enclosure touchscreen, Velox."
+    },
+    {
+      "url": "https://documents.thermofisher.com/TFS-Assets/MSD/Technical-Notes/talos-f200x-battery-tech-note.pdf",
+      "evidence": "Manufacturer G2 battery application datasheet p.2. Three-quarter housing view."
+    },
+    {
+      "url": "https://documents.thermofisher.com/TFS-Assets/MSD/brochures/BR52986-materials-analysis-solutions-brochure.pdf",
+      "evidence": "Manufacturer BR52986 p.19. Front elevation of F200X G2."
+    },
+    {
+      "url": "https://cszx.neu.edu.cn/2025/0404/c10889a280985/page.htm",
+      "evidence": "Northeastern University real installation photo. Rounded cabinet posts and tinted door."
+    },
+    {
+      "url": "https://www.mcgill.ca/femr/files/femr/talos_f200x_stem_-_basic_operating_manual_v1.3_1.pdf",
+      "evidence": "McGill TS Talos F200X STEM operating manual, PDF pp. 3-5 and 7-11. Workstation, touchscreen, holder, stage detail, insertion and rotation."
+    },
+    {
+      "url": "https://www.mcgill.ca/femr/files/femr/talos_f200x_sop_1.pdf",
+      "evidence": "McGill explicitly identified G2 instructions, PDF p.2. Access door."
+    }
+  ]
+}

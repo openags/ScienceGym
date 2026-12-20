@@ -1,0 +1,53 @@
+{
+  "schema": "sciencegym.equipment_research.v1",
+  "device_type": "ellipsometer",
+  "commercial_model": "J.A. Woollam M-2000XI medium auto-angle base",
+  "manufacturer": "J.A. Woollam Co.",
+  "verification_status": "manual_config_photo_estimated_geometry",
+  "real_dimensions_m": null,
+  "estimated_dimensions_at_65_deg_m": [
+    0.877933,
+    0.607,
+    0.554294
+  ],
+  "official_specifications": {
+    "mapping_area_mm": [
+      200,
+      200
+    ],
+    "alignment": "automated tip and tilt",
+    "family_horizontal_automated_angle_deg": [
+      45,
+      90
+    ],
+    "family_max_substrate_thickness_mm": 18
+  },
+  "sources": [
+    {
+      "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/a/1208/files/2023/07/Ellipsometer-manual.pdf",
+      "title": "M-2000 Hardware Manual, J.A. Woollam Co., 2023",
+      "sha256": "45b735c70971e324a4a3e102faf8437ddb2a900ad3be0bd3cdc545f789b85641",
+      "figures": {
+        "cover": "Exterior reference, variant not identified on cover.",
+        "2-15": "M-2000XI, medium 200 mm XY, automated tip/tilt. Optional rack, table and PC omitted.",
+        "3-2": "ESM-300 forklift placement. No medium envelope inferred from this diagram.",
+        "3-7": "Vacuum disconnect and thumb screws.",
+        "4-10, 4-11, 4-25": "Source, receiver, vacuum switch, align unit and CompleteEASE angle control. 90 degrees is straight-through."
+      }
+    },
+    {
+      "url": "https://www.jawoollam.com/products/m-2000-ellipsometer",
+      "evidence": "Automated horizontal angle, mapping options and family substrate limit. Dimensions by request."
+    }
+  ],
+  "interaction": {
+    "physical_switch": "Vacuum switch beneath left base. Estimated surface, unknown travel.",
+    "physical_buttons": [],
+    "software": "CompleteEASE on external PC. Angle, alignment, acquisition and mapping.",
+    "sample_port": "Open front. Slide below overhead unit before descending onto centered chuck."
+  },
+  "limitations": [
+    "Envelope, 204 mm chuck diameter, recess, motor and hinge locations are estimated. 200 mm mapping is not chuck diameter.",
+    "Absent wiring and rack, no powered motion, vacuum or optics. XY stage is centered, angular pivots expressed in a separate geometry contract."
+  ]
+}
