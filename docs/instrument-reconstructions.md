@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Forty-one builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Forty-two builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -101,6 +101,7 @@ Forty-one builders export MuJoCo manipulation models alongside `articulation.jso
 | Micromeritics ASAP 2020 Plus (`bet_surface_analyzer`) | Thread-coupled nut, captive ferrule and native deformable O-ring, with a free glass tube, empty Dewar and loose cover. The tube initially rests on the deck; the nut is already threaded onto the analysis port. |
 | Trotec SpeedMarker 300 fiber 8037 (`laser_scriber`) | Passive lifting hood with a handle, fixed T-slotted table and removable workpiece. The operator supports the hood; the marking head remains parked. |
 | Thermo Scientific K-Alpha (`xps_spectrometer`) | The automatic lid stays open on the vented load lock. The empty sample tray and its stage move together as one free body. Three pins locate the assembly with A facing the analysis chamber. |
+| Newport Oriel Sol3A 94023A (`solar_simulator`) | Fixed head above a common working plane. The KG3 reference cell, loose 14 mm spacer and 2 mm coupon are three free bodies. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -201,6 +202,10 @@ python assets/micromeritics_asap2020_bet_v1/build_asset.py --connector-hold-ms 1
 The SpeedMarker test used an independent contact fixture to lift the hood to 43.71 degrees, withdraw a 68 g workpiece beyond the front edge, return it to the table and close the hood. The fixture torque was limited to 22 Nm and each specimen finger to 2 N. Maximum contact penetration was 60.18 micrometres, with no unintended contacts or solver warnings. The hood inertia and travel are estimates; gas springs, powered marking, interlocks and autonomous G1 operation are not covered.
 
 The K-Alpha test applied external forces and torques at the tray assembly's centre of mass. The peak force was 2.524 N. The tray lifted 35.15 mm, moved 170.17 mm toward the operator and returned to contact all three locating pins. The seat carried 2.207 N after release. The cabinet dimensions, pin positions and tray mass are estimates. The model loaded alongside G1 with both Dex3 hands. Robot handling, sample clipping, automatic lid motion, pumping and transfer remain untested.
+
+The [Sol3A manual](https://www.newport.com/medias/sys_master/software/software/h5a/h26/9342467440670/m940x3A.pdf) specifies a 300 mm working distance for the 94023A. The [reference cell manual](https://www.newport.com/medias/sys_master/software/software/he1/h84/9795564470302/M91150V-REV-A.pdf) places the reference and specimen in the same plane. The exact simulator and reference models are reconstruction choices. The support and spacer are laboratory fixtures with estimated dimensions.
+
+In the first exchange, applying force at the centre of the spacer let it tilt and left the coupon 41.1 mm off centre. With a limited levelling torque, the fixture moved the reference aside and carried the coupon 108 mm on the spacer. The coupon received no external guidance. It slipped at most 5.32 micrometres and rested 300.002 mm below the aperture after release. The scene loaded with G1 and both Dex3 hands. The test covered mechanical placement only. Robot grasping, electrical measurements and irradiance calibration remain untested.
 
 ## Builders and sources
 

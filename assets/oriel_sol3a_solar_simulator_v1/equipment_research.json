@@ -14,15 +14,55 @@
   "sources": [
     {
       "url": "https://www.newport.com/medias/sys_master/software/software/h5a/h26/9342467440670/m940x3A.pdf",
-      "evidence": "Sol3A manual p.6. Nominal working distance for 94023A."
+      "evidence": "Sol3A manual pp. 6 and 34. The 94023A working distance is 300 mm and the calibrated reference cell is centered on the output axis."
     },
     {
       "url": "https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/f/1276/files/2020/08/Solar-Simulator-Data-Sheet.pdf",
-      "evidence": "Newport Sol3A data sheet p.7, 94023A dimensional drawing."
+      "evidence": "Newport Sol3A data sheet pp. 5–7. The 94023A has a nominal 51 by 51 mm working area and 450 W xenon source. The 94043A is also 450 W. Drawing gives an exit height of 407.92 mm for the reconstructed configuration."
+    },
+    {
+      "url": "https://www.newport.com/medias/sys_master/software/software/he1/h84/9795564470302/M91150V-REV-A.pdf",
+      "evidence": "M91150V Rev A pp. 3–4. The reference cell and device under test must occupy the same plane. Original meter and leads are outside this mechanical model."
+    },
+    {
+      "url": "https://www.newport.com/medias/sys_master/images/images/h1d/h2f/9748883079198/PVIV-Test-Solution-REV02-web.pdf",
+      "evidence": "PVIV Test Solution Rev 02 p. 4 lists the 91150-KG3 reference with a 20 mm square cell and KG3 window."
+    },
+    {
+      "url": "https://www.newport.com/medias/sys_master/npresources/hcf/h24/9954514141214/2021%20PL72%20PV%20Selection%20Guide-MKS/2021-PL72-PV-Selection-Guide-MKS.pdf",
+      "evidence": "2021 selection guide p. 11 gives the 91150 family metric dimensions of 92 by 70 by 16 mm. Inch figures differ. The model uses 70 mm width, 92 mm depth and 16 mm height as a family-based estimate, without a dedicated KG3 housing drawing."
     }
   ],
   "limitations": [
-    "Dimensions refer to 94023A drawing, not the separate lamp chassis. Left fan projection, vent, panel details and removable sample support estimated. No external power supply or optical model."
+    "Dimensions refer to the 94023A drawing. Fan and vent projections and panel details are estimates.",
+    "No power, UV exposure, beam distribution, shutter actuation, connected cables, electrical readings, irradiance calibration or photovoltaic measurement. Copper and filter details on the reference are visual markers."
   ],
-  "schema": "sciencegym.equipment_research.v1"
+  "schema": "sciencegym.equipment_research.v1",
+  "task_context": "tasks/perovskite_operations_v2/material_cards.json, PV. The task reports an Oriel 450 W xenon AAA source and a Newport silicon reference with KG3 filtering. Selecting 94023A and 91150-KG3 is a reconstruction decision. The reported irradiance unit remains unresolved.",
+  "cold_exchange": {
+    "support": "Authored stationary laboratory plate, 314 by 136 mm with top 91.92 mm above the bench. Three free rigid bodies are supported by contact only. The first setup is the reference under the head with the coupon staged on its own loose spacer.",
+    "sequence": "Remove the reference, then move the spacer and coupon under the same fixed aperture. Use the exterior top faces as the mechanical working-plane datums. Align them at 107.92 mm above bench level.",
+    "estimates": {
+      "reference_package_mm": [
+        70,
+        92,
+        16
+      ],
+      "reference_mass_g": 205,
+      "spacer_mm": [
+        64,
+        64,
+        14
+      ],
+      "spacer_mass_g": 155,
+      "coupon_mm": [
+        50,
+        50,
+        2
+      ],
+      "coupon_mass_g": 12.5,
+      "sliding_friction": 0.45
+    },
+    "scope": "The plate, spacer and inert coupon are authored laboratory objects. The spacer compensates only for the thickness difference. No clamp, adhesion, magnetic restraint or suction acts on the sample."
+  }
 }

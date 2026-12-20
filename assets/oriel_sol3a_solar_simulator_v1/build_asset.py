@@ -1,8 +1,9 @@
-"""Newport Oriel Sol3A 94023A. Closed shell and static sample access geometry in metres."""
+"""Newport Oriel Sol3A 94023A. Fixed head and removable reference, spacer and sample in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -145,7 +146,7 @@ ROOT_OBJ["device_type"] = "solar_simulator"
 
 
 groups={}
-for name in ["housing","illuminator","sample"]:
+for name in ["housing","illuminator","sample","spacer","reference"]:
     groups[name]=bpy.data.objects.new(name,None)
     groups[name].parent=ROOT_OBJ
     scene.collection.objects.link(groups[name])
@@ -468,14 +469,36 @@ hood.data.update()
 contacts[h].append(make_cbox("projector",.09,.325795,-.09,.09,.475,.555))
 C("exit sleeve",(251,0,448),71,54,dark,h,contact=True)
 C("aperture",(251,0,414.46),65,13.08,black,h,contact=True)
-C("air intake",(184,-128,542),32,73,grey,g,F)
+C("air intake",(184,-128,542),32,73,grey,g,F,contact=True)
 R("fan bezel",(-333,0,616),49,57,50,dark,g,A)
-C("fan",(-335,0,616),49,43,panel,g,A)
+C("fan",(-335,0,616),49,43,panel,g,A,contact=True)
 for j in range(6):
     box("guard",mm((2,95,2)),mm((-358,0,616)),brushed,.0005,rot=(j*math.pi/6,0,0),group=g)
-# Assumed removable support. Top of coupon 300 mm below the aperture.
-B("test support",(251,0,52.96),(124,124,105.92),dark)
-B("coupon",(251,0,106.92),(50,50,2),blue,t)
+# 94023A drawing: exit at 407.92 mm. Both active faces share the 300 mm
+# working distance. The laboratory support and loose spacer are estimates.
+exit_z = 407.92
+plane = exit_z - 300.
+deck = plane - 16.
+ref_x, sample_x, park_x = 251., 143., 46.
+B("work_plate", (157,0,deck-5), (314,136,10), brushed, b=1)
+for i, x in enumerate((12,302)):
+    B(f"pedestal_{i}", (x,0,(deck-10)/2), (16,126,deck-10), dark)
+# Reference package dimensions use the 91150 family drawing as an estimate.
+# Meter and detachable signal leads are absent in this cold placement model.
+glass = make_material("filtered_window", (.14,.23,.29), metallic=.14, roughness=.14)
+silicon = make_material("silicon", (.09,.13,.21), metallic=.26, roughness=.18)
+B("cell_body", (ref_x,0,deck+7.5), (70,92,15), silver, "reference")
+B("cell_face", (ref_x,0,deck+15.5), (70,92,1), dark, "reference", b=.3)
+B("filter", (ref_x,0,plane+.01), (24,24,.015), glass, "reference", b=0,contact=False)
+B("sensitive_area", (ref_x,0,plane+.02), (20,20,.01), silicon, "reference", b=0,contact=False)
+for dx in (-30,30):
+    for dy in (-40,40):
+        C("corner_screw", (ref_x+dx,dy,plane+.03), 1.5,.06,brushed,"reference",verts=16)
+for k in range(12):
+    B("gridline",(ref_x-8.8+1.6*k,0,plane+.035),(.06,20,.01),brushed,"reference",0,False)
+L("KG3",(ref_x,-28,plane+.02),4,white,"reference",(0,0,0))
+B("spacer", (sample_x,0,deck+7), (64,64,14), grey, "spacer",b=.45)
+B("coupon",(sample_x,0,plane-1),(50,50,2),blue,t,b=.1)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -594,8 +617,77 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    """Cold co-planar reference and specimen exchange on an open bench."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="solar_simulator")
+    add(model, "compiler", angle="radian")
+    add(model, "option", timestep=".0002", cone="elliptic", integrator="implicitfast")
+    assets = add(model, "asset")
+    world = add(model, "worldbody")
+    stand = add(world, "body", name="stand")
+    moving = {
+        "reference": ((ref_x,0,deck+8), (70,92,16), .205),
+        "spacer": ((sample_x,0,deck+7), (64,64,14), .155),
+        "sample": ((sample_x,0,plane-1), (50,50,2), .0125),
+    }
+    style = dict(group="3", rgba="0 0 0 0", friction=".45 .001 .0001", solref=".002 1")
+    for group, items in submeshes.items():
+        body = stand
+        origin = (0,0,0)
+        if group in moving:
+            pos, size, mass = moving[group]
+            origin = mm(pos)
+            body = add(world, "body", name=group, pos=vec(origin))
+            add(body, "freejoint", name=group+"_free")
+            w,l,z = mm(size)
+            inertia = [mass*(l*l+z*z)/12, mass*(w*w+z*z)/12, mass*(w*w+l*l)/12]
+            add(body, "inertial", pos="0 0 0", mass=str(mass), diaginertia=vec(inertia))
+            add(body, "geom", type="box", name=group+"_shell", size=vec([w/2,l/2,z/2]), **style)
+            add(body, "site", name=group+"_top", pos=vec([0,0,z/2]), size=".001", rgba="0 0 0 0")
+        else:
+            for i, b in enumerate(contacts[group]):
+                name = b["name"]
+                if name in ("exit sleeve", "aperture"):
+                    radius, _, half_height = b["half_size"]
+                    add(body, "geom", name=f"{group}_{i}", type="cylinder",
+                        pos=vec(b["pos"]), size=vec([radius,half_height]), **style)
+                else:
+                    add(body, "geom", name=f"{group}_{i}", type="box", pos=vec(b["pos"]),
+                        size=vec(b["half_size"]), **style)
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets, "mesh", name=obj.stem, file=obj.name, inertia="shell")
+            add(body, "geom", type="mesh", mesh=obj.stem, pos=vec(-v for v in origin),
+                density="0", group="2", contype="0", conaffinity="0", rgba=vec(item["rgba"]))
+
+    # The upper prism is the convex shell of the cantilevered head, not an optical component.
+    add(assets, "mesh", name="hood_upper", vertex=vec(
+        v for y in (-.090,.090) for x,z in [(.09,.555),(.325795,.555),(.195,.6858),(.09,.6858)]
+        for v in (x,y,z)))
+    add(stand, "geom", name="hood", type="mesh", mesh="hood_upper", **style)
+    for name,x,z in [("aperture",ref_x,exit_z),("working_plane",ref_x,plane),
+                     ("support",ref_x,deck),("reference_park",park_x,deck),("sample_park",sample_x,deck)]:
+        add(stand,"site",name=name,pos=vec(mm((x,0,z))),size=".001",rgba="0 0 0 0")
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR / "solar_simulator.xml",encoding="utf-8")
+    return dict(mjcf="solar_simulator.xml", reference_joint="reference_free", sample_joint="sample_free",
+                spacer_joint="spacer_free", support_site="support", target_site="working_plane",
+                aperture_site="aperture", reference_site="reference_top", sample_site="sample_top",
+                sample_port_local_m=list(mm((ref_x,0,plane))), controls={},
+                scope="Unpowered reference and coupon exchange. No beam, shutter, leads or calibration.")
+
+
 contract={
-    "schema":"sciencegym.oriel_sol3a_solar_simulator.geometry_study.v1","device_type":"solar_simulator",
+    "operation_model":export_operation_model(),
+    "normalized_size_m":[.65159,.324,.6858],"bottom_z_local_m":0.,
+    "buttons_local_m":{},"control_faces":{},"sample_port_local_m":list(mm((ref_x,0,plane))),
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"solar_simulator",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.65159,0.324,0.6858],
     "dimension_scope":"DS-12082 p.7 94023A drawing from left riser edge to illuminator edge, including 203.2 mm riser, excluding left fan overhang. Optional support and coupon excluded.",
@@ -605,7 +697,7 @@ contract={
     "access_scope":"Fixed head. Alternate view of sample access without a moving enclosure.",
     "manual_source":"assets/oriel_sol3a_solar_simulator_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "support_surface":"bench"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================
@@ -661,6 +753,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width
