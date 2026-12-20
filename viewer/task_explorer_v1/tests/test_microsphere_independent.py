@@ -2,8 +2,8 @@
 
 No adapter, generator, package validator, or projection helper is imported.
 The companion oracle was extracted directly from the two immutable release
-ZIPs and each member checked against this checkout. Portable runs retain all
-member, byte, and SHA-256 pins. Hostile projections are serialized in memory.
+ZIPs. Current source pins include an explicit revision list. ZIP verification
+still uses the original pins. Hostile projections are serialized in memory.
 These tests check faithful static inspection, not real hardware, scientific
 replication, receipt authentication, source rereading, or optical qualification.
 """
@@ -21,6 +21,25 @@ ROOT = Path(os.environ.get('SCIENCEGYM_ROOT', str(HERE.parents[2]))).resolve()
 VIEW = ROOT / 'viewer/task_explorer_v1'
 ORACLE = json.loads((HERE / 'microsphere_frozen_oracle.json').read_text())
 PACKAGES = ORACLE['packages']
+# Only these members differ from the historical ZIPs. Both manifests and all
+# unchanged geometry remain pinned independently of the viewer generator.
+REVISION = {
+    'asset': {
+        'MANIFEST.sha256': (4530, '2788f2378c3df9c50563b60f95b2ea1e094f0f7911c8c0835dd6260dca2c774c'),
+        'paired_task_core_manifest.json': (6868, 'bb8b8851d90748f79536e79662365bfe0df3c84d5c2279e3f7525d455a0854dd'),
+        'paired_task_reference.json': (788, '5faf7c4322b5412bda8919b05d706f0f23b51b50070a0e9a0dfc8aa63acbbffe'),
+    },
+    'task': {
+        'DELIVERABLE_MANIFEST.json': (8693, '42dff5467c308bf9e1b9fd5a38d5af01873eccc03357db198855ffec53a6828c'),
+        'README.md': (2560, '35e56e57e74643093bd89e9fd90dfbb85da24c8076c96d3c656fa08a4451c2cb'),
+        'TASK_DESIGN.md': (13430, '4a6d9130d4d24b36c342bd3cd2e11c7c31dfd0fdf088c8b9e836152e6d42184f'),
+        'asset_binding_plan.json': (9507, 'b873830e2202105e10349852a3704f8d238c91d7e2711c9830f40416149f7902'),
+        'contract.py': (27540, 'a370240a89907d479dbbe24814db39696c5c0c6bfe6738bf8d9cf9876f8cb18a'),
+        'preparation_routes.json': (4175, '478a9eacde414bb43aa31e7cca7664029126ef951ef92868b4e8118a6c44bf08'),
+        'task_core_manifest.json': (6868, 'bb8b8851d90748f79536e79662365bfe0df3c84d5c2279e3f7525d455a0854dd'),
+        'tests/test_contract.py': (10068, '5e1ec99763e299fcdfa193b133129313128f43dc884f2bc7d1da34f17dbe35b2'),
+    },
+}
 OP_IDS = [f'R{i:02}' for i in range(1, 14)]
 BRANCH_IDS = ['E01', 'E02', 'E03', 'E04', 'C01', 'C02', 'C03', 'E05', 'C04', 'N01', 'N02', 'N03', 'N04']
 ALIASES = {'evaluator_reference.json': 'acceptance', 'lineage_contract.json': 'lineage'}
@@ -102,14 +121,15 @@ def audit_raw(raw):
         assert set(raw[kind]) == set(package['files']), kind + ' exact member set'
         for name, expected in package['files'].items():
             value = raw[kind][name]
-            assert len(value) == expected['bytes'], kind + '/' + name + ' bytes'
-            assert digest(value) == expected['sha256'], kind + '/' + name + ' SHA256'
+            size, sha = REVISION[kind].get(name, (expected['bytes'], expected['sha256']))
+            assert len(value) == size, kind + '/' + name + ' bytes'
+            assert digest(value) == sha, kind + '/' + name + ' SHA256'
     return True
 
 
 def audit_core_bindings(task, assets, raw):
     tc, ac = task['task_core_manifest.json'], assets['scene_core_manifest.json']
-    assert tc['core_sha256'] == 'd35ab048fa38f728dba0b19717b3c52681e462ae6df4e846c9733f522c968dd2'
+    assert tc['core_sha256'] == 'f3f49790c3dd857f31effa83034ead54fa79ab889548e16e3cfa8c834cc1bbce'
     assert ac['core_sha256'] == 'b8e56b5120ac3ca3ef66c297c2e3b6ffa2b1ca64f346af8e72916396334bf2a9'
     for kind, core, count in [('task', tc, 41), ('asset', ac, 31)]:
         assert core['core_sha256'] == canonical_digest(core['files']), 'Canonical core digest'
@@ -280,12 +300,13 @@ def audit(family, task, assets, raw):
     assert family['title'] == task['provenance.json']['source']['title']
     assert family['doi'] == '10.1038/ncomms1211'
     assert family['visibility'] == 'author_evaluator_reference_only' and family['actor_projection_implemented'] is False
-    assert family['source_commit'] is None
+    assert family['source_commit'] == 'f9f43b3a559d55420b75b14f03b60dd68d580052'
     assert family['source_archive_sha256'] == PACKAGES['task']['archive_sha256']
     assert family['asset_archive_sha256'] == PACKAGES['asset']['archive_sha256']
     assert family['source_folder'] == '../../tasks/microsphere_operations_v2/'
     assert family['source_link_mode'] == 'repository_relative_frozen_local_snapshot'
-    assert 'remote publication is not asserted' in family['source_publication']
+    assert family['source_commit'] in family['source_publication']
+    assert 'archive hashes identify the historical baseline' in family['source_publication']
     assert family['default_route'] == 'HOLD_QUALIFICATION' and 'metadata-only' in family['default_route_basis']
     ops = task['operations.json']['operations']
     assert [op['id'] for op in family['operations']] == OP_IDS
@@ -411,7 +432,7 @@ class FrozenMicrosphereOracle(unittest.TestCase):
         cls.pooled = json.loads((VIEW / 'data/microsphere.json').read_text())
         cls.family = decode_shared(cls.pooled)
 
-    def test_01_frozen_source_membership_and_exact_bytes(self):
+    def test_01_revision_source_membership_and_exact_bytes(self):
         for kind, p in PACKAGES.items():
             names = {file.relative_to(ROOT / p['folder']).as_posix() for file in (ROOT / p['folder']).rglob('*')
                      if file.is_file() and '__pycache__' not in file.parts}
@@ -433,8 +454,10 @@ class FrozenMicrosphereOracle(unittest.TestCase):
                 self.assertEqual(len(names), len(set(names)))
                 self.assertEqual(len(names), p['archive_members'])
                 self.assertEqual(set(names), {p['archive_prefix'] + n for n in p['files']})
-                for name, value in self.raw[kind].items():
-                    self.assertEqual(z.read(p['archive_prefix'] + name), value)
+                for name, original in p['files'].items():
+                    member = z.read(p['archive_prefix'] + name)
+                    self.assertEqual(len(member), original['bytes'])
+                    self.assertEqual(digest(member), original['sha256'])
 
     def test_03_reciprocal_cores_and_binding_bijections(self):
         self.assertTrue(audit_core_bindings(self.task, self.assets, self.raw))

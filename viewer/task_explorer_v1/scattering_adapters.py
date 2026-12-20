@@ -4,7 +4,7 @@ import json
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'scattering': 'scattering_operations_v2'}
-SOURCE_COMMIT = None  # Archive/file identities, not an invented public commit.
+SOURCE_COMMIT = 'bd55c7c5825b51fb60cc609455b17ad8e2471e93'
 TASK_ARCHIVE_SHA256 = '02cf39abb287bed41d282a4996a50d51630713c98d4b9adf244452c8fd06f74b'
 ASSET_ARCHIVE_SHA256 = '241e32c2812a2ed534044a99ecc380c67c5e2e26f9d7a12255b599233d1acb78'
 ASSET_PACKAGE = 'scattering_scene_assets_v1'
@@ -65,7 +65,7 @@ def projection(p):
          'family_scope': 'paper_level_design', 'family_scope_label': 'WHOLE-PAPER DESIGN',
          'source_commit': SOURCE_COMMIT, 'source_archive_sha256': TASK_ARCHIVE_SHA256, 'asset_archive_sha256': ASSET_ARCHIVE_SHA256,
          'source_folder': folder, 'source_link_mode': 'repository_relative_frozen_local_snapshot',
-         'source_publication': 'Archive and per-file hashes identify provenance; remote publication is not asserted by these identifiers. The repository commit establishes publication status.',
+         'source_publication': f'Current source revision {SOURCE_COMMIT} and per-file hashes identify this projection. The two archive hashes identify the historical baseline.',
          'status': BOUNDARY + ' ' + WARNINGS, 'source_warnings': WARNINGS,
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': operations, 'routes': [], 'evidence': {e['id']: clone(e) for e in docs['source_evidence.json']['facts']},

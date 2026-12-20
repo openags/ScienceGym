@@ -10,17 +10,18 @@ from nature_materials_adapters import adapt_gear, adapt_hydrogel_optical, NATURE
 from crossdisciplinary_adapters import adapt_atmospheric_optics, adapt_afm_metrology, adapt_martian_geophysics, adapt_transistor, CROSSDISCIPLINARY_COMMIT, PACKAGES as CROSSDISCIPLINARY_PACKAGES
 from paired_adapters import adapt_laser_control, adapt_solar_water, adapt_sucrose_metrology, adapt_actuator_metrology, PAIRED_COMMIT, PACKAGES as PAIRED_PACKAGES
 from recent_paper_adapters import adapt_lockable_origami, adapt_varactor, SOURCE_COMMITS as RECENT_SOURCE_COMMITS, PACKAGES as RECENT_PACKAGES
-from frictional_adapters import adapt_frictional, SOURCE_COMMIT as FRICTIONAL_COMMIT, PACKAGES as FRICTIONAL_PACKAGES
-from microsphere_adapters import adapt_microsphere, SOURCE_COMMIT as MICROSPHERE_COMMIT, PACKAGES as MICROSPHERE_PACKAGES
+from frictional_adapters import adapt_frictional, SOURCE_COMMIT as FRICTIONAL_COMMIT, PACKAGES as FRICTIONAL_PACKAGES, ASSET_PACKAGE as FRICTIONAL_ASSETS
+from microsphere_adapters import adapt_microsphere, SOURCE_COMMIT as MICROSPHERE_COMMIT, PACKAGES as MICROSPHERE_PACKAGES, ASSET_PACKAGE as MICROSPHERE_ASSETS
 from thermalmeta_adapters import adapt_thermalmeta, SOURCE_COMMIT as THERMALMETA_COMMIT, PACKAGES as THERMALMETA_PACKAGES
 from qha_adapters import adapt_qha, SOURCE_COMMIT as QHA_COMMIT, PACKAGES as QHA_PACKAGES
-from scattering_adapters import adapt_scattering, SOURCE_COMMIT as SCATTERING_COMMIT, PACKAGES as SCATTERING_PACKAGES
+from scattering_adapters import adapt_scattering, SOURCE_COMMIT as SCATTERING_COMMIT, PACKAGES as SCATTERING_PACKAGES, ASSET_PACKAGE as SCATTERING_ASSETS
 from conformal_adapters import adapt_conformal, SOURCE_COMMIT as CONFORMAL_COMMIT, PACKAGES as CONFORMAL_PACKAGES
 from midinfrared_adapters import adapt_midinfrared, SOURCE_COMMIT as MIDINFRARED_COMMIT, PACKAGES as MIDINFRARED_PACKAGES
 from arcmorph_adapters import adapt_arcmorph, SOURCE_COMMIT as ARCMORPH_COMMIT, PACKAGES as ARCMORPH_PACKAGES
 from wetting_adapters import adapt_wetting, SOURCE_COMMIT as WETTING_COMMIT, PACKAGES as WETTING_PACKAGES
 from woven_adapters import adapt_woven, WOVEN_COMMIT, PACKAGES as WOVEN_PACKAGES
 ROOT=pathlib.Path(__file__).resolve().parent
+PAIRED_ASSET_PACKAGES={'frictional':FRICTIONAL_ASSETS,'scattering':SCATTERING_ASSETS,'microsphere':MICROSPHERE_ASSETS}
 COMMIT='293e32da790303c1a17131e036235f69a5f342e0'
 BASE=f'https://github.com/openags/ScienceGym/blob/{COMMIT}/tasks/'
 COOLING_COMMIT='9a9472b996145ff7f7a4c138c7477b4e734d8835'
@@ -803,9 +804,13 @@ def md(f):
     if f['id'] in {*RECENT_PACKAGES, *WETTING_PACKAGES, *ARCMORPH_PACKAGES, *MIDINFRARED_PACKAGES, *CONFORMAL_PACKAGES, *SCATTERING_PACKAGES, *QHA_PACKAGES, *THERMALMETA_PACKAGES, *MICROSPHERE_PACKAGES, *FRICTIONAL_PACKAGES}:
         result=result.replace('](../../', '](../../../')
         result=result.replace('[Immutable source task package]', '[Frozen local source task package]')
-        result+='\nSource links are repository-relative. The recorded local commit and file hashes do not assert remote publication.\n'
-    if f['id'] in ('scattering', 'qha', 'thermalmeta', 'microsphere', 'frictional'):
-        result=result.replace('The recorded local commit and file hashes do not assert remote publication.', 'The recorded archive SHA-256 and file hashes do not assert remote publication.')
+        if f['id'] in PAIRED_ASSET_PACKAGES and f.get('source_commit'):
+            note=f['source_publication']
+        elif not f.get('source_commit') and f.get('source_archive_sha256'):
+            note='The recorded archive SHA-256 and file hashes do not assert remote publication.'
+        else:
+            note='The recorded local commit and file hashes do not assert remote publication.'
+        result+='\nSource links are repository-relative. '+note+'\n'
     return result
 
 def write_release_manifest():
@@ -819,6 +824,26 @@ def write_release_manifest():
         files.append({'path':relative.as_posix(),'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest()})
     (ROOT/'release_manifest.json').write_text(json.dumps({'source_commit':COMMIT,'source_commits':{key:source_commit(key) for key in ADAPTERS},
         'repository_destination':'viewer/task_explorer_v1/','files':files},indent=2)+'\n')
+
+def published_sha(git, commit, path, local):
+    blob=subprocess.check_output(git+['cat-file','blob',commit+':'+path])
+    work=local.read_bytes()
+    if work!=blob and work.replace(b'\r\n',b'\n')!=blob.replace(b'\r\n',b'\n'):
+        raise ValueError(f'{path} differs from {commit}')
+    return hashlib.sha256(blob).hexdigest()
+
+def paired_asset_path(key, name, entry):
+    package=PAIRED_ASSET_PACKAGES.get(key)
+    relative=name.removeprefix('static_assets/')
+    path=f'assets/{package}/{relative}'
+    if (not package or not name.startswith('static_assets/') or not relative.endswith('.json')
+            or any(part in ('','.','..') for part in relative.split('/')) or '\\' in relative or ':' in relative
+            or entry.get('repository_path')!=path or entry.get('url')!='../../'+path):
+        raise ValueError(f'Invalid paired source for {key}: {name}')
+    local=(ROOT.parent.parent/path).resolve()
+    if not local.is_relative_to(ROOT.parent.parent/'assets'/package):
+        raise ValueError(f'Asset outside paired package: {path}')
+    return path,local
 
 def public_family(key, package, commit):
     """Compare a JSON package with published Git blobs before generating any output."""
@@ -834,17 +859,19 @@ def public_family(key, package, commit):
     for name in sorted(published | local):
         if name not in published or name not in local:
             raise ValueError(f'{path}{name} missing from {commit if name not in published else "working tree"}')
-        blob=subprocess.check_output(git+['cat-file','blob',commit+':'+path+name])
-        work=(package/name).read_bytes()
-        if work!=blob and work.replace(b'\r\n',b'\n')!=blob.replace(b'\r\n',b'\n'):
-            raise ValueError(f'{path}{name} differs from {commit}')
-        hashes[name]=hashlib.sha256(blob).hexdigest()
+        hashes[name]=published_sha(git,commit,path+name,package/name)
 
     f=ADAPTERS[key](package)
     folder=(f['source_folder'] if f.get('source_link_mode')=='repository_relative_frozen_local_snapshot'
             else f'https://github.com/openags/ScienceGym/blob/{commit}/{path}')
+    if key in PAIRED_ASSET_PACKAGES:
+        f['source_publication']=f'Current source revision {commit} and per-file hashes identify this projection. The two archive hashes identify the historical baseline.'
     f.update(source_commit=commit,source_folder=folder)
     for name,entry in f['source_files'].items():
+        if name.startswith('static_assets/'):
+            asset,local=paired_asset_path(key,name,entry)
+            entry['sha256']=published_sha(git,commit,asset,local)
+            continue
         if name not in hashes:
             raise ValueError(f'{key} references a source outside the checked JSON package: {name}')
         entry.update(url=folder+name,sha256=hashes[name])

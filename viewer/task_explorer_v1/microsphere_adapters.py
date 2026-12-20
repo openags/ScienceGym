@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'microsphere': 'microsphere_operations_v2'}
-SOURCE_COMMIT = None
+SOURCE_COMMIT = 'f9f43b3a559d55420b75b14f03b60dd68d580052'
 TASK_ARCHIVE_SHA256 = '93adc6a2111ce018a805287dde15726c62c7a7c60d32a73dff277f86a8cf725b'
 ASSET_ARCHIVE_SHA256 = '5c85719de93a4a59679e5e04a41eaa9af3b592566d43ad713c075161cf6ca4eb'
 ASSET_PACKAGE = 'microsphere_scene_assets_v1'
@@ -77,7 +77,7 @@ def projection(p):
          'family_scope': 'paper_level_design', 'family_scope_label': 'WHOLE-PAPER DESIGN',
          'source_commit': SOURCE_COMMIT, 'source_archive_sha256': TASK_ARCHIVE_SHA256, 'asset_archive_sha256': ASSET_ARCHIVE_SHA256,
          'source_folder': folder, 'source_link_mode': 'repository_relative_frozen_local_snapshot',
-         'source_publication': 'Archive and per-file hashes identify provenance; remote publication is not asserted by these identifiers. The repository commit establishes publication status.',
+         'source_publication': f'Current source revision {SOURCE_COMMIT} and per-file hashes identify this projection. The two archive hashes identify the historical baseline.',
          'status': BOUNDARY + ' ' + WARNINGS, 'source_warnings': WARNINGS,
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': operations, 'routes': [], 'evidence': {e['id']: clone(e) for e in docs['source_facts.json']['facts']},

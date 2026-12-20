@@ -2231,14 +2231,12 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 
 ### Immutable source JSON
 
-- [EXPORT_ALLOWLIST.json](../../../tasks/scattering_operations_v2/EXPORT_ALLOWLIST.json)
-- [STATUS.json](../../../tasks/scattering_operations_v2/STATUS.json)
-- [VERIFICATION.json](../../../tasks/scattering_operations_v2/VERIFICATION.json)
 - [agent_visible.json](../../../tasks/scattering_operations_v2/agent_visible.json)
 - [branches.json](../../../tasks/scattering_operations_v2/branches.json)
 - [controls_and_repeats.json](../../../tasks/scattering_operations_v2/controls_and_repeats.json)
 - [coverage_map.json](../../../tasks/scattering_operations_v2/coverage_map.json)
 - [evaluator_reference.json](../../../tasks/scattering_operations_v2/evaluator_reference.json)
+- [EXPORT_ALLOWLIST.json](../../../tasks/scattering_operations_v2/EXPORT_ALLOWLIST.json)
 - [failure_contract.json](../../../tasks/scattering_operations_v2/failure_contract.json)
 - [lineage_contract.json](../../../tasks/scattering_operations_v2/lineage_contract.json)
 - [material_and_sample_dependencies.json](../../../tasks/scattering_operations_v2/material_and_sample_dependencies.json)
@@ -2256,12 +2254,14 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 - [source_table_inventory.json](../../../tasks/scattering_operations_v2/source_table_inventory.json)
 - [source_update_status.json](../../../tasks/scattering_operations_v2/source_update_status.json)
 - [station_contracts.json](../../../tasks/scattering_operations_v2/station_contracts.json)
+- [STATUS.json](../../../tasks/scattering_operations_v2/STATUS.json)
 - [unknowns.json](../../../tasks/scattering_operations_v2/unknowns.json)
+- [VERIFICATION.json](../../../tasks/scattering_operations_v2/VERIFICATION.json)
 - [workflow.json](../../../tasks/scattering_operations_v2/workflow.json)
-- [static_assets/DELIVERABLE_MANIFEST.json](../../../assets/scattering_scene_assets_v1/DELIVERABLE_MANIFEST.json)
-- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/scattering_scene_assets_v1/EXPORT_ALLOWLIST.json)
 - [static_assets/asset_binding_contract.json](../../../assets/scattering_scene_assets_v1/asset_binding_contract.json)
 - [static_assets/blender_validation.json](../../../assets/scattering_scene_assets_v1/blender_validation.json)
+- [static_assets/DELIVERABLE_MANIFEST.json](../../../assets/scattering_scene_assets_v1/DELIVERABLE_MANIFEST.json)
+- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/scattering_scene_assets_v1/EXPORT_ALLOWLIST.json)
 - [static_assets/guard_test_results.json](../../../assets/scattering_scene_assets_v1/guard_test_results.json)
 - [static_assets/independent_guard_probe_results.json](../../../assets/scattering_scene_assets_v1/independent_guard_probe_results.json)
 - [static_assets/independent_review.json](../../../assets/scattering_scene_assets_v1/independent_review.json)
@@ -2272,4 +2272,4 @@ Original editable static scene and rendered illustrations only. Geometry, anchor
 - [static_assets/scene_core_manifest.json](../../../assets/scattering_scene_assets_v1/scene_core_manifest.json)
 - [static_assets/scene_manifest.json](../../../assets/scattering_scene_assets_v1/scene_manifest.json)
 
-Source links are repository-relative. The recorded archive SHA-256 and file hashes do not assert remote publication.
+Source links are repository-relative. Current source revision bd55c7c5825b51fb60cc609455b17ad8e2471e93 and per-file hashes identify this projection. The two archive hashes identify the historical baseline.

@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 from paired_adapters import clone, read, context_key, contract, absent
 
 PACKAGES = {'frictional': 'frictional_operations_v2'}
-SOURCE_COMMIT = None
+SOURCE_COMMIT = '663cd59e297b7a353dbaac8b8b37529b35cf1c10'
 TASK_ARCHIVE_SHA256 = '5de7cb60d93d5bacf5323b80df57c699b35a4e26ea0e6e0a285b69fd90370b7f'
 ASSET_ARCHIVE_SHA256 = '625f08857d9c32babeb91214a5a9c44258a98625446eec3f82b8f9d45d1570a0'
 ASSET_PACKAGE = 'frictional_scene_assets_v1'
@@ -76,7 +76,7 @@ def projection(p):
          'family_scope': 'paper_level_design', 'family_scope_label': 'WHOLE-PAPER DESIGN',
          'source_commit': SOURCE_COMMIT, 'source_archive_sha256': TASK_ARCHIVE_SHA256, 'asset_archive_sha256': ASSET_ARCHIVE_SHA256,
          'source_folder': folder, 'source_link_mode': 'repository_relative_frozen_local_snapshot',
-         'source_publication': 'Archive and per-file hashes identify provenance; remote publication is not asserted by these identifiers. The repository commit establishes publication status.',
+         'source_publication': f'Current source revision {SOURCE_COMMIT} and per-file hashes identify this projection. The two archive hashes identify the historical baseline.',
          'status': BOUNDARY + ' ' + WARNINGS, 'source_warnings': WARNINGS,
          'visibility': 'author_evaluator_reference_only', 'actor_projection_implemented': False,
          'operations': operations, 'routes': [], 'evidence': {e['id']: clone(e) for e in docs['source_facts.json']['facts']},

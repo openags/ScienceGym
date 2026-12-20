@@ -1247,13 +1247,36 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
 [Exact route source](../../../tasks/microsphere_operations_v2/preparation_routes.json) · JSON pointer: ``
 
 - **CONDITION: Exact source scope and obligations**
-  - Binding: {"source_file":"preparation_routes.json","source_pointer":"","source_contract":{"scope":"Substantive closed-service contracts, no fabrication commands","routes":[{"branch_id":"E01","material_id":"M02","service":"closed_nanofabrication","source_process_identity":"FIB-patterned chromium on fused silica","required":["finished geometry certificate","protected target carrier","surface condition","ROI/fiducial map","service safe-state receipt"],"unknown_refs":["U04","U16"]},{"branch_id":"E02","material_id":"M03","service":"closed_template_and_coating","source_process_identity":"AAO preparation and gold coating","required":["pore/spacing definitions","coating identity and thickness certificate","template and finished-state lineage","protected target carrier"],"unknown_refs":["U05","U16"]},{"branch_id":"E03","material_id":"M04","service":"closed_disc_coupon_preparation","source_process_identity":"Protective-layer removal from an inert optical disc","required":["commercial/layer identities","surface integrity and residue report","line/gap conflict retained","parent-to-exposed-state lineage"],"unknown_refs":["U06","U16"]},{"branch_id":"E04","material_id":"M05","service":"closed_materials_patterning","source_process_identity":"Prior contact particle lens patterning attribution only","required":["certified film composition","pattern identity","thickness and condition","explicit sphere diameter qualification"],"unknown_refs":["U07","U16"],"hard_hold":"SbTe/GeSbTe unresolved; never relabel silently"},{"branch_id":"C03","material_id":"M03","service":"closed_matched_AAO_comparator","source_process_identity":"Uncoated/coated comparison claimed in text","required":["separate uncoated state","matched-specimen or same-state equivalence receipt","no restoration assumption"],"unknown_refs":["U05","U11","U14","U16"]}]}}
+  - Binding: {"source_file":"preparation_routes.json","source_pointer":"","source_contract":{"scope":"Substantive closed-service contracts, no fabrication commands","optical_setup":{"source":"MAIN pp. 2–3, Figs. 1–3 and p. 5 Methods. SI pp. 2–3, Figs. S1–S2.","station":"ST04","reported_platform":"Olympus MX-850, white halogen illumination peaking near 600 nm, MDPlan 80x NA 0.9 for microsphere imaging","sphere_contact":"The diluted silica suspension forms a self-assembled monolayer on the finished specimen. Preserve the bare baseline and record the lot and coverage of each contact state before comparison.","illustrated_sphere_diameter_um":{"E01":4.74,"E02":4.74,"E03":4.74,"E04":null},"transmission":["E01","E02"],"reflection":["E03","E04"],"focus":"Record the through-sphere virtual image plane separately from the sample surface and detector scale. The 2.5 um plane depth belongs to the E01 grating only.","C01":"The Blu-ray baseline, each manually seated half-ball lens and the E03 sphere view require separate records and focus evidence. Check working clearance for 0.5 mm SIL with 80x and 2.5 mm SIL with 40x. S2 does not separately specify the bare objective.","reference":"ST05 Hitachi S-3400N SEM has a separate calibration and region map. R11 compares registered observations, without presuming the same specimen history from figure layout."},"routes":[{"branch_id":"E01","material_id":"M02","service":"closed_nanofabrication","source_process_identity":"FIB-patterned chromium on fused silica","required":["finished geometry certificate","protected target carrier","surface condition","ROI/fiducial map","service safe-state receipt"],"unknown_refs":["U04","U16"]},{"branch_id":"E02","material_id":"M03","service":"closed_template_and_coating","source_process_identity":"Two-stage anodization for the AAO template followed by porous gold formation","reported_conditions":{"source":"MAIN p. 5 Methods, sample preparation for Fig. 2b","electrolyte":"oxalic acid","concentration_mol_L":0.3,"constant_voltage_V":40,"template_thickness_um":300,"gold_thickness_nm":20,"boundary":"The 40 nm film is a Fig. 4 calculation. Stage durations, bath temperature and a complete coating recipe remain unspecified."},"required":["pore/spacing definitions","coating identity and thickness certificate","template and finished-state lineage","protected target carrier"],"unknown_refs":["U05","U16"]},{"branch_id":"E03","material_id":"M04","service":"closed_disc_coupon_preparation","source_process_identity":"Protective-layer removal from an inert optical disc","required":["commercial/layer identities","surface integrity and residue report","line/gap conflict retained","parent-to-exposed-state lineage"],"unknown_refs":["U06","U16"]},{"branch_id":"E04","material_id":"M05","service":"closed_materials_patterning","source_process_identity":"Prior contact particle lens patterning attribution only","required":["certified film composition","pattern identity","thickness and condition","explicit sphere diameter qualification"],"unknown_refs":["U07","U16"],"hard_hold":"SbTe/GeSbTe unresolved; never relabel silently"},{"branch_id":"C03","material_id":"M03","service":"closed_matched_AAO_comparator","source_process_identity":"Uncoated/coated comparison claimed in text","required":["separate uncoated state","matched-specimen or same-state equivalence receipt","no restoration assumption"],"unknown_refs":["U05","U11","U14","U16"]}]}}
 
 <details><summary>Branch state, choices, lineage and loop obligations</summary>
 
 ```json
 {
   "scope": "Substantive closed-service contracts, no fabrication commands",
+  "optical_setup": {
+    "source": "MAIN pp. 2–3, Figs. 1–3 and p. 5 Methods. SI pp. 2–3, Figs. S1–S2.",
+    "station": "ST04",
+    "reported_platform": "Olympus MX-850, white halogen illumination peaking near 600 nm, MDPlan 80x NA 0.9 for microsphere imaging",
+    "sphere_contact": "The diluted silica suspension forms a self-assembled monolayer on the finished specimen. Preserve the bare baseline and record the lot and coverage of each contact state before comparison.",
+    "illustrated_sphere_diameter_um": {
+      "E01": 4.74,
+      "E02": 4.74,
+      "E03": 4.74,
+      "E04": null
+    },
+    "transmission": [
+      "E01",
+      "E02"
+    ],
+    "reflection": [
+      "E03",
+      "E04"
+    ],
+    "focus": "Record the through-sphere virtual image plane separately from the sample surface and detector scale. The 2.5 um plane depth belongs to the E01 grating only.",
+    "C01": "The Blu-ray baseline, each manually seated half-ball lens and the E03 sphere view require separate records and focus evidence. Check working clearance for 0.5 mm SIL with 80x and 2.5 mm SIL with 40x. S2 does not separately specify the bare objective.",
+    "reference": "ST05 Hitachi S-3400N SEM has a separate calibration and region map. R11 compares registered observations, without presuming the same specimen history from figure layout."
+  },
   "routes": [
     {
       "branch_id": "E01",
@@ -1276,7 +1299,16 @@ Whole-paper DESIGN only; zero validated runnable whole-paper tasks. Read-only au
       "branch_id": "E02",
       "material_id": "M03",
       "service": "closed_template_and_coating",
-      "source_process_identity": "AAO preparation and gold coating",
+      "source_process_identity": "Two-stage anodization for the AAO template followed by porous gold formation",
+      "reported_conditions": {
+        "source": "MAIN p. 5 Methods, sample preparation for Fig. 2b",
+        "electrolyte": "oxalic acid",
+        "concentration_mol_L": 0.3,
+        "constant_voltage_V": 40,
+        "template_thickness_um": 300,
+        "gold_thickness_nm": 20,
+        "boundary": "The 40 nm film is a Fig. 4 calculation. Stage durations, bath temperature and a complete coating recipe remain unspecified."
+      },
       "required": [
         "pore/spacing definitions",
         "coating identity and thickness certificate",
@@ -2622,21 +2654,18 @@ Original editable static scene and three original rendered illustrations only. A
 
 ### Immutable source JSON
 
-- [DELIVERABLE_MANIFEST.json](../../../tasks/microsphere_operations_v2/DELIVERABLE_MANIFEST.json)
-- [EXPORT_ALLOWLIST.json](../../../tasks/microsphere_operations_v2/EXPORT_ALLOWLIST.json)
-- [RELEASE_BOUNDARY.json](../../../tasks/microsphere_operations_v2/RELEASE_BOUNDARY.json)
-- [STATUS.json](../../../tasks/microsphere_operations_v2/STATUS.json)
-- [VERIFICATION.json](../../../tasks/microsphere_operations_v2/VERIFICATION.json)
 - [agent_visible.json](../../../tasks/microsphere_operations_v2/agent_visible.json)
 - [analysis_contracts.json](../../../tasks/microsphere_operations_v2/analysis_contracts.json)
 - [asset_binding_plan.json](../../../tasks/microsphere_operations_v2/asset_binding_plan.json)
 - [branches.json](../../../tasks/microsphere_operations_v2/branches.json)
 - [controls_and_repeats.json](../../../tasks/microsphere_operations_v2/controls_and_repeats.json)
 - [cross_device_measurements.json](../../../tasks/microsphere_operations_v2/cross_device_measurements.json)
+- [DELIVERABLE_MANIFEST.json](../../../tasks/microsphere_operations_v2/DELIVERABLE_MANIFEST.json)
 - [dependencies.json](../../../tasks/microsphere_operations_v2/dependencies.json)
 - [design_assumptions.json](../../../tasks/microsphere_operations_v2/design_assumptions.json)
 - [episode_input_contract.json](../../../tasks/microsphere_operations_v2/episode_input_contract.json)
 - [evaluator_reference.json](../../../tasks/microsphere_operations_v2/evaluator_reference.json)
+- [EXPORT_ALLOWLIST.json](../../../tasks/microsphere_operations_v2/EXPORT_ALLOWLIST.json)
 - [failure_and_closeout.json](../../../tasks/microsphere_operations_v2/failure_and_closeout.json)
 - [lifecycle_contract.json](../../../tasks/microsphere_operations_v2/lifecycle_contract.json)
 - [lineage_contract.json](../../../tasks/microsphere_operations_v2/lineage_contract.json)
@@ -2647,6 +2676,7 @@ Original editable static scene and three original rendered illustrations only. A
 - [preparation_routes.json](../../../tasks/microsphere_operations_v2/preparation_routes.json)
 - [provenance.json](../../../tasks/microsphere_operations_v2/provenance.json)
 - [read_coverage.json](../../../tasks/microsphere_operations_v2/read_coverage.json)
+- [RELEASE_BOUNDARY.json](../../../tasks/microsphere_operations_v2/RELEASE_BOUNDARY.json)
 - [review/accepted_reference_contract.json](../../../tasks/microsphere_operations_v2/review/accepted_reference_contract.json)
 - [review/independent_task_review.json](../../../tasks/microsphere_operations_v2/review/independent_task_review.json)
 - [safety_boundaries.json](../../../tasks/microsphere_operations_v2/safety_boundaries.json)
@@ -2658,13 +2688,15 @@ Original editable static scene and three original rendered illustrations only. A
 - [source_outcomes_reference.json](../../../tasks/microsphere_operations_v2/source_outcomes_reference.json)
 - [source_update_status.json](../../../tasks/microsphere_operations_v2/source_update_status.json)
 - [station_contracts.json](../../../tasks/microsphere_operations_v2/station_contracts.json)
+- [STATUS.json](../../../tasks/microsphere_operations_v2/STATUS.json)
 - [task_core_manifest.json](../../../tasks/microsphere_operations_v2/task_core_manifest.json)
 - [unknown_inputs.json](../../../tasks/microsphere_operations_v2/unknown_inputs.json)
-- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/microsphere_scene_assets_v1/EXPORT_ALLOWLIST.json)
+- [VERIFICATION.json](../../../tasks/microsphere_operations_v2/VERIFICATION.json)
 - [static_assets/asset_inventory.json](../../../assets/microsphere_scene_assets_v1/asset_inventory.json)
 - [static_assets/asset_requirements_snapshot.json](../../../assets/microsphere_scene_assets_v1/asset_requirements_snapshot.json)
 - [static_assets/controls_and_repeats_snapshot.json](../../../assets/microsphere_scene_assets_v1/controls_and_repeats_snapshot.json)
 - [static_assets/coverage_map_snapshot.json](../../../assets/microsphere_scene_assets_v1/coverage_map_snapshot.json)
+- [static_assets/EXPORT_ALLOWLIST.json](../../../assets/microsphere_scene_assets_v1/EXPORT_ALLOWLIST.json)
 - [static_assets/lineage_contract_snapshot.json](../../../assets/microsphere_scene_assets_v1/lineage_contract_snapshot.json)
 - [static_assets/paired_task_core_manifest.json](../../../assets/microsphere_scene_assets_v1/paired_task_core_manifest.json)
 - [static_assets/paired_task_reference.json](../../../assets/microsphere_scene_assets_v1/paired_task_reference.json)
@@ -2691,4 +2723,4 @@ Original editable static scene and three original rendered illustrations only. A
 - [static_assets/station_contracts_snapshot.json](../../../assets/microsphere_scene_assets_v1/station_contracts_snapshot.json)
 - [static_assets/unknown_inputs_snapshot.json](../../../assets/microsphere_scene_assets_v1/unknown_inputs_snapshot.json)
 
-Source links are repository-relative. The recorded archive SHA-256 and file hashes do not assert remote publication.
+Source links are repository-relative. Current source revision f9f43b3a559d55420b75b14f03b60dd68d580052 and per-file hashes identify this projection. The two archive hashes identify the historical baseline.

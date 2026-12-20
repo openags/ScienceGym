@@ -14,6 +14,27 @@ def get(key):
 def ids(nodes):return [n['id'] for n,d in builder.walk(nodes) if n['type']=='op']
 
 class BundleTests(unittest.TestCase):
+ def test_paired_source_stays_with_its_instrument_package(self):
+  for key in ('frictional','scattering'):
+   package=builder.PAIRED_ASSET_PACKAGES[key]
+   path=f'assets/{package}/scene_manifest.json'
+   entry={'repository_path':path,'url':'../../'+path}
+   name='static_assets/scene_manifest.json'
+   self.assertEqual(builder.paired_asset_path(key,name,entry),(path,ROOT.parents[1]/path))
+   for bad in ('../unrelated.json','/absolute.json','..\\other.json'):
+    outside=f'assets/{package}/'+bad
+    with self.assertRaises(ValueError):
+     builder.paired_asset_path(key,'static_assets/'+bad,{'repository_path':outside,'url':'../../'+outside})
+   with self.assertRaises(ValueError):
+    builder.paired_asset_path(key,name,dict(entry,repository_path='assets/other/scene_manifest.json'))
+ def test_paired_revision_rejects_changed_local_json(self):
+  from unittest.mock import patch
+  path='assets/scattering_scene_assets_v1/scene_manifest.json'
+  local=ROOT.parents[1]/path
+  with patch.object(builder.subprocess,'check_output',return_value=b'{}') as fetch:
+   with self.assertRaisesRegex(ValueError,path):
+    builder.published_sha(['git'],'version',path,local)
+   fetch.assert_called_once_with(['git','cat-file','blob','version:'+path])
  def test_forty_four_families(self):self.assertEqual(len(list((ROOT/'data').glob('*.json'))),44)
  def test_all_operation_references_resolve(self):
   for key in builder.ADAPTERS:

@@ -1,9 +1,9 @@
-"""Independent, byte-pinned frictional viewer audit against supplied release ZIPs.
+"""Independent frictional viewer audit against the baseline and its pinned revision.
 
 No adapter, generator, package validator, or projection helper is imported.
 The companion oracle was extracted directly from the two immutable release
-ZIPs and each member checked against this checkout. Portable runs retain all
-member, byte, and SHA-256 pins. Hostile projections are serialized in memory.
+ZIPs. Only the listed revision files use new byte and SHA-256 pins in the checkout.
+Historical ZIPs retain their original checks. Hostile projections are serialized in memory.
 These tests check faithful static inspection, not real hardware, scientific
 replication, receipt authentication, source rereading, or pressure qualification.
 """
@@ -21,6 +21,21 @@ ROOT = Path(os.environ.get('SCIENCEGYM_ROOT', str(HERE.parents[2]))).resolve()
 VIEW = ROOT / 'viewer/task_explorer_v1'
 ORACLE = json.loads((HERE / 'frictional_frozen_oracle.json').read_text())
 PACKAGES = ORACLE['packages']
+REVISION = '663cd59e297b7a353dbaac8b8b37529b35cf1c10'
+REVISION_FILES = {
+    ('asset', 'MANIFEST.sha256'): (5038, 'd53132beae180ae7ee53cd81efe6e0f8086141979380766b6de823f4fa0a294e'),
+    ('asset', 'paired_task_core_manifest.json'): (7029, '91bcb93225d6285215a678146c902370d87b3eb1ce306b6e6c501279fd8441b6'),
+    ('asset', 'paired_task_reference.json'): (651, 'fe5caa63132a56737b7fd721b7b6a452f3484fd312ca79c34958ac9d32793fd6'),
+    ('task', 'DELIVERABLE_MANIFEST.json'): (8569, '5406e6ee5cd4f5f065bf34843c0ef95fb013295560fd9833754f01e2ddd2f09a'),
+    ('task', 'VERIFICATION.json'): (1273, 'ffc37e7addde5dbddd519938f1dbaf61efb0711a9089a5b7e27766ff5ec62c30'),
+    ('task', 'analysis_contracts.json'): (2083, '09b0b41359959ff58aca412eaeea5fd008ee5e37c63e274811190f829c389b83'),
+    ('task', 'asset_binding_plan.json'): (15076, 'e17724c184b3510b5afcbd0baa8c0ab13406b60f76ea1b2e87ffbfc5b9e357d0'),
+    ('task', 'contract.py'): (31599, 'c0e7a7e460655d35bc5aa328739c1b3997a931e3719a4f6f11ba90821b3b9a89'),
+    ('task', 'operations.json'): (14428, 'd2b0a6de3cab6ecc71ac38d85e0c7bbe3e8a9f77a1cd5607ea57cf7e6dbc0eeb'),
+    ('task', 'task_core_manifest.json'): (7029, '91bcb93225d6285215a678146c902370d87b3eb1ce306b6e6c501279fd8441b6'),
+    ('task', 'tests/fixtures.py'): (9610, '78d2ea537a426b0e94ba778acfc9ef9a46186f4ffa038a2ee63f4135760859ca'),
+    ('task', 'tests/test_contract.py'): (9328, 'cedb44ba8cb3feb9d6cfe6d4e172f9e30d773c64b748f4cd1436258b117eaf65'),
+}
 OP_IDS = [f'R{i:02}' for i in range(1, 13)]
 BRANCH_IDS = [f'B{i:02}' for i in range(1, 10)]
 ALIASES = {'evaluator_reference.json': 'acceptance', 'lineage_contract.json': 'lineage'}
@@ -98,18 +113,20 @@ def get_route(family, route_id):
 
 def audit_raw(raw):
     assert set(raw) == set(PACKAGES)
+    assert all(name in PACKAGES[kind]['files'] for kind, name in REVISION_FILES)
     for kind, package in PACKAGES.items():
         assert set(raw[kind]) == set(package['files']), kind + ' exact member set'
         for name, expected in package['files'].items():
             value = raw[kind][name]
-            assert len(value) == expected['bytes'], kind + '/' + name + ' bytes'
-            assert digest(value) == expected['sha256'], kind + '/' + name + ' SHA256'
+            size, sha = REVISION_FILES.get((kind, name), (expected['bytes'], expected['sha256']))
+            assert len(value) == size, kind + '/' + name + ' bytes'
+            assert digest(value) == sha, kind + '/' + name + ' SHA256'
     return True
 
 
 def audit_core_bindings(task, assets, raw):
     tc, ac = task['task_core_manifest.json'], assets['scene_core_manifest.json']
-    assert tc['core_sha256'] == '53b34fa314bd5af659f60eb1265edbca2f3c813a60843248d96e989b1f6dee2c'
+    assert tc['core_sha256'] == '9bc5ffa865a0f2fe013b88ab93722d460c11d7b6c3598ea25875396b0adc731b'
     assert ac['core_sha256'] == '8e3174e17fbd5567e971b3eb19ad3aaf598fb959e7318e428e4c014b11ce756b'
     for kind, core, count in [('task', tc, 42), ('asset', ac, 36)]:
         assert core['core_sha256'] == canonical_digest(core['files'])
@@ -241,12 +258,12 @@ def audit(family, task, assets, raw):
     assert family['title'] == task['provenance.json']['paper']['title']
     assert family['doi'] == '10.1038/ncomms1289'
     assert family['visibility'] == 'author_evaluator_reference_only' and family['actor_projection_implemented'] is False
-    assert family['source_commit'] is None
+    assert family['source_commit'] == REVISION
     assert family['source_archive_sha256'] == PACKAGES['task']['archive_sha256']
     assert family['asset_archive_sha256'] == PACKAGES['asset']['archive_sha256']
     assert family['source_folder'] == '../../tasks/frictional_operations_v2/'
     assert family['source_link_mode'] == 'repository_relative_frozen_local_snapshot'
-    assert 'remote publication is not asserted' in family['source_publication']
+    assert REVISION in family['source_publication'] and 'historical baseline' in family['source_publication']
     assert family['default_route'] == 'HOLD_QUALIFICATION' and 'metadata-only' in family['default_route_basis']
     ops = task['operations.json']['operations']
     assert [op['id'] for op in family['operations']] == OP_IDS
@@ -395,8 +412,10 @@ class FrozenFrictionalOracle(unittest.TestCase):
                 self.assertEqual(len(names), len(set(names)))
                 self.assertEqual(len(names), p['archive_members'])
                 self.assertEqual(set(names), {p['archive_prefix'] + n for n in p['files']})
-                for name, value in self.raw[kind].items():
-                    self.assertEqual(z.read(p['archive_prefix'] + name), value)
+                for name, expected in p['files'].items():
+                    original = z.read(p['archive_prefix'] + name)
+                    self.assertEqual(len(original), expected['bytes'])
+                    self.assertEqual(digest(original), expected['sha256'])
 
     def test_03_reciprocal_cores_and_binding_bijections(self):
         self.assertTrue(audit_core_bindings(self.task, self.assets, self.raw))
