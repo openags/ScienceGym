@@ -7,7 +7,10 @@ import hashlib
 import json
 
 ACOUSTIC_COMMIT = '162905c0aeebd6da5eb9794df118458c24bb7d63'
-ACOUSTIC_REVISIONS = {'edge': '51bab8f820372cf997c7ed4b77b5a34edbb3c8de'}
+ACOUSTIC_REVISIONS = {
+    'edge': '51bab8f820372cf997c7ed4b77b5a34edbb3c8de',
+    'wavefront': '8fcbef5e3963f3e3ad804d526a26d3fd8cd32f4a',
+}
 
 def source_commit(key):
     return ACOUSTIC_REVISIONS.get(key, ACOUSTIC_COMMIT)
