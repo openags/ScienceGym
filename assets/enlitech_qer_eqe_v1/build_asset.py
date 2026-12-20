@@ -1,8 +1,9 @@
-"""Enli Technology QE-R. Closed shell and static sample access geometry in metres."""
+"""Enli Technology QE-R with passive front door and free glass coupon, in metres."""
 from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -21,7 +22,7 @@ for d in (GEOM_DIR, EVIDENCE_DIR, HUB_EXPORT_DIR):
 
 NORM_SCALE=1.
 Z_BOTTOM=0
-HINGES={"door":[0.295,-0.291,0.154]}
+HINGES={"door":[0.295,-0.291,0.154],"sample":[.054,0,.105]}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -443,22 +444,33 @@ B("upper module",(0,0,456),(600,600,302),case,b=6)
 B("base",(0,5,16),(600,590,16),case)
 B("back",(0,288,164),(598,24,281),case)
 for i in (-1,1):
-    B("side",(289*i,6,164),(22,576,281),case)
+    B("side",(289*i,7,164),(22,574,281),case)
     for j in (-1,1):
-        C("foot",(i*264,j*249,4),14,8,black)
+        C("foot",(i*264,j*249,4),14,8,black,contact=True)
     B("upper slot",(0,192*i,606),(119,28,2),black,b=1,contact=False)
     C("side fitting",(297*i,67,469),40,6,black,g,A)
 L("QE-R",(0,-299.84,461),61,white)
 # Right hand pivot is an inference from the recessed pull on the left.
-B("access",(0,-290,164),(596,18,278),case,h,b=4)
-B("handle recess",(-233,-299,162),(32,2,78),black,h)
-B("pull",(-238,-299,162),(6,2,56),dark,h)
+# The inset grip needs a real opening in the door skin.
+B("access right",(40.5,-290,164),(515,18,278),case,h)
+B("access left",(-273.5,-290,164),(49,18,278),case,h)
+B("access lower",(-233,-290,74),(32,18,98),case,h)
+B("access upper",(-233,-290,252),(32,18,102),case,h)
+B("handle recess",(-233,-282,162),(32,2,78),black,h)
+B("pull",(-238,-297,162),(6,6,78),dark,h)
 # Lower stage and adjacent reference position from the QE-R system diagram.
 B("stage",(0,0,54),(351,238,60),dark)
 B("carrier",(0,0,89),(334,209,10),brushed)
-B("reference",(-92,0,98),(74,75,8),black,b=1,contact=False)
-B("seat",(54,0,99),(97,95,10),panel)
-B("test cell",(54,0,105),(45,45,2),blue,t)
+B("reference",(-92,0,98),(74,75,8),black)
+# Multifunction fixture pictured on p.2 of the 2019 Enli brochure.
+# Terminals parked clear of the specimen. No inferred clamp or probe motion.
+B("seat",(54,0,99),(132,108,10),panel)
+for i in (-1,1):
+    for j in (-1,1):
+        C("corner",(54+57*i,45*j,110),4,12,black,contact=True)
+    B("probe block",(54+48*i,14*i,110),(20,16,12),black)
+    B("probe tip",(54+36*i,14*i,114),(4,14,2),brushed,b=.2)
+B("test cell",(54,0,105),(45,45,2),blue,t,b=.1)
 
 # 8. EXPORT COMPACT GLB + NORMALIZED Z-UP MUJOCO OBJs + ARTICULATION.JSON
 # ===========================================================================
@@ -577,8 +589,51 @@ for name,objs in parts.items():
 
 
 
+def export_operation_model():
+    def vec(p):
+        return " ".join(f"{v:.10g}" for v in p)
+    root=ET.Element("mujoco",model="enlitech_qer")
+    node=ET.SubElement
+    node(root,"compiler",angle="radian")
+    node(root,"option",timestep=".0001",integrator="implicitfast",cone="elliptic")
+    assets=node(root,"asset")
+    world=node(root,"worldbody")
+    housing=node(world,"body",name="housing")
+    door=node(housing,"body",name="door",pos=vec(HINGES[h]))
+    node(door,"joint",name="door_angle",axis="0 0 1",type="hinge",limited="true",
+         range=vec((0,math.radians(102))),damping=".25",frictionloss=".08")
+    node(door,"inertial",pos="-.295 .001 .010",mass="2",diaginertia=".013 .072 .0593")
+    sample=node(world,"body",name="test_cell",pos=vec(HINGES[t]))
+    node(sample,"freejoint",name="cell_free")
+    for key,body in ((g,housing),(h,door),(t,sample)):
+        for part in submeshes[key]:
+            path=Path(part["obj"])
+            node(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            node(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                 contype="0",conaffinity="0",density="0",group="2")
+        for i,b in enumerate(contacts[key]):
+            label=b["name"].replace(" ","_")
+            if label in ("foot","corner","probe_block","probe_tip","side"):
+                label+=f"_{i}"
+            size=b["half_size"]
+            cylinder=b["name"] in ("foot","corner")
+            node(body,"geom",name=label,type="cylinder" if cylinder else "box",pos=vec(b["pos"]),
+                 size=vec((size[0],size[2]) if cylinder else size),group="3",rgba="0 0 0 0",
+                 density="2500" if key==t else "0",friction=".5 .002 .0001",
+                 solref=".002 1",solimp=".99 .99 .0001")
+    for body,name,pos in ((housing,"seat_top",(.054,0,.104)),(housing,"entry",(.054,-.3,.164)),
+                          (door,"door_pull",(-.533,-.006,.008)),(sample,"cell_center",(0,0,0))):
+        node(body,"site",name=name,pos=vec(pos),size=".001",group="4",rgba="0 0 0 0")
+    path=HUB_EXPORT_DIR/"ipce_eqe_system.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,passive=True,lid_joint="door_angle",handle_sites=["door_pull"],
+                sample_port_local_m=[.054,0,.104],entry_site="entry",support_site="seat_top",
+                sample_joint="cell_free",scope="Front access and gravity-supported coupon. Contact heads parked.")
+
+
 contract={
-    "schema":"sciencegym.enlitech_qer_eqe.geometry_study.v1","device_type":"ipce_eqe_system",
+    "schema":"sciencegym.articulated_instrument.v1","device_type":"ipce_eqe_system",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "real_dimensions_m":[0.6,0.6,0.607],
     "dimension_scope":"QE-R dark box alone. Manufacturer dimensions listed as 600 x 600 x 607 mm.",
@@ -586,7 +641,10 @@ contract={
     "motions":{"door":{"origin_m":[0.295,-0.291,0.154],"rotation_deg":[0,0,102],"translation_m":[0,0,0]}},
     "manual_source":"assets/enlitech_qer_eqe_v1/equipment_research.json",
     "submeshes_by_group":submeshes,"collision_boxes_by_group_local":contacts,
-    "registration_status":"geometry_study_only_do_not_deploy"}
+    "bottom_z_local_m":0,"front_axis":[0,-1,0],"up_axis":[0,0,1],
+    "sample_port_local_m":[.054,0,.104],"static_submeshes":submeshes[g],
+    "operation_model":export_operation_model(),
+    "registration_status":"isolated_manual_loading_model"}
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
 # ===========================================================================

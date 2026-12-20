@@ -4,8 +4,8 @@
   "device_type": "tem_microscope",
   "commercial_model": "Thermo Scientific Talos F200X G2",
   "manufacturer": "Thermo Fisher Scientific",
-  "configuration": "Floor-standing G2 enclosure with on-system touchscreen and single-tilt holder interface. External workstation, service equipment and removable holder excluded.",
-  "verification_status": "Image-based dimensional estimates. No calibrated factory drawing or mechanical test.",
+  "configuration": "Floor-standing G2 enclosure, on-system display and passive entry. No removable holder, workstation or imaging systems.",
+  "verification_status": "Illustrative floor-mounted enclosure. The passive acoustic door and straight entrance are simulation geometry, without factory calibration.",
   "official_specifications": {
     "control": "Smart Enclosure touchscreen and separate workstation with TEM UI and Velox.",
     "loading": "Acoustic door before the stage, white circular entry and alignment marks. Shaft insertion, evacuation and rotation are distinct from opening the sound-dampening door."
@@ -25,10 +25,19 @@
     "bore_diameter_m": 0.02,
     "blind_depth_m": 0.221,
     "door": "Assumed left pivot about -Z through 90 degrees. Actual hinge, pull point and travel unknown.",
-    "control": "Illustrative static OSD state based on McGill Fig. 4. No physical acquisition button bank. Service latches are visual only."
+    "control": "Illustrative static OSD state based on McGill Fig. 4. No physical acquisition button bank. Service latches are visual only.",
+    "door_mass_kg": 9,
+    "door_principal_inertia_kg_m2": [
+      0.31,
+      0.85,
+      0.55
+    ],
+    "damping_Nm_s_rad": 0.85,
+    "friction_loss_Nm": 0.35,
+    "entry": "Straight 24-sided clearance bore. Assumed circular envelope only. A 14 mm test gauge is an external fixture, not the dimensions or shape of a Talos holder."
   },
   "untested": [
-    "Calibrated envelope, door mechanism, hinge torque and clearances",
+    "Factory dimensions, hinge side, force calibration and real holder clearance. A straight gauge cannot check indexing, seating or pumping.",
     "Holder geometry, indexing and seal contact, insertion and withdrawal force, seating, valve interlocks and pumping",
     "Touch inputs, UI transitions, imaging controls and software"
   ],
@@ -55,7 +64,7 @@
     },
     {
       "url": "https://www.mcgill.ca/femr/files/femr/talos_f200x_sop_1.pdf",
-      "evidence": "McGill explicitly identified G2 instructions, PDF p.2. Access door."
+      "evidence": "McGill G2 operating instructions, p.2. Straight insertion, evacuation, rotation and final travel are distinct operations. No hardware control is inferred."
     }
   ]
 }

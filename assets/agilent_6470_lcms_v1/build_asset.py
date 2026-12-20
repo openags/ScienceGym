@@ -1,11 +1,12 @@
 """Agilent 6470B LC/TQ with an AJS source, no integrated autosampler.
 Dimensions follow a documented interpretation of conflicting axis labels.
-The source pivot is a static service-access study. No ion optics or fluid model.
+Passive service hinge, latch already released. No ion optics or fluid model.
 """
 from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -372,14 +373,14 @@ def make_cbox(name: str, x0: float, x1: float, y0: float, y1: float, z0: float, 
     return {
         "name": name,
         "pos": [
-            round((x0 + x1) * 0.5 * NORM_SCALE, 4),
-            round((y0 + y1) * 0.5 * NORM_SCALE, 4),
-            round((z0 + z1) * 0.5 * NORM_SCALE, 4),
+            round((x0 + x1) * 0.5 * NORM_SCALE, 6),
+            round((y0 + y1) * 0.5 * NORM_SCALE, 6),
+            round((z0 + z1) * 0.5 * NORM_SCALE, 6),
         ],
         "half_size": [
-            round((x1 - x0) * 0.5 * NORM_SCALE, 4),
-            round((y1 - y0) * 0.5 * NORM_SCALE, 4),
-            round((z1 - z0) * 0.5 * NORM_SCALE, 4),
+            round((x1 - x0) * 0.5 * NORM_SCALE, 6),
+            round((y1 - y0) * 0.5 * NORM_SCALE, 6),
+            round((z1 - z0) * 0.5 * NORM_SCALE, 6),
         ],
     }
 
@@ -614,17 +615,68 @@ submeshes={}
 for name,objs in parts.items():
     submeshes[name],lo,hi=_export_group_objs(objs,name,Vector(HINGES.get(name,(0,0,0))),1.,HUB_EXPORT_DIR)
 
+def export_operation_model():
+    """Swing the unloaded AJS chamber about the service hinge."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="lc_ms")
+    add(model,"compiler",angle="radian")
+    add(model,"option",timestep=".0002",cone="elliptic",integrator="implicitfast")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    frame = add(world,"body",name="chassis")
+    style = dict(group="3",rgba="0 0 0 0",friction=".45 .0003 .00001",solref=".002 1")
+    def visual(body,items):
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=obj.stem,group="2",density="0",
+                contype="0",conaffinity="0",rgba=vec(item["rgba"]))
+
+    def site(body,name,pos):
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+
+    def box_contacts(body,items):
+        for b in items:
+            add(body,"geom",name=b["name"],type="box",pos=vec(b["pos"]),
+                size=vec(b["half_size"]),**style)
+
+    source = add(world,"body",name="source",pos=vec(HINGES["source"]))
+    add(source,"joint",type="hinge",name="service_hinge",axis="0 0 -1",limited="true",
+        range=vec((0,OPEN)),damping=".065",frictionloss=".035",solreflimit=".002 1")
+    # Approximate inertia of the shell about its centre. The latch is already released.
+    add(source,"inertial",mass="1.2",pos="-.036 -.09 .012",diaginertia=".0056 .0036 .0029")
+    for key in ("body","mount"):
+        visual(frame,submeshes[key])
+        box_contacts(frame,contacts[key])
+    visual(source,submeshes["source"])
+    box_contacts(source,[b for b in contacts["source"] if not b["name"].startswith("shell")])
+    add(source,"geom",name="shell",type="cylinder",fromto="-.066 -.090 0 -.003 -.090 0",size=".09",**style)
+    add(source,"geom",name="inner_plate",type="cylinder",fromto="-.003 -.090 0 0 -.090 0",size=".077",**style)
+    add(source,"geom",name="port_rim",type="cylinder",fromto="-.031 -.176 .047 -.031 -.163 .047",size=".014",**style)
+    site(source,"latch_edge",(-.022,-.180,0))
+    site(frame,"service_face",(-.347,Y,Z))
+    ET.indent(model)
+    ET.ElementTree(model).write(HUB_EXPORT_DIR/"lc_ms.xml",encoding="utf-8")
+    return dict(mjcf="lc_ms.xml",source_joint="service_hinge",grip_site="latch_edge",
+                access_site="service_face",controls={},
+                scope="Cold, disconnected AJS spray chamber, already unlatched. Service access only.")
+
 contract={
-    "schema":"sciencegym.ms.geometry_study.v1",
+    "schema":"sciencegym.lc_ms.v2",
     "device_type":"lc_ms",
     "commercial_model":ROOT_OBJ["commercial_model"],
     "manual_source":"assets/agilent_6470_lcms_v1/equipment_research.json",
-    "real_dimensions_m":None,
+    "real_dimensions_m":[.84,.773,.475],"normalized_size_m":[.84,.773,.475],
     "interpreted_dimensions_m":[.84,.773,.475],
     "dimension_scope":"Closed 6470B with AJS. Catalog axis labels conflict with product photograph. B model drawing needed.",
     "front_axis":[0,-1,0],"up_axis":[0,0,1],
     "bottom_z_local_m":Z_BOTTOM,
-    "submeshes_by_group":submeshes,
+    "submeshes_by_group":dict(submeshes,housing=submeshes["body"]),
     "collision_boxes_by_group_local":contacts,
     "buttons_local_m":{"power":[-.272,-.385,-.214]},
     "control_outward_normal":[0,-1,0],
@@ -632,7 +684,8 @@ contract={
                      "latch_surface_closed_m":[-.369,round(Y-.09,5),Z],
                      "service_face_m":[-.347,Y,Z]},
     "sample_interface":"External LC tubing to nebulizer. No vial port or autosampler in the MS.",
-    "registration_status":"geometry_study_only_do_not_deploy",
+    "static_submeshes":submeshes["body"]+submeshes["mount"],
+    "sample_port_local_m":None,"operation_model":export_operation_model(),
 }
 (HUB_EXPORT_DIR/"articulation.json").write_text(json.dumps(contract,indent=2)+"\n",encoding="utf8")
 # 9. BRIGHT CLEAN STUDIO CYCLORAMA & DUAL-STATE CYCLES RENDERS (960x720)
@@ -689,6 +742,8 @@ scene.render.resolution_x=900
 scene.render.resolution_y=900
 cam_data.type="ORTHO"
 def render(name,pos,target,width):
+    if "--skip-render" in sys.argv:
+        return
     cam_obj.location=Vector(pos)
     cam_obj.rotation_euler=(Vector(target)-cam_obj.location).to_track_quat("-Z","Y").to_euler()
     cam_data.ortho_scale=width

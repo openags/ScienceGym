@@ -19,7 +19,7 @@
     },
     {
       "url": "https://www.soquimica.pt/files/Brochure_LC-MS_Triple_Quad_6470B_Agilent.pdf",
-      "document": "Agilent 5991-5872EN, May 2020, pp.1–5",
+      "document": "Agilent 5991-5872EN, May 2020, pp.1\u20135",
       "sha256": "625270554a483509df429395ee48d2979e398f402589b275ece2e621f324bc21",
       "evidence": "6470B paired with a separate LC unit. Front and side views, Tuning Mix, source housing, service access, AJS end view."
     },
@@ -29,21 +29,32 @@
     },
     {
       "url": "https://sites.cos.unt.edu/~verbeck/LIMS/Manuals/6460_Maintenance.pdf",
-      "document": "Agilent G2581-90017 Rev A pp.28,53",
+      "document": "Agilent G2581-90017 Rev A pp.28,53,62 Fig.20",
       "sha256": "065eca4baa38636df814936bca50062d919ded35809744ae7a7bef134f2277f0",
-      "evidence": "Family-level LC inlet, calibrant and nebulizer distinction. Service hinges. Not a B-series dimension drawing."
+      "evidence": "Family-level LC inlet, calibrant and nebulizer distinction. Page 62 (middle image) shows an opened 6400 Series AJS chamber. No B-series dimension drawing or hinge calibration."
     }
   ],
   "interaction": {
     "sample": "Delivered through upstream LC plumbing. No vial rack, injection button, or sample tray.",
-    "service": "Estimated left-side AJS hinge and latch. Tuning mix cover fixed closed. No maintenance or operational safety qualification.",
+    "service": "Installed 6470B with AJS in an unpowered, already unlatched service configuration. Attachments and plumbing absent. The source swings away, with an estimated edge grip. The tuning mix cover stays closed.",
     "physical_controls": [
       "Photo-estimated power switch at lower left"
     ],
-    "software": "MassHunter on external computer"
+    "software": "MassHunter on external computer",
+    "hinge_estimates": {
+      "mass_kg": 1.2,
+      "inertia_kg_m2": [
+        0.0056,
+        0.0036,
+        0.0029
+      ],
+      "damping_Nm_s_rad": 0.065,
+      "friction_loss_Nm": 0.035,
+      "travel_deg": 98
+    }
   },
   "limitations": [
     "Mount, hinge, 98 degree travel, switch, fitting and bottle positions estimated from imagery. Cables and fluid paths omitted.",
-    "Simplified sealed service face. Only external contact surfaces proxied. No ion optics, gas, high voltage, fluid handling, gripper or dynamic verification."
+    "The simulated service face is sealed and simplified. No autosampler, latch actuation, seal compression, ion optics, gas, high voltage, fluid handling or safety qualification."
   ]
 }

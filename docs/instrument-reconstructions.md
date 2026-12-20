@@ -56,7 +56,7 @@ python scripts/view_instrument.py glovebox --with-g1 \
 
 ## Load contact-driven instruments in MuJoCo
 
-Forty-six builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+All 49 builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -106,6 +106,9 @@ Forty-six builders export MuJoCo manipulation models alongside `articulation.jso
 | Agilent 8890 GC and 5977C MSD with G4513A (`gc_ms`) | Capped vial in the stationary 16-sample turret. The model separates sample wells from the three auxiliary positions. |
 | Agilent 7900 ICP-MS (`icp_ms`) | An empty cup moves freely on the open side tray. The fixed pump and exposed uptake line limit access. |
 | Montana Instruments Cryostation s50 (`cryostat_stage`) | Separate lid, window housing, radiation shield cap, shield and dry coupon. The chamber is vented and screws are already out. |
+| Enli Technology QE-R (`ipce_eqe_system`) | Front door, recessed pull and free glass coupon on a multifunction platform. Both contact heads stay parked. |
+| Thermo Scientific Talos F200X G2 (`tem_microscope`) | Floor-mounted enclosure with a hinged acoustic door and an open horizontal entry bore. |
+| Agilent 6470B LC/MS (`lc_ms`) | The unlatched AJS spray chamber swings away from its mount for service. The LC sample inlet is upstream. |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -220,6 +223,12 @@ The [Agilent 7693A manual](https://www.agilent.com/Library/usermanuals/Public/G4
 The [7900 site drawing](https://www.agilent.com/cs/library/sitepreparationchecklists/G8400-90020_SitePrepChecklist7900EN.pdf) and [Agilent brochure](https://www.prodkhym.com/pdf/5991-3719EN_7900_ICP-MS_Bro_LR.pdf) show the chassis and side tray. The model uses an estimated tray size and a generic 38 mm diameter cup. An external fixture moved it over the front lip and back to a different point on the tray. The cup cleared the lip by 20.0 mm and rested on the tray with 0.0996 N of support after release. The fixture left the uptake line untouched. No liquid was transferred.
 
 The [Cryostation HC-4 manual](https://assets.website-files.com/6118466f5c775b56d53d49e9/632dd3e429ac0b67b9d53b9d_4100-DOC002_1.1%20%28User%20Manual%20-%20Cryostation%20s-series%20-%20HC-4%20Configuration%29.pdf) specifies the removal order on page 37. In the room-temperature test, bounded external forces and torques lifted the lid, window housing, inner cap and shield in sequence and held them clear. A dry coupon moved off its estimated flat mount and back. After reassembly and release the platform supported 0.0154 N. The test bypassed screw removal, storage of the window housing on its flattened corner and thermal attachment. Both models loaded with G1 and two Dex3 hands. Neither test used a robot grasp.
+
+The [Enli QE-R layout](https://enlitechnology.com/product/qe-r/) places the test device to the right of the reference. We chose a multifunction platform and estimated its dimensions and the door pivot. An external driver opened the door to 96.81°. Opposed jaws moved a 45 × 45 × 2 mm coupon 390 mm forward and returned it to the platform. The door ended 0.15° from closed. The test covered access and placement, leaving probe adjustment, clamping, latching and electrical or optical measurements untested.
+
+The [Talos F200X operating manual](https://www.mcgill.ca/femr/files/femr/talos_f200x_stem_-_basic_operating_manual_v1.3_1.pdf) describes the acoustic door and distinct stages of holder insertion. With an estimated hinge and bore, a force at the frame opened the door to 87.55°. A 14 mm diameter gauge on a test fixture entered 66.70 mm without contact and withdrew before the door closed. This checks straight clearance only. Holder indexing, sealing, evacuation and imaging were outside the test.
+
+The [Agilent maintenance guide, Figure 20](https://sites.cos.unt.edu/~verbeck/LIMS/Manuals/6460_Maintenance.pdf#page=62) shows an open 6400-series AJS chamber. The 6470B hinge geometry and inertia are estimates. A tangential force of up to 1.34 N moved the disconnected chamber through 92.36°. It settled 0.014° from closed after release. Latch operation, sealing, injection and chemical analysis were outside the test. All three tests used external fixtures. Loading these models with G1 does not establish autonomous handling.
 
 ## Builders and sources
 

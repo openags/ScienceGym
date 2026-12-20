@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import bmesh
@@ -543,9 +544,76 @@ barrier("upper",(0,-.607,.649),(1.14,.438,.362))
 barrier("left_post",(-.62,-.607,-.1475),(.14,.45,1.955))
 barrier("right_post",(.63,-.607,-.1475),(.120,.45,1.955))
 barrier("osd",(.401,-.586,.159),(.325,.396,.616))
-for s in (-1,1):
-    barrier(f"stage_side_{s}",(X+s*.071,-.489,Z),(.118,.202,.36))
-    barrier(f"guide_{s}",(X,-.498,Z+s*.096),(.024,.220,.168))
+barrier("floor_plinth",(0,.015,-1.1425),(1.316,1.594,.035))
+barrier("hinge_reveal",(-.538,-.561,.159),(.044,.340,.616))
+barrier("alcove_ceiling",(-.139,-.476,.365),(.754,.178,.206))
+for prefix,w,h,y1,y2 in [("stage",.130,.180,-.589,-.565),("alcove",.375,.206,-.565,-.388)]:
+    for sign in (-1,1):
+        barrier(f"{prefix}_side_{sign}",(X+sign*(w+.016)/2,(y1+y2)/2,Z),(w-.016,y2-y1,2*h))
+        barrier(f"{prefix}_guide_{sign}",(X,(y1+y2)/2,Z+sign*(h+.016)/2),(.032,y2-y1,h-.016))
+
+
+def export_operation_model():
+    """Manual acoustic door and passive entry clearance. No vacuum hardware."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    add = ET.SubElement
+    model = ET.Element("mujoco", model="tem_microscope")
+    add(model,"compiler",angle="radian")
+    add(model,"option",timestep=".0002",cone="elliptic",integrator="implicitfast")
+    assets = add(model,"asset")
+    world = add(model,"worldbody")
+    frame = add(world,"body",name="chassis")
+    style = dict(group="3",rgba="0 0 0 0",friction=".45 .0003 .00001",solref=".002 1")
+    def visual(body,items):
+        for item in items:
+            obj = Path(item["obj"])
+            add(assets,"mesh",name=obj.stem,file=obj.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=obj.stem,group="2",density="0",
+                contype="0",conaffinity="0",rgba=vec(item["rgba"]))
+
+    def site(body,name,pos):
+        add(body,"site",name=name,pos=vec(pos),size=".001",rgba="0 0 0 0")
+
+    def box_contacts(body,items):
+        for b in items:
+            add(body,"geom",name=b["name"],type="box",pos=vec(b["pos"]),
+                size=vec(b["half_size"]),**style)
+
+    visual(frame,static)
+    box_contacts(frame,boxes)
+    # Approximate the circular entry with a 24-sided open bore. Never bridge
+    # the passage with a convex hull of the surrounding stage or enclosure.
+    for i in range(24):
+        def point(j,r):
+            a = math.pi*j/12
+            return X+r*math.cos(a), Z+r*math.sin(a)
+        for key,r,y1,y2 in [("mouth",.051,Y,-.594),("stage",.084,-.594,-.589),
+                            ("sleeve",.025,-.589,-.388)]:
+            name = f"{key}_{i}"
+            xy = [point(i,.010),point(i,r),point(i+1,r),point(i+1,.010)]
+            add(assets,"mesh",name=name,vertex=vec(v for y in (y1,y2) for x,z in xy for v in (x,y,z)))
+            add(frame,"geom",type="mesh",mesh=name,name=name,**style)
+    panel = add(world,"body",name="acoustic_door",pos=vec(DOOR_ZERO))
+    add(panel,"joint",name="door_hinge",type="hinge",axis="0 0 -1",limited="true",
+        range=vec((0,TRAVEL)),damping=".85",frictionloss=".35",solreflimit=".002 1")
+    visual(panel,moving)
+    add(panel,"inertial",pos=".375 0 0",mass="9",diaginertia=".31 .85 .55")
+    for key,x,z,size in [("hinge_stile",.026,0,(.026,.0205,.2945)),("free_stile",.724,0,(.026,.0205,.2945)),
+                         ("lower_rail",.375,-.27,(.325,.0205,.0245)),("upper_rail",.375,.27,(.325,.0205,.0245)),
+                         ("glazing",.375,0,(.325,.0065,.246))]:
+        add(panel,"geom",type="box",name=key,pos=vec((x,0,z)),size=vec(size),**style)
+    site(panel,"frame_edge",(.724,-.0205,0))
+    site(frame,"entry",(X,Y,Z))
+    ET.indent(model)
+    ET.ElementTree(model).write(MUJOCO_DIR/"tem_microscope.xml",encoding="utf-8")
+    return dict(mjcf="tem_microscope.xml",door_joint="door_hinge",grip_site="frame_edge",
+                entry_site="entry",sample_port_local_m=[X,Y,Z],controls={},
+                scope="Passive acoustic door and straight clearance only. No holder seal, rotation, pumping or imaging.")
+
 doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='tem_microscope',
            commercial_model=ROOT_OBJ["commercial_model"],
            manual_source='assets/fei_talos_f200x_tem_v1/equipment_research.json',
@@ -558,9 +626,10 @@ doc = dict(schema='sciencegym.articulated_instrument.v1',device_type='tem_micros
                             load_sample_region_center_m=[.327,-.7845,.261],state="illustrative only"),
            control_outward_normal=[0,-1,0],sample_port_local_m=[X,Y,Z],
            sample_entry_axis=[0,1,0],sample_interface="single tilt TEM holder",
-           verification="Estimated dimensions, hinge motion and bore. No dynamic test.",
+           verification="Estimated dimensions, hinge motion and bore.",
+           support_surface="floor",operation_model=export_operation_model(),
            door_mechanism=dict(kind='hinge',joint_axis=[0,0,-1],joint_range=[0,TRAVEL],entry_side='front',
-                               origin_local_m=DOOR_ZERO,handle_closed_local_m=[.208,-.789,.155],
+                               origin_local_m=DOOR_ZERO,handle_closed_local_m=[.208,-.7885,.155],
                                handle_type="frame edge estimate",submeshes=moving))
 (MUJOCO_DIR/'articulation.json').write_text(json.dumps(doc,indent=2)+'\n',encoding='utf-8')
 bpy.ops.export_scene.gltf(filepath=str(GEOM_DIR/'fei_talos_f200x_tem.glb'), export_format='GLB',
@@ -612,6 +681,8 @@ for label, travel, position, target in [
     ('stage',TRAVEL,(.12,-2.64,.21),(0,-.679,.156)),
     ('port',TRAVEL,(X+.027,-.96,Z+.030),(X,Y,Z)),
 ]:
+    if "--skip-render" in sys.argv:
+        break
     door.rotation_euler.z = -travel
     aim_camera(position,target)
     scene.render.filepath = str(EVIDENCE_DIR/f"fei_talos_f200x_tem_{label}.png")
