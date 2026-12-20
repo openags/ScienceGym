@@ -31,6 +31,12 @@ Obtain the private episode inputs and matching public robot bundle from the expe
 | `ROOT/placement/stage78/contract.json` | Instrument configuration, contact surfaces and setup hash. Override with `--instrument-contract FILE`. |
 | `prepared_setup_review.json` beside the instrument contract | Prepared instrument state matching that hash. Override with `--setup FILE`. |
 
+### Move prepared inputs between hosts
+
+On the preparation host, choose a new directory outside the repository and both actor mounts. Run `python -B package_manipulation_scene.py "$PREPARED" "$OUT" --policy-model "$PUBLIC_MODEL_DIR"`. For a separately prepared instrument, add `--instrument-contract "$INSTRUMENT"` and optionally `--setup "$SETUP"`. The exporter checks the relocated plant against the original compiled arrays and copies only the required assets and input records.
+
+Transfer `$OUT` as a unit. Use the relocated directory as the prepared input for `evaluate_ftir_policies.py` and its `actor_bundle/model` as the public model. When `manifest.json` lists `replay_options`, pass `--instrument-contract "$OUT/placement/stage78/contract.json"` to evaluation or native replay. Start a fresh shared model cache for the relocated plant. The package contains no policy, recordings or model cache.
+
 ## Run an external policy
 
 On Linux, use the existing prepared `actor_bundle/model` directory and its `../../actor_isolation.json` receipt. Its source model must match the task contract's public equipment map. The policy sees this public robot model, its own directory and sensor packets. It cannot read the private episode inputs.

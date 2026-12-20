@@ -155,14 +155,15 @@ class HostTest(unittest.TestCase):
                           f'<jointvel joint="j{i}" name="j{i}_velocity"/>' for i in range(43))
         motors = ''.join(f'<motor name="a{i}" joint="j{i}" ctrlrange="-2 2"/>'
                          for i in reversed(range(43)))
-        m = mujoco.MjModel.from_xml_string(f"""<mujoco>
+        cls.xml = f"""<mujoco>
           <worldbody><body name="pelvis"><site name="imu"/>{links}</body>
             <body name="vacuum_pen_lip"><geom type="sphere" size=".001"/></body></worldbody>
           <actuator><adhesion name="vacuum_pen_suction" body="vacuum_pen_lip" gain=".08" ctrlrange="0 1"/>
             {motors}</actuator>
           <sensor>{sensors}<framequat objtype="site" objname="imu" name="imu_orientation"/>
             <gyro site="imu" name="imu_angular_velocity"/></sensor>
-        </mujoco>""")
+        </mujoco>"""
+        m = mujoco.MjModel.from_xml_string(cls.xml)
         cls.sensors = host.Sensors(m)
         cls.d = mujoco.MjData(m)
         for i in range(43):
@@ -173,6 +174,61 @@ class HostTest(unittest.TestCase):
         self.camera = Mock()
         self.camera.read.return_value = dict(head_rgb=np.zeros((2,2,3),np.uint8),
                                              head_depth=np.ones((2,2),np.float32))
+
+    def test_relocated_policy_inputs_use_only_referenced_assets(self):
+        import xml.etree.ElementTree as ET
+        from package_manipulation_scene import export_policy_inputs,sha
+        with TemporaryDirectory() as tmp:
+            source=Path(tmp)/'source'
+            public=source/'actor_bundle/model'
+            (public/'meshes').mkdir(parents=True)
+            mesh=public/'meshes/test.obj'
+            mesh.write_bytes(b'v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 2 3 4\nf 3 1 4\n')
+            (public/'meshes/unused.obj').write_bytes(b'unreferenced')
+            plant=ET.fromstring(self.xml)
+            base=plant.find("worldbody/body[@name='pelvis']")
+            ET.SubElement(base,'freejoint')
+            ET.SubElement(base,'geom',size='.01')
+            ET.SubElement(plant,'option',timestep='.0000125')
+            private_mesh=source/'original.obj'
+            private_mesh.write_bytes(mesh.read_bytes())
+            item=ET.SubElement(ET.SubElement(plant,'asset'),'mesh',file=private_mesh.as_posix())
+            ET.ElementTree(plant).write(source/'world.xml')
+            m=mujoco.MjModel.from_xml_path(str(source/'world.xml'))
+            item.set('file',mesh.name)
+            ET.SubElement(plant,'compiler',meshdir='meshes')
+            plant.find('actuator').remove(plant.find('actuator/adhesion'))
+            plant.find('worldbody').remove(plant.find("worldbody/body[@name='vacuum_pen_lip']"))
+            ET.ElementTree(plant).write(public/'world.xml')
+            def save(name,**values):
+                (source/name).write_bytes(json.dumps(values).encode())
+            save('actor_isolation.json',passed=True,source_model_sha256='public',
+                 bundled_model_sha256=sha(public/'world.xml'),
+                 input_files=[dict(path='actor_bundle/model/meshes/test.obj',sha256=sha(mesh))])
+            save('laboratory_import.json',parts=[])
+            save('contract.json',model_sha256=sha(source/'world.xml'),
+                 public_static_equipment_map=dict(public_model_sha256='public',live_object_state_available=False),
+                 laboratory_import_sha256=sha(source/'laboratory_import.json'),
+                 initial_qpos=m.qpos0.tolist(),initial_qvel=[0.]*m.nv)
+            save('prepared_setup_review.json',setup={})
+            save('instrument.json',world_sha256='separate',prepared_setup_review_sha256=sha(source/'prepared_setup_review.json'))
+            out=Path(tmp)/'output'
+            report=export_policy_inputs(source,out,public,source/'instrument.json')
+            source.rename(Path(tmp)/'removed-inputs')
+            self.assertEqual(report['unique_asset_files'],1)
+            self.assertNotIn('actor_bundle/model/meshes/unused.obj',report['files'])
+            self.assertEqual(report['replay_options'],['--instrument-contract','placement/stage78/contract.json'])
+            self.assertEqual(sha(out/report['replay_options'][1]),report['source_instrument_sha256'])
+            c=json.loads((out/'contract.json').read_bytes())
+            self.assertEqual(c['model_sha256'],sha(out/'world.xml'))
+            relocated=mujoco.MjModel.from_xml_path(str(out/'world.xml'))
+            self.assertEqual(relocated.mesh(0).name,'original')
+            sensors=host.Sensors(relocated)
+            actor=Path(tmp)/'policy'
+            actor.mkdir()
+            (actor/'main.py').touch()
+            with patch.object(host,'namespace_prefix',return_value=[]):
+                host.actor_command(actor,out/report['public_model'],c,sensors)
 
     def test_public_fields_and_capture_clock(self):
         packet = self.sensors.packet(self.d,self.camera,0)
