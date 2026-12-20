@@ -5,7 +5,7 @@
   "commercial_model": "Formlabs Form 4 Precision Masked SLA 3D Printer & Fabrication Station",
   "manufacturer": "Formlabs Inc.",
   "category": "Benchtop Low Force Display (LFD) Masked Stereolithography (mSLA) 3D Printer & Precision Microfabrication Station",
-  "verification_status": "manual_dimensions_and_control_type_checked_geometry_approximate",
+  "verification_status": "manual_and_product_image_checked_passive_loading_geometry_estimated",
   "official_specifications": {
     "outer_dimensions_mm": {
       "width_x": 398,
@@ -13,7 +13,11 @@
       "height_z": 554,
       "note": "Form 4 manual section 2.2, printed page 7. Nominal exterior dimensions only."
     },
-    "outer_dimensions_m": [0.398, 0.367, 0.554],
+    "outer_dimensions_m": [
+      0.398,
+      0.367,
+      0.554
+    ],
     "recommended_operational_space_mm": {
       "width_x": 407,
       "depth_y": 478,
@@ -25,7 +29,10 @@
       "technology": "Low Force Display (LFD) Masked Stereolithography (mSLA) with Light Processing Unit (LPU 4)",
       "light_source": "405 nm UV LED Backlight Unit (BLU) with optical micro-lens array and integrated air cooling",
       "xy_resolution_um": 50,
-      "layer_thickness_um": [25, 200],
+      "layer_thickness_um": [
+        25,
+        200
+      ],
       "max_print_speed_mm_per_hr": 100
     },
     "build_chamber_and_platform": {
@@ -35,24 +42,41 @@
         "height_z": 210,
         "capacity_liters": 5.25
       },
-      "build_platform_architecture": "Precision-ground flat stainless-steel quick-release fabrication / Build Platform Flex stage (200 x 125 mm flat work surface, centered at x=0.0, y=-0.042 m, top surface at z=-0.040 m in 1:1 centered coordinates) cantilevered from a machined brushed-aluminum Z-axis carriage over the LFD resin tank",
-      "z_axis_tower": "Heavy-duty rear vertical anodized-aluminum Z-tower housing a central precision stainless-steel leadscrew/ball-screw, twin hardened polished steel linear guide rails, lower motor coupler, upper bearing pillow block, and integrated force sensor",
-      "resin_tank": "Removable dual-layer flexible-film LFD resin tank (rated 75,000+ layers) with front-left pour spout, twin side tank-locking clamps, recessed photopolymer basin over dark anti-reflective optical LFD glass window, and integrated sweeping resin mixer bar",
-      "rear_cartridge_silo": "Rear-bay Formlabs RFID resin cartridge housing with bite-valve auto-dispense interface and vertical transparent resin-level viewing window",
-      "sample_port_1to1_m": [0.0, -0.0420, -0.0400]
+      "build_platform_architecture": "Standard aluminum build platform. Its underside is the printing surface. It slides rearward onto a metal mount with the platform latch raised. Modeled footprint inferred from the build volume, not a dimensioned plate drawing.",
+      "z_axis_tower": "Fixed at estimated loading height. No manual Z actuator.",
+      "resin_tank": "Empty removable tank between released side latches. Spout faces rear. Mixer absent for removal. Bottom film modeled as a rigid contact boundary.",
+      "rear_cartridge_silo": "Visual approximation. Cartridge service is outside the loading model.",
+      "sample_port_1to1_m": [
+        0,
+        -0.042,
+        0.105
+      ]
     },
     "uv_hood_and_hinge_mechanism": {
       "movable_assembly": "Orange cover with a lower rim. Hinge travel and contact point are estimates.",
       "joint_kind": "hinge",
-      "joint_axis": [-1.0, 0.0, 0.0],
-      "joint_range_rad": [0.0, 1.32],
-      "joint_range_deg": [0.0, 75.63],
-      "hinge_origin_1to1_m": [0.0, 0.1680, -0.1060],
-      "handle_closed_1to1_m": [0.0, -0.1765, -0.1060],
-      "safety_interlocks": [
-        "Magnetic Hall-effect cover-closed UV safety interlock (pauses 405 nm BLU curing when orange UV hood is lifted)",
-        "Resin tank presence and LFD optical temperature/level sensor interlock",
-        "Z-axis load-cell force sensor and collision protection"
+      "joint_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "joint_range_rad": [
+        0.0,
+        1.32
+      ],
+      "joint_range_deg": [
+        0.0,
+        75.63
+      ],
+      "hinge_origin_1to1_m": [
+        0,
+        0.168,
+        0.18
+      ],
+      "handle_closed_1to1_m": [
+        0.0,
+        -0.1765,
+        -0.106
       ]
     },
     "front_console_and_controls": {
@@ -69,33 +93,54 @@
   "coordinate_and_normalization_contract": {
     "coordinate_frame": "Right-handed Z-up, front facing -Y, centered in XY at (0, 0)",
     "1to1_vertical_bounds_m": {
-      "bottom_feet_flush_z": -0.2770,
-      "base_bottom_z": -0.2650,
-      "base_top_deck_z": -0.1120,
-      "resin_tank_top_z": -0.0720,
-      "build_platform_top_z": -0.0400,
-      "z_tower_top_z": 0.1930,
-      "hood_crown_top_z": 0.2770
+      "bottom_feet_flush_z": -0.277,
+      "base_bottom_z": -0.265,
+      "base_top_deck_z": -0.112,
+      "resin_tank_top_z": -0.072,
+      "build_platform_top_z": 0.119,
+      "z_tower_top_z": 0.193,
+      "hood_crown_top_z": 0.277,
+      "build_platform_downward_face_z": 0.105
     },
-    "mujoco_target_size_m": [0.398, 0.367, 0.554],
+    "mujoco_target_size_m": [
+      0.398,
+      0.367,
+      0.554
+    ],
     "uniform_scale_factor": 1.0,
-    "normalized_size_m": [0.398, 0.367, 0.554],
-    "bottom_z_local_m": -0.2770,
-    "front_axis": [0.0, -1.0, 0.0],
-    "up_axis": [0.0, 0.0, 1.0]
+    "normalized_size_m": [
+      0.398,
+      0.367,
+      0.554
+    ],
+    "bottom_z_local_m": -0.277,
+    "front_axis": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "up_axis": [
+      0.0,
+      0.0,
+      1.0
+    ]
   },
   "sources": [
     {
       "url": "https://media.formlabs.com/m/3e4df0e3abd6c913/original/-ENUS-Form-4-Manual.pdf",
       "sha256": "4415eca7ae7900187edaf573435abdaebef80b27b198c4c262a6711c8247a2a9",
-      "locator": "Sections 2.2, 2.3.1 and 2.3.2, pp. 7–9, items 5 and 11–14",
-      "supports": "Envelope, weight, build volume, capacitive touchscreen and cover type"
+      "locator": "Sections 2.2, 2.3.1, 2.3.2, 4.8, 4.9, 5.5 and glossary, printed pp. 7-9, 20-21, 27 and 50-52",
+      "supports": "Envelope, standard aluminum platform, mounting arm, platform latch, cover, touchscreen, orientation of tank spout, blue tank latches, handles and mixer."
     },
     {
       "url": "https://formlabs-media.formlabs.com/filer_public/87/5d/875d6592-7c6f-4d40-862e-82c61b20d738/form_4_core.jpg",
       "sha256": "c1a4e5b8d8a7da9daf695ecd1dbec31ae188e24b4f2e18473c12fba945d616c6",
       "supports": "Light base, dark display at right, no external START/STOP pair or front bar"
+    },
+    {
+      "url": "https://formlabs.com/support/Replacing-the-Form-4-cover-hinges/",
+      "supports": "Rear cover hinges under the back panel hold the lid open. Axis coordinates and torque are estimates."
     }
   ],
-  "limitations": "Other component dimensions, materials and interlocks are model assumptions. No functional UI or physical validation."
+  "limitations": "Manual loading geometry only. Cover starts open with estimated hinge friction. Platform and tank latch shapes are fixed in the released position. Mount section, paired grips, carriage parking height, thicknesses, masses and friction are estimates. No latch actuation, powered motion, functional UI, interlocks, liquids, optical simulation or curing."
 }

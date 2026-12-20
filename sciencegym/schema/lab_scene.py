@@ -47,6 +47,7 @@ class DynamicObjectIR:
     mass_kg: float
     color_rgba: tuple[float, float, float, float]
     friction: float = 0.85
+    labware_variant: str | None = None
 
 
 @dataclass

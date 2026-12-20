@@ -602,6 +602,46 @@ def export_loading_model():
     site(carrier,"collar_bottom",(0,0,flange))
     site(carrier,"grip",(0,0,flange+GRIP_HEIGHT/2))
     write("loading_with_tube.xml")
+
+    # Export the pre-gauged assembly in the center-origin labware convention.
+    kind="magritek_spinsolve_tube_holder"
+    folder=HUB_EXPORT_DIR.parent/"labware"/kind
+    folder.mkdir(parents=True,exist_ok=True)
+    height=flange+GRIP_HEIGHT
+    mid=height/2
+    start=len(STATIC_PARTS)
+    glass=make_material("tube_glass",(.66,.83,.94),alpha=.40,roughness=.15)
+    arc=[(TUBE_RADIUS*(1-math.cos(i*math.pi/20)),TUBE_RADIUS*math.sin(i*math.pi/20),0)
+         for i in range(1,11)]
+    loft("glass",[(0,.00001,0),*arc,(TUBE_LENGTH,TUBE_RADIUS,0)],glass)
+    loft("manual_holder",[(EXPOSED,.0035,0),(EXPOSED,.0055,0),(flange,.0055,0),
+                          (flange,.012,0),(height,.012,0),(height,.0035,0),
+                          (EXPOSED,.0035,0)],white,smooth=False)
+    bpy.context.view_layer.update()
+    meshes,_,_=_export_group_objs(STATIC_PARTS[start:],"assembly",Vector((0,Y,mid)),1.,folder)
+    for obj in STATIC_PARTS[start:]:
+        bpy.data.objects.remove(obj,do_unlink=True)
+    del STATIC_PARTS[start:]
+    for part in meshes:
+        part["obj"]=f"labware/{kind}/"+Path(part["obj"]).name
+    geoms=[]
+    for geom in carrier.findall("geom[@name]"):
+        pos,size=[0.,0.,0.],list(map(float,geom.get("size").split()))
+        if geom.get("type")=="capsule":
+            pos[2]=TUBE_LENGTH/2
+            size.append(TUBE_LENGTH/2-TUBE_RADIUS)
+        else:
+            pos=list(map(float,geom.get("pos").split()))
+        pos[2]-=mid
+        geoms.append(dict(name=geom.get("name"),type=geom.get("type"),mass=float(geom.get("mass")),
+                          pos=pos,size=size))
+    sites={s.get("name"):[0,0,float(s.get("pos").split()[2])-mid] for s in carrier.findall("site")}
+    asset=dict(schema="sciencegym.labware_asset.v1",kind=kind,parent_kind="nmr_tube",
+               commercial_model="Magritek Spinsolve manual holder with 5 mm x 7 inch NMR tube",
+               manual_source="assets/spinsolve80_nmr_v1/equipment_research.json",
+               real_dimensions_m=[.024,.024,height],submeshes=meshes,collision_geoms_local=geoms,
+               sites_local_m=sites,solref=[.0007,1],solimp=[.999,.9999,.00001],timestep_s=.0001)
+    (folder/"asset.json").write_text(json.dumps(asset,indent=2)+"\n",encoding="utf8")
     return dict(mjcf="nmr_spectrometer.xml",loading_fixture_mjcf="loading_with_tube.xml",
                 passive=True,entry_site="entry",support_site="holder_seat",
                 sample_port_local_m=[0,Y,MOUTH],insertion_axis=[0,0,-1],

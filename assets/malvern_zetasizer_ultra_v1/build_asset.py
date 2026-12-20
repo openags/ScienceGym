@@ -742,6 +742,26 @@ def export_loading_model():
     site(cell,"cell_bottom",(0,0,0))
     site(cell,"cell_grasp",(0,0,.040))
     write("loading_with_cell.xml")
+
+    # The scene's object frame is the envelope center, not the seat datum.
+    kind="malvern_dts0012"
+    folder=HUB_EXPORT_DIR.parent/"labware"/kind
+    folder.mkdir(parents=True,exist_ok=True)
+    height=.045
+    meshes,_,_=_export_group_objs(parts[c],"cell",Vector((X,Y,S+height/2)),1.,folder)
+    for part in meshes:
+        part["obj"]=f"labware/{kind}/"+Path(part["obj"]).name
+    inertia=cell.find("inertial")
+    asset=dict(schema="sciencegym.labware_asset.v1",kind=kind,parent_kind="optical_cuvette",
+               commercial_model="Malvern Panalytical DTS0012",
+               manual_source="assets/malvern_zetasizer_ultra_v1/equipment_research.json",
+               real_dimensions_m=[.012,.012,height],submeshes=meshes,
+               inertial_local=dict(mass=float(inertia.get("mass")),pos=[0,0,.02145-height/2],
+                                   diaginertia=list(map(float,inertia.get("diaginertia").split()))),
+               collision_geoms_local=[dict(type="box",pos=[0,0,0],size=contacts[c][0]["half_size"])],
+               sites_local_m=dict(cell_bottom=[0,0,-height/2],cell_grasp=[0,0,.040-height/2]),
+               solref=[.0007,1],solimp=[.999,.9999,.00001],timestep_s=.0001)
+    (folder/"asset.json").write_text(json.dumps(asset,indent=2)+"\n",encoding="utf8")
     return dict(mjcf="dls_zetasizer.xml",loading_fixture_mjcf="loading_with_cell.xml",
                 passive=True,lid_joint="lid_angle",lid_sites=["close_surface"],
                 controls={"ACCESS":dict(press_joint="access",cap_site="ACCESS",

@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -39,15 +40,15 @@ Y_BASE_FRONT = -0.1785           # Main monolithic front wall of charcoal lower 
 Y_BASE_REAR = +0.1785            # Rear main wall of charcoal lower chassis
 CORNER_R = 0.0145                # Signature Formlabs 14.5 mm corner radius
 
-# Interior LFD Resin Tank, Rear Z-Tower & Flat Stainless Build Platform (1:1 meters)
+# Interior LFD Resin Tank, Rear Z-Tower & Aluminum Build Platform (1:1 meters)
 Z_TANK_TOP = -0.0720             # 40 mm tall LFD flexible-film resin tank
-Z_RESIN_SURF = -0.0870           # Photopolymer liquid resin surface inside tank
+
 STAGE_X = 0.0
 STAGE_Y = -0.0420                # Centered over LFD optical window & resin tank
-STAGE_W = 0.2000                 # Exact 200 mm Form 4 build platform width
-STAGE_D = 0.1250                 # Exact 125 mm Form 4 build platform depth
-Z_STAGE_BOT = -0.0540            # 18 mm clear above resin tank rim
-Z_STAGE_TOP = -0.0400            # Precision-ground flat stainless top surface!
+STAGE_W = 0.2000                 # Plate footprint estimated from nominal build volume
+STAGE_D = 0.1250
+Z_STAGE_BOT = .105             # Downward-facing aluminum surface, parked
+Z_STAGE_TOP = .119
 
 Z_TOWER_FRONT_Y = +0.0880        # Front face of rear vertical Z-axis tower
 Z_TOWER_REAR_Y = +0.1640         # Rear face of Z-tower (clears rear hinge cleanly!)
@@ -56,11 +57,11 @@ Z_TOWER_TOP = +0.1930            # 305 mm tall tower (30.5 mm clearance inside h
 # Rear-hinged translucent safety-orange UV hood kinematics (1:1 meters)
 Y_HOOD_FRONT = -0.1765
 Y_HOOD_REAR = +0.1680
-HINGE_ORIGIN_1TO1 = Vector((0.0, Y_HOOD_REAR, -0.1060))
+HINGE_ORIGIN_1TO1 = Vector((0.0, Y_HOOD_REAR, .1800))
 HINGE_AXIS = (-1.0, 0.0, 0.0)
-HINGE_OPEN_RAD = 1.32            # 75.63 deg open (required exact joint_range [0.0, 1.32])
+HINGE_OPEN_RAD = 1.32            # Estimated travel
 HANDLE_CLOSED_1TO1 = Vector((0.0, Y_HOOD_FRONT, -0.1060))
-SAMPLE_PORT_1TO1 = Vector((STAGE_X, STAGE_Y, Z_STAGE_TOP))
+SAMPLE_PORT_1TO1 = Vector((STAGE_X, STAGE_Y, Z_STAGE_BOT))
 
 # Manual section 2.2. Keep SI dimensions in the isolated export.
 TARGET_SIZE = (REAL_W, REAL_D, REAL_H)
@@ -895,65 +896,26 @@ make_hollow_rounded_frame(
     corner_segs=8,
     role="resin_tank",
 )
-# Iconic Form 4 front-left pouring spout extension on resin tank
-make_box(
-    "resin_tank_pour_spout",
-    size=(0.036, 0.022, 0.012),
-    pos=(TANK_X0 + 0.024, TANK_Y0 - 0.006, Z_TANK_TOP - 0.008),
-    mat=MATTE_GRAPHITE,
-    bevel=0.0018,
-    rot=(0.0, 0.0, math.radians(-18.0)),
-    role="resin_tank",
-)
-# Dark liquid photopolymer resin surface inside the hollow tank basin
-make_box(
-    "resin_tank_liquid_pool",
-    size=(TANK_X1 - TANK_X0 - 2 * TANK_WALL + 0.002, TANK_Y1 - TANK_Y0 - 2 * TANK_WALL + 0.002, 0.016),
-    pos=(0.0, (TANK_Y0 + TANK_Y1) * 0.5, Z_RESIN_SURF - 0.008),
-    mat=LIQUID_RESIN,
-    bevel=0.0006,
-    role="resin_tank",
-)
-# Twin left & right brushed-aluminum spring-loaded Tank Locking Clamps
-for side_idx, sx in enumerate((-1.0, +1.0)):
-    cx = sx * (TANK_X1 + 0.011)
-    make_box(
-        f"resin_tank_clamp_body_{side_idx}",
-        size=(0.014, 0.068, 0.044),
-        pos=(cx, STAGE_Y, Z_DECK + 0.022),
-        mat=DARK_GUNMETAL,
-        bevel=0.0018,
-        role="tank_clamp",
-    )
-    make_box(
-        f"resin_tank_clamp_latch_{side_idx}",
-        size=(0.018, 0.044, 0.007),
-        pos=(cx - sx * 0.004, STAGE_Y, Z_TANK_TOP + 0.0035),
-        mat=BRUSHED_ALUM,
-        bevel=0.0012,
-        role="tank_clamp",
-    )
-
-# 3D. Form 4 Sweeping Resin Mixer Bar (parked cleanly along right side of tank)
-make_box(
-    "resin_mixer_bar",
-    size=(0.010, 0.186, 0.012),
-    pos=(+0.128, STAGE_Y, Z_TANK_TOP - 0.009),
-    mat=VITON_RUBBER,
-    bevel=0.0015,
-    role="resin_mixer",
-)
-make_box(
-    "resin_mixer_carriage_arm",
-    size=(0.018, 0.026, 0.018),
-    pos=(+0.128, TANK_Y1 - 0.012, Z_TANK_TOP + 0.003),
-    mat=BRUSHED_ALUM,
-    bevel=0.0015,
-    role="resin_mixer",
-)
+# The dry tank is installed before the mixer. The spout faces the rear.
+# Use the same dimensions for visible hardware and accessible contact patches.
+patches = {"hardware": [], "resin_tank": [], "build_platform": [], "door": []}
 
 
-# ===========================================================================
+def patch(role, name, pos, size, material, bevel=.001):
+    make_box(name, size=size, pos=pos, mat=material, bevel=bevel, role=role,
+             group="door" if role=="door" else "static")
+    patches[role].append(dict(name=name, pos=pos, half_size=[v/2 for v in size]))
+
+
+blue=make_material("latch_blue", (.025,.20,.45), metallic=.15, roughness=.42)
+patch("resin_tank","tank_bottom", (0,STAGE_Y,-.106), (.278,.192,.001), LFD_OPTICAL_GLASS,.0001)
+patch("resin_tank","spout",(-.131,.076,-.080),(.030,.012,.012),MATTE_GRAPHITE)
+for side in (-1,1):
+    patch("resin_tank",f"tank_grip_{side}",(.148*side,STAGE_Y,-.067),(.019,.139,.010),MATTE_GRAPHITE)
+    patch("hardware",f"released_tank_latch_{side}",(.173*side,STAGE_Y,-.094),(.016,.124,.036),blue)
+
+
+
 # 4. REAR HEAVY-DUTY Z-AXIS TOWER, PRECISION LEADSCREW & BUILD PLATFORM STAGE
 # ===========================================================================
 TOWER_W = 0.152
@@ -1090,103 +1052,25 @@ for side_idx, sx in enumerate((-1.0, +1.0)):
         role="z_linear_rail",
     )
 
-# 4C. Machined Z-Axis Carriage & Precision Flat Stainless Build / Fabrication Platform
-# Z-carriage riding on leadscrew & twin rails (top kept strictly <= Z_STAGE_TOP = -0.0400)
-make_box(
-    "z_carriage_drive_block",
-    size=(0.088, 0.032, 0.036),
-    pos=(0.0, +0.0880, Z_STAGE_BOT - 0.0040),
-    mat=BRUSHED_ALUM,
-    bevel=0.0020,
-    segments=3,
-    role="z_carriage",
-)
-# Rigid cantilever support arm linking Z-carriage to rear of stainless build platform
-make_box(
-    "z_carriage_cantilever_arm",
-    size=(0.094, 0.068, 0.018),
-    pos=(0.0, +0.0520, Z_STAGE_BOT + 0.0040),
-    mat=DARK_GUNMETAL,
-    bevel=0.0020,
-    segments=3,
-    role="z_carriage",
-)
-# Formlabs quick-release cam-lock clamping handle nestled neatly at rear-right of cantilever arm
-make_box(
-    "z_carriage_cam_lock_lever",
-    size=(0.020, 0.036, 0.011),
-    pos=(+0.056, +0.0560, Z_STAGE_TOP - 0.0060),
-    mat=BRUSHED_STEEL,
-    bevel=0.0016,
-    role="z_carriage",
-)
-
-# Lower chamfered anodized-charcoal Build Platform carrier frame (196 x 121 x 10 mm)
-make_rounded_prism(
-    "build_platform_carrier_frame",
-    x_min=STAGE_X - STAGE_W * 0.5 + 0.002,
-    x_max=STAGE_X + STAGE_W * 0.5 - 0.002,
-    y_min=STAGE_Y - STAGE_D * 0.5 + 0.002,
-    y_max=STAGE_Y + STAGE_D * 0.5 - 0.002,
-    z_min=Z_STAGE_BOT,
-    z_max=Z_STAGE_TOP - 0.0040,
-    corner_r=0.006,
-    mat=DARK_GUNMETAL,
-    bevel=0.0014,
-    corner_segs=6,
-    role="build_platform",
-)
-
-# Precision-Ground Flat Brushed Stainless-Steel Build / Fabrication Platen (200 x 125 x 4 mm)
-# TOP SURFACE EXACTLY AT Z_STAGE_TOP = -0.0400 m (sample_port_local_m sits cleanly on top!)
-make_rounded_prism(
-    "build_platform_stainless_plate",
-    x_min=STAGE_X - STAGE_W * 0.5,
-    x_max=STAGE_X + STAGE_W * 0.5,
-    y_min=STAGE_Y - STAGE_D * 0.5,
-    y_max=STAGE_Y + STAGE_D * 0.5,
-    z_min=Z_STAGE_TOP - 0.0040,
-    z_max=Z_STAGE_TOP,
-    corner_r=0.005,
-    mat=BRUSHED_STEEL,
-    bevel=0.0008,
-    corner_segs=6,
-    role="build_platform",
-)
-
-# Twin front magnetic Flex-Plate release pull tabs (flush below top surface so work plane stays 100% flat)
-for side_idx, sx in enumerate((-1.0, +1.0)):
-    make_box(
-        f"build_platform_flex_tab_{side_idx}",
-        size=(0.026, 0.009, 0.0032),
-        pos=(sx * 0.072, STAGE_Y - STAGE_D * 0.5 - 0.0032, Z_STAGE_TOP - 0.0026),
-        mat=POLISHED_STEEL,
-        bevel=0.0006,
-        role="build_platform",
-    )
-
-# Ultra-thin flush perimeter alignment frame / fiducial marks on stainless build plate
-for side_idx, sx in enumerate((-1.0, +1.0)):
-    make_box(
-        f"build_platform_fiducial_x_{side_idx}",
-        size=(0.0012, 0.098, 0.00018),
-        pos=(sx * 0.088, STAGE_Y, Z_STAGE_TOP + 0.00008),
-        mat=ANODIZED_SILVER_TRIM,
-        bevel=0.0,
-        role="build_platform",
-    )
-for side_idx, sy in enumerate((-1.0, +1.0)):
-    make_box(
-        f"build_platform_fiducial_y_{side_idx}",
-        size=(0.174, 0.0012, 0.00018),
-        pos=(STAGE_X, STAGE_Y + sy * 0.050, Z_STAGE_TOP + 0.00008),
-        mat=ANODIZED_SILVER_TRIM,
-        bevel=0.0,
-        role="build_platform",
-    )
+# 4C. Machined Z-Axis Carriage & Precision Aluminum Build / Fabrication Platform
+# Fixed loading position. The printer drives this carriage in service.
+# The central latch is raised. Two lips carry the platform on the arm and
+# leave an open rear channel for insertion toward +Y.
+patch("hardware","carriage",(0,.080,.140),(.080,.028,.052),BRUSHED_ALUM)
+patch("hardware","platform_mount",(0,-.0095,.135),(.050,.151,.016),BRUSHED_ALUM)
+patch("hardware","latch_pivot",(0,.046,.150),(.034,.051,.014),DARK_GUNMETAL)
+patch("hardware","released_platform_latch",(0,.029,.199),(.030,.017,.084),DARK_GUNMETAL,.003)
+patch("build_platform","aluminum_face",(0,STAGE_Y,.108),(.200,.125,.006),BRUSHED_ALUM)
+patch("build_platform","platform_frame",(0,STAGE_Y,.115),(.196,.121,.008),CHARCOAL_ALUM)
+patch("build_platform","mount_stop",(0,-.090,.135),(.073,.010,.032),MATTE_GRAPHITE)
+for side in (-1,1):
+    patch("build_platform",f"guide_{side}",(.032*side,STAGE_Y,.135),(.012,.104,.032),MATTE_GRAPHITE)
+    patch("build_platform",f"bearing_{side}",(.020*side,STAGE_Y,.147),(.012,.104,.008),MATTE_GRAPHITE)
+    for y in (-.084,0.):
+        patch("build_platform",f"post_{side}_{y}",(.075*side,y,.133),(.017,.014,.028),MATTE_GRAPHITE)
+    patch("build_platform",f"grip_{side}",(.075*side,STAGE_Y,.153),(.022,.098,.012),MATTE_GRAPHITE,.003)
 
 
-# ===========================================================================
 # 5. REAR RESIN CARTRIDGE SILO, REAR HINGE PEDESTALS & SERVICE BULKHEAD
 # ===========================================================================
 # 5A. Iconic Formlabs Rear RFID Resin Cartridge (tucked in rear-left chamber bay inside hood swing!)
@@ -1284,7 +1168,8 @@ for gi in range(5):
         role="chamber_heater",
     )
 
-# 5C. Static Rear Damped Hinge Pedestals (mounted on rear deck ledge at y = +0.1680, z = -0.1060)
+# 5C. Fixed back panel and rear hinges.
+patch("hardware","back_panel",(0,.176,.032),(.372,.014,.288),SHELL)
 HINGE_XS = (-0.134, +0.134)
 for side_idx, hx in enumerate(HINGE_XS):
     # Static hinge mounting block bolted onto rear base deck
@@ -1330,163 +1215,21 @@ HOOD_Z_BOT = Z_DECK + 0.0015      # -0.1105 (seats flush on base deck gasket)
 HOOD_Z_FRAME_TOP = -0.0890        # 21.5 mm dark perimeter base trim frame
 HOOD_WALL_T = 0.0048              # Realistic 4.8 mm optical acrylic wall thickness
 
-# 6A. Bottom Black Viton UV-Blocking Seal Gasket under Hood Frame
-make_hollow_rounded_frame(
-    "hood_bottom_viton_gasket",
-    x_min=HOOD_X0 + 0.002,
-    x_max=HOOD_X1 - 0.002,
-    y_min=HOOD_Y0 + 0.002,
-    y_max=HOOD_Y1 - 0.002,
-    z_min=Z_DECK + 0.0004,
-    z_max=HOOD_Z_BOT + 0.0012,
-    wall_t=0.0085,
-    corner_r=CORNER_R - 0.002,
-    mat=VITON_RUBBER,
-    corner_segs=10,
-    group="door",
-    role="hood_seal",
-)
+# Three-sided cover with a fixed back panel. No moving rear wall sweeps
+# through the carriage. The roof, front and side panels leave the inside open.
+for side in (-1,1):
+    patch("door",f"side_{side}",(side*(HOOD_X1-.0024),-.00425,.0916),
+          (.0048,.3445,.3612),UV_ORANGE_HOOD)
+    patch("door",f"edge_{side}",(side*(HOOD_X1-.0055),-.00425,-.09975),
+          (.011,.3445,.0215),HOOD_DARK_FRAME)
+patch("door","front_pane",(0,HOOD_Y0+.0024,.0916),(.3854,.0048,.3612),UV_ORANGE_HOOD)
+patch("door","grip_rim",(0,HOOD_Y0+.0055,-.09975),(.373,.011,.0215),HOOD_DARK_FRAME)
+patch("door","roof",(0,-.00425,.2746),(.395,.3445,.0048),UV_ORANGE_HOOD)
 
-# 6B. Lower Wrap-Around Dark Charcoal Structural Hood Frame Rail (z in [-0.1105, -0.0890])
-make_hollow_rounded_frame(
-    "hood_lower_rim",
-    x_min=HOOD_X0,
-    x_max=HOOD_X1,
-    y_min=HOOD_Y0,
-    y_max=HOOD_Y1,
-    z_min=HOOD_Z_BOT,
-    z_max=HOOD_Z_FRAME_TOP,
-    wall_t=0.0110,
-    corner_r=CORNER_R - 0.0005,
-    mat=SHELL,
-    corner_segs=10,
-    group="door",
-    role="hood_frame",
-)
-
-# Subtle dark structural rear spine corner mullions tying lower frame to upper crown at rear corners
-for side_idx, sx in enumerate((-1.0, +1.0)):
-    make_box(
-        f"hood_rear_corner_mullion_{side_idx}",
-        size=(0.014, 0.012, Z_TOP - HOOD_Z_FRAME_TOP - 0.014),
-        pos=(sx * (HOOD_X1 - 0.010), HOOD_Y1 - 0.006, (HOOD_Z_FRAME_TOP + Z_TOP - 0.014) * 0.5),
-        mat=HOOD_DARK_FRAME,
-        bevel=0.0015,
-        group="door",
-        role="hood_frame",
-    )
-
-# 6C. Iconic 5-Sided Hollow Translucent Safety-Orange UV-Blocking Acrylic Hood Shell
-# Built as a genuine watertight 4.8 mm thick hollow shell with rounded vertical corners
-# and a crisp 2-step beveled crown top up to Z_TOP = +0.2770 m!
-def build_hollow_uv_orange_hood() -> bpy.types.Object:
-    bm = bmesh.new()
-    segs = 10
-    r_base = CORNER_R - 0.0008
-
-    # Outer shell vertical + beveled crown rings (world 1:1 coords before hinge shift)
-    outer_specs = [
-        (0.0000, HOOD_Z_FRAME_TOP - 0.0005),
-        (0.0000, Z_TOP - 0.0130),
-        (0.0042, Z_TOP - 0.0040),
-        (0.0115, Z_TOP),
-    ]
-    # Inner hollow cavity rings (inset by HOOD_WALL_T = 4.8 mm)
-    t = HOOD_WALL_T
-    inner_specs = [
-        (t + 0.0000, HOOD_Z_FRAME_TOP - 0.0005),
-        (t + 0.0000, Z_TOP - 0.0130 - t * 0.70),
-        (t + 0.0040, Z_TOP - 0.0040 - t * 0.85),
-        (t + 0.0110, Z_TOP - t),
-    ]
-
-    outer_rings: list[list] = []
-    for inset, z in outer_specs:
-        pts = rounded_rect_loop(
-            HOOD_X0 + inset,
-            HOOD_X1 - inset,
-            HOOD_Y0 + inset,
-            HOOD_Y1 - inset,
-            max(0.003, r_base - inset * 0.6),
-            segs=segs,
-        )
-        outer_rings.append([bm.verts.new(Vector((x, y, z)) - HINGE_ORIGIN_1TO1) for x, y in pts])
-
-    inner_rings: list[list] = []
-    for inset, z in inner_specs:
-        pts = rounded_rect_loop(
-            HOOD_X0 + inset,
-            HOOD_X1 - inset,
-            HOOD_Y0 + inset,
-            HOOD_Y1 - inset,
-            max(0.002, r_base - inset * 0.6),
-            segs=segs,
-        )
-        inner_rings.append([bm.verts.new(Vector((x, y, z)) - HINGE_ORIGIN_1TO1) for x, y in pts])
-
-    n = len(outer_rings[0])
-    # Outer walls + crown bevel bands
-    for r_i in range(len(outer_rings) - 1):
-        r0, r1 = outer_rings[r_i], outer_rings[r_i + 1]
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
-    # Outer flat top roof cap
-    bm.faces.new(outer_rings[-1])
-
-    # Inner hollow cavity walls + inner crown bevel (reversed winding for inward normals)
-    for r_i in range(len(inner_rings) - 1):
-        r0, r1 = inner_rings[r_i], inner_rings[r_i + 1]
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((r0[j], r0[i], r1[i], r1[j]))
-    # Inner flat ceiling cap
-    bm.faces.new(list(reversed(inner_rings[-1])))
-
-    # Bottom rim connecting outer base ring to inner base ring
-    ob, ib = outer_rings[0], inner_rings[0]
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((ib[i], ib[j], ob[j], ob[i]))
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new("hood_uv_orange_shell_mesh")
-    bm.to_mesh(mesh)
-    bm.free()
-
-    # Smooth curved corners & bevels while keeping flat faces optically crisp
-    for p in mesh.polygons:
-        nx, ny, nz = abs(p.normal.x), abs(p.normal.y), abs(p.normal.z)
-        p.use_smooth = not (nx > 0.985 or ny > 0.985 or nz > 0.985)
-
-    obj = bpy.data.objects.new("hood_uv_orange_shell", mesh)
-    scene.collection.objects.link(obj)
-    obj.location = Vector((0.0, 0.0, 0.0))
-    return _register_part(obj, "hood_uv_orange_shell", UV_ORANGE_HOOD, "door", "uv_hood")
-
-
-build_hollow_uv_orange_hood()
-
-# 6D. Luminous Deep-Orange Beveled Crown Trim Accent (highlights iconic Formlabs orange edge refraction!)
-make_hollow_rounded_frame(
-    "hood_crown_orange_edge_highlight",
-    x_min=HOOD_X0 + 0.0085,
-    x_max=HOOD_X1 - 0.0085,
-    y_min=HOOD_Y0 + 0.0085,
-    y_max=HOOD_Y1 - 0.0085,
-    z_min=Z_TOP - 0.0046,
-    z_max=Z_TOP - 0.0012,
-    wall_t=0.0035,
-    corner_r=0.008,
-    mat=UV_ORANGE_EDGE,
-    corner_segs=10,
-    group="door",
-    role="uv_hood_trim",
-)
 
 # 6E. Twin Machined Brushed-Aluminum Rear Hinge Straps (wrap cleanly onto static hinge pins!)
 for side_idx, hx in enumerate(HINGE_XS):
-    # Rotating hinge barrel knuckle centered ON HINGE_ORIGIN_1TO1 (y = +0.1680, z = -0.1060)
+    # Rotating hinge barrel knuckle centered ON HINGE_ORIGIN_1TO1
     make_cylinder(
         f"hood_hinge_knuckle_{side_idx}",
         radius=0.0078,
@@ -1636,9 +1379,15 @@ def _export_group_objs(
 DOOR_PIVOT.rotation_euler = (0.0, 0.0, 0.0)
 bpy.context.view_layer.update()
 
-static_subs, s_min, s_max = _export_group_objs(
-    STATIC_PARTS, "static", Vector((0.0, 0.0, 0.0)), NORM_SCALE, HUB_EXPORT_DIR
-)
+origins = {"build_platform": SAMPLE_PORT_1TO1, "resin_tank": Vector((0,STAGE_Y,Z_DECK)),
+           "door": HINGE_ORIGIN_1TO1, "hardware": Vector((0,0,0))}
+removable = {}
+for role in ("build_platform","resin_tank"):
+    removable[role],_,_ = _export_group_objs(
+        [o for o in STATIC_PARTS if o["role"]==role],role,origins[role],1.,HUB_EXPORT_DIR)
+static_subs,s_min,s_max = _export_group_objs(
+    [o for o in STATIC_PARTS if o["role"] not in removable],"static",origins["hardware"],1.,HUB_EXPORT_DIR)
+
 door_subs, d_min, d_max = _export_group_objs(
     DOOR_PARTS, "door", HINGE_ORIGIN_1TO1, NORM_SCALE, HUB_EXPORT_DIR
 )
@@ -1675,32 +1424,24 @@ def box_from_bounds_1to1(
     }
 
 
-# Hollow-chamber collision boxes in normalized local frame:
-#   1. Outer housing and right display glass.
-#   2. resin_tank_frame: LFD resin tank seated on deck below build platform
-#   3. rear_z_tower: vertical rear Z-axis column + leadscrew behind build platform
-#   4. rear_cartridge_silo: rear-left resin cartridge housing behind build platform
-#   5. stainless_build_platform: precision flat stainless build stage whose top face sits
-#      EXACTLY at Z_STAGE_TOP = -0.0400!
-#   6. z_carriage_arm: rigid cantilever bridge behind platform (top flush <= Z_STAGE_TOP)
-#   -> Entire upper & front build chamber above the flat stainless build platform is 100% HOLLOW!
+# Explicit tank walls and lip retain a dry recessed basin.
+for width,depth,thickness,z0,z1,label in [
+    (.310,.224,.016,Z_DECK,Z_TANK_TOP-.006,"wall"),
+    (.318,.230,.012,Z_TANK_TOP-.006,Z_TANK_TOP,"lip")]:
+    for side in (-1,1):
+        for axis in (0,1):
+            x=side*(width-thickness)/2 if axis==0 else 0
+            y=side*(depth-thickness)/2 if axis==1 else 0
+            size=(thickness,depth) if axis==0 else (width-2*thickness,thickness)
+            patches["resin_tank"].append(dict(name=f"{label}_{side}_{axis}",
+                 pos=(x,STAGE_Y+y,(z0+z1)/2),half_size=(size[0]/2,size[1]/2,(z1-z0)/2)))
 collision_boxes = [
-    box_from_bounds_1to1("lower_printer_base", -0.1970, +0.1970, Y_BASE_FRONT, +0.1780, Z_BOTTOM, Z_DECK),
+    box_from_bounds_1to1("lower_printer_base", -.197, .197, Y_BASE_FRONT, .178, Z_BOTTOM, Z_DECK),
     box_from_bounds_1to1("display", SCR_X-.0905, SCR_X+.0905, SCR_Y_GLASS-.001, Y_BASE_FRONT, SCR_Z-.064, SCR_Z+.064),
-    box_from_bounds_1to1("resin_tank_frame", TANK_X0, TANK_X1, TANK_Y0, TANK_Y1, Z_DECK, Z_TANK_TOP),
-    box_from_bounds_1to1("rear_z_tower", -0.0760, +0.0760, Z_TOWER_FRONT_Y, Z_TOWER_REAR_Y, Z_DECK, Z_TOWER_TOP),
-    box_from_bounds_1to1("rear_cartridge_silo", -0.1680, -0.0960, +0.0940, +0.1580, Z_DECK, +0.1520),
-    box_from_bounds_1to1(
-        "stainless_build_platform",
-        STAGE_X - STAGE_W * 0.5,
-        STAGE_X + STAGE_W * 0.5,
-        STAGE_Y - STAGE_D * 0.5,
-        STAGE_Y + STAGE_D * 0.5,
-        Z_STAGE_BOT,
-        Z_STAGE_TOP,
-    ),
-    box_from_bounds_1to1("z_carriage_arm", -0.0470, +0.0470, STAGE_Y + STAGE_D * 0.5, Z_TOWER_FRONT_Y, Z_STAGE_BOT - 0.008, Z_STAGE_TOP),
-]
+    box_from_bounds_1to1("rear_z_tower", -.076,.076,Z_TOWER_FRONT_Y,Z_TOWER_REAR_Y,Z_DECK,Z_TOWER_TOP),
+    box_from_bounds_1to1("rear_cartridge_silo",-.168,-.096,.094,.158,Z_DECK,.152),
+] + patches["hardware"]
+
 
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
@@ -1731,6 +1472,62 @@ articulation = {
     "collision_boxes_local": collision_boxes,
 }
 
+def export_operation_model():
+    """Unlatched loading posture. Both removable parts move under contact."""
+    root=ET.Element("mujoco", model="Form4")
+    add=ET.SubElement
+    def vec(v):
+        return " ".join(f"{x:.12g}" for x in v)
+
+    add(root,"compiler",angle="radian")
+    add(root,"option",timestep=".0002",integrator="implicitfast")
+    asset=add(root,"asset")
+    world=add(root,"worldbody")
+    sites={"hardware":{"mount_face":(0,-.085,.135)},
+           "door":{"rim":HANDLE_CLOSED_1TO1},
+           "build_platform":{"print_face":SAMPLE_PORT_1TO1,
+                             "left_grip":(-.075,STAGE_Y,.153),"right_grip":(.075,STAGE_Y,.153)},
+           "resin_tank":{"tank_floor":(0,STAGE_Y,-.1055),
+                         "tank_left":(-.148,STAGE_Y,-.067),"tank_right":(.148,STAGE_Y,-.067)}}
+    for group,items in dict(hardware=static_subs,door=door_subs,**removable).items():
+        origin=origins[group]
+        body=add(world,"body",name=group,pos=vec(origin))
+        if group=="door":
+            a=HINGE_OPEN_RAD
+            body.set("quat",vec((math.cos(a/2),-math.sin(a/2),0,0)))
+            add(body,"joint",name="cover_angle",type="hinge",axis=vec(HINGE_AXIS),
+                range=vec((0,a)),ref=str(a),frictionloss="2.4",damping=".6")
+            add(body,"inertial",mass="1.8",pos="0 -.199 -.038",diaginertia=".061 .069 .064")
+        elif group in removable:
+            add(body,"freejoint",name=group+"_free")
+            if group=="resin_tank":
+                add(body,"inertial",mass=".55",pos="0 0 .022",diaginertia=".004 .007 .010")
+            else:
+                add(body,"inertial",mass=".82",pos="0 0 .014",diaginertia=".0016 .0032 .0044")
+        for item in items:
+            file=Path(item["obj"])
+            add(asset,"mesh",name=file.stem,file=file.name,inertia="shell")
+            add(body,"geom",type="mesh",mesh=file.stem,rgba=vec(item["rgba"]),
+                contype="0",conaffinity="0",mass="0")
+        for item in (collision_boxes if group=="hardware" else patches[group]):
+            add(body,"geom",type="box",name=item["name"],pos=vec(Vector(item["pos"])-origin),
+                size=vec(item["half_size"]),mass="0",rgba="0 0 0 0",solref=".002 1",
+                friction=".45 .004 .0001")
+        for name,point in sites[group].items():
+            add(body,"site",name=name,pos=vec(Vector(point)-origin),size=".002",rgba="0 0 0 0")
+    add(add(root,"sensor"),"jointpos",joint="cover_angle",name="cover_position")
+    path=HUB_EXPORT_DIR/"fabrication_station.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    return dict(mjcf=path.name,lid_joint="cover_angle",lid_site="rim",platform_joint="build_platform_free",
+                platform_grips=["left_grip","right_grip"],platform_insert_axis=[0,1,0],
+                support_site="print_face",support_normal=[0,0,-1],tank_joint="resin_tank_free",
+                tank_grips=["tank_left","tank_right"],tank_floor_site="tank_floor",
+                initial_state="cover_open_carriage_parked_latches_released_no_mixer",
+                scope="Dry loading only. Fixed open latches. Mechanical dimensions and dynamics estimated.")
+
+
+articulation["operation_model"]=export_operation_model()
 art_path = HUB_EXPORT_DIR / "articulation.json"
 art_path.write_text(json.dumps(articulation, indent=2) + "\n", encoding="utf-8")
 print(f"[EXPORT] articulation.json saved: {art_path}")

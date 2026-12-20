@@ -21,7 +21,7 @@ Pass instrument directory names instead of `--all` to select individual builds. 
 
 ## Load contact-driven instruments in MuJoCo
 
-Nineteen builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+Twenty builders export MuJoCo manipulation models alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -44,6 +44,7 @@ Nineteen builders export MuJoCo manipulation models alongside `articulation.json
 | Thermo Scientific HERACELL 150i | Independent outer and inner glass doors, both unlocked, and three sample shelves |
 | Quorum Q150T ES Plus | Rear-hinged cover, separate free specimen table and hollow glass cylinder; unlocked loading configuration |
 | Thermo Scientific Mini-Mite TF55035A-1 | Split furnace hood, hollow process tube, end supports and removable sample boat; cold, unlatched configuration |
+| Formlabs Form 4 | Rear-hinged cover, removable build platform and dry resin tank; carriage parked and latches released |
 
 Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
 
@@ -84,6 +85,31 @@ The S220, Zetasizer and H1 also loaded together with G1 and both Dex3 hands: 47 
 The Labconco, Spinsolve and HERACELL models also loaded together with G1: 46 joints, 43 robot actuators and three sensors. A force-limited fixture raised the Labconco sash 452.75 mm and closed it, with handle-contact peaks of 12.02 N upward and 12.18 N downward. The Spinsolve holder supported its 12.5 g tube assembly for 1.75 s after the jaws released it. Separate probes opened the HERACELL outer and glass doors to 109.39° and 87.74°, and its middle shelf supported a 90 g specimen. These measurements use estimated mechanics and external fixtures. Airflow, NMR acquisition and incubation processes are outside the mechanical models.
 
 The open Quorum chamber accepted a 10 g specimen; the table supported 0.0981 N after the fixture withdrew. In the Mini-Mite test, a torque-limited fixture opened the hood to 97.42° and closed it, while a fork removed and returned the sample boat through the tube mouth. The hood remained under fixture control. Unlocking, hands-free hood retention, vacuum deposition and heating were not tested.
+
+The Form 4 platform slides off its mounting arm with the latch released. A force-limited fixture pulled it out 230.29 mm, returned it and released it; the arm then carried 8.04 N. The model includes a separate empty resin tank and accessible grips. Cover retention, latch operation, robot grasping and printing are not established by this test.
+
+## Select matching labware in a task
+
+The Zetasizer and Spinsolve builders also export named labware variants. Select one in a specimen record's `scientific_properties`; retain its parent `kind` for device compatibility and volume checks.
+
+| Parent kind | `labware_variant` | Exterior envelope | Empty mass |
+| --- | --- | --- | --- |
+| `optical_cuvette` | `malvern_dts0012` | 12 × 12 × 45 mm | 2.18 g |
+| `nmr_tube` | `magritek_spinsolve_tube_holder` | 24 × 24 × 225 mm, including holder | 12.5 g |
+
+For example, set these fields on an optical-cuvette specimen:
+
+```json
+{
+  "kind": "optical_cuvette",
+  "mass_kg": 0.00218,
+  "scientific_properties": {"labware_variant": "malvern_dts0012"}
+}
+```
+
+`build_lab_scene_ir` carries the selection into `DynamicObjectIR.labware_variant`. The MuJoCo compiler uses the exported geometry, centre of mass and inertia without resizing the part or adding the generic tube stabilizer. Build the corresponding instrument first and set `SCIENCEGYM_ASSET_BUILD_ROOT` as above. Tasks that omit the variant keep their existing labware.
+
+These are dry mechanical assemblies with fixed empty masses. The parent capacity checks remain 3,500 µL for the cuvette and 800 µL for the NMR tube; liquid flow and added liquid mass are not modelled. In a 2,500-step G1 scene check, the cell seat and tube-holder ring supported 0.02139 N and 0.12263 N, respectively, with no activated grasp weld. This was a seating check, not a robot insertion trial.
 
 ## Builders and sources
 

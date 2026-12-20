@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -423,7 +424,13 @@ def build_lab_scene_ir(
     # Place specimens per-bench along front-left staging strip with guaranteed >= 3.2 cm physical air gap
     # (never overlaps adjacent flasks/microplates and leaves front-right bx+0.24 open for Handoff Bays!)
     bench_spec_groups: dict[str, list[Any]] = {}
+    variant_specs = {}
     for sp in spec.specimens:
+        variant = (sp.scientific_properties or {}).get('labware_variant')
+        if variant is not None:
+            lw = get_labware_spec(sp.kind, variant)
+            variant_specs[sp.specimen_id] = lw
+            sp = replace(sp, size_m=lw.default_size_m, mass_kg=lw.default_mass_kg)
         b = bench_map.get(sp.initial_station_id, benches[0])
         bench_spec_groups.setdefault(b.bench_id, []).append(sp)
 
@@ -439,6 +446,8 @@ def build_lab_scene_ir(
             col_xs = [right_x - 0.40, right_x - 0.29, right_x - 0.18, right_x - 0.07]
             row_ys = [front_y + 0.07, front_y + 0.16, front_y + 0.25]
             for idx_sp, sp in enumerate(sp_list):
+                lw = variant_specs.get(sp.specimen_id)
+                friction = lw.friction if lw else 0.85
                 px = col_xs[idx_sp % len(col_xs)]
                 py = row_ys[(idx_sp // len(col_xs)) % len(row_ys)]
                 pz = b_top_z + sp.size_m[2] * 0.5 + 0.002
@@ -450,9 +459,9 @@ def build_lab_scene_ir(
                     size_m=sp.size_m,
                     mass_kg=sp.mass_kg,
                     color_rgba=sp.color_rgba,
-                    friction=0.85,
+                    friction=friction, labware_variant=lw.asset_type if lw else None,
                 ))
-                expected_friction[sp.specimen_id] = 0.85
+                expected_friction[sp.specimen_id] = friction
             continue
         gap = 0.042
         py_row = b.position_m[1] - 0.25 if bench_layout != 'compact' else (b.position_m[1] - 0.24)
@@ -467,6 +476,8 @@ def build_lab_scene_ir(
         # Center row within [min_x, max_x] to keep every specimen well inside rear Panda's 0.95 m reach
         cursor_x = min_x + max(0.0, (avail_w - total_w) * 0.5)
         for sp in sp_list:
+            lw = variant_specs.get(sp.specimen_id)
+            friction = lw.friction if lw else 0.85
             half_x = sp.size_m[0] * 0.5
             px = cursor_x + half_x
             if px + half_x > max_x:
@@ -481,9 +492,9 @@ def build_lab_scene_ir(
                 size_m=sp.size_m,
                 mass_kg=sp.mass_kg,
                 color_rgba=sp.color_rgba,
-                friction=0.85,
+                friction=friction, labware_variant=lw.asset_type if lw else None,
             ))
-            expected_friction[sp.specimen_id] = 0.85
+            expected_friction[sp.specimen_id] = friction
 
     # Place tools on the far right corner of their home benches (clear of front-right Handoff Bay at bx+0.24)
     for idx, tl in enumerate(spec.tools):
@@ -1231,12 +1242,14 @@ def _compile_oa_corpus_paper(paper_id: str, rec: dict[str, Any], *, max_ops: int
     specimens: list[SpecimenSpec] = []
     for sp in rec.get('specimens', []):
         lw_type = sp.get('labware_type', 'coupon_plate')
-        lw = get_labware_spec(lw_type)
+        variant = (sp.get('scientific_properties') or {}).get('labware_variant')
+        lw = get_labware_spec(lw_type, variant)
         role = sp.get('role', 'sample')
         specimens.append(SpecimenSpec(
             specimen_id=sp['specimen_id'],
             name=sp['name'],
             kind=lw_type,
+            scientific_properties={'labware_variant': variant} if variant else {},
             initial_station_id='ws_prep',
             initial_device_id='prep_bench',
             mass_kg=lw.default_mass_kg,

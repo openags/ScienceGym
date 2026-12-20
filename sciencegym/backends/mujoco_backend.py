@@ -19,7 +19,7 @@ from typing import Any
 import numpy as np
 
 from sciencegym.assets.glb_extractor import find_lab_meshes_root
-from sciencegym.assets.labware_catalog import classify_labware_shape, load_labware_asset_contract
+from sciencegym.assets.labware_catalog import classify_labware_shape, get_labware_spec, load_labware_asset_contract
 from sciencegym.backends.base import RuntimePhysicsAudit, SimBackend
 from sciencegym.embodiments.base import BaseEmbodiment
 from sciencegym.embodiments.catalog import create_embodiment
@@ -362,12 +362,53 @@ def _dedupe_asset_lines(raw_lines: list[str]) -> list[str]:
     return out
 
 
+def _labware_contact_xml(obj: DynamicObjectIR, art: dict[str, Any]) -> list[str]:
+    """Use authored SI component frames without the generic box mass/size floors."""
+    import xml.etree.ElementTree as ET
+
+    def vec(values):
+        return ' '.join(f'{x:.12g}' for x in values)
+
+    parts = []
+    if inertia := art.get('inertial_local'):
+        parts.append(ET.Element('inertial', mass=str(inertia['mass']), pos=vec(inertia['pos']),
+                                diaginertia=vec(inertia['diaginertia'])))
+    for i, shape in enumerate(art['collision_geoms_local']):
+        name = obj.object_id if i == 0 else f"{obj.object_id}_{shape['name']}"
+        geom = ET.Element('geom', name=name, type=shape['type'], pos=vec(shape['pos']),
+                          size=vec(shape['size']), solref=vec(art['solref']), solimp=vec(art['solimp']),
+                          rgba='0 0 0 0', friction=f'{obj.friction} .005 .0001', contype='1', conaffinity='5')
+        if 'mass' in shape:
+            geom.set('mass', str(shape['mass']))
+        parts.append(geom)
+    for name, pos in art['sites_local_m'].items():
+        parts.append(ET.Element('site', name=f'{obj.object_id}__{name}', pos=vec(pos),
+                                rgba='0 0 0 0', size='.0006', group='4'))
+    return [ET.tostring(node, encoding='unicode') for node in parts]
+
+
 def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> tuple[str, dict[str, Any]]:
     """Compile LabSceneIR + single or multi-robot deployment into MuJoCo MJCF with collision bitmasks."""
     import xml.etree.ElementTree as ET
     from sciencegym.assets.articulated_contract import load_articulated_instrument, operation_mjcf
 
     dt = scene_ir.physics_timestep_s
+    variants = {}
+    for obj in scene_ir.objects:
+        variant = obj.labware_variant
+        if variant is None:
+            continue
+        spec = get_labware_spec(variant)
+        art = load_labware_asset_contract(variant)
+        if not art or art.get('kind') != variant or not art.get('collision_geoms_local'):
+            raise FileNotFoundError(f'Missing mechanical labware asset: {variant}/asset.json')
+        mass = (art['inertial_local']['mass'] if art.get('inertial_local') else
+                sum(g['mass'] for g in art['collision_geoms_local']))
+        if (tuple(obj.size_m) != tuple(art['real_dimensions_m']) or tuple(obj.size_m) != spec.default_size_m
+                or not math.isclose(mass, obj.mass_kg)):
+            raise ValueError(f'{obj.object_id} must use {variant} dimensions and mass without scaling')
+        variants[obj.object_id] = art
+        dt = min(dt, art['timestep_s'])
     operations, operation_meta = {}, {}
     for dev in scene_ir.devices:
         art = load_articulated_instrument(dev.device_type)
@@ -573,7 +614,7 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
     labware_cad_entries: dict[str, dict[str, Any]] = {}
     for obj in scene_ir.objects:
         lw_kind = classify_labware_shape(obj.object_id, obj.name, obj.kind)
-        lw_art = load_labware_asset_contract(lw_kind)
+        lw_art = variants.get(obj.object_id) or load_labware_asset_contract(lw_kind)
         if lw_art is None:
             continue
         lw_root = Path(lw_art['_mesh_root'])
@@ -591,6 +632,8 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         for s_idx, sub in enumerate(lw_art.get('submeshes', [])):
             abs_obj_p = (lw_root / sub['obj']).resolve()
             if not abs_obj_p.exists():
+                if obj.labware_variant:
+                    raise FileNotFoundError(abs_obj_p)
                 ok_all = False
                 break
             mname = f'lw_{obj.object_id}_m{s_idx:02d}'
@@ -863,10 +906,14 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
         else:
             vis_parts, hide_proxy = _object_visual_parts_xml(obj)
         rgba = '0 0 0 0' if hide_proxy else ' '.join(f'{c:.3f}' for c in obj.color_rgba)
-        lines.append(f'    <body name="obj_{obj.object_id}" pos="{ox:.4f} {oy:.4f} {oz:.4f}">')
+        position = (' '.join(f'{x:.12g}' for x in obj.position_m) if obj.labware_variant
+                    else f'{ox:.4f} {oy:.4f} {oz:.4f}')
+        lines.append(f'    <body name="obj_{obj.object_id}" pos="{position}">')
         lines.append(f'      <freejoint name="fj_{obj.object_id}"/>')
         cboxes = (lw_entry['art'].get('collision_boxes_local') or []) if lw_entry is not None else []
-        if cboxes:
+        if obj.labware_variant:
+            lines.extend(_labware_contact_xml(obj, variants[obj.object_id]))
+        elif cboxes:
             sc_x, sc_y, sc_z = lw_entry['scale_xyz']
             box_mass = max(0.002, obj.mass_kg / len(cboxes))
             for ci, cb in enumerate(cboxes):
@@ -878,11 +925,9 @@ def compile_scene_to_mjcf(scene_ir: LabSceneIR, embodiment: BaseEmbodiment) -> t
                     f'size="{bhx:.4f} {bhy:.4f} {bhz:.4f}" mass="{box_mass:.4f}" rgba="0 0 0 0" '
                     f'friction="{obj.friction:.4f} 0.005 0.0001" contype="1" conaffinity="5"/>'
                 )
-        # Tall slender glass tubes (e.g. 5 mm x 178 mm NMR tubes, aspect ratio > 5:1) sit in a weighted
-        # commercial square-flanged Delrin spinner (2 g borosilicate tube + 24 g flat-bottom base = 26 g:
-        # 12:1 base-to-stem CoM stability, zero wrist sag, zero rolling, exact 28 mm fit inside NMR bore!)
-        is_slender_tube = (hz / max(1e-4, max(hx, hy)) > 5.0) and (not cboxes)
-        if not cboxes:
+        # Preserve the legacy square stabilizer only for generic slender objects.
+        is_slender_tube = (hz / max(1e-4, max(hx, hy)) > 5.0) and not cboxes and not obj.labware_variant
+        if not cboxes and not obj.labware_variant:
             stem_mass = 0.002 if is_slender_tube else obj.mass_kg
             lines.append(
                 f'      <geom name="{obj.object_id}" type="box" size="{hx:.4f} {hy:.4f} {hz:.4f}" '
