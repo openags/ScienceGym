@@ -97,3 +97,9 @@ python native_chain_replay.py "$ROOT/native_chain.zip" "$ROOT/result.json" \
 - `reference_demo.evaluated` stays false for independent policies. The separate `--reference-dir` path requires demonstration-specific code and inputs outside this release.
 
 Run `python -B -m unittest test_ftir_process test_ftir_policy_host test_policy_io` on Linux for the process, host and pipe tests. The 160-step miniature fixture replays exactly and fails task scoring because it lacks instrument evidence. A separate real-scene integration check receives RGB-D in an isolated policy process, records 80 native steps and replays exactly; task scoring correctly rejects the unfinished experiment. Neither check provides full FTIR completion credit.
+
+## Render a native replay
+
+Add `--video-dir NEW_EXTERNAL_DIRECTORY` to the replay command to encode a 24 fps video with synchronized overview, side and hand views. Install Pillow and provide `ffmpeg` on PATH or install `imageio-ffmpeg`. Rendering uses a separate display state and does not supply observations to the policy.
+
+`synchronized.mp4` labels the simulation time and recorded reference phase; independent policies have no reference-phase label. `render_receipt.json` maps every frame to its native step and identifies the source archive. The original replay result remains the source of task scores. An interrupted render retains the `.rendering.mp4` suffix and an incomplete receipt.

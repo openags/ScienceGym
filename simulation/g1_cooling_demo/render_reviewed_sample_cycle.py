@@ -1,21 +1,143 @@
-"""Render a recorded sample cycle in the original full room without overlays.
+"""Render reviewed components or provide synchronized views for native replay.
 
-Videos require runtime, public-command replay and independent native replay.
-A runtime-only preview produces stills with its qualification recorded in the
-receipt. Every frame uses one recorded state; no physical interpolation occurs.
+The component CLI requires runtime, public-command and native reviews for video.
+The native replay observer can also illustrate failed tasks. Its encoding status
+grants no task credit. Both paths use actual states without interpolation.
 """
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import math
 from pathlib import Path
+import shutil
 import subprocess
 import time
 
 import mujoco
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from device_contact_scope import sha
+
+
+def encoder_for(path, fps):
+    executable = shutil.which('ffmpeg')
+    if executable is None:
+        from imageio_ffmpeg import get_ffmpeg_exe
+        executable = get_ffmpeg_exe()
+    return subprocess.Popen([executable,'-v','error','-f','rawvideo','-pix_fmt','rgb24',
+        '-s','1280x720','-r',str(fps),'-i','-','-an','-c:v','libx264','-preset','fast',
+        '-crf','21','-threads','4','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],
+        stdin=subprocess.PIPE)
+
+
+class NativeViews:
+    """Render the left endpoint of each frame interval from a copied native state."""
+    fps = 24
+
+    def __init__(self, model, meta, renderer, encoder):
+        self.data = mujoco.MjData(model)
+        self.model, self.renderer, self.encoder = model, renderer, encoder
+        self.steps_per_second = round(1 / meta['dt'])
+        self.frames = []
+        self.next_step = 0
+        self.transitions = [] if 'episode_budget_steps' in meta else [
+            {key:p[key] for key in ('step','segment','phase')} for p in meta['phases']]
+        self.phase = -1
+        self.option = mujoco.MjvOption()
+        self.option.geomgroup[3] = 0
+        self.option.sitegroup[:] = 0
+        self.camera = mujoco.MjvCamera()
+        self.hands = {side:[i for i in range(model.ngeom)
+                           if model.geom(i).name.startswith(f'dex3_{side}_geom_')]
+                      for side in ('left','right')}
+        try:
+            self.font = ImageFont.truetype('DejaVuSans.ttf', 17)
+        except OSError:
+            try:
+                self.font = ImageFont.load_default(size=17)
+            except TypeError:  # Pillow before 10.1
+                self.font = ImageFont.load_default()
+
+    def capture(self, step, snapshot, spec):
+        m, d = self.model, self.data
+        mujoco.mj_setState(m, d, snapshot, spec)
+        mujoco.mj_fwdPosition(m, d)
+        while self.phase+1 < len(self.transitions) and self.transitions[self.phase+1]['step'] <= step:
+            self.phase += 1
+        label = 'unlabelled'
+        if self.phase >= 0:
+            event = self.transitions[self.phase]
+            label = f"{event['segment']} / {event['phase']}"
+        pelvis = d.body('pelvis')
+        front = math.degrees(math.atan2(pelvis.xmat[3],pelvis.xmat[0])) + 180
+        center = pelvis.xpos + .18 * pelvis.xmat.reshape(3,3)[:,0]
+        # Looking straight through a benchtop instrument hides the operator.
+        views = [('Overview', center, 2.7, front+138, -28.), ('Side', center, 2.7, front-90, -18.)]
+        for side, ids in self.hands.items():
+            if ids:
+                views.append((side.title()+' hand', d.geom_xpos[ids].mean(0), .33, front, -45.))
+            else:
+                views.append((side.title()+' hand unavailable', center, 2.7, front+138, -28.))
+        image = Image.new('RGB', (1280,720))
+        draw = ImageDraw.Draw(image)
+        for i,(name,target,distance,azimuth,elevation) in enumerate(views):
+            cam = self.camera
+            cam.lookat[:] = target
+            cam.distance,cam.azimuth,cam.elevation = distance,azimuth,elevation
+            self.renderer.update_scene(d,camera=cam,scene_option=self.option)
+            x,y = (i%2)*640,(i//2)*360
+            image.paste(Image.fromarray(self.renderer.render()),(x,y))
+            draw.text((x+12,y+10),name,font=self.font,fill='white',stroke_width=2,stroke_fill='black')
+        draw.rectangle((0,688,1280,720),fill='#142535')
+        draw.text((12,694),f'Simulation | G1 + dual Dex3 | {d.time:.6f} s    step {step}    {label}',
+                  font=self.font,fill='white')
+        self.encoder.stdin.write(image.tobytes())
+        self.frames.append(step)
+        # Round absolute frame times, never an accumulated fractional stride.
+        self.next_step = (len(self.frames)*self.steps_per_second+self.fps//2)//self.fps
+
+
+@contextmanager
+def native_video(directory, model, meta, archive):
+    out = Path(directory)
+    out.mkdir(parents=True,exist_ok=False)
+    partial = out/'synchronized.rendering.mp4'
+    receipt = out/'render_receipt.json'
+    info = dict(status='incomplete', simulation=True, archive=Path(archive).name, mjb_sha256=meta['mjb_sha256'],
+                native_dt_s=meta['dt'], fps=NativeViews.fps, physics_interpolation=False)
+    receipt.write_text(json.dumps(info)+'\n')
+    try:
+        with mujoco.Renderer(model,height=360,width=640,max_geom=model.ngeom+1000) as renderer:
+            encoder = encoder_for(partial,NativeViews.fps)
+            try:
+                views = NativeViews(model,meta,renderer,encoder)
+                yield views,info
+                if not views.frames or views.next_step < meta['steps'] or 'terminal' not in info:
+                    raise ValueError('Native video frame sequence incomplete')
+                encoder.stdin.close()
+                if encoder.wait():
+                    raise RuntimeError('Native video encoding failed')
+            finally:
+                if encoder.poll() is None:
+                    encoder.kill()
+                    encoder.wait()
+        digest = hashlib.sha256()
+        with partial.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(1 << 20), b''):
+                digest.update(chunk)
+        final = out/'synchronized.mp4'
+        info.update(status='encoded', video=final.name, video_sha256=digest.hexdigest(),
+                    steps=meta['steps'], frame_to_step=views.frames, phase_starts=views.transitions,
+                    panels=['overview','side','left_hand','right_hand'], video_duration_s=len(views.frames)/views.fps,
+                    simulated_duration_s=meta['steps']*meta['dt'])
+        partial.rename(final)
+        receipt.write_text(json.dumps(info)+'\n')
+    except BaseException as error:
+        info.update(status='incomplete',error=str(error)[:300])
+        receipt.write_text(json.dumps(info)+'\n')
+        raise
 
 
 def main():
@@ -70,9 +192,7 @@ def main():
             posters={min(count-1,round(t*fps)) for t in poster_times}
             selected=sorted(posters) if a.runtime_preview else range(count);encoder=None;mapping=[]
             if not a.runtime_preview:
-                encoder=subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24',
-                    '-s','1280x720','-r',str(fps),'-i','-','-an','-c:v','libx264','-preset','fast',
-                    '-crf','21','-threads','4','-pix_fmt','yuv420p','-movflags','+faststart',str(out/(name+'.rendering.mp4'))],stdin=subprocess.PIPE)
+                encoder=encoder_for(out/(name+'.rendering.mp4'),fps)
             try:
                 for f in selected:
                     requested=duration if f==count-1 else f/fps

@@ -1,5 +1,6 @@
 """One continuous FTIR plant. Record held controls and replay without any policy."""
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -1141,9 +1142,9 @@ class PhysicalChain:
 
 
 def replay(path, output, *, evidence=None, reference=None, instrument_contract=None, setup=None, budget_s=None,
-           model_cache=None):
+           model_cache=None, video_dir=None):
     from vacuum_pen_interface import NativeVacuumPen
-    with zipfile.ZipFile(path) as archive:
+    with zipfile.ZipFile(path) as archive, ExitStack() as rendering:
         meta = json.loads(archive.read('metadata.json'))
         if meta['mujoco'] != mujoco.__version__ or meta['dt'] != PERIOD:
             raise ValueError('Replay requires matching MuJoCo version and timestep')
@@ -1212,6 +1213,10 @@ def replay(path, output, *, evidence=None, reference=None, instrument_contract=N
                 demo_error = str(exc)
         segments = []
         device = NativeVacuumPen(m,contact_interface=True) if task or independent else None
+        video = None
+        if video_dir is not None:
+            from render_reviewed_sample_cycle import native_video
+            video, receipt = rendering.enter_context(native_video(video_dir,m,meta,path))
         rows = updates = step = 0
         for block in range(meta['blocks']):
             records = array(f'controls_{block}')
@@ -1241,6 +1246,8 @@ def replay(path, output, *, evidence=None, reference=None, instrument_contract=N
                 if device is None and ctrl[valve] != 0:
                     raise ValueError('Device activated before loading')
                 while step < until:
+                    if video is not None and step == video.next_step:
+                        video.capture(step,state(m,d),SPEC)
                     status = None
                     if device is not None:
                         status = device.update(d)
@@ -1252,6 +1259,8 @@ def replay(path, output, *, evidence=None, reference=None, instrument_contract=N
                             raise ValueError(f'Phase disagreement at {step}: {entry["phase"]}')
                         entry = None
                     count = 1 if device is not None or audit else until-step
+                    if video is not None and count > 1:
+                        count = min(count,video.next_step-step)
                     mujoco.mj_step(m, d, nstep=count)
                     if task:
                         task.observe_native(d,status)
@@ -1286,6 +1295,9 @@ def replay(path, output, *, evidence=None, reference=None, instrument_contract=N
             result['physical'] = dict(task_outcome=dict(passed=False,incomplete=True,
                 failure=missing),reference_demo=dict(evaluated=False,passed=False))
         output.write_text(json.dumps(result, indent=2, default=lambda x:x.item())+'\n')
+        if video is not None:
+            receipt.update(source_sha256=result['source_sha256'], terminal=terminal)
+            rendering.close()
         print(json.dumps(dict(native_replay_exact=True,steps=step,
                               checks=result.get('physical',{}).get('checks'))),flush=True)
         if evidence and task is None:
@@ -1300,6 +1312,9 @@ if __name__ == '__main__':
     parser.add_argument('archive', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--model-cache',type=Path,help='Shared MJB directory (default: native_models beside episode directories)')
+    parser.add_argument('--video-dir',type=Path,
+                        help='New external directory for synchronized 24 fps replay and native-step mapping. '
+                             'Requires Pillow and ffmpeg. Video labels are descriptive only.')
     parser.add_argument('--evidence',type=Path,help='Task outcome from the initial plant contract and instrument setup')
     parser.add_argument('--reference-dir',type=Path,help='Additionally score the reference demonstration using its gold-reference contracts')
     parser.add_argument('--instrument-contract',type=Path,help='Existing FTIR contact and configuration contract')
@@ -1310,4 +1325,4 @@ if __name__ == '__main__':
         parser.error('Physical inputs require --evidence')
     replay(args.archive, args.output,evidence=args.evidence,reference=args.reference_dir,
            instrument_contract=args.instrument_contract,setup=args.setup,budget_s=args.budget_s,
-           model_cache=args.model_cache)
+           model_cache=args.model_cache,video_dir=args.video_dir)
