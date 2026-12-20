@@ -31,17 +31,17 @@ Sphere-stock records distinguish all five nominal sizes, size distributions, che
 
 ## Authored stage DAG
 
-The paper does not define a traceable experimental chronology; the following is an authored evidence-processing order. dependencies.json preserves the accepted route graph.
+The paper does not define a traceable experimental chronology. The numbers below identify evidence obligations in dependencies.json. After R01 the optical component checks in R05 and the theoretical review in R12 can proceed independently of specimen preparation. R04 records a reference-first custody policy adopted for this task. Once R06 has documented the relevant child states, transmission, reflection and comparator records can arrive in any order. R10 reconciles published claims against branch dispositions, including holds, without requesting additional measurements.
 
 1. R01 registers source/version, rights boundary, deduplication and prospective repeat/metric/exclusion policy IDs
 2. R02 identifies four target families, carriers, lots and surfaces. E04 may remain held while other families retain their records
 3. R03 accepts finished-specimen certificates and creates parent-linked preparation states. Every physical operation remains behind a qualified service interface
 4. R04 accepts SEM reference metadata, ROI maps, calibrations and a post-service state. SEM exposure is not presumed nonperturbing
 5. R05 distinguishes sphere lots, contained stock and both SIL/objective compatibility receipts. The source star sphere diameter remains null
-6. R06 creates sphere-contact child states from the reference-characterized baseline and explicit SIL-contact child states. Bare controls retain a separate uncoated state or documented matched specimen; a coated state cannot be relabeled bare
+6. R06 binds the E01, E02 and E03 illustrated observations to the 4.74 µm silica lot. E04 retains its unreported diameter. The smaller and larger sphere trials remain size-screen evidence. Same-disc controls preserve the documented bare baseline and distinct SIL contact states. A separate comparator specimen requires a matching receipt
 7. R07 accepts E01/E02 transmission records with specimen, state, ROI, independent focus, calibration and frame provenance
 8. R08 accepts E03/E04 reflection records without promoting star composition or sphere size. Held optical evidence remains absent
-9. R09 preserves bare and both SIL comparators, their separate focus records, objective differences, contact states and failed/unassessed outcomes
+9. R09 preserves bare and both SIL comparators. The bare objective must be documented for the actual observation. Only the two SIL objectives are fixed by the clearance description in SI Fig. S1. The three controls and E03 each require their own record identity, raw image hash and focus record. Unresolved observations remain valid evidence
 10. R10 retains C02/C03/C04/E05 evidence categories and missing data. Source claims do not become new measurements
 11. R11 checks optical/SEM pairing, exact-state correspondence or explicitly limited equivalence, frozen metric policy, uncertainty and independent reviewer IDs. It cannot certify resolution
 12. R12 inventories N01–N04 source methods with code_run, simulation_run and generated_data all false

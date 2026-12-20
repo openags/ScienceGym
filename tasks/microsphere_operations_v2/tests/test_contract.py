@@ -68,6 +68,38 @@ class ContractTests(unittest.TestCase):
         for field,value in [('mode','reflection'),('frame_id','FRAME_VIRTUAL'),('state_id','wrong'),('specimen_id','wrong'),('origin','source_report'),('outcome','resolved'),('raw_record_sha256','x')]:
             with self.subTest(field=field):self.reject('R07',lambda r:r['payload']['E01']['optical'].update({field:value}))
         self.reject('R08',lambda r:r['payload']['E04'].update(optical=measurement('E04','optical','fake')))
+    def test_illustrated_conditions_exclude_size_screen_lots(self):
+        import json
+        setup=json.loads((ROOT/'preparation_routes.json').read_bytes())['optical_setup']
+        lots=self.receipts['fixture.receipt.R05']['payload']['sphere_lots']
+        self.assertIsNone(setup['illustrated_sphere_diameter_um']['E04'])
+        for branch in ('E01','E02','E03'):
+            for lot in lots:
+                if lot['nominal_diameter_um']==setup['illustrated_sphere_diameter_um'][branch]:
+                    continue
+                with self.subTest(branch=branch,lot=lot['lot_id']):
+                    self.reject('R06',lambda r:r['payload'][branch].update(sphere_lot_id=lot['lot_id']))
+        self.reject('R06',lambda r:r['payload']['C01'].update(bare_state_id='foreign.baseline'))
+        self.reject('R06',lambda r:r['payload']['C01'].update(sil_0p5_contact_receipt_id='fixture.sil.large.contact'))
+
+    def test_independent_measurement_order_and_distinct_control_images(self):
+        def submit(ledger,oid):
+            ledger.propose(dict(operation_id=oid,evidence_id='fixture.receipt.'+oid))
+        ledger=new_ledger(self.receipts)
+        for oid in ('R01','R12','R05','R02','R03','R04','R06','R09','R08','R07','R11','R10','R13'):
+            submit(ledger,oid)
+        self.assertTrue(ledger.design_complete)
+        for key in ('record_id','raw_record_sha256','focus_receipt_id'):
+            rows=copy.deepcopy(self.receipts)
+            rows['fixture.receipt.R09']['payload']['bare']['optical'][key]=rows['fixture.receipt.R08']['payload']['E03']['optical'][key]
+            for first,second in [('R08','R09'),('R09','R08')]:
+                ledger=run_until(new_ledger(rows),'R07')
+                submit(ledger,first)
+                with self.assertRaisesRegex(ContractError,'Reused Blu-ray'):
+                    submit(ledger,second)
+        rows=copy.deepcopy(self.receipts)
+        rows['fixture.receipt.R09']['payload']['bare']['objective_magnification']=40
+        submit(run_until(new_ledger(rows),'R07'),'R09')
     def test_bare_and_sil_linkage(self):
         self.reject('R09',lambda r:r['payload']['bare']['optical'].update(state_id='fixture.E03.sphere'))
         self.reject('R09',lambda r:r['payload']['SIL_0p5mm']['optical'].update(state_id='foreign'))

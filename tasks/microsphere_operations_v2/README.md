@@ -8,6 +8,8 @@ All physical work remains HOLD_QUALIFICATION. Sixteen source/service input gaps 
 
 Only agent_visible.json is actor-facing. The evaluator owns independent receipts and the other files. Read TASK_DESIGN.md, RELEASE_BOUNDARY.json and NOTICE.md before use. The paired scene is illustrative, has 33 evidence-only anchors, and is not calibrated hardware geometry or an optical model.
 
+The historical review and VERIFICATION.json refer to the original core recorded in those files. The current core adds branch-specific checks for sphere diameter, bare-disc lineage and independent imaging records. The optical setup and reported template conditions are listed in preparation_routes.json.
+
 Offline checks:
 
     python3 -B -m unittest discover -s tests -v

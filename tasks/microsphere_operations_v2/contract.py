@@ -257,11 +257,11 @@ class EvidenceLedger:
     def _R05(self, p):
         exact(p, ('sphere_lots','sil_controls','star_sphere_diameter_um','contained_stock_receipt_id'))
         require(type(p['sphere_lots']) is list and len(p['sphere_lots'])==5,'Sphere conditions missing')
-        require([x['nominal_diameter_um'] for x in p['sphere_lots']]==[1,3,4.74,10,50],'Sphere sizes conflated')
         for row in p['sphere_lots']:
             exact(row, ('lot_id','nominal_diameter_um','distribution_certificate_id','chemistry_certificate_id'))
             require(type(row['nominal_diameter_um']) in (int,float),'Invalid nominal size')
             identifiers(row, ('lot_id','distribution_certificate_id','chemistry_certificate_id'))
+        require({x['nominal_diameter_um'] for x in p['sphere_lots']}=={1,3,4.74,10,50},'Sphere sizes conflated')
         require(len({x['lot_id'] for x in p['sphere_lots']})==5,'Sphere lots conflated')
         keys(p['sil_controls'], ('SIL_0p5mm','SIL_2p5mm'))
         for lid,obj in [('SIL_0p5mm',80),('SIL_2p5mm',40)]:
@@ -276,6 +276,7 @@ class EvidenceLedger:
     def _R06(self, p):
         keys(p, (*TARGETS,'C01'))
         refs=self._done['R04']['receipt']['payload']
+        lots={s['lot_id']:s['nominal_diameter_um'] for s in self._done['R05']['receipt']['payload']['sphere_lots']}
         for branch in TARGETS:
             row=p[branch]
             exact(row, ('status','specimen_id','baseline_state_id','child_state_id','contact_receipt_id','sphere_lot_id','coverage_receipt_id','bare_state_id'))
@@ -287,9 +288,14 @@ class EvidenceLedger:
             require(row['specimen_id']==refs[branch]['reference']['specimen_id'],'Assembly specimen mismatch')
             require(row['baseline_state_id']==refs[branch]['post_service_state_id'],'Assembly baseline mismatch')
             require(row['child_state_id']!=row['baseline_state_id'] and row['bare_state_id']==row['baseline_state_id'],'Lost pre-alteration bare state')
-            require(row['sphere_lot_id'] in {s['lot_id'] for s in self._done['R05']['receipt']['payload']['sphere_lots']},'Unqualified sphere lot')
+            require(row['sphere_lot_id'] in lots,'Unqualified sphere lot')
+            if branch in ('E01','E02','E03'):
+                require(lots[row['sphere_lot_id']]==4.74,'Size screen cannot replace the illustrated 4.74 um condition')
         c=p['C01'];exact(c, ('bare_specimen_id','bare_state_id','matched_specimen_receipt_id','sil_0p5_contact_receipt_id','sil_2p5_contact_receipt_id','sil_0p5_child_state_id','sil_2p5_child_state_id'))
         identifiers(c, tuple(c))
+        if c['bare_specimen_id']==p['E03']['specimen_id']:
+            require(c['bare_state_id']==p['E03']['bare_state_id'],'Same-disc control must use the registered bare baseline')
+        require(c['sil_0p5_contact_receipt_id']!=c['sil_2p5_contact_receipt_id'],'SIL contacts need distinct receipts')
         require(c['bare_state_id']!=p['E03']['child_state_id'],'Coated state cannot stand in for bare comparator')
         require(len({c['bare_state_id'],c['sil_0p5_child_state_id'],c['sil_2p5_child_state_id'],p['E03']['child_state_id']})==4,'Control states must remain distinct')
 
@@ -305,17 +311,32 @@ class EvidenceLedger:
             token(row['registration_receipt_id'])
 
     def _R07(self,p): self._optical(p,('E01','E02'),'transmission')
-    def _R08(self,p): self._optical(p,('E03','E04'),'reflection')
+    def _R08(self,p):
+        self._optical(p,('E03','E04'),'reflection')
+        if 'R09' in self._done and self._done['R09']['digital_status']=='ACCEPTED':
+            self._disc_records(self._done['R09']['receipt']['payload'],p['E03']['optical'])
+
+    @staticmethod
+    def _disc_records(controls,disc):
+        # Either branch may arrive first. A common specimen does not imply
+        # that a single image or focus record can represent multiple lenses.
+        readings=[row['optical'] for row in controls.values()]
+        if disc is not None:
+            readings.append(disc)
+        for field in ('record_id','raw_record_sha256','focus_receipt_id'):
+            require(len({row[field] for row in readings})==len(readings),'Reused Blu-ray acquisition: '+field)
 
     def _R09(self,p):
         keys(p,('bare','SIL_0p5mm','SIL_2p5mm'))
-        focus=[];assembly=self._done['R06']['receipt']['payload']['C01']
+        assembly=self._done['R06']['receipt']['payload']['C01']
         for condition,row in p.items():
             exact(row,('optical','objective_magnification','contact_receipt_id','matched_specimen_receipt_id'))
             self._measurement(row['optical'],'optical','reflection')
-            require(type(row['objective_magnification']) is int and row['objective_magnification']==(40 if condition=='SIL_2p5mm' else 80),'Control objective mismatch')
+            require(type(row['objective_magnification']) is int and row['objective_magnification']>0,'Missing control objective')
+            if condition!='bare':
+                expected=self._done['R05']['receipt']['payload']['sil_controls'][condition]
+                require(row['objective_magnification']==expected['objective_magnification'],'Control objective mismatch')
             identifiers(row,('contact_receipt_id','matched_specimen_receipt_id'))
-            focus.append(row['optical']['focus_receipt_id'])
             require(row['matched_specimen_receipt_id']==assembly['matched_specimen_receipt_id'],'Control equivalence receipt mismatch')
             if condition!='bare':
                 prefix='sil_0p5' if condition=='SIL_0p5mm' else 'sil_2p5'
@@ -323,7 +344,10 @@ class EvidenceLedger:
                 require(row['contact_receipt_id']==assembly[prefix+'_contact_receipt_id'],'SIL contact receipt mismatch')
             if condition=='bare':
                 require(row['optical']['state_id']==assembly['bare_state_id'] and row['optical']['specimen_id']==assembly['bare_specimen_id'],'Bare control lineage mismatch')
-        require(len(set(focus))==3,'Controls require independent focus records')
+        disc=None
+        if 'R08' in self._done and self._done['R08']['digital_status']=='ACCEPTED':
+            disc=self._done['R08']['receipt']['payload']['E03']['optical']
+        self._disc_records(p,disc)
 
     def _R10(self,p):
         keys(p,('C02','C03','C04','E05'))
