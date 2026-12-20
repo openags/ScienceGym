@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bmesh
@@ -750,6 +751,68 @@ cover_subs, d_min, d_max = _export_group_objs(
 
 
 assert max(abs((s_max[i]-s_min[i])-TARGET_SIZE[i]) for i in range(3)) < 1e-5, (s_min,s_max)
+def export_loading_model(spec):
+    """Dry bath with the optional 2800 solid insert, both removable parts free."""
+    def vec(values):
+        return " ".join(f"{v:.10g}" for v in values)
+
+    root=ET.Element("mujoco", model="branson_cpx2800h_loading")
+    ET.SubElement(root,"option",timestep=".0002",integrator="implicitfast")
+    assets=ET.SubElement(root,"asset")
+    world=ET.SubElement(root,"worldbody")
+    bath=ET.SubElement(world,"body",name="bath")
+    # Estimated handle return bars rest on the rim and lift the cover by 4 mm.
+    cover=ET.SubElement(world,"body",name="tank_cover",pos=vec(COVER_ORIGIN+Vector((0,0,.004))))
+    ET.SubElement(cover,"freejoint",name="cover_free")
+    tray=ET.SubElement(world,"body",name="solid_insert",pos=vec(COVER_ORIGIN))
+    ET.SubElement(tray,"freejoint",name="insert_free")
+
+    def box(body,name,pos,half):
+        attrs=dict(group="3",rgba="0 0 0 0",density="950")
+        if body is tray:
+            # Contact primitives also draw the accessory, keeping the bare-unit GLB intact.
+            attrs=dict(group="0",rgba=".63 .66 .68 1",density="7900")
+        ET.SubElement(body,"geom",name=name,type="box",pos=vec(pos),size=vec(half),
+                      solref=".001 1",solimp=".999 .9999 .00001",**attrs)
+
+    def site(body,name,pos):
+        ET.SubElement(body,"site",name=name,pos=vec(pos),size=".001",group="4")
+
+    for body,record in ((bath,spec),(cover,spec["removable_parts"][0])):
+        for part in record.get("submeshes",record.get("static_submeshes")):
+            path=Path(part["obj"])
+            ET.SubElement(assets,"mesh",name=path.stem,file=path.name,inertia="shell")
+            ET.SubElement(body,"geom",type="mesh",mesh=path.stem,rgba=vec(part["rgba"]),
+                          group="2",contype="0",conaffinity="0",mass="0")
+        for item in record["collision_boxes_local"]:
+            box(body,item["name"],item["pos"],item["half_size"])
+
+    site(cover,"cover_grip",spec["removable_parts"][0]["grasp_local_m"])
+    site(bath,"tank_mouth",COVER_ORIGIN)
+    site(tray,"tray_support",(0,0,-.072))
+    box(tray,"tray_deck",(0,0,-.0726),(.103,.058,.0006))
+    for side,sign in (("left",-1),("right",1)):
+        box(cover,"cover_edge_"+side,(sign*.119,0,.0045),(.008,.0762,.0015))
+        box(tray,"tray_"+side,(sign*.1024,0,-.036),(.0006,.058,.036))
+        box(tray,side+"_grip",(sign*.139,0,.034),(.002,.032,.002))
+        site(tray,side+"_grip",(sign*.139,0,.034))
+        for end,y in (("front",-.030),("rear",.030)):
+            tag=side+"_"+end
+            box(tray,tag+"_rest",(sign*.1214,y,.002),(.0196,.002,.002))
+            box(tray,tag+"_post",(sign*.139,y,.018),(.002,.002,.014))
+    for name,sign in (("front",-1),("rear",1)):
+        box(cover,"cover_edge_"+name,(0,sign*.0706,.0045),(.111,.0056,.0015))
+        box(tray,"tray_"+name,(0,sign*.0574,-.036),(.1018,.0006,.036))
+
+    path=HUB_EXPORT_DIR/"cleaning_bath.xml"
+    ET.indent(root)
+    ET.ElementTree(root).write(path,encoding="utf-8",xml_declaration=True)
+    return dict(mjcf=path.name,cover_joint="cover_free",cover_site="cover_grip",
+                tray_joint="insert_free",tray_sites=["left_grip","right_grip"],
+                support_site="tray_support",mouth_site="tank_mouth",
+                accessory="100-410-172",state="dry, optional suspended insert under loose cover")
+
+
 articulation = {
     "schema": "sciencegym.articulated_instrument.v1",
     "device_type": "cleaning_bath",
@@ -788,6 +851,7 @@ articulation = {
     "rear_power_switch": {"center_local_m": [-.054,.152,.091],"outward_normal":[0.,1.,0.]},
     "collision_boxes_local": collision_boxes,
 }
+articulation["operation_model"] = export_loading_model(articulation)
 art_path = HUB_EXPORT_DIR / "articulation.json"
 art_path.write_text(json.dumps(articulation, indent=2) + "\n", encoding="utf-8")
 print(f"[EXPORT] articulation.json saved: {art_path}")

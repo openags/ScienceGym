@@ -29,9 +29,12 @@ class DeviceIR:
     color_rgba: tuple[float, float, float, float]
     has_lid: bool = True
     lid_open_angle_rad: float = 1.25
-    port_local_offset_m: tuple[float, float, float] = (0.0, 0.0, 0.06)
+    port_local_offset_m: tuple[float, float, float] | None = (0.0, 0.0, 0.06)
     button_labels: list[str] = field(default_factory=list)
     friction: float = 0.80
+    real_dimensions_m: tuple[float, float, float] | None = None
+    scale_factors_xyz: tuple[float, float, float] = (1.0, 1.0, 1.0)
+    door_actuation_mode: str = 'assisted_handle_tracking'
 
 
 @dataclass

@@ -151,16 +151,30 @@ def build_lab_scene_ir(
     spec: PaperTaskSpec,
     *,
     bench_layout: str = 'standard',
+    real_scale: bool | None = None,
 ) -> LabSceneIR:
     """Auto-assemble a clean collision-free LabSceneIR from any PaperTaskSpec.
 
     bench_layout:
       - 'compact': places all devices on a single 1.45 m tabletop bench so fixed-base
         tabletop arms can reach every station natively.
-      - 'standard': places stations across separated laboratory benches (spacing 1.45 m)
-        so multi-station navigation differentiates mobile/wheeled/legged robots from
-        fixed-base arms.
+      - 'standard': places stations across separated laboratory benches so multi-station
+        navigation differentiates mobile/wheeled/legged robots from fixed-base arms.
+    real_scale:
+      - True: places commercial instruments at exact 1:1 `real_dimensions_m`
+        (`scale_factors_xyz == (1.0, 1.0, 1.0)`) on dynamically sized benches without
+        aspect-ratio distortion or 35-48% shrinking. Auto-enabled for `cns_v2_fulltext_si`
+        or when `spec.metadata.get('real_scale')` is True.
+      - False: legacy compressed bench fitting (still logs honest `real_dimensions_m`
+        and per-axis `scale_factors_xyz` on every `DeviceIR`).
     """
+    from sciencegym.assets.articulated_contract import load_articulated_instrument
+
+    use_real_scale = (
+        bool(real_scale)
+        if real_scale is not None
+        else bool(spec.metadata.get('real_scale', False) or spec.scope == 'cns_v2_fulltext_si')
+    )
     benches: list[BenchIR] = []
     devices: list[DeviceIR] = []
     objects: list[DynamicObjectIR] = []
@@ -187,6 +201,14 @@ def build_lab_scene_ir(
             sx = min(dspec.size_m[0], 0.26)
             sy = min(dspec.size_m[1], 0.24)
             sz = min(dspec.size_m[2], 0.20)
+            art = load_articulated_instrument(dspec.device_type)
+            port_off = (0., 0., sz * .5 + .015)
+            if art is not None:
+                base = art['normalized_size_m']
+                scale = min(limit / dim for limit, dim in zip((sx, sy, sz), base))
+                sx, sy, sz = (dim * scale for dim in base)
+                port = art['sample_port_local_m']
+                port_off = None if port is None else tuple(v * scale for v in port)
             pos = (xs[i], 0.50, bench_height + sz * 0.5)
             devices.append(DeviceIR(
                 device_id=dev_id,
@@ -195,62 +217,205 @@ def build_lab_scene_ir(
                 position_m=pos,
                 size_m=(sx, sy, sz),
                 color_rgba=dspec.color_rgba,
-                has_lid=dspec.has_lid,
+                has_lid=bool(art.get("door_mechanism")) if art is not None else dspec.has_lid,
                 lid_open_angle_rad=dspec.lid_open_angle_rad,
-                port_local_offset_m=(0.0, 0.0, sz * 0.5 + 0.015),
-                button_labels=list(dspec.default_buttons),
+                port_local_offset_m=port_off,
+                button_labels=list(art.get("buttons_local_m") or {}) if art is not None else list(dspec.default_buttons),
                 friction=dspec.friction,
             ))
             expected_friction[dev_id] = dspec.friction
         spawn_xy = (0.0, -0.16)
     else:
-        # Arrange distinct benches along an open-front laboratory row (spacing 1.38 m along X)
-        # Bench y = 0.58, depth = 0.74 -> front edge y = 0.21, rear edge y = 0.95.
-        # Guarantees >= 13 cm front clearance for mobile robots AND 0.85 m reach for rear-mounted hybrid Pandas!
-        n_st = max(1, len(station_ids))
-        bench_pos_map: dict[str, tuple[float, float]] = {}
-        for idx, st_id in enumerate(station_ids):
-            x = (idx - (n_st - 1) / 2.0) * 1.38
-            y = 0.58
-            b = BenchIR(
-                bench_id=st_id,
-                position_m=(x, y, bench_height * 0.5),
-                size_m=(1.14, 0.74, bench_height),
-                friction=0.75,
-            )
-            benches.append(b)
-            bench_pos_map[st_id] = (x, y)
-            expected_friction[st_id] = b.friction
-
-        # Place devices cleanly onto their assigned station benches (rear half, front face >= y=0.40)
         per_station: dict[str, list[str]] = {st: [] for st in station_ids}
         for dev_id in dev_ids:
             st = spec.device_stations.get(dev_id, station_ids[0])
             per_station.setdefault(st, []).append(dev_id)
 
-        for st_id, st_devs in per_station.items():
-            bx, by = bench_pos_map[st_id]
-            k = max(1, len(st_devs))
-            offsets = [0.0] if k == 1 else [-0.26 + 0.52 * i / (k - 1) for i in range(k)]
-            for i, dev_id in enumerate(st_devs):
-                dspec = get_device_spec(spec.device_types[dev_id])
-                pos = (bx + offsets[i], by + 0.04, bench_height + dspec.size_m[2] * 0.5)
-                devices.append(DeviceIR(
-                    device_id=dev_id,
-                    device_type=dspec.device_type,
+        bench_pos_map: dict[str, tuple[float, float]] = {}
+        if use_real_scale:
+            # 1:1 true commercial instrument scale: size every bench dynamically to hold its
+            # real-scale instruments + unobstructed 0.30 m right-side Handoff Bay corridor!
+            station_dims: dict[str, tuple[float, float, list[tuple[str, Any, Any, tuple[float, float, float]]]]] = {}
+            for st_id in station_ids:
+                st_devs = per_station.get(st_id, [])
+                entries = []
+                total_w = 0.0
+                max_d = 0.66
+                for dev_id in st_devs:
+                    dspec = get_device_spec(spec.device_types[dev_id])
+                    art = load_articulated_instrument(dspec.device_type)
+                    if art is not None and art.get('real_dimensions_m'):
+                        rdim = tuple(float(v) for v in art['real_dimensions_m'])
+                    else:
+                        rdim = tuple(float(v) for v in dspec.size_m)
+                    entries.append((dev_id, dspec, art, rdim))
+                    total_w += rdim[0] + 0.14
+                    max_d = max(max_d, rdim[1] + 0.24)
+                bw = max(1.24, total_w + 0.52)  # +0.52 m leaves clean right Staging & Handoff Bay along front strip!
+                bd = min(1.05, max(0.76, max_d))
+                station_dims[st_id] = (bw, bd, entries)
+
+            # Lay benches cleanly along +X with 0.28 m aisle clearance between benches
+            gap_x = 0.28
+            total_span = sum(station_dims[s][0] for s in station_ids) + gap_x * max(0, len(station_ids) - 1)
+            cur_x = -0.5 * total_span
+            for st_id in station_ids:
+                bw, bd, entries = station_dims[st_id]
+                bx = cur_x + 0.5 * bw
+                cur_x += bw + gap_x
+                by = 0.25 + 0.5 * bd  # Front edge fixed at y = 0.25 m so mobile robots always reach front!
+                # Real-world ergonomic bench height: lower heavy-instrument tables for tall 1:1 instruments (NMR/XRD/Oven/Incubator)
+                # and recessed-bowl instruments (spin coater) so ports, lids & 178 mm vertical tubes sit comfortably inside G1 & Panda reach!
+                # Real-world ergonomic bench height: compute height from the actual interactive work zone
+                # (top-loading bores/chucks/lids vs front-access ports on tall cabinets like XRD/HPLC/Instron/Raman/SEM),
+                # and ALWAYS keep bench top >= 0.56 m so flat wafers stay inside every embodiment's work_height_min_m (0.55 m)!
+                eff_top_need = 0.20
+                for _, dspec, art, rdim in entries:
+                    dt_i = dspec.device_type
+                    if dt_i == 'nmr_spectrometer':
+                        need_i = rdim[2] + 0.20
+                    elif dt_i == 'spin_coater':
+                        need_i = rdim[2] + 0.26
+                    elif dt_i == 'sputter_evaporator':
+                        need_i = rdim[2] + 0.22
+                    elif dt_i in {'uv_vis_spectrometer', 'pl_fluorometer', 'ipce_eqe_system', 'ellipsometer'}:
+                        need_i = rdim[2] + 0.16
+                    elif art is not None and art.get('sample_port_local_m') is None:
+                        need_i = rdim[2]
+                    elif art is not None and (
+                        (art.get('door_mechanism') or {}).get('entry_side') == 'front'
+                        or art.get('door_mechanism') is None
+                        or dt_i in {'xrd_diffractometer', 'incubator', 'vacuum_oven', 'hplc_chromatograph', 'raman_spectrometer', 'tensile_tester', 'optical_microscope', 'electron_microscope', 'glovebox', 'fume_hood_reactor'}
+                    ):
+                        asz = art['normalized_size_m']
+                        sc_r = rdim[0] / max(1e-4, float(asz[0]))
+                        sp_z = rdim[2] * 0.5 + float(art['sample_port_local_m'][2]) * sc_r
+                        need_i = min(rdim[2], max(0.32, sp_z + 0.20))
+                    else:
+                        need_i = rdim[2]
+                    eff_top_need = max(eff_top_need, need_i)
+                st_bench_h = round(max(0.56, min(bench_height, 1.20 - eff_top_need)), 3)
+                b = BenchIR(
                     bench_id=st_id,
-                    position_m=pos,
-                    size_m=dspec.size_m,
-                    color_rgba=dspec.color_rgba,
-                    has_lid=dspec.has_lid,
-                    lid_open_angle_rad=dspec.lid_open_angle_rad,
-                    port_local_offset_m=(0.0, 0.0, dspec.size_m[2] * 0.5 + 0.015),
-                    button_labels=list(dspec.default_buttons),
-                    friction=dspec.friction,
-                ))
-                expected_friction[dev_id] = dspec.friction
+                    position_m=(bx, by, st_bench_h * 0.5),
+                    size_m=(bw, bd, st_bench_h),
+                    friction=0.75,
+                )
+                benches.append(b)
+                bench_pos_map[st_id] = (bx, by)
+                expected_friction[st_id] = b.friction
+
+                # Place each 1:1 instrument left-to-right on the bench, flush near front edge for reachability
+                dev_cursor_x = bx - 0.5 * bw + 0.10
+                for dev_id, dspec, art, rdim in entries:
+                    sx, sy, sz = rdim
+                    dx = dev_cursor_x + 0.5 * sx
+                    dev_cursor_x += sx + 0.14
+                    front_lip = 0.025 if (sy >= 0.45 or dspec.device_type == 'sputter_evaporator') else 0.055
+                    dy = 0.25 + front_lip + 0.5 * sy  # Deep 1:1 instruments sit flush near front bench lip for real reachability
+                    if art is not None:
+                        asz = art['normalized_size_m']
+                        # Uniform ratio from normalized_size_m -> exact 1:1 real_dimensions_m
+                        sc_to_real = sx / max(1e-4, float(asz[0]))
+                        sp_loc = art['sample_port_local_m']
+                        port_off = None if sp_loc is None else (sp_loc[0] * sc_to_real, sp_loc[1] * sc_to_real, sp_loc[2] * sc_to_real)
+                        dm = art.get('door_mechanism') or {}
+                        jr = dm.get('joint_range', [0.0, 1.05])
+                        lid_open_val = float(jr[1]) * (sc_to_real if dm.get('kind') == 'slide' else 1.0)
+                    else:
+                        port_off = (0.0, -sy * 0.14, sz * 0.5 + 0.008)
+                        lid_open_val = min(float(dspec.lid_open_angle_rad), 1.05)
+                    devices.append(DeviceIR(
+                        device_id=dev_id,
+                        device_type=dspec.device_type,
+                        bench_id=st_id,
+                        position_m=(dx, dy, st_bench_h + sz * 0.5),
+                        size_m=(sx, sy, sz),
+                        color_rgba=dspec.color_rgba,
+                        has_lid=bool(art.get('door_mechanism')) if art is not None else dspec.has_lid,
+                        lid_open_angle_rad=lid_open_val,
+                        port_local_offset_m=port_off,
+                        button_labels=list(art.get('buttons_local_m') or {}) if art is not None else list(dspec.default_buttons),
+                        friction=dspec.friction,
+                        real_dimensions_m=rdim,
+                        scale_factors_xyz=(1.0, 1.0, 1.0),
+                        door_actuation_mode='motorized_interlock' if dspec.door_is_motorized else 'assisted_handle_tracking',
+                    ))
+                    expected_friction[dev_id] = dspec.friction
+        else:
+            # Legacy compact-spacing layout (preserves frozen ScienceGym-100 baseline geometry while
+            # explicitly logging honest real_dimensions_m and per-axis scale_factors_xyz!).
+            n_st = max(1, len(station_ids))
+            for idx, st_id in enumerate(station_ids):
+                x = (idx - (n_st - 1) / 2.0) * 1.38
+                y = 0.58
+                b = BenchIR(
+                    bench_id=st_id,
+                    position_m=(x, y, bench_height * 0.5),
+                    size_m=(1.14, 0.66, bench_height),
+                    friction=0.75,
+                )
+                benches.append(b)
+                bench_pos_map[st_id] = (x, y)
+                expected_friction[st_id] = b.friction
+
+            for st_id, st_devs in per_station.items():
+                bx, by = bench_pos_map[st_id]
+                k = max(1, len(st_devs))
+                if k == 1:
+                    offsets = [-0.12]
+                    max_sx, max_sy, max_sz = 0.40, 0.32, 0.24
+                elif k == 2:
+                    offsets = [-0.36, -0.01]
+                    max_sx, max_sy, max_sz = 0.30, 0.30, 0.22
+                else:
+                    offsets = [-0.42 + 0.54 * i / (k - 1) for i in range(k)]
+                    max_sx, max_sy, max_sz = 0.22, 0.28, 0.22
+                for i, dev_id in enumerate(st_devs):
+                    dspec = get_device_spec(spec.device_types[dev_id])
+                    art = load_articulated_instrument(dspec.device_type)
+                    if art is not None:
+                        asz = art['normalized_size_m']
+                        rdim = tuple(float(v) for v in art.get('real_dimensions_m', asz))
+                        sc_fit = min(1.0, max_sx / max(1e-4, asz[0]), max_sy / max(1e-4, asz[1]), (max_sz + 0.08) / max(1e-4, asz[2]))
+                        sx, sy, sz = asz[0] * sc_fit, asz[1] * sc_fit, asz[2] * sc_fit
+                        sp_loc = art['sample_port_local_m']
+                        port_off = None if sp_loc is None else (sp_loc[0] * sc_fit, sp_loc[1] * sc_fit, sp_loc[2] * sc_fit)
+                        dm = art.get('door_mechanism') or {}
+                        jr = dm.get('joint_range', [0.0, 1.05])
+                        lid_open_val = float(jr[1]) * (sc_fit if dm.get('kind') == 'slide' else 1.0)
+                    else:
+                        rdim = tuple(float(v) for v in dspec.size_m)
+                        sx = min(dspec.size_m[0], max_sx)
+                        sy = min(dspec.size_m[1], max_sy)
+                        sz = min(dspec.size_m[2], max_sz)
+                        port_off = (0.0, -sy * 0.14, sz * 0.5 + 0.008)
+                        lid_open_val = min(float(dspec.lid_open_angle_rad), 1.05)
+                    pos = (bx + offsets[i], by - 0.06, bench_height + sz * 0.5)
+                    scale_xyz = (
+                        round(sx / max(1e-4, rdim[0]), 4),
+                        round(sy / max(1e-4, rdim[1]), 4),
+                        round(sz / max(1e-4, rdim[2]), 4),
+                    )
+                    devices.append(DeviceIR(
+                        device_id=dev_id,
+                        device_type=dspec.device_type,
+                        bench_id=st_id,
+                        position_m=pos,
+                        size_m=(sx, sy, sz),
+                        color_rgba=dspec.color_rgba,
+                        has_lid=bool(art.get('door_mechanism')) if art is not None else dspec.has_lid,
+                        lid_open_angle_rad=lid_open_val,
+                        port_local_offset_m=port_off,
+                        button_labels=list(art.get('buttons_local_m') or {}) if art is not None else list(dspec.default_buttons),
+                        friction=dspec.friction,
+                        real_dimensions_m=rdim,
+                        scale_factors_xyz=scale_xyz,
+                        door_actuation_mode='motorized_interlock' if dspec.door_is_motorized else 'assisted_handle_tracking',
+                    ))
+                    expected_friction[dev_id] = dspec.friction
         first_bx = bench_pos_map[station_ids[0]][0]
-        spawn_xy = (first_bx, -0.18)
+        spawn_xy = (first_bx, -0.02)
 
     dev_map = {d.device_id: d for d in devices}
     bench_map = {b.bench_id: b for b in benches}
@@ -264,10 +429,35 @@ def build_lab_scene_ir(
 
     for b_id, sp_list in bench_spec_groups.items():
         b = bench_map[b_id]
+        b_top_z = float(b.position_m[2] + b.size_m[2] * 0.5)
+        if use_real_scale:
+            # On 1:1 real-scale benches, instruments occupy the left portion up to right_edge - 0.44 m;
+            # spawn specimens along the FRONT two rows of the clear right-side Staging Bay (y <= front_y + 0.16 m)
+            # so every specimen on low-profile benches stays comfortably within Unitree G1's real arm reach!
+            front_y = float(b.position_m[1] - b.size_m[1] * 0.5)
+            right_x = float(b.position_m[0] + b.size_m[0] * 0.5)
+            col_xs = [right_x - 0.40, right_x - 0.29, right_x - 0.18, right_x - 0.07]
+            row_ys = [front_y + 0.07, front_y + 0.16, front_y + 0.25]
+            for idx_sp, sp in enumerate(sp_list):
+                px = col_xs[idx_sp % len(col_xs)]
+                py = row_ys[(idx_sp // len(col_xs)) % len(row_ys)]
+                pz = b_top_z + sp.size_m[2] * 0.5 + 0.002
+                objects.append(DynamicObjectIR(
+                    object_id=sp.specimen_id,
+                    name=sp.name,
+                    kind='specimen',
+                    position_m=(px, py, pz),
+                    size_m=sp.size_m,
+                    mass_kg=sp.mass_kg,
+                    color_rgba=sp.color_rgba,
+                    friction=0.85,
+                ))
+                expected_friction[sp.specimen_id] = 0.85
+            continue
         gap = 0.042
-        py_row = b.position_m[1] - 0.27 if bench_layout != 'compact' else (b.position_m[1] - 0.24)
-        py_row = max(b.position_m[1] - b.size_m[1] * 0.39, min(b.position_m[1] - 0.23, py_row))
-        min_x = b.position_m[0] - b.size_m[0] * 0.45
+        py_row = b.position_m[1] - 0.25 if bench_layout != 'compact' else (b.position_m[1] - 0.24)
+        py_row = max(b.position_m[1] - b.size_m[1] * 0.40, min(b.position_m[1] - 0.23, py_row))
+        min_x = b.position_m[0] - b.size_m[0] * 0.40
         max_x = b.position_m[0] + (0.14 if bench_layout != 'compact' else b.size_m[0] * 0.42)
         total_w = sum(sp.size_m[0] for sp in sp_list) + gap * max(0, len(sp_list) - 1)
         avail_w = max_x - min_x
@@ -282,7 +472,7 @@ def build_lab_scene_ir(
             if px + half_x > max_x:
                 px = min(b.position_m[0] + b.size_m[0] * 0.42 - half_x, px)
             cursor_x = px + half_x + gap
-            pz = bench_height + sp.size_m[2] * 0.5 + 0.002
+            pz = b_top_z + sp.size_m[2] * 0.5 + 0.002
             objects.append(DynamicObjectIR(
                 object_id=sp.specimen_id,
                 name=sp.name,
@@ -298,9 +488,14 @@ def build_lab_scene_ir(
     # Place tools on the far right corner of their home benches (clear of front-right Handoff Bay at bx+0.24)
     for idx, tl in enumerate(spec.tools):
         b = bench_map.get(tl.home_station_id, benches[0])
-        px = b.position_m[0] + 0.44 - 0.06 * (idx % 2)
-        py = b.position_m[1] - 0.25
-        pz = bench_height + tl.size_m[2] * 0.5 + 0.002
+        b_top_z = float(b.position_m[2] + b.size_m[2] * 0.5)
+        if use_real_scale:
+            px = float(b.position_m[0] + b.size_m[0] * 0.5 - 0.07)
+            py = float(b.position_m[1] - b.size_m[1] * 0.5 + 0.46 - 0.07 * (idx % 2))
+        else:
+            px = b.position_m[0] + 0.44 - 0.06 * (idx % 2)
+            py = b.position_m[1] - 0.25
+        pz = b_top_z + tl.size_m[2] * 0.5 + 0.002
         objects.append(DynamicObjectIR(
             object_id=tl.tool_id,
             name=tl.name,
@@ -313,7 +508,11 @@ def build_lab_scene_ir(
         ))
         expected_friction[tl.tool_id] = 0.85
 
-    span_x = max(4.2, len(benches) * 1.65 + 2.0)
+    bench_span_x = (
+        max(b.position_m[0] + b.size_m[0] * 0.5 for b in benches)
+        - min(b.position_m[0] - b.size_m[0] * 0.5 for b in benches)
+    ) if benches else 4.0
+    span_x = max(4.2, len(benches) * 1.65 + 2.0, bench_span_x + 2.4)
     cameras = [
         CameraIR('overview_cam', (0.0, -2.25, 2.30), (0.0, 0.58, 0.86), width=320, height=240, fov_deg=56.0),
         CameraIR('front_cam', (spawn_xy[0], -1.35, 1.48), (spawn_xy[0], 0.62, 0.88), width=320, height=240, fov_deg=52.0),

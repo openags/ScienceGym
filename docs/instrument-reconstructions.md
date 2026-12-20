@@ -10,7 +10,9 @@ blender --background --factory-startup --python-exit-code 1 --python assets/ika_
 
 By default, the builder writes to `ScienceGym_hub/asset_builds` beside the repository. Set `SCIENCEGYM_ASSET_BUILD_ROOT` to an absolute directory to change that location. Look under the instrument folder for `geometry/` and `evidence/`. The Agilent 5900 and Bruker ESR5000 builders place their mesh contracts directly under `lab_meshes_extracted/` in the build root.
 
-Six builders also export MuJoCo operation models under their `lab_meshes_extracted/` directories. External contact drives the moving parts and supports placed objects. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
+## Load contact-driven instruments in MuJoCo
+
+Seven builders export a passive MuJoCo model alongside `articulation.json`. The scene loader reads `operation_model.mjcf` relative to that file and namespaces joints, sites and sensors by device ID. Instruments without this field use the existing scene loader. Equipment research files distinguish manufacturer dimensions from estimated travel, spring, friction and counterbalance parameters.
 
 | Operation model | Mechanical interfaces |
 | --- | --- |
@@ -20,8 +22,41 @@ Six builders also export MuJoCo operation models under their `lab_meshes_extract
 | BINDER VD 23 | Hinged door, rotary handle and load-bearing shelf; unlocked configuration |
 | Laurell WS-650 | Passive lid and sample chuck; front-loading access without suction |
 | Harrick PDC-32G-2 | Graspable hinged door and removable Pyrex sample tray |
+| Branson CPX2800H | Loose cover and suspended insert with two grips and a sample support in a dry tank |
 
-These interfaces have contact-driven component checks. Complete robot operation, powered processes, locks and metrology require further implementation.
+Run the following from the repository root with NumPy, MuJoCo (tested with 3.16.0) and a local MuJoCo Menagerie checkout containing the G1 hand model. Adjust the Menagerie path to your installation. Leave `SCIENCEGYM_LAB_ASSETS` unset when using isolated builds, since matching installed contracts take precedence.
+
+```sh
+export SCIENCEGYM_ASSET_BUILD_ROOT="$(pwd)/../ScienceGym_hub/asset_builds"
+export SCIENCEGYM_ROBOT_ASSETS="$(pwd)/../robot_models_menagerie"
+for asset in xpr205_balance_v1 ika_rct_hotplate_v1; do
+  blender --background --factory-startup --python-exit-code 1 --python "assets/$asset/build_asset.py"
+done
+python -m sciencegym.pipeline.cli_helper_v2 catalog_guide_v2
+python - <<'PY'
+from sciencegym.assets.articulated_contract import load_articulated_instrument
+from sciencegym.backends.mujoco_backend import MuJoCoBackend
+from sciencegym.embodiments.catalog import create_embodiment
+from sciencegym.schema.lab_scene import BenchIR, DeviceIR, LabSceneIR
+
+scene = LabSceneIR("two_instruments", benches=[BenchIR("bench", (0, .6, .775), (1.5, .9, .05))])
+for kind, x in [("analytical_balance", -.36), ("hotplate_stirrer", .36)]:
+    art = load_articulated_instrument(kind)
+    size = tuple(art["real_dimensions_m"])
+    scene.devices.append(DeviceIR(kind, kind, "bench", (x, .6, .8 + size[2]/2),
+                                  size, (.55, .6, .65, 1), bool(art.get("door_mechanism")),
+                                  port_local_offset_m=art.get("sample_port_local_m")))
+backend = MuJoCoBackend()
+backend.load_scene(scene, create_embodiment("legged_humanoid"))
+print([backend.m.sensor(i).name for i in range(backend.m.nsensor)])
+PY
+```
+
+The catalog lists `passive_joints` and `interaction_sites` for built instruments. For an existing paper task, use `build_lab_scene_ir(spec, bench_layout="standard", real_scale=True)` to preserve the authored dimensions. Passive lids require external contact. The assisted opening command returns `passive_joint_requires_contact`.
+
+**Measured scope.** All seven instruments compiled together with a Unitree G1 and dual Dex3 hands, yielding 59 joints, 43 robot actuators and 12 sensors. In a separate two-instrument check, external pushers moved the XPR205 top window 60.25 mm and depressed the IKA heat knob 0.384 mm over 3,500 steps at 0.2 ms. The example above loads the scene and lists sensors. Autonomous robot operation, powered processes, locks and metrology remain unverified.
+
+## Builders and sources
 
 | Instrument | Blender script | Sources and dimensions |
 | --- | --- | --- |
