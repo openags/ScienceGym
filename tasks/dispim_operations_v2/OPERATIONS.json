@@ -1252,7 +1252,7 @@
     {
       "op_id": "O027",
       "stage": "alignment",
-      "name_en": "Withdraw the module and exchange the bead chamber",
+      "name_en": "Replace the marked coverslip with a bead sample",
       "source_steps": [
         44
       ],
@@ -1267,8 +1267,8 @@
           "locator": "Steps 44"
         }
       ],
-      "source_fact": "Raise the module before replacing the sample with beads; return to the recorded position and check bottom-view fluorescence.",
-      "authored_robot_handling": "Complete the visible chain: raise, verify clearance, remove the old chamber, insert the bead chamber and reposition.",
+      "source_fact": "After withdrawing the module, remove the chamber, replace the marked coverslip with a fluorescent bead sample and reinstall the chamber. Return to the Step 43 F position and inspect bottom-view fluorescence.",
+      "authored_robot_handling": "Verify clearance before removing the chamber. Track the chamber ID, outgoing marked coverslip and incoming bead sample through reinstallation, then check the saved F reference and image card.",
       "preconditions": [
         "F_reference_saved",
         "bead_coverslip_ready"
@@ -1279,7 +1279,9 @@
       "observable_evidence": [
         "module_raised_before_swap",
         "sample_identity",
-        "bottom_fluorescence_card"
+        "bottom_fluorescence_card",
+        "chamber_id",
+        "coverslip_exchange"
       ],
       "failure_or_recovery": [
         "Swapping without raising fails; check the reference-origin version before returning"
@@ -1298,7 +1300,7 @@
     {
       "op_id": "O028",
       "stage": "alignment",
-      "name_en": "Add the dye reference",
+      "name_en": "Add dye to the alignment chamber",
       "source_steps": [
         45
       ],
@@ -1313,8 +1315,8 @@
           "locator": "Steps 45"
         }
       ],
-      "source_fact": "Dye makes both beams visible in the bottom camera.",
-      "authored_robot_handling": "Select the correct virtual dye container, simulate transfer, inspect the two-spot feedback and record material identity.",
+      "source_fact": "Dye added to the bead chamber reveals the two excitation beams as spots near the coverslip.",
+      "authored_robot_handling": "Record the virtual dye transfer against the installed alignment chamber and inspect the bottom-view spot pair.",
       "preconditions": [
         "bead_reference_loaded",
         "dye_reference_ready"
@@ -1828,8 +1830,8 @@
           "locator": "Steps 74"
         }
       ],
-      "source_fact": "Save all front-panel parameters, camera offsets and the bottom-view localization image of both beams.",
-      "authored_robot_handling": "Generate a non-overwritable calibration snapshot with component identities, origin version, date and authored observation IDs.",
+      "source_fact": "Stop acquisition control, record the front-panel parameters and SPIM camera offsets, and save the bottom image locating both beams. Step 75 refers back to the F position used here.",
+      "authored_robot_handling": "Bind the Step 74 F position, arm settings, camera offsets and bottom image to one versioned calibration record.",
       "preconditions": [
         "ROI_pair_saved"
       ],
@@ -1838,7 +1840,8 @@
       ],
       "observable_evidence": [
         "calibration_manifest",
-        "bottom_reference_card"
+        "bottom_reference_card",
+        "F_position_at_alignment"
       ],
       "failure_or_recovery": [
         "Routine samples cannot directly reuse calibration if either arm or the origin version is missing"
@@ -1856,7 +1859,7 @@
     {
       "op_id": "O040",
       "stage": "bead",
-      "name_en": "Mount beads and localize safely",
+      "name_en": "Mount the bead layer in water for calibration",
       "source_steps": [
         75
       ],
@@ -1871,8 +1874,8 @@
           "locator": "Steps 75"
         }
       ],
-      "source_fact": "Mount the bead coverslip in water and return the module near the previous F reference.",
-      "authored_robot_handling": "Verify bead identity and reference version, then exchange chambers, check liquid level and approach with bounded motion.",
+      "source_fact": "Place a fluorescent bead coverslip in a water-filled chamber on the XY stage and approach the F position used in Step 74.",
+      "authored_robot_handling": "Check the bead sample ID and water mount against the calibration record. Do not carry the dye alignment state into this measurement. Approach the Step 74 reference with bounded motion.",
       "preconditions": [
         "calibration_bundle_ready",
         "bead_coverslip_ready"
@@ -1882,7 +1885,9 @@
       ],
       "observable_evidence": [
         "sample_manifest",
-        "clearance"
+        "clearance",
+        "mount_medium",
+        "F_reference_version"
       ],
       "failure_or_recovery": [
         "Remake aggregated, contaminated or broken samples rather than treating them as parameter-adjustment problems"
@@ -1891,7 +1896,9 @@
         "D-S01",
         "D-A17"
       ],
-      "unknown_parameters": [],
+      "unknown_parameters": [
+        "Whether Step 75 reuses the individual bead coverslip from Step 44 is unspecified."
+      ],
       "provenance_kind": "source_reported",
       "repeat": null,
       "execution_status": "design_only",
@@ -1917,8 +1924,8 @@
           "locator": "Steps 76,77,78"
         }
       ],
-      "source_fact": "Acquire one volume in scouting mode and inspect each view separately in ImageJ.",
-      "authored_robot_handling": "Select a source-labeled optical example configuration rather than hardware commands; save both preset volume cards and the actual task configuration.",
+      "source_fact": "Use the Step 74 Z-galvo, Y-galvo and piezo offsets in scouting mode. Acquire one volume and open both image stacks.",
+      "authored_robot_handling": "Load the saved offsets for initial scouting. Label both preset stacks with a common acquisition ID and retain each view separately.",
       "preconditions": [
         "bead_calibration_mounted"
       ],
@@ -1946,7 +1953,7 @@
     {
       "op_id": "O042",
       "stage": "bead",
-      "name_en": "Focus diagnosis with a stationary sheet",
+      "name_en": "Inspect both views and diagnose blur if present",
       "source_steps": [
         79
       ],
@@ -1962,8 +1969,8 @@
           "locator": "Steps 79"
         }
       ],
-      "source_fact": "Disable sheet Z scanning to locate collection focus within the volume; separately check module position if no frame is in focus.",
-      "authored_robot_handling": "Select the frozen-sheet diagnostic mode, compare the best-focus frame with the center, adjust collection focus and recheck.",
+      "source_fact": "Inspect the projection and individual planes. Only noticeable blur calls for a stationary-sheet volume to check where the collection objective comes into focus.",
+      "authored_robot_handling": "Record the sharp or blurred finding for each view. For a sharp pair, proceed without a diagnostic volume. For blur, inspect the stationary-sheet stack and center best focus. If no plane is sharp, check module clearance and position before retrying.",
       "preconditions": [
         "bead_scout_pair"
       ],
@@ -1971,8 +1978,9 @@
         "focus_diagnostic_passed"
       ],
       "observable_evidence": [
-        "focus_sequence_card",
-        "best_focus_location"
+        "focus_sequence_if_blurred",
+        "best_focus_location_if_blurred",
+        "diagnostic_decision"
       ],
       "failure_or_recovery": [
         "Stop approaching upon vibration/contact image cards; do not mask acquisition faults with postprocessing"
@@ -2027,8 +2035,8 @@
           "locator": "Supplementary Figure8"
         }
       ],
-      "source_fact": "A leading/lagging sheet and sharp-center/blurry-edge pattern indicate different calibration mismatches; iterate until the entire stack is sharp.",
-      "authored_robot_handling": "Diagnose from preset normal, leading, lagging and scale-mismatch images; change only the relevant offset or conversion control before reacquisition.",
+      "source_fact": "Restore sheet scanning in both arms and acquire a volume. Inspect planes and projections for lead, lag or edge blur. Repeat Steps 77–80 until beads are sharp throughout the stack.",
+      "authored_robot_handling": "Check both scan states before reacquisition. Use preset images to distinguish offset from conversion errors. Retain corrections between iterations and accept only two sharp stacks.",
       "preconditions": [
         "focus_diagnostic_passed"
       ],
@@ -2037,7 +2045,8 @@
       ],
       "observable_evidence": [
         "fault_response_history",
-        "final_A_B_stack_cards"
+        "final_A_B_stack_cards",
+        "sheet_scanning_restored"
       ],
       "failure_or_recovery": [
         "Do not attribute bead aggregation, focus offset and excessive sheet thickness to the same knob"
@@ -2049,7 +2058,7 @@
       ],
       "unknown_parameters": [],
       "provenance_kind": "source_reported",
-      "repeat": null,
+      "repeat": "Repeat Steps 77–80 (acquisition in O041, conditional O042 and O043) until both stacks pass.",
       "execution_status": "design_only",
       "motion_contract": "Discrete grasping/alignment/connection/adjustment/observation/recording using authored interfaces and static feedback; no physics or hardware drivers."
     },
@@ -2071,16 +2080,18 @@
           "locator": "Steps 82"
         }
       ],
-      "source_fact": "Acquire bead volumes with calibrated settings.",
-      "authored_robot_handling": "Acquire A/B volumes using saved calibration, attaching parameters and light-source/camera identities.",
+      "source_fact": "Acquire a new bead volume in GFP mode with the settings obtained in Step 80.",
+      "authored_robot_handling": "Save the Step 82 A/B pair and its configuration under a new acquisition ID, distinct from the scouting and diagnostic volumes.",
       "preconditions": [
         "synchronization_verified"
       ],
       "postconditions": [
-        "bead_reference_pair_saved"
+        "bead_reference_pair_saved",
+        "step82_settings_saved"
       ],
       "observable_evidence": [
-        "A_B_reference_ids"
+        "A_B_reference_ids",
+        "step82_configuration_id"
       ],
       "failure_or_recovery": [
         "Vibration calls for checks of isolation, contact, chamber fixation and camera mounting"
@@ -2117,7 +2128,8 @@
       "source_fact": "Block excitation while preserving acquisition settings to obtain backgrounds.",
       "authored_robot_handling": "Make blocking visible, keep mode/ROI/sampling unchanged and save a separate background for each arm.",
       "preconditions": [
-        "bead_reference_pair_saved"
+        "bead_reference_pair_saved",
+        "step82_settings_saved"
       ],
       "postconditions": [
         "bead_background_pair_saved"
@@ -2143,7 +2155,7 @@
     {
       "op_id": "O046",
       "stage": "bead",
-      "name_en": "Select single beads and subtract background",
+      "name_en": "Subtract matching backgrounds before selecting beads",
       "source_steps": [
         84,
         85,
@@ -2161,9 +2173,10 @@
           "locator": "Steps 84,85,86"
         }
       ],
-      "source_fact": "Read the stack, subtract mean background and select a single-bead region.",
-      "authored_robot_handling": "Distinguish single beads from aggregates in authored images, choose a valid ROI and record derivation without changing originals.",
+      "source_fact": "Open the Step 82 stack, subtract the average Step 83 background, then select and duplicate a single bead region.",
+      "authored_robot_handling": "Match each background to its view and acquisition settings. Preserve the originals and record the corrected stack and single-bead crop lineage.",
       "preconditions": [
+        "bead_reference_pair_saved",
         "bead_background_pair_saved"
       ],
       "postconditions": [
@@ -2296,17 +2309,19 @@
           "locator": "Steps 91,92"
         }
       ],
-      "source_fact": "Keep the collection objective stationary and scan only the sheet while reading the stack.",
-      "authored_robot_handling": "Select fixed-piezo rather than fixed-sheet mode and acquire independent preset tests for both arms.",
+      "source_fact": "Use Step 82 settings with the piezo conversion factor set to zero. Sweep the light sheet through the sample while the collection objective stays fixed, then open the stack.",
+      "authored_robot_handling": "Load the saved Step 82 configuration and record the piezo override. Start the first arm at one field position and verify which component scans.",
       "preconditions": [
-        "synchronization_verified"
+        "synchronization_verified",
+        "step82_settings_saved"
       ],
       "postconditions": [
         "sheet_profile_stacks"
       ],
       "observable_evidence": [
         "fixed_vs_scanned_roles",
-        "stack_ids"
+        "stack_ids",
+        "step82_configuration_id"
       ],
       "failure_or_recovery": [
         "The roles are opposite to O042; reacquire after selecting the wrong mode"
@@ -2341,8 +2356,8 @@
           "locator": "Steps 93,94"
         }
       ],
-      "source_fact": "Select an in-focus bead and multiply its Z-profile FWHM by the sampling step to obtain sheet thickness.",
-      "authored_robot_handling": "Read preset profiles, bind them to acquisition steps and retain both raw values and conversions.",
+      "source_fact": "Plot the Z profile of an in-focus bead and multiply the FWHM in steps by the Z step size of this acquisition.",
+      "authored_robot_handling": "Record the arm, field position, profile width in steps and axial step size. Keep this conversion separate from the resliced PSF pixel scale.",
       "preconditions": [
         "sheet_profile_stacks"
       ],
@@ -2383,10 +2398,19 @@
             22
           ],
           "locator": "Steps 95"
+        },
+        {
+          "file": "supp_01.pdf",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fnprot.2014.172/MediaObjects/41596_2014_BFnprot2014172_MOESM453_ESM.pdf",
+          "sha256": "8159919e19ac4a4ae192b65a1121af20f192589982befb476e844267190520dc",
+          "pdf_pages_1based": [
+            18
+          ],
+          "locator": "Supplementary Note 1, SF13, thickness maps for both views"
         }
       ],
-      "source_fact": "Repeat thickness tests at multiple collection-focus planes, then repeat in the other arm.",
-      "authored_robot_handling": "Perform authored discrete sampling at the task manifest's 8 or 10 positions and compare each arm without fabricating measurements.",
+      "source_fact": "Change the collection piezo offset between measurements to sample 8 or 10 positions. Complete one arm before repeating the series in the other arm.",
+      "authored_robot_handling": "Count the first profile toward the selected series. Keep the collection plane fixed during each sweep. Record positions, profiles and units by arm and compare the completed series.",
       "preconditions": [
         "sheet_thickness_recorded"
       ],
@@ -2410,7 +2434,7 @@
         "The paper's 8 or 10 positions are not a fixed count for new tasks; freeze the specific task manifest"
       ],
       "provenance_kind": "source_reported",
-      "repeat": null,
+      "repeat": "Repeat O049–O050 to cover 8 or 10 positions per arm, one arm at a time.",
       "execution_status": "design_only",
       "motion_contract": "Discrete grasping/alignment/connection/adjustment/observation/recording using authored interfaces and static feedback; no physics or hardware drivers."
     },
@@ -3917,6 +3941,15 @@
             28
           ],
           "locator": "Steps 106"
+        },
+        {
+          "file": "supp_01.pdf",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fnprot.2014.172/MediaObjects/41596_2014_BFnprot2014172_MOESM453_ESM.pdf",
+          "sha256": "8159919e19ac4a4ae192b65a1121af20f192589982befb476e844267190520dc",
+          "pdf_pages_1based": [
+            28
+          ],
+          "locator": "Supplementary Note 1, SF21, confirmation screen (caption cites Step 108, corresponding to accepted manuscript Step 106)"
         }
       ],
       "source_fact": "Check the base/transform pairing list before running fusion and deconvolution after confirmation.",
@@ -3957,6 +3990,16 @@
           "url": "https://www.mbl.edu/sites/default/files/2022-12/diSPIM_Kumar_etal2014_NatureProtocols.pdf",
           "sha256": "eafbf424538423d04890480435773ef3a8c3cbe36ae36a8cd747b10f73ccd900",
           "pdf_pages_1based": [
+            27,
+            28
+          ],
+          "locator": "Steps 106"
+        },
+        {
+          "file": "main_accepted.pdf",
+          "url": "https://www.mbl.edu/sites/default/files/2022-12/diSPIM_Kumar_etal2014_NatureProtocols.pdf",
+          "sha256": "eafbf424538423d04890480435773ef3a8c3cbe36ae36a8cd747b10f73ccd900",
+          "pdf_pages_1based": [
             35,
             36
           ],
@@ -3972,8 +4015,8 @@
           "locator": "Note1 SF1 misregistration"
         }
       ],
-      "source_fact": "The source troubleshooting table calls for inspecting raw dual views, transforms, spatial-resolution parameters and deconvolution settings.",
-      "authored_robot_handling": "Inspect raw, overlay, fusion and reconstruction cards; if late drift invalidates a single matrix, return to D004 for segmented/per-timepoint registration and retain failed-attempt evidence.",
+      "source_fact": "Step 106 checks base and transformed image pairs before joint deconvolution. Table 1 gives troubleshooting checks for registration, spatial resolution and deconvolution parameters.",
+      "authored_robot_handling": "Compare the preset raw, overlay, fusion and reconstruction cards. For a series, sample early, middle and late frames. If drift invalidates a single transform, return to D004 and retain failed-attempt evidence.",
       "preconditions": [
         "reconstruction_bundle_available"
       ],
@@ -3992,7 +4035,7 @@
         "D-A20"
       ],
       "unknown_parameters": [],
-      "provenance_kind": "source_reported",
+      "provenance_kind": "authored_task_scaffolding",
       "repeat": null,
       "execution_status": "design_only",
       "motion_contract": "Discrete grasping/alignment/connection/adjustment/observation/recording using authored interfaces and static feedback; no physics or hardware drivers."
@@ -4318,8 +4361,8 @@
           "locator": "Step90 processing handoff"
         }
       ],
-      "source_fact": "The source permits dual-view bead registration and joint deconvolution using 97–106.",
-      "authored_robot_handling": "Freeze both stacks, backgrounds and PSF evidence as an identified raw_series_ready input bundle; biological samples are unnecessary.",
+      "source_fact": "Step 90 describes registration and joint deconvolution of the two bead views as optional further processing under Steps 97–106.",
+      "authored_robot_handling": "For the processing route, bind the original Step 82 pair and matching Step 83 backgrounds to the raw series. Keep PSF crops and thickness scans separate from its inputs.",
       "preconditions": [
         "bead_reference_pair_saved",
         "bead_background_pair_saved",
@@ -4339,7 +4382,7 @@
         "D-A20"
       ],
       "unknown_parameters": [],
-      "provenance_kind": "source_reported",
+      "provenance_kind": "authored_task_scaffolding",
       "repeat": null,
       "execution_status": "design_only",
       "motion_contract": "Discrete grasping/alignment/connection/adjustment/observation/recording using authored interfaces and static feedback; no physics or hardware drivers."

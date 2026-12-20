@@ -296,7 +296,8 @@
         "synchronization_verified"
       ],
       "exit_predicates": [
-        "psf_evidence_complete"
+        "psf_evidence_complete",
+        "step82_settings_saved"
       ],
       "goal_for_agent": "Deliver dual-view PSF evidence with provenance and units",
       "initial_state_for_agent": "The bead sample has a known identity; matching camera backgrounds have not been acquired",
@@ -328,13 +329,14 @@
         "O051"
       ],
       "entry_predicates": [
-        "synchronization_verified"
+        "synchronization_verified",
+        "step82_settings_saved"
       ],
       "exit_predicates": [
         "sheet_field_evidence_complete"
       ],
       "goal_for_agent": "Compare sheet thickness at different positions in both arms and diagnose abnormalities",
-      "initial_state_for_agent": "The task freezes the position list; none are measured yet; both arm identities are visible",
+      "initial_state_for_agent": "The Step 82 acquisition configuration and both arm IDs are available. The position list is fixed and no thickness profiles have been recorded.",
       "controls_or_comparisons": [
         "Stationary collection plane/scanning sheet",
         "Each position/both arms"
