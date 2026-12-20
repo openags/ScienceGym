@@ -128,6 +128,10 @@ class MetadataContract:
         edges=set()
         if op in EDGE:
             edges.add(EDGE[op])
+        # F12. A short acquisition still identifies E01. Separate sets cannot
+        # jointly supply the within-set reading count of the Fig. 2 protocol.
+        if op=='R05' and not any(len(row['raw_ratio_record_ids'])>=45 for row in rows):
+            missing.add('full_direct_CCC_set')
         if op in ('R07','R09'):
             # F17, F21. Off-plateau controls never populate the precision graph.
             pairs={frozenset((r['test_id'],r['reference_id'])) for r in rows}
@@ -355,10 +359,12 @@ def measurement_fixture(op='R05', pair=('Array1','Array2')):
     if 'REF100' in pair:m['standard_resource_id']='SYNTHETIC_REF100_RESOURCE'
     if op=='R11':m.update(source_subarray_bias='3 mA',standard_resource_id='SYNTHETIC_REF12K9_RESOURCE')
     if op=='R08':m['source_field_group']='4.5 T'
-    if op=='R10':
-        m['raw_timestamps']=[f'2000-01-01T00:00:01.{i}Z' for i in range(5)]
+    if op in ('R05','R10'):
+        # Ordering tokens in the synthetic fixture, not wall-clock acquisition times.
+        count=45 if op=='R05' else 5
+        m['raw_timestamps']=[f'2000-01-01T00:00:01.{i:02d}Z' for i in range(count)]
         for name in ('raw_ratio_record_ids','per_reading_SD_record_ids'):
-            m[name]=[f'SYNTHETIC_{name}_{i}' for i in range(5)]
+            m[name]=[f'SYNTHETIC_{name}_{i}' for i in range(count)]
     return m,c,l
 
 def closeout_fixture():

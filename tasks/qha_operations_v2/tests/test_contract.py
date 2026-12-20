@@ -23,6 +23,32 @@ def block(op,i,pair=('Array1','Array2'),**attrs):
  return [m,c,l]
 
 class ContractTests(unittest.TestCase):
+ def test_direct_array_full_set_and_partial_edge(self):
+  def direct(i,n):
+   rows=block('R05',i,condition_id=f'CONDITION_{i}')
+   rows[0]['raw_timestamps']=[f'2000-01-01T00:00:01.{j:02d}Z' for j in range(n)]
+   for key in ('raw_ratio_record_ids','per_reading_SD_record_ids'):
+    rows[0][key]=[f'{key}_{i}_{j}' for j in range(n)]
+   return rows
+  short=direct(1,44)
+  retry=direct(2,1)
+  for rows in (short,retry,retry+short):
+   result=evaluate(rows)
+   self.assertEqual(result['status'],'SYNTHETIC_METADATA_PARTIAL')
+   self.assertEqual(result['coverage']['direct_edges'],['E01'])
+   self.assertEqual(result['coverage']['missing'],['full_direct_CCC_set'])
+  for n in (45,46,53):
+   self.assertEqual(evaluate(direct(3,n)+short)['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  r=analysis('R13')
+  r['acquired_direct_edge_ids']=['E01']
+  def review(rows,status):
+   r['edge_statuses']['E01']=status
+   r['measurement_evidence_ids']={'R05':[x['id'] for x in rows]}
+   return MetadataContract(SyntheticStore([r]+rows)).review(dict(operation_id='R13',evidence_ids=[r['id']]))
+  self.assertEqual(review(short,'partial_evidence')['status'],'SYNTHETIC_METADATA_ACCEPTED')
+  with self.assertRaises(ContractError):review(short+retry,'completed_observation')
+  self.assertEqual(review(direct(3,45),'completed_observation')['status'],'SYNTHETIC_METADATA_ACCEPTED')
+
  def test_two_regions_one_standard(self):
   a=block('R07',1,('Array1','REF100'))
   b=block('R07',2,('REF100','Array2'))
